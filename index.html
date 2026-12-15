@@ -660,5 +660,72 @@ function renderRosterDirectory(rosters, playerLogs){
 loadSmartPropNBA();
 </script>
 
+
+<script>
+// Independent roster bootstrap: keeps the directory usable even if another
+// research widget fails during page initialization.
+(async function smartPropRosterBootstrap(){
+ const status=document.getElementById("rosterLoadStatus");
+ const teamSelect=document.getElementById("rosterTeam");
+ const search=document.getElementById("rosterSearch");
+ const results=document.getElementById("rosterResults");
+ const teamGrid=document.getElementById("rosterTeamGrid");
+ if(!teamSelect||!search||!results)return;
+ const say=(message)=>{if(status)status.textContent=message;};
+ try{
+  const response=await fetch("./data/nba.json?roster="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("NBA snapshot returned HTTP "+response.status);
+  const snapshot=await response.json();
+  const feeds=snapshot.feeds||{};
+  const roster=feeds.rosters||{};
+  const logs=feeds.player_logs||{};
+  const players=Array.isArray(roster.players)?roster.players:[];
+  if(!players.length)throw new Error(roster.error||"The public roster feed has no players");
+  const teams=[...new Map(players.map(p=>[String(p.team_id),{
+   id:String(p.team_id),name:p.team||"Unknown team",abbr:p.team_abbreviation||""
+  }])).values()].sort((a,b)=>a.name.localeCompare(b.name));
+  const logById=new Map((Array.isArray(logs.players)?logs.players:[]).map(p=>[String(p.player_id),p]));
+  teamSelect.innerHTML="";
+  const all=document.createElement("option");all.value="";all.textContent="All NBA teams";teamSelect.appendChild(all);
+  teams.forEach(t=>{const option=document.createElement("option");option.value=t.id;option.textContent=t.name;teamSelect.appendChild(option);});
+  const teamCount=document.getElementById("rosterTeamCount");
+  const playerCount=document.getElementById("rosterPlayerCount");
+  if(teamCount)teamCount.textContent=String(teams.length);
+  if(playerCount)playerCount.textContent=String(players.length);
+  if(teamGrid){
+   teamGrid.replaceChildren();
+   teams.forEach(t=>{
+    const button=document.createElement("button");button.type="button";button.className="roster-team-card";
+    const logo=document.createElement("img");logo.loading="lazy";logo.alt="";logo.src="https://a.espncdn.com/i/teamlogos/nba/500/"+t.abbr.toLowerCase()+".png";
+    const label=document.createElement("span");label.textContent=t.abbr;
+    button.append(logo,label);button.addEventListener("click",()=>{teamSelect.value=t.id;draw();});
+    teamGrid.appendChild(button);
+   });
+  }
+  function draw(){
+   const selected=teamSelect.value,q=search.value.trim().toLowerCase();
+   const filtered=players.filter(p=>(!selected||String(p.team_id)===selected)&&(!q||String(p.name||"").toLowerCase().includes(q)||String(p.team||"").toLowerCase().includes(q)));
+   results.replaceChildren();
+   if(!filtered.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No players match this search.";results.appendChild(empty);return;}
+   filtered.forEach(p=>{
+    const row=document.createElement("div");row.className="roster-player";
+    const name=document.createElement("span");name.textContent=p.name||"Unknown player";
+    const detail=document.createElement("small");detail.textContent=[p.team_abbreviation,p.position,p.jersey?"#"+p.jersey:""].filter(Boolean).join(" • ");
+    const stats=document.createElement("small");stats.className="roster-player-stats";
+    const recent=logById.get(String(p.id));
+    stats.textContent=recent?"Recent sample ("+(recent.games_l5||0)+" games): PTS "+(recent.points_l5??"—")+" · REB "+(recent.rebounds_l5??"—")+" · AST "+(recent.assists_l5??"—")+" · MIN "+(recent.minutes_l5??"—"):"Recent box-score sample unavailable";
+    row.append(name,detail,stats);results.appendChild(row);
+   });
+   if(teamGrid)teamGrid.querySelectorAll("button").forEach(b=>b.classList.toggle("active",!!selected&&b.querySelector("span")?.textContent===teams.find(t=>t.id===selected)?.abbr));
+  }
+  teamSelect.onchange=draw;search.oninput=draw;draw();
+  say(teams.length+" TEAMS • "+players.length+" PLAYERS LOADED • UPDATED "+new Date(snapshot.updated_at||Date.now()).toLocaleString());
+ }catch(error){
+  say("ROSTER LOAD ERROR: "+error.message);
+  results.textContent="The roster feed could not load. Check the data refresh workflow and reload this page.";
+ }
+})();
+</script>
+
 </body>
 </html>
