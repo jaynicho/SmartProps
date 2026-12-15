@@ -386,12 +386,14 @@ function runResearchHelper(){
  if(!matchup||!player){out.textContent="Add both a matchup and a player first.";return;}
  out.textContent="1. DEFENSIVE WEAKNESS FIRST\nIdentify the opponent's weakness for "+market.toLowerCase()+" before choosing a side. Check opponent season and recent-10-game allowance, pace and matchup role.\n\n2. PLAYER ADVANTAGE\nVerify "+player+"'s current team, active status, starting/bench role, minutes, usage and opportunity. Compare L5, L10, L15 and L20 game logs.\n\n3. LINE VALUE\n"+(line?"Compare "+player+"'s "+market+" line of "+line+" against verified averages, hit rates and projection.":"Enter the exact FanDuel line before judging value.")+"\n\n4. BET OR PASS\nConfirm actual FanDuel odds, injury news and blowout risk. If the weakness or sample is not supported, PASS.\n\nDATA LIMITATION\nThis is a guided checklist, not a live AI-generated scouting report. Current roster and box-score feeds must load before player-specific conclusions can be made.";
 }
-function renderRosterDirectory(rosters){
+function renderRosterDirectory(rosters, playerLogs){
  const teamSelect=document.getElementById("rosterTeam");
  const search=document.getElementById("rosterSearch");
  const results=document.getElementById("rosterResults");
  if(!teamSelect||!results)return;
  const players=Array.isArray(rosters.players)?rosters.players:[];
+ const logs=Array.isArray(playerLogs?.players)?playerLogs.players:[];
+ const logById=new Map(logs.map(p=>[String(p.player_id),p]));
  const teams=[...new Map(players.map(p=>[p.team_id,{id:p.team_id,name:p.team,abbr:p.team_abbreviation}])).values()].sort((a,b)=>a.name.localeCompare(b.name));
  teamSelect.innerHTML='<option value="">All NBA teams</option>'+teams.map(t=>'<option value="'+escapeHTML(t.id)+'">'+escapeHTML(t.name)+'</option>').join("");
  document.getElementById("rosterTeamCount").textContent=rosters.teams_loaded??teams.length;
@@ -405,7 +407,13 @@ function renderRosterDirectory(rosters){
    const row=document.createElement("div");row.className="roster-player";
    const left=document.createElement("span");left.textContent=p.name;
    const right=document.createElement("small");right.textContent=[p.team_abbreviation,p.position,p.jersey?"#"+p.jersey:""].filter(Boolean).join(" • ");
-   row.append(left,right);results.appendChild(row);
+   const stats=document.createElement("small");
+   const recent=logById.get(String(p.id));
+   stats.className="roster-player-stats";
+   stats.textContent=recent
+    ? "L5 PTS "+(recent.points_l5??"—")+" · REB "+(recent.rebounds_l5??"—")+" · AST "+(recent.assists_l5??"—")+" · MIN "+(recent.minutes_l5??"—")
+    : "Recent box-score stats not available yet";
+   row.append(left,right,stats);results.appendChild(row);
   });
  }
  teamSelect.onchange=draw;search.oninput=draw;draw();
@@ -426,11 +434,11 @@ function renderRosterDirectory(rosters){
   const data=await response.json(), feeds=data.feeds||{};
   const good=Object.values(feeds).filter(x=>x&&x.ok).length;
   const score=feeds.scoreboard||{}, teams=feeds.teams||{}, injuries=feeds.injuries||{}, defense=feeds.team_defense||{}, playerLogs=feeds.player_logs||{}, rosters=feeds.rosters||{};
-  renderRosterDirectory(rosters);
+  renderRosterDirectory(rosters, playerLogs);
   set("nbaGames",score.ok?(score.count??"—"):"—");
   set("nbaTeams",teams.ok?(teams.count??"—"):"—");
   set("nbaInjuries",injuries.ok?(injuries.count??"—"):"—");
-  set("nbaHealth",good+"/5 feeds");
+  set("nbaHealth",good+"/6 feeds");
   set("nbaUpdated","Last refresh: "+(data.updated_at||"unknown")+" • Source: "+(data.source||"public feed"));
   if(teamList){
    teamList.replaceChildren();
