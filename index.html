@@ -44,6 +44,44 @@ th{color:#8fa1b8}
 .item button{padding:8px 10px}
 footer{text-align:center;color:#62738a;font-size:11px;padding:20px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+/* SmartProp premium dashboard refresh */
+:root{--bg:#080d18;--surface:#101a2b;--surface2:#142239;--line:#263852;--muted:#8fa2bd;--text:#f4f7fc;--green:#31e6a0;--green2:#0d9b70;--gold:#f3c66b}
+body{background:radial-gradient(ellipse at 50% -15%,#17334b 0%,#080d18 48%);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.1px}
+header{padding:22px 18px 15px;background:rgba(8,13,24,.92);border-bottom:1px solid #24334a;position:relative}
+h1{font-size:27px;font-weight:900;letter-spacing:1.5px}h1 span{color:var(--green)}
+.sub{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#91a4bf}
+#sports{padding:12px 16px;background:#0b1422;border-bottom:1px solid #1d2b40;gap:9px;position:sticky;top:0;z-index:20}
+#sports button{background:#121f32;border:1px solid #2a3b54;color:#aebed2;border-radius:999px;padding:10px 20px;font-size:12px;font-weight:800;letter-spacing:.7px}
+#sports button.active{background:var(--green);border-color:var(--green);color:#062015;box-shadow:0 5px 20px #31e6a033}
+main{max-width:1180px;padding:16px;margin:auto}
+.panel{background:linear-gradient(145deg,rgba(18,30,49,.98),rgba(12,21,36,.98));border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 12px 35px #0003}
+h2{font-size:17px;font-weight:800;letter-spacing:.2px}h3{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:#a9bdd5;margin-top:20px}
+.grid{gap:12px}.stat{background:linear-gradient(145deg,#192b43,#122036);border:1px solid #2a3f5a;border-radius:14px;padding:15px;min-width:0}
+.stat strong{font-size:24px;color:var(--green);font-weight:850}.stat small{display:block;margin-top:5px;color:#9aacc3;font-size:10px;text-transform:uppercase;letter-spacing:.9px}
+label{color:#9eb1ca;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+input,select{background:#091322;border:1px solid #30445f;border-radius:10px;padding:13px;color:#f5f8ff}
+input:focus,select:focus{outline:1px solid var(--green);border-color:var(--green)}
+.btn,button{cursor:pointer}.btn{border-radius:10px;font-weight:800}.primary{background:var(--green)!important;border-color:var(--green)!important;color:#062217!important;padding:13px 18px}
+.row{gap:12px}.muted,.note{color:var(--muted);line-height:1.55}
+.tag{background:#183b36;color:#74f0c0;padding:5px 8px;border:1px solid #28634f;border-radius:7px;font-size:10px}
+table th,table td{border-color:#263750}
+.item{border-bottom:1px solid #263750;padding:13px 0}.item button{background:#1b3048;border:1px solid #35516e;color:#dce9f8;border-radius:8px}
+.court{border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff22}
+footer{color:#63758f}
+.home-hero{padding:24px 19px 18px;margin:16px 0;background:linear-gradient(120deg,#122b3b 0%,#102438 48%,#12372f 100%);border:1px solid #28516a;border-radius:20px;position:relative;overflow:hidden}
+.home-hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #65e7b222;border-radius:50%;right:-75px;top:-105px;box-shadow:0 0 0 22px #65e7b20b,0 0 0 48px #65e7b208}
+.hero-kicker{font-size:10px;letter-spacing:2px;color:#7df0c2;font-weight:900;text-transform:uppercase}
+.home-hero h2{font-size:28px;line-height:1.1;max-width:540px;margin:10px 0 9px}
+.home-hero p{font-size:12px;color:#a8bdd0;max-width:520px;line-height:1.6;margin:0}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.menu-card{display:block;text-decoration:none;color:inherit;text-align:left;background:linear-gradient(145deg,#14243a,#0e1a2c);border:1px solid #2a3e58;border-radius:15px;padding:15px;min-height:112px;cursor:pointer}
+.menu-card:active{transform:scale(.985);border-color:var(--green)}
+.menu-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#1c493d;color:#6af0bd;font-size:17px;margin-bottom:11px}
+.menu-card b{display:block;font-size:13px;margin-bottom:5px}.menu-card small{display:block;color:#8fa4bf;font-size:10px;line-height:1.4}
+.section-kicker{font-size:10px;color:#6fe9ba;text-transform:uppercase;letter-spacing:1.6px;font-weight:900;margin:17px 2px 8px}
+@media(min-width:700px){.menu-grid{grid-template-columns:repeat(4,1fr)}.home-hero{padding:32px}.home-hero h2{font-size:36px}}
+
 </style>
 </head>
 <body>
@@ -60,6 +98,20 @@ footer{text-align:center;color:#62738a;font-size:11px;padding:20px}
 </nav>
 
 <main>
+
+<section class="home-hero">
+ <div class="hero-kicker">SMARTPROP • THE RESEARCH EDGE</div>
+ <h2>Find the weakness.<br>Then find the player.</h2>
+ <p>A focused player-prop research desk. Start with the matchup, verify the data, then compare your FanDuel line. No forced picks. No made-up numbers.</p>
+</section>
+<div class="section-kicker">Your research workspace</div>
+<div class="menu-grid" aria-label="SmartProp home menu">
+ <a class="menu-card" href="#researchDesk"><span class="menu-icon">⌕</span><b>Matchup Lab</b><small>Investigate the opponent and enter a player prop.</small></a>
+ <a class="menu-card" href="#courtMap"><span class="menu-icon">▦</span><b>Defense Map</b><small>Review defensive soft spots and court zones.</small></a>
+ <a class="menu-card" href="#propBoard"><span class="menu-icon">▤</span><b>Player Props</b><small>Build your research board and compare lines.</small></a>
+ <a class="menu-card" href="#slipBuilder"><span class="menu-icon">＋</span><b>Slip Builder</b><small>Combine your selected legs and calculate odds.</small></a>
+ <a class="menu-card" href="#nbaDataCenter"><span class="menu-icon">◉</span><b>Live Data Center</b><small>Check schedule, teams, injuries and feed health.</small></a>
+</div>
 
 <section class="panel" id="nbaDataCenter">
 <h2>Live NBA data center</h2>
@@ -91,8 +143,8 @@ footer{text-align:center;color:#62738a;font-size:11px;padding:20px}
 <div class="stat"><strong>Over</strong><small>Default prop direction</small></div>
 </section>
 
-<section class="panel">
-<h2>Research desk</h2>
+<section class="panel" id="researchDesk">
+<h2>Matchup research desk</h2>
 <p class="muted">Our process: identify defensive weakness → find the player who benefits → verify the stats → compare the betting line.</p>
 <div class="row">
 <div><label>Team / matchup</label><input id="matchup" placeholder="Example: Lakers vs Celtics"></div>
@@ -118,7 +170,7 @@ footer{text-align:center;color:#62738a;font-size:11px;padding:20px}
 <button class="btn primary" onclick="addProp()">Add to research board</button>
 </section>
 
-<section class="panel">
+<section class="panel" id="courtMap">
 <h2 id="diagramTitle">NBA defensive court map</h2>
 <div class="court">
 <div class="court-inner">
@@ -133,12 +185,12 @@ footer{text-align:center;color:#62738a;font-size:11px;padding:20px}
 <div class="note">Illustrative court only. Real defensive zone ratings will appear after verified data integration.</div>
 </section>
 
-<section class="panel">
+<section class="panel" id="propBoard">
 <h2>Player prop research board</h2>
 <div id="board"><p class="muted">Your researched players will appear here.</p></div>
 </section>
 
-<section class="panel">
+<section class="panel" id="slipBuilder">
 <h2>My slip builder</h2>
 <div id="slip"><p class="muted">No selections yet.</p></div>
 <h3>Estimated combined odds</h3>
