@@ -86,6 +86,12 @@ try:
         summary = fetch(f"{BASE}/summary?event={event_id}")
         box = summary.get("boxscore", {})
         teams = box.get("teams", [])
+        if not snapshot.get("_diagnostic_sample_printed"):
+            print("ESPN_BOXSCORE_DIAGNOSTIC=" + json.dumps({
+                "players_first_group": (box.get("players") or [])[:1],
+                "teams_first_group": (box.get("teams") or [])[:1],
+            }, default=str)[:14000])
+            snapshot["_diagnostic_sample_printed"] = True
         # ESPN boxscore player groups expose stat labels alongside each player's
         # stat values. Keep only fields whose labels are explicitly present.
         for player_group in box.get("players", []):
