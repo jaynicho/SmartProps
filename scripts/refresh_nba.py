@@ -163,12 +163,12 @@ def parse_season_gamelog(player, season):
             "points": ("pts", "points"),
             "rebounds": ("reb", "trb", "totalrebounds", "rebounds"),
             "assists": ("ast", "assists"),
-            "threes": ("3pm", "3ptm", "fg3m", "threepointersmade", "3p"),
+            "threes": ("3pm", "3ptm", "fg3m", "threepointersmade", "3p", "3pt", "threepointfieldgoalsmade-threepointfieldgoalsattempted"),
             "steals": ("stl", "steals"),
             "blocks": ("blk", "blocks"),
             "turnovers": ("to", "tov", "turnovers"),
             "fouls": ("pf", "personalfouls", "fouls"),
-            "ft_attempted": ("fta", "freethrowsattempted"),
+            "ft_attempted": ("fta", "freethrowsattempted", "ft", "freethrowsmade-freethrowsattempted"),
             "minutes": ("min", "mins", "minutes", "mp"),
         }
         values = {}
@@ -183,6 +183,9 @@ def parse_season_gamelog(player, season):
                 if ":" in token and target == "minutes":
                     parts = token.split(":")
                     number = float(parts[0]) + (float(parts[1]) / 60 if len(parts) > 1 else 0)
+                elif target in ("threes", "ft_attempted") and ("-" in token or "–" in token):
+                    made_attempted = token.replace("–", "-").split("-", 1)
+                    number = float(made_attempted[0] if target == "threes" else made_attempted[1])
                 else:
                     number = float(token.replace(",", ""))
                 values[target] = round(number, 2)
@@ -249,7 +252,7 @@ try:
     roster_players = snapshot.get("feeds", {}).get("rosters", {}).get("players", [])
     season_year = NOW.year + 1 if NOW.month >= 7 else NOW.year
     old_feed = PREVIOUS_SNAPSHOT.get("feeds", {}).get("season_gamelogs", {})
-    cache_fresh = old_feed.get("collector_version") == 3 and old_feed.get("season") == season_year and old_feed.get("refreshed_date") == NOW.strftime("%Y-%m-%d") and isinstance(old_feed.get("players"), list)
+    cache_fresh = old_feed.get("collector_version") == 4 and old_feed.get("season") == season_year and old_feed.get("refreshed_date") == NOW.strftime("%Y-%m-%d") and isinstance(old_feed.get("players"), list)
     cached = {str(x.get("player_id")): x for x in old_feed.get("players", []) if x.get("player_id") is not None} if cache_fresh else {}
     todo = [p for p in roster_players if str(p.get("id", "")) and str(p.get("id")) not in cached]
     fetched_count, errors = 0, []
@@ -281,7 +284,7 @@ try:
     season_rows = sorted(cached.values(), key=lambda x: (x.get("team") or "", x.get("player") or ""))
     snapshot["feeds"]["season_gamelogs"] = {
         "ok": bool(season_rows), "source": "ESPN public Web API v3 (unofficial; free)",
-        "season": season_year, "collector_version": 3,
+        "season": season_year, "collector_version": 4,
         "refreshed_date": old_feed.get("refreshed_date") if cache_fresh else NOW.strftime("%Y-%m-%d"),
         "players_count": len(season_rows),
         "players_with_games": sum(1 for x in season_rows if x.get("games_played", 0) > 0),
