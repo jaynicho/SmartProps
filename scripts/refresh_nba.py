@@ -85,7 +85,11 @@ try:
             def collect_athletes(node):
                 if isinstance(node, dict):
                     athlete_id = node.get("id")
-                    athlete_name = node.get("fullName") or node.get("displayName")
+                    # Ignore category/group nodes such as "Center" that also
+                    # carry an ESPN id and displayName but are not athletes.
+                    athlete_name = node.get("fullName")
+                    if not athlete_name and node.get("firstName") and node.get("lastName"):
+                        athlete_name = str(node["firstName"]) + " " + str(node["lastName"])
                     if athlete_id and athlete_name:
                         pos = node.get("position")
                         found[str(athlete_id)] = {
