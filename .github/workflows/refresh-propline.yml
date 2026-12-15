@@ -1,6 +1,11 @@
 name: Refresh PropLine FanDuel NBA props
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/refresh_propline.py"
+      - ".github/workflows/refresh-propline.yml"
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
