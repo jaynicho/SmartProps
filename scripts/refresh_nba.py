@@ -5,6 +5,7 @@ ESPN's public site endpoints are unofficial and may change. This script records
 feed failures explicitly and never fills missing statistics with estimates.
 """
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
@@ -15,6 +16,11 @@ import urllib.request
 # Daily free-data snapshot consumed by the SmartProp NBA dashboard.
 BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 NOW = datetime.now(timezone.utc)
+DATA_PATH = Path("data/nba.json")
+try:
+    PREVIOUS_SNAPSHOT = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+except Exception:
+    PREVIOUS_SNAPSHOT = {}
 
 def fetch(url):
     # ESPN's public endpoints generally work best without a browser User-Agent.
@@ -124,6 +130,137 @@ try:
     }
 except Exception as exc:
     snapshot["feeds"]["rosters"] = {"ok": False, "count": 0, "error": str(exc), "players": []}
+
+
+# Full-season ESPN player game logs, cached once per UTC day.
+def parse_season_gamelog(player, season):
+    url = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/" + str(player["id"]) + "/gamelog?season=" + str(season)
+    try:
+        data = fetch(url)
+    except Exception as exc:
+        return player, [], str(exc)
+    meta_events = data.get("events", {})
+    if isinstance(meta_events, list):
+        meta_events = {str(x.get("id")): x for x in meta_events if x.get("id")}
+    default_labels = data.get("labels") or data.get("names") or []
+    rows, seen = [], set()
+    def add(event_row, season_type=""):
+        event_id = str(event_row.get("eventId") or event_row.get("id") or "")
+        if not event_id or event_id in seen:
+            return
+        labels = event_row.get("labels") or event_row.get("names") or default_labels
+        raw = {str(k).strip().lower().replace(" ", "").replace("_", ""): v for k, v in zip(labels, event_row.get("stats") or [])}
+        aliases = {
+            "points": ("pts", "points"),
+            "rebounds": ("reb", "trb", "totalrebounds", "rebounds"),
+            "assists": ("ast", "assists"),
+            "minutes": ("min", "mins", "minutes", "mp"),
+        }
+        values = {}
+        for target, keys in aliases.items():
+            value = next((raw[k] for k in keys if k in raw), None)
+            if value is None:
+                continue
+            try:
+                token = str(value).strip()
+                if token in ("", "--", "-", "N/A", "DNP"):
+                    continue
+                if ":" in token and target == "minutes":
+                    parts = token.split(":")
+                    number = float(parts[0]) + (float(parts[1]) / 60 if len(parts) > 1 else 0)
+                else:
+                    number = float(token.replace(",", ""))
+                values[target] = round(number, 2)
+            except (TypeError, ValueError):
+                pass
+        if not any(k in values for k in ("points", "rebounds", "assists")):
+            return
+        meta = meta_events.get(event_id, {}) if isinstance(meta_events, dict) else {}
+        opponent = meta.get("opponent") or event_row.get("opponent") or {}
+        opponent_name = opponent if isinstance(opponent, str) else (opponent.get("displayName") or opponent.get("name") or opponent.get("abbreviation"))
+        rows.append({
+            "game_id": event_id,
+            "date": meta.get("gameDate") or meta.get("date") or event_row.get("date"),
+            "opponent": opponent_name,
+            "result": meta.get("gameResult") or event_row.get("gameResult"),
+            "season_type": season_type,
+            **values,
+        })
+        seen.add(event_id)
+    for st in data.get("seasonTypes", []):
+        st_name = st.get("displayName") or st.get("name") or ""
+        if st_name and "regular" not in st_name.lower():
+            continue
+        for category in st.get("categories", []):
+            for event_row in category.get("events", []):
+                add(event_row, st_name)
+    if not rows and isinstance(data.get("events"), list):
+        for event_row in data["events"]:
+            add(event_row, "Regular Season")
+    rows.sort(key=lambda x: x.get("date") or "", reverse=True)
+    return player, rows, None
+
+
+def summarize_game_log(rows):
+    result = {"games_played": len(rows), "season_averages": {}}
+    for stat in ("points", "rebounds", "assists", "minutes"):
+        vals = [row[stat] for row in rows if row.get(stat) is not None]
+        result["season_averages"][stat] = round(sum(vals) / len(vals), 2) if vals else None
+        for window in (5, 10, 15, 20):
+            sample = rows[:window]
+            sample_vals = [row[stat] for row in sample if row.get(stat) is not None]
+            result[stat + "_l" + str(window)] = round(sum(sample_vals) / len(sample_vals), 2) if sample_vals else None
+            result[stat + "_games_l" + str(window)] = len(sample_vals)
+    return result
+
+
+try:
+    roster_players = snapshot.get("feeds", {}).get("rosters", {}).get("players", [])
+    season_year = NOW.year + 1 if NOW.month >= 7 else NOW.year
+    old_feed = PREVIOUS_SNAPSHOT.get("feeds", {}).get("season_gamelogs", {})
+    cache_fresh = old_feed.get("season") == season_year and old_feed.get("refreshed_date") == NOW.strftime("%Y-%m-%d") and isinstance(old_feed.get("players"), list)
+    cached = {str(x.get("player_id")): x for x in old_feed.get("players", []) if x.get("player_id") is not None} if cache_fresh else {}
+    todo = [p for p in roster_players if str(p.get("id", "")) and str(p.get("id")) not in cached]
+    fetched_count, errors = 0, []
+    if todo:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            futures = [pool.submit(parse_season_gamelog, player, season_year) for player in todo]
+            for future in as_completed(futures):
+                player, games, error = future.result()
+                pid = str(player.get("id"))
+                if error:
+                    errors.append({"player": player.get("name"), "error": error[:160]})
+                    continue
+                cached[pid] = {
+                    "player_id": pid, "player": player.get("name"),
+                    "team_id": str(player.get("team_id", "")), "team": player.get("team"),
+                    "position": player.get("position"), "games": games,
+                    **summarize_game_log(games),
+                }
+                fetched_count += 1
+    for player in roster_players:
+        pid = str(player.get("id", ""))
+        if pid and pid not in cached:
+            cached[pid] = {
+                "player_id": pid, "player": player.get("name"),
+                "team_id": str(player.get("team_id", "")), "team": player.get("team"),
+                "position": player.get("position"), "games": [],
+                **summarize_game_log([]),
+            }
+    season_rows = sorted(cached.values(), key=lambda x: (x.get("team") or "", x.get("player") or ""))
+    snapshot["feeds"]["season_gamelogs"] = {
+        "ok": bool(season_rows), "source": "ESPN public Web API v3 (unofficial; free)",
+        "season": season_year,
+        "refreshed_date": old_feed.get("refreshed_date") if cache_fresh else NOW.strftime("%Y-%m-%d"),
+        "players_count": len(season_rows),
+        "players_with_games": sum(1 for x in season_rows if x.get("games_played", 0) > 0),
+        "new_logs_fetched_this_run": fetched_count,
+        "request_errors": len(errors), "errors": errors[:12],
+        "note": "Regular-season game logs with calculated L5/L10/L15/L20 and season averages. Missing values are not estimated.",
+        "players": season_rows,
+    }
+except Exception as exc:
+    snapshot["feeds"]["season_gamelogs"] = PREVIOUS_SNAPSHOT.get("feeds", {}).get("season_gamelogs", {"ok": False, "error": str(exc), "players": []})
 
 # Build team-level defensive soft spots from completed box scores over the
 # last 10 calendar days. These are team averages allowed, not position DvP.
