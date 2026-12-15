@@ -1,0 +1,66 @@
+name: Refresh DunkAPI shot charts
+
+on:
+  workflow_dispatch:
+    inputs:
+      players:
+        description: "Comma-separated player names (each new player chart costs 11 credits)"
+        required: false
+        default: ""
+        type: string
+      teams:
+        description: "Comma-separated team abbreviations for opponent defence charts (10 credits each)"
+        required: false
+        default: ""
+        type: string
+      max_credits:
+        description: "Maximum credits this run (1–100; default 100)"
+        required: true
+        default: "100"
+        type: string
+      force:
+        description: "Refresh charts even when the same season is already cached"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dunkapi-shotcharts
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install request client
+        run: python -m pip install requests
+      - name: Fetch selected shot charts
+        env:
+          DUNKAPI_API_KEY: ${{ secrets.DUNKAPI_API_KEY }}
+        run: |
+          args=(--max-credits "${{ inputs.max_credits }}" --season 2027)
+          if [ -n "${{ inputs.players }}" ]; then args+=(--players "${{ inputs.players }}"); fi
+          if [ -n "${{ inputs.teams }}" ]; then args+=(--teams "${{ inputs.teams }}"); fi
+          if [ "${{ inputs.force }}" = "true" ]; then args+=(--force); fi
+          python scripts/refresh_shotcharts.py "${args[@]}"
+      - name: Commit shot-chart cache
+        run: |
+          git add data/shotcharts.json
+          if git diff --cached --quiet; then
+            echo "No shot-chart changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git commit -m "Refresh selected DunkAPI shot charts"
+          git pull --rebase -X theirs origin main
+          git push
