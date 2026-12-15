@@ -121,6 +121,32 @@ footer{color:#63758f}
 .status-live{color:#6de9b9}.status-build{color:#f0c66e}
 @media(min-width:700px){.suite-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+
+/* Clean mobile-first home and make the live directory the main destination */
+.home-hero{margin:12px 0 14px;padding:22px 18px;background:linear-gradient(125deg,#10243a 0%,#12352f 100%);border:1px solid #2b5b53;border-radius:18px;box-shadow:0 14px 34px #0003}
+.home-hero h2{font-size:25px;line-height:1.12;margin:9px 0}
+.home-hero p{font-size:12px;line-height:1.55}
+#rosterCenter{margin:0 0 16px;border-color:#2c574d;background:linear-gradient(155deg,#10231f,#101a2a 72%)}
+.directory-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.directory-heading h2{font-size:21px;margin:7px 0 4px}
+.directory-heading p{margin:0 0 10px}
+#rosterCenter .roster-status{margin:10px 0 12px}
+#rosterCenter h3{margin:15px 0 8px}
+#rosterCenter .roster-team-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#rosterCenter .roster-team-card{justify-content:center;flex-direction:column;gap:4px;padding:8px 3px;min-height:60px}
+#rosterCenter .roster-team-card img{width:27px;height:27px}
+#rosterCenter .roster-tools{grid-template-columns:1fr 1fr}
+#rosterCenter .roster-list{max-height:420px}
+@media(max-width:480px){
+ main{padding:11px}
+ .home-hero{padding:19px 16px}
+ .home-hero h2{font-size:23px}
+ #rosterCenter{padding:14px}
+ #rosterCenter .roster-team-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #rosterCenter .roster-tools{grid-template-columns:1fr}
+ .directory-heading h2{font-size:19px}
+}
+
 </style>
 </head>
 <body>
@@ -143,6 +169,23 @@ footer{color:#63758f}
  <h2>Find the weakness.<br>Then find the player.</h2>
  <p>A focused player-prop research desk. Start with the matchup, verify the data, then compare your FanDuel line. No forced picks. No made-up numbers.</p>
 </section>
+
+<section class="panel" id="rosterCenter">
+ <div class="directory-heading"><div><div class="hero-kicker">NBA • LIVE ROSTER DIRECTORY</div><h2>Teams & Players</h2><p class="muted">Search all 30 teams and browse the current player list.</p></div><span class="tag">FREE DATA</span></div>
+ <p class="muted">Live team list and current roster feed. Roster membership does not confirm game availability.</p>
+ <div class="roster-status"><span id="rosterLoadStatus">CONNECTING TO NBA DATA…</span><span>FREE LIVE FEED</span></div>
+ <h3>Choose a team</h3><div id="rosterTeamGrid" class="roster-team-grid"><span class="muted">Loading all 30 teams…</span></div>
+ <div class="roster-tools">
+  <div><label for="rosterTeam">Filter team</label><select id="rosterTeam"><option value="">All NBA teams</option></select></div>
+  <div><label for="rosterSearch">Find any player</label><input id="rosterSearch" placeholder="Search all NBA players"></div>
+ </div>
+ <div class="grid" style="margin-bottom:10px">
+  <div class="stat"><strong id="rosterTeamCount">—</strong><small>Teams loaded</small></div>
+  <div class="stat"><strong id="rosterPlayerCount">—</strong><small>Roster players</small></div>
+ </div>
+ <div id="rosterResults" class="roster-list"><p class="muted">Connecting to the free NBA roster feed…</p></div>
+</section>
+
 <div class="section-kicker">Your research workspace</div>
 <div class="menu-grid" aria-label="SmartProp home menu">
  <a class="menu-card" href="#researchDesk"><span class="menu-icon">⌕</span><b>Matchup Lab</b><small>Investigate the opponent and enter a player prop.</small></a>
@@ -225,21 +268,7 @@ footer{color:#63758f}
  <a class="btn" href="#nbaDataCenter">Open injury report</a>
 </section>
 
-<section class="panel" id="rosterCenter">
- <h2>NBA team & player directory</h2>
- <p class="muted">Live team list and current roster feed. Roster membership does not confirm game availability.</p>
- <div class="roster-status"><span id="rosterLoadStatus">LOADING NBA ROSTERS…</span><span>FREE LIVE FEED</span></div>
- <h3>Choose a team</h3><div id="rosterTeamGrid" class="roster-team-grid"><span class="muted">Loading all 30 teams…</span></div>
- <div class="roster-tools">
-  <div><label for="rosterTeam">Filter team</label><select id="rosterTeam"><option value="">All NBA teams</option></select></div>
-  <div><label for="rosterSearch">Find any player</label><input id="rosterSearch" placeholder="Search all NBA players"></div>
- </div>
- <div class="grid" style="margin-bottom:10px">
-  <div class="stat"><strong id="rosterTeamCount">—</strong><small>Teams loaded</small></div>
-  <div class="stat"><strong id="rosterPlayerCount">—</strong><small>Roster players</small></div>
- </div>
- <div id="rosterResults" class="roster-list"><p class="muted">Roster list will appear after the next data refresh.</p></div>
-</section>
+
 
 
 <section class="ai-box" id="aiHelper">
