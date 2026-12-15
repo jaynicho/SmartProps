@@ -441,7 +441,20 @@ if page_path.exists():
                 "name": player.get("team", "Unknown team"),
                 "abbr": player.get("team_abbreviation", ""),
             }
-    teams = sorted(team_map.values(), key=lambda row: row["name"])
+    # Only teams with a game on the scoreboard date appear on the homepage.
+    scheduled_names = set()
+    scoreboard = snapshot.get("feeds", {}).get("scoreboard", {})
+    for event in scoreboard.get("events", []):
+        for competition in event.get("competitions", []):
+            for competitor in competition.get("competitors", []):
+                if competitor.get("team"):
+                    scheduled_names.add(str(competitor["team"]).strip().casefold())
+    teams = sorted(
+        [team for team in team_map.values() if team["name"].strip().casefold() in scheduled_names],
+        key=lambda row: row["name"],
+    )
+    scheduled_ids = {team["id"] for team in teams}
+    player_rows_source = [p for p in players if str(p.get("team_id", "")) in scheduled_ids]
     team_cards = []
     team_options = []
     for team in teams:
@@ -454,7 +467,7 @@ if page_path.exists():
         )
         team_options.append(f'<option value="{tid}">{escape(team["name"])}</option>')
     player_rows = []
-    for player in sorted(players, key=lambda row: (row.get("team", ""), row.get("name", ""))):
+    for player in sorted(player_rows_source, key=lambda row: (row.get("team", ""), row.get("name", ""))):
         pid = escape(str(player.get("team_id", "")), quote=True)
         name = escape(str(player.get("name", "Unknown player")))
         team_name = escape(str(player.get("team", "Unknown team")))
@@ -479,8 +492,9 @@ if page_path.exists():
             f'<span>{name}</span><small>{detail}</small>'
             f'<small class="roster-player-stats">{escape(stat_line)}</small></div>'
         )
-    page = page.replace("<!--ROSTER_TEAM_GRID-->", "".join(team_cards) or '<span class="muted">No team records in latest feed.</span>')
+    page = page.replace("<!--ROSTER_TEAM_GRID-->", "".join(team_cards) or '<p class="muted">No NBA games scheduled for this date.</p>')
     page = page.replace("<!--ROSTER_TEAM_OPTIONS-->", "".join(team_options))
-    page = page.replace("<!--ROSTER_RESULTS-->", "".join(player_rows) or '<p class="muted">No roster records in latest feed.</p>')
+    page = page.replace("<!--ROSTER_RESULTS-->", "".join(player_rows) or '<p class="muted">No NBA games scheduled for this date.</p>')
+    page = page.replace("<!--ROSTER_SLATE_DATE-->", escape(NOW.strftime("%A, %B %-d")))
     page_path.write_text(page, encoding="utf-8")
-    print(f"Rendered {len(teams)} teams and {len(players)} players into index.html")
+    print(f"Rendered {len(teams)} scheduled teams and {len(player_rows_source)} scheduled-team players into index.html")
