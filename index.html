@@ -72,6 +72,9 @@ footer{text-align:center;color:#62738a;font-size:11px;padding:20px}
 </div>
 <p class="muted" id="nbaUpdated">Waiting for the first automated data snapshot.</p>
 <div id="nbaGameList" class="muted">NBA schedule will appear here when the feed is available.</div>
+<h3>Defensive soft spots • last 10 days</h3>
+<p class="muted">Ranks are based on opponent team box-score totals, not position-based DvP.</p>
+<div id="nbaDefenseList" class="muted">Defensive averages will appear after the first successful refresh.</div>
 </section>
 
 <section class="grid">
@@ -219,34 +222,50 @@ function escapeHTML(s){
 (async function loadSmartPropNBA(){
  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
  const list=document.getElementById("nbaGameList");
+ const defenseList=document.getElementById("nbaDefenseList");
  try{
   const response=await fetch("./data/nba.json?ts="+Date.now(),{cache:"no-store"});
   if(!response.ok) throw new Error("Snapshot not published yet");
   const data=await response.json(), feeds=data.feeds||{};
   const good=Object.values(feeds).filter(x=>x&&x.ok).length;
-  const score=feeds.scoreboard||{}, teams=feeds.teams||{}, injuries=feeds.injuries||{};
+  const score=feeds.scoreboard||{}, teams=feeds.teams||{}, injuries=feeds.injuries||{}, defense=feeds.team_defense||{};
   set("nbaGames",score.ok?(score.count??"—"):"—");
   set("nbaTeams",teams.ok?(teams.count??"—"):"—");
   set("nbaInjuries",injuries.ok?(injuries.count??"—"):"—");
-  set("nbaHealth",good+"/3 feeds");
+  set("nbaHealth",good+"/4 feeds");
   set("nbaUpdated","Last refresh: "+(data.updated_at||"unknown")+" • Source: "+(data.source||"public feed"));
   if(list){
    list.replaceChildren();
    const events=score.events||[];
-   if(!events.length){list.textContent="No games listed in today's scoreboard feed.";return;}
-   events.forEach(event=>{
+   if(!events.length){list.textContent="No games listed in today's scoreboard feed.";}
+   else events.forEach(event=>{
     const row=document.createElement("p");
     const teamsText=(event.competitions||[]).flatMap(c=>(c.competitors||[]).map(t=>(t.team||"Team")+(t.score!==undefined?" "+t.score:""))).join(" vs ");
     row.textContent=(event.name||"NBA game")+" — "+(teamsText||"Score not available")+" • "+(event.status||"Status unavailable");
     list.appendChild(row);
    });
   }
+  if(defenseList){
+   defenseList.replaceChildren();
+   if(!defense.ok||!Array.isArray(defense.teams)||!defense.teams.length){
+    defenseList.textContent=defense.error||"No verified defensive box-score sample available yet.";
+   }else{
+    const sorted=[...defense.teams].sort((a,b)=>(b.points_allowed_l10??-1)-(a.points_allowed_l10??-1));
+    sorted.forEach(team=>{
+     const row=document.createElement("p");
+     row.textContent=team.team+" — PTS allowed "+(team.points_allowed_l10??"—")+" (rank "+(team.points_allowed_rank_l10??"—")+") • REB "+(team.rebounds_allowed_l10??"—")+" • AST "+(team.assists_allowed_l10??"—")+" • games: "+team.games_sampled;
+     defenseList.appendChild(row);
+    });
+   }
+  }
  }catch(error){
   set("nbaHealth","Unavailable");
   set("nbaUpdated",error.message+". The app will display data after the first successful scheduled or manual refresh.");
   if(list)list.textContent="No verified NBA snapshot available yet. No statistics are being guessed.";
+  if(defenseList)defenseList.textContent="No verified defensive sample available yet.";
  }
-})();
+}
+loadSmartPropNBA();
 </script>
 
 </body>
