@@ -68,6 +68,58 @@ for name, url in {
     except Exception as exc:
         snapshot["feeds"][name] = {"ok": False, "error": str(exc)}
 
+
+# Current team rosters. ESPN's public roster endpoint is unofficial; failures
+# are recorded per team so the dashboard can distinguish missing data.
+try:
+    roster_rows = []
+    roster_errors = []
+    teams_for_roster = snapshot.get("feeds", {}).get("teams", {}).get("teams", [])
+    for team in teams_for_roster:
+        team_id = str(team.get("id", ""))
+        if not team_id:
+            continue
+        try:
+            roster_data = fetch(f"{BASE}/teams/{team_id}/roster")
+            found = {}
+            def collect_athletes(node):
+                if isinstance(node, dict):
+                    athlete_id = node.get("id")
+                    athlete_name = node.get("fullName") or node.get("displayName")
+                    if athlete_id and athlete_name:
+                        pos = node.get("position")
+                        found[str(athlete_id)] = {
+                            "id": str(athlete_id),
+                            "name": athlete_name,
+                            "position": pos.get("abbreviation") if isinstance(pos, dict) else pos,
+                            "jersey": node.get("jersey"),
+                            "team_id": team_id,
+                            "team": team.get("displayName", "Unknown"),
+                            "team_abbreviation": team.get("abbreviation", ""),
+                        }
+                    for value in node.values():
+                        if isinstance(value, (dict, list)):
+                            collect_athletes(value)
+                elif isinstance(node, list):
+                    for value in node:
+                        if isinstance(value, (dict, list)):
+                            collect_athletes(value)
+            collect_athletes(roster_data.get("athletes", roster_data))
+            roster_rows.extend(found.values())
+            time.sleep(0.15)
+        except Exception as exc:
+            roster_errors.append({"team": team.get("displayName", team_id), "error": str(exc)})
+    snapshot["feeds"]["rosters"] = {
+        "ok": len(roster_rows) > 0,
+        "count": len(roster_rows),
+        "teams_loaded": len({p["team_id"] for p in roster_rows}),
+        "errors": roster_errors[:10],
+        "players": sorted(roster_rows, key=lambda p: (p["team"], p["name"])),
+        "note": "Current roster directory; not game-log or availability data."
+    }
+except Exception as exc:
+    snapshot["feeds"]["rosters"] = {"ok": False, "count": 0, "error": str(exc), "players": []}
+
 # Build team-level defensive soft spots from completed box scores over the
 # last 10 calendar days. These are team averages allowed, not position DvP.
 try:
@@ -86,12 +138,6 @@ try:
         summary = fetch(f"{BASE}/summary?event={event_id}")
         box = summary.get("boxscore", {})
         teams = box.get("teams", [])
-        if not snapshot.get("_diagnostic_sample_printed"):
-            print("ESPN_BOXSCORE_DIAGNOSTIC=" + json.dumps({
-                "players_first_group": (box.get("players") or [])[:1],
-                "teams_first_group": (box.get("teams") or [])[:1],
-            }, default=str)[:14000])
-            snapshot["_diagnostic_sample_printed"] = True
         # ESPN boxscore player groups expose stat labels alongside each player's
         # stat values. Keep only fields whose labels are explicitly present.
         for player_group in box.get("players", []):
