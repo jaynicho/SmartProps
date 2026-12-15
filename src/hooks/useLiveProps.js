@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 const BASE=import.meta.env.BASE_URL||"/";
+const SHOTCHART_API=(import.meta.env.VITE_SHOTCHART_API_URL||"").replace(/\\/$/,"");
 const urlFor=path=>BASE.replace(/\/$/,"")+"/"+path.replace(/^\//,"");
 async function getJson(path){const r=await fetch(urlFor(path)+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(path+" returned HTTP "+r.status);return r.json();}
 export function useLiveProps(){
@@ -8,6 +9,8 @@ export function useLiveProps(){
  useEffect(()=>{refresh();},[refresh]);
  const bdlProxy=import.meta.env.VITE_BDL_PROXY_URL||"/api/balldontlie";
  const getBdlStats=useCallback(async(playerName,season="2026")=>{const u=new URL(bdlProxy,window.location.origin);u.searchParams.set("player_name",playerName);u.searchParams.set("season",season);const r=await fetch(u,{headers:{Accept:"application/json"}});const body=await r.json();if(!r.ok)throw new Error(body.error||"BallDontLie request failed.");return body;},[bdlProxy]);
- const bdlStatus=import.meta.env.VITE_BDL_PROXY_URL?"Custom server proxy configured":"Vercel serverless proxy available; ESPN fallback on GitHub Pages";
- return {snapshot,odds,shotcharts,loading,error,refresh,bdlStatus,getBdlStats};
+ const getPlayerShotChart=useCallback(async(playerName,season=2027)=>{if(!SHOTCHART_API)throw new Error("On-demand shot charts are not connected yet. Finish the Cloudflare Worker setup.");const u=new URL(SHOTCHART_API+"/api/player-chart");u.searchParams.set("name",playerName);u.searchParams.set("season",String(season));const r=await fetch(u,{headers:{Accept:"application/json"}});const body=await r.json();if(!r.ok)throw new Error(body.error||"Player shot chart request failed.");return body;},[]);
+ const getTeamDefenseChart=useCallback(async(team,season=2027)=>{if(!SHOTCHART_API)throw new Error("On-demand shot charts are not connected yet. Finish the Cloudflare Worker setup.");const u=new URL(SHOTCHART_API+"/api/team-defense-chart");u.searchParams.set("team",team);u.searchParams.set("season",String(season));const r=await fetch(u,{headers:{Accept:"application/json"}});const body=await r.json();if(!r.ok)throw new Error(body.error||"Opponent defense chart request failed.");return body;},[]);
+ const bdlStatus=import.meta.env.VITE_BDL_PROXY_URL?"Custom server proxy configured":"ESPN fallback on GitHub Pages";
+ return {snapshot,odds,shotcharts,loading,error,refresh,bdlStatus,getBdlStats,getPlayerShotChart,getTeamDefenseChart,shotchartApiConfigured:Boolean(SHOTCHART_API)};
 }
