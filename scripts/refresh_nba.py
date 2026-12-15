@@ -163,6 +163,12 @@ def parse_season_gamelog(player, season):
             "points": ("pts", "points"),
             "rebounds": ("reb", "trb", "totalrebounds", "rebounds"),
             "assists": ("ast", "assists"),
+            "threes": ("3pm", "3ptm", "fg3m", "threepointersmade", "3p"),
+            "steals": ("stl", "steals"),
+            "blocks": ("blk", "blocks"),
+            "turnovers": ("to", "tov", "turnovers"),
+            "fouls": ("pf", "personalfouls", "fouls"),
+            "ft_attempted": ("fta", "freethrowsattempted"),
             "minutes": ("min", "mins", "minutes", "mp"),
         }
         values = {}
@@ -211,8 +217,22 @@ def parse_season_gamelog(player, season):
 
 
 def summarize_game_log(rows):
+    # Derived combo totals use only recorded box-score components.
+    for row in rows:
+        for combo, parts in {
+            "pts_ast": ("points", "assists"),
+            "pts_reb": ("points", "rebounds"),
+            "reb_ast": ("rebounds", "assists"),
+            "pts_reb_ast": ("points", "rebounds", "assists"),
+        }.items():
+            row[combo] = sum(row[key] for key in parts) if all(row.get(key) is not None for key in parts) else None
+        counted = [row.get(key, 0) for key in ("points", "rebounds", "assists", "steals", "blocks")]
+        row["double_double"] = sum(value >= 10 for value in counted) >= 2 if any(row.get(key) is not None for key in ("points", "rebounds", "assists", "steals", "blocks")) else None
+        row["triple_double"] = sum(value >= 10 for value in counted) >= 3 if any(row.get(key) is not None for key in ("points", "rebounds", "assists", "steals", "blocks")) else None
+    stats = ("points", "rebounds", "assists", "threes", "pts_ast", "pts_reb", "reb_ast", "pts_reb_ast",
+             "steals", "blocks", "turnovers", "fouls", "ft_attempted", "minutes")
     result = {"games_played": len(rows), "season_averages": {}}
-    for stat in ("points", "rebounds", "assists", "minutes"):
+    for stat in stats:
         vals = [row[stat] for row in rows if row.get(stat) is not None]
         result["season_averages"][stat] = round(sum(vals) / len(vals), 2) if vals else None
         for window in (5, 10, 15, 20):
@@ -220,6 +240,8 @@ def summarize_game_log(rows):
             sample_vals = [row[stat] for row in sample if row.get(stat) is not None]
             result[stat + "_l" + str(window)] = round(sum(sample_vals) / len(sample_vals), 2) if sample_vals else None
             result[stat + "_games_l" + str(window)] = len(sample_vals)
+    result["double_doubles"] = sum(row.get("double_double") is True for row in rows)
+    result["triple_doubles"] = sum(row.get("triple_double") is True for row in rows)
     return result
 
 
@@ -227,7 +249,7 @@ try:
     roster_players = snapshot.get("feeds", {}).get("rosters", {}).get("players", [])
     season_year = NOW.year + 1 if NOW.month >= 7 else NOW.year
     old_feed = PREVIOUS_SNAPSHOT.get("feeds", {}).get("season_gamelogs", {})
-    cache_fresh = old_feed.get("collector_version") == 2 and old_feed.get("season") == season_year and old_feed.get("refreshed_date") == NOW.strftime("%Y-%m-%d") and isinstance(old_feed.get("players"), list)
+    cache_fresh = old_feed.get("collector_version") == 3 and old_feed.get("season") == season_year and old_feed.get("refreshed_date") == NOW.strftime("%Y-%m-%d") and isinstance(old_feed.get("players"), list)
     cached = {str(x.get("player_id")): x for x in old_feed.get("players", []) if x.get("player_id") is not None} if cache_fresh else {}
     todo = [p for p in roster_players if str(p.get("id", "")) and str(p.get("id")) not in cached]
     fetched_count, errors = 0, []
@@ -259,13 +281,13 @@ try:
     season_rows = sorted(cached.values(), key=lambda x: (x.get("team") or "", x.get("player") or ""))
     snapshot["feeds"]["season_gamelogs"] = {
         "ok": bool(season_rows), "source": "ESPN public Web API v3 (unofficial; free)",
-        "season": season_year, "collector_version": 2,
+        "season": season_year, "collector_version": 3,
         "refreshed_date": old_feed.get("refreshed_date") if cache_fresh else NOW.strftime("%Y-%m-%d"),
         "players_count": len(season_rows),
         "players_with_games": sum(1 for x in season_rows if x.get("games_played", 0) > 0),
         "new_logs_fetched_this_run": fetched_count,
         "request_errors": len(errors), "errors": errors[:12],
-        "note": "Regular-season game logs with calculated L5/L10/L15/L20 and season averages. Missing values are not estimated.",
+        "note": "Regular-season game logs with box-score counting stats, derived combo totals, double-double/triple-double flags, L5/L10/L15/L20 and season averages. Fantasy scoring and split-period markets require separate source data. Missing values are not estimated.",
         "players": season_rows,
     }
 except Exception as exc:
