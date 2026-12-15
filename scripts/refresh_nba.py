@@ -152,16 +152,20 @@ try:
                         continue
                     values = {}
                     for label, raw in zip(labels, raw_stats):
-                        key = str(label).lower().replace(" ", "").replace("_", "")
+                        key = str(label).lower().replace(" ", "").replace("_", "").replace(".", "")
+                        aliases = {
+                            "pts": "points", "point": "points", "points": "points",
+                            "reb": "rebounds", "trb": "rebounds", "totalrebounds": "rebounds",
+                            "rebounds": "rebounds",
+                            "ast": "assists", "assist": "assists", "assists": "assists",
+                            "min": "minutes", "mins": "minutes", "minutes": "minutes",
+                        }
+                        stat_name = aliases.get(key)
                         try:
-                            if key in ("points", "rebounds", "totalrebounds", "assists", "minutes"):
-                                if key == "minutes":
-                                    # Minutes may be formatted as MM:SS.
-                                    value = float(str(raw).split(":")[0])
-                                else:
-                                    value = float(str(raw).replace(",", ""))
-                                normalized = "rebounds" if key == "totalrebounds" else key
-                                values[normalized] = value
+                            if stat_name:
+                                # ESPN commonly formats minutes as MM:SS.
+                                value = float(str(raw).split(":")[0]) if stat_name == "minutes" else float(str(raw).replace(",", ""))
+                                values[stat_name] = value
                         except (TypeError, ValueError):
                             continue
                     if any(k in values for k in ("points", "rebounds", "assists")):
@@ -181,7 +185,14 @@ try:
             team = entry.get("team", {})
             stats = {}
             for stat in entry.get("statistics", []):
-                key = stat.get("name")
+                raw_key = stat.get("name") or stat.get("abbreviation") or stat.get("displayName") or ""
+                key_token = str(raw_key).lower().replace(" ", "").replace("_", "").replace(".", "")
+                aliases = {
+                    "pts": "points", "point": "points", "points": "points",
+                    "reb": "rebounds", "trb": "rebounds", "totalrebounds": "rebounds", "rebounds": "rebounds",
+                    "ast": "assists", "assist": "assists", "assists": "assists",
+                }
+                key = aliases.get(key_token, key_token)
                 raw = stat.get("displayValue", stat.get("value"))
                 try:
                     stats[key] = float(str(raw).replace(",", ""))
