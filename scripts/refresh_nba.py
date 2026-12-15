@@ -44,7 +44,7 @@ snapshot = {
 
 # Today's schedule, league teams and current injury feed.
 for name, url in {
-    "scoreboard": f"{BASE}/scoreboard?dates={NOW.strftime('%Y%m%d')}",
+    "scoreboard": f"{BASE}/scoreboard?dates={LOCAL_NOW.strftime('%Y%m%d')}",
     "teams": f"{BASE}/teams?limit=100",
     "injuries": f"{BASE}/injuries",
 }.items():
