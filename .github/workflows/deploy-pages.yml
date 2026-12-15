@@ -3,10 +3,6 @@ name: Deploy SmartProp (Vite)
 on:
   push:
     branches: [main]
-  workflow_run:
-    workflows: ["Refresh free NBA data", "Refresh FanDuel odds"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -20,7 +16,6 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
