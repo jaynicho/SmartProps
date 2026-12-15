@@ -722,7 +722,7 @@ loadSmartPropNBA();
   say(teams.length+" TEAMS • "+players.length+" PLAYERS LOADED • UPDATED "+new Date(snapshot.updated_at||Date.now()).toLocaleString());
  }catch(error){
   say("ROSTER LOAD ERROR: "+error.message);
-  results.textContent="The roster feed could not load. Check the data refresh workflow and reload this page.";
+  if(!results.children.length)results.textContent="The roster feed could not load. Check the data refresh workflow and reload this page.";
  }
 })();
 </script>
