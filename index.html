@@ -72,6 +72,10 @@ footer{text-align:center;color:#62738a;font-size:11px;padding:20px}
 </div>
 <p class="muted" id="nbaUpdated">Waiting for the first automated data snapshot.</p>
 <div id="nbaGameList" class="muted">NBA schedule will appear here when the feed is available.</div>
+<h3>NBA teams</h3>
+<div id="nbaTeamList" class="muted">Team directory will appear when loaded.</div>
+<h3>Injury report</h3>
+<div id="nbaInjuryList" class="muted">Injury report will appear when loaded.</div>
 <h3>Defensive soft spots • last 10 days</h3>
 <p class="muted">Ranks are based on opponent team box-score totals, not position-based DvP.</p>
 <div id="nbaDefenseList" class="muted">Defensive averages will appear after the first successful refresh.</div>
@@ -227,6 +231,8 @@ function escapeHTML(s){
  const list=document.getElementById("nbaGameList");
  const defenseList=document.getElementById("nbaDefenseList");
  const playerList=document.getElementById("nbaPlayerList");
+ const teamList=document.getElementById("nbaTeamList");
+ const injuryList=document.getElementById("nbaInjuryList");
  try{
   const response=await fetch("./data/nba.json?ts="+Date.now(),{cache:"no-store"});
   if(!response.ok) throw new Error("Snapshot not published yet");
@@ -238,6 +244,27 @@ function escapeHTML(s){
   set("nbaInjuries",injuries.ok?(injuries.count??"—"):"—");
   set("nbaHealth",good+"/5 feeds");
   set("nbaUpdated","Last refresh: "+(data.updated_at||"unknown")+" • Source: "+(data.source||"public feed"));
+  if(teamList){
+   teamList.replaceChildren();
+   const teamsArray=teams.teams||[];
+   if(!teams.ok||!teamsArray.length) teamList.textContent=teams.error||"No team directory available.";
+   else teamsArray.slice().sort((a,b)=>(a.displayName||"").localeCompare(b.displayName||"")).forEach(team=>{
+    const row=document.createElement("span"); row.className="tag"; row.style.display="inline-block"; row.style.margin="4px 9px 4px 0"; row.textContent=(team.abbreviation||"")+(team.displayName?" — "+team.displayName:""); teamList.appendChild(row);
+   });
+  }
+  if(injuryList){
+   injuryList.replaceChildren();
+   const injuryItems=injuries.items||[];
+   if(!injuries.ok||!injuryItems.length) injuryList.textContent=injuries.error||"No injury entries in the public feed.";
+   else injuryItems.slice(0,40).forEach(item=>{
+    const row=document.createElement("p");
+    const athlete=item.athlete||item.player||{};
+    const team=item.team||{};
+    const detail=item.status||item.type||item.details||item.description||"Status not supplied";
+    row.textContent=(athlete.displayName||athlete.fullName||item.displayName||"Player unavailable")+" — "+(team.displayName||team.name||"Team unavailable")+" • "+(typeof detail==="object"?(detail.name||detail.description||"Status not supplied"):detail);
+    injuryList.appendChild(row);
+   });
+  }
   if(list){
    list.replaceChildren();
    const events=score.events||[];
