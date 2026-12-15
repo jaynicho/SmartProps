@@ -60,6 +60,20 @@ footer{text-align:center;color:#62738a;font-size:11px;padding:20px}
 </nav>
 
 <main>
+
+<section class="panel" id="nbaDataCenter">
+<h2>Live NBA data center</h2>
+<p class="muted">Free public feeds • refreshed automatically by GitHub Actions</p>
+<div class="grid">
+<div class="stat"><strong id="nbaGames">—</strong><small>Games today</small></div>
+<div class="stat"><strong id="nbaTeams">—</strong><small>Teams loaded</small></div>
+<div class="stat"><strong id="nbaInjuries">—</strong><small>Injury records</small></div>
+<div class="stat"><strong id="nbaHealth">Waiting</strong><small>Feed status</small></div>
+</div>
+<p class="muted" id="nbaUpdated">Waiting for the first automated data snapshot.</p>
+<div id="nbaGameList" class="muted">NBA schedule will appear here when the feed is available.</div>
+</section>
+
 <section class="grid">
 <div class="stat"><strong id="sportName">NBA</strong><small>Selected sport</small></div>
 <div class="stat"><strong>4</strong><small>Sports supported</small></div>
@@ -200,5 +214,40 @@ function escapeHTML(s){
  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 </script>
+
+<script>
+(async function loadSmartPropNBA(){
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ const list=document.getElementById("nbaGameList");
+ try{
+  const response=await fetch("./data/nba.json?ts="+Date.now(),{cache:"no-store"});
+  if(!response.ok) throw new Error("Snapshot not published yet");
+  const data=await response.json(), feeds=data.feeds||{};
+  const good=Object.values(feeds).filter(x=>x&&x.ok).length;
+  const score=feeds.scoreboard||{}, teams=feeds.teams||{}, injuries=feeds.injuries||{};
+  set("nbaGames",score.ok?(score.count??"—"):"—");
+  set("nbaTeams",teams.ok?(teams.count??"—"):"—");
+  set("nbaInjuries",injuries.ok?(injuries.count??"—"):"—");
+  set("nbaHealth",good+"/3 feeds");
+  set("nbaUpdated","Last refresh: "+(data.updated_at||"unknown")+" • Source: "+(data.source||"public feed"));
+  if(list){
+   list.replaceChildren();
+   const events=score.events||[];
+   if(!events.length){list.textContent="No games listed in today's scoreboard feed.";return;}
+   events.forEach(event=>{
+    const row=document.createElement("p");
+    const teamsText=(event.competitions||[]).flatMap(c=>(c.competitors||[]).map(t=>(t.team||"Team")+(t.score!==undefined?" "+t.score:""))).join(" vs ");
+    row.textContent=(event.name||"NBA game")+" — "+(teamsText||"Score not available")+" • "+(event.status||"Status unavailable");
+    list.appendChild(row);
+   });
+  }
+ }catch(error){
+  set("nbaHealth","Unavailable");
+  set("nbaUpdated",error.message+". The app will display data after the first successful scheduled or manual refresh.");
+  if(list)list.textContent="No verified NBA snapshot available yet. No statistics are being guessed.";
+ }
+})();
+</script>
+
 </body>
 </html>
