@@ -793,9 +793,15 @@ loadSmartPropNBA();
   const line=parseFloat(lineInput.value);
   if(Number.isFinite(line)&&line>=0){
    const played=(p.games||[]).filter(g=>Number.isFinite(Number(g[stat])));
-   const hits=played.filter(g=>Number(g[stat])>line).length;
+   const rate=rows=>{
+    const valid=(rows||[]).filter(g=>Number.isFinite(Number(g[stat])));
+    const over=valid.filter(g=>Number(g[stat])>line).length;
+    const push=valid.filter(g=>Number(g[stat])===line).length;
+    return valid.length?Math.round(over/valid.length*100)+'% ('+over+'/'+valid.length+')':'—';
+   };
    const pushes=played.filter(g=>Number(g[stat])===line).length;
-   hit.innerHTML='<strong>'+title+' over '+line+': '+(played.length?Math.round(hits/played.length*100):0)+'% hit rate</strong><br><small>'+hits+' overs / '+played.length+' games'+(pushes?', '+pushes+' pushes':'')+'. Historical frequency only, not a projection.</small>';
+   const splitRates=[5,10,15,20].map(n=>'L'+n+' '+rate((p.games||[]).slice(0,n))).join(' · ');
+   hit.innerHTML='<strong>'+title+' over '+line+' historical hit rates</strong><br><small>Season '+rate(played)+' · '+splitRates+(pushes?', '+pushes+' season pushes':'')+'. Historical frequency only, not a projection.</small>';
   }else{
    hit.textContent="Enter your actual FanDuel "+title+" line to calculate the season over hit rate.";
   }
