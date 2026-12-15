@@ -17,6 +17,16 @@ MARKET_ALIASES = {
     "player_points": "player_points_alternate",
     "player_rebounds": "player_rebounds_alternate",
     "player_assists": "player_assists_alternate",
+    "player_threes": "player_threes_alternate",
+    "player_steals": "player_steals_alternate",
+    "player_blocks": "player_blocks_alternate",
+    "player_turnovers": "player_turnovers_alternate",
+    "player_points_rebounds": "player_points_rebounds_alternate",
+    "player_points_assists": "player_points_assists_alternate",
+    "player_rebounds_assists": "player_rebounds_assists_alternate",
+    "player_points_rebounds_assists": "player_points_rebounds_assists_alternate",
+    "player_double_double": "player_double_double_alternate",
+    "player_triple_double": "player_triple_double_alternate",
 }
 OUT = Path("data/odds.json")
 
