@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import json
 import time
 import urllib.request
@@ -16,6 +17,7 @@ import urllib.request
 # Daily free-data snapshot consumed by the SmartProp NBA dashboard.
 BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 NOW = datetime.now(timezone.utc)
+LOCAL_NOW = NOW.astimezone(ZoneInfo("America/Toronto"))
 DATA_PATH = Path("data/nba.json")
 try:
     PREVIOUS_SNAPSHOT = json.loads(DATA_PATH.read_text(encoding="utf-8"))
