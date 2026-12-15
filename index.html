@@ -105,6 +105,22 @@ footer{color:#63758f}
 .ai-output{margin-top:12px;padding:13px;background:#091827;border:1px solid #2b4359;border-radius:11px;color:#c0d0e2;font-size:12px;line-height:1.65;white-space:pre-line}
 @media(max-width:480px){.roster-tools{grid-template-columns:1fr}.zone-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* NBA research-suite navigation */
+.research-suite{margin:14px 0 18px}
+.suite-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.suite-head small{color:#8fa4bf;font-size:10px}
+.suite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.suite-link{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#edf5ff;background:linear-gradient(145deg,#152942,#0d192a);border:1px solid #2c425e;border-radius:12px;padding:12px;min-height:82px}
+.suite-link b{font-size:12px}.suite-link small{font-size:10px;color:#94a9c2;line-height:1.35}
+.suite-link em{font-style:normal;font-size:9px;color:#6ee9b9;letter-spacing:.8px;text-transform:uppercase;font-weight:900}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.feature-row{background:#0c1929;border:1px solid #263b55;border-radius:11px;padding:12px}
+.feature-row b{font-size:12px;display:block;margin-bottom:5px}
+.feature-row small{font-size:10px;color:#91a5be;line-height:1.45;display:block}
+.status-live{color:#6de9b9}.status-build{color:#f0c66e}
+@media(min-width:700px){.suite-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -136,6 +152,78 @@ footer{color:#63758f}
  <a class="menu-card" href="#nbaDataCenter"><span class="menu-icon">◉</span><b>Live Data Center</b><small>Check schedule, teams, injuries and feed health.</small></a>
 </div>
 
+
+
+<section class="panel research-suite" id="nbaSuite">
+ <div class="suite-head"><div><h2>THE COURT • NBA RESEARCH</h2><small>One workspace for the full slate, player props and matchup research.</small></div><span class="tag">NBA DESK</span></div>
+ <div class="suite-grid">
+  <a class="suite-link" href="#nbaDataCenter"><b>◉ The Court / Slate</b><small>Today's games, teams and live data status.</small><em>Open slate</em></a>
+  <a class="suite-link" href="#propBoard"><b>▤ Odds Board</b><small>Build a board with your actual FanDuel lines and prices.</small><em>Working</em></a>
+  <a class="suite-link" href="#propBoard"><b>▦ Boards</b><small>Review and organize researched player props.</small><em>Working</em></a>
+  <a class="suite-link" href="#courtMap"><b>▧ Heatmap</b><small>Court zones and defensive research guide; verified shot-zone feed pending.</small><em>Zone guide</em></a>
+  <a class="suite-link" href="#firstBasket"><b>① First Basket</b><small>First-score research workspace. No player rates published yet.</small><em>In build</em></a>
+  <a class="suite-link" href="#cheatsheets"><b>▤ Cheatsheets</b><small>Quick team, player and matchup reference.</small><em>In build</em></a>
+  <a class="suite-link" href="#scoreModels"><b>✦ SlipSurge Score</b><small>Transparent prop grading; no fabricated score or probability.</small><em>Model pending</em></a>
+  <a class="suite-link" href="#scoreModels"><b>↗ Slate Edge</b><small>Compare a projection with the sportsbook price when data is available.</small><em>Model pending</em></a>
+  <a class="suite-link" href="#marketDesk"><b>◫ Markets</b><small>Points, rebounds and assists as separate markets.</small><em>Working</em></a>
+  <a class="suite-link" href="#oddsLadders"><b>⌁ Odds / Ladders</b><small>Record alternate lines and prices without guessing odds.</small><em>In build</em></a>
+  <a class="suite-link" href="#marketDesk"><b>◌ Market Story</b><small>Organize matchup notes, role and line context.</small><em>Guided</em></a>
+  <a class="suite-link" href="#publicMarkets"><b>◎ The Public</b><small>Public pick and ticket percentages need a verified source.</small><em>Feed pending</em></a>
+  <a class="suite-link" href="#publicMarkets"><b>▥ Game Markets</b><small>Game spread, total and moneyline research.</small><em>Feed pending</em></a>
+  <a class="suite-link" href="#researchDesk"><b>⌕ Matchups</b><small>Weakness first, player advantage second, bet decision last.</small><em>Working</em></a>
+  <a class="suite-link" href="#positionDefense"><b>⊞ Defense × Position</b><small>Position-aware PTS / REB / AST allowance.</small><em>Data upgrade needed</em></a>
+  <a class="suite-link" href="#aiHelper"><b>✧ Matchup Lab</b><small>Guided research checklist and player investigation.</small><em>Guided beta</em></a>
+  <a class="suite-link" href="#availability"><b>✓ Availability</b><small>Current roster and injury feed, with confirmation caveats.</small><em>Working feed</em></a>
+ </div>
+</section>
+<section class="panel" id="firstBasket">
+ <h2>First Basket Research</h2>
+ <p class="muted">Workspace reserved for first-basket rates, tip-win rates, first-shot share and opponent opening-possession defense. SmartProp will not rank players until those inputs are sourced and verified.</p>
+ <div class="tag">PLAYER RATE DATA NOT CONNECTED</div>
+</section>
+<section class="panel" id="cheatsheets">
+ <h2>NBA Cheatsheets</h2>
+ <p class="muted">Quick-reference pages for teams, rosters, recent player form, defensive soft spots and availability.</p>
+ <div class="row"><a class="btn" href="#rosterCenter">Team / Player Directory</a><a class="btn" href="#nbaDataCenter">Team Defense & Form</a><a class="btn" href="#availability">Injury Report</a></div>
+</section>
+<section class="panel" id="scoreModels">
+ <h2>SlipSurge Score • Slate Edge</h2>
+ <p class="muted">The scoring engine will combine matchup weakness, role and minutes, recent hit rates, opportunity, line value, price and availability. It will show each factor separately so you can audit the grade.</p>
+ <div class="feature-grid">
+  <div class="feature-row"><b>Matchup grade</b><small>Opponent allowance and positional matchup — position-specific feed required.</small></div>
+  <div class="feature-row"><b>Player form</b><small>Recent game logs and hit rates — current L5/L10 feed available where sample size permits.</small></div>
+  <div class="feature-row"><b>Price edge</b><small>Requires your exact FanDuel line and odds plus a validated projection.</small></div>
+ </div>
+ <p class="note">No numeric score or edge percentage is shown until the model has all required inputs. A made-up score would be misleading.</p>
+</section>
+<section class="panel" id="marketDesk">
+ <h2>Market Story • Player Prop Markets</h2>
+ <p class="muted">NBA player markets are kept separate: points, rebounds and assists. The board uses the line and odds you enter; it does not auto-fetch FanDuel prices.</p>
+ <div class="row"><a class="btn primary" href="#researchDesk">Research a player</a><a class="btn" href="#propBoard">Open odds board</a></div>
+</section>
+<section class="panel" id="oddsLadders">
+ <h2>Odds Ladders</h2>
+ <p class="muted">Enter real alternate lines and prices from FanDuel. This stores a simple ladder in this page session; no missing rung or price is invented.</p>
+ <div class="row"><div><label for="ladderPlayer">Player</label><input id="ladderPlayer" placeholder="Player name"></div><div><label for="ladderMarket">Market</label><select id="ladderMarket"><option>Points</option><option>Rebounds</option><option>Assists</option></select></div></div>
+ <div class="row"><div><label for="ladderLine">Alternate line</label><input id="ladderLine" placeholder="e.g. 20+"></div><div><label for="ladderOdds">FanDuel odds</label><input id="ladderOdds" placeholder="e.g. +135"></div></div>
+ <button class="btn primary" onclick="addLadderRung()">Add rung</button>
+ <div id="ladderRows" class="muted" style="margin-top:10px">No ladder rungs entered yet.</div>
+</section>
+<section class="panel" id="publicMarkets">
+ <h2>The Public • Game Markets</h2>
+ <p class="muted">Public betting splits, moneyline, spread and game-total prices are not currently connected to a verified free feed. This section will stay blank rather than display estimated ticket percentages or stale lines.</p>
+ <div class="tag">MARKET FEED NOT CONNECTED</div>
+</section>
+<section class="panel" id="positionDefense">
+ <h2>Defense × Position</h2>
+ <p class="muted">The current free snapshot has team box-score allowance, not true position-specific DvP. The next data upgrade is opponent PTS / REB / AST allowed by PG, SG, SF, PF and C, with sample counts and league ranks.</p>
+ <a class="btn" href="#nbaDataCenter">View current defensive data</a>
+</section>
+<section class="panel" id="availability">
+ <h2>Availability • Injury Desk</h2>
+ <p class="muted">Use the current roster and injury feed as a starting point. Roster membership is not proof a player is active; questionable and game-time decisions must be confirmed before any prop is considered.</p>
+ <a class="btn" href="#nbaDataCenter">Open injury report</a>
+</section>
 
 <section class="panel" id="rosterCenter">
  <h2>NBA team & player directory</h2>
@@ -302,6 +390,23 @@ function sport(name,button){
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
  document.getElementById("diagramTitle").textContent=name+" defensive weakness map";
+}
+let ladderRungs=[];
+function addLadderRung(){
+ const player=document.getElementById("ladderPlayer").value.trim();
+ const market=document.getElementById("ladderMarket").value;
+ const line=document.getElementById("ladderLine").value.trim();
+ const odds=document.getElementById("ladderOdds").value.trim();
+ if(!player||!line||!odds){alert("Enter player, alternate line and the actual FanDuel price.");return;}
+ ladderRungs.push({player,market,line,odds});
+ const target=document.getElementById("ladderRows");target.replaceChildren();
+ ladderRungs.forEach((r,i)=>{const row=document.createElement("div");row.className="item";const info=document.createElement("span");info.textContent=r.player+" • "+r.market+" • "+r.line+" • "+r.odds;const del=document.createElement("button");del.textContent="Remove";del.onclick=()=>{ladderRungs.splice(i,1);addLadderRungRender();};row.append(info,del);target.appendChild(row);});
+ document.getElementById("ladderLine").value="";document.getElementById("ladderOdds").value="";
+}
+function addLadderRungRender(){
+ const target=document.getElementById("ladderRows");target.replaceChildren();
+ if(!ladderRungs.length){target.textContent="No ladder rungs entered yet.";return;}
+ ladderRungs.forEach((r,i)=>{const row=document.createElement("div");row.className="item";const info=document.createElement("span");info.textContent=r.player+" • "+r.market+" • "+r.line+" • "+r.odds;const del=document.createElement("button");del.textContent="Remove";del.onclick=()=>{ladderRungs.splice(i,1);addLadderRungRender();};row.append(info,del);target.appendChild(row);});
 }
 function addProp(){
  const player=document.getElementById("player").value.trim();
