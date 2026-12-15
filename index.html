@@ -86,8 +86,8 @@ footer{color:#63758f}
 /* Interactive research modules */
 .roster-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .roster-list{max-height:310px;overflow:auto;border:1px solid #293d56;border-radius:12px;padding:4px 12px;background:#0a1524}
-.roster-player{display:flex;justify-content:space-between;gap:8px;padding:10px 2px;border-bottom:1px solid #22334a;font-size:12px}
-.roster-player:last-child{border:0}.roster-player small{color:#8fa4bf}
+.roster-player{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:10px 2px;border-bottom:1px solid #22334a;font-size:12px}
+.roster-player:last-child{border:0}.roster-player small{color:#8fa4bf}.roster-player .roster-player-stats{grid-column:1/-1;color:#b9c9d9;font-size:11px}
 .court-wrap{background:linear-gradient(145deg,#0a1725,#10283a);border:1px solid #31506a;border-radius:17px;padding:12px;overflow:hidden}
 .court-svg{display:block;width:100%;height:auto;max-height:360px}
 .court-svg .floor{fill:#b97d48;stroke:#f4d1a0;stroke-width:4}
