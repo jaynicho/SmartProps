@@ -306,7 +306,7 @@ try:
         for event in data.get("events", []):
             status = event.get("status", {}).get("type", {})
             if status.get("completed") and event.get("id"):
-                games.append({"id": event["id"], "date": event.get("date")})
+                games.append({"id": event["id"], "date": event.get("date"), "competitors": event.get("competitions", [{}])[0].get("competitors", [])})
     unique_games = {game["id"]: game for game in games}
     allowed = defaultdict(list)
     player_games = defaultdict(list)
@@ -377,6 +377,13 @@ try:
             parsed.append((str(team.get("id", "")), team.get("displayName", "Unknown"), stats))
         if len(parsed) != 2:
             continue
+        # ESPN team boxscore statistics may omit points; the completed scoreboard
+        # carries the official final score, which is the opponent's points allowed.
+        score_by_team = {
+            str(c.get("id") or c.get("team", {}).get("id", "")): c.get("score")
+            for c in game.get("competitors", [])
+            if (c.get("id") or c.get("team", {}).get("id")) and c.get("score") is not None
+        }
         for idx, (team_id, team_name, _) in enumerate(parsed):
             opponent_id, opponent_name, opponent_stats = parsed[1 - idx]
             # The opponent's box-score totals are what this defense allowed.
@@ -384,6 +391,13 @@ try:
             for key in ("points", "rebounds", "assists"):
                 if key in opponent_stats:
                     values[key] = opponent_stats[key]
+            if "points" not in values:
+                try:
+                    scoreboard_points = score_by_team.get(opponent_id)
+                    if scoreboard_points is not None:
+                        values["points"] = float(str(scoreboard_points).replace(",", ""))
+                except (TypeError, ValueError):
+                    pass
             if values:
                 allowed[team_id].append({
                     "team": team_name, "opponent": opponent_name,
