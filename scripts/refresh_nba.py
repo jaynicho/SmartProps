@@ -148,8 +148,15 @@ def parse_season_gamelog(player, season):
         event_id = str(event_row.get("eventId") or event_row.get("id") or "")
         if not event_id or event_id in seen:
             return
+        stats_values = event_row.get("stats") or []
         labels = event_row.get("labels") or event_row.get("names") or default_labels
-        raw = {str(k).strip().lower().replace(" ", "").replace("_", ""): v for k, v in zip(labels, event_row.get("stats") or [])}
+        # Some ESPN flat gamelog responses include DATE/OPP/RESULT in the
+        # header even though those fields are stored in event metadata, not stats.
+        if len(labels) - len(stats_values) == 3 and [str(x).strip().lower() for x in labels[:3]] == ["date", "opp", "result"]:
+            labels = labels[3:]
+        if len(labels) > len(stats_values):
+            labels = labels[-len(stats_values):] if stats_values else []
+        raw = {str(k).strip().lower().replace(" ", "").replace("_", ""): v for k, v in zip(labels, stats_values)}
         aliases = {
             "points": ("pts", "points"),
             "rebounds": ("reb", "trb", "totalrebounds", "rebounds"),
