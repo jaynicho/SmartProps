@@ -54,7 +54,7 @@ export default function App(){
   const zoneByKey=Object.fromEntries(zones.map(z=>[String(z.zone).toLowerCase(),z]));
   const zoneNames=[["restricted_area","Restricted area"],["paint","Paint"],["midrange","Midrange"],["corner_3","Corner 3"],["above_break_3","Above-the-break 3"],["free_throw","Free throw"]];
   const courtZones=zoneNames.filter(([key])=>key!=="free_throw"&&zoneByKey[key]);
-  const deltaFor=z=>{const p=Number(z?.points_per_shot),e=Number(z?.expected_points_per_shot);return Number.isFinite(p)&&Number.isFinite(e)?p-e:null;};
+  const deltaFor=z=>{if(z?.points_per_shot===null||z?.points_per_shot===undefined||z?.expected_points_per_shot===null||z?.expected_points_per_shot===undefined||z?.points_per_shot===""||z?.expected_points_per_shot==="")return null;const p=Number(z.points_per_shot),e=Number(z.expected_points_per_shot);return Number.isFinite(p)&&Number.isFinite(e)?p-e:null;};
   const ranked=courtZones.map(([key])=>({key,pct:Number(zoneByKey[key]?.pct)})).filter(z=>Number.isFinite(z.pct)).sort((a,b)=>b.pct-a.pct);
   const rankByKey=Object.fromEntries(ranked.map((z,i)=>[z.key,i]));
   const isDefense=/defensive shot map|shots allowed/i.test(titleText);
@@ -134,7 +134,7 @@ export default function App(){
   const keys=[["restricted_area","Restricted area"],["paint","Paint"],["midrange","Midrange"],["corner_3","Corner 3"],["above_break_3","Above-the-break 3"]];
   const pMap=Object.fromEntries((playerChart?.zones||[]).map(z=>[String(z.zone).toLowerCase(),z]));
   const dMap=Object.fromEntries((defenseChart?.zones||[]).map(z=>[String(z.zone).toLowerCase(),z]));
-  const metric=z=>{const p=Number(z?.points_per_shot),e=Number(z?.expected_points_per_shot);return Number.isFinite(p)&&Number.isFinite(e)?p-e:null;};
+  const metric=z=>{if(z?.points_per_shot===null||z?.points_per_shot===undefined||z?.expected_points_per_shot===null||z?.expected_points_per_shot===undefined||z?.points_per_shot===""||z?.expected_points_per_shot==="")return null;const p=Number(z.points_per_shot),e=Number(z.expected_points_per_shot);return Number.isFinite(p)&&Number.isFinite(e)?p-e:null;};
   const rows=keys.map(([key,name])=>({key,name,p:pMap[key],d:dMap[key],pd:metric(pMap[key]),dd:metric(dMap[key])})).filter(x=>x.p&&x.d&&x.pd!==null&&x.dd!==null&&(Number(x.p.attempts)||0)>=5&&(Number(x.d.attempts)||0)>=10);
   if(!rows.length)return <section className="pm-panel matchup-read"><div className="pm-panel-head"><div><span className="eyebrow">MATCHUP ADVANTAGE</span><h3>Where the player can win — and where the defence has the edge</h3></div></div><div className="pm-data-empty compact"><b>Not enough comparable zone data yet</b><p>Both shot charts need expected points per shot and a usable attempt sample before SmartProps labels an advantage or disadvantage.</p></div></section>;
   const edges=rows.map(x=>({...x,score:x.pd+x.dd})).sort((a,b)=>b.score-a.score);
