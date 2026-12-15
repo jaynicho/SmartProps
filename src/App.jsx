@@ -78,8 +78,8 @@ export default function App(){
     <rect x="2" y="2" width="496" height="466" rx="4" fill="#172536" stroke="#8292a6" strokeWidth="2.2"/>
     <path d="M190 468V350H310V468M190 350A60 60 0 0 0 310 350M60 468A190 190 0 0 1 440 468M60 468V425M440 468V425" fill="none" stroke="#9aabbd" strokeWidth="2"/>
     <path d="M220 448H280" stroke="#e7edf4" strokeWidth="5"/><circle cx="250" cy="442" r="8" fill="none" stroke="#e7edf4" strokeWidth="2"/>
-    <path d="M205 468V390Q250 370 295 390V468Z" fill={zoneState("restricted_area").fill} fillOpacity=".92" stroke="#d6e0e9" strokeOpacity=".5"/>
     <path d="M190 350H310V468H190Z" fill={zoneState("paint").fill} fillOpacity=".83" stroke="#d6e0e9" strokeOpacity=".5"/>
+    <path d="M205 468V390Q250 370 295 390V468Z" fill={zoneState("restricted_area").fill} fillOpacity=".96" stroke="#d6e0e9" strokeOpacity=".5"/>
     <path d="M60 425Q90 300 250 265Q410 300 440 425L310 350H190L60 425Z" fill={zoneState("midrange").fill} fillOpacity=".86" stroke="#d6e0e9" strokeOpacity=".5"/>
     <path d="M2 425H60V468H2Z M440 425H498V468H440Z" fill={zoneState("corner_3").fill} fillOpacity=".95" stroke="#d6e0e9" strokeOpacity=".5"/>
     <path d="M60 425Q90 300 250 265Q410 300 440 425L440 2H60Z" fill={zoneState("above_break_3").fill} fillOpacity=".88" stroke="#d6e0e9" strokeOpacity=".5"/>
