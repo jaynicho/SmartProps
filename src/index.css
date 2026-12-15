@@ -109,3 +109,22 @@
 .zone-detail-metrics .zone-positive{color:#66e3b5}.zone-detail-metrics .zone-negative{color:#f08f83}
 .court-data-note{margin-top:10px;padding:9px 10px;border-left:2px solid #4c987e;background:#0c1925;color:#8295aa;font-size:8px;line-height:1.6}
 @media(max-width:760px){.court-card-pro{padding:10px}.court-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.court-kpis b{font-size:15px}.zone-detail-grid{grid-template-columns:1fr}.zone-detail-head{align-items:flex-start;flex-direction:column;gap:4px}.court-legend small{margin-left:0}}
+
+
+/* True zone heat-map court: no individual shot dots */
+.heatmap-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 8px;padding:10px 12px;border:1px solid #293b50;border-radius:5px;background:#0a1521}
+.heatmap-heading b{font:800 10px "DM Mono",monospace;letter-spacing:.1em;color:#e5edf5}
+.heatmap-heading span{font:8px "DM Mono",monospace;color:#9aacc0;text-align:right}
+.heat-court{display:block;width:100%;max-width:590px;height:auto;margin:0 auto;border-radius:5px;overflow:hidden}
+.heat-zone-labels{font:800 10px "DM Mono",monospace;letter-spacing:.07em;text-anchor:middle;fill:#fff;text-shadow:0 1px 3px #07111b;pointer-events:none}
+.heat-zone-badges{font:800 8px "DM Mono",monospace;letter-spacing:.12em;text-anchor:middle;fill:#fff;text-shadow:0 1px 3px #07111b;pointer-events:none}
+.court-legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px 0;color:#aebdcd;font:8px "DM Mono",monospace}
+.court-legend span{display:inline-flex;align-items:center;gap:6px}
+.zone-legend-hot,.zone-legend-mid,.zone-legend-cold{display:inline-block;width:11px;height:11px;border-radius:2px}
+.zone-legend-hot{background:#a83f43}.zone-legend-mid{background:#9b7838}.zone-legend-cold{background:#167452}
+.zone-status-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;color:#8497ac;font:8px "DM Mono",monospace}
+.zone-status{display:inline-flex;padding:3px 6px;border-radius:3px;font:800 7px "DM Mono",monospace;letter-spacing:.08em}
+.zone-status.danger{background:#512528;color:#ffaaa2;border:1px solid #91484a}
+.zone-status.strong{background:#123d30;color:#8ce6c3;border:1px solid #286e55}
+.zone-status.watch{background:#49391d;color:#f0ce82;border:1px solid #82652f}
+@media(max-width:600px){.heatmap-heading{align-items:flex-start;flex-direction:column}.heatmap-heading span{text-align:left}.heat-zone-labels{font-size:11px}.heat-zone-badges{font-size:9px}}
