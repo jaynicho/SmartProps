@@ -68,7 +68,8 @@ def main():
     spent = 0
     successes = 0
 
-    for team in [x.strip().upper() for x in args.teams.split(",") if x.strip()]:
+    team_aliases = {"SA": "SAS", "GS": "GSW", "NO": "NOP", "NY": "NYK", "UTAH": "UTA", "WSH": "WAS"}
+    for team in [team_aliases.get(x.strip().upper(), x.strip().upper()) for x in args.teams.split(",") if x.strip()]:
         if spent + 10 > args.max_credits:
             print(f"Credit cap reached before team {team}; stopping.")
             break

@@ -6,12 +6,12 @@ on:
       players:
         description: "Comma-separated player names (each new player chart costs 11 credits)"
         required: false
-        default: ""
+        default: "Donovan Mitchell"
         type: string
       teams:
-        description: "Comma-separated team abbreviations for opponent defence charts (10 credits each)"
+        description: "DunkAPI abbreviations for opponent defence charts (10 credits each; Spurs = SAS)"
         required: false
-        default: ""
+        default: "SAS"
         type: string
       max_credits:
         description: "Maximum credits this run (1–100; default 100)"
