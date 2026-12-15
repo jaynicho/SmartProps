@@ -21,6 +21,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Verify PropLine API key is configured
+        env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: |
+          if [ -z "$PROPLINE_API_KEY" ]; then
+            echo "::error::Add PROPLINE_API_KEY in GitHub Actions secrets before running this workflow."
+            exit 1
+          fi
       - name: Collect NBA player props from PropLine
         env:
           PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
