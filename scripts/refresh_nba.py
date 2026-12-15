@@ -6,6 +6,7 @@ feed failures explicitly and never fills missing statistics with estimates.
 """
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from html import escape
 from pathlib import Path
 import json
 import time
@@ -274,3 +275,68 @@ except Exception as exc:
 Path("data").mkdir(exist_ok=True)
 Path("data/nba.json").write_text(json.dumps(snapshot, indent=2), encoding="utf-8")
 print("Wrote data/nba.json")
+
+# Render the directory into index.html during the data refresh. This gives
+# GitHub Pages a visible roster immediately, even if browser fetch/JS fails.
+page_path = Path("index.html")
+if page_path.exists():
+    page = page_path.read_text(encoding="utf-8")
+    roster = snapshot.get("feeds", {}).get("rosters", {})
+    logs = snapshot.get("feeds", {}).get("player_logs", {})
+    players = roster.get("players", []) if isinstance(roster.get("players"), list) else []
+    log_by_id = {
+        str(row.get("player_id")): row
+        for row in (logs.get("players", []) if isinstance(logs.get("players"), list) else [])
+    }
+    team_map = {}
+    for player in players:
+        team_id = str(player.get("team_id", ""))
+        if team_id:
+            team_map[team_id] = {
+                "id": team_id,
+                "name": player.get("team", "Unknown team"),
+                "abbr": player.get("team_abbreviation", ""),
+            }
+    teams = sorted(team_map.values(), key=lambda row: row["name"])
+    team_cards = []
+    team_options = []
+    for team in teams:
+        tid = escape(team["id"], quote=True)
+        abbr = escape(team["abbr"], quote=True)
+        team_cards.append(
+            f'<button type="button" class="roster-team-card" data-roster-team="{tid}">'
+            f'<img loading="lazy" alt="" src="https://a.espncdn.com/i/teamlogos/nba/500/{abbr.lower()}.png">'
+            f'<span>{abbr}</span></button>'
+        )
+        team_options.append(f'<option value="{tid}">{escape(team["name"])}</option>')
+    player_rows = []
+    for player in sorted(players, key=lambda row: (row.get("team", ""), row.get("name", ""))):
+        pid = escape(str(player.get("team_id", "")), quote=True)
+        name = escape(str(player.get("name", "Unknown player")))
+        team_name = escape(str(player.get("team", "Unknown team")))
+        abbr = escape(str(player.get("team_abbreviation", "")))
+        position = escape(str(player.get("position") or ""))
+        jersey = escape(str(player.get("jersey") or ""))
+        searchable = escape((str(player.get("name", "")) + " " + str(player.get("team", ""))).lower(), quote=True)
+        detail = " • ".join(value for value in (abbr, position, f"#{jersey}" if jersey else "") if value)
+        recent = log_by_id.get(str(player.get("id")))
+        if recent:
+            games = int(recent.get("games_l5") or 0)
+            sample_label = f"{games}-game avg" if games else "Recent sample"
+            stat_line = (
+                f'{sample_label}: PTS {recent.get("points_l5", "—")} · '
+                f'REB {recent.get("rebounds_l5", "—")} · AST {recent.get("assists_l5", "—")} · '
+                f'MIN {recent.get("minutes_l5", "—")}'
+            )
+        else:
+            stat_line = "Recent box-score sample unavailable"
+        player_rows.append(
+            f'<div class="roster-player" data-roster-player data-team="{pid}" data-search="{searchable}">'
+            f'<span>{name}</span><small>{detail}</small>'
+            f'<small class="roster-player-stats">{escape(stat_line)}</small></div>'
+        )
+    page = page.replace("<!--ROSTER_TEAM_GRID-->", "".join(team_cards) or '<span class="muted">No team records in latest feed.</span>')
+    page = page.replace("<!--ROSTER_TEAM_OPTIONS-->", "".join(team_options))
+    page = page.replace("<!--ROSTER_RESULTS-->", "".join(player_rows) or '<p class="muted">No roster records in latest feed.</p>')
+    page_path.write_text(page, encoding="utf-8")
+    print(f"Rendered {len(teams)} teams and {len(players)} players into index.html")
