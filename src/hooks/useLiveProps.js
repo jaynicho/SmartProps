@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 const BASE=import.meta.env.BASE_URL||"/";
-const SHOTCHART_API=(import.meta.env.VITE_SHOTCHART_API_URL||"").replace(/\\/$/,"");
+const SHOTCHART_API=(import.meta.env.VITE_SHOTCHART_API_URL||"").replace(/\/$/,"");
 const urlFor=path=>BASE.replace(/\/$/,"")+"/"+path.replace(/^\//,"");
 async function getJson(path){const r=await fetch(urlFor(path)+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(path+" returned HTTP "+r.status);return r.json();}
 export function useLiveProps(){
