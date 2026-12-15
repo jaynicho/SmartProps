@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartProps | Player Prop Research</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d16;color:#eef2fa;font-family:Arial,sans-serif}
+header{padding:20px;background:#101827;border-bottom:1px solid #263247}
+h1{margin:0;font-size:25px;letter-spacing:1px}
+h1 span{color:#36d69a}
+.sub{color:#8290a6;font-size:12px;margin-top:6px}
+nav{display:flex;gap:8px;padding:14px;overflow:auto;background:#0d1421}
+button,select,input{font:inherit}
+nav button,.btn{border:1px solid #29384d;background:#152033;color:#dce6f5;padding:11px 15px;border-radius:9px;white-space:nowrap}
+button.active,.primary{background:#087d60;border-color:#16b98b;color:white}
+main{padding:14px;max-width:1100px;margin:auto}
+.panel{background:#111b2b;border:1px solid #26364c;border-radius:13px;padding:15px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 13px}
+h3{font-size:14px;margin:0 0 10px;color:#aab8cb}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#18263a;border-radius:10px;padding:13px}
+.stat strong{display:block;font-size:23px;color:#42dca7}
+.stat small{color:#93a3b9}
+label{display:block;color:#aab8cb;font-size:12px;margin:10px 0 5px}
+input,select{width:100%;padding:12px;background:#0b1320;color:white;border:1px solid #34445c;border-radius:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #28364a}
+th{color:#8fa1b8}
+.tag{color:#42dca7;font-weight:bold}
+.muted{color:#8fa1b8;font-size:12px}
+.court{background:#b87943;border:4px solid #f0c28b;border-radius:8px;padding:12px;position:relative}
+.court-inner{height:245px;border:2px solid #f8d5a9;position:relative;background:#c58c55;overflow:hidden}
+.half{position:absolute;top:0;bottom:0;left:50%;border-left:2px solid #f8d5a9}
+.circle{position:absolute;width:90px;height:90px;border:2px solid #f8d5a9;border-radius:50%;left:calc(50% - 45px);top:calc(50% - 45px)}
+.zone{position:absolute;background:#d84b4b99;border:1px solid #fff8;padding:7px;font-size:10px;color:white}
+.z1{top:0;left:0}.z2{top:0;right:0}.z3{bottom:0;left:0}.z4{bottom:0;right:0}.z5{top:40%;left:40%;background:#e5b942bb}
+.note{font-size:11px;color:#aab8cb;margin-top:10px}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #28364a}
+.item button{padding:8px 10px}
+footer{text-align:center;color:#62738a;font-size:11px;padding:20px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>SMART<span>PROPS</span></h1>
+<div class="sub">PLAYER PROP RESEARCH • WEAKNESS FIRST</div>
+</header>
+
+<nav id="sports">
+<button class="active" onclick="sport('NBA',this)">NBA</button>
+<button onclick="sport('NFL',this)">NFL</button>
+<button onclick="sport('NHL',this)">NHL</button>
+<button onclick="sport('MLB',this)">MLB</button>
+</nav>
+
+<main>
+<section class="grid">
+<div class="stat"><strong id="sportName">NBA</strong><small>Selected sport</small></div>
+<div class="stat"><strong>4</strong><small>Sports supported</small></div>
+<div class="stat"><strong>Daily</strong><small>Research refresh goal</small></div>
+<div class="stat"><strong>Over</strong><small>Default prop direction</small></div>
+</section>
+
+<section class="panel">
+<h2>Research desk</h2>
+<p class="muted">Our process: identify defensive weakness → find the player who benefits → verify the stats → compare the betting line.</p>
+<div class="row">
+<div><label>Team / matchup</label><input id="matchup" placeholder="Example: Lakers vs Celtics"></div>
+<div><label>Player to investigate</label><input id="player" placeholder="Player name"></div>
+</div>
+<div class="row">
+<div><label>Market</label>
+<select id="market">
+<option>Points</option><option>Rebounds</option><option>Assists</option>
+<option>Rush yards</option><option>Receiving yards</option>
+<option>Receptions</option><option>Shots on goal</option>
+<option>Hits</option><option>Total bases</option>
+</select></div>
+<div><label>Prop line</label><input id="line" type="number" placeholder="Example: 20.5"></div>
+</div>
+<div class="row">
+<div><label>FanDuel odds</label><input id="odds" placeholder="Example: +125"></div>
+<div><label>Last 5 average</label><input id="last5" type="number" placeholder="Enter average"></div>
+</div>
+<label>Weakness / matchup notes</label>
+<input id="weakness" placeholder="Example: Opponent allows high rebounds to centers">
+<br><br>
+<button class="btn primary" onclick="addProp()">Add to research board</button>
+</section>
+
+<section class="panel">
+<h2 id="diagramTitle">NBA defensive court map</h2>
+<div class="court">
+<div class="court-inner">
+<div class="half"></div><div class="circle"></div>
+<div class="zone z1">LEFT CORNER</div>
+<div class="zone z2">RIGHT CORNER</div>
+<div class="zone z3">LEFT WING</div>
+<div class="zone z4">RIGHT WING</div>
+<div class="zone z5">PAINT</div>
+</div>
+</div>
+<div class="note">Illustrative court only. Real defensive zone ratings will appear after verified data integration.</div>
+</section>
+
+<section class="panel">
+<h2>Player prop research board</h2>
+<div id="board"><p class="muted">Your researched players will appear here.</p></div>
+</section>
+
+<section class="panel">
+<h2>My slip builder</h2>
+<div id="slip"><p class="muted">No selections yet.</p></div>
+<h3>Estimated combined odds</h3>
+<div class="stat"><strong id="totalOdds">—</strong><small>Calculated from entered American odds</small></div>
+</section>
+
+<section class="panel">
+<h2>SmartProp research rules</h2>
+<p class="muted">✓ Investigate weakness before choosing players.</p>
+<p class="muted">✓ Prefer over props.</p>
+<p class="muted">✓ Separate points, rebounds and assists.</p>
+<p class="muted">✓ Verify player availability and actual FanDuel odds.</p>
+<p class="muted">✓ No forced picks when the matchup is weak.</p>
+<p class="muted">✓ Flag missing data instead of inventing statistics.</p>
+</section>
+</main>
+<footer>SMARTPROPS • PERSONAL RESEARCH PLATFORM • VERSION 1.0</footer>
+
+<script>
+let props=[];
+let currentSport="NBA";
+function sport(name,button){
+ currentSport=name;
+ document.getElementById("sportName").textContent=name;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ document.getElementById("diagramTitle").textContent=name+" defensive weakness map";
+}
+function addProp(){
+ const player=document.getElementById("player").value.trim();
+ const matchup=document.getElementById("matchup").value.trim();
+ const market=document.getElementById("market").value;
+ const line=document.getElementById("line").value;
+ const odds=document.getElementById("odds").value.trim();
+ const last5=document.getElementById("last5").value;
+ const weakness=document.getElementById("weakness").value.trim();
+ if(!player||!line||!odds){alert("Enter a player, prop line and odds.");return;}
+ props.push({id:Date.now(),sport:currentSport,player,matchup,market,line,odds,last5,weakness});
+ render();
+}
+function addToSlip(id){
+ const p=props.find(x=>x.id===id);
+ if(!p)return;
+ if(p.inSlip){alert("Already in your slip.");return;}
+ p.inSlip=true;render();
+}
+function removeFromSlip(id){
+ const p=props.find(x=>x.id===id);
+ if(p)p.inSlip=false;
+ render();
+}
+function decimalOdds(value){
+ const n=Number(value.replace(/\s/g,""));
+ if(!Number.isFinite(n)||n===0)return null;
+ return n>0?1+n/100:1+100/Math.abs(n);
+}
+function render(){
+ const board=document.getElementById("board");
+ board.innerHTML=props.length?"":'<p class="muted">Your researched players will appear here.</p>';
+ props.forEach(p=>{
+ const div=document.createElement("div");div.className="item";
+ const info=document.createElement("div");
+ info.innerHTML="<strong>"+escapeHTML(p.player)+"</strong><div class='muted'>"+escapeHTML(p.sport)+" • "+escapeHTML(p.market)+" • "+escapeHTML(p.line)+" • "+escapeHTML(p.odds)+"</div><div class='muted'>"+escapeHTML(p.weakness||"No matchup notes entered")+"</div>";
+ const btn=document.createElement("button");btn.textContent=p.inSlip?"Added":"Add to slip";btn.className="btn";btn.onclick=()=>addToSlip(p.id);
+ div.append(info,btn);board.append(div);
+ });
+ const selected=props.filter(p=>p.inSlip);
+ const slip=document.getElementById("slip");
+ slip.innerHTML="";
+ if(!selected.length)slip.innerHTML='<p class="muted">No selections yet.</p>';
+ let total=1,valid=true;
+ selected.forEach(p=>{
+ const d=decimalOdds(p.odds);if(d===null)valid=false;else total*=d;
+ const div=document.createElement("div");div.className="item";
+ const info=document.createElement("div");
+ info.innerHTML="<strong>"+escapeHTML(p.player)+"</strong><div class='muted'>"+escapeHTML(p.market)+" "+escapeHTML(p.line)+" • "+escapeHTML(p.odds)+"</div>";
+ const btn=document.createElement("button");btn.textContent="Remove";btn.onclick=()=>removeFromSlip(p.id);
+ div.append(info,btn);slip.append(div);
+ });
+ document.getElementById("totalOdds").textContent=selected.length?(valid?total.toFixed(2)+"x":"Check odds"):"—";
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+</script>
+</body>
+</html>
