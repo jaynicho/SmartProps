@@ -82,6 +82,29 @@ footer{color:#63758f}
 .section-kicker{font-size:10px;color:#6fe9ba;text-transform:uppercase;letter-spacing:1.6px;font-weight:900;margin:17px 2px 8px}
 @media(min-width:700px){.menu-grid{grid-template-columns:repeat(4,1fr)}.home-hero{padding:32px}.home-hero h2{font-size:36px}}
 
+
+/* Interactive research modules */
+.roster-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.roster-list{max-height:310px;overflow:auto;border:1px solid #293d56;border-radius:12px;padding:4px 12px;background:#0a1524}
+.roster-player{display:flex;justify-content:space-between;gap:8px;padding:10px 2px;border-bottom:1px solid #22334a;font-size:12px}
+.roster-player:last-child{border:0}.roster-player small{color:#8fa4bf}
+.court-wrap{background:linear-gradient(145deg,#0a1725,#10283a);border:1px solid #31506a;border-radius:17px;padding:12px;overflow:hidden}
+.court-svg{display:block;width:100%;height:auto;max-height:360px}
+.court-svg .floor{fill:#b97d48;stroke:#f4d1a0;stroke-width:4}
+.court-svg .line{fill:none;stroke:#f9dfb8;stroke-width:3;opacity:.95}
+.court-svg .paint{fill:#d69b63;fill-opacity:.48;stroke:#f9dfb8;stroke-width:2}
+.court-svg .hot{fill:#ff5e63;fill-opacity:.2;stroke:#ff9b87;stroke-width:1.5}
+.court-svg .mid{fill:#f3c66b;fill-opacity:.18;stroke:#f3c66b;stroke-width:1.5}
+.court-svg .cool{fill:#31e6a0;fill-opacity:.14;stroke:#62e7b8;stroke-width:1.5}
+.zone-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.zone-controls button{border:1px solid #304762;background:#14263b;color:#b8c9dc;border-radius:9px;padding:10px 5px;font-size:10px;font-weight:800}
+.zone-controls button.active{background:#174a3d;border-color:#37dba1;color:#83f3c6}
+.zone-detail{margin-top:10px;background:#101f31;border:1px solid #2b425d;border-radius:11px;padding:12px;font-size:12px;color:#b7c9dc;min-height:54px}
+.ai-box{background:linear-gradient(135deg,#112d36,#14243b 70%);border:1px solid #2d665b;border-radius:17px;padding:17px;margin:14px 0}
+.ai-chip{display:inline-block;background:#174d40;color:#83f2c7;border-radius:99px;padding:5px 9px;font-size:9px;letter-spacing:1px;font-weight:900}
+.ai-output{margin-top:12px;padding:13px;background:#091827;border:1px solid #2b4359;border-radius:11px;color:#c0d0e2;font-size:12px;line-height:1.65;white-space:pre-line}
+@media(max-width:480px){.roster-tools{grid-template-columns:1fr}.zone-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -112,6 +135,39 @@ footer{color:#63758f}
  <a class="menu-card" href="#slipBuilder"><span class="menu-icon">＋</span><b>Slip Builder</b><small>Combine your selected legs and calculate odds.</small></a>
  <a class="menu-card" href="#nbaDataCenter"><span class="menu-icon">◉</span><b>Live Data Center</b><small>Check schedule, teams, injuries and feed health.</small></a>
 </div>
+
+
+<section class="panel" id="rosterCenter">
+ <h2>NBA team & player directory</h2>
+ <p class="muted">Live team list and current roster feed. Roster membership does not confirm game availability.</p>
+ <div class="roster-tools">
+  <div><label for="rosterTeam">Select team</label><select id="rosterTeam"><option value="">All NBA teams</option></select></div>
+  <div><label for="rosterSearch">Find player</label><input id="rosterSearch" placeholder="Search player name"></div>
+ </div>
+ <div class="grid" style="margin-bottom:10px">
+  <div class="stat"><strong id="rosterTeamCount">—</strong><small>Teams loaded</small></div>
+  <div class="stat"><strong id="rosterPlayerCount">—</strong><small>Roster players</small></div>
+ </div>
+ <div id="rosterResults" class="roster-list"><p class="muted">Roster list will appear after the next data refresh.</p></div>
+</section>
+
+
+<section class="ai-box" id="aiHelper">
+ <span class="ai-chip">SMARTPROP ASSISTANT • GUIDED BETA</span>
+ <h2 style="margin-top:12px">Your research co-pilot</h2>
+ <p class="muted">Enter a matchup and a player. The on-page helper builds a weakness-first checklist and flags missing information.</p>
+ <div class="row">
+  <div><label for="aiMatchup">Matchup / opponent</label><input id="aiMatchup" placeholder="e.g. Spurs vs Cavaliers"></div>
+  <div><label for="aiPlayer">Player</label><input id="aiPlayer" placeholder="Player name"></div>
+ </div>
+ <div class="row">
+  <div><label for="aiMarket">Prop market</label><select id="aiMarket"><option>Points</option><option>Rebounds</option><option>Assists</option></select></div>
+  <div><label for="aiLine">FanDuel line</label><input id="aiLine" placeholder="e.g. 24.5"></div>
+ </div>
+ <button class="btn primary" onclick="runResearchHelper()">Build research checklist</button>
+ <div class="ai-output" id="aiOutput">Ready. Add a matchup and player to generate a research plan.</div>
+ <p class="note">Transparency: this guided helper runs inside the website; it is not yet connected to a live ChatGPT/AI model. A secure server-side AI connection is a separate integration.</p>
+</section>
 
 <section class="panel" id="nbaDataCenter">
 <h2>Live NBA data center</h2>
@@ -170,19 +226,47 @@ footer{color:#63758f}
 <button class="btn primary" onclick="addProp()">Add to research board</button>
 </section>
 
+
 <section class="panel" id="courtMap">
-<h2 id="diagramTitle">NBA defensive court map</h2>
-<div class="court">
-<div class="court-inner">
-<div class="half"></div><div class="circle"></div>
-<div class="zone z1">LEFT CORNER</div>
-<div class="zone z2">RIGHT CORNER</div>
-<div class="zone z3">LEFT WING</div>
-<div class="zone z4">RIGHT WING</div>
-<div class="zone z5">PAINT</div>
-</div>
-</div>
-<div class="note">Illustrative court only. Real defensive zone ratings will appear after verified data integration.</div>
+ <h2 id="diagramTitle">NBA defensive court map</h2>
+ <p class="muted">Choose a zone to inspect. The court layout is now a proper half-court diagram; defensive intensity values will populate only when verified shot-location data is connected.</p>
+ <div class="court-wrap">
+  <svg class="court-svg" viewBox="0 0 600 420" role="img" aria-label="Basketball half court with paint, three point arc, wings and corners">
+   <rect class="floor" x="12" y="12" width="576" height="396" rx="7"/>
+   <path class="line" d="M12 395 H588"/>
+   <rect class="paint" x="218" y="12" width="164" height="190"/>
+   <path class="line" d="M218 202 H382"/>
+   <circle class="line" cx="300" cy="202" r="58"/>
+   <path class="line" d="M260 12 V24 M340 12 V24"/>
+   <path class="line" d="M270 40 H330"/>
+   <circle class="line" cx="300" cy="43" r="12"/>
+   <path class="line" d="M70 12 C70 265 150 340 300 340 C450 340 530 265 530 12"/>
+   <path class="line" d="M12 110 H90 M510 110 H588"/>
+   <rect class="hot" x="15" y="15" width="110" height="95" rx="8"/>
+   <rect class="hot" x="475" y="15" width="110" height="95" rx="8"/>
+   <path class="mid" d="M125 110 L218 110 L218 250 L130 285 Z"/>
+   <path class="mid" d="M475 110 L382 110 L382 250 L470 285 Z"/>
+   <rect class="cool" x="220" y="205" width="160" height="125" rx="8"/>
+   <path class="line" d="M12 110 H588"/>
+   <g fill="#fff3df" font-size="13" font-weight="800" text-anchor="middle">
+    <text x="70" y="68">LEFT</text><text x="70" y="85">CORNER</text>
+    <text x="530" y="68">RIGHT</text><text x="530" y="85">CORNER</text>
+    <text x="170" y="190">LEFT</text><text x="170" y="208">WING</text>
+    <text x="430" y="190">RIGHT</text><text x="430" y="208">WING</text>
+    <text x="300" y="270">PAINT</text><text x="300" y="289">/ RIM</text>
+    <text x="300" y="375">ABOVE THE BREAK</text>
+   </g>
+  </svg>
+ </div>
+ <div class="zone-controls">
+  <button class="active" onclick="selectCourtZone('paint',this)">PAINT / RIM</button>
+  <button onclick="selectCourtZone('leftCorner',this)">LEFT CORNER</button>
+  <button onclick="selectCourtZone('rightCorner',this)">RIGHT CORNER</button>
+  <button onclick="selectCourtZone('leftWing',this)">LEFT WING</button>
+  <button onclick="selectCourtZone('rightWing',this)">RIGHT WING</button>
+  <button onclick="selectCourtZone('aboveBreak',this)">ABOVE BREAK</button>
+ </div>
+ <div class="zone-detail" id="courtZoneDetail">PAINT / RIM — awaiting verified opponent shot-location data. No defensive rating is being fabricated.</div>
 </section>
 
 <section class="panel" id="propBoard">
@@ -277,6 +361,57 @@ function escapeHTML(s){
 }
 </script>
 
+
+<script>
+const courtZoneCopy={
+ paint:"PAINT / RIM — check opponent rim attempts allowed, restricted-area FG%, opponent center and PF rebound chances, and foul rate. Verified zone data is not connected yet.",
+ leftCorner:"LEFT CORNER — check opponent corner-three attempts and accuracy allowed, plus which opposing defenders are targeted. No verified zone rating yet.",
+ rightCorner:"RIGHT CORNER — check opponent corner-three attempts and accuracy allowed, plus which opposing defenders are targeted. No verified zone rating yet.",
+ leftWing:"LEFT WING — review above-break shot profile, closeouts and player shot distribution. No verified zone rating yet.",
+ rightWing:"RIGHT WING — review above-break shot profile, closeouts and player shot distribution. No verified zone rating yet.",
+ aboveBreak:"ABOVE THE BREAK — compare opponent three-point attempts/accuracy allowed with the player's own shot volume and accuracy. No verified zone rating yet."
+};
+function selectCourtZone(zone,button){
+ document.querySelectorAll(".zone-controls button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ const detail=document.getElementById("courtZoneDetail");
+ if(detail)detail.textContent=courtZoneCopy[zone]||"No zone detail available.";
+}
+function runResearchHelper(){
+ const matchup=document.getElementById("aiMatchup").value.trim();
+ const player=document.getElementById("aiPlayer").value.trim();
+ const market=document.getElementById("aiMarket").value;
+ const line=document.getElementById("aiLine").value.trim();
+ const out=document.getElementById("aiOutput");
+ if(!matchup||!player){out.textContent="Add both a matchup and a player first.";return;}
+ out.textContent="1. DEFENSIVE WEAKNESS FIRST\nIdentify the opponent's weakness for "+market.toLowerCase()+" before choosing a side. Check opponent season and recent-10-game allowance, pace and matchup role.\n\n2. PLAYER ADVANTAGE\nVerify "+player+"'s current team, active status, starting/bench role, minutes, usage and opportunity. Compare L5, L10, L15 and L20 game logs.\n\n3. LINE VALUE\n"+(line?"Compare "+player+"'s "+market+" line of "+line+" against verified averages, hit rates and projection.":"Enter the exact FanDuel line before judging value.")+"\n\n4. BET OR PASS\nConfirm actual FanDuel odds, injury news and blowout risk. If the weakness or sample is not supported, PASS.\n\nDATA LIMITATION\nThis is a guided checklist, not a live AI-generated scouting report. Current roster and box-score feeds must load before player-specific conclusions can be made.";
+}
+function renderRosterDirectory(rosters){
+ const teamSelect=document.getElementById("rosterTeam");
+ const search=document.getElementById("rosterSearch");
+ const results=document.getElementById("rosterResults");
+ if(!teamSelect||!results)return;
+ const players=Array.isArray(rosters.players)?rosters.players:[];
+ const teams=[...new Map(players.map(p=>[p.team_id,{id:p.team_id,name:p.team,abbr:p.team_abbreviation}])).values()].sort((a,b)=>a.name.localeCompare(b.name));
+ teamSelect.innerHTML='<option value="">All NBA teams</option>'+teams.map(t=>'<option value="'+escapeHTML(t.id)+'">'+escapeHTML(t.name)+'</option>').join("");
+ document.getElementById("rosterTeamCount").textContent=rosters.teams_loaded??teams.length;
+ document.getElementById("rosterPlayerCount").textContent=rosters.count??players.length;
+ function draw(){
+  const team=teamSelect.value, q=search.value.trim().toLowerCase();
+  const filtered=players.filter(p=>(!team||p.team_id===team)&&(!q||p.name.toLowerCase().includes(q)||p.team.toLowerCase().includes(q)));
+  results.innerHTML="";
+  if(!filtered.length){results.textContent=rosters.ok?"No players match this filter.":(rosters.error||"Roster feed not available. Run the refresh workflow.");return;}
+  filtered.forEach(p=>{
+   const row=document.createElement("div");row.className="roster-player";
+   const left=document.createElement("span");left.textContent=p.name;
+   const right=document.createElement("small");right.textContent=[p.team_abbreviation,p.position,p.jersey?"#"+p.jersey:""].filter(Boolean).join(" • ");
+   row.append(left,right);results.appendChild(row);
+  });
+ }
+ teamSelect.onchange=draw;search.oninput=draw;draw();
+}
+</script>
+
 <script>
 (async function loadSmartPropNBA(){
  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
@@ -290,7 +425,8 @@ function escapeHTML(s){
   if(!response.ok) throw new Error("Snapshot not published yet");
   const data=await response.json(), feeds=data.feeds||{};
   const good=Object.values(feeds).filter(x=>x&&x.ok).length;
-  const score=feeds.scoreboard||{}, teams=feeds.teams||{}, injuries=feeds.injuries||{}, defense=feeds.team_defense||{}, playerLogs=feeds.player_logs||{};
+  const score=feeds.scoreboard||{}, teams=feeds.teams||{}, injuries=feeds.injuries||{}, defense=feeds.team_defense||{}, playerLogs=feeds.player_logs||{}, rosters=feeds.rosters||{};
+  renderRosterDirectory(rosters);
   set("nbaGames",score.ok?(score.count??"—"):"—");
   set("nbaTeams",teams.ok?(teams.count??"—"):"—");
   set("nbaInjuries",injuries.ok?(injuries.count??"—"):"—");
