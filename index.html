@@ -85,7 +85,7 @@ footer{color:#63758f}
 
 /* Interactive research modules */
 .roster-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.roster-list{max-height:310px;overflow:auto;border:1px solid #293d56;border-radius:12px;padding:4px 12px;background:#0a1524}
+.roster-list{max-height:520px;overflow:auto;border:1px solid #293d56;border-radius:12px;padding:4px 12px;background:#0a1524}.roster-team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 16px}.roster-team-card{display:flex;align-items:center;gap:7px;min-width:0;border:1px solid #2b405b;background:#0d1a2b;color:#eef5ff;border-radius:11px;padding:9px 7px;text-align:left;font-size:10px;font-weight:800}.roster-team-card img{width:25px;height:25px;object-fit:contain}.roster-team-card span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.roster-team-card.active{border-color:#31e6a0;background:#123328}.roster-status{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;border:1px solid #24543f;background:#0d261f;border-radius:10px;color:#72e9b9;font-size:11px;font-weight:800;margin:10px 0}@media(min-width:700px){.roster-team-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .roster-player{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:10px 2px;border-bottom:1px solid #22334a;font-size:12px}
 .roster-player:last-child{border:0}.roster-player small{color:#8fa4bf}.roster-player .roster-player-stats{grid-column:1/-1;color:#b9c9d9;font-size:11px}
 .court-wrap{background:linear-gradient(145deg,#0a1725,#10283a);border:1px solid #31506a;border-radius:17px;padding:12px;overflow:hidden}
@@ -228,9 +228,11 @@ footer{color:#63758f}
 <section class="panel" id="rosterCenter">
  <h2>NBA team & player directory</h2>
  <p class="muted">Live team list and current roster feed. Roster membership does not confirm game availability.</p>
+ <div class="roster-status"><span id="rosterLoadStatus">LOADING NBA ROSTERS…</span><span>FREE LIVE FEED</span></div>
+ <h3>Choose a team</h3><div id="rosterTeamGrid" class="roster-team-grid"><span class="muted">Loading all 30 teams…</span></div>
  <div class="roster-tools">
-  <div><label for="rosterTeam">Select team</label><select id="rosterTeam"><option value="">All NBA teams</option></select></div>
-  <div><label for="rosterSearch">Find player</label><input id="rosterSearch" placeholder="Search player name"></div>
+  <div><label for="rosterTeam">Filter team</label><select id="rosterTeam"><option value="">All NBA teams</option></select></div>
+  <div><label for="rosterSearch">Find any player</label><input id="rosterSearch" placeholder="Search all NBA players"></div>
  </div>
  <div class="grid" style="margin-bottom:10px">
   <div class="stat"><strong id="rosterTeamCount">—</strong><small>Teams loaded</small></div>
@@ -499,14 +501,28 @@ function renderRosterDirectory(rosters, playerLogs){
  const players=Array.isArray(rosters.players)?rosters.players:[];
  const logs=Array.isArray(playerLogs?.players)?playerLogs.players:[];
  const logById=new Map(logs.map(p=>[String(p.player_id),p]));
- const teams=[...new Map(players.map(p=>[p.team_id,{id:p.team_id,name:p.team,abbr:p.team_abbreviation}])).values()].sort((a,b)=>a.name.localeCompare(b.name));
+ const teams=[...new Map(players.map(p=>[p.team_id,{id:String(p.team_id),name:p.team,abbr:p.team_abbreviation}])).values()].sort((a,b)=>a.name.localeCompare(b.name));
+ const teamGrid=document.getElementById("rosterTeamGrid");
  teamSelect.innerHTML='<option value="">All NBA teams</option>'+teams.map(t=>'<option value="'+escapeHTML(t.id)+'">'+escapeHTML(t.name)+'</option>').join("");
  document.getElementById("rosterTeamCount").textContent=rosters.teams_loaded??teams.length;
  document.getElementById("rosterPlayerCount").textContent=rosters.count??players.length;
+ const status=document.getElementById("rosterLoadStatus");
+ if(status)status.textContent=teams.length+" TEAMS • "+players.length+" PLAYERS LOADED";
+ if(teamGrid){
+  teamGrid.replaceChildren();
+  teams.forEach(t=>{
+   const card=document.createElement("button");card.type="button";card.className="roster-team-card";
+   const logo=document.createElement("img");logo.loading="lazy";logo.alt="";logo.src="https://a.espncdn.com/i/teamlogos/nba/500/"+String(t.abbr).toLowerCase()+".png";
+   const name=document.createElement("span");name.textContent=t.abbr;
+   card.append(logo,name);
+   card.addEventListener("click",()=>{teamSelect.value=t.id;draw();});
+   teamGrid.appendChild(card);
+  });
+ }
  function draw(){
   const team=teamSelect.value, q=search.value.trim().toLowerCase();
-  const filtered=players.filter(p=>(!team||p.team_id===team)&&(!q||p.name.toLowerCase().includes(q)||p.team.toLowerCase().includes(q)));
-  results.innerHTML="";
+  const filtered=players.filter(p=>(!team||String(p.team_id)===team)&&(!q||p.name.toLowerCase().includes(q)||p.team.toLowerCase().includes(q)));
+  results.replaceChildren();
   if(!filtered.length){results.textContent=rosters.ok?"No players match this filter.":(rosters.error||"Roster feed not available. Run the refresh workflow.");return;}
   filtered.forEach(p=>{
    const row=document.createElement("div");row.className="roster-player";
@@ -516,10 +532,11 @@ function renderRosterDirectory(rosters, playerLogs){
    const recent=logById.get(String(p.id));
    stats.className="roster-player-stats";
    stats.textContent=recent
-    ? "L5 PTS "+(recent.points_l5??"—")+" · REB "+(recent.rebounds_l5??"—")+" · AST "+(recent.assists_l5??"—")+" · MIN "+(recent.minutes_l5??"—")
+    ? "L5 PTS "+(recent.points_l5??"—")+" · REB "+(recent.rebounds_l5??"—")+" · AST "+(recent.assists_l5??"—")+" · MIN "+(recent.minutes_l5??"—")+" · "+(recent.games_l5??0)+" games"
     : "Recent box-score stats not available yet";
    row.append(left,right,stats);results.appendChild(row);
   });
+  if(teamGrid)teamGrid.querySelectorAll("button").forEach(b=>b.classList.toggle("active",team?b.querySelector("span")?.textContent===teams.find(t=>t.id===team)?.abbr:false));
  }
  teamSelect.onchange=draw;search.oninput=draw;draw();
 }
