@@ -2,22 +2,30 @@
 
 This Worker keeps the DunkAPI key off GitHub Pages and loads a player chart and the opposing team's defensive chart only when a player profile is opened.
 
-## Cloudflare setup (free tier)
+## Cloudflare setup (Git-connected deployment)
 
-1. In Cloudflare, open **Workers & Pages** and create a **Worker** named `smartprop-shotcharts`.
-2. Deploy the starter Worker once, then choose **Edit code**.
-3. Replace the starter code with the complete contents of `worker/src/index.js`, then Save and Deploy.
-4. Open the Worker **Settings → Bindings**. Add a **KV namespace** binding:
+The Worker is deployed from this repository using Cloudflare Workers Builds. The Wrangler configuration is `worker/wrangler.toml`, and the Worker entry point is `worker/src/index.js`.
+
+Cloudflare build settings:
+- Production branch: `main`
+- Build command: leave blank
+- Deploy command: `npx wrangler deploy --config worker/wrangler.toml`
+- Preview command: `npx wrangler deploy --config worker/wrangler.toml`
+- Root directory: repository root (`/`)
+
+## Required runtime configuration
+
+1. In the Worker **Settings → Bindings**, add a **KV namespace** binding:
    - Variable name: `SHOTCHART_CACHE`
    - KV namespace: create a namespace named `smartprop-shotchart-cache` and select it.
-5. Open **Settings → Variables and Secrets** and add a secret:
+2. In **Settings → Variables and Secrets**, add a secret:
    - Name: `DUNKAPI_API_KEY`
    - Value: your DunkAPI API key (enter it only in Cloudflare; never in GitHub code or ChatGPT).
-6. Copy the Worker URL. It will look like `https://smartprop-shotcharts.<your-subdomain>.workers.dev`.
-7. In GitHub, open **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+3. Copy the Worker URL. It will look like `https://smartprop-shotcharts.<your-subdomain>.workers.dev`.
+4. In GitHub, open **Settings → Secrets and variables → Actions → Variables → New repository variable**:
    - Name: `SHOTCHART_API_URL`
-   - Value: the Worker URL from step 6 (no trailing slash).
-8. The GitHub Pages deployment workflow reads this variable at build time. Once the next deployment succeeds, player profiles can call the Worker.
+   - Value: the Worker URL from step 3 (no trailing slash).
+5. The GitHub Pages deployment workflow reads this variable at build time. Once the next Pages deployment succeeds, player profiles can call the Worker.
 
 ## Endpoints
 
