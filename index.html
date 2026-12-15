@@ -75,6 +75,9 @@ footer{text-align:center;color:#62738a;font-size:11px;padding:20px}
 <h3>Defensive soft spots • last 10 days</h3>
 <p class="muted">Ranks are based on opponent team box-score totals, not position-based DvP.</p>
 <div id="nbaDefenseList" class="muted">Defensive averages will appear after the first successful refresh.</div>
+<h3>Player form • recent box scores</h3>
+<p class="muted">L5/L10 points, rebounds, assists and minutes. These are recent-game averages, not projections.</p>
+<div id="nbaPlayerList" class="muted">Player logs will appear after the next successful refresh.</div>
 </section>
 
 <section class="grid">
@@ -223,16 +226,17 @@ function escapeHTML(s){
  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
  const list=document.getElementById("nbaGameList");
  const defenseList=document.getElementById("nbaDefenseList");
+ const playerList=document.getElementById("nbaPlayerList");
  try{
   const response=await fetch("./data/nba.json?ts="+Date.now(),{cache:"no-store"});
   if(!response.ok) throw new Error("Snapshot not published yet");
   const data=await response.json(), feeds=data.feeds||{};
   const good=Object.values(feeds).filter(x=>x&&x.ok).length;
-  const score=feeds.scoreboard||{}, teams=feeds.teams||{}, injuries=feeds.injuries||{}, defense=feeds.team_defense||{};
+  const score=feeds.scoreboard||{}, teams=feeds.teams||{}, injuries=feeds.injuries||{}, defense=feeds.team_defense||{}, playerLogs=feeds.player_logs||{};
   set("nbaGames",score.ok?(score.count??"—"):"—");
   set("nbaTeams",teams.ok?(teams.count??"—"):"—");
   set("nbaInjuries",injuries.ok?(injuries.count??"—"):"—");
-  set("nbaHealth",good+"/4 feeds");
+  set("nbaHealth",good+"/5 feeds");
   set("nbaUpdated","Last refresh: "+(data.updated_at||"unknown")+" • Source: "+(data.source||"public feed"));
   if(list){
    list.replaceChildren();
@@ -258,11 +262,25 @@ function escapeHTML(s){
     });
    }
   }
+  if(playerList){
+   playerList.replaceChildren();
+   if(!playerLogs.ok||!Array.isArray(playerLogs.players)||!playerLogs.players.length){
+    playerList.textContent=playerLogs.error||"No verified player box-score logs available yet.";
+   }else{
+    const sorted=[...playerLogs.players].filter(p=>p.games_l5>0).sort((a,b)=>(b.games_l5||0)-(a.games_l5||0));
+    sorted.slice(0,30).forEach(player=>{
+     const row=document.createElement("p");
+     row.textContent=player.player+" ("+player.team+") — PTS "+(player.points_l5??"—")+"/"+(player.points_l10??"—")+" • REB "+(player.rebounds_l5??"—")+"/"+(player.rebounds_l10??"—")+" • AST "+(player.assists_l5??"—")+"/"+(player.assists_l10??"—")+" • MIN "+(player.minutes_l5??"—")+" L5";
+     playerList.appendChild(row);
+    });
+   }
+  }
  }catch(error){
   set("nbaHealth","Unavailable");
   set("nbaUpdated",error.message+". The app will display data after the first successful scheduled or manual refresh.");
   if(list)list.textContent="No verified NBA snapshot available yet. No statistics are being guessed.";
   if(defenseList)defenseList.textContent="No verified defensive sample available yet.";
+  if(playerList)playerList.textContent="No verified player logs available yet.";
  }
 }
 loadSmartPropNBA();
