@@ -1,12 +1,16 @@
 name: Refresh free NBA data
 
+# Queue refreshes so only one run can push to main at a time.
+concurrency:
+  group: refresh-nba-data-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   push:
     branches: [main]
     paths:
       - "scripts/refresh_nba.py"
       - ".github/workflows/refresh-nba-data.yml"
-      - "data/**"
   schedule:
     - cron: "17 10 * * *"
   workflow_dispatch:
@@ -35,5 +39,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git commit -m "Refresh free NBA data"
+          git commit -m "Refresh free NBA data [skip ci]"
           git push
