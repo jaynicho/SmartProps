@@ -174,16 +174,16 @@ footer{color:#63758f}
  <div class="directory-heading"><div><div class="hero-kicker">NBA • LIVE ROSTER DIRECTORY</div><h2>Teams & Players</h2><p class="muted">Search all 30 teams and browse the current player list.</p></div><span class="tag">FREE DATA</span></div>
  <p class="muted">Live team list and current roster feed. Roster membership does not confirm game availability.</p>
  <div class="roster-status"><span id="rosterLoadStatus">CONNECTING TO NBA DATA…</span><span>FREE LIVE FEED</span></div>
- <h3>Choose a team</h3><div id="rosterTeamGrid" class="roster-team-grid"><span class="muted">Loading all 30 teams…</span></div>
+ <h3>Choose a team</h3><div id="rosterTeamGrid" class="roster-team-grid"><!--ROSTER_TEAM_GRID--></div>
  <div class="roster-tools">
-  <div><label for="rosterTeam">Filter team</label><select id="rosterTeam"><option value="">All NBA teams</option></select></div>
+  <div><label for="rosterTeam">Filter team</label><select id="rosterTeam"><option value="">All NBA teams</option><!--ROSTER_TEAM_OPTIONS--></select></div>
   <div><label for="rosterSearch">Find any player</label><input id="rosterSearch" placeholder="Search all NBA players"></div>
  </div>
  <div class="grid" style="margin-bottom:10px">
   <div class="stat"><strong id="rosterTeamCount">—</strong><small>Teams loaded</small></div>
   <div class="stat"><strong id="rosterPlayerCount">—</strong><small>Roster players</small></div>
  </div>
- <div id="rosterResults" class="roster-list"><p class="muted">Connecting to the free NBA roster feed…</p></div>
+ <div id="rosterResults" class="roster-list"><!--ROSTER_RESULTS--></div>
 </section>
 
 <div class="section-kicker">Your research workspace</div>
@@ -724,6 +724,29 @@ loadSmartPropNBA();
   say("ROSTER LOAD ERROR: "+error.message);
   results.textContent="The roster feed could not load. Check the data refresh workflow and reload this page.";
  }
+})();
+</script>
+
+
+<script>
+(function smartPropStaticRosterSearch(){
+ const search=document.getElementById("rosterSearch"), select=document.getElementById("rosterTeam"), grid=document.getElementById("rosterTeamGrid"), results=document.getElementById("rosterResults");
+ if(!search||!select||!results)return;
+ function filter(){
+  const q=search.value.trim().toLowerCase(), team=select.value;
+  results.querySelectorAll("[data-roster-player]").forEach(row=>{
+   row.hidden=!!((team&&row.dataset.team!==team)||(q&&!row.dataset.search.includes(q)));
+  });
+  grid?.querySelectorAll("[data-roster-team]").forEach(button=>{
+   button.classList.toggle("active",!!team&&button.dataset.rosterTeam===team);
+  });
+ }
+ search.addEventListener("input",filter);
+ select.addEventListener("change",filter);
+ grid?.addEventListener("click",event=>{
+  const button=event.target.closest("[data-roster-team]");
+  if(button){select.value=button.dataset.rosterTeam;filter();}
+ });
 })();
 </script>
 
