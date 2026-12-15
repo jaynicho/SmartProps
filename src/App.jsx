@@ -52,14 +52,21 @@ export default function App(){
  function CourtDiagram({chart,titleText}){
   const zones=chart?.zones||[];
   const zoneByKey=Object.fromEntries(zones.map(z=>[String(z.zone).toLowerCase(),z]));
-  const zoneNames=[["restricted_area","Restricted area"],["paint","Paint"],["midrange","Midrange"],["corner_3","Corner 3"],["above_break_3","Above-break 3"],["free_throw","Free throw"]];
+  const zoneNames=[["restricted_area","Restricted area"],["paint","Paint"],["midrange","Midrange"],["corner_3","Corner 3"],["above_break_3","Above-the-break 3"],["free_throw","Free throw"]];
   const courtZones=zoneNames.filter(([key])=>key!=="free_throw"&&zoneByKey[key]);
+  const deltaFor=z=>{const p=Number(z?.points_per_shot),e=Number(z?.expected_points_per_shot);return Number.isFinite(p)&&Number.isFinite(e)?p-e:null;};
   const ranked=courtZones.map(([key])=>({key,pct:Number(zoneByKey[key]?.pct)})).filter(z=>Number.isFinite(z.pct)).sort((a,b)=>b.pct-a.pct);
   const rankByKey=Object.fromEntries(ranked.map((z,i)=>[z.key,i]));
   const isDefense=/defensive shot map|shots allowed/i.test(titleText);
   const zoneState=key=>{
+   const z=zoneByKey[key],delta=deltaFor(z);
+   if(!z)return{fill:"#34465a",label:"NO DATA",className:"neutral"};
+   if(delta!==null){
+    if(isDefense)return delta>=.08?{fill:"#a83f43",label:"DANGER",className:"danger"}:delta<=-.08?{fill:"#167452",label:"STRONG",className:"strong"}:{fill:"#9b7838",label:"AVERAGE",className:"watch"};
+    return delta>=.08?{fill:"#167452",label:"HOT",className:"strong"}:delta<=-.08?{fill:"#a83f43",label:"COLD",className:"danger"}:{fill:"#9b7838",label:"AVERAGE",className:"watch"};
+   }
    const rank=rankByKey[key],count=ranked.length;
-   if(rank===undefined||!count)return{fill:"#243448",label:"NO DATA",className:"neutral"};
+   if(rank===undefined||!count)return{fill:"#34465a",label:"NO DATA",className:"neutral"};
    const top=rank<Math.ceil(count/3),bottom=rank>=count-Math.ceil(count/3);
    if(isDefense)return top?{fill:"#a83f43",label:"DANGER",className:"danger"}:bottom?{fill:"#167452",label:"STRONG",className:"strong"}:{fill:"#9b7838",label:"WATCH",className:"watch"};
    return top?{fill:"#167452",label:"HOT",className:"strong"}:bottom?{fill:"#a83f43",label:"COLD",className:"danger"}:{fill:"#9b7838",label:"NEUTRAL",className:"watch"};
@@ -68,34 +75,82 @@ export default function App(){
   const made=zones.filter(z=>z.zone!=="free_throw").reduce((n,z)=>n+(Number(z.made)||0),0);
   const fgPct=totalFga?Math.round(made/totalFga*100):null;
   const pps=totalFga?zones.filter(z=>z.zone!=="free_throw").reduce((n,z)=>n+(Number(z.points_per_shot)||0)*(Number(z.attempts)||0),0)/totalFga:null;
-  const label=z=>String(z?.zone||"").replaceAll("_"," ").toUpperCase();
-  const zoneCard=([key,name])=>{const z=zoneByKey[key],attempts=Number(z.attempts)||0,share=Number(chart?.share?.[key]),state=zoneState(key),delta=z.points_per_shot!==null&&z.points_per_shot!==undefined&&z.expected_points_per_shot!==null&&z.expected_points_per_shot!==undefined&&Number.isFinite(Number(z.points_per_shot))&&Number.isFinite(Number(z.expected_points_per_shot))?Number(z.points_per_shot)-Number(z.expected_points_per_shot):null;return <div className="zone-detail" key={key} style={{borderTopColor:state.fill}}><div className="zone-detail-top"><b>{name}</b><strong>{Number.isFinite(Number(z.pct))?Math.round(Number(z.pct)*100)+"%":"—"}</strong></div><div className="zone-status-row"><span className={"zone-status "+state.className}>{state.label}</span><span>{attempts.toLocaleString()} FGA</span><span>{Number.isFinite(share)?Math.round(share*100)+"% volume":""}</span></div><div className="zone-detail-metrics"><div><small>PTS / SHOT</small><b>{Number.isFinite(Number(z.points_per_shot))?Number(z.points_per_shot).toFixed(2):"—"}</b></div><div><small>EXPECTED</small><b>{z.expected_points_per_shot!==null&&z.expected_points_per_shot!==undefined&&Number.isFinite(Number(z.expected_points_per_shot))?Number(z.expected_points_per_shot).toFixed(2):"—"}</b></div><div><small>DIFF</small><b className={delta===null?"":delta>=0?"zone-positive":"zone-negative"}>{delta===null?"—":(delta>0?"+":"")+delta.toFixed(2)}</b></div></div></div>;};
-  return <div className="court-card court-card-pro">
+  const zoneCard=([key,name])=>{const z=zoneByKey[key];if(!z)return null;const attempts=Number(z.attempts)||0,share=Number(chart?.share?.[key]),state=zoneState(key),delta=deltaFor(z);return <div className="zone-detail" key={key} style={{borderTopColor:state.fill}}><div className="zone-detail-top"><b>{name}</b><strong>{Number.isFinite(Number(z.pct))?Math.round(Number(z.pct)*100)+"%":"—"}</strong></div><div className="zone-status-row"><span className={"zone-status "+state.className}>{state.label}</span><span>{attempts.toLocaleString()} FGA</span><span>{Number.isFinite(share)?Math.round(share*100)+"% volume":""}</span></div><div className="zone-detail-metrics"><div><small>PTS / SHOT</small><b>{Number.isFinite(Number(z.points_per_shot))?Number(z.points_per_shot).toFixed(2):"—"}</b></div><div><small>EXPECTED</small><b>{z.expected_points_per_shot!==null&&z.expected_points_per_shot!==undefined&&Number.isFinite(Number(z.expected_points_per_shot))?Number(z.expected_points_per_shot).toFixed(2):"—"}</b></div><div><small>VS EXPECTED</small><b className={delta===null?"":delta>=0?"zone-positive":"zone-negative"}>{delta===null?"—":(delta>0?"+":"")+delta.toFixed(2)}</b></div></div></div>;};
+  const stateLabel=isDefense?"RED = HIGHER OPPONENT SCORING THAN EXPECTED":"GREEN = PLAYER SCORES ABOVE EXPECTED";
+  return <div className="court-card court-card-pro court-card-real">
    <div className="court-heading"><b>{titleText}</b><span>{totalFga.toLocaleString()} FIELD-GOAL ATTEMPTS</span></div>
    <div className="court-kpis"><div><small>FIELD GOAL ATTEMPTS</small><b>{totalFga?totalFga.toLocaleString():"—"}</b></div><div><small>FIELD GOAL %</small><b>{fgPct===null?"—":fgPct+"%"}</b></div><div><small>POINTS / SHOT</small><b>{pps===null?"—":pps.toFixed(2)}</b></div><div><small>SEASON</small><b>{chart?.season||"2026–27"}</b></div></div>
-   <div className="heatmap-heading"><b>{isDefense?"DEFENSIVE HEAT MAP":"PLAYER SHOOTING HEAT MAP"}</b><span>{isDefense?"RED = OPPONENTS SCORE EFFICIENTLY HERE":"GREEN = PLAYER'S MOST EFFICIENT ZONES"}</span></div>
-   <svg className="shot-court shot-court-pro heat-court" viewBox="0 0 500 470" role="img" aria-label={titleText+" efficiency heat map"}>
-    <rect x="2" y="2" width="496" height="466" rx="4" fill="#172536" stroke="#8292a6" strokeWidth="2.2"/>
-    <path d="M190 468V350H310V468M190 350A60 60 0 0 0 310 350M60 468A190 190 0 0 1 440 468M60 468V425M440 468V425" fill="none" stroke="#9aabbd" strokeWidth="2"/>
-    <path d="M220 448H280" stroke="#e7edf4" strokeWidth="5"/><circle cx="250" cy="442" r="8" fill="none" stroke="#e7edf4" strokeWidth="2"/>
-    <path d="M190 350H310V468H190Z" fill={zoneState("paint").fill} fillOpacity=".83" stroke="#d6e0e9" strokeOpacity=".5"/>
-    <path d="M205 468V390Q250 370 295 390V468Z" fill={zoneState("restricted_area").fill} fillOpacity=".96" stroke="#d6e0e9" strokeOpacity=".5"/>
-    <path d="M60 425Q90 300 250 265Q410 300 440 425L310 350H190L60 425Z" fill={zoneState("midrange").fill} fillOpacity=".86" stroke="#d6e0e9" strokeOpacity=".5"/>
-    <path d="M2 425H60V468H2Z M440 425H498V468H440Z" fill={zoneState("corner_3").fill} fillOpacity=".95" stroke="#d6e0e9" strokeOpacity=".5"/>
-    <path d="M60 425Q90 300 250 265Q410 300 440 425L440 2H60Z" fill={zoneState("above_break_3").fill} fillOpacity=".88" stroke="#d6e0e9" strokeOpacity=".5"/>
-    <path d="M2 2V468M498 2V468" stroke="#9aabbd" strokeWidth="1.5"/>
-    <g className="heat-zone-labels">
-     <text x="250" y="417">RESTRICTED</text><text x="250" y="335">PAINT</text><text x="250" y="290">MIDRANGE</text><text x="250" y="95">ABOVE BREAK 3</text><text x="29" y="450" transform="rotate(-90 29 450)">CORNER 3</text><text x="471" y="450" transform="rotate(90 471 450)">CORNER 3</text>
+   <div className="heatmap-heading"><b>{isDefense?"OPPONENT SHOT EFFICIENCY":"PLAYER SHOOTING EFFICIENCY"}</b><span>{stateLabel}</span></div>
+   <svg className="shot-court shot-court-pro heat-court heat-court-real" viewBox="0 0 500 470" role="img" aria-label={titleText+" professional half-court efficiency heat map"}>
+    <defs>
+     <linearGradient id="courtWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#bd9668"/><stop offset=".52" stopColor="#a77b50"/><stop offset="1" stopColor="#8c6544"/></linearGradient>
+     <pattern id="woodGrain" width="90" height="470" patternUnits="userSpaceOnUse"><path d="M0 0V470M45 0V470" stroke="#f2d2a4" strokeOpacity=".08" strokeWidth="1"/><path d="M5 80H40M50 190H85M5 315H40" stroke="#51351f" strokeOpacity=".10"/></pattern>
+     <filter id="courtGlow"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <rect x="2" y="2" width="496" height="466" rx="3" fill="url(#courtWood)" stroke="#e5c99e" strokeWidth="3"/>
+    <rect x="4" y="4" width="492" height="462" fill="url(#woodGrain)"/>
+    <rect x="4" y="4" width="492" height="462" fill={zoneState("midrange").fill} fillOpacity=".56"/>
+    <path d="M70 330 A230 230 0 0 1 430 330 L430 4 H70 Z" fill={zoneState("above_break_3").fill} fillOpacity=".86"/>
+    <path d="M4 330 H70 V466 H4 Z M430 330 H496 V466 H430 Z" fill={zoneState("corner_3").fill} fillOpacity=".9"/>
+    <rect x="185" y="280" width="130" height="186" fill={zoneState("paint").fill} fillOpacity=".9"/>
+    <path d="M210 425 A40 40 0 0 1 290 425 L290 466 H210 Z" fill={zoneState("restricted_area").fill} fillOpacity=".98"/>
+    <g fill="none" stroke="#f3e5ce" strokeWidth="2.3" strokeOpacity=".9">
+     <rect x="3" y="3" width="494" height="464"/>
+     <path d="M185 466V280H315V466M185 280H315"/>
+     <circle cx="250" cy="280" r="60"/>
+     <path d="M70 466V330 A230 230 0 0 1 430 330 V466"/>
+     <path d="M210 425 A40 40 0 0 1 290 425"/>
+     <path d="M205 448H295"/>
+     <path d="M190 466H310"/>
+     <path d="M190 4 A60 60 0 0 0 310 4"/>
+     <path d="M185 280 A65 65 0 0 0 315 280" strokeDasharray="5 5" strokeOpacity=".55"/>
     </g>
-    <g className="heat-zone-badges">
-     <text x="250" y="435">{zoneState("restricted_area").label}</text><text x="250" y="365">{zoneState("paint").label}</text><text x="250" y="310">{zoneState("midrange").label}</text><text x="250" y="115">{zoneState("above_break_3").label}</text>
+    <g fill="none" stroke="#f8eee0" strokeWidth="3">
+     <path d="M220 430H280"/>
+     <ellipse cx="250" cy="416" rx="18" ry="5" stroke="#f08d4e" strokeWidth="4"/>
+     <path d="M228 444H272" strokeWidth="5"/>
+    </g>
+    <g className="court-floor-labels">
+     <text x="250" y="93">ABOVE THE BREAK</text>
+     <text x="250" y="224">MIDRANGE</text>
+     <text x="250" y="354">PAINT</text>
+     <text x="250" y="410">RESTRICTED</text>
+     <text x="34" y="399" transform="rotate(-90 34 399)">CORNER 3</text>
+     <text x="466" y="399" transform="rotate(90 466 399)">CORNER 3</text>
+    </g>
+    <g className="court-floor-status">
+     <text x="250" y="111">{zoneState("above_break_3").label}</text>
+     <text x="250" y="243">{zoneState("midrange").label}</text>
+     <text x="250" y="373">{zoneState("paint").label}</text>
+     <text x="250" y="431">{zoneState("restricted_area").label}</text>
     </g>
    </svg>
-   <div className="court-legend"><span><i className="zone-legend-hot"></i>{isDefense?"Danger zone / high opponent FG%":"Hot zone / high player FG%"}</span><span><i className="zone-legend-mid"></i>Middle efficiency</span><span><i className="zone-legend-cold"></i>{isDefense?"Strong defense / low opponent FG%":"Cold zone / low player FG%"}</span></div>
-   {zones.length?<div className="zone-detail-wrap"><div className="zone-detail-head"><b>ZONE-BY-ZONE BREAKDOWN</b><span>Ranked within this chart's sample · not league-average adjusted</span></div><div className="zone-detail-grid">{zoneNames.filter(([key])=>zoneByKey[key]).map(zoneCard)}</div></div>:<div className="court-placeholder"><p>Zone totals are not available for this sample.</p></div>}
-   <div className="court-data-note">{isDefense?"Defensive danger zones are ranked by opponent field-goal percentage within this team's chart.":"Player hot zones are ranked by this player's field-goal percentage within the available chart."} Rankings are relative to the zones shown here, not league-average or positional DvP rankings.</div>
+   <div className="court-legend"><span><i className="zone-legend-hot"></i>{isDefense?"Danger · opponents above expected":"Hot · player above expected"}</span><span><i className="zone-legend-mid"></i>Near expected efficiency</span><span><i className="zone-legend-cold"></i>{isDefense?"Strong · opponents below expected":"Cold · player below expected"}</span></div>
+   {zones.length?<div className="zone-detail-wrap"><div className="zone-detail-head"><b>ZONE-BY-ZONE BREAKDOWN</b><span>Actual zone results compared with expected points per shot where available</span></div><div className="zone-detail-grid">{zoneNames.filter(([key])=>zoneByKey[key]).map(zoneCard)}</div></div>:<div className="court-placeholder"><p>Zone totals are not available for this sample.</p></div>}
+   <div className="court-data-note">{isDefense?"Red marks areas where opponents scored more efficiently than expected; green marks areas where opponents scored less efficiently.":"Green marks areas where this player scored more efficiently than expected; red marks below-expected areas."} If expected values are unavailable, colours fall back to a relative comparison between the zones in this chart. This is shot-location analysis, not positional defense-vs-position data.</div>
   </div>;
  }
+ function MatchupZoneRead({playerChart,defenseChart}){
+  const keys=[["restricted_area","Restricted area"],["paint","Paint"],["midrange","Midrange"],["corner_3","Corner 3"],["above_break_3","Above-the-break 3"]];
+  const pMap=Object.fromEntries((playerChart?.zones||[]).map(z=>[String(z.zone).toLowerCase(),z]));
+  const dMap=Object.fromEntries((defenseChart?.zones||[]).map(z=>[String(z.zone).toLowerCase(),z]));
+  const metric=z=>{const p=Number(z?.points_per_shot),e=Number(z?.expected_points_per_shot);return Number.isFinite(p)&&Number.isFinite(e)?p-e:null;};
+  const rows=keys.map(([key,name])=>({key,name,p:pMap[key],d:dMap[key],pd:metric(pMap[key]),dd:metric(dMap[key])})).filter(x=>x.p&&x.d&&x.pd!==null&&x.dd!==null&&(Number(x.p.attempts)||0)>=5&&(Number(x.d.attempts)||0)>=10);
+  if(!rows.length)return <section className="pm-panel matchup-read"><div className="pm-panel-head"><div><span className="eyebrow">MATCHUP ADVANTAGE</span><h3>Where the player can win — and where the defence has the edge</h3></div></div><div className="pm-data-empty compact"><b>Not enough comparable zone data yet</b><p>Both shot charts need expected points per shot and a usable attempt sample before SmartProps labels an advantage or disadvantage.</p></div></section>;
+  const edges=rows.map(x=>({...x,score:x.pd+x.dd})).sort((a,b)=>b.score-a.score);
+  const best=edges.filter(x=>x.pd>=.05&&x.dd>=.05).sort((a,b)=>b.score-a.score)[0];
+  const tough=edges.filter(x=>x.pd<=-.05&&x.dd<=-.05).sort((a,b)=>a.score-b.score)[0];
+  const fmt=v=>(v>0?"+":"")+v.toFixed(2);
+  return <section className="pm-panel matchup-read"><div className="pm-panel-head"><div><span className="eyebrow">MATCHUP ADVANTAGE / DISADVANTAGE</span><h3>Where the player can win — and where the defence has the edge</h3></div><span className="pm-panel-meta">ZONE COMPARISON</span></div>
+   <div className="matchup-signal-grid">
+    <div className="matchup-signal advantage"><small>BEST SHARED ADVANTAGE</small><b>{best?.name||"No clear shared edge"}</b><p>{best?"Player: "+fmt(best.pd)+" vs expected · Opponent allows: "+fmt(best.dd)+" vs expected":"The charts do not show a zone where both indicators are clearly favourable."}</p></div>
+    <div className="matchup-signal disadvantage"><small>TOUGHEST SHARED ZONE</small><b>{tough?.name||"No clear shared disadvantage"}</b><p>{tough?"Player: "+fmt(tough.pd)+" vs expected · Opponent allows: "+fmt(tough.dd)+" vs expected":"The charts do not show a zone where both indicators are clearly unfavourable."}</p></div>
+   </div>
+   <div className="matchup-zone-list">{edges.map(x=>{const positive=x.pd>=.05&&x.dd>=.05,negative=x.pd<=-.05&&x.dd<=-.05;return <div className="matchup-zone-row" key={x.key}><b>{x.name}</b><span className={x.pd>=0?"zone-positive":"zone-negative"}>Player {fmt(x.pd)}</span><span className={x.dd>=0?"zone-negative":"zone-positive"}>Defence allows {fmt(x.dd)}</span><em className={positive?"advantage-text":negative?"disadvantage-text":"mixed-text"}>{positive?"PLAYER EDGE":negative?"DEFENCE EDGE":"MIXED"}</em></div>;})}</div>
+   <div className="court-data-note">Positive values mean scoring above the zone's expected points per shot. A player edge requires both the player and opponent-defence indicators to be favourable; a defence edge requires both to be unfavourable. Samples are shown on the court cards. This is a directional shot-zone comparison, not a guaranteed outcome or positional DvP rating.</div>
+  </section>;
+ }
+
  function PlayerProfile(){
   if(!player)return <div className="pm-empty-profile"><div className="eyebrow">PLAYER RESEARCH</div><h2>Select a player</h2><p>Choose a name from today's prop board to open the full player breakdown.</p><button className="btn primary" onClick={()=>setSection("Home")}>Back to today's board</button></div>;
   const game=games.find(e=>(e.competitions?.[0]?.competitors||[]).some(c=>teamName(c)===player.team)),cs=game?.competitions?.[0]?.competitors||[],opp=cs.find(c=>teamName(c)!==player.team),opponent=opp?teamName(opp):null,abbr=roster.find(p=>p.team===opponent)?.team_abbreviation,code=({SA:"SAS",GS:"GSW",NO:"NOP",NY:"NYK",UTAH:"UTA",WSH:"WAS"})[abbr]||abbr;
