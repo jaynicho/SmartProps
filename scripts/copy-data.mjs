@@ -3,7 +3,7 @@ import { constants } from "node:fs";
 
 await mkdir("public/data", { recursive: true });
 
-for (const name of ["nba.json", "odds.json"]) {
+for (const name of ["nba.json", "odds.json", "shotcharts.json"]) {
   const source = `data/${name}`;
   try {
     await access(source, constants.R_OK);
