@@ -80,10 +80,47 @@ try:
                 games.append({"id": event["id"], "date": event.get("date")})
     unique_games = {game["id"]: game for game in games}
     allowed = defaultdict(list)
+    player_games = defaultdict(list)
     for event_id, game in unique_games.items():
         summary = fetch(f"{BASE}/summary?event={event_id}")
         box = summary.get("boxscore", {})
         teams = box.get("teams", [])
+        # ESPN boxscore player groups expose stat labels alongside each player's
+        # stat values. Keep only fields whose labels are explicitly present.
+        for player_group in box.get("players", []):
+            team_name = player_group.get("team", {}).get("displayName", "Unknown")
+            team_id = str(player_group.get("team", {}).get("id", ""))
+            for category in player_group.get("statistics", []):
+                labels = category.get("names", category.get("labels", []))
+                for athlete_row in category.get("athletes", []):
+                    athlete = athlete_row.get("athlete", {})
+                    raw_stats = athlete_row.get("stats", [])
+                    if not athlete.get("id") or not labels or not isinstance(raw_stats, list):
+                        continue
+                    values = {}
+                    for label, raw in zip(labels, raw_stats):
+                        key = str(label).lower().replace(" ", "").replace("_", "")
+                        try:
+                            if key in ("points", "rebounds", "totalrebounds", "assists", "minutes"):
+                                if key == "minutes":
+                                    # Minutes may be formatted as MM:SS.
+                                    value = float(str(raw).split(":")[0])
+                                else:
+                                    value = float(str(raw).replace(",", ""))
+                                normalized = "rebounds" if key == "totalrebounds" else key
+                                values[normalized] = value
+                        except (TypeError, ValueError):
+                            continue
+                    if any(k in values for k in ("points", "rebounds", "assists")):
+                        player_games[str(athlete["id"])].append({
+                            "player_id": str(athlete["id"]),
+                            "player": athlete.get("displayName", athlete.get("fullName", "Unknown")),
+                            "team_id": team_id,
+                            "team": team_name,
+                            "date": game.get("date"),
+                            "game_id": event_id,
+                            **values,
+                        })
         if len(teams) < 2:
             continue
         parsed = []
@@ -137,6 +174,31 @@ try:
         "ok": True, "window_days": 10, "count": len(defense),
         "note": "Team-level opponent box-score averages; not position-based DvP.",
         "teams": defense,
+    }
+
+    players = []
+    for player_id, records in player_games.items():
+        records.sort(key=lambda row: row.get("date") or "", reverse=True)
+        row = {
+            "player_id": player_id,
+            "player": records[0]["player"],
+            "team_id": records[0]["team_id"],
+            "team": records[0]["team"],
+            "games_sampled": len(records),
+            "recent_games": records[:10],
+        }
+        for window in (5, 10):
+            sample = records[:window]
+            row[f"games_l{window}"] = len(sample)
+            for stat in ("points", "rebounds", "assists", "minutes"):
+                vals = [game[stat] for game in sample if stat in game]
+                row[f"{stat}_l{window}"] = round(sum(vals) / len(vals), 1) if vals else None
+        players.append(row)
+    players.sort(key=lambda row: row.get("games_l10", 0), reverse=True)
+    snapshot["feeds"]["player_logs"] = {
+        "ok": True, "window_days": 10, "count": len(players),
+        "note": "Player box-score averages from completed games in the last 10 calendar days; sample sizes vary.",
+        "players": players,
     }
 except Exception as exc:
     snapshot["feeds"]["team_defense"] = {"ok": False, "error": str(exc)}
