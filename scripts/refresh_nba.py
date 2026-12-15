@@ -225,7 +225,7 @@ try:
     roster_players = snapshot.get("feeds", {}).get("rosters", {}).get("players", [])
     season_year = NOW.year + 1 if NOW.month >= 7 else NOW.year
     old_feed = PREVIOUS_SNAPSHOT.get("feeds", {}).get("season_gamelogs", {})
-    cache_fresh = old_feed.get("season") == season_year and old_feed.get("refreshed_date") == NOW.strftime("%Y-%m-%d") and isinstance(old_feed.get("players"), list)
+    cache_fresh = old_feed.get("collector_version") == 2 and old_feed.get("season") == season_year and old_feed.get("refreshed_date") == NOW.strftime("%Y-%m-%d") and isinstance(old_feed.get("players"), list)
     cached = {str(x.get("player_id")): x for x in old_feed.get("players", []) if x.get("player_id") is not None} if cache_fresh else {}
     todo = [p for p in roster_players if str(p.get("id", "")) and str(p.get("id")) not in cached]
     fetched_count, errors = 0, []
@@ -257,7 +257,7 @@ try:
     season_rows = sorted(cached.values(), key=lambda x: (x.get("team") or "", x.get("player") or ""))
     snapshot["feeds"]["season_gamelogs"] = {
         "ok": bool(season_rows), "source": "ESPN public Web API v3 (unofficial; free)",
-        "season": season_year,
+        "season": season_year, "collector_version": 2,
         "refreshed_date": old_feed.get("refreshed_date") if cache_fresh else NOW.strftime("%Y-%m-%d"),
         "players_count": len(season_rows),
         "players_with_games": sum(1 for x in season_rows if x.get("games_played", 0) > 0),
