@@ -795,9 +795,10 @@ loadSmartPropNBA();
    const played=(p.games||[]).filter(g=>Number.isFinite(Number(g[stat])));
    const rate=rows=>{
     const valid=(rows||[]).filter(g=>Number.isFinite(Number(g[stat])));
-    const over=valid.filter(g=>Number(g[stat])>line).length;
     const push=valid.filter(g=>Number(g[stat])===line).length;
-    return valid.length?Math.round(over/valid.length*100)+'% ('+over+'/'+valid.length+')':'—';
+    const decided=valid.filter(g=>Number(g[stat])!==line);
+    const over=decided.filter(g=>Number(g[stat])>line).length;
+    return decided.length?Math.round(over/decided.length*100)+'% ('+over+'/'+decided.length+(push?', '+push+' push':'')+')':'—';
    };
    const pushes=played.filter(g=>Number(g[stat])===line).length;
    const splitRates=[5,10,15,20].map(n=>'L'+n+' '+rate((p.games||[]).slice(0,n))).join(' · ');
