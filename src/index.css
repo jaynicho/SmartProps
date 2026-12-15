@@ -128,3 +128,30 @@
 .zone-status.strong{background:#123d30;color:#8ce6c3;border:1px solid #286e55}
 .zone-status.watch{background:#49391d;color:#f0ce82;border:1px solid #82652f}
 @media(max-width:600px){.heatmap-heading{align-items:flex-start;flex-direction:column}.heatmap-heading span{text-align:left}.heat-zone-labels{font-size:11px}.heat-zone-badges{font-size:9px}}
+
+
+/* Professional hardwood half-court and player-vs-defence zone read */
+.court-card-real{background:linear-gradient(160deg,#101c29,#09121c 76%);border-color:#314256;box-shadow:0 14px 34px #0005,inset 0 1px #ffffff0b}
+.heat-court-real{max-width:600px;border:1px solid #d3b58c;border-radius:7px;background:#9b744e;box-shadow:0 10px 24px #0005}
+.court-floor-labels{font:800 10px "DM Mono",monospace;letter-spacing:.10em;text-anchor:middle;fill:#fff;text-shadow:0 2px 4px #10151c,0 0 7px #10151c;pointer-events:none}
+.court-floor-status{font:900 9px "DM Mono",monospace;letter-spacing:.12em;text-anchor:middle;fill:#fff;text-shadow:0 2px 4px #10151c,0 0 7px #10151c;pointer-events:none}
+.player-legend .zone-legend-hot{background:#167452}
+.player-legend .zone-legend-cold{background:#a83f43}
+.defense-legend .zone-legend-hot{background:#a83f43}
+.defense-legend .zone-legend-cold{background:#167452}
+.matchup-read{display:grid;gap:12px}
+.matchup-signal-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.matchup-signal{min-width:0;padding:13px;border:1px solid #2b4051;border-radius:6px;background:#0b1823}
+.matchup-signal small{display:block;font:800 8px "DM Mono",monospace;letter-spacing:.09em;color:#8fa2b6}
+.matchup-signal b{display:block;margin-top:8px;font-size:15px;color:#e8f1f7}
+.matchup-signal p{margin:6px 0 0;color:#91a3b6;font-size:9px;line-height:1.55}
+.matchup-signal.advantage{border-top:3px solid #37b889;background:linear-gradient(145deg,#10271f,#0b1823)}
+.matchup-signal.disadvantage{border-top:3px solid #d16c68;background:linear-gradient(145deg,#2a191c,#0b1823)}
+.matchup-zone-list{display:grid;gap:0;border:1px solid #25384b;border-radius:6px;overflow:hidden}
+.matchup-zone-row{display:grid;grid-template-columns:minmax(95px,1.2fr) 1fr 1.2fr auto;gap:9px;align-items:center;padding:10px 11px;border-bottom:1px solid #223347;background:#0d1925;font-size:9px}
+.matchup-zone-row:last-child{border-bottom:0}
+.matchup-zone-row>b{color:#dce7f1;font-size:9px}
+.matchup-zone-row>span{font:8px "DM Mono",monospace;color:#aebdcb}
+.matchup-zone-row>em{font:800 7px "DM Mono",monospace;font-style:normal;letter-spacing:.06em;white-space:nowrap}
+.advantage-text{color:#70dfb5}.disadvantage-text{color:#f08d83}.mixed-text{color:#e6c47c}
+@media(max-width:600px){.matchup-signal-grid{grid-template-columns:1fr}.matchup-zone-row{grid-template-columns:1fr 1fr;gap:6px}.matchup-zone-row>b{grid-column:1/-1}.matchup-zone-row>em{justify-self:start}.court-floor-labels{font-size:10px}.court-floor-status{font-size:9px}}
