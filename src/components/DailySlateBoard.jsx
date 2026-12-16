@@ -4,7 +4,7 @@ const LABELS={points:"Points",rebounds:"Rebounds",assists:"Assists",steals:"Stea
 const odds=v=>Number(v)>0?"+"+v:String(v);
 export default function DailySlateBoard({onSelectPlayer,onAddLeg}){
  const[data,setData]=useState(null),[oddsData,setOddsData]=useState(null),[error,setError]=useState(""),[rank,setRank]=useState(10),[metric,setMetric]=useState("all"),[opponent,setOpponent]=useState("all"),[legs,setLegs]=useState([]);
- useEffect(()=>{let live=true;const base=import.meta.env.BASE_URL||"/";fetch(base.replace(/\/$/,"")+"/data/nba-props.json").then(r=>{if(!r.ok)throw Error("Daily Slate feed returned "+r.status);return r.json()}).then(v=>{if(live)setData(v)}).catch(e=>{if(live)setError(e.message)});return()=>{live=false}},[]);
+ useEffect(()=>{let live=true;const base=import.meta.env.BASE_URL||"/",root=base.replace(/\/$/,"");Promise.all([fetch(root+"/data/nba-props.json"),fetch(root+"/data/odds.json")]).then(async([a,b])=>{if(!a.ok)throw Error("Daily Slate feed returned "+a.status);const normalized=await a.json();const lines=b.ok?await b.json():null;if(live){setData(normalized);setOddsData(lines)}}).catch(e=>{if(live)setError(e.message)});return()=>{live=false}},[]);
  const joinedProps=useMemo(()=>{
   if(!data?.players||!oddsData?.ok||!Array.isArray(oddsData.events))return [];
   const supported={player_points:"points",player_rebounds:"rebounds",player_assists:"assists",player_steals:"steals",player_blocks:"blocks",player_turnovers:"turnovers"};
