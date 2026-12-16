@@ -1,0 +1,31 @@
+name: Sync normalized NBA Daily Slate
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nba-daily-slate-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Normalize ESPN snapshot
+        run: node scripts/sync-nba-props.mjs
+      - name: Commit normalized data only when changed
+        run: |
+          git add public/data/nba-props.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git commit -m "chore(data): refresh NBA Daily Slate"
+          git pull --rebase origin main
+          git push
