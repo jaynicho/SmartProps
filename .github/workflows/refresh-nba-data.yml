@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - "scripts/refresh_nba.py"
+      - "scripts/position_defense.py"
       - ".github/workflows/refresh-nba-data.yml"
   schedule:
     - cron: "17 * * * *"
