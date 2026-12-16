@@ -1,12 +1,7 @@
-// Age thresholds reflect the expected update cadence of each source.
+// Freshness is evaluated against the datasets the matchup engine actually consumes.
 const SOURCES = [
   { key: "nba", label: "NBA stats & defense", getTime: d => d?.updated_at, staleAfter: 2 * 60 * 60 * 1000, cadence: "Hourly feed" },
-  { key: "odds", label: "FanDuel prop lines", getTime: d => d?.updated_at, staleAfter: 90 * 60 * 1000, cadence: "30-minute feed" },
-  { key: "shots", label: "Shot charts & zones", getTime: d => d?.updated_at, getCoverage: d => {
-      const players = Object.keys(d?.players || {}).length;
-      const teams = Object.keys(d?.teams || {}).length;
-      return `${players} player chart${players === 1 ? "" : "s"} · ${teams} team chart${teams === 1 ? "" : "s"}`;
-    }, staleAfter: 7 * 24 * 60 * 60 * 1000, cadence: "Season cache · scheduled low-budget refresh" }
+  { key: "odds", label: "FanDuel prop lines", getTime: d => d?.updated_at, staleAfter: 90 * 60 * 1000, cadence: "30-minute feed" }
 ];
 
 function ageLabel(ms) {
@@ -29,17 +24,23 @@ function describe(source, data) {
   };
 }
 
-export default function DataFreshness({ nba, odds, shotcharts }) {
-  const values = { nba, odds, shots: shotcharts };
-  const rows = SOURCES.map(source => ({
-    ...source,
-    ...describe(source, values[source.key]),
-    coverage: source.getCoverage?.(values[source.key]) || "",
-    coverageLimited: source.key === "shots" && (
-      Object.keys(values.shots?.players || {}).length < 5 ||
-      Object.keys(values.shots?.teams || {}).length < 5
-    )
-  }));
+export default function DataFreshness({ nba, odds, playerZoneProfiles, zoneDefense }) {
+  const playerCount = Object.keys(playerZoneProfiles?.players || {}).length;
+  const teamCount = Object.keys(zoneDefense?.teams || {}).length;
+  const profileTime = playerZoneProfiles?.generated_at;
+  const defenseTime = zoneDefense?.generated_at;
+  const timestamps = [profileTime, defenseTime].filter(Boolean).map(v => new Date(v).getTime()).filter(Number.isFinite);
+  const zonesTime = timestamps.length === 2 ? new Date(Math.min(...timestamps)).toISOString() : null;
+  const zoneAge = zonesTime ? describe({ getTime: d => d?.updated_at, staleAfter: 48 * 60 * 60 * 1000 }, { updated_at: zonesTime }) : { status: "missing", age: "No timestamp", time: "Not available" };
+  const rows = [
+    ...SOURCES.map(source => ({ ...source, ...describe(source, source.key === "nba" ? nba : odds) })),
+    {
+      key: "zones", label: "Shot charts & zones", ...zoneAge,
+      cadence: "ESPN season cache · daily refresh",
+      coverage: playerCount + " player profiles · " + teamCount + " team defenses",
+      coverageLimited: playerCount < 5 || teamCount < 5
+    }
+  ];
   const issues = rows.filter(row => row.status !== "fresh" || row.coverageLimited);
   return <section className="sp-freshness" aria-label="Data freshness">
     <div className="sp-freshness-head">
@@ -53,7 +54,7 @@ export default function DataFreshness({ nba, odds, shotcharts }) {
         <small>{row.status === "missing" ? row.time : row.time + " · " + row.cadence + (row.coverage ? " · " + row.coverage : "")}</small>
         {row.status === "stale" && <em>Older than expected</em>}
         {row.status === "missing" && <em>Feed unavailable</em>}
-        {row.coverageLimited && <em>Coverage limited — fewer than 5 player or team charts cached</em>}
+        {row.coverageLimited && <em>Coverage limited — fewer than 5 player profiles or team defenses cached</em>}
       </div>)}
     </div>
     {issues.length > 0 && <p className="sp-freshness-note">Use caution with shortlist grades when a required source is stale or unavailable. Missing data is not filled in or estimated.</p>}
