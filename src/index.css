@@ -560,3 +560,16 @@
 .pm-shot-share-track i{display:block;height:100%;background:#55cda3;border-radius:8px}
 .pm-profile-data-note{margin:13px 0 0}
 @media(max-width:650px){.pm-profile-data-view{padding-top:13px}.pm-profile-data-heading b{font-size:15px}.pm-profile-data-heading span,.pm-profile-data-note{font-size:12px}.pm-similar-grid,.pm-shot-type-grid{grid-template-columns:1fr}.pm-similar-card,.pm-shot-type-card{padding:13px}.pm-similar-card>div:first-child b,.pm-shot-type-card>b{font-size:15px}.pm-similar-card>strong,.pm-shot-type-card>strong{font-size:24px}}
+
+
+/* Integrated ZONES workspace */
+.pm-zones-page{display:grid;gap:14px;animation:overviewIn .25s ease-out}
+.pm-zone-game-active{border-color:#55dfae!important;background:linear-gradient(110deg,#102b22,#0b1721)!important;box-shadow:inset 0 0 0 1px #55dfae35}
+.pm-zones-controls{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(240px,1.2fr);gap:12px;align-items:end}
+.pm-zones-mode-tabs{grid-column:1/-1;margin:0!important}
+.pm-zones-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pm-zones-support-grid h3{margin:5px 0 0;font-size:14px}
+.pm-zones-support-grid .pm-template-unavailable{margin-top:12px}
+.pm-template-unavailable.compact{padding:13px}
+.pm-zones-page .pm-court-legend{margin-top:0}
+@media(max-width:650px){.pm-zones-controls{grid-template-columns:1fr}.pm-zones-support-grid{grid-template-columns:1fr}.pm-zones-page .pm-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
