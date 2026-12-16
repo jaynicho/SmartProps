@@ -7,7 +7,7 @@ from scripts.matchup_engine import ZONES
 class ZoneDefenseTests(unittest.TestCase):
     def test_ranks_only_teams_with_minimum_zone_sample(self):
         shots = []
-        for team, made_count, total in (("BOS", 18, 30), ("NYK", 9, 30), ("MIA", 2, 5)):
+        for team, made_count, total in (("BOS", 18, 30), ("NY", 9, 30), ("MIA", 2, 5)):
             for i in range(total):
                 shots.append({
                     "OPP_TEAM": team,
@@ -18,8 +18,9 @@ class ZoneDefenseTests(unittest.TestCase):
                 })
         payload = build_zone_defense(shots, min_attempts=10)
         self.assertEqual(payload["shot_count"], 65)
+        self.assertEqual(payload["teams"]["NY"][ZONES[0]]["defensive_rank"], 1)
         self.assertEqual(payload["teams"]["BOS"][ZONES[0]]["defensive_rank"], 2)
-        self.assertEqual(payload["teams"]["NYK"][ZONES[0]]["defensive_rank"], 1)
+        self.assertEqual(payload["teams"]["NY"][ZONES[0]]["sample_status"], "qualified")
         self.assertIsNone(payload["teams"]["MIA"][ZONES[0]]["defensive_rank"])
         self.assertEqual(payload["teams"]["MIA"][ZONES[0]]["sample_status"], "insufficient_sample")
         self.assertEqual(payload["teams"]["BOS"][ZONES[0]]["qualified_teams"], 2)
