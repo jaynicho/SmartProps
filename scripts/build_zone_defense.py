@@ -17,11 +17,23 @@ except ImportError:
 DEFAULT_INPUT = Path("data/nba_shots_v2/games")
 DEFAULT_OUTPUT = Path("data/zone_defense.json")
 
+# ESPN team abbreviations for the 30 NBA franchises. Non-NBA labels are excluded.
+NBA_TEAMS = {
+    "ATL", "BKN", "BOS", "CHA", "CHI", "CLE", "DAL", "DEN", "DET", "GS",
+    "HOU", "IND", "LAC", "LAL", "MEM", "MIA", "MIL", "MIN", "NO", "NY",
+    "OKC", "ORL", "PHI", "PHX", "POR", "SA", "SAC", "TOR", "UTAH", "WSH",
+}
+TEAM_ALIASES = {"NYK": "NY", "GSW": "GS", "SAS": "SA", "NOP": "NO", "WAS": "WSH", "UTA": "UTAH"}
+
 
 def build_zone_defense(shots: list[dict[str, Any]], min_attempts: int = 30) -> dict[str, Any]:
     if min_attempts < 1:
         raise ValueError("min_attempts must be positive.")
-    teams = sorted({str(s.get("OPP_TEAM", "")).upper() for s in shots if s.get("OPP_TEAM")})
+    teams = sorted({
+        TEAM_ALIASES.get(str(s.get("OPP_TEAM", "")).upper(), str(s.get("OPP_TEAM", "")).upper())
+        for s in shots if s.get("OPP_TEAM")
+        and TEAM_ALIASES.get(str(s.get("OPP_TEAM", "")).upper(), str(s.get("OPP_TEAM", "")).upper()) in NBA_TEAMS
+    })
     attempts = defaultdict(lambda: defaultdict(int))
     makes = defaultdict(lambda: defaultdict(int))
     league_attempts = defaultdict(int)
@@ -31,8 +43,9 @@ def build_zone_defense(shots: list[dict[str, Any]], min_attempts: int = 30) -> d
 
     for shot in shots:
         zone = shot.get("SHOT_ZONE_BASIC")
-        team = str(shot.get("OPP_TEAM", "")).upper()
-        if zone not in ZONES or not team:
+        raw_team = str(shot.get("OPP_TEAM", "")).upper()
+        team = TEAM_ALIASES.get(raw_team, raw_team)
+        if zone not in ZONES or team not in NBA_TEAMS:
             continue
         try:
             made = int(shot.get("SHOT_MADE_FLAG"))
@@ -85,6 +98,7 @@ def build_zone_defense(shots: list[dict[str, Any]], min_attempts: int = 30) -> d
 
     return {
         "source": "ESPN NBA Site API v2",
+        "ranking_definition": "Rank 1 = lowest opponent FG% allowed (toughest); rank 30 = highest opponent FG% allowed (weakest). Only the 30 NBA franchises are ranked.",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "minimum_attempts_per_team_zone": min_attempts,
         "game_count": len(game_ids),
