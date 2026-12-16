@@ -1,15 +1,18 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 const num=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?null:Number(v);
 const fmt=v=>v===null||v===undefined?"—":Number(v).toFixed(1);
 const broad=p=>({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"}[String(p||"").toUpperCase()]||String(p||"").toUpperCase());
 const normalize=s=>String(s||"").trim().toLowerCase();
 function tier(rank,count=30){if(rank==null||!Number.isFinite(Number(rank)))return"unranked";const n=Number(rank),soft=Math.max(1,count-9);return n>=soft?"soft":n>=soft-10?"middle":n>=soft-15?"tough":"toughest";}
 export default function UnifiedPlayerResearch({player,opponent,market,markets,onMarketChange,marketValue,marketRows,games:gameRows=[],line,odds,positionDefenseRows=[]}){
+ const [manualLine,setManualLine]=useState(line==null?"":String(line));
+ useEffect(()=>setManualLine(line==null?"":String(line)),[market,line]);
+ const activeLine=manualLine.trim()===""?null:num(manualLine);
  const games=gameRows.filter(g=>marketValue(g)!==null);
  const avg=rows=>rows.length?rows.reduce((s,g)=>s+(num(marketValue(g))||0),0)/rows.length:null;
  const mins=(rows)=>{const a=rows.map(g=>num(g.minutes)).filter(v=>v!==null);return a.length? a.reduce((s,v)=>s+v,0)/a.length:null;};
  const selected=markets.find(m=>m.key===market)||markets[0];
- const hit=rows=>{if(line===null||line===undefined)return null;const decided=rows.map(marketValue).filter(v=>num(v)!==null&&Number(v)!==Number(line));const wins=decided.filter(v=>Number(v)>Number(line)).length;return{wins,total:decided.length,pct:decided.length?Math.round(wins/decided.length*100):null};};
+ const hit=rows=>{if(activeLine===null)return null;const decided=rows.map(marketValue).filter(v=>num(v)!==null&&Number(v)!==activeLine);const wins=decided.filter(v=>Number(v)>activeLine).length;return{wins,total:decided.length,pct:decided.length?Math.round(wins/decided.length*100):null};};
  const h5=hit(games.slice(0,5)),h10=hit(games.slice(0,10)),h20=hit(games.slice(0,20)),season=hit(games);
  const position=broad(player.position);
  const dvpRows=positionDefenseRows.filter(r=>String(r.position||"").toUpperCase()===position);
@@ -29,16 +32,20 @@ export default function UnifiedPlayerResearch({player,opponent,market,markets,on
   <div className="pm-unified-hitrow">{[["L5",h5],["L10",h10],["L20",h20],["SEASON",season]].map(([label,h])=><div key={label}><small>{label} OVER HIT RATE</small><b>{h?.pct==null?"—":h.pct+"%"}</b><span>{h?h.wins+"/"+h.total+" decided": "No line / sample"}</span></div>)}</div>
   <div className="pm-unified-chart">
    <div className="pm-unified-loghead"><b>LAST 10 GAMES · PERFORMANCE CHART</b><span>{selected.label} · minutes below</span></div>
-   {sample.length?<><div className="pm-unified-chart-scroll"><svg viewBox="0 0 360 145" role="img" aria-label={selected.label+" results over the last ten games compared with the FanDuel line"} className="pm-unified-chart-svg">
-    {(()=>{const vals=sample.map(g=>num(marketValue(g))).filter(v=>v!==null);const top=Math.max(1,...vals,...(num(line)!==null?[num(line)]:[]))*1.12;const y=v=>112-(v/top)*88;const threshold=num(line);return <g>
-     {[0,.5,1].map((p,i)=><g key={i}><line x1="22" x2="350" y1={112-p*88} y2={112-p*88} stroke="currentColor" opacity=".13" strokeDasharray="3 5"/><text x="18" y={116-p*88} textAnchor="end" fontSize="7" fill="currentColor" opacity=".65">{(top*p).toFixed(0)}</text></g>)}
-     {threshold!==null?<g><line x1="22" x2="350" y1={y(threshold)} y2={y(threshold)} stroke="#f0b84b" strokeWidth="1.5" strokeDasharray="5 4"/><text x="348" y={Math.max(8,y(threshold)-4)} textAnchor="end" fontSize="7" fontWeight="800" fill="#f0b84b">LINE {threshold}</text></g>:null}
-     {sample.map((g,i)=>{const v=num(marketValue(g));const x=26+i*32;const barY=v===null?112:y(v);const h=v===null?0:112-barY;const won=threshold!==null&&v!==null&&v>threshold;return <g key={g.game_id||g.date||i}><title>{g.opponent||"Opponent unavailable"} · {v===null?"No stat":v} · {num(g.minutes)===null?"Minutes unavailable":Math.round(num(g.minutes))+" minutes"}</title><rect x={x} y={barY} width="19" height={h} rx="3" fill={v===null?"#64748b":won?"#22c55e":"#38bdf8"} opacity=".9"/>{v!==null?<text x={x+9.5} y={Math.max(8,barY-4)} textAnchor="middle" fontSize="7" fontWeight="800" fill="currentColor">{v}</text>:null}</g>;})}
+   {sample.length?<><div className="pm-unified-chart-scroll"><svg viewBox="0 0 360 96" role="img" aria-label={selected.label+" results over the last ten games compared with your selected line"} className="pm-unified-chart-svg">
+    {(()=>{const vals=sample.map(g=>num(marketValue(g))).filter(v=>v!==null);const top=Math.max(1,...vals,...(activeLine!==null?[activeLine]:[]))*1.12;const y=v=>78-(v/top)*62;const threshold=activeLine;return <g>
+     {[0,.5,1].map((p,i)=><g key={i}><line x1="22" x2="350" y1={78-p*62} y2={78-p*62} stroke="currentColor" opacity=".13" strokeDasharray="3 5"/><text x="18" y={81-p*62} textAnchor="end" fontSize="7" fill="currentColor" opacity=".65">{(top*p).toFixed(0)}</text></g>)}
+     {threshold!==null?<g><line x1="22" x2="350" y1={y(threshold)} y2={y(threshold)} stroke="#f0b84b" strokeWidth="1.5" strokeDasharray="5 4"/><text x="348" y={Math.max(8,y(threshold)-4)} textAnchor="end" fontSize="7" fontWeight="800" fill="#f0b84b">YOUR LINE {threshold}</text></g>:null}
+     {sample.map((g,i)=>{const v=num(marketValue(g));const x=29+i*32.8;const barY=v===null?78:y(v);const h=v===null?0:78-barY;const won=threshold!==null&&v!==null&&v>threshold;return <g key={g.game_id||g.date||i}><title>{g.opponent||"Opponent unavailable"} · {v===null?"No stat":v} · {num(g.minutes)===null?"Minutes unavailable":Math.round(num(g.minutes))+" minutes"}</title><rect x={x} y={barY} width="19" height={h} rx="3" fill={v===null?"#64748b":won?"#22c55e":"#38bdf8"} opacity=".9"/>{v!==null?<text x={x+9.5} y={Math.max(8,barY-4)} textAnchor="middle" fontSize="7" fontWeight="800" fill="currentColor">{v}</text>:null}</g>;})}
     </g>})()}
    </svg></div><div className="pm-unified-game-meta">{sample.map((g,i)=>{const code=logoCode(g.opponent);return <div key={g.game_id||g.date||i} title={g.opponent||"Opponent unavailable"}>{code?<img src={"https://a.espncdn.com/i/teamlogos/nba/500/"+code+".png"} alt={g.opponent||"NBA team"} loading="lazy"/>:<span className="pm-unified-logo-fallback">{String(g.opponent||"?").slice(0,2).toUpperCase()}</span>}<small>{num(g.minutes)===null?"—":Math.round(num(g.minutes))+"m"}</small></div>;})}</div></>:<div className="pm-data-empty compact">No verified game-log values are available to chart.</div>}
    <div className="pm-unified-chart-legend"><span><i style={{background:"#38bdf8"}}/>Below / equal to line</span><span><i style={{background:"#22c55e"}}/>Over hit</span><span><i style={{background:"#f0b84b"}}/>FanDuel line</span></div>
   </div>
-  <div className="pm-unified-controls"><label>Market<select className="select" value={market} onChange={e=>onMarketChange(e.target.value)}>{markets.map(m=><option key={m.key} value={m.key}>{m.label}</option>)}</select></label><div className="pm-unified-line"><small>FANDUEL LINE</small><b>{line===null?"Not available":line+" OVER"}</b><span>{odds===undefined?"Odds unavailable":Number(odds)>0?"+"+odds:odds}</span></div></div>
+  <div className="pm-unified-controls">
+   <label>Market<select className="select" value={market} onChange={e=>onMarketChange(e.target.value)}>{markets.map(m=><option key={m.key} value={m.key}>{m.label}</option>)}</select></label>
+   <div className="pm-unified-line"><small>FANDUEL REFERENCE</small><b>{line===null?"Not available":line+" OVER"}</b><span>{odds===undefined?"Odds unavailable":Number(odds)>0?"+"+odds:odds}</span></div>
+   <label className="pm-unified-custom-line">YOUR LINE<input className="input" type="number" inputMode="decimal" step="0.5" min="0" value={manualLine} placeholder="Enter line" onChange={e=>setManualLine(e.target.value)}/><button type="button" className="pm-unified-reset" onClick={()=>setManualLine(line==null?"":String(line))} disabled={line==null||String(line)===manualLine}>Use FD line</button></label>
+  </div>
   <div className="pm-unified-dvp"><div className="pm-dvp-head"><div><b>{opponent||"Upcoming opponent"} · {position} defense vs position</b><span>Rank #1 toughest → highest rank softest · sample-based</span></div><span className="pm-panel-meta">{current?.games_sampled?current.games_sampled+" GAMES":"NO DVP ROW"}</span></div>
    {current?<div className="pm-unified-dvpgrid">{["points","rebounds","assists"].map(k=><div key={k}><small>{k.toUpperCase()} ALLOWED / GAME</small><b>{fmt(current[k+"_allowed_l10"])}</b><span className={"pm-dvp-rank "+tier(current[k+"_allowed_rank_l10"],current[k+"_allowed_rank_count_l10"])}>{current[k+"_allowed_rank_l10"]==null?"Rank unavailable":"#"+current[k+"_allowed_rank_l10"]+" / "+(current[k+"_allowed_rank_count_l10"]||"—")}</span></div>)}</div>:<p className="court-data-note">No verified {position} DvP row for {opponent||"this opponent"}. The feed may provide only broad G/F/C groups; no five-position split is estimated.</p>}
   </div>
