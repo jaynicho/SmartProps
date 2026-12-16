@@ -260,3 +260,96 @@
 .sp-freshness-item.stale .sp-freshness-label i,.sp-freshness-item.missing .sp-freshness-label i{background:#e8b94f;box-shadow:0 0 8px #e8b94f55}
 .sp-freshness-note{margin:10px 0 0;color:#d9bd7b;font-size:9px;line-height:1.45}
 @media(max-width:600px){.sp-freshness{padding:10px}.sp-freshness-grid{grid-template-columns:1fr}.sp-freshness-item{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px}.sp-freshness-label{grid-column:1}.sp-freshness-item strong{grid-column:2;grid-row:1}.sp-freshness-item small{grid-column:1}.sp-freshness-item em{grid-column:2;grid-row:2;text-align:right}}
+
+
+/* Mobile-first player profile readability and charts */
+@media (max-width: 650px) {
+  .sp-main, .pm-profile, .pm-profile-main, .pm-profile-columns,
+  .pm-court-module, .pm-panel, .pm-universal-prop-view {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .sp-main { padding: 12px 10px 24px !important; overflow-x: clip; }
+  .pm-profile { gap: 10px; }
+  .pm-profile-crumb { gap: 6px; font-size: 10px !important; flex-wrap: wrap; }
+  .pm-player-hero { display: grid !important; grid-template-columns: 44px minmax(0,1fr); gap: 10px !important; padding: 12px !important; }
+  .pm-player-identity h2 { font-size: 20px !important; line-height: 1.2; }
+  .pm-player-identity p { font-size: 12px !important; line-height: 1.45; }
+  .pm-profile-actions { grid-column: 1 / -1; display:flex; justify-content:space-between; align-items:center; }
+  .pm-profile-tabs { overflow: hidden !important; justify-content:space-between; gap:5px !important; font-size:9px !important; }
+  .pm-profile-columns { grid-template-columns: minmax(0,1fr) !important; }
+  .pm-profile-main, .pm-profile-side { width:100%; }
+  .pm-panel { padding: 12px !important; }
+  .pm-panel-head { gap:8px !important; }
+  .pm-panel-head h3 { font-size:16px !important; line-height:1.25; }
+  .pm-panel-meta { font-size:9px !important; text-align:right; }
+  .eyebrow { font-size:10px !important; letter-spacing:.07em !important; }
+  .pm-research-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .pm-research-stat, .pm-research-hit { padding:10px !important; }
+  .pm-research-stat small, .pm-research-hit small,
+  .pm-template-kpis small, .pm-market-summary small,
+  .pm-profile-stat-grid small { font-size:9px !important; }
+  .pm-research-stat b, .pm-research-hit b { font-size:17px !important; }
+  .pm-research-stat span, .pm-research-hit span,
+  .pm-research-explanation p, .court-data-note,
+  .pm-market-footnote, .pm-market-coverage span { font-size:11px !important; line-height:1.5 !important; }
+  .pm-profile-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:7px !important; }
+  .pm-profile-stat-grid>div { padding:10px !important; }
+  .pm-profile-stat-grid b { font-size:19px !important; }
+  .pm-template-tabs, .pm-template-filters { gap:5px !important; flex-wrap:wrap; }
+  .pm-template-tabs button, .pm-template-filters button { font-size:10px !important; padding:8px 9px !important; }
+  .pm-template-player-line { grid-template-columns:minmax(0,1fr) !important; gap:10px !important; }
+  .pm-template-player-line>button { width:100%; }
+  .pm-template-kpis { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:6px !important; }
+  .pm-template-kpis>div { padding:8px 6px !important; min-width:0; }
+  .pm-template-kpis b { font-size:15px !important; }
+  .pm-template-filter-head { align-items:flex-start; gap:5px; flex-direction:column; }
+  .pm-prop-chart-wrap { height:220px !important; grid-template-columns:23px minmax(0,1fr) !important; padding:9px 5px 4px !important; overflow:hidden; }
+  .pm-prop-yaxis { font-size:9px !important; }
+  .pm-prop-bars { overflow:hidden !important; gap:2px !important; padding-left:0 !important; width:100%; }
+  .pm-prop-bar-col { flex:1 1 0 !important; min-width:0 !important; max-width:none !important; gap:3px !important; }
+  .pm-prop-bar { width:min(100%,22px) !important; padding-bottom:3px !important; }
+  .pm-prop-bar b { font-size:9px !important; }
+  .pm-prop-bar-col small { font-size:8px !important; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+  .pm-prop-bar-col>span { font-size:7px !important; }
+  .pm-template-legend { flex-wrap:wrap; gap:9px !important; font-size:10px !important; }
+  .pm-market-summary { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .pm-market-summary>div { min-width:0; padding:9px !important; }
+  .pm-market-summary b { font-size:16px !important; }
+  .pm-market-chart { gap:3px !important; padding:10px 5px 4px !important; min-width:0; overflow:hidden; }
+  .pm-market-bar-wrap { min-width:0 !important; gap:4px !important; }
+  .pm-market-bar-wrap>b { font-size:9px !important; }
+  .pm-market-bar-wrap>small { font-size:8px !important; }
+  .pm-court-module { padding:12px !important; gap:10px !important; }
+  .pm-court-head { flex-direction:column; gap:5px !important; }
+  .pm-court-head h3 { font-size:17px !important; }
+  .pm-court-head p { font-size:12px !important; line-height:1.5 !important; }
+  .pm-court-head .pm-panel-meta { text-align:left; font-size:10px !important; }
+  .pm-court-summary { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .pm-court-summary>div { padding:9px !important; }
+  .pm-court-summary small { font-size:9px !important; }
+  .pm-court-summary b { font-size:15px !important; }
+  .pm-court-stage { width:100%; min-width:0; padding:4px 2px !important; overflow:hidden; }
+  .pm-pro-court { width:100% !important; max-width:100% !important; height:auto !important; }
+  .pm-court-legend { justify-content:flex-start !important; gap:8px 12px !important; font-size:10px !important; }
+  .pm-court-legend i { width:11px; height:11px; }
+  .matchup-signal-grid { grid-template-columns:minmax(0,1fr) !important; gap:8px !important; }
+  .matchup-signal { padding:11px !important; }
+  .matchup-signal small { font-size:10px !important; }
+  .matchup-signal b { font-size:16px !important; }
+  .matchup-signal p { font-size:12px !important; line-height:1.5 !important; }
+  .pm-court-zone-grid { grid-template-columns:minmax(0,1fr) !important; gap:7px !important; }
+  .pm-court-zone-card { padding:11px !important; gap:6px !important; }
+  .pm-court-zone-card b { font:700 11px Inter,system-ui,sans-serif !important; }
+  .pm-court-zone-card strong { font-size:16px !important; }
+  .pm-court-zone-card>span { font-size:10px !important; }
+  .pm-court-zone-card>small { font-size:11px !important; line-height:1.45; }
+  .pm-court-footnote { font-size:11px !important; line-height:1.55 !important; }
+}
+@media (max-width: 390px) {
+  .sp-main { padding-left:8px !important; padding-right:8px !important; }
+  .pm-panel { padding:10px !important; }
+  .pm-prop-chart-wrap { height:205px !important; }
+  .pm-prop-bar-col>span { font-size:6px !important; }
+  .pm-court-module { padding:10px !important; }
+}
