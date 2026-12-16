@@ -43,7 +43,7 @@ export function buildDailySlate(nbaData, options = {}) {
     if(["3pm","threes","player_threes","three_pointers_made"].includes(market)||String(prop.side||"over").toLowerCase()!=="over")return false;
     const odds=number(prop.odds),line=number(prop.line),player=nbaData.players.find(p=>String(p.playerId)===String(prop.playerId));
     if(odds===null||odds<minOdds||line===null||!player)return false;
-    const metric=market.replace(/^player_/,"").replace(/s$/,"");
+    const metric=market.replace(/^player_/,"");
     const hit=windows(player.games||[],metric,line).L10;
     return hit.games>=5&&hit.hitRate!==null&&hit.hitRate>=minHitRateL10;
   }).map(prop=>({...prop,side:"over"}));
