@@ -29,7 +29,7 @@ function matchupDefense(opponent, position, market, defenseRows) {
   const rank = num(row[market + "_allowed_rank_l10"]);
   const allowed = num(row[market + "_allowed_l10"]);
   if (rank === null || allowed === null) return null;
-  return { rank, allowed, sample: num(row.games_sampled) || 0, position: row.position };
+  return { rank, allowed, sample: num(row.games_sampled) || 0, rankCount: num(row[market + "_allowed_rank_count_l10"]) || 30, position: row.position };
 }
 function playerShotStrength(player, opponent, roster, shotcharts) {
   const charts = shotcharts?.players || {};
@@ -59,8 +59,10 @@ function playerShotStrength(player, opponent, roster, shotcharts) {
 function assessOpportunity({ defense, windows, edge, seasonAverage, line, shot }) {
   const l10 = windows[10], l20 = windows[20];
   const defensiveSample = defense?.sample || 0;
-  const weakness = !defense ? null : defense.rank <= 5 ? "ELITE_SOFT_SPOT" : defense.rank <= 10 ? "SOFT_SPOT" : defense.rank <= 15 ? "MILD_EDGE" : "NO_CLEAR_WEAKNESS";
-  const defensePoints = !defense ? 0 : defense.rank <= 5 ? 30 : defense.rank <= 10 ? 24 : defense.rank <= 15 ? 12 : 0;
+  const softFloor = defense ? Math.max(1, defense.rankCount - 9) : 99;
+  const toughCeiling = defense ? Math.min(10, Math.max(1, Math.ceil(defense.rankCount / 3))) : 0;
+  const weakness = !defense ? null : defense.rank >= softFloor && defense.rankCount - defense.rank < 5 ? "ELITE_SOFT_SPOT" : defense.rank >= softFloor ? "SOFT_SPOT" : defense.rank >= Math.max(1, softFloor - 5) ? "MILD_EDGE" : "NO_CLEAR_WEAKNESS";
+  const defensePoints = !defense ? 0 : defense.rank >= softFloor && defense.rankCount - defense.rank < 5 ? 30 : defense.rank >= softFloor ? 24 : defense.rank >= Math.max(1, softFloor - 5) ? 12 : 0;
   const samplePoints = !defense ? 0 : defensiveSample >= 15 ? 10 : defensiveSample >= 10 ? 7 : defensiveSample >= 5 ? 3 : 0;
   const hitPoints = l10.pct === null ? 0 : l10.pct >= 70 ? 20 : l10.pct >= 60 ? 16 : l10.pct >= 50 ? 12 : l10.pct >= 40 ? 6 : 0;
   const longerHitPoints = l20.pct === null ? 0 : l20.pct >= 65 ? 15 : l20.pct >= 55 ? 11 : l20.pct >= 50 ? 7 : l20.pct >= 40 ? 3 : 0;
@@ -68,7 +70,7 @@ function assessOpportunity({ defense, windows, edge, seasonAverage, line, shot }
   const shotPoints = shot && shot.playerEdge > 0 && shot.opponentEdge > 0 ? 10 : shot && (shot.playerEdge > 0 || shot.opponentEdge > 0) ? 4 : 0;
   const score = defensePoints + samplePoints + hitPoints + longerHitPoints + edgePoints + shotPoints;
   const defenseVerified = !!defense && defensiveSample >= 5;
-  const exploitConfirmed = defenseVerified && defense.rank <= 10;
+  const exploitConfirmed = defenseVerified && defense.rank >= softFloor;
   const playerSupported = l10.count >= 5 && (l20.count >= 10 || edge !== null);
   let grade = "D";
   let label = "Weak evidence";
@@ -78,9 +80,9 @@ function assessOpportunity({ defense, windows, edge, seasonAverage, line, shot }
   else if (exploitConfirmed && playerSupported && score >= 45) { grade = "C"; label = "Some supporting evidence"; }
   else if (!exploitConfirmed) { grade = "D"; label = "No verified defensive soft spot"; }
   const reasons = [];
-  if (defenseVerified) reasons.push(defense.rank <= 10
-    ? `Opponent is a verified soft spot (rank #${defense.rank}; ${defensiveSample} games).`
-    : `Opponent does not grade as a soft spot (rank #${defense.rank}; ${defensiveSample} games).`);
+  if (defenseVerified) reasons.push(defense.rank >= softFloor
+    ? `Opponent is a verified soft spot (rank #${defense.rank} of ${defense.rankCount}; ${defensiveSample} games).`
+    : `Opponent is not in the weakest defensive tier (rank #${defense.rank} of ${defense.rankCount}; ${defensiveSample} games).`);
   else reasons.push("Defensive weakness is not verified with a sufficient sample.");
   if (l10.count >= 5) reasons.push(`L10 over hit rate: ${l10.hits}/${l10.count} (${l10.pct}%).`);
   else reasons.push("Fewer than five decided L10 games; recent hit-rate evidence is limited.");
@@ -124,7 +126,8 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const impliedProbability = price > 0 ? 100 / (price + 100) * 100 : 10000 / (Math.abs(price) + 100);
       const historicalRate = windows[10].count >= 5 ? windows[10].pct : null;
       const priceGap = historicalRate === null ? null : Number((historicalRate - impliedProbability).toFixed(1));
-      const weaknessLabel = !defense ? "DEFENSE DATA MISSING" : defense.rank <= 10 ? "SOFT SPOT" : defense.rank <= 20 ? "MIDDLE" : "TOUGH";
+      const softFloor = defense ? Math.max(1, defense.rankCount - 9) : 99;
+      const weaknessLabel = !defense ? "DEFENSE DATA MISSING" : defense.rank >= softFloor ? "SOFT SPOT" : defense.rank <= Math.min(10, Math.ceil(defense.rankCount/3)) ? "TOUGH" : "MIDDLE";
       const reasons = [];
       if (defense) reasons.push(`${opponent} ranks #${defense.rank} of ${positionDefense.filter(d => d.position === player.position && num(d[market + "_allowed_rank_l10"]) !== null).length || 30} in ${player.position} ${market} allowed (${defense.allowed.toFixed(1)} per game, ${defense.sample} games).`);
       else reasons.push(`No verified ${player.position || "position"}-specific ${market} defense rank is available for ${opponent}; defensive weakness is ungraded.`);
@@ -170,11 +173,11 @@ export function buildBestBets(board, limit = 5) {
     .filter(row => row.market === market)
     .sort((a, b) => b.assessment.score - a.assessment.score ||
       (b.priceGap ?? -999) - (a.priceGap ?? -999) ||
-      (b.defense?.rank ?? 99) - (a.defense?.rank ?? 99))
+      (b.defense?.rank ?? 0) - (a.defense?.rank ?? 0))
     .slice(0, limit);
   const mismatches = qualified
-    .filter(row => row.assessment.exploitConfirmed && row.defense?.rank <= 5)
-    .sort((a, b) => (a.defense.rank - b.defense.rank) ||
+    .filter(row => row.assessment.exploitConfirmed && row.defense && row.defense.rank >= row.defense.rankCount - 4)
+    .sort((a, b) => (b.defense.rank - a.defense.rank) ||
       b.assessment.score - a.assessment.score ||
       (b.priceGap ?? -999) - (a.priceGap ?? -999))
     .slice(0, limit);
