@@ -128,6 +128,15 @@ def completed_game_ids(team_id: str, season_year: int, limit: int) -> list[str]:
     return [game_id for _, game_id in games[:limit]]
 
 
+def _field(obj: dict[str, Any], snake: str, camel: str | None = None) -> Any:
+    """Read either parsed snake_case fields or raw ESPN camelCase fields."""
+    if snake in obj:
+        return obj[snake]
+    if camel and camel in obj:
+        return obj[camel]
+    return None
+
+
 def _as_number(value: Any) -> float | None:
     try:
         number = float(value)
@@ -139,7 +148,7 @@ def _as_number(value: Any) -> float | None:
 def _is_player_shot(play: dict[str, Any], player: dict[str, str]) -> bool:
     """Prefer ESPN participant ids when present; fall back to exact text prefix."""
     target_id = str(player["player_id"])
-    participants = play.get("participants") or []
+    participants = _field(play, "participants") or []
     if isinstance(participants, str):
         try:
             participants = json.loads(participants)
@@ -157,7 +166,7 @@ def _is_player_shot(play: dict[str, Any], player: dict[str, str]) -> bool:
                 found_ids.add(str(participant[key]))
     if target_id in found_ids:
         return True
-    text = str(play.get("text") or "")
+    text = str(_field(play, "text") or _field(play, "short_text", "shortText") or "")
     return norm(text[:len(player["name"])]) == norm(player["name"])
 
 
@@ -168,14 +177,18 @@ def extract_player_shots(summary: dict[str, Any], player: dict[str, str],
         raise EspnShotError(f"ESPN summary {game_id} has no plays array.")
     shots = []
     for play in plays:
-        if not isinstance(play, dict) or not play.get("shooting_play"):
+        if not isinstance(play, dict) or not _field(play, "shooting_play", "shootingPlay"):
             continue
-        text = str(play.get("text") or "")
+        text = str(_field(play, "text") or _field(play, "short_text", "shortText") or "")
         if re.search(r"free throw", text, re.I) or not _is_player_shot(play, player):
             continue
-        x = _as_number(play.get("coordinate_x"))
-        y = _as_number(play.get("coordinate_y"))
-        points = _as_number(play.get("points_attempted"))
+        coordinate = play.get("coordinate") or {}
+        x = _as_number(_field(play, "coordinate_x", "coordinateX"))
+        y = _as_number(_field(play, "coordinate_y", "coordinateY"))
+        if isinstance(coordinate, dict):
+            x = x if x is not None else _as_number(coordinate.get("x"))
+            y = y if y is not None else _as_number(coordinate.get("y"))
+        points = _as_number(_field(play, "points_attempted", "pointsAttempted"))
         if x is None or y is None or x < 0 or x > 50 or y < -2 or y > 35:
             continue
         if points not in (2, 3):
@@ -185,7 +198,7 @@ def extract_player_shots(summary: dict[str, Any], player: dict[str, str],
         # hoop at y=5.25, so y_baseline = ESPN_y + 4.25.
         shots.append({
             "x": round(x, 2), "y": round(y + 4.25, 2),
-            "made": bool(play.get("scoring_play")),
+            "made": bool(_field(play, "scoring_play", "scoringPlay")),
             "pts": int(points), "game_id": str(game_id),
         })
     return shots
@@ -242,7 +255,7 @@ def build_player_chart(player: dict[str, str], shots: list[dict[str, Any]],
         "games_sampled": len(games),
         "share": {z["zone"]: round(z["attempts"] / len(normalized_shots), 4) for z in zones},
         "shots": normalized_shots[:3000],
-        "shots_note": "ESPN play-by-play coordinates; y shifted 4.25 ft to match the SmartProps baseline court frame.",
+        "shots_note": "ESPN play-by-play coordinates; y shifted 4.25 ft to match the SmartProps baseline court frame. Raw camelCase and parsed snake_case ESPN fields are supported.",
     }
 
 
