@@ -177,3 +177,18 @@
 .pm-market-coverage b{font:800 8px "DM Mono",monospace;letter-spacing:.09em;color:#e6c98e;text-transform:uppercase}
 .pm-market-coverage span{color:#b5b4aa;font-size:9px;line-height:1.55}
 @media(max-width:650px){.pm-market-controls{grid-template-columns:1fr;gap:7px}.pm-market-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-market-summary>div:first-child{grid-column:1/-1}.pm-market-chart{gap:4px;height:145px;padding-left:5px;padding-right:5px}.pm-market-bar-wrap>small{font-size:6px}.pm-market-bar-wrap>b{font-size:7px}}
+
+
+/* PropSeason-inspired player research summary */
+.pm-research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.pm-research-stat,.pm-research-hit{background:#101d2b;border:1px solid #26394d;border-radius:12px;padding:14px;min-width:0}
+.pm-research-stat small,.pm-research-hit small{display:block;color:#8fa2b8;font-size:10px;font-weight:800;letter-spacing:.09em;margin-bottom:9px}
+.pm-research-stat>b{display:block;color:#f3f7fc;font-size:24px;line-height:1.15;overflow-wrap:anywhere}
+.pm-research-stat>span,.pm-research-hit>span{display:block;color:#91a2b5;font-size:11px;margin-top:7px;line-height:1.4}
+.pm-grade-neutral{font-size:17px!important;color:#d6ad25!important;letter-spacing:.04em}
+.pm-research-hit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}
+.pm-research-hit b{display:block;color:#f3f7fc;font-size:23px;line-height:1.2}
+.pm-research-explanation{margin-top:12px;padding:15px 16px;background:#14283a;border:1px solid #2b4b63;border-left:3px solid #47b990;border-radius:10px}
+.pm-research-explanation>b{font-size:10px;letter-spacing:.1em;color:#69d7b1}
+.pm-research-explanation p{margin:8px 0 0;color:#d5dfeb;font-size:13px;line-height:1.6}
+@media(max-width:650px){.pm-research-grid{grid-template-columns:1fr}.pm-research-hit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
