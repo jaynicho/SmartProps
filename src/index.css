@@ -577,3 +577,126 @@
 
 /* PropFinder-style game log and positional DvP board */
 .pm-matchup-board{margin-top:14px}.pm-matchup-chart{display:grid;grid-template-columns:repeat(10,minmax(42px,1fr));gap:7px;align-items:end;min-height:210px;padding:12px 4px 8px;border-bottom:1px solid #263448;overflow-x:auto}.pm-matchup-bar-col{min-width:42px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}.pm-matchup-rbadge{font:8px "DM Mono",monospace;border-radius:4px;padding:3px 4px;background:#202b3a;color:#b8c5d5}.pm-matchup-value{font-size:10px;color:#e9f1fa}.pm-matchup-bar-track{height:112px;width:100%;display:flex;align-items:flex-end;background:#101b29;border-radius:4px 4px 0 0;overflow:hidden}.pm-matchup-bar-track i{display:block;width:100%;border-radius:4px 4px 0 0}.pm-matchup-bar-track .hit{background:#15965b}.pm-matchup-bar-track .miss{background:#c83d48}.pm-matchup-bar-track .neutral{background:#708096}.pm-matchup-bar-col small{font-size:8px;color:#a7b4c5;text-align:center;white-space:nowrap}.pm-matchup-bar-col>span:last-child{font:8px "DM Mono",monospace;color:#73849a}.pm-matchup-splits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:12px}.pm-matchup-split{background:#09111b;border:1px solid #1d2a3a;border-radius:6px;padding:9px 5px;text-align:center}.pm-matchup-split small,.pm-dvp-cell small{display:block;color:#8292a7;font:8px "DM Mono",monospace}.pm-matchup-split b{display:block;font-size:15px;margin:5px 0 2px}.pm-matchup-split span{font-size:10px;color:#b7c4d3}.pm-dvp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px}.pm-dvp-head b{display:block;font-size:12px}.pm-dvp-head span{display:block;color:#8595aa;font-size:9px;margin-top:4px}.pm-dvp-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.pm-dvp-cell{background:#09111b;border:1px solid #1d2a3a;border-radius:6px;padding:9px}.pm-dvp-cell>b{display:block;font-size:17px;margin:6px 0}.pm-dvp-rank{display:inline-block;border-radius:4px;padding:3px 5px;font:8px "DM Mono",monospace;background:#263445;color:#bdc9d8}.pm-dvp-rank.soft,.pm-matchup-rbadge.soft{background:#143c2c;color:#70e4ad}.pm-dvp-rank.middle,.pm-matchup-rbadge.middle{background:#403a19;color:#f1d66a}.pm-dvp-rank.tough,.pm-matchup-rbadge.tough{background:#4a2c1c;color:#ffb16d}.pm-dvp-rank.toughest,.pm-matchup-rbadge.toughest{background:#4b2029;color:#ff9299}.pm-dvp-rank.unranked,.pm-matchup-rbadge.unranked{background:#263445;color:#91a0b3}@media(max-width:800px){.pm-dvp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pm-matchup-splits{grid-template-columns:repeat(3,minmax(0,1fr))}.pm-matchup-chart{grid-template-columns:repeat(10,54px)}}
+
+/* Compact GAME LOG + DEFENSE VS POSITION panel for phone-width screens */
+@media (max-width: 650px) {
+  .pm-matchup-board {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 10px !important;
+  }
+  .pm-matchup-board > .pm-panel-head {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start !important;
+    gap: 5px !important;
+    margin-bottom: 8px;
+  }
+  .pm-matchup-board > .pm-panel-head > div {
+    min-width: 0;
+  }
+  .pm-matchup-board > .pm-panel-head .eyebrow {
+    display: block;
+    font-size: 8px !important;
+    letter-spacing: .035em !important;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .pm-matchup-board > .pm-panel-head h3 {
+    font-size: 14px !important;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .pm-matchup-board > .pm-panel-head .pm-panel-meta {
+    text-align: left;
+    font-size: 8px !important;
+  }
+  .pm-matchup-board .pm-matchup-chart {
+    display: grid !important;
+    grid-template-columns: repeat(10, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    min-height: 0 !important;
+    padding: 8px 0 6px !important;
+    overflow: hidden !important;
+  }
+  .pm-matchup-board .pm-matchup-bar-col {
+    min-width: 0 !important;
+    gap: 3px !important;
+  }
+  .pm-matchup-board .pm-matchup-rbadge {
+    max-width: 100%;
+    padding: 2px 1px;
+    font-size: 6px !important;
+    white-space: nowrap;
+  }
+  .pm-matchup-board .pm-matchup-value {
+    font-size: 8px !important;
+  }
+  .pm-matchup-board .pm-matchup-bar-track {
+    height: 76px !important;
+  }
+  .pm-matchup-board .pm-matchup-bar-col small,
+  .pm-matchup-board .pm-matchup-bar-col > span:last-child {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 6px !important;
+  }
+  .pm-matchup-board .pm-matchup-splits {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    margin-top: 8px;
+  }
+  .pm-matchup-board .pm-matchup-split {
+    min-width: 0;
+    padding: 7px 2px;
+  }
+  .pm-matchup-board .pm-matchup-split small {
+    font-size: 7px !important;
+  }
+  .pm-matchup-board .pm-matchup-split b {
+    font-size: 12px !important;
+  }
+  .pm-matchup-board .pm-matchup-split span {
+    font-size: 8px !important;
+  }
+  .pm-matchup-board .pm-dvp-head {
+    align-items: flex-start !important;
+    gap: 5px !important;
+    flex-direction: column;
+    margin: 12px 0 7px !important;
+  }
+  .pm-matchup-board .pm-dvp-head b {
+    font-size: 11px !important;
+    line-height: 1.35;
+  }
+  .pm-matchup-board .pm-dvp-head span {
+    font-size: 8px !important;
+  }
+  .pm-matchup-board .pm-dvp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  .pm-matchup-board .pm-dvp-cell {
+    min-width: 0;
+    padding: 7px 5px;
+  }
+  .pm-matchup-board .pm-dvp-cell small {
+    font-size: 7px !important;
+  }
+  .pm-matchup-board .pm-dvp-cell > b {
+    font-size: 14px !important;
+    margin: 4px 0;
+  }
+  .pm-matchup-board .pm-dvp-rank {
+    font-size: 7px !important;
+    padding: 2px 3px;
+    white-space: nowrap;
+  }
+  .pm-matchup-board .court-data-note {
+    font-size: 9px !important;
+    line-height: 1.4 !important;
+  }
+}
