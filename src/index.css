@@ -797,3 +797,24 @@
  .pm-unified-research>.pm-unified-controls{grid-template-columns:minmax(0,1fr) minmax(112px,.72fr);gap:6px}
  .pm-unified-research>.pm-unified-controls .pm-unified-line b{font-size:13px}
 }
+
+
+/* Compact aligned game chart: ten games, NBA logos and minutes */
+.pm-unified-chart{padding:8px 7px 7px;margin:7px 0 8px;overflow:hidden}
+.pm-unified-chart-scroll{width:100%;overflow:hidden}
+.pm-unified-chart-svg{display:block;width:100%;height:auto;max-height:145px}
+.pm-unified-game-meta{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:0;width:100%;margin-top:0;align-items:start}
+.pm-unified-game-meta>div{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px}
+.pm-unified-game-meta img{display:block;width:21px;height:21px;object-fit:contain}
+.pm-unified-game-meta small{font:8px "DM Mono",monospace;color:#a9d8e9;white-space:nowrap}
+.pm-unified-logo-fallback{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#19364a;color:#bdeaff;font:7px "DM Mono",monospace}
+.pm-unified-chart-legend{margin-top:6px}
+@media(max-width:420px){
+ .pm-unified-chart{padding:7px 4px 6px}
+ .pm-unified-chart .pm-unified-loghead b{font-size:8px}
+ .pm-unified-chart .pm-unified-loghead span{font-size:7px}
+ .pm-unified-game-meta img,.pm-unified-logo-fallback{width:18px;height:18px}
+ .pm-unified-game-meta small{font-size:7px}
+ .pm-unified-chart-legend{gap:6px}
+ .pm-unified-chart-legend span{font-size:6.5px}
+}
