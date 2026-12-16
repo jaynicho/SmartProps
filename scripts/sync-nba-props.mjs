@@ -55,8 +55,8 @@ function buildSchedule(scoreboard, abbrByName) {
     const aAbbr = abbrByName.get(aName.toLowerCase());
     const bAbbr = abbrByName.get(bName.toLowerCase());
     if (!aAbbr || !bAbbr) continue;
-    byTeam.set(aAbbr, { opponent: bAbbr, gameId: String(event.id || ""), gameDate: isoDate(event.date), homeAway: a.home_away || null });
-    byTeam.set(bAbbr, { opponent: aAbbr, gameId: String(event.id || ""), gameDate: isoDate(event.date), homeAway: b.home_away || null });
+    if (!byTeam.has(aAbbr)) byTeam.set(aAbbr, { opponent: bAbbr, gameId: String(event.id || ""), gameDate: isoDate(event.date), homeAway: a.home_away || null });
+    if (!byTeam.has(bAbbr)) byTeam.set(bAbbr, { opponent: aAbbr, gameId: String(event.id || ""), gameDate: isoDate(event.date), homeAway: b.home_away || null });
   }
   return byTeam;
 }
