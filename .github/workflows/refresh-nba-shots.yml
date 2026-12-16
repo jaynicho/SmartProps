@@ -56,6 +56,12 @@ jobs:
             --max-players "${{ inputs.max_players }}" \
             --refresh-after-days "${{ inputs.refresh_after_days }}" \
             ${{ inputs.force && '--force' || '' }}
+      - name: Audit every raw and court-chart JSON before commit
+        run: |
+          python -m py_compile scripts/validate_shot_cache.py
+          python scripts/validate_shot_cache.py \
+            --dir data/nba_shots_v2 \
+            --max-age-hours "$(( ${{ inputs.refresh_after_days }} * 24 ))"
       - name: Commit shadow cache only
         run: |
           git add data/nba_shots_v2/
