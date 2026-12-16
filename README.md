@@ -23,20 +23,18 @@ The `prebuild` script copies `data/nba.json` into `public/data/nba.json`. Keep t
 ## Data architecture
 
 - **ESPN snapshot:** schedule, teams, current rosters, injuries, team-level recent defense and season player game logs. Refreshed by `.github/workflows/refresh-nba-data.yml`.
+- **Position defense:** opponent production is grouped by ESPN's broad G/F/C roster labels from recorded season game logs, with L5/L10/L20 samples and ranks. This is a transparent three-group view, not five-position PG/SG/SF/PF/C DvP; missing data is not estimated.
 - **FanDuel alternate odds:** `scripts/refresh_odds.py` writes `data/odds.json`. The Odds API key is read only by GitHub Actions and is never embedded in browser JavaScript.
 - **BallDontLie:** optional Vercel serverless proxy at `api/balldontlie.js`. The key stays server-side. ESPN remains the fallback. Stats endpoint access depends on the provider plan.
 - **Hit rates:** calculated from stored player game logs against the exact line entered. Pushes are excluded from the denominator; missing games are not estimated.
 
 The app keeps PTS, REB and AST separate. It does not offer PRA, unders or 3-point markets.
 
-## GitHub Pages
+## Publishing status
 
-1. Open **Settings → Pages** in the GitHub repository.
-2. Under **Build and deployment → Source**, select **GitHub Actions** (not Deploy from a branch).
-3. Save. `.github/workflows/deploy-pages.yml` builds `dist/` and publishes it.
-4. Vite is configured for the repository path `/SmartProps/`.
+SmartProp is being kept private while it is under development. The Pages deployment workflow is manual-only and is not triggered by normal pushes or data refreshes. Do not enable a public Pages deployment until the site is finished and you explicitly decide to publish it.
 
-If Pages remains configured to deploy from the `main` branch, GitHub's automatic Pages build can conflict with the Actions deployment.
+The CI workflow runs tests and builds the site but does not deploy it.
 
 ## Optional FanDuel odds feed
 
@@ -59,7 +57,7 @@ GitHub Pages is static and cannot run this serverless function. On GitHub Pages,
 ## Data limitations
 
 - ESPN endpoints are unofficial public endpoints and may change.
-- Current defense rows are team-level recent box-score summaries, not true defense-vs-position (DvP).
+- Team-defense rows are recent team-level box-score summaries. The separate position-defense feed is based on broad G/F/C groups only and must not be described as five-position DvP.
 - No proprietary competitor code, feeds or models are copied.
 - Odds are not guaranteed for every player, game or market.
 - Hit rates describe historical samples, not predictions or guarantees.
