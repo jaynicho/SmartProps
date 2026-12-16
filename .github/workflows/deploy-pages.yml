@@ -24,6 +24,17 @@ on:
       - "data/player_zone_profiles.json"
       - "public/data/nba-props.json"
   workflow_dispatch:
+  # Refresh workflows commit data with GITHUB_TOKEN, which does not start
+  # another push-triggered Pages build. Deploy after each successful collector.
+  workflow_run:
+    workflows:
+      - "Refresh free NBA data"
+      - "Refresh PropLine FanDuel NBA props"
+      - "Refresh ESPN full-season shot cache"
+      - "Refresh DunkAPI shot charts"
+      - "Sync normalized NBA props data"
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -36,6 +47,7 @@ concurrency:
 
 jobs:
   build-and-deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
