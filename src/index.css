@@ -539,3 +539,24 @@
  .pm-def-stats b { font-size:14px !important; }
  .pm-def-stats > small { font-size:12px !important; }
 }
+
+
+/* Functional player-profile comparison and shot-style views */
+.pm-profile-data-view{padding:16px 0 6px;min-width:0}
+.pm-profile-data-heading{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.pm-profile-data-heading b{font-size:16px;color:#f3f6f8}
+.pm-profile-data-heading span,.pm-profile-data-note{font-size:12px;line-height:1.55;color:#9eabb8}
+.pm-similar-grid,.pm-shot-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pm-similar-card,.pm-shot-type-card{min-width:0;border:1px solid #283b49;background:#101d27;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pm-similar-card>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pm-similar-card>div:first-child b,.pm-shot-type-card>b{font-size:14px;color:#eef4f7;overflow-wrap:anywhere}
+.pm-similar-card>div:first-child span,.pm-similar-meta,.pm-shot-type-card span,.pm-shot-type-card small{font-size:11px;color:#9eabb8}
+.pm-similar-card>strong{font-size:22px;color:#65d9ad}
+.pm-similar-card>strong small{font-size:10px;font-weight:500;color:#9eabb8}
+.pm-similar-meta{display:flex;flex-wrap:wrap;gap:9px;padding-top:7px;border-top:1px solid #263744}
+.pm-shot-type-card>strong{font-size:25px;color:#65d9ad}
+.pm-shot-type-card span,.pm-shot-type-card small{display:block}
+.pm-shot-share-track{height:6px;border-radius:8px;background:#263744;overflow:hidden;margin-top:3px}
+.pm-shot-share-track i{display:block;height:100%;background:#55cda3;border-radius:8px}
+.pm-profile-data-note{margin:13px 0 0}
+@media(max-width:650px){.pm-profile-data-view{padding-top:13px}.pm-profile-data-heading b{font-size:15px}.pm-profile-data-heading span,.pm-profile-data-note{font-size:12px}.pm-similar-grid,.pm-shot-type-grid{grid-template-columns:1fr}.pm-similar-card,.pm-shot-type-card{padding:13px}.pm-similar-card>div:first-child b,.pm-shot-type-card>b{font-size:15px}.pm-similar-card>strong,.pm-shot-type-card>strong{font-size:24px}}
