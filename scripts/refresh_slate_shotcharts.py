@@ -134,6 +134,7 @@ def main():
             entry.setdefault("chart_updated_at", legacy_stamp)
     spent = 0
     successes = 0
+    api_exhausted = False
 
     def is_fresh(entry):
         if args.force or not entry or entry.get("season") != args.season:
@@ -205,28 +206,42 @@ def main():
         print(f"Fetched player shot chart: {name} (11 credits)")
         return True
 
+    def safely_fetch(fetcher, value):
+        nonlocal api_exhausted
+        try:
+            return fetcher(value)
+        except RuntimeError as exc:
+            message = str(exc)
+            if "HTTP 402" in message:
+                print(f"DunkAPI credit balance reached its limit; stopping safely: {message}")
+                api_exhausted = True
+                return False
+            raise
+
     # First reserve the chosen portion of the budget for defensive charts.
     team_pass_spend = 0
     for team in teams:
-        if team_pass_spend + 10 > args.team_budget or spent + 10 > args.max_credits:
+        if api_exhausted or team_pass_spend + 10 > args.team_budget or spent + 10 > args.max_credits:
             break
         before = spent
-        fetch_team(team)
+        safely_fetch(fetch_team, team)
         team_pass_spend += spent - before
 
     # Use the remaining budget for the most widely represented prop players.
     for name in players:
-        if spent + 11 > args.max_credits:
+        if api_exhausted or spent + 11 > args.max_credits:
             break
-        fetch_player(name)
+        safely_fetch(fetch_player, name)
 
     # If the player queue is exhausted, use remaining credits on more slate defenses.
     for team in teams:
-        if spent + 10 > args.max_credits:
+        if api_exhausted or spent + 10 > args.max_credits:
             break
         if not is_fresh(cache["teams"].get(team)):
-            fetch_team(team)
+            safely_fetch(fetch_team, team)
 
+    # Save every successful chart even if DunkAPI refuses a later request for
+    # insufficient credits. This prevents paid API work from being lost.
     if successes and not args.dry_run:
         cache["updated_at"] = datetime.now(timezone.utc).isoformat()
         cache["credits_used_this_run"] = spent
@@ -237,6 +252,8 @@ def main():
     label = "Dry run" if args.dry_run else "Run complete"
     unit = "planned" if args.dry_run else "used"
     print(f"{label}: {successes} charts selected; {spent}/{args.max_credits} credits {unit}.")
+    if api_exhausted:
+        print("Partial cache saved; rerun after credits refill or account balance is increased.")
     if spent > args.max_credits:
         raise RuntimeError("Internal budget guard breached.")
 
