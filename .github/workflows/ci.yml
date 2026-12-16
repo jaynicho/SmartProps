@@ -25,7 +25,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check NBA collector syntax
-        run: python -m py_compile scripts/refresh_nba.py
+        run: python -m py_compile scripts/refresh_nba.py scripts/position_defense.py
+      - name: Run position-defense tests
+        run: python -m unittest discover -s tests -p "test_*.py"
       - name: Install dependencies
         run: npm install
       - name: Run analytics tests
