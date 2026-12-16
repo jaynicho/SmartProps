@@ -184,11 +184,11 @@ export default function App(){
    <div className="pm-court-stage"><svg className="pm-pro-court" viewBox="0 0 500 460" role="img" aria-label={"Shot volume and defensive rank by zone for "+(profile?.name||"player")}>
     <defs><clipPath id="espn-matchup-court-clip"><rect x="42" y="18" width="416" height="420" rx="2"/></clipPath></defs>
     <g clipPath="url(#espn-matchup-court-clip)"><rect x="42" y="18" width="416" height="420" fill="#101b28"/>
-     <path d="M42 18H458V250H420V438H80V250H42Z" fill={zoneFill("above_break_3")} fillOpacity={shotFilter==="2PT"?.12:opacity(byKey.above_break_3)}/>
-     <path d="M42 250H80V438H42Z" fill={zoneFill("corner_left")} fillOpacity={shotFilter==="2PT"?.12:opacity(byKey.corner_left)}/><path d="M420 250H458V438H420Z" fill={zoneFill("corner_right")} fillOpacity={shotFilter==="2PT"?.12:opacity(byKey.corner_right)}/>
-     <path d="M80 250 Q250 18 420 250 L420 438H80Z" fill={zoneFill("midrange")} fillOpacity={shotFilter==="3PT"?.12:opacity(byKey.midrange)}/>
-     <rect x="170" y="270" width="160" height="168" fill={zoneFill("paint")} fillOpacity={shotFilter==="3PT"?.12:opacity(byKey.paint)}/>
-     <path d="M208 390 A42 42 0 0 1 292 390 L292 438H208Z" fill={zoneFill("restricted_area")} fillOpacity={shotFilter==="3PT"?.12:opacity(byKey.restricted_area)}/>
+     <path d="M42 18H458V250H420V438H80V250H42Z" fill={zoneFill("above_break_3")} fillOpacity={shotFilter==="2PT" ? 0.12 :opacity(byKey.above_break_3)}/>
+     <path d="M42 250H80V438H42Z" fill={zoneFill("corner_left")} fillOpacity={shotFilter==="2PT" ? 0.12 :opacity(byKey.corner_left)}/><path d="M420 250H458V438H420Z" fill={zoneFill("corner_right")} fillOpacity={shotFilter==="2PT" ? 0.12 :opacity(byKey.corner_right)}/>
+     <path d="M80 250 Q250 18 420 250 L420 438H80Z" fill={zoneFill("midrange")} fillOpacity={shotFilter==="3PT" ? 0.12 :opacity(byKey.midrange)}/>
+     <rect x="170" y="270" width="160" height="168" fill={zoneFill("paint")} fillOpacity={shotFilter==="3PT" ? 0.12 :opacity(byKey.paint)}/>
+     <path d="M208 390 A42 42 0 0 1 292 390 L292 438H208Z" fill={zoneFill("restricted_area")} fillOpacity={shotFilter==="3PT" ? 0.12 :opacity(byKey.restricted_area)}/>
     </g>
     <g fill="none" stroke="#e7edf5" strokeWidth="2.5"><rect x="42" y="18" width="416" height="420"/><path d="M80 438V250 Q250 18 420 250V438"/><rect x="170" y="270" width="160" height="168"/><path d="M170 270H330"/><circle cx="250" cy="270" r="58"/><path d="M208 390A42 42 0 0 1 292 390"/><path d="M225 414H275" strokeWidth="5"/></g>
     <g fontFamily="Arial,sans-serif" fontWeight="900" textAnchor="middle" fill="#fff" fontSize="10"><text x="250" y="82">ABOVE THE BREAK</text><text x="250" y="245">MID-RANGE</text><text x="250" y="330">PAINT</text><text x="250" y="380">RESTRICTED AREA</text><text x="60" y="340" transform="rotate(-90 60 340)">LEFT CORNER</text><text x="440" y="340" transform="rotate(90 440 340)">RIGHT CORNER</text></g>
