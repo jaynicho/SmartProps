@@ -18,15 +18,15 @@ const odds = { updated_at:"2026-12-16T00:00:00Z", events:[
   ]}
 ]};
 const defense = [
-  {team:"Team B",position:"G",points_allowed_rank_l10:3,points_allowed_l10:27.1,games_sampled:10},
-  {team:"Team A",position:"F",rebounds_allowed_rank_l10:8,rebounds_allowed_l10:11.2,games_sampled:10},
+  {team:"Team B",position:"G",points_allowed_rank_l10:28,points_allowed_rank_count_l10:30,points_allowed_l10:27.1,games_sampled:10},
+  {team:"Team A",position:"F",rebounds_allowed_rank_l10:23,rebounds_allowed_rank_count_l10:30,rebounds_allowed_l10:11.2,games_sampled:10},
 ];
 
 test("joins only available over props to player, opponent defense and game logs", () => {
   const board = buildDiscoveryBoard({odds,roster,seasonPlayers,positionDefense:defense});
   assert.equal(board.length,2);
   assert.equal(board[0].player,"Alpha Guard");
-  assert.equal(board[0].defense.rank,3);
+  assert.equal(board[0].defense.rank,28);
   assert.equal(board[0].windows[5].pct,100);
   assert.equal(board[1].player,"Beta Forward");
 });
@@ -41,7 +41,7 @@ test("grades a genuine defensive soft spot only when player evidence supports it
   const games = Array.from({length:20},(_,i)=>({date:`2026-12-${String(20-i).padStart(2,"0")}`,points:i<15?28:18}));
   const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:24},points_l5:28,points_l10:28,points_l15:26,points_l20:25}];
   const lines = {updated_at:"2026-12-16T00:00:00Z",events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points_alternate",line:22.5,odds:105,side:"Over"}]}]};
-  const softDefense = [{team:"Team B",position:"G",points_allowed_rank_l10:3,points_allowed_l10:29,games_sampled:20}];
+  const softDefense = [{team:"Team B",position:"G",points_allowed_rank_l10:28,points_allowed_rank_count_l10:30,points_allowed_l10:29,games_sampled:20}];
   const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:softDefense})[0];
   assert.equal(row.assessment.grade,"A");
   assert.equal(row.assessment.exploitConfirmed,true);
@@ -52,7 +52,7 @@ test("does not call a strong recent player a best matchup when defense is not so
   const games = Array.from({length:20},(_,i)=>({date:`2026-12-${String(20-i).padStart(2,"0")}`,points:i<15?28:18}));
   const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:24},points_l5:28,points_l10:28,points_l15:26,points_l20:25}];
   const lines = {events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points_alternate",line:22.5,odds:105,side:"Over"}]}]};
-  const toughDefense = [{team:"Team B",position:"G",points_allowed_rank_l10:25,points_allowed_l10:20,games_sampled:20}];
+  const toughDefense = [{team:"Team B",position:"G",points_allowed_rank_l10:3,points_allowed_rank_count_l10:30,points_allowed_l10:20,games_sampled:20}];
   const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:toughDefense})[0];
   assert.equal(row.assessment.grade,"D");
   assert.equal(row.assessment.exploitConfirmed,false);
@@ -63,13 +63,13 @@ test("does not call a strong recent player a best matchup when defense is not so
 test("best bets returns only qualified unique players and never fills empty slots", () => {
   const make = (player, market, score, rank=3) => ({
     key: player + market, player, market, assessment:{qualified:true,exploitConfirmed:true,score,grade:"A"},
-    defense:{rank,allowed:25,sample:20}, priceGap:5, line:20.5, odds:110,
+    defense:{rank,rankCount:30,allowed:25,sample:20}, priceGap:5, line:20.5, odds:110,
     matchup:"Team A @ Team B", team:"Team A", opponent:"Team B", historicalRate:70, impliedProbability:47.6
   });
   const board = [
     make("Alpha","points",90), make("Alpha","points",85),
     make("Beta","points",80), make("Gamma","rebounds",75),
-    make("Delta","assists",70), make("Epsilon","assists",68,8)
+    make("Delta","assists",70), make("Epsilon","assists",68,28)
   ];
   const result = buildBestBets(board,5);
   assert.equal(result.points.length,2);
