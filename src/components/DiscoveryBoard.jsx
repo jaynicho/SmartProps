@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Activity, ChevronRight } from "lucide-react";
-import { buildDiscoveryBoard } from "../lib/discovery";
+import { buildDiscoveryBoard, buildBestBets } from "../lib/discovery";
 
 const safe = v => v === null || v === undefined || v === "" ? "—" : v;
 const oddsLabel = v => Number(v) > 0 ? "+" + v : String(v);
@@ -10,10 +10,28 @@ export default function DiscoveryBoard({ odds, roster, season, positionDefense, 
  const [filter, setFilter] = useState("All");
  const visible = board.filter(row => filter === "All" || row.market === filter).slice(0, 60);
  const qualified = board.filter(row => row.assessment.qualified);
+ const bestBets = useMemo(() => buildBestBets(board, 5), [board]);
  const counts = { points: board.filter(x => x.market === "points").length, rebounds: board.filter(x => x.market === "rebounds").length, assists: board.filter(x => x.market === "assists").length };
  return <div className="pm-home">
   <div className="pm-page-head"><div><div className="eyebrow">AUTOMATIC MATCHUP-TO-PROP DISCOVERY</div><h2>{selectedLabel || "Today’s strongest player advantages"}</h2><p>Defense weakness first · player advantage second · actual FanDuel line third. Only verified over lines are included.</p>{selectedTeams && <button className="btn ghost" style={{marginTop:9}} onClick={onShowAll}>← Show all matchups</button>}</div><div className="pm-data-state"><i className="live-dot"/><b>{board.length} MATCHED PROPS</b><small>Actual FanDuel lines · {odds?.updated_at ? new Date(odds.updated_at).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}) : "—"}</small></div></div>
   <div className="pm-market-coverage" style={{marginBottom:14}}><b>{qualified.length ? qualified.length+" qualified opportunities found" : "No qualified bets identified"}</b><span>{qualified.length ? "Only A/B/C grades pass both the defensive-soft-spot and player-evidence gates. Other available props remain visible below as research candidates, not recommendations." : "SmartProp found no prop that currently passes both the defensive weakness and player-evidence gates. Available lines remain visible for research, but none are promoted as a best bet."}</span></div>
+  <section className="pm-market-coverage" style={{marginBottom:14}}>
+   <b>BEST BETS ENGINE · ONLY QUALIFIED MATCHUPS</b>
+   <span>Each market shows up to five different players, not five forced picks. A player appears once per market. The mismatch list only includes verified top-five defensive soft spots with supporting player evidence.</span>
+  </section>
+  {[[ "POINTS", bestBets.points ],[ "REBOUNDS", bestBets.rebounds ],[ "ASSISTS", bestBets.assists ],[ "BIGGEST DEFENSIVE MISMATCHES", bestBets.mismatches ]].map(([title, rows]) =>
+   <section className="pm-panel" style={{marginBottom:14}} key={title}>
+    <div className="pm-panel-head"><div><span className="eyebrow">SMARTPROP SHORTLIST</span><h3>{title}</h3></div><span className="pm-panel-meta">{rows.length} OF 5 QUALIFIED</span></div>
+    {rows.length ? <div className="pm-player-grid">{rows.map((row,i) =>
+     <button className="pm-player-card" key={row.key} onClick={() => onSelectPlayer(row)}>
+      <div className="pm-card-top"><span className="pm-team-pill">#{i+1} · GRADE {row.assessment.grade}</span><span className="pm-team-pill">EVIDENCE {row.assessment.score}/100</span><span className="pm-card-match">{row.matchup}</span><ChevronRight size={13}/></div>
+      <b className="pm-player-name">{row.player}</b><span className="pm-player-role">{row.team} vs {row.opponent} · {row.market.toUpperCase()}</span>
+      <div className="pm-line-price"><div><small>FANDUEL OVER</small><b>{row.line}</b></div><div><small>FANDUEL PRICE</small><b className="pm-odds">{oddsLabel(row.odds)}</b></div><div><small>DEFENSE</small><b>{row.defense ? "#"+row.defense.rank+" · "+row.defense.allowed.toFixed(1)+" allowed" : "UNVERIFIED"}</b></div></div>
+      <div className="pm-research-explanation" style={{marginTop:9,textAlign:"left"}}><b>PRICE VS HISTORICAL RESULTS</b><p>{row.historicalRate === null ? "Not enough decided L10 games to compare price." : "L10 cleared this line "+row.historicalRate+"% of the time; odds imply "+row.impliedProbability+"% break-even. Historical gap: "+(row.priceGap > 0 ? "+" : "")+row.priceGap+" percentage points. This is descriptive, not a predictive edge."}</p></div>
+      <div className="pm-card-open">OPEN MATCHUP RESEARCH <ChevronRight size={12}/></div>
+     </button>)}</div> : <div className="pm-data-empty compact">No opportunities currently pass the defensive and player-evidence gates. SmartProp will not fill this list with weaker props.</div>}
+   </section>
+  )}
   <div className="pm-board-head"><div><span className="eyebrow">RANKED OPPORTUNITIES</span><h3>Best supported matchup opportunities</h3><p>Grades measure evidence quality, not a guaranteed hit probability.</p></div><div className="pm-market-tabs">{[["All","ALL"],["points","PTS"],["rebounds","REB"],["assists","AST"]].map(([v,label])=><button key={v} className={filter===v?"active":""} onClick={()=>setFilter(v)}>{label}{v==="All"?"":" "+counts[v]}</button>)}</div></div>
   <div className="pm-market-coverage" style={{marginBottom:14}}><b>How SmartProp grades opportunities</b><span>A/B/C require a verified defensive sample and at least five decided L10 games. A soft-spot matchup must rank in the top 10 most permissive defenses for that position/stat. Player L10/L20 results and average-versus-line then determine supporting strength. D means no confirmed defensive weakness; N/A means insufficient data. Grades are evidence labels, not win probabilities.</span></div>
   {visible.length ? <div className="pm-player-grid">{visible.map((row,index)=><button className="pm-player-card" key={row.key} onClick={() => onSelectPlayer(row)}>
