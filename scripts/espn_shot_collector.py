@@ -272,14 +272,44 @@ def collect_recent_days(days: int, out_dir: Path = DEFAULT_OUT) -> list[dict[str
     return results
 
 
+def collect_date_range(start_date: str, end_date: str | None = None,
+                       out_dir: Path = DEFAULT_OUT) -> list[dict[str, Any]]:
+    """Backfill every calendar day in a season range; existing game files are retained."""
+    if not re.fullmatch(r"\\d{8}", start_date):
+        raise ValueError("Start date must use YYYYMMDD.")
+    start = datetime.strptime(start_date, "%Y%m%d").date()
+    end = datetime.strptime(end_date, "%Y%m%d").date() if end_date else datetime.strptime(default_game_date(), "%Y%m%d").date()
+    if end < start:
+        raise ValueError("End date must be on or after start date.")
+    if (end - start).days > 200:
+        raise ValueError("Refusing to scan more than 201 calendar days in one run.")
+    results=[]
+    cursor=start
+    while cursor <= end:
+        date_text=cursor.strftime("%Y%m%d")
+        results.append(collect_date_games(date_text,out_dir))
+        cursor += timedelta(days=1)
+    summary={"start":start.strftime("%Y%m%d"),"end":end.strftime("%Y%m%d"),
+             "days_checked":len(results),
+             "games_saved":sum(len(x["saved_games"]) for x in results),
+             "shots_saved":sum(sum(g["shots"] for g in x["saved_games"]) for x in results),
+             "already_cached":sum(sum(1 for g in x["skipped_games"] if g["reason"]=="Already cached.") for x in results)}
+    print(json.dumps({"season_backfill_summary":summary},indent=2))
+    return results
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", default=None, help="Single Eastern calendar date, YYYYMMDD")
     parser.add_argument("--days", type=int, default=7, help="Backfill this many days ending yesterday ET (1-30)")
+    parser.add_argument("--season-to-date", action="store_true", help="Backfill from season start through yesterday ET")
+    parser.add_argument("--season-start", default="20261001", help="Season start date YYYYMMDD (default: 2026-10-01)")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
     if args.date:
         collect_date_games(args.date, args.out_dir)
+    elif args.season_to_date:
+        collect_date_range(args.season_start, out_dir=args.out_dir)
     else:
         collect_recent_days(args.days, args.out_dir)
 
