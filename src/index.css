@@ -839,3 +839,10 @@
  .pm-unified-research>.pm-unified-controls .pm-unified-line span{font-size:8px}
  .pm-unified-custom-line>input{font-size:12px;min-width:0}
 }
+
+
+/* Compact slate status: date, matchups and graded matchups only */
+.sp-datebar-compact{justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.sp-datebar-compact> b{font-size:16px;letter-spacing:-.025em;color:#dff4e8}
+.sp-datebar-compact .sp-slate-count{width:auto;margin-left:0;white-space:nowrap}
+@media(max-width:420px){.sp-datebar-compact{flex-wrap:nowrap}.sp-datebar-compact .sp-slate-count{width:auto;margin-left:0;font-size:7px}.sp-datebar-compact> b{font-size:13px}}
