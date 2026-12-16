@@ -162,11 +162,11 @@ def classify_shot_zone(loc_x: float, loc_y: float, is_three: bool) -> str:
     return "Above the Break 3"
 
 
-def parse_game_shots(summary: dict[str, Any]) -> list[dict[str, Any]]:
+def parse_game_shots(summary: dict[str, Any], game_date_override: str | None = None) -> list[dict[str, Any]]:
     header = summary.get("header") or {}
     competition = (header.get("competitions") or [{}])[0]
     game_id = str(header.get("id") or competition.get("id") or "")
-    game_date = str(competition.get("date") or "")[:10]
+    game_date = game_date_override or str(competition.get("date") or "")[:10]
     competitors = competition.get("competitors") or []
     teams: dict[str, dict[str, str]] = {}
     if len(competitors) == 2:
@@ -238,25 +238,54 @@ def collect_date_games(game_date: str, out_dir: Path = DEFAULT_OUT) -> dict[str,
             skipped.append({"game_id": event_id, "reason": "No located field-goal attempts with shooter IDs."})
             continue
         target = out_dir / f"game_{game_date}_{event_id}.json"
+        if target.exists():
+            skipped.append({"game_id": event_id, "reason": "Already cached."})
+            continue
+        rows = parse_game_shots(summary, game_date_override=f"{game_date[:4]}-{game_date[4:6]}-{game_date[6:8]}")
+        if not rows:
+            skipped.append({"game_id": event_id, "reason": "No located field-goal attempts with shooter IDs."})
+            continue
         atomic_write_json(target, {"headers": list(rows[0]), "rows": rows,
-                                   "game_id": event_id, "game_date": game_date,
+                                   "game_id": event_id, "game_date": f"{game_date[:4]}-{game_date[4:6]}-{game_date[6:8]}",
                                    "source": "ESPN NBA Site API v2"})
         saved.append({"game_id": event_id, "shots": len(rows), "file": str(target)})
     result = {"date": game_date, "final_games_seen": sum(
         1 for e in events if (e.get("status") or {}).get("type", {}).get("name") == "STATUS_FINAL"
     ), "saved_games": saved, "skipped_games": skipped}
-    if events and not saved:
+    if result["final_games_seen"] and not saved and not any(x["reason"] == "Already cached." for x in skipped):
         raise EspnCollectorError(f"No game files were saved: {json.dumps(result)}")
     print(json.dumps(result, indent=2))
     return result
 
 
+def collect_recent_days(days: int, out_dir: Path = DEFAULT_OUT) -> list[dict[str, Any]]:
+    if days < 1 or days > 30:
+        raise ValueError("--days must be between 1 and 30.")
+    end = datetime.strptime(default_game_date(), "%Y%m%d").date()
+    results = []
+    for offset in range(days - 1, -1, -1):
+        date_text = (end - timedelta(days=offset)).strftime("%Y%m%d")
+        results.append(collect_date_games(date_text, out_dir))
+    print(json.dumps({
+        "backfill_summary": {
+            "days_checked": days,
+            "games_saved": sum(len(x["saved_games"]) for x in results),
+            "shots_saved": sum(sum(g["shots"] for g in x["saved_games"]) for x in results),
+        }
+    }, indent=2))
+    return results
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--date", default=default_game_date(), help="Eastern calendar date, YYYYMMDD (default: yesterday ET)")
+    parser.add_argument("--date", default=None, help="Single Eastern calendar date, YYYYMMDD")
+    parser.add_argument("--days", type=int, default=7, help="Backfill this many days ending yesterday ET (1-30)")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
-    collect_date_games(args.date, args.out_dir)
+    if args.date:
+        collect_date_games(args.date, args.out_dir)
+    else:
+        collect_recent_days(args.days, args.out_dir)
 
 
 if __name__ == "__main__":
