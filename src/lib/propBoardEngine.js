@@ -145,9 +145,9 @@ export function buildRankedPropBoard({
         : 0;
       const zoneBonus = zoneSummary?.best ? 5 : 0;
       const score = clamp(50 + hitScore + trendScore + defenseScore + zoneBonus - injuryRisk * 12, 0, 100);
-      const strongFit = !isOut && priceEligible && defense.rank !== null && defense.rank <= 10
+      const strongFit = !isOut && !injuryRisk && priceEligible && defense.rank !== null && defense.rank <= 10
         && windows.l10.count >= 5 && windows.l10.pct >= 60 && edgeL10 !== null && edgeL10 > 0;
-      const watchlist = !isOut && priceEligible && defense.rank !== null && defense.rank <= 10
+      const watchlist = !isOut && !injuryRisk && priceEligible && defense.rank !== null && defense.rank <= 10
         && windows.l10.count >= 5 && windows.l10.pct >= 50;
       const grade = strongFit ? "STRONG MATCHUP FIT" : watchlist ? "WATCHLIST" : defense.rank !== null && defense.rank >= 26 ? "DEFENSIVE WARNING" : "NO CLEAR EDGE";
 
