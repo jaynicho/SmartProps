@@ -55,8 +55,9 @@ export default function App(){
   const codes={player_points_alternate:"points",player_rebounds_alternate:"rebounds",player_assists_alternate:"assists",player_points:"points",player_rebounds:"rebounds",player_assists:"assists"};
   const rows=(odds?.events||[]).flatMap(e=>(e.outcomes||[]).map((o,i)=>({...o,key:String(e.id)+"-"+i,marketKey:codes[o.market],homeTeam:e.home_team||"",awayTeam:e.away_team||"",matchup:(e.away_team||"")+" @ "+(e.home_team||"")}))).filter(o=>o.marketKey&&String(o.side||"").toLowerCase()==="over");
   const board=rows.filter(o=>o.marketKey===market&&(!selectedGameTeams||(selectedGameTeams.includes(o.homeTeam)&&selectedGameTeams.includes(o.awayTeam))));
-  const ranked=buildRankedPropBoard({odds,feeds,selectedTeams:selectedGameTeams,market,shotcharts,leagueDefense});
-  const recommendations=ranked.filter(x=>(x.strongFit||x.watchlist)&&!x.isOut&&x.priceEligible&&(teamFilter==="All teams"||x.team===teamFilter)&&(!query||x.player.toLowerCase().includes(query.toLowerCase()))).slice(0,6);
+  const ranked=MARKETS.flatMap(m=>buildRankedPropBoard({odds,feeds,selectedTeams:selectedGameTeams,market:m.key,shotcharts,leagueDefense})).sort((a,b)=>b.score-a.score);
+  const seenPlayers=new Set();
+  const recommendations=ranked.filter(x=>(x.strongFit||x.watchlist)&&!x.isOut&&!x.injuryRisk&&x.priceEligible&&(teamFilter==="All teams"||x.team===teamFilter)&&(!query||x.player.toLowerCase().includes(query.toLowerCase()))&&!seenPlayers.has(x.playerId)&&seenPlayers.add(x.playerId)).slice(0,6);
   const matchups=games.map(e=>{const cs=e.competitions?.[0]?.competitors||[],a=cs.find(c=>c.home_away==="away")||cs[0],h=cs.find(c=>c.home_away==="home")||cs[1];return{id:e.id,away:a?teamName(a):"Away",home:h?teamName(h):"Home",time:dateLabel(e.date),status:e.status||"Scheduled"};});
   const openCandidate=x=>{selectPlayer(x.playerId,"Player Profile");setMarket(x.market);setLine(String(x.line));setPrice(String(x.odds));};
   const hitLabel=h=>h?.count?h.hits+"/"+h.count+" · "+h.pct+"%":"—";
@@ -66,7 +67,7 @@ export default function App(){
   <div className="pm-filters"><div className="field pm-search"><label>Search player</label><div className="pm-searchbox"><Search size={14}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Player name..."/></div></div><div className="field"><label>Team</label><select className="select" value={teamFilter} onChange={e=>setTeamFilter(e.target.value)}><option>All teams</option>{teamsPlaying.map(t=><option key={t}>{t}</option>)}</select></div><span className="pm-results-count">{board.length} {marketInfo.short} LINES</span></div>
   <section className="pm-panel" style={{marginTop:14}}>
    <div className="pm-panel-head"><div><span className="eyebrow">AUTOMATIC MATCHUP SCAN</span><h3>{selectedGameLabel||"Top available matchup advantages"}</h3></div><span className="pm-panel-meta">{recommendations.length} QUALIFIED</span></div>
-   <p className="court-data-note" style={{marginBottom:12}}>Ranked from actual FanDuel over lines, L5/L10/L15/L20 hit rates, L10 average versus the posted line, and opponent positional defense. Only separate points, rebounds and assists markets are scanned; no threes or combined PRA markets.</p>
+   <p className="court-data-note" style={{marginBottom:12}}>Ranked across separate points, rebounds and assists FanDuel over lines using L5/L10/L15/L20 hit rates, L10 average versus the posted line, and opponent positional defense. One recommendation per player; no threes or combined PRA markets.</p>
    {leagueDefenseLoading&&<div className="court-data-note">Loading league-wide shot-zone rankings to strengthen points matchup reads…</div>}
    {recommendations.length?<div className="pm-player-grid">{recommendations.map(x=><button className="pm-player-card" key={x.key} onClick={()=>openCandidate(x)}>
     <div className="pm-card-top"><span className="pm-team-pill">{x.team}</span><span className="pm-card-match">{x.matchup}</span><ChevronRight size={13}/></div>
