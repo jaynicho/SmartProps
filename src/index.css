@@ -880,3 +880,28 @@
  .pm-unified-game-meta small{font-size:6.5px!important}
  .pm-unified-game-meta .pm-chart-dvp{font-size:6px!important}
 }
+
+
+/* Larger, horizontally scrollable performance chart for readable 10-game detail */
+.pm-unified-chart .pm-unified-loghead b{font-size:12px!important;letter-spacing:.06em}
+.pm-unified-chart-filters{grid-template-columns:minmax(0,1fr)!important;max-width:260px;margin:8px 0 10px}
+.pm-unified-chart-filters .select{min-height:36px;font-size:12px}
+.pm-unified-chart-scroll{width:100%;overflow-x:auto!important;overflow-y:hidden;padding-bottom:3px}
+.pm-unified-chart-svg{width:520px!important;min-width:520px;height:146px!important;max-height:none!important}
+.pm-unified-game-meta{width:498px!important;min-width:498px!important;grid-template-columns:repeat(10,minmax(0,1fr));margin-left:22px!important}
+.pm-unified-game-meta img,.pm-unified-logo-fallback{width:24px!important;height:24px!important}
+.pm-unified-game-meta small{font-size:8px!important;line-height:1.25}
+.pm-unified-game-meta .pm-chart-dvp{font-size:7.5px!important}
+.pm-unified-chart-legend{font-size:9px}
+@media(max-width:650px){
+ .pm-unified-chart{padding:9px 7px 7px}
+ .pm-unified-chart .pm-unified-loghead{align-items:flex-start;flex-direction:column;gap:3px}
+ .pm-unified-chart .pm-unified-loghead b{font-size:12px!important}
+ .pm-unified-chart .pm-unified-loghead span{font-size:9px;text-align:left}
+ .pm-unified-chart-svg{width:520px!important;min-width:520px;height:146px!important}
+ .pm-unified-game-meta{width:498px!important;min-width:498px!important}
+ .pm-unified-game-meta img,.pm-unified-logo-fallback{width:24px!important;height:24px!important}
+ .pm-unified-game-meta small{font-size:8px!important}
+ .pm-unified-game-meta .pm-chart-dvp{font-size:7.5px!important}
+ .pm-unified-chart-legend span{font-size:8px}
+}
