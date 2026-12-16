@@ -700,3 +700,43 @@
     line-height: 1.4 !important;
   }
 }
+
+
+/* Team-separated game player pool with minutes-based starter/bench ordering */
+.pm-roster-page{display:grid;gap:13px}
+.pm-roster-controls{padding:12px 15px}
+.pm-roster-controls .pm-filters{margin:0;padding:0;border:0;background:transparent}
+.pm-roster-team{min-width:0}
+.pm-roster-team-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;padding-bottom:11px;border-bottom:1px solid #243345}
+.pm-roster-team-head h3{font-size:18px;margin:5px 0 0}
+.pm-roster-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 0 8px}
+.pm-roster-group-head b{font-size:12px;color:#e8f0f6}
+.pm-roster-group-head span{font-size:9px;color:#8293a7;text-align:right}
+.pm-roster-group-head.bench{margin-top:18px;padding-top:13px;border-top:1px solid #243345}
+.pm-roster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pm-roster-player{display:grid;gap:9px;min-width:0;text-align:left;padding:12px;border:1px solid #26384a;border-radius:7px;background:#0a1420;color:#e7edf5}
+.pm-roster-player:hover{border-color:#4b9b7c;background:#101e2b}
+.pm-roster-player-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pm-roster-player-top b{font-size:12px;line-height:1.35}
+.pm-roster-player-top span{flex:none;color:#8294a9;font:8px "DM Mono",monospace;text-align:right}
+.pm-roster-role{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pm-roster-role strong{font:800 8px "DM Mono",monospace;letter-spacing:.06em;color:#67e1b4}
+.pm-roster-role span{font:8px "DM Mono",monospace;color:#a3b2c3}
+.pm-roster-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.pm-roster-stats>span{display:grid;gap:4px;padding:7px 5px;border:1px solid #1e2d3d;border-radius:5px;background:#0d1926}
+.pm-roster-stats small{font:7px "DM Mono",monospace;color:#7f91a6}
+.pm-roster-stats b{font-size:12px}
+.pm-roster-open{font:8px "DM Mono",monospace;color:#66dcb1}
+@media(max-width:650px){
+ .pm-roster-team{padding:11px!important}
+ .pm-roster-team-head h3{font-size:16px}
+ .pm-roster-group-head{align-items:flex-start;flex-direction:column;gap:3px}
+ .pm-roster-group-head span{text-align:left;line-height:1.4}
+ .pm-roster-grid{grid-template-columns:minmax(0,1fr);gap:7px}
+ .pm-roster-player{padding:11px}
+ .pm-roster-player-top b{font-size:13px}
+ .pm-roster-player-top span{font-size:9px}
+ .pm-roster-role strong,.pm-roster-role span{font-size:8px}
+ .pm-roster-stats small{font-size:8px}
+ .pm-roster-stats b{font-size:13px}
+}
