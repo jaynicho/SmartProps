@@ -1,0 +1,31 @@
+name: Sync NFL schedule data
+on:
+  schedule:
+    - cron: "20 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nfl-schedule-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Sync ESPN NFL schedule and opponent mappings
+        run: node scripts/sync-nfl.mjs
+      - name: Commit data only when changed
+        run: |
+          git add public/data/nfl-props.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): refresh NFL schedule"
+          git pull --rebase origin main
+          git push

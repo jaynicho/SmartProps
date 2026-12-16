@@ -1,61 +1,51 @@
 /**
- * Daily matchup discovery from the normalized ESPN snapshot.
- * Ranking convention: #1 toughest, #30 softest. This is G/F/C only.
- * Props remain empty until a verified sportsbook line feed is connected.
+ * Soft spots first -> player advantages second -> verified over props last.
+ * ESPN positional ranks: #1 toughest, #30 softest. Broad G/F/C groups only.
  */
+const number = value => value === null || value === undefined || value === "" ? null : Number.isFinite(Number(value)) ? Number(value) : null;
+const statValue = (row, metric) => number(row?.[metric] ?? row?.stats?.[metric]);
+function windows(games, metric, line = null) {
+  const valid = games.map(g => statValue(g, metric)).filter(v => v !== null), result = {};
+  for (const n of [5,10,15,20]) {
+    const sample=valid.slice(0,n), decided=line===null?[]:sample.filter(v=>v!==line), hits=line===null?[]:decided.filter(v=>v>line);
+    result["L"+n]={games:sample.length,average:sample.length?Number((sample.reduce((a,b)=>a+b,0)/sample.length).toFixed(2)):null,hits:line===null?null:hits.length,hitRate:line===null?null:decided.length?Math.round(hits.length/decided.length*100):null};
+  }
+  return result;
+}
 export function buildDailySlate(nbaData, options = {}) {
-  const maxSoftRank = options.maxSoftRank ?? 10;
-  const minGames = options.minGames ?? 5;
-  if (!nbaData?.players || !nbaData?.dvp) {
-    return { softSpots: [], playerAdvantages: [], qualifyingProps: [], status: "unavailable" };
+  const maxSoftRank=Math.max(1,Math.min(30,Number(options.maxSoftRank??10))), minGames=Math.max(1,Number(options.minGames??5)), minHitRateL10=Number(options.minHitRateL10??60), minOdds=Number(options.minOdds??-200);
+  if(!Array.isArray(nbaData?.players)||!nbaData?.dvp)return{softSpots:[],playerAdvantages:[],qualifyingProps:[],status:"unavailable"};
+  const softSpots=[];
+  for(const [position,teams] of Object.entries(nbaData.dvp))for(const [team,row] of Object.entries(teams||{}))for(const [metric,value] of Object.entries(row.metrics||{})){
+    const rank=number(value.rank),sample=number(value.sampleGames??row.gamesSampled);
+    if(rank!==null&&rank>=31-maxSoftRank&&rank<=30&&sample>=minGames)softSpots.push({team,position,metric,rank,allowedPerGame:number(value.allowedPerGame),sampleGames:sample});
   }
-
-  const softSpots = [];
-  for (const [position, teams] of Object.entries(nbaData.dvp)) {
-    for (const [team, row] of Object.entries(teams)) {
-      for (const [metric, value] of Object.entries(row.metrics || {})) {
-        if (value.rank !== null && value.rank >= 21 && value.rank <= 30 && (value.sampleGames ?? 0) >= minGames) {
-          softSpots.push({ team, position, metric, rank: value.rank, allowedPerGame: value.allowedPerGame, sampleGames: value.sampleGames });
-        }
-      }
+  softSpots.sort((a,b)=>b.rank-a.rank||(b.allowedPerGame??-Infinity)-(a.allowedPerGame??-Infinity));
+  const playerAdvantages=[];
+  for(const player of nbaData.players){
+    const opponent=player.nextGame?.opponentName||player.matchup?.opponent;
+    if(!opponent||!player.team)continue;
+    const defense=player.matchup?.dvp||nbaData.dvp[String(player.position||"").toUpperCase()]?.[opponent];
+    if(!defense)continue;
+    const advantages=[];
+    for(const [metric,value] of Object.entries(defense.metrics||{})){
+      const rank=number(value.rank),sample=number(value.sampleGames??defense.gamesSampled);
+      if(rank===null||rank<31-maxSoftRank||sample<minGames)continue;
+      const recent=windows(player.games||[],metric),season=(player.games||[]).map(g=>statValue(g,metric)).filter(v=>v!==null);
+      if(recent.L10.average===null)continue;
+      advantages.push({metric,dvpRank:rank,allowedPerGame:number(value.allowedPerGame),opponentSampleGames:sample,l5:recent.L5.average,l10:recent.L10.average,l15:recent.L15.average,l20:recent.L20.average,seasonAverage:season.length?Number((season.reduce((a,b)=>a+b,0)/season.length).toFixed(2)):null});
     }
+    if(advantages.length)playerAdvantages.push({playerId:player.playerId,playerName:player.name,team:player.team,position:player.position,opponent,nextGame:player.nextGame||null,advantages:advantages.sort((a,b)=>b.dvpRank-a.dvpRank)});
   }
-  softSpots.sort((a, b) => b.rank - a.rank || (b.allowedPerGame ?? -Infinity) - (a.allowedPerGame ?? -Infinity));
-
-  const playerAdvantages = [];
-  for (const player of nbaData.players) {
-    if (!player.matchup?.opponent || !player.matchup?.dvp) continue;
-    const metricAdvantages = [];
-    for (const [metric, value] of Object.entries(player.matchup.dvp.metrics || {})) {
-      if (value.rank === null || value.rank < 21 || value.sampleGames < minGames) continue;
-      const playerL10 = player.splits?.L10?.[metric];
-      if (playerL10 === null || playerL10 === undefined) continue;
-      metricAdvantages.push({
-        metric,
-        dvpRank: value.rank,
-        allowedPerGame: value.allowedPerGame,
-        opponentSampleGames: value.sampleGames,
-        playerL10,
-        playerSeason: player.splits?.SEASON?.[metric] ?? null
-      });
-    }
-    if (metricAdvantages.length) {
-      playerAdvantages.push({
-        playerId: player.playerId,
-        playerName: player.name,
-        team: player.team,
-        position: player.position,
-        opponent: player.matchup.opponent,
-        advantages: metricAdvantages.sort((a, b) => b.dvpRank - a.dvpRank)
-      });
-    }
-  }
-  playerAdvantages.sort((a, b) => Math.max(...b.advantages.map(x => x.dvpRank)) - Math.max(...a.advantages.map(x => x.dvpRank)));
-
-  return {
-    softSpots,
-    playerAdvantages,
-    qualifyingProps: [],
-    status: nbaData.meta?.propLinesStatus === "unavailable" ? "matchups_only_no_verified_lines" : "ready"
-  };
+  playerAdvantages.sort((a,b)=>Math.max(...b.advantages.map(x=>x.dvpRank))-Math.max(...a.advantages.map(x=>x.dvpRank)));
+  const qualifyingProps=(Array.isArray(nbaData.props)?nbaData.props:[]).filter(prop=>{
+    const market=String(prop.metric||prop.market||"").toLowerCase();
+    if(["3pm","threes","player_threes","three_pointers_made"].includes(market)||String(prop.side||"over").toLowerCase()!=="over")return false;
+    const odds=number(prop.odds),line=number(prop.line),player=nbaData.players.find(p=>String(p.playerId)===String(prop.playerId));
+    if(odds===null||odds===0||odds<minOdds||line===null||!player)return false;
+    const metric=market.replace(/^player_/,"");
+    const hit=windows(player.games||[],metric,line).L10;
+    return hit.games>=5&&hit.hitRate!==null&&hit.hitRate>=minHitRateL10;
+  }).map(prop=>({...prop,side:"over"}));
+  return{softSpots,playerAdvantages,qualifyingProps,status:qualifyingProps.length?"ready":"matchups_only_no_qualifying_verified_lines",rules:{oversOnly:true,noDuplicatePlayers:true,excludedMarkets:["3pm"],minOdds}};
 }

@@ -1,0 +1,29 @@
+name: Validate SmartProps application
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "tests/**"
+      - "public/data/**"
+      - "data/nba.json"
+      - "package.json"
+      - ".github/workflows/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install dependencies
+        run: npm install --no-package-lock
+      - name: Run unit tests
+        run: npm test
+      - name: Build GitHub Pages site
+        run: npm run build

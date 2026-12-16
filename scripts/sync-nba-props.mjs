@@ -19,7 +19,7 @@ function isoDate(value) {
   return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
 }
 function average(rows, key) {
-  const values = rows.map(row => finite(row[key])).filter(v => v !== null);
+  const values = rows.map(row => finite(row[key] ?? row.stats?.[key])).filter(v => v !== null);
   return values.length ? Number((values.reduce((a, b) => a + b, 0) / values.length).toFixed(2)) : null;
 }
 function split(rows) {
@@ -46,7 +46,7 @@ function teamAbbrMap(rosters) {
 }
 function buildSchedule(scoreboard, abbrByName) {
   const byTeam = new Map();
-  for (const event of scoreboard?.events || []) {
+  for (const event of [...(scoreboard?.events || [])].sort((a,b) => Date.parse(a.date || 0) - Date.parse(b.date || 0))) {
     const competitors = (event.competitions || []).flatMap(c => c.competitors || []);
     if (competitors.length !== 2) continue;
     const [a, b] = competitors;
@@ -55,8 +55,8 @@ function buildSchedule(scoreboard, abbrByName) {
     const aAbbr = abbrByName.get(aName.toLowerCase());
     const bAbbr = abbrByName.get(bName.toLowerCase());
     if (!aAbbr || !bAbbr) continue;
-    byTeam.set(aAbbr, { opponent: bAbbr, gameId: String(event.id || ""), gameDate: isoDate(event.date), homeAway: a.home_away || null });
-    byTeam.set(bAbbr, { opponent: aAbbr, gameId: String(event.id || ""), gameDate: isoDate(event.date), homeAway: b.home_away || null });
+    if (!byTeam.has(aAbbr)) byTeam.set(aAbbr, { opponent: bAbbr, gameId: String(event.id || ""), gameDate: isoDate(event.date), homeAway: a.home_away || null });
+    if (!byTeam.has(bAbbr)) byTeam.set(bAbbr, { opponent: aAbbr, gameId: String(event.id || ""), gameDate: isoDate(event.date), homeAway: b.home_away || null });
   }
   return byTeam;
 }
@@ -128,8 +128,9 @@ export function normalizeSnapshot(source, now = Date.now()) {
       playerId,
       name: raw.player,
       team,
+      teamName: roster?.team || null,
       position,
-      nextGame: nextGame ? { ...nextGame, opponent: nextGame.opponent } : null,
+      nextGame: nextGame ? { ...nextGame, opponentName } : null,
       matchup: opponentDvP ? { opponent: opponentName, positionGroup: position, dvp: opponentDvP } : null,
       splits: split(games),
       games: games.slice(0, 25),
@@ -148,8 +149,8 @@ export function normalizeSnapshot(source, now = Date.now()) {
       playerCount: players.length,
       gameLogCount: players.reduce((sum, p) => sum + p.games.length, 0),
       positionGranularity: "G/F/C only; PG/SG/SF/PF/C splits are not supplied by this source",
-      propLinesStatus: "unavailable",
-      propLinesNote: "No verified sportsbook prop-line feed is connected. No lines, odds, hit rates, or slip qualifiers are fabricated.",
+      propLinesStatus: "separate_verified_fanduel_feed",
+      propLinesNote: "Verified FanDuel outcomes are joined from public/data/odds.json in the Daily Slate UI; this normalized ESPN file does not duplicate sportsbook lines.",
       dvpRanking: "#1 toughest (least allowed); #30 softest (most allowed)",
       slipRules: { oversOnly: true, noDuplicatePlayers: true, excludedMarkets: ["3pm"], minimumAmericanOdds: -200 }
     },
