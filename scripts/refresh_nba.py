@@ -430,10 +430,11 @@ try:
     for stat in ("points", "rebounds", "assists"):
         ranked = sorted(
             [row for row in defense if row.get(f"{stat}_allowed_l10") is not None],
-            key=lambda row: row[f"{stat}_allowed_l10"], reverse=True
+            key=lambda row: row[f"{stat}_allowed_l10"]
         )
         for rank, row in enumerate(ranked, 1):
             row[f"{stat}_allowed_rank_l10"] = rank
+            row[f"{stat}_allowed_rank_count_l10"] = len(ranked)
     snapshot["feeds"]["team_defense"] = {
         "ok": True, "window_days": 10, "count": len(defense),
         "note": "Team-level opponent box-score averages; not position-based DvP.",
