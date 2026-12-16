@@ -121,6 +121,9 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
         (shot ? Math.max(-1, Math.min(1, shot.weightedEfficiencyEdge * 3)) : 0);
       const lineScore = windows[10].pct === null ? (edge === null ? -99 : edge) : windows[10].pct;
       const assessment = assessOpportunity({ defense, windows, edge, seasonAverage, line, shot });
+      const impliedProbability = price > 0 ? 100 / (price + 100) * 100 : 10000 / (Math.abs(price) + 100);
+      const historicalRate = windows[10].count >= 5 ? windows[10].pct : null;
+      const priceGap = historicalRate === null ? null : Number((historicalRate - impliedProbability).toFixed(1));
       const weaknessLabel = !defense ? "DEFENSE DATA MISSING" : defense.rank <= 10 ? "SOFT SPOT" : defense.rank <= 20 ? "MIDDLE" : "TOUGH";
       const reasons = [];
       if (defense) reasons.push(`${opponent} ranks #${defense.rank} of ${positionDefense.filter(d => d.position === player.position && num(d[market + "_allowed_rank_l10"]) !== null).length || 30} in ${player.position} ${market} allowed (${defense.allowed.toFixed(1)} per game, ${defense.sample} games).`);
@@ -134,7 +137,7 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
         opponent, matchup: `${away} @ ${home}`, market, line, odds: price, bookmakerLink: event.bookmaker_link || null,
         defense, defenseScore, weaknessLabel, seasonAverage, l5: num(player[market + "_l5"]), l10: num(player[market + "_l10"]),
         l15: num(player[market + "_l15"]), l20: num(player[market + "_l20"]), edge, windows, shot,
-        playerScore, lineScore, assessment, reasons: [...assessment.reasons, ...reasons], sourceUpdatedAt: odds.updated_at || null,
+        playerScore, lineScore, assessment, impliedProbability: Number(impliedProbability.toFixed(1)), historicalRate, priceGap, reasons: [...assessment.reasons, ...reasons], sourceUpdatedAt: odds.updated_at || null,
       });
     }
   }
@@ -145,4 +148,41 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
     b.playerScore - a.playerScore ||
     b.lineScore - a.lineScore
   );
+}
+
+
+function onePerPlayer(rows) {
+  const chosen = new Map();
+  for (const row of rows) {
+    const key = row.market + ":" + normalize(row.player);
+    const prior = chosen.get(key);
+    if (!prior || row.assessment.score > prior.assessment.score ||
+      (row.assessment.score === prior.assessment.score && (row.priceGap ?? -999) > (prior.priceGap ?? -999))) {
+      chosen.set(key, row);
+    }
+  }
+  return [...chosen.values()];
+}
+
+export function buildBestBets(board, limit = 5) {
+  const qualified = onePerPlayer((board || []).filter(row => row.assessment?.qualified));
+  const byMarket = market => qualified
+    .filter(row => row.market === market)
+    .sort((a, b) => b.assessment.score - a.assessment.score ||
+      (b.priceGap ?? -999) - (a.priceGap ?? -999) ||
+      (b.defense?.rank ?? 99) - (a.defense?.rank ?? 99))
+    .slice(0, limit);
+  const mismatches = qualified
+    .filter(row => row.assessment.exploitConfirmed && row.defense?.rank <= 5)
+    .sort((a, b) => (a.defense.rank - b.defense.rank) ||
+      b.assessment.score - a.assessment.score ||
+      (b.priceGap ?? -999) - (a.priceGap ?? -999))
+    .slice(0, limit);
+  return {
+    points: byMarket("points"),
+    rebounds: byMarket("rebounds"),
+    assists: byMarket("assists"),
+    mismatches,
+    qualifiedCount: qualified.length
+  };
 }
