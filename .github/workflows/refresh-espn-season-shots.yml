@@ -38,7 +38,7 @@ jobs:
           python-version: "3.12"
       - name: Collect missing game files
         run: |
-          first_game=$(find data/nba_shots_v2/games -maxdepth 1 -name "game_*.json" -printf "%f\\n" 2>/dev/null | sort | head -n 1)
+          first_game=$(find data/nba_shots_v2/games -maxdepth 1 -name "game_*.json" -printf '%f\n' 2>/dev/null | sort | head -n 1)
           first_date=$(printf "%s" "$first_game" | cut -d_ -f2)
           if [ "${{ inputs.season_backfill }}" = "true" ] || [ -z "$first_date" ] || [ "$first_date" -gt "20261101" ]; then
             python scripts/espn_shot_collector.py --season-to-date --season-start 20261001
@@ -49,6 +49,7 @@ jobs:
         run: |
           python -m py_compile scripts/espn_shot_collector.py scripts/build_player_zone_profiles.py scripts/build_zone_defense.py
           python -m unittest discover -s tests -p "test_espn_shot_collector.py" -v
+          python -m unittest discover -s tests -p "test_build_player_zone_profiles.py" -v
           python scripts/build_player_zone_profiles.py
           python scripts/build_zone_defense.py --min-attempts 30
       - name: Validate generated JSON
