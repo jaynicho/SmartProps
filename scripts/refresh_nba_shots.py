@@ -290,6 +290,18 @@ def run(max_players: int = 8, season_year: int | None = None,
             selected.append({"name": name, "player_id": str(exact[0]["id"]), "team": ""})
     else:
         selected = select_slate_players(max_players)
+        # data/nba.json is sourced from ESPN, so its player IDs are not NBA Stats IDs.
+        # Resolve exact names through nba_api's official static player directory.
+        try:
+            from nba_api.stats.static import players as nba_players
+        except ImportError as exc:
+            raise RuntimeError("Install nba_api first: pip install nba_api") from exc
+        for player in selected:
+            matches = nba_players.find_players_by_full_name(player["name"])
+            exact = [p for p in matches if norm(p.get("full_name")) == norm(player["name"])]
+            if not exact:
+                raise RuntimeError(f"Could not find exact NBA Stats player ID for {player['name']}.")
+            player["player_id"] = str(exact[0]["id"])
     if not selected:
         raise RuntimeError("No active slate players matched the current roster and schedule.")
     season = f"{season_year}-{str(season_year + 1)[-2:]}"
