@@ -43,6 +43,14 @@ jobs:
           python-version: "3.12"
       - name: Install request client
         run: python -m pip install requests
+      - name: Preview current-slate priorities (zero credits)
+        run: |
+          python scripts/refresh_slate_shotcharts.py \
+            --max-credits "${{ inputs.max_credits }}" \
+            --team-budget "${{ inputs.team_budget }}" \
+            --refresh-after-days "${{ inputs.refresh_after_days }}" \
+            --season 2027 \
+            --dry-run
       - name: Select and refresh current-slate charts
         env:
           DUNKAPI_API_KEY: ${{ secrets.DUNKAPI_API_KEY }}
