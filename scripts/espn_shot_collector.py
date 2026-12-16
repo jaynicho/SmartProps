@@ -275,7 +275,7 @@ def collect_recent_days(days: int, out_dir: Path = DEFAULT_OUT) -> list[dict[str
 def collect_date_range(start_date: str, end_date: str | None = None,
                        out_dir: Path = DEFAULT_OUT) -> list[dict[str, Any]]:
     """Backfill every calendar day in a season range; existing game files are retained."""
-    if not re.fullmatch(r"\\d{8}", start_date):
+    if not re.fullmatch(r"\d{8}", start_date):
         raise ValueError("Start date must use YYYYMMDD.")
     start = datetime.strptime(start_date, "%Y%m%d").date()
     end = datetime.strptime(end_date, "%Y%m%d").date() if end_date else datetime.strptime(default_game_date(), "%Y%m%d").date()
