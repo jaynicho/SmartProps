@@ -1,13 +1,8 @@
 name: Deploy SmartProp (Vite)
 
 on:
-  push:
-    branches: [main]
+  # Keep publishing manual until SmartProp is ready for public release.
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Refresh DunkAPI shot charts"]
-    types: [completed]
-    branches: [main]
 
 permissions:
   contents: read
@@ -20,7 +15,7 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
