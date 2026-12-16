@@ -301,6 +301,28 @@ export default function App(){
    <div className="court-data-note">Advantage summaries compare the player's actual field-goal percentage in each zone with the opponent's allowed percentage and league rank. This is a shot-profile matchup signal, not a guarantee or a substitute for minutes, usage, defender assignments, or the betting line.</div>
   </section>;
  }
+ function PlayerDvpSummary({player,opponent,positionDefenseRows=[]}){
+  const broad=({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"})[String(player?.position||"").toUpperCase()]||String(player?.position||"").toUpperCase();
+  const norm=s=>String(s||"").trim().toLowerCase();
+  const row=positionDefenseRows.find(r=>String(r.position||"").toUpperCase()===broad&&norm(r.team)===norm(opponent));
+  const stats=["points","rebounds","assists"].map(stat=>({
+   stat,label:({points:"Points",rebounds:"Rebounds",assists:"Assists"})[stat],
+   allowed:row?.[stat+"_allowed_l10"],rank:row?.[stat+"_allowed_rank_l10"],count:row?.[stat+"_allowed_rank_count_l10"],
+   playerAvg:player?.season_averages?.[stat]
+  })).filter(x=>Number.isFinite(Number(x.rank))&&Number.isFinite(Number(x.allowed)));
+  const soft=stats.slice().sort((a,b)=>Number(b.rank)-Number(a.rank))[0];
+  const tough=stats.slice().sort((a,b)=>Number(a.rank)-Number(b.rank))[0];
+  const fmt=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1);
+  const rank=x=>"#"+x.rank+"/"+(x.count||30);
+  return <section className="pm-panel matchup-read pm-dvp-first-look">
+   <div className="pm-panel-head"><div><span className="eyebrow">FIRST LOOK · DEFENSE VS POSITION</span><h3>{opponent?opponent+" vs "+broad:"Opponent DvP overview"}</h3></div><span className="pm-panel-meta">RANK 1 TOUGHEST · HIGHER = SOFTER</span></div>
+   {soft&&tough?<><div className="matchup-signal-grid">
+    <div className="matchup-signal advantage"><small>BEST DvP OPENING</small><b>{soft.label}</b><p>{opponent} allows {fmt(soft.allowed)} per game to {broad}s · rank {rank(soft)}. {player.player} averages {fmt(soft.playerAvg)} {soft.label.toLowerCase()} per game this season.</p></div>
+    <div className="matchup-signal disadvantage"><small>TOUGHEST DvP AREA</small><b>{tough.label}</b><p>{opponent} allows {fmt(tough.allowed)} per game to {broad}s · rank {rank(tough)}. {player.player} averages {fmt(tough.playerAvg)} {tough.label.toLowerCase()} per game this season.</p></div>
+   </div><div className="matchup-zone-list">{stats.map(x=><div className="matchup-zone-row" key={x.stat}><b>{x.label}</b><span>Player avg {fmt(x.playerAvg)}</span><span>Allowed {fmt(x.allowed)} / game</span><em className={Number(x.rank)>=(x.count||30)-9?"advantage-text":Number(x.rank)<=5?"disadvantage-text":"mixed-text"}>{rank(x)}</em></div>)}</div></>:<div className="pm-data-empty compact"><b>Verified DvP summary unavailable</b><p>No complete {broad} position DvP row with valid points, rebounds and assists ranks was found for {opponent||"the current opponent"}. SmartProp will not invent a soft spot or toughest category.</p></div>}
+   <div className="court-data-note">This is a position-group DvP snapshot (G/F/C where supplied), not a five-position split. Best opening = highest opponent allowed-rank among PTS/REB/AST; toughest = lowest. Use it as the first filter, then check the player's role, minutes, game log and line.</div>
+  </section>;
+ }
  function PlayerProfile(){
   if(!player)return <div className="pm-empty-profile"><div className="eyebrow">PLAYER RESEARCH</div><h2>Select a player</h2><p>Choose a name from today's prop board to open the full player breakdown.</p><button className="btn primary" onClick={()=>setSection("Home")}>Back to today's board</button></div>;
   const game=games.find(e=>(e.competitions?.[0]?.competitors||[]).some(c=>teamName(c)===player.team)),cs=game?.competitions?.[0]?.competitors||[],opp=cs.find(c=>teamName(c)!==player.team),opponent=opp?teamName(opp):null,abbr=roster.find(p=>p.team===opponent)?.team_abbreviation,code=({SA:"SAS",GS:"GSW",NO:"NOP",NY:"NYK",UTAH:"UTA",WSH:"WAS"})[abbr]||abbr;
@@ -363,6 +385,7 @@ export default function App(){
   return <div className="pm-profile"><div className="pm-profile-crumb"><button onClick={()=>setSection("Home")}>NBA BOARD</button><span>/</span><button onClick={()=>setSection("Player Props")}>PLAYER PROPS</button><span>/</span><b>{player.player.toUpperCase()}</b></div>
   <section className="pm-player-hero"><div className="pm-avatar">{player.player.split(" ").map(x=>x[0]).slice(0,2).join("")}</div><div className="pm-player-identity"><div className="eyebrow">PLAYER PROFILE / 2026–27</div><h2>{player.player}</h2><p>{player.team} · {player.position||"NBA"} · {player.games_played||0} games {opponent?"· vs "+opponent:""}</p></div><div className="pm-profile-actions"><span className="pm-team-pill">{abbr||"NBA"}</span><button className="btn ghost" onClick={()=>setSection("Player Props")}>Back to props</button></div></section>
   
+  <PlayerDvpSummary player={player} opponent={opponent} positionDefenseRows={feeds.position_defense?.teams||[]}/>
   <UnifiedPlayerResearch player={player} opponent={opponent} market={profileMarket} markets={profileMarkets} onMarketChange={setProfileMarket} marketValue={marketValue} marketRows={marketRows} games={playerGames} line={researchLine} odds={researchOdds} positionDefenseRows={feeds.position_defense?.teams||[]} />
   <div className="pm-profile-columns" style={{gridTemplateColumns:"minmax(0,1fr)"}}>
   <div className="pm-profile-side">
