@@ -39,9 +39,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      MAX_CREDITS: ${{ inputs.max_credits || '22' }}
-      TEAM_BUDGET: ${{ inputs.team_budget || '10' }}
-      REFRESH_AFTER_DAYS: ${{ inputs.refresh_after_days || '7' }}
+      MAX_CREDITS: ${{ github.event.inputs.max_credits || '22' }}
+      TEAM_BUDGET: ${{ github.event.inputs.team_budget || '10' }}
+      REFRESH_AFTER_DAYS: ${{ github.event.inputs.refresh_after_days || '7' }}
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -76,7 +76,7 @@ jobs:
             --team-budget "$TEAM_BUDGET" \
             --refresh-after-days "$REFRESH_AFTER_DAYS" \
             --season 2027 \
-            ${{ inputs.force && '--force' || '' }}
+            ${{ github.event.inputs.force == 'true' && '--force' || '' }}
       - name: Commit shot-chart cache
         run: |
           git add data/shotcharts.json
