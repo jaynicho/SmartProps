@@ -1,0 +1,39 @@
+name: Collect ESPN NBA shot charts
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 8 * * *"
+
+permissions:
+  contents: write
+concurrency:
+  group: espn-nba-shot-collector
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test collector and matchup engine
+        run: |
+          python -m py_compile scripts/espn_shot_collector.py scripts/matchup_engine.py
+          python -m unittest discover -s tests -p "test_espn_shot_collector.py" -v
+          python -m unittest discover -s tests -p "test_matchup_engine.py" -v
+      - name: Collect yesterday's completed games (Eastern time)
+        run: python scripts/espn_shot_collector.py
+      - name: Commit normalized game files
+        run: |
+          if git status --short data/nba_shots_v2/games | grep -q .; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/nba_shots_v2/games
+            git commit -m "Collect ESPN NBA shot locations"
+            git push
+          else
+            echo "No new completed game shot files."
+          fi
