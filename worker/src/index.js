@@ -68,6 +68,56 @@ async function teamChart(url, env) {
   return json({ ...result, cached: false });
 }
 
+
+const NBA_TEAMS = ["ATL","BOS","BKN","CHA","CHI","CLE","DAL","DEN","DET","GSW","HOU","IND","LAC","LAL","MEM","MIA","MIL","MIN","NOP","NYK","OKC","ORL","PHI","PHX","POR","SAC","SAS","TOR","UTA","WAS"];
+
+async function leagueDefenseZones(url, env) {
+  const season = Number(url.searchParams.get("season") || SEASON);
+  if (!Number.isInteger(season) || season < 2000 || season > 2100) return json({ error: "A valid season is required." }, 400);
+  const key = `league-defense-zones:${season}`;
+  const cached = await env.SHOTCHART_CACHE.get(key, "json");
+  if (cached) return json({ ...cached, cached: true });
+
+  const teams = [];
+  for (let i = 0; i < NBA_TEAMS.length; i += 5) {
+    const batch = NBA_TEAMS.slice(i, i + 5);
+    const results = await Promise.all(batch.map(async team => {
+      const chart = await dunkPost("get_shot_chart", {
+        team, opponent: true, season, season_type: "regular", include_shots: false, league: "nba"
+      }, env);
+      return { team, zones: (chart.zones || []).map(z => ({
+        zone: String(z.zone || "").toLowerCase(),
+        attempts: Number(z.attempts) || 0,
+        made: Number(z.made) || 0,
+        pct: Number.isFinite(Number(z.pct)) ? Number(z.pct) : null
+      })) };
+    }));
+    teams.push(...results);
+  }
+
+  const zoneNames = [...new Set(teams.flatMap(t => t.zones.map(z => z.zone)))];
+  const rankings = {};
+  for (const zone of zoneNames) {
+    const eligible = teams.map(t => {
+      const z = t.zones.find(x => x.zone === zone);
+      return z && z.attempts > 0 && z.pct !== null ? { team: t.team, attempts: z.attempts, made: z.made, pct: z.pct } : null;
+    }).filter(Boolean).sort((a, b) => b.pct - a.pct);
+    rankings[zone] = eligible.map((row, index) => ({ ...row, rank: index + 1 }));
+  }
+  const result = {
+    season, season_type: "regular", source: "DunkAPI",
+    teams_loaded: teams.length, teams_expected: NBA_TEAMS.length,
+    ranking_method: "Opponent field-goal percentage allowed by zone; rank 1 allows the highest percentage.",
+    minimum_attempts: 1,
+    zones: rankings,
+    updated_at: new Date().toISOString(),
+    credits_estimated: NBA_TEAMS.length * 10
+  };
+  if (teams.length !== NBA_TEAMS.length) throw new Error("League defense refresh was incomplete; partial results were not cached.");
+  await env.SHOTCHART_CACHE.put(key, JSON.stringify(result), { expirationTtl: 86400 });
+  return json({ ...result, cached: false });
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -83,6 +133,7 @@ export default {
       if (request.method !== "GET") return json({ error: "Method not allowed." }, 405, corsOrigin);
       if (url.pathname === "/api/player-chart") return await playerChart(url, env);
       if (url.pathname === "/api/team-defense-chart") return await teamChart(url, env);
+      if (url.pathname === "/api/league-defense-zones") return await leagueDefenseZones(url, env);
       return json({ error: "Not found." }, 404, corsOrigin);
     } catch (error) {
       return json({ error: error.message || "DunkAPI request failed." }, 502, corsOrigin);
