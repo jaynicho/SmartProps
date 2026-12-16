@@ -72,9 +72,9 @@ jobs:
           DUNKAPI_API_KEY: ${{ secrets.DUNKAPI_API_KEY }}
         run: |
           python scripts/refresh_slate_shotcharts.py \
-            --max-credits "${{ inputs.max_credits }}" \
-            --team-budget "${{ inputs.team_budget }}" \
-            --refresh-after-days "${{ inputs.refresh_after_days }}" \
+            --max-credits "$MAX_CREDITS" \
+            --team-budget "$TEAM_BUDGET" \
+            --refresh-after-days "$REFRESH_AFTER_DAYS" \
             --season 2027 \
             ${{ inputs.force && '--force' || '' }}
       - name: Commit shot-chart cache
