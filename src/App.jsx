@@ -151,7 +151,8 @@ export default function App(){
    ["Right Corner 3","Right corner 3","corner_right"],
    ["Above the Break 3","Above the break","above_break_3"]
   ];
-  const team=defense?.teams?.[opponentCode]||null;
+  const defenseCode=({SAS:"SA",GSW:"GS",NOP:"NO",NYK:"NY",UTA:"UTAH",WAS:"WSH"})[opponentCode]||opponentCode;
+  const team=defense?.teams?.[defenseCode]||null;
   const rows=zones.map(([source,label,key])=>{
    const p=profile?.zones?.[source]||null, d=team?.[source]||null;
    const qualified=d?.sample_status==="qualified"&&Number.isFinite(Number(d?.defensive_rank));
