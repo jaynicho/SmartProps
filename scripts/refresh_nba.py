@@ -330,12 +330,13 @@ try:
                 "opponent": bucket["opponent"],
                 "position": position,
                 "game_id": next((row.get("game_id") for row in bucket["players"] if row.get("game_id")), None),
+                "date": next((row.get("date") for row in bucket["players"] if row.get("date")), None),
                 **stat_totals,
             })
 
     position_rows = []
     for (opponent_key, position), records in allowed_by_team_position.items():
-        records.sort(key=lambda row: str(row.get("game_id") or ""), reverse=True)
+        records.sort(key=lambda row: str(row.get("date") or ""), reverse=True)
         row = {
             "team": records[0]["opponent"],
             "position": position,
