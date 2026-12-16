@@ -24,8 +24,8 @@ jobs:
           python -m py_compile scripts/espn_shot_collector.py scripts/matchup_engine.py
           python -m unittest discover -s tests -p "test_espn_shot_collector.py" -v
           python -m unittest discover -s tests -p "test_matchup_engine.py" -v
-      - name: Collect yesterday's completed games (Eastern time)
-        run: python scripts/espn_shot_collector.py
+      - name: Backfill the last 7 Eastern calendar days; existing games are skipped
+        run: python scripts/espn_shot_collector.py --days 7
       - name: Commit normalized game files
         run: |
           if git status --short data/nba_shots_v2/games | grep -q .; then
