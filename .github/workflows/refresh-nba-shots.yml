@@ -1,6 +1,13 @@
 name: Refresh NBA Stats shadow shot charts
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/refresh_nba_shots.py"
+      - "scripts/validate_shot_cache.py"
+      - "tests/test_refresh_nba_shots.py"
+      - ".github/workflows/refresh-nba-shots.yml"
   schedule:
     - cron: "30 15 * * *"
   workflow_dispatch:
