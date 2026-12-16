@@ -1,6 +1,13 @@
 name: Refresh ESPN full-season shot cache
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/espn_shot_collector.py"
+      - "scripts/build_player_zone_profiles.py"
+      - "scripts/build_zone_defense.py"
+      - ".github/workflows/refresh-espn-season-shots.yml"
   schedule:
     - cron: "35 10 * * *"
   workflow_dispatch:
@@ -31,7 +38,9 @@ jobs:
           python-version: "3.12"
       - name: Collect missing game files
         run: |
-          if [ "${{ inputs.season_backfill }}" = "true" ]; then
+          first_game=$(find data/nba_shots_v2/games -maxdepth 1 -name "game_*.json" -printf "%f\\n" 2>/dev/null | sort | head -n 1)
+          first_date=$(printf "%s" "$first_game" | cut -d_ -f2)
+          if [ "${{ inputs.season_backfill }}" = "true" ] || [ -z "$first_date" ] || [ "$first_date" -gt "20261101" ]; then
             python scripts/espn_shot_collector.py --season-to-date --season-start 20261001
           else
             python scripts/espn_shot_collector.py --days 3
