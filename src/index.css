@@ -846,3 +846,17 @@
 .sp-datebar-compact> b{font-size:16px;letter-spacing:-.025em;color:#dff4e8}
 .sp-datebar-compact .sp-slate-count{width:auto;margin-left:0;white-space:nowrap}
 @media(max-width:420px){.sp-datebar-compact{flex-wrap:nowrap}.sp-datebar-compact .sp-slate-count{width:auto;margin-left:0;font-size:7px}.sp-datebar-compact> b{font-size:13px}}
+
+
+/* Source Monitor stays out of the way until opened */
+.sp-freshness{margin:0 0 8px;padding:0;border:1px solid #26382d;border-radius:8px;background:#0b120e;overflow:hidden}
+.sp-freshness>.sp-freshness-head{list-style:none;cursor:pointer;margin:0;padding:8px 11px;min-height:43px}
+.sp-freshness>.sp-freshness-head::-webkit-details-marker{display:none}
+.sp-freshness>.sp-freshness-head:after{content:"+";font:16px "DM Mono",monospace;color:#8da99a;margin-left:4px}
+.sp-freshness[open]>.sp-freshness-head:after{content:"−"}
+.sp-freshness>.sp-freshness-head>div{display:flex;align-items:center;gap:8px;min-width:0}
+.sp-freshness>.sp-freshness-head>div>.sp-eyebrow{font-size:8px;white-space:nowrap}
+.sp-freshness>.sp-freshness-head>div>b{font-size:10px;white-space:nowrap}
+.sp-freshness>.sp-freshness-grid{padding:0 10px 10px}
+.sp-freshness>.sp-freshness-note{margin:0 10px 10px}
+@media(max-width:600px){.sp-freshness>.sp-freshness-head{padding:7px 9px;min-height:39px}.sp-freshness>.sp-freshness-head>div{gap:6px}.sp-freshness>.sp-freshness-head>div>.sp-eyebrow{font-size:7px}.sp-freshness>.sp-freshness-head>div>b{font-size:9px}.sp-freshness>.sp-freshness-summary{font-size:7px;padding:5px 6px}}
