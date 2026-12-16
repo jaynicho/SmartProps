@@ -364,19 +364,9 @@ export default function App(){
   <section className="pm-player-hero"><div className="pm-avatar">{player.player.split(" ").map(x=>x[0]).slice(0,2).join("")}</div><div className="pm-player-identity"><div className="eyebrow">PLAYER PROFILE / 2026–27</div><h2>{player.player}</h2><p>{player.team} · {player.position||"NBA"} · {player.games_played||0} games {opponent?"· vs "+opponent:""}</p></div><div className="pm-profile-actions"><span className="pm-team-pill">{abbr||"NBA"}</span><button className="btn ghost" onClick={()=>setSection("Player Props")}>Back to props</button></div></section>
   
   <UnifiedPlayerResearch player={player} opponent={opponent} market={profileMarket} markets={profileMarkets} onMarketChange={setProfileMarket} marketValue={marketValue} marketRows={marketRows} games={playerGames} line={researchLine} odds={researchOdds} positionDefenseRows={feeds.position_defense?.teams||[]} />
-  <div className="pm-profile-columns"><div className="pm-profile-main">
-
-<section className="pm-panel">
- <div className="pm-panel-head"><div><span className="eyebrow">ROLE & CREATION CONTEXT</span><h3>Teammate availability and assisted baskets</h3></div><span className="pm-panel-meta">DATA COVERAGE</span></div>
- <div className="pm-market-coverage"><b>When a teammate sits</b><span>On/off splits are not included in the current ESPN game-log or DunkAPI shot-chart feeds. Minutes, usage, points, assists, rebounds and shot mix with selected teammates off will remain unavailable until a verified lineup/on-off source is connected.</span></div>
- <div className="pm-market-coverage" style={{marginTop:10}}><b>Who sets him up</b><span>Assisted-basket totals, passer names and assist-to-shot-zone links are not present in the current shot-chart response. SmartProp will not invent teammate assist counts or assign unassisted makes to a passer.</span></div>
- <div className="court-data-note">Current shot data: {displayedPlayerShot?.source||"DunkAPI"} · {displayedPlayerShot?.season||"Season unavailable"} · {displayedPlayerShot?.shots?.length?displayedPlayerShot.shots.length.toLocaleString()+" tracked shot locations":"tracked shot count unavailable"} · Updated {shotcharts?.updated_at?new Date(shotcharts.updated_at).toLocaleString("en-CA",{timeZone:"America/Toronto"}):"on-demand response; timestamp unavailable"}.</div>
-</section>
-   
-  </div><div className="pm-profile-side">
-   
+  <div className="pm-profile-columns" style={{gridTemplateColumns:"minmax(0,1fr)"}}>
+  <div className="pm-profile-side">
    <MatchupZoneRead playerChart={displayedPlayerShot} defenseChart={defChart} opponentCode={code} opponentName={opponent} leagueDefense={leagueDefense}/>
-   <section className="pm-panel"><div className="pm-panel-head"><div><span className="eyebrow">FANDUEL</span><h3>Available player props</h3></div></div>{lines.length?lines.map((o,i)=><div className="pm-line-item" key={i}><div><b>{fanDuelMarketLabel(o.provider_market||o.market)}</b><small>{o.matchup}</small></div><strong>{o.line} <em>OVER</em></strong><b className="pm-odds">{formatOdds(o.odds)}</b></div>):<div className="pm-data-empty compact">No current FanDuel lines for this player in the provider snapshot.</div>}</section>
    <section className="pm-panel"><div className="pm-panel-head"><div><span className="eyebrow">TEAM DEFENSE</span><h3>Opponent tendencies</h3></div></div>{defense?<div className="pm-def-stats"><div><span>Games sampled</span><b>{safe(defense.games_sampled)}</b></div><div><span>Points allowed / game</span><b>{safe(defense.points_allowed_l10)}</b></div><div><span>Rebounds allowed / game</span><b>{safe(defense.rebounds_allowed_l10)}</b></div><div><span>Assists allowed / game</span><b>{safe(defense.assists_allowed_l10)}</b></div><small>Recent 10-day sample · {safe(defense.games_sampled)} games · not position-specific DvP.</small></div>:<div className="pm-data-empty compact">No team defense sample available.</div>}</section>
    {injury&&<section className="pm-panel pm-injury"><span className="eyebrow">INJURY REPORT</span><b>{injury.status}</b><p>{injury.note}</p></section>}
   </div></div><div className="dunk-credit">Shot locations and zone data by <a href="https://dunkapi.com/data/nba-shot-chart-data" target="_blank" rel="noreferrer">DunkAPI</a>.</div></div>;
