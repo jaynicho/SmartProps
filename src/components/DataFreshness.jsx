@@ -1,3 +1,4 @@
+// Age thresholds reflect the expected update cadence of each source.
 const SOURCES = [
   { key: "nba", label: "NBA stats & defense", getTime: d => d?.updated_at, staleAfter: 2 * 60 * 60 * 1000, cadence: "Hourly feed" },
   { key: "odds", label: "FanDuel prop lines", getTime: d => d?.updated_at, staleAfter: 90 * 60 * 1000, cadence: "30-minute feed" },
