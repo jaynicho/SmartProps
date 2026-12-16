@@ -1,8 +1,7 @@
 name: Refresh FanDuel odds
 
 on:
-  schedule:
-    - cron: "13 */6 * * *"
+  # Legacy limited-market fallback; PropLine is the scheduled FanDuel feed.
   workflow_dispatch:
 
 permissions:
