@@ -4,7 +4,8 @@ import { useLiveProps } from "./hooks/useLiveProps";
 import { hitRate } from "./lib/analytics";
 import DiscoveryBoard from "./components/DiscoveryBoard";
 import DataFreshness from "./components/DataFreshness";
-import PropMatchupBoard from "./components/PropMatchupBoard";\nimport DailySlateBoard from "./components/DailySlateBoard";
+import PropMatchupBoard from "./components/PropMatchupBoard";
+import DailySlateBoard from "./components/DailySlateBoard";
 
 const NAV=["Home","Player Props","Player Profile","Discover","Matchups","Defense","My Slip"];
 const MARKETS=[{key:"points",label:"Points",short:"PTS"},{key:"rebounds",label:"Rebounds",short:"REB"},{key:"assists",label:"Assists",short:"AST"}];
