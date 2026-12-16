@@ -358,7 +358,7 @@ export default function App(){
   return <div className="pm-profile"><div className="pm-profile-crumb"><button onClick={()=>setSection("Home")}>NBA BOARD</button><span>/</span><button onClick={()=>setSection("Player Props")}>PLAYER PROPS</button><span>/</span><b>{player.player.toUpperCase()}</b></div>
   <section className="pm-player-hero"><div className="pm-avatar">{player.player.split(" ").map(x=>x[0]).slice(0,2).join("")}</div><div className="pm-player-identity"><div className="eyebrow">PLAYER PROFILE / 2026–27</div><h2>{player.player}</h2><p>{player.team} · {player.position||"NBA"} · {player.games_played||0} games {opponent?"· vs "+opponent:""}</p></div><div className="pm-profile-actions"><span className="pm-team-pill">{abbr||"NBA"}</span><button className="btn ghost" onClick={()=>setSection("Player Props")}>Back to props</button></div></section>
   <div className="pm-profile-tabs"><span className="active">OVERVIEW</span><span>SHOT PROFILE</span><span>MATCHUP</span><span>GAME LOG</span></div>
-  <UnifiedPlayerResearch player={player} opponent={opponent} market={profileMarket} markets={profileMarkets} onMarketChange={setProfileMarket} marketValue={marketValue} marketRows={marketRows} line={researchLine} odds={researchOdds} positionDefenseRows={feeds.position_defense?.teams||[]} />
+  <UnifiedPlayerResearch player={player} opponent={opponent} market={profileMarket} markets={profileMarkets} onMarketChange={setProfileMarket} marketValue={marketValue} marketRows={marketRows} games={playerGames} line={researchLine} odds={researchOdds} positionDefenseRows={feeds.position_defense?.teams||[]} />
   <div className="pm-profile-columns"><div className="pm-profile-main">
 
 <section className="pm-panel">
