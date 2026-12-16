@@ -29,7 +29,7 @@ export default function UnifiedPlayerResearch({player,opponent,market,markets,on
   <div className="pm-unified-hitrow">{[["L5",h5],["L10",h10],["L20",h20],["SEASON",season]].map(([label,h])=><div key={label}><small>{label} OVER HIT RATE</small><b>{h?.pct==null?"—":h.pct+"%"}</b><span>{h?h.wins+"/"+h.total+" decided": "No line / sample"}</span></div>)}</div>
   <div className="pm-unified-chart">
    <div className="pm-unified-loghead"><b>LAST 10 GAMES · PERFORMANCE CHART</b><span>{selected.label} · minutes below</span></div>
-   {sample.length?{sample.length?<><div className="pm-unified-chart-scroll"><svg viewBox="0 0 360 145" role="img" aria-label={selected.label+" results over the last ten games compared with the FanDuel line"} className="pm-unified-chart-svg">
+   {sample.length?<><div className="pm-unified-chart-scroll"><svg viewBox="0 0 360 145" role="img" aria-label={selected.label+" results over the last ten games compared with the FanDuel line"} className="pm-unified-chart-svg">
     {(()=>{const vals=sample.map(g=>num(marketValue(g))).filter(v=>v!==null);const top=Math.max(1,...vals,...(num(line)!==null?[num(line)]:[]))*1.12;const y=v=>112-(v/top)*88;const threshold=num(line);return <g>
      {[0,.5,1].map((p,i)=><g key={i}><line x1="22" x2="350" y1={112-p*88} y2={112-p*88} stroke="currentColor" opacity=".13" strokeDasharray="3 5"/><text x="18" y={116-p*88} textAnchor="end" fontSize="7" fill="currentColor" opacity=".65">{(top*p).toFixed(0)}</text></g>)}
      {threshold!==null?<g><line x1="22" x2="350" y1={y(threshold)} y2={y(threshold)} stroke="#f0b84b" strokeWidth="1.5" strokeDasharray="5 4"/><text x="348" y={Math.max(8,y(threshold)-4)} textAnchor="end" fontSize="7" fontWeight="800" fill="#f0b84b">LINE {threshold}</text></g>:null}
