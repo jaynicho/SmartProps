@@ -1,0 +1,2085 @@
+{
+  "source": "ESPN NBA Site API v2",
+  "generated_at": "2026-12-16T06:54:09.765727+00:00",
+  "minimum_attempts_per_team_zone": 30,
+  "game_count": 40,
+  "date_range": {
+    "start": "2026-12-10",
+    "end": "2026-12-15"
+  },
+  "shot_count": 6961,
+  "league": {
+    "Restricted Area": {
+      "fga": 1988,
+      "fgm": 1309,
+      "fg_pct": 65.8
+    },
+    "In The Paint (Non-RA)": {
+      "fga": 1329,
+      "fgm": 565,
+      "fg_pct": 42.5
+    },
+    "Mid-Range": {
+      "fga": 611,
+      "fgm": 250,
+      "fg_pct": 40.9
+    },
+    "Left Corner 3": {
+      "fga": 442,
+      "fgm": 184,
+      "fg_pct": 41.6
+    },
+    "Right Corner 3": {
+      "fga": 412,
+      "fgm": 142,
+      "fg_pct": 34.5
+    },
+    "Above the Break 3": {
+      "fga": 2179,
+      "fgm": 774,
+      "fg_pct": 35.5
+    }
+  },
+  "teams": {
+    "ATL": {
+      "Restricted Area": {
+        "fga_allowed": 51,
+        "fgm_allowed": 31,
+        "fg_pct_allowed": 60.8,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -5.1,
+        "sample_status": "qualified",
+        "defensive_rank": 6,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 26,
+        "fgm_allowed": 13,
+        "fg_pct_allowed": 50.0,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 19,
+        "fgm_allowed": 11,
+        "fg_pct_allowed": 57.9,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 14,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 28.6,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 12,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 33.3,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 58,
+        "fgm_allowed": 26,
+        "fg_pct_allowed": 44.8,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 9.3,
+        "sample_status": "qualified",
+        "defensive_rank": 30,
+        "qualified_teams": 30
+      }
+    },
+    "BKN": {
+      "Restricted Area": {
+        "fga_allowed": 71,
+        "fgm_allowed": 44,
+        "fg_pct_allowed": 62.0,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -3.9,
+        "sample_status": "qualified",
+        "defensive_rank": 8,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 55,
+        "fgm_allowed": 27,
+        "fg_pct_allowed": 49.1,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": 6.6,
+        "sample_status": "qualified",
+        "defensive_rank": 22,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 9,
+        "fgm_allowed": 1,
+        "fg_pct_allowed": 11.1,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 8,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 62.5,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 14,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 35.7,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 87,
+        "fgm_allowed": 34,
+        "fg_pct_allowed": 39.1,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 3.6,
+        "sample_status": "qualified",
+        "defensive_rank": 23,
+        "qualified_teams": 30
+      }
+    },
+    "BOS": {
+      "Restricted Area": {
+        "fga_allowed": 57,
+        "fgm_allowed": 36,
+        "fg_pct_allowed": 63.2,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -2.7,
+        "sample_status": "qualified",
+        "defensive_rank": 10,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 39,
+        "fgm_allowed": 15,
+        "fg_pct_allowed": 38.5,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -4.1,
+        "sample_status": "qualified",
+        "defensive_rank": 8,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 24,
+        "fgm_allowed": 9,
+        "fg_pct_allowed": 37.5,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 20,
+        "fgm_allowed": 6,
+        "fg_pct_allowed": 30.0,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 16,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 31.2,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 89,
+        "fgm_allowed": 30,
+        "fg_pct_allowed": 33.7,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -1.8,
+        "sample_status": "qualified",
+        "defensive_rank": 12,
+        "qualified_teams": 30
+      }
+    },
+    "CHA": {
+      "Restricted Area": {
+        "fga_allowed": 55,
+        "fgm_allowed": 31,
+        "fg_pct_allowed": 56.4,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -9.5,
+        "sample_status": "qualified",
+        "defensive_rank": 2,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 53,
+        "fgm_allowed": 25,
+        "fg_pct_allowed": 47.2,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": 4.7,
+        "sample_status": "qualified",
+        "defensive_rank": 20,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 39,
+        "fgm_allowed": 17,
+        "fg_pct_allowed": 43.6,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": 2.7,
+        "sample_status": "qualified",
+        "defensive_rank": 2,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 7,
+        "fgm_allowed": 3,
+        "fg_pct_allowed": 42.9,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 13,
+        "fgm_allowed": 2,
+        "fg_pct_allowed": 15.4,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 75,
+        "fgm_allowed": 26,
+        "fg_pct_allowed": 34.7,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -0.9,
+        "sample_status": "qualified",
+        "defensive_rank": 15,
+        "qualified_teams": 30
+      }
+    },
+    "CHI": {
+      "Restricted Area": {
+        "fga_allowed": 102,
+        "fgm_allowed": 68,
+        "fg_pct_allowed": 66.7,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 0.8,
+        "sample_status": "qualified",
+        "defensive_rank": 18,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 47,
+        "fgm_allowed": 19,
+        "fg_pct_allowed": 40.4,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -2.1,
+        "sample_status": "qualified",
+        "defensive_rank": 11,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 13,
+        "fgm_allowed": 7,
+        "fg_pct_allowed": 53.8,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 20,
+        "fgm_allowed": 7,
+        "fg_pct_allowed": 35.0,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 16,
+        "fgm_allowed": 8,
+        "fg_pct_allowed": 50.0,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 70,
+        "fgm_allowed": 17,
+        "fg_pct_allowed": 24.3,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -11.2,
+        "sample_status": "qualified",
+        "defensive_rank": 1,
+        "qualified_teams": 30
+      }
+    },
+    "CLE": {
+      "Restricted Area": {
+        "fga_allowed": 72,
+        "fgm_allowed": 49,
+        "fg_pct_allowed": 68.1,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 2.2,
+        "sample_status": "qualified",
+        "defensive_rank": 22,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 46,
+        "fgm_allowed": 27,
+        "fg_pct_allowed": 58.7,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": 16.2,
+        "sample_status": "qualified",
+        "defensive_rank": 26,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 22,
+        "fgm_allowed": 6,
+        "fg_pct_allowed": 27.3,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 20,
+        "fgm_allowed": 11,
+        "fg_pct_allowed": 55.0,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 17,
+        "fgm_allowed": 7,
+        "fg_pct_allowed": 41.2,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 78,
+        "fgm_allowed": 30,
+        "fg_pct_allowed": 38.5,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 2.9,
+        "sample_status": "qualified",
+        "defensive_rank": 22,
+        "qualified_teams": 30
+      }
+    },
+    "DAL": {
+      "Restricted Area": {
+        "fga_allowed": 50,
+        "fgm_allowed": 29,
+        "fg_pct_allowed": 58.0,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -7.8,
+        "sample_status": "qualified",
+        "defensive_rank": 3,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 34,
+        "fgm_allowed": 13,
+        "fg_pct_allowed": 38.2,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -4.3,
+        "sample_status": "qualified",
+        "defensive_rank": 7,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 12,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 33.3,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 23,
+        "fgm_allowed": 8,
+        "fg_pct_allowed": 34.8,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 15,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 33.3,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 48,
+        "fgm_allowed": 15,
+        "fg_pct_allowed": 31.2,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -4.3,
+        "sample_status": "qualified",
+        "defensive_rank": 5,
+        "qualified_teams": 30
+      }
+    },
+    "DEN": {
+      "Restricted Area": {
+        "fga_allowed": 40,
+        "fgm_allowed": 30,
+        "fg_pct_allowed": 75.0,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 9.2,
+        "sample_status": "qualified",
+        "defensive_rank": 28,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 49,
+        "fgm_allowed": 25,
+        "fg_pct_allowed": 51.0,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": 8.5,
+        "sample_status": "qualified",
+        "defensive_rank": 24,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 13,
+        "fgm_allowed": 10,
+        "fg_pct_allowed": 76.9,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 14,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 35.7,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 16,
+        "fgm_allowed": 6,
+        "fg_pct_allowed": 37.5,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 54,
+        "fgm_allowed": 24,
+        "fg_pct_allowed": 44.4,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 8.9,
+        "sample_status": "qualified",
+        "defensive_rank": 29,
+        "qualified_teams": 30
+      }
+    },
+    "DET": {
+      "Restricted Area": {
+        "fga_allowed": 78,
+        "fgm_allowed": 50,
+        "fg_pct_allowed": 64.1,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -1.7,
+        "sample_status": "qualified",
+        "defensive_rank": 15,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 60,
+        "fgm_allowed": 22,
+        "fg_pct_allowed": 36.7,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -5.8,
+        "sample_status": "qualified",
+        "defensive_rank": 5,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 23,
+        "fgm_allowed": 8,
+        "fg_pct_allowed": 34.8,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 12,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 41.7,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 15,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 33.3,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 61,
+        "fgm_allowed": 20,
+        "fg_pct_allowed": 32.8,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -2.7,
+        "sample_status": "qualified",
+        "defensive_rank": 8,
+        "qualified_teams": 30
+      }
+    },
+    "GS": {
+      "Restricted Area": {
+        "fga_allowed": 70,
+        "fgm_allowed": 53,
+        "fg_pct_allowed": 75.7,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 9.9,
+        "sample_status": "qualified",
+        "defensive_rank": 29,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 46,
+        "fgm_allowed": 25,
+        "fg_pct_allowed": 54.3,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": 11.8,
+        "sample_status": "qualified",
+        "defensive_rank": 25,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 21,
+        "fgm_allowed": 10,
+        "fg_pct_allowed": 47.6,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 15,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 26.7,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 16,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 31.2,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 91,
+        "fgm_allowed": 31,
+        "fg_pct_allowed": 34.1,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -1.5,
+        "sample_status": "qualified",
+        "defensive_rank": 14,
+        "qualified_teams": 30
+      }
+    },
+    "HOU": {
+      "Restricted Area": {
+        "fga_allowed": 76,
+        "fgm_allowed": 56,
+        "fg_pct_allowed": 73.7,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 7.8,
+        "sample_status": "qualified",
+        "defensive_rank": 27,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 46,
+        "fgm_allowed": 20,
+        "fg_pct_allowed": 43.5,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": 1.0,
+        "sample_status": "qualified",
+        "defensive_rank": 15,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 19,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 26.3,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 12,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 41.7,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 16,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 25.0,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 98,
+        "fgm_allowed": 34,
+        "fg_pct_allowed": 34.7,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -0.8,
+        "sample_status": "qualified",
+        "defensive_rank": 16,
+        "qualified_teams": 30
+      }
+    },
+    "IND": {
+      "Restricted Area": {
+        "fga_allowed": 50,
+        "fgm_allowed": 32,
+        "fg_pct_allowed": 64.0,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -1.8,
+        "sample_status": "qualified",
+        "defensive_rank": 14,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 26,
+        "fgm_allowed": 12,
+        "fg_pct_allowed": 46.2,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 17,
+        "fgm_allowed": 6,
+        "fg_pct_allowed": 35.3,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 10,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 50.0,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 6,
+        "fgm_allowed": 2,
+        "fg_pct_allowed": 33.3,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 57,
+        "fgm_allowed": 19,
+        "fg_pct_allowed": 33.3,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -2.2,
+        "sample_status": "qualified",
+        "defensive_rank": 9,
+        "qualified_teams": 30
+      }
+    },
+    "LAC": {
+      "Restricted Area": {
+        "fga_allowed": 55,
+        "fgm_allowed": 37,
+        "fg_pct_allowed": 67.3,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 1.4,
+        "sample_status": "qualified",
+        "defensive_rank": 21,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 27,
+        "fgm_allowed": 10,
+        "fg_pct_allowed": 37.0,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 18,
+        "fgm_allowed": 6,
+        "fg_pct_allowed": 33.3,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 8,
+        "fgm_allowed": 3,
+        "fg_pct_allowed": 37.5,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 5,
+        "fgm_allowed": 3,
+        "fg_pct_allowed": 60.0,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 68,
+        "fgm_allowed": 25,
+        "fg_pct_allowed": 36.8,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 1.2,
+        "sample_status": "qualified",
+        "defensive_rank": 19,
+        "qualified_teams": 30
+      }
+    },
+    "LAL": {
+      "Restricted Area": {
+        "fga_allowed": 67,
+        "fgm_allowed": 44,
+        "fg_pct_allowed": 65.7,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -0.2,
+        "sample_status": "qualified",
+        "defensive_rank": 17,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 32,
+        "fgm_allowed": 14,
+        "fg_pct_allowed": 43.8,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": 1.2,
+        "sample_status": "qualified",
+        "defensive_rank": 17,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 15,
+        "fgm_allowed": 8,
+        "fg_pct_allowed": 53.3,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 6,
+        "fgm_allowed": 1,
+        "fg_pct_allowed": 16.7,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 4,
+        "fgm_allowed": 0,
+        "fg_pct_allowed": 0.0,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 48,
+        "fgm_allowed": 19,
+        "fg_pct_allowed": 39.6,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 4.1,
+        "sample_status": "qualified",
+        "defensive_rank": 25,
+        "qualified_teams": 30
+      }
+    },
+    "MEM": {
+      "Restricted Area": {
+        "fga_allowed": 39,
+        "fgm_allowed": 26,
+        "fg_pct_allowed": 66.7,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 0.8,
+        "sample_status": "qualified",
+        "defensive_rank": 18,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 24,
+        "fgm_allowed": 12,
+        "fg_pct_allowed": 50.0,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 11,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 36.4,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 15,
+        "fgm_allowed": 9,
+        "fg_pct_allowed": 60.0,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 12,
+        "fgm_allowed": 8,
+        "fg_pct_allowed": 66.7,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 66,
+        "fgm_allowed": 22,
+        "fg_pct_allowed": 33.3,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -2.2,
+        "sample_status": "qualified",
+        "defensive_rank": 9,
+        "qualified_teams": 30
+      }
+    },
+    "MIA": {
+      "Restricted Area": {
+        "fga_allowed": 91,
+        "fgm_allowed": 47,
+        "fg_pct_allowed": 51.6,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -14.2,
+        "sample_status": "qualified",
+        "defensive_rank": 1,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 52,
+        "fgm_allowed": 23,
+        "fg_pct_allowed": 44.2,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": 1.7,
+        "sample_status": "qualified",
+        "defensive_rank": 18,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 20,
+        "fgm_allowed": 8,
+        "fg_pct_allowed": 40.0,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 25,
+        "fgm_allowed": 11,
+        "fg_pct_allowed": 44.0,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 25,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 16.0,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 73,
+        "fgm_allowed": 22,
+        "fg_pct_allowed": 30.1,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -5.4,
+        "sample_status": "qualified",
+        "defensive_rank": 3,
+        "qualified_teams": 30
+      }
+    },
+    "MIL": {
+      "Restricted Area": {
+        "fga_allowed": 84,
+        "fgm_allowed": 60,
+        "fg_pct_allowed": 71.4,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 5.6,
+        "sample_status": "qualified",
+        "defensive_rank": 25,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 55,
+        "fgm_allowed": 27,
+        "fg_pct_allowed": 49.1,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": 6.6,
+        "sample_status": "qualified",
+        "defensive_rank": 22,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 21,
+        "fgm_allowed": 8,
+        "fg_pct_allowed": 38.1,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 19,
+        "fgm_allowed": 7,
+        "fg_pct_allowed": 36.8,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 12,
+        "fgm_allowed": 6,
+        "fg_pct_allowed": 50.0,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 84,
+        "fgm_allowed": 33,
+        "fg_pct_allowed": 39.3,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 3.8,
+        "sample_status": "qualified",
+        "defensive_rank": 24,
+        "qualified_teams": 30
+      }
+    },
+    "MIN": {
+      "Restricted Area": {
+        "fga_allowed": 83,
+        "fgm_allowed": 53,
+        "fg_pct_allowed": 63.9,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -2.0,
+        "sample_status": "qualified",
+        "defensive_rank": 13,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 64,
+        "fgm_allowed": 26,
+        "fg_pct_allowed": 40.6,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -1.9,
+        "sample_status": "qualified",
+        "defensive_rank": 12,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 21,
+        "fgm_allowed": 11,
+        "fg_pct_allowed": 52.4,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 5,
+        "fgm_allowed": 3,
+        "fg_pct_allowed": 60.0,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 9,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 44.4,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 81,
+        "fgm_allowed": 27,
+        "fg_pct_allowed": 33.3,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -2.2,
+        "sample_status": "qualified",
+        "defensive_rank": 9,
+        "qualified_teams": 30
+      }
+    },
+    "NO": {
+      "Restricted Area": {
+        "fga_allowed": 96,
+        "fgm_allowed": 63,
+        "fg_pct_allowed": 65.6,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -0.2,
+        "sample_status": "qualified",
+        "defensive_rank": 16,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 33,
+        "fgm_allowed": 13,
+        "fg_pct_allowed": 39.4,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -3.1,
+        "sample_status": "qualified",
+        "defensive_rank": 10,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 14,
+        "fgm_allowed": 3,
+        "fg_pct_allowed": 21.4,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 17,
+        "fgm_allowed": 8,
+        "fg_pct_allowed": 47.1,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 15,
+        "fgm_allowed": 3,
+        "fg_pct_allowed": 20.0,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 88,
+        "fgm_allowed": 33,
+        "fg_pct_allowed": 37.5,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 2.0,
+        "sample_status": "qualified",
+        "defensive_rank": 20,
+        "qualified_teams": 30
+      }
+    },
+    "NY": {
+      "Restricted Area": {
+        "fga_allowed": 59,
+        "fgm_allowed": 42,
+        "fg_pct_allowed": 71.2,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 5.3,
+        "sample_status": "qualified",
+        "defensive_rank": 24,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 35,
+        "fgm_allowed": 13,
+        "fg_pct_allowed": 37.1,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -5.4,
+        "sample_status": "qualified",
+        "defensive_rank": 6,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 23,
+        "fgm_allowed": 7,
+        "fg_pct_allowed": 30.4,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 20,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 25.0,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 21,
+        "fgm_allowed": 6,
+        "fg_pct_allowed": 28.6,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 98,
+        "fgm_allowed": 32,
+        "fg_pct_allowed": 32.7,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -2.9,
+        "sample_status": "qualified",
+        "defensive_rank": 7,
+        "qualified_teams": 30
+      }
+    },
+    "OKC": {
+      "Restricted Area": {
+        "fga_allowed": 43,
+        "fgm_allowed": 26,
+        "fg_pct_allowed": 60.5,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -5.4,
+        "sample_status": "qualified",
+        "defensive_rank": 5,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 49,
+        "fgm_allowed": 15,
+        "fg_pct_allowed": 30.6,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -11.9,
+        "sample_status": "qualified",
+        "defensive_rank": 3,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 25,
+        "fgm_allowed": 11,
+        "fg_pct_allowed": 44.0,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 9,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 44.4,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 14,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 28.6,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 40,
+        "fgm_allowed": 13,
+        "fg_pct_allowed": 32.5,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -3.0,
+        "sample_status": "qualified",
+        "defensive_rank": 6,
+        "qualified_teams": 30
+      }
+    },
+    "ORL": {
+      "Restricted Area": {
+        "fga_allowed": 67,
+        "fgm_allowed": 45,
+        "fg_pct_allowed": 67.2,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 1.3,
+        "sample_status": "qualified",
+        "defensive_rank": 20,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 55,
+        "fgm_allowed": 24,
+        "fg_pct_allowed": 43.6,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": 1.1,
+        "sample_status": "qualified",
+        "defensive_rank": 16,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 21,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 23.8,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 18,
+        "fgm_allowed": 8,
+        "fg_pct_allowed": 44.4,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 14,
+        "fgm_allowed": 3,
+        "fg_pct_allowed": 21.4,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 68,
+        "fgm_allowed": 21,
+        "fg_pct_allowed": 30.9,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -4.6,
+        "sample_status": "qualified",
+        "defensive_rank": 4,
+        "qualified_teams": 30
+      }
+    },
+    "PHI": {
+      "Restricted Area": {
+        "fga_allowed": 84,
+        "fgm_allowed": 61,
+        "fg_pct_allowed": 72.6,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 6.8,
+        "sample_status": "qualified",
+        "defensive_rank": 26,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 41,
+        "fgm_allowed": 16,
+        "fg_pct_allowed": 39.0,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -3.5,
+        "sample_status": "qualified",
+        "defensive_rank": 9,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 11,
+        "fgm_allowed": 5,
+        "fg_pct_allowed": 45.5,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 22,
+        "fgm_allowed": 9,
+        "fg_pct_allowed": 40.9,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 22,
+        "fgm_allowed": 10,
+        "fg_pct_allowed": 45.5,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 83,
+        "fgm_allowed": 30,
+        "fg_pct_allowed": 36.1,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 0.6,
+        "sample_status": "qualified",
+        "defensive_rank": 18,
+        "qualified_teams": 30
+      }
+    },
+    "PHX": {
+      "Restricted Area": {
+        "fga_allowed": 80,
+        "fgm_allowed": 51,
+        "fg_pct_allowed": 63.7,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -2.1,
+        "sample_status": "qualified",
+        "defensive_rank": 12,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 52,
+        "fgm_allowed": 22,
+        "fg_pct_allowed": 42.3,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -0.2,
+        "sample_status": "qualified",
+        "defensive_rank": 14,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 28,
+        "fgm_allowed": 13,
+        "fg_pct_allowed": 46.4,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 15,
+        "fgm_allowed": 6,
+        "fg_pct_allowed": 40.0,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 9,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 44.4,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 83,
+        "fgm_allowed": 34,
+        "fg_pct_allowed": 41.0,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 5.4,
+        "sample_status": "qualified",
+        "defensive_rank": 27,
+        "qualified_teams": 30
+      }
+    },
+    "POR": {
+      "Restricted Area": {
+        "fga_allowed": 54,
+        "fgm_allowed": 34,
+        "fg_pct_allowed": 63.0,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -2.9,
+        "sample_status": "qualified",
+        "defensive_rank": 9,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 37,
+        "fgm_allowed": 17,
+        "fg_pct_allowed": 45.9,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": 3.4,
+        "sample_status": "qualified",
+        "defensive_rank": 19,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 15,
+        "fgm_allowed": 7,
+        "fg_pct_allowed": 46.7,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 15,
+        "fgm_allowed": 7,
+        "fg_pct_allowed": 46.7,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 4,
+        "fgm_allowed": 3,
+        "fg_pct_allowed": 75.0,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 53,
+        "fgm_allowed": 19,
+        "fg_pct_allowed": 35.8,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 0.3,
+        "sample_status": "qualified",
+        "defensive_rank": 17,
+        "qualified_teams": 30
+      }
+    },
+    "SA": {
+      "Restricted Area": {
+        "fga_allowed": 57,
+        "fgm_allowed": 36,
+        "fg_pct_allowed": 63.2,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -2.7,
+        "sample_status": "qualified",
+        "defensive_rank": 10,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 48,
+        "fgm_allowed": 20,
+        "fg_pct_allowed": 41.7,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -0.8,
+        "sample_status": "qualified",
+        "defensive_rank": 13,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 41,
+        "fgm_allowed": 15,
+        "fg_pct_allowed": 36.6,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": -4.3,
+        "sample_status": "qualified",
+        "defensive_rank": 1,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 16,
+        "fgm_allowed": 9,
+        "fg_pct_allowed": 56.2,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 16,
+        "fgm_allowed": 6,
+        "fg_pct_allowed": 37.5,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 85,
+        "fgm_allowed": 25,
+        "fg_pct_allowed": 29.4,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -6.1,
+        "sample_status": "qualified",
+        "defensive_rank": 2,
+        "qualified_teams": 30
+      }
+    },
+    "SAC": {
+      "Restricted Area": {
+        "fga_allowed": 55,
+        "fgm_allowed": 34,
+        "fg_pct_allowed": 61.8,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -4.0,
+        "sample_status": "qualified",
+        "defensive_rank": 7,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 31,
+        "fgm_allowed": 10,
+        "fg_pct_allowed": 32.3,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -10.3,
+        "sample_status": "qualified",
+        "defensive_rank": 4,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 25,
+        "fgm_allowed": 11,
+        "fg_pct_allowed": 44.0,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 8,
+        "fgm_allowed": 1,
+        "fg_pct_allowed": 12.5,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 11,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 36.4,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 44,
+        "fgm_allowed": 18,
+        "fg_pct_allowed": 40.9,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 5.4,
+        "sample_status": "qualified",
+        "defensive_rank": 26,
+        "qualified_teams": 30
+      }
+    },
+    "TOR": {
+      "Restricted Area": {
+        "fga_allowed": 69,
+        "fgm_allowed": 48,
+        "fg_pct_allowed": 69.6,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 3.7,
+        "sample_status": "qualified",
+        "defensive_rank": 23,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 41,
+        "fgm_allowed": 12,
+        "fg_pct_allowed": 29.3,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -13.2,
+        "sample_status": "qualified",
+        "defensive_rank": 2,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 24,
+        "fgm_allowed": 12,
+        "fg_pct_allowed": 50.0,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 15,
+        "fgm_allowed": 8,
+        "fg_pct_allowed": 53.3,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 18,
+        "fgm_allowed": 8,
+        "fg_pct_allowed": 44.4,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 72,
+        "fgm_allowed": 27,
+        "fg_pct_allowed": 37.5,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 2.0,
+        "sample_status": "qualified",
+        "defensive_rank": 20,
+        "qualified_teams": 30
+      }
+    },
+    "UTAH": {
+      "Restricted Area": {
+        "fga_allowed": 69,
+        "fgm_allowed": 55,
+        "fg_pct_allowed": 79.7,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": 13.9,
+        "sample_status": "qualified",
+        "defensive_rank": 30,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 64,
+        "fgm_allowed": 31,
+        "fg_pct_allowed": 48.4,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": 5.9,
+        "sample_status": "qualified",
+        "defensive_rank": 21,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 17,
+        "fgm_allowed": 7,
+        "fg_pct_allowed": 41.2,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 14,
+        "fgm_allowed": 7,
+        "fg_pct_allowed": 50.0,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 15,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 26.7,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 89,
+        "fgm_allowed": 30,
+        "fg_pct_allowed": 33.7,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": -1.8,
+        "sample_status": "qualified",
+        "defensive_rank": 12,
+        "qualified_teams": 30
+      }
+    },
+    "WSH": {
+      "Restricted Area": {
+        "fga_allowed": 64,
+        "fgm_allowed": 38,
+        "fg_pct_allowed": 59.4,
+        "league_fga": 1988,
+        "league_fg_pct": 65.8,
+        "diff_vs_league_pct": -6.5,
+        "sample_status": "qualified",
+        "defensive_rank": 4,
+        "qualified_teams": 30
+      },
+      "In The Paint (Non-RA)": {
+        "fga_allowed": 62,
+        "fgm_allowed": 17,
+        "fg_pct_allowed": 27.4,
+        "league_fga": 1329,
+        "league_fg_pct": 42.5,
+        "diff_vs_league_pct": -15.1,
+        "sample_status": "qualified",
+        "defensive_rank": 1,
+        "qualified_teams": 26
+      },
+      "Mid-Range": {
+        "fga_allowed": 30,
+        "fgm_allowed": 15,
+        "fg_pct_allowed": 50.0,
+        "league_fga": 611,
+        "league_fg_pct": 40.9,
+        "diff_vs_league_pct": 9.1,
+        "sample_status": "qualified",
+        "defensive_rank": 3,
+        "qualified_teams": 3
+      },
+      "Left Corner 3": {
+        "fga_allowed": 20,
+        "fgm_allowed": 10,
+        "fg_pct_allowed": 50.0,
+        "league_fga": 442,
+        "league_fg_pct": 41.6,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Right Corner 3": {
+        "fga_allowed": 14,
+        "fgm_allowed": 4,
+        "fg_pct_allowed": 28.6,
+        "league_fga": 412,
+        "league_fg_pct": 34.5,
+        "diff_vs_league_pct": null,
+        "sample_status": "insufficient_sample",
+        "defensive_rank": null,
+        "qualified_teams": 0
+      },
+      "Above the Break 3": {
+        "fga_allowed": 90,
+        "fgm_allowed": 38,
+        "fg_pct_allowed": 42.2,
+        "league_fga": 2179,
+        "league_fg_pct": 35.5,
+        "diff_vs_league_pct": 6.7,
+        "sample_status": "qualified",
+        "defensive_rank": 28,
+        "qualified_teams": 30
+      }
+    }
+  }
+}
