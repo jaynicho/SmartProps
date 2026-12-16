@@ -34,7 +34,8 @@ class MatchupEngineTests(unittest.TestCase):
         self.assertEqual(rates["L5"]["pushes"], 1)
         self.assertEqual(rates["L5"]["total"], 4)
         self.assertEqual(rates["L5"]["hits"], 3)
-        self.assertEqual(rates["Season"]["total"], 5)
+        self.assertEqual(rates["Season"]["total"], 4)
+        self.assertEqual(rates["Season"]["pushes"], 2)
 
 
 if __name__ == "__main__":
