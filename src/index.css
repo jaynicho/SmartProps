@@ -860,3 +860,23 @@
 .sp-freshness>.sp-freshness-grid{padding:0 10px 10px}
 .sp-freshness>.sp-freshness-note{margin:0 10px 10px}
 @media(max-width:600px){.sp-freshness>.sp-freshness-head{padding:7px 9px;min-height:39px}.sp-freshness>.sp-freshness-head>div{gap:6px}.sp-freshness>.sp-freshness-head>div>.sp-eyebrow{font-size:7px}.sp-freshness>.sp-freshness-head>div>b{font-size:9px}.sp-freshness>.sp-freshness-summary{font-size:7px;padding:5px 6px}}
+
+
+/* Player chart filters, readable scale and compact opponent metadata */
+.pm-unified-chart-filters{display:grid;grid-template-columns:1.3fr .8fr;gap:7px;margin:5px 0 7px;max-width:430px}
+.pm-unified-chart-filters label{display:grid;gap:3px;color:#a9d8e9;font:8px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+.pm-unified-chart-filters .select{min-height:31px;padding:5px 7px;font-size:10px}
+.pm-unified-chart-filters .select:disabled{opacity:.75;color:#8296a8}
+.pm-unified-game-meta{margin-top:-1px!important}
+.pm-unified-game-meta>div{gap:0!important}
+.pm-unified-game-meta img,.pm-unified-logo-fallback{width:19px!important;height:19px!important;margin:0 auto}
+.pm-unified-game-meta small{font-size:7px!important;line-height:1.15}
+.pm-unified-game-meta .pm-chart-date{color:#e8f6ff!important;font-weight:700}
+.pm-unified-game-meta .pm-chart-dvp{color:#8fc9e2!important;font-size:6.5px!important}
+@media(max-width:420px){
+ .pm-unified-chart-filters{grid-template-columns:1.2fr .8fr;gap:5px}
+ .pm-unified-chart-filters .select{font-size:9px;padding:4px 5px}
+ .pm-unified-game-meta img,.pm-unified-logo-fallback{width:17px!important;height:17px!important}
+ .pm-unified-game-meta small{font-size:6.5px!important}
+ .pm-unified-game-meta .pm-chart-dvp{font-size:6px!important}
+}
