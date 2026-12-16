@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeSnapshot } from "./sync-nba-props.mjs";
+import { normalizeSnapshot } from "../scripts/sync-nba-props.mjs";
 
 function fixture() {
   const players = Array.from({length:30}, (_,i)=>({id:String(i+1),team:"Team "+i,team_abbreviation:"T"+i}));
