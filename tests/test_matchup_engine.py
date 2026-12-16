@@ -9,7 +9,7 @@ class MatchupEngineTests(unittest.TestCase):
         for i in range(20):
             rows.append({
                 "GAME_ID": f"g{i//4}", "GAME_DATE": f"2026-12-{i//4+1:02d}",
-                "PLAYER_NAME": "Player A", "OPP_TEAM": "BOS",
+                "PLAYER_NAME": "Player A", "OPP_TEAM": "MIA",
                 "SHOT_ZONE_BASIC": "Restricted Area", "SHOT_MADE_FLAG": 1 if i < 12 else 0,
                 "LOC_X": 0, "LOC_Y": 20,
             })
