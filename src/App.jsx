@@ -4,6 +4,7 @@ import { useLiveProps } from "./hooks/useLiveProps";
 import { hitRate } from "./lib/analytics";
 import DiscoveryBoard from "./components/DiscoveryBoard";
 import DataFreshness from "./components/DataFreshness";
+import PropMatchupBoard from "./components/PropMatchupBoard";
 
 const NAV=["Home","Player Props","Player Profile","Discover","Matchups","Defense","My Slip"];
 const MARKETS=[{key:"points",label:"Points",short:"PTS"},{key:"rebounds",label:"Rebounds",short:"REB"},{key:"assists",label:"Assists",short:"AST"}];
@@ -332,6 +333,7 @@ export default function App(){
    <div className="pm-research-explanation"><b>WHY THIS MATTERS</b><p>{researchExplanation}</p></div>
    <div className="court-data-note">Hit rates exclude pushes and use recorded ESPN game logs. The projection is a transparent recent-form average, not a proprietary predictive model. Matchup grade remains ungraded until verified position-specific defense data is available. FanDuel lines and odds are shown only when returned by the live provider feed.</div>
   </section>
+  <PropMatchupBoard playerName={player.player} position={player.position} opponent={opponent} marketKey={profileMarket} marketLabel={selectedProfileMarket.label} line={researchLine} games={marketRows} positionDefenseRows={feeds.position_defense?.teams||[]} valueForGame={marketValue}/>
   <div className="pm-profile-stat-grid"><div><small>POINTS / GAME</small><b>{safe(player.season_averages?.points)}</b><span>SEASON</span></div><div><small>REBOUNDS / GAME</small><b>{safe(player.season_averages?.rebounds)}</b><span>SEASON</span></div><div><small>ASSISTS / GAME</small><b>{safe(player.season_averages?.assists)}</b><span>SEASON</span></div><div><small>MINUTES / GAME</small><b>{safe(player.season_averages?.minutes)}</b><span>SEASON</span></div></div>
   <div className="pm-profile-columns"><div className="pm-profile-main">
    <section className="pm-panel pm-universal-prop-view">
