@@ -60,7 +60,6 @@ function assessOpportunity({ defense, windows, edge, seasonAverage, line, shot }
   const l10 = windows[10], l20 = windows[20];
   const defensiveSample = defense?.sample || 0;
   const softFloor = defense ? Math.max(1, defense.rankCount - 9) : 99;
-  const toughCeiling = defense ? Math.min(10, Math.max(1, Math.ceil(defense.rankCount / 3))) : 0;
   const weakness = !defense ? null : defense.rank >= softFloor && defense.rankCount - defense.rank < 5 ? "ELITE_SOFT_SPOT" : defense.rank >= softFloor ? "SOFT_SPOT" : defense.rank >= Math.max(1, softFloor - 5) ? "MILD_EDGE" : "NO_CLEAR_WEAKNESS";
   const defensePoints = !defense ? 0 : defense.rank >= softFloor && defense.rankCount - defense.rank < 5 ? 30 : defense.rank >= softFloor ? 24 : defense.rank >= Math.max(1, softFloor - 5) ? 12 : 0;
   const samplePoints = !defense ? 0 : defensiveSample >= 15 ? 10 : defensiveSample >= 10 ? 7 : defensiveSample >= 5 ? 3 : 0;
@@ -118,7 +117,7 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const formAverage = l10 ?? l5 ?? seasonAverage;
       const edge = formAverage === null ? null : Number((formAverage - line).toFixed(2));
       const shot = market === "points" ? playerShotStrength(player, opponent, roster, shotcharts) : null;
-      const defenseScore = defense ? 31 - defense.rank : 0;
+      const defenseScore = defense ? defense.rank : 0;
       const playerScore = (edge === null ? 0 : Math.max(-5, Math.min(5, edge))) +
         (shot ? Math.max(-1, Math.min(1, shot.weightedEfficiencyEdge * 3)) : 0);
       const lineScore = windows[10].pct === null ? (edge === null ? -99 : edge) : windows[10].pct;
@@ -176,7 +175,7 @@ export function buildBestBets(board, limit = 5) {
       (b.defense?.rank ?? 0) - (a.defense?.rank ?? 0))
     .slice(0, limit);
   const mismatches = qualified
-    .filter(row => row.assessment.exploitConfirmed && row.defense && row.defense.rank >= row.defense.rankCount - 4)
+    .filter(row => row.assessment.exploitConfirmed && row.defense && row.defense.rank >= (row.defense.rankCount || 30) - 4)
     .sort((a, b) => (b.defense.rank - a.defense.rank) ||
       b.assessment.score - a.assessment.score ||
       (b.priceGap ?? -999) - (a.priceGap ?? -999))
