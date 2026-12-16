@@ -30,6 +30,22 @@ class EspnShotTests(unittest.TestCase):
         self.assertTrue(shots[0]["made"])
         self.assertFalse(shots[1]["made"])
 
+
+    def test_accepts_raw_espn_camel_case_fields_and_nested_coordinates(self):
+        summary = {"plays": [
+            {"shootingPlay": True, "text": "Jayson Tatum makes 2-foot layup",
+             "coordinate": {"x": 25, "y": 3}, "pointsAttempted": 2,
+             "scoringPlay": True},
+            {"shootingPlay": True, "text": "Jayson Tatum misses 24-foot three point jumper",
+             "coordinate": {"x": 4, "y": 24}, "pointsAttempted": 3,
+             "scoringPlay": False},
+        ]}
+        shots = extract_player_shots(summary, self.player, "raw-game")
+        self.assertEqual(len(shots), 2)
+        self.assertEqual(shots[0]["y"], 7.25)
+        self.assertTrue(shots[0]["made"])
+        self.assertFalse(shots[1]["made"])
+
     def test_uses_participant_id_when_present(self):
         summary = {"plays": [{
             "shooting_play": True, "text": "Tatum makes driving layup",
