@@ -57,17 +57,18 @@ export default function App(){
  }
  function PlayerTrends(){return <><div className="hero"><div><div className="eyebrow">Season game log database</div><h2>Player trends</h2><div className="subtle">L5/L10/L15/L20 and season averages. Points, rebounds and assists separately.</div></div></div><section className="panel"><div className="filters"><div className="field wide"><label>Search player or team</label><div style={{position:"relative"}}><Search size={14} style={{position:"absolute",left:11,top:11,color:"#8192a9"}}/><input className="input" style={{paddingLeft:34}} placeholder="Search today's slate..." value={query} onChange={e=>setQuery(e.target.value)}/></div></div><div className="field"><label>Team</label><select className="select" value={teamFilter} onChange={e=>setTeamFilter(e.target.value)}><option>All teams</option>{teamsPlaying.map(t=><option key={t}>{t}</option>)}</select></div><div className="field"><label>Market</label><select className="select" value={market} onChange={e=>setMarket(e.target.value)}>{MARKETS.map(m=><option value={m.key} key={m.key}>{m.label}</option>)}</select></div></div><div className="table-wrap"><table><thead><tr><th>Player</th><th>Team / Pos</th><th>Season</th><th>L5</th><th>L10</th><th>L15</th><th>L20</th><th></th></tr></thead><tbody>{filtered.map(p=>{const r=seasonMap.get(String(p.id));return <tr key={p.id}><td className="player-name"><button className="player-link" onClick={()=>selectPlayer(p.id,"Player Profile")}>{p.name}</button></td><td>{p.team_abbreviation} · {p.position||"—"}</td><td>{safe(r?.season_averages?.[market])}</td><td>{safe(r?.[market+"_l5"])}</td><td>{safe(r?.[market+"_l10"])}</td><td>{safe(r?.[market+"_l15"])}</td><td>{safe(r?.[market+"_l20"])}</td><td><button className="btn" onClick={()=>selectPlayer(p.id)}>Research</button></td></tr>;})}</tbody></table></div><div className="subtle" style={{marginTop:10}}>Showing {filtered.length} of {players.length} players from today's scheduled teams. Missing stats are not estimated.</div></section>{player&&<Research/>}</>;}
 
- function CourtDiagram({chart,titleText,defenseRanks}){
+ function CourtDiagram({chart,titleText,defenseRanks,defenseTeam}){
   const zones=chart?.zones||[];
-  const zoneByKey=Object.fromEntries(zones.map(z=>[String(z.zone).toLowerCase(),z]));
+  const normalizeZone=value=>{const v=String(value||"").toLowerCase().replace(/[ -]+/g,"_");return ({restricted_area:"restricted_area",restricted:"restricted_area",at_rim:"restricted_area",in_the_paint:"paint",paint:"paint",mid_range:"midrange",midrange:"midrange",corner_3:"corner_3",corner_threes:"corner_3",above_the_break_3:"above_break_3",above_break_3:"above_break_3",three_point_above_the_break:"above_break_3"})[v]||v;};
+  const zoneByKey=Object.fromEntries(zones.map(z=>[normalizeZone(z.zone),z]));
   const zoneNames=[["restricted_area","Restricted area"],["paint","Paint"],["midrange","Midrange"],["corner_3","Corner 3"],["above_break_3","Above-the-break 3"],["free_throw","Free throw"]];
   const courtZones=zoneNames.filter(([key])=>key!=="free_throw"&&zoneByKey[key]);
   const deltaFor=z=>{if(z?.points_per_shot===null||z?.points_per_shot===undefined||z?.expected_points_per_shot===null||z?.expected_points_per_shot===undefined||z?.points_per_shot===""||z?.expected_points_per_shot==="")return null;const p=Number(z.points_per_shot),e=Number(z.expected_points_per_shot);return Number.isFinite(p)&&Number.isFinite(e)?p-e:null;};
   const ranked=courtZones.map(([key])=>({key,pct:Number(zoneByKey[key]?.pct)})).filter(z=>Number.isFinite(z.pct)).sort((a,b)=>b.pct-a.pct);
   const rankByKey=Object.fromEntries(ranked.map((z,i)=>[z.key,i]));
   const isDefense=/defensive shot map|shots allowed/i.test(titleText);
-  const defenseTeam=String(chart?.team||"").toUpperCase();
-  const leagueRankByKey=Object.fromEntries(Object.entries(defenseRanks||{}).map(([key,list])=>[key,(list||[]).find(row=>String(row.team||"").toUpperCase()===defenseTeam)?.rank]));
+  const defenseCode=String(defenseTeam||chart?.team||"").toUpperCase();
+  const leagueRankByKey=Object.fromEntries(Object.entries(defenseRanks||{}).map(([key,list])=>[normalizeZone(key),(list||[]).find(row=>String(row.team||"").toUpperCase()===defenseCode)?.rank]));
   const zoneState=key=>{
    const z=zoneByKey[key],delta=deltaFor(z);
    if(!z)return{fill:"#34465a",label:"NO DATA",className:"neutral"};
@@ -94,76 +95,69 @@ export default function App(){
    <div className="court-heading"><b>{titleText}</b><span>{totalFga.toLocaleString()} FIELD-GOAL ATTEMPTS</span></div>
    <div className="court-kpis"><div><small>FIELD GOAL ATTEMPTS</small><b>{totalFga?totalFga.toLocaleString():"—"}</b></div><div><small>FIELD GOAL %</small><b>{fgPct===null?"—":fgPct+"%"}</b></div><div><small>POINTS / SHOT</small><b>{pps===null?"—":pps.toFixed(2)}</b></div><div><small>SEASON</small><b>{chart?.season||"2026–27"}</b></div></div>
    <div className="heatmap-heading"><b>{isDefense?"OPPONENT SHOT EFFICIENCY":"PLAYER SHOOTING EFFICIENCY"}</b><span>{stateLabel}</span></div>
-   <svg className="shot-court shot-court-pro heat-court heat-court-real" viewBox="0 0 500 470" role="img" aria-label={titleText+" professional half-court efficiency heat map"}>
+   <svg className="shot-court shot-court-pro heat-court heat-court-real" viewBox="0 0 500 470" role="img" aria-label={titleText+" standardized half-court zone heat map"}>
     <defs>
-     <linearGradient id="courtWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#bd9668"/><stop offset=".52" stopColor="#a77b50"/><stop offset="1" stopColor="#8c6544"/></linearGradient>
-     <pattern id="woodGrain" width="90" height="470" patternUnits="userSpaceOnUse"><path d="M0 0V470M45 0V470" stroke="#f2d2a4" strokeOpacity=".08" strokeWidth="1"/><path d="M5 80H40M50 190H85M5 315H40" stroke="#51351f" strokeOpacity=".10"/></pattern>
-     <filter id="courtGlow"><feGaussianBlur stdDeviation="7"/></filter>
+     <linearGradient id="courtWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c99d69"/><stop offset=".55" stopColor="#b78653"/><stop offset="1" stopColor="#986b43"/></linearGradient>
+     <pattern id="woodGrain" width="80" height="470" patternUnits="userSpaceOnUse"><path d="M0 0V470M40 0V470" stroke="#f7dfb9" strokeOpacity=".10" strokeWidth="1"/><path d="M5 70H35M45 190H75M5 330H35" stroke="#57391f" strokeOpacity=".09"/></pattern>
     </defs>
-    <rect x="2" y="2" width="496" height="466" rx="3" fill="url(#courtWood)" stroke="#e5c99e" strokeWidth="3"/>
+    <rect x="2" y="2" width="496" height="466" rx="3" fill="url(#courtWood)" stroke="#e8cda4" strokeWidth="3"/>
     <rect x="4" y="4" width="492" height="462" fill="url(#woodGrain)"/>
-    <rect x="4" y="4" width="492" height="462" fill={zoneState("midrange").fill} fillOpacity=".56"/>
-    <path d="M70 330 A230 230 0 0 1 430 330 L430 4 H70 Z" fill={zoneState("above_break_3").fill} fillOpacity=".86"/>
-    <path d="M4 330 H70 V466 H4 Z M430 330 H496 V466 H430 Z" fill={zoneState("corner_3").fill} fillOpacity=".9"/>
-    <rect x="185" y="280" width="130" height="186" fill={zoneState("paint").fill} fillOpacity=".9"/>
-    <path d="M210 425 A40 40 0 0 1 290 425 L290 466 H210 Z" fill={zoneState("restricted_area").fill} fillOpacity=".98"/>
-    <g fill="none" stroke="#f3e5ce" strokeWidth="2.3" strokeOpacity=".9">
+    <path d="M4 4H496V155H430A230 230 0 0 0 70 155H4Z" fill={zoneState("midrange").fill} fillOpacity=".82"/>
+    <path d="M4 155H70A230 230 0 0 1 430 155H496V466H4Z" fill={zoneState("above_break_3").fill} fillOpacity=".86"/>
+    <path d="M4 155H70V466H4Z M430 155H496V466H430Z" fill={zoneState("corner_3").fill} fillOpacity=".92"/>
+    <rect x="185" y="4" width="130" height="176" fill={zoneState("paint").fill} fillOpacity=".94"/>
+    <path d="M210 78 A40 40 0 0 1 290 78 L290 4 H210Z" fill={zoneState("restricted_area").fill} fillOpacity=".98"/>
+    <g fill="none" stroke="#f5e8d4" strokeWidth="2.3" strokeOpacity=".95">
      <rect x="3" y="3" width="494" height="464"/>
-     <path d="M185 466V280H315V466M185 280H315"/>
-     <circle cx="250" cy="280" r="60"/>
-     <path d="M70 466V330 A230 230 0 0 1 430 330 V466"/>
-     <path d="M210 425 A40 40 0 0 1 290 425"/>
-     <path d="M205 448H295"/>
-     <path d="M190 466H310"/>
-     <path d="M190 4 A60 60 0 0 0 310 4"/>
-     <path d="M185 280 A65 65 0 0 0 315 280" strokeDasharray="5 5" strokeOpacity=".55"/>
-    </g>
-    <g fill="none" stroke="#f8eee0" strokeWidth="3">
-     <path d="M220 430H280"/>
-     <ellipse cx="250" cy="416" rx="18" ry="5" stroke="#f08d4e" strokeWidth="4"/>
-     <path d="M228 444H272" strokeWidth="5"/>
+     <path d="M185 4V180H315V4M185 180H315"/>
+     <circle cx="250" cy="180" r="60"/>
+     <path d="M70 155A230 230 0 0 0 430 155"/>
+     <path d="M210 78A40 40 0 0 0 290 78"/>
+     <path d="M205 42H295" strokeWidth="3"/>
+     <path d="M220 24H280" strokeWidth="4"/>
+     <path d="M190 4A60 60 0 0 1 310 4" strokeDasharray="5 5" strokeOpacity=".55"/>
     </g>
     <g className="court-floor-labels">
-     <text x="250" y="93">ABOVE THE BREAK</text>
-     <text x="250" y="224">MIDRANGE</text>
-     <text x="250" y="354">PAINT</text>
-     <text x="250" y="410">RESTRICTED</text>
-     <text x="34" y="399" transform="rotate(-90 34 399)">CORNER 3</text>
-     <text x="466" y="399" transform="rotate(90 466 399)">CORNER 3</text>
+     <text x="250" y="125">PAINT</text>
+     <text x="250" y="207">MID-RANGE</text>
+     <text x="250" y="350">ABOVE THE BREAK</text>
+     <text x="34" y="350" transform="rotate(-90 34 350)">CORNER 3</text>
+     <text x="466" y="350" transform="rotate(90 466 350)">CORNER 3</text>
+     <text x="250" y="65">RESTRICTED</text>
     </g>
     <g className="court-floor-status">
-     <text x="250" y="111">{zoneState("above_break_3").label}</text>
-     <text x="250" y="243">{zoneState("midrange").label}</text>
-     <text x="250" y="373">{zoneState("paint").label}</text>
-     <text x="250" y="431">{zoneState("restricted_area").label}</text>
+     <text x="250" y="143">{zoneState("paint").label}</text>
+     <text x="250" y="226">{zoneState("midrange").label}</text>
+     <text x="250" y="370">{zoneState("above_break_3").label}</text>
+     <text x="250" y="85">{zoneState("restricted_area").label}</text>
     </g>
-   </svg>
-   <div className={"court-legend "+(isDefense?"defense-legend":"player-legend")}>{isDefense?<><span><i style={{background:"#16834a"}}></i>Soft (1st–10th)</span><span><i style={{background:"#d6ad25"}}></i>Middle (11th–20th)</span><span><i style={{background:"#e77b24"}}></i>Tough (21st–25th)</span><span><i style={{background:"#b9363e"}}></i>Toughest (26th–30th)</span></>:<><span><i className="zone-legend-hot"></i>Hot · player above expected</span><span><i className="zone-legend-mid"></i>Near expected efficiency</span><span><i className="zone-legend-cold"></i>Cold · player below expected</span></>}</div>
+   </svg>   <div className={"court-legend "+(isDefense?"defense-legend":"player-legend")}>{isDefense?<><span><i style={{background:"#16834a"}}></i>Soft (1st–10th)</span><span><i style={{background:"#d6ad25"}}></i>Middle (11th–20th)</span><span><i style={{background:"#e77b24"}}></i>Tough (21st–25th)</span><span><i style={{background:"#b9363e"}}></i>Toughest (26th–30th)</span></>:<><span><i className="zone-legend-hot"></i>Hot · player above expected</span><span><i className="zone-legend-mid"></i>Near expected efficiency</span><span><i className="zone-legend-cold"></i>Cold · player below expected</span></>}</div>
    {zones.length?<div className="zone-detail-wrap"><div className="zone-detail-head"><b>ZONE-BY-ZONE BREAKDOWN</b><span>Actual zone results compared with expected points per shot where available</span></div><div className="zone-detail-grid">{zoneNames.filter(([key])=>zoneByKey[key]).map(zoneCard)}</div></div>:<div className="court-placeholder"><p>Zone totals are not available for this sample.</p></div>}
    <div className="court-data-note">{isDefense?"Defensive colors use the league-wide opponent field-goal percentage rank for each zone: 1st allows the highest percentage (softest); 30th allows the lowest (toughest). Build league rankings in Matchup Explorer to display these colors.":"Green marks areas where this player scored more efficiently than expected; red marks below-expected areas. This is shot-location analysis, not positional defense-vs-position data."}</div>
   </div>;
  }
- function MatchupZoneRead({playerChart,defenseChart}){
-  const keys=[["restricted_area","Restricted area"],["paint","Paint"],["midrange","Midrange"],["corner_3","Corner 3"],["above_break_3","Above-the-break 3"]];
-  const pMap=Object.fromEntries((playerChart?.zones||[]).map(z=>[String(z.zone).toLowerCase(),z]));
-  const dMap=Object.fromEntries((defenseChart?.zones||[]).map(z=>[String(z.zone).toLowerCase(),z]));
-  const metric=z=>{if(z?.points_per_shot===null||z?.points_per_shot===undefined||z?.expected_points_per_shot===null||z?.expected_points_per_shot===undefined||z?.points_per_shot===""||z?.expected_points_per_shot==="")return null;const p=Number(z.points_per_shot),e=Number(z.expected_points_per_shot);return Number.isFinite(p)&&Number.isFinite(e)?p-e:null;};
-  const rows=keys.map(([key,name])=>({key,name,p:pMap[key],d:dMap[key],pd:metric(pMap[key]),dd:metric(dMap[key])})).filter(x=>x.p&&x.d&&x.pd!==null&&x.dd!==null&&(Number(x.p.attempts)||0)>=5&&(Number(x.d.attempts)||0)>=10);
-  if(!rows.length)return <section className="pm-panel matchup-read"><div className="pm-panel-head"><div><span className="eyebrow">MATCHUP ADVANTAGE</span><h3>Where the player can win — and where the defence has the edge</h3></div></div><div className="pm-data-empty compact"><b>Not enough comparable zone data yet</b><p>Both shot charts need expected points per shot and a usable attempt sample before SmartProps labels an advantage or disadvantage.</p></div></section>;
-  const edges=rows.map(x=>({...x,score:x.pd+x.dd})).sort((a,b)=>b.score-a.score);
-  const best=edges.filter(x=>x.pd>=.05&&x.dd>=.05).sort((a,b)=>b.score-a.score)[0];
-  const tough=edges.filter(x=>x.pd<=-.05&&x.dd<=-.05).sort((a,b)=>a.score-b.score)[0];
-  const fmt=v=>(v>0?"+":"")+v.toFixed(2);
-  return <section className="pm-panel matchup-read"><div className="pm-panel-head"><div><span className="eyebrow">MATCHUP ADVANTAGE / DISADVANTAGE</span><h3>Where the player can win — and where the defence has the edge</h3></div><span className="pm-panel-meta">ZONE COMPARISON</span></div>
-   <div className="matchup-signal-grid">
-    <div className="matchup-signal advantage"><small>BEST SHARED ADVANTAGE</small><b>{best?.name||"No clear shared edge"}</b><p>{best?"Player: "+fmt(best.pd)+" vs expected · Opponent allows: "+fmt(best.dd)+" vs expected":"The charts do not show a zone where both indicators are clearly favourable."}</p></div>
-    <div className="matchup-signal disadvantage"><small>TOUGHEST SHARED ZONE</small><b>{tough?.name||"No clear shared disadvantage"}</b><p>{tough?"Player: "+fmt(tough.pd)+" vs expected · Opponent allows: "+fmt(tough.dd)+" vs expected":"The charts do not show a zone where both indicators are clearly unfavourable."}</p></div>
-   </div>
-   <div className="matchup-zone-list">{edges.map(x=>{const positive=x.pd>=.05&&x.dd>=.05,negative=x.pd<=-.05&&x.dd<=-.05;return <div className="matchup-zone-row" key={x.key}><b>{x.name}</b><span className={x.pd>=0?"zone-positive":"zone-negative"}>Player {fmt(x.pd)}</span><span className={x.dd>=0?"zone-positive":"zone-negative"}>Defence allows {fmt(x.dd)}</span><em className={positive?"advantage-text":negative?"disadvantage-text":"mixed-text"}>{positive?"PLAYER EDGE":negative?"DEFENCE EDGE":"MIXED"}</em></div>;})}</div>
-   <div className="court-data-note">Positive values mean scoring above the zone's expected points per shot. A player edge requires both the player and opponent-defence indicators to be favourable; a defence edge requires both to be unfavourable. Samples are shown on the court cards. This is a directional shot-zone comparison, not a guaranteed outcome or positional DvP rating.</div>
+ function MatchupZoneRead({playerChart,defenseChart,opponentCode,opponentName,leagueDefense}){
+  const keys=[["restricted_area","Restricted area"],["paint","Paint"],["midrange","Mid-range"],["corner_3","Corner threes"],["above_break_3","Above-the-break threes"]];
+  const normalize=value=>{const v=String(value||"").toLowerCase().replace(/[ -]+/g,"_");return ({restricted:"restricted_area",at_rim:"restricted_area",in_the_paint:"paint",mid_range:"midrange",corner_threes:"corner_3",above_the_break_3:"above_break_3"})[v]||v;};
+  const pMap=Object.fromEntries((playerChart?.zones||[]).map(z=>[normalize(z.zone),z]));
+  const dMap=Object.fromEntries((defenseChart?.zones||[]).map(z=>[normalize(z.zone),z]));
+  const rankFor=key=>(leagueDefense?.zones?.[key]||[]).find(x=>String(x.team||"").toUpperCase()===String(opponentCode||"").toUpperCase())?.rank;
+  const rows=keys.map(([key,name])=>{const p=pMap[key],d=dMap[key],rank=rankFor(key);return {key,name,p,d,rank,playerPct:Number.isFinite(Number(p?.pct))?Number(p.pct):null,oppPct:Number.isFinite(Number(d?.pct))?Number(d.pct):null,attempts:Number(p?.attempts)||0};}).filter(x=>x.p&&x.d&&x.playerPct!==null&&x.oppPct!==null&&x.attempts>=5);
+  const soft=rows.filter(x=>Number.isFinite(x.rank)&&x.rank<=10).sort((a,b)=>((b.playerPct-b.oppPct)-(a.playerPct-a.oppPct)));
+  const tough=rows.filter(x=>Number.isFinite(x.rank)&&x.rank>=26).sort((a,b)=>((a.playerPct-a.oppPct)-(b.playerPct-b.oppPct)));
+  const best=soft[0]||rows.slice().sort((a,b)=>((b.playerPct-b.oppPct)-(a.playerPct-a.oppPct)))[0];
+  const worst=tough[0]||rows.slice().sort((a,b)=>((a.playerPct-a.oppPct)-(b.playerPct-b.oppPct)))[0];
+  const fmt=v=>(v*100).toFixed(1)+"%";
+  const rankLabel=r=>!Number.isFinite(r)?"Rank unavailable":r<=10?"SOFT · "+r+"/30":r<=20?"MIDDLE · "+r+"/30":r<=25?"TOUGH · "+r+"/30":"TOUGHEST · "+r+"/30";
+  return <section className="pm-panel matchup-read"><div className="pm-panel-head"><div><span className="eyebrow">PLAYER ADVANTAGE REPORT</span><h3>{playerChart?.name||"Player"} vs. {opponentName||"opponent"}</h3></div><span className="pm-panel-meta">SHOT ZONE MATCHUP</span></div>
+   {best?<div className="matchup-signal-grid">
+    <div className="matchup-signal advantage"><small>BEST SCORING OPPORTUNITY</small><b>{best.name}</b><p>Player shoots {fmt(best.playerPct)} in this zone ({best.attempts} attempts). {opponentName||"Opponent"} allows {fmt(best.oppPct)} here. {rankLabel(best.rank)}.</p></div>
+    <div className="matchup-signal disadvantage"><small>AREA TO BE CAREFUL</small><b>{worst?.name||"No clear tough zone"}</b><p>{worst? "Player shoots "+fmt(worst.playerPct)+" here; opponent allows "+fmt(worst.oppPct)+". "+rankLabel(worst.rank)+".":"No clear difficult zone could be identified from the available sample."}</p></div>
+   </div>:<div className="pm-data-empty compact"><b>Advantage summary is waiting for verified zone data</b><p>SmartProp needs player and opponent shot percentages, plus the opponent's league rank, before it can call a zone an advantage. It will not guess when a sample or rank is missing.</p></div>}
+   <div className="matchup-zone-list">{rows.map(x=><div className="matchup-zone-row" key={x.key}><b>{x.name}</b><span>Player {fmt(x.playerPct)} · {x.attempts} FGA</span><span>Allowed {fmt(x.oppPct)}</span><em className={x.rank<=10?"advantage-text":x.rank>=26?"disadvantage-text":"mixed-text"}>{rankLabel(x.rank)}</em></div>)}</div>
+   <div className="court-data-note">Advantage summaries compare the player's actual field-goal percentage in each zone with the opponent's allowed percentage and league rank. This is a shot-profile matchup signal, not a guarantee or a substitute for minutes, usage, defender assignments, or the betting line.</div>
   </section>;
  }
-
  function PlayerProfile(){
   if(!player)return <div className="pm-empty-profile"><div className="eyebrow">PLAYER RESEARCH</div><h2>Select a player</h2><p>Choose a name from today's prop board to open the full player breakdown.</p><button className="btn primary" onClick={()=>setSection("Home")}>Back to today's board</button></div>;
   const game=games.find(e=>(e.competitions?.[0]?.competitors||[]).some(c=>teamName(c)===player.team)),cs=game?.competitions?.[0]?.competitors||[],opp=cs.find(c=>teamName(c)!==player.team),opponent=opp?teamName(opp):null,abbr=roster.find(p=>p.team===opponent)?.team_abbreviation,code=({SA:"SAS",GS:"GSW",NO:"NOP",NY:"NYK",UTAH:"UTA",WSH:"WAS"})[abbr]||abbr;
@@ -218,8 +212,8 @@ export default function App(){
 </section>
    <section className="pm-panel"><div className="pm-panel-head"><div><span className="eyebrow">GAME LOG</span><h3>Last 10 appearances</h3></div><span className="pm-panel-meta">ESPN PUBLIC DATA</span></div><div className="table-wrap"><table><thead><tr><th>DATE</th><th>OPP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th></tr></thead><tbody>{playerGames.slice(0,10).map((g,i)=><tr key={g.game_id||i}><td>{g.date?new Date(g.date).toLocaleDateString("en-CA",{month:"short",day:"numeric",timeZone:"America/Toronto"}):"—"}</td><td>{g.opponent||"—"}</td><td>{safe(g.minutes)}</td><td>{safe(g.points)}</td><td>{safe(g.rebounds)}</td><td>{safe(g.assists)}</td><td>{safe(g.threes)}</td><td>{safe(g.steals)}</td><td>{safe(g.blocks)}</td><td>{safe(g.turnovers)}</td><td>{safe(g.ft_attempted)}</td><td>{g.double_double===true?"YES":"—"}</td></tr>)}</tbody></table></div></section>
   </div><div className="pm-profile-side">
-   <section className="pm-panel"><div className="pm-panel-head"><div><span className="eyebrow">OPPONENT DEFENSE</span><h3>{opponent||"Opponent"} shots allowed</h3></div><span className="pm-panel-meta">{code||"—"}</span></div>{defChart?<CourtDiagram chart={defChart} titleText={(opponent||"Opponent")+" · defensive shot map"} defenseRanks={leagueDefense?.zones}/>:<div className="pm-data-empty"><b>{shotLoading?"Loading opponent defense chart…":"Defensive chart unavailable"}</b><p>{shotError|| (opponent?"The secure service will load "+code+" automatically when connected.":"Opponent matchup not identified in the current slate.")}</p></div>}</section>
-   <MatchupZoneRead playerChart={displayedPlayerShot} defenseChart={defChart}/>
+   <section className="pm-panel"><div className="pm-panel-head"><div><span className="eyebrow">OPPONENT DEFENSE</span><h3>{opponent||"Opponent"} shots allowed</h3></div><span className="pm-panel-meta">{code||"—"}</span></div>{defChart?<CourtDiagram chart={defChart} titleText={(opponent||"Opponent")+" · defensive shot map"} defenseRanks={leagueDefense?.zones} defenseTeam={code}/>:<div className="pm-data-empty"><b>{shotLoading?"Loading opponent defense chart…":"Defensive chart unavailable"}</b><p>{shotError|| (opponent?"The secure service will load "+code+" automatically when connected.":"Opponent matchup not identified in the current slate.")}</p></div>}</section>
+   <MatchupZoneRead playerChart={displayedPlayerShot} defenseChart={defChart} opponentCode={code} opponentName={opponent} leagueDefense={leagueDefense}/>
    <section className="pm-panel"><div className="pm-panel-head"><div><span className="eyebrow">FANDUEL</span><h3>Available player props</h3></div></div>{lines.length?lines.map((o,i)=><div className="pm-line-item" key={i}><div><b>{fanDuelMarketLabel(o.provider_market||o.market)}</b><small>{o.matchup}</small></div><strong>{o.line} <em>OVER</em></strong><b className="pm-odds">{formatOdds(o.odds)}</b></div>):<div className="pm-data-empty compact">No current FanDuel lines for this player in the provider snapshot.</div>}</section>
    <section className="pm-panel"><div className="pm-panel-head"><div><span className="eyebrow">TEAM DEFENSE</span><h3>Opponent tendencies</h3></div></div>{defense?<div className="pm-def-stats"><div><span>Games sampled</span><b>{safe(defense.games_sampled)}</b></div><div><span>Points allowed / game</span><b>{safe(defense.points_allowed_l10)}</b></div><div><span>Rebounds allowed / game</span><b>{safe(defense.rebounds_allowed_l10)}</b></div><div><span>Assists allowed / game</span><b>{safe(defense.assists_allowed_l10)}</b></div><small>Recent 10-day sample · {safe(defense.games_sampled)} games · not position-specific DvP.</small></div>:<div className="pm-data-empty compact">No team defense sample available.</div>}</section>
    {injury&&<section className="pm-panel pm-injury"><span className="eyebrow">INJURY REPORT</span><b>{injury.status}</b><p>{injury.note}</p></section>}
