@@ -31,16 +31,29 @@ function matchupDefense(opponent, position, market, defenseRows) {
   if (rank === null || allowed === null) return null;
   return { rank, allowed, sample: num(row.games_sampled) || 0, position: row.position };
 }
-function playerShotStrength(player, shotcharts) {
+function playerShotStrength(player, opponent, roster, shotcharts) {
   const charts = shotcharts?.players || {};
-  const chart = charts[String(player.player_id)] || Object.values(charts).find(x => normalize(x.name) === normalize(player.player));
-  if (!chart?.zones?.length) return null;
-  const usable = chart.zones.filter(z => z.zone !== "free_throw" && num(z.attempts) >= 8 && num(z.points_per_shot) !== null && num(z.expected_points_per_shot) !== null);
-  if (!usable.length) return null;
-  const total = usable.reduce((s,z) => s + Number(z.attempts), 0);
-  const weighted = usable.reduce((s,z) => s + (Number(z.points_per_shot) - Number(z.expected_points_per_shot)) * Number(z.attempts), 0) / total;
-  const best = usable.slice().sort((a,b) => (Number(b.points_per_shot)-Number(b.expected_points_per_shot)) - (Number(a.points_per_shot)-Number(a.expected_points_per_shot)))[0];
-  return { weightedEfficiencyEdge: weighted, bestZone: best.zone, bestZoneEdge: Number(best.points_per_shot)-Number(best.expected_points_per_shot), attempts: total };
+  const playerChart = charts[String(player.player_id)] || Object.values(charts).find(x => normalize(x.name) === normalize(player.player));
+  const opponentRoster = (roster || []).find(p => normalize(p.team) === normalize(opponent));
+  const opponentCode = opponentRoster?.team_abbreviation || opponentRoster?.abbreviation || "";
+  const defenseChart = shotcharts?.teams?.[opponentCode];
+  if (!playerChart?.zones?.length || !defenseChart?.zones?.length) return null;
+  const defenseZones = new Map(defenseChart.zones.map(z => [String(z.zone).toLowerCase(), z]));
+  const shared = playerChart.zones.map(p => {
+    const d = defenseZones.get(String(p.zone).toLowerCase());
+    if (!d || p.zone === "free_throw" || num(p.attempts) < 8 || num(d.attempts) < 8) return null;
+    const playerPps = num(p.points_per_shot), playerExpected = num(p.expected_points_per_shot);
+    const allowedPps = num(d.points_per_shot), allowedExpected = num(d.expected_points_per_shot);
+    if ([playerPps,playerExpected,allowedPps,allowedExpected].some(v => v === null)) return null;
+    return { zone:p.zone, playerPps, playerExpected, allowedPps, allowedExpected,
+      playerEdge:playerPps-playerExpected, opponentEdge:allowedPps-allowedExpected,
+      attempts:Number(p.attempts), opponentAttempts:Number(d.attempts) };
+  }).filter(Boolean);
+  if (!shared.length) return null;
+  const best = shared.slice().sort((a,b) => (b.playerEdge+b.opponentEdge)-(a.playerEdge+a.opponentEdge))[0];
+  const playerTotal = shared.reduce((s,z)=>s+z.attempts,0);
+  const weightedPlayerEdge = shared.reduce((s,z)=>s+z.playerEdge*z.attempts,0)/playerTotal;
+  return { ...best, weightedEfficiencyEdge:weightedPlayerEdge, attempts:playerTotal, opponentCode };
 }
 
 export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], positionDefense = [], shotcharts = {}, selectedTeams = null } = {}) {
@@ -65,7 +78,7 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const l5 = num(player[market + "_l5"]), l10 = num(player[market + "_l10"]);
       const formAverage = l10 ?? l5 ?? seasonAverage;
       const edge = formAverage === null ? null : Number((formAverage - line).toFixed(2));
-      const shot = market === "points" ? playerShotStrength(player, shotcharts) : null;
+      const shot = market === "points" ? playerShotStrength(player, opponent, roster, shotcharts) : null;
       const defenseScore = defense ? 31 - defense.rank : 0;
       const playerScore = (edge === null ? 0 : Math.max(-5, Math.min(5, edge))) +
         (shot ? Math.max(-1, Math.min(1, shot.weightedEfficiencyEdge * 3)) : 0);
@@ -76,7 +89,7 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       else reasons.push(`No verified ${player.position || "position"}-specific ${market} defense rank is available for ${opponent}; defensive weakness is ungraded.`);
       if (edge !== null) reasons.push(`${player.player} averages ${formAverage.toFixed(1)} ${market} over the recent-form baseline versus the actual ${line} FanDuel over line (${edge >= 0 ? "+" : ""}${edge.toFixed(1)}).`);
       if (windows[10].pct !== null) reasons.push(`L10 cleared this line in ${windows[10].hits} of ${windows[10].count} decided games (${windows[10].pct}%; pushes excluded).`);
-      if (shot) reasons.push(`Shot profile: ${shot.bestZone.replaceAll("_"," ")} is ${shot.bestZoneEdge >= 0 ? "+" : ""}${(shot.bestZoneEdge * 100).toFixed(1)} percentage points per shot above expected across ${shot.attempts} tracked attempts.`);
+      if (shot) reasons.push(`Shot-zone fit: ${shot.zone.replaceAll("_"," ")} — player produces ${shot.playerPps.toFixed(2)} points/shot vs ${shot.playerExpected.toFixed(2)} expected, while ${opponent} allows ${shot.allowedPps.toFixed(2)} vs ${shot.allowedExpected.toFixed(2)} expected (${shot.opponentAttempts} opponent attempts).`);
       rows.push({
         key: `${event.id}-${normalize(outcome.player)}-${outcome.market}-${line}`,
         playerId: String(player.id), player: player.player || player.name, team, position: player.position || "—",
