@@ -8,7 +8,7 @@ const STAT_LABELS = [
 const normalize = value => String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
 
 function tier(rank, count = 30) {
-  if (!Number.isFinite(Number(rank))) return "unranked";
+  if (rank === null || rank === undefined || rank === "" || !Number.isFinite(Number(rank))) return "unranked";
   const n = Number(rank), softStart = Math.max(1, count - 9);
   if (n >= softStart) return "soft";
   if (n >= Math.max(1, softStart - 10)) return "middle";
