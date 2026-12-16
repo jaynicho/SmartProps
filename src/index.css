@@ -769,3 +769,31 @@
 .pm-unified-research table{min-width:620px}
 .pm-unified-research td,.pm-unified-research th{padding:10px 8px}
 @media(max-width:650px){.pm-unified-controls{grid-template-columns:1fr}.pm-unified-kpis,.pm-unified-hitrow{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-unified-dvpgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.pm-unified-kpis b,.pm-unified-hitrow b,.pm-unified-dvpgrid b{font-size:18px}.pm-unified-loghead{align-items:flex-start;flex-direction:column;gap:4px}}
+
+/* Unified player chart: compact single-screen timeline with opponent logos */
+.pm-unified-chart{margin:8px 0 10px;padding:9px 8px 7px;border:1px solid #1d4055;border-radius:9px;background:#091724;overflow:hidden}
+.pm-unified-chart .pm-unified-loghead{margin:0 0 5px;align-items:center;flex-direction:row;gap:8px}
+.pm-unified-chart .pm-unified-loghead b{font-size:10px;letter-spacing:.035em}
+.pm-unified-chart .pm-unified-loghead span{font-size:9px;text-align:right}
+.pm-unified-chart-scroll{width:100%;overflow:hidden}
+.pm-unified-chart-svg{display:block;width:100%;height:auto;max-height:190px}
+.pm-unified-chart-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:3px}
+.pm-unified-chart-legend span{display:flex;align-items:center;gap:4px;font-size:8px;color:#9bcce0}
+.pm-unified-chart-legend i{display:inline-block;width:7px;height:7px;border-radius:2px}
+.pm-unified-research>.pm-unified-controls{grid-template-columns:minmax(0,1.3fr) minmax(120px,.7fr);gap:8px;margin:8px 0 10px;align-items:stretch}
+.pm-unified-research>.pm-unified-controls>label{font-size:9px;gap:3px}
+.pm-unified-research>.pm-unified-controls .select{min-height:36px;padding:7px 9px;font-size:12px}
+.pm-unified-research>.pm-unified-controls .pm-unified-line{padding:6px 9px;gap:2px;align-content:center}
+.pm-unified-research>.pm-unified-controls .pm-unified-line small{font-size:8px}
+.pm-unified-research>.pm-unified-controls .pm-unified-line b{font-size:15px}
+.pm-unified-research>.pm-unified-controls .pm-unified-line span{font-size:9px}
+@media(max-width:650px){
+ .pm-unified-chart{padding:7px 5px 5px;margin:6px 0 8px}
+ .pm-unified-chart-svg{max-height:180px}
+ .pm-unified-chart .pm-unified-loghead b{font-size:9px}
+ .pm-unified-chart .pm-unified-loghead span{font-size:8px}
+ .pm-unified-chart-legend{gap:8px}
+ .pm-unified-chart-legend span{font-size:7px}
+ .pm-unified-research>.pm-unified-controls{grid-template-columns:minmax(0,1fr) minmax(112px,.72fr);gap:6px}
+ .pm-unified-research>.pm-unified-controls .pm-unified-line b{font-size:13px}
+}
