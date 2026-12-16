@@ -56,6 +56,43 @@ function playerShotStrength(player, opponent, roster, shotcharts) {
   return { ...best, weightedEfficiencyEdge:weightedPlayerEdge, attempts:playerTotal, opponentCode };
 }
 
+function assessOpportunity({ defense, windows, edge, seasonAverage, line, shot }) {
+  const l10 = windows[10], l20 = windows[20];
+  const defensiveSample = defense?.sample || 0;
+  const weakness = !defense ? null : defense.rank <= 5 ? "ELITE_SOFT_SPOT" : defense.rank <= 10 ? "SOFT_SPOT" : defense.rank <= 15 ? "MILD_EDGE" : "NO_CLEAR_WEAKNESS";
+  const defensePoints = !defense ? 0 : defense.rank <= 5 ? 30 : defense.rank <= 10 ? 24 : defense.rank <= 15 ? 12 : 0;
+  const samplePoints = !defense ? 0 : defensiveSample >= 15 ? 10 : defensiveSample >= 10 ? 7 : defensiveSample >= 5 ? 3 : 0;
+  const hitPoints = l10.pct === null ? 0 : l10.pct >= 70 ? 20 : l10.pct >= 60 ? 16 : l10.pct >= 50 ? 12 : l10.pct >= 40 ? 6 : 0;
+  const longerHitPoints = l20.pct === null ? 0 : l20.pct >= 65 ? 15 : l20.pct >= 55 ? 11 : l20.pct >= 50 ? 7 : l20.pct >= 40 ? 3 : 0;
+  const edgePoints = edge === null ? 0 : edge >= 4 ? 15 : edge >= 2 ? 12 : edge >= 0.5 ? 8 : edge >= 0 ? 4 : 0;
+  const shotPoints = shot && shot.playerEdge > 0 && shot.opponentEdge > 0 ? 10 : shot && (shot.playerEdge > 0 || shot.opponentEdge > 0) ? 4 : 0;
+  const score = defensePoints + samplePoints + hitPoints + longerHitPoints + edgePoints + shotPoints;
+  const defenseVerified = !!defense && defensiveSample >= 5;
+  const exploitConfirmed = defenseVerified && defense.rank <= 10;
+  const playerSupported = l10.count >= 5 && (l20.count >= 10 || edge !== null);
+  let grade = "D";
+  let label = "Weak evidence";
+  if (!defenseVerified || l10.count < 5) { grade = "N/A"; label = "Insufficient evidence"; }
+  else if (exploitConfirmed && playerSupported && score >= 75) { grade = "A"; label = "Strong matchup + player fit"; }
+  else if (exploitConfirmed && playerSupported && score >= 60) { grade = "B"; label = "Good matchup + player fit"; }
+  else if (exploitConfirmed && playerSupported && score >= 45) { grade = "C"; label = "Some supporting evidence"; }
+  else if (!exploitConfirmed) { grade = "D"; label = "No verified defensive soft spot"; }
+  const reasons = [];
+  if (defenseVerified) reasons.push(defense.rank <= 10
+    ? `Opponent is a verified soft spot (rank #${defense.rank}; ${defensiveSample} games).`
+    : `Opponent does not grade as a soft spot (rank #${defense.rank}; ${defensiveSample} games).`);
+  else reasons.push("Defensive weakness is not verified with a sufficient sample.");
+  if (l10.count >= 5) reasons.push(`L10 over hit rate: ${l10.hits}/${l10.count} (${l10.pct}%).`);
+  else reasons.push("Fewer than five decided L10 games; recent hit-rate evidence is limited.");
+  if (l20.count >= 10) reasons.push(`L20 over hit rate: ${l20.hits}/${l20.count} (${l20.pct}%).`);
+  if (edge !== null) reasons.push(`Recent average is ${edge >= 0 ? "+" : ""}${edge.toFixed(1)} versus the line.`);
+  if (shot) reasons.push(shot.playerEdge > 0 && shot.opponentEdge > 0
+    ? `Player efficiency and opponent allowance both support the ${shot.zone.replaceAll("_"," ")} zone.`
+    : "Shot-zone evidence is mixed; it does not independently confirm an advantage.");
+  return { score, grade, label, weakness, exploitConfirmed, defenseVerified, playerSupported, reasons };
+}
+
+
 export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], positionDefense = [], shotcharts = {}, selectedTeams = null } = {}) {
   const selected = selectedTeams?.map(normalize);
   const rows = [];
@@ -83,6 +120,7 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const playerScore = (edge === null ? 0 : Math.max(-5, Math.min(5, edge))) +
         (shot ? Math.max(-1, Math.min(1, shot.weightedEfficiencyEdge * 3)) : 0);
       const lineScore = windows[10].pct === null ? (edge === null ? -99 : edge) : windows[10].pct;
+      const assessment = assessOpportunity({ defense, windows, edge, seasonAverage, line, shot });
       const weaknessLabel = !defense ? "DEFENSE DATA MISSING" : defense.rank <= 10 ? "SOFT SPOT" : defense.rank <= 20 ? "MIDDLE" : "TOUGH";
       const reasons = [];
       if (defense) reasons.push(`${opponent} ranks #${defense.rank} of ${positionDefense.filter(d => d.position === player.position && num(d[market + "_allowed_rank_l10"]) !== null).length || 30} in ${player.position} ${market} allowed (${defense.allowed.toFixed(1)} per game, ${defense.sample} games).`);
@@ -96,14 +134,15 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
         opponent, matchup: `${away} @ ${home}`, market, line, odds: price, bookmakerLink: event.bookmaker_link || null,
         defense, defenseScore, weaknessLabel, seasonAverage, l5: num(player[market + "_l5"]), l10: num(player[market + "_l10"]),
         l15: num(player[market + "_l15"]), l20: num(player[market + "_l20"]), edge, windows, shot,
-        playerScore, lineScore, reasons, sourceUpdatedAt: odds.updated_at || null,
+        playerScore, lineScore, assessment, reasons: [...assessment.reasons, ...reasons], sourceUpdatedAt: odds.updated_at || null,
       });
     }
   }
   return rows.sort((a,b) =>
+    Number(b.assessment.exploitConfirmed) - Number(a.assessment.exploitConfirmed) ||
+    b.assessment.score - a.assessment.score ||
     b.defenseScore - a.defenseScore ||
     b.playerScore - a.playerScore ||
-    b.lineScore - a.lineScore ||
-    (b.odds - a.odds)
+    b.lineScore - a.lineScore
   );
 }
