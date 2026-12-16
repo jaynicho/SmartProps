@@ -89,7 +89,7 @@ function assessOpportunity({ defense, windows, edge, seasonAverage, line, shot }
   if (shot) reasons.push(shot.playerEdge > 0 && shot.opponentEdge > 0
     ? `Player efficiency and opponent allowance both support the ${shot.zone.replaceAll("_"," ")} zone.`
     : "Shot-zone evidence is mixed; it does not independently confirm an advantage.");
-  return { score, grade, label, weakness, exploitConfirmed, defenseVerified, playerSupported, reasons };
+  return { score, grade, label, weakness, exploitConfirmed, defenseVerified, playerSupported, qualified: ["A","B","C"].includes(grade), reasons };
 }
 
 
