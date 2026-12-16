@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T20:54:12.880424+00:00",
+  "updated_at": "2026-12-16T21:52:58.918387+00:00",
   "source": "ESPN public site API (unofficial; free)",
   "feeds": {
     "scoreboard": {
@@ -18775,11 +18775,11 @@
           "displayName": "Detroit Pistons",
           "injuries": [
             {
-              "id": "543923",
-              "longComment": "Joe is popping up on the injury report late, but he's expected to remain available. The sharpshooter is essentially a must-roster fantasy asset at the moment, averaging 14.3 points, 5.0 assists, 3.5 rebounds and 2.3 steals in 32.7 minutes per game over his last six appearances.",
-              "shortComment": "Joe (illness) is probable for Wednesday's game against the Suns.",
+              "id": "543952",
+              "longComment": "Joe is now carrying a questionable tag due to an illness, his availability is less certain heading into Wednesday's contest after previously being deemed probable. If he can't go, Detroit would be without a guard who has recently handled a sizable role and likely task Kevin Huerter with a larger chunk of the backcourt playing time.",
+              "shortComment": "Joe (illness) is questionable for Wednesday's game versus Phoenix.",
               "status": "Day-To-Day",
-              "date": "2026-12-16T18:05Z",
+              "date": "2026-12-16T21:21Z",
               "athlete": {
                 "firstName": "Isaiah",
                 "lastName": "Joe",
@@ -19350,14 +19350,14 @@
                 "notes": {
                   "items": [
                     {
-                      "id": "543923",
+                      "id": "543952",
                       "type": "news",
-                      "date": "2026-12-16T18:05Z",
-                      "headline": "Joe (illness) is probable for Wednesday's game against the Suns.",
-                      "text": "Joe is popping up on the injury report late, but he's expected to remain available. The sharpshooter is essentially a must-roster fantasy asset at the moment, averaging 14.3 points, 5.0 assists, 3.5 rebounds and 2.3 steals in 32.7 minutes per game over his last six appearances.",
+                      "date": "2026-12-16T21:21Z",
+                      "headline": "Joe (illness) is questionable for Wednesday's game versus Phoenix.",
+                      "text": "Joe is now carrying a questionable tag due to an illness, his availability is less certain heading into Wednesday's contest after previously being deemed probable. If he can't go, Detroit would be without a guard who has recently handled a sizable role and likely task Kevin Huerter with a larger chunk of the backcourt playing time.",
                       "source": "RotoWire",
                       "injury": {
-                        "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/athletes/4395702/injuries/543923?lang=en&region=us"
+                        "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/athletes/4395702/injuries/543952?lang=en&region=us"
                       }
                     }
                   ]
@@ -22486,11 +22486,11 @@
           "displayName": "Golden State Warriors",
           "injuries": [
             {
-              "id": "543868",
-              "longComment": "Curry is dealing with soreness and inflammation in his right elbow and was a late addition to the injury report Wednesday morning. If the superstar point guard is unable to give it a go, Brandon Williams and De'Anthony Melton would be candidates for increased playing time, while Will Richard could rejoin the rotation.",
-              "shortComment": "Curry (elbow) has been downgraded to questionable for Wednesday's game against the Pacers.",
-              "status": "Day-To-Day",
-              "date": "2026-12-16T15:07Z",
+              "id": "543953",
+              "longComment": "Curry is sidelined after being downgraded to questionable earlier Wednesday, so Golden State will be without its lead guard for this matchup with Indiana. His absence removes a major offensive source from the lineup and should lead to added backcourt minutes especially for De'Anthony Melton, who stands out as an obvious choice to make his 10th start of the 2026-27 campaign.",
+              "shortComment": "Curry (elbow) won't play in Wednesday's game against the Pacers, Brett Siegel of ClutchPoints.com reports.",
+              "status": "Out",
+              "date": "2026-12-16T21:34Z",
               "athlete": {
                 "firstName": "Stephen",
                 "lastName": "Curry",
@@ -23061,14 +23061,14 @@
                 "notes": {
                   "items": [
                     {
-                      "id": "543868",
+                      "id": "543953",
                       "type": "news",
-                      "date": "2026-12-16T15:07Z",
-                      "headline": "Curry (elbow) has been downgraded to questionable for Wednesday's game against the Pacers.",
-                      "text": "Curry is dealing with soreness and inflammation in his right elbow and was a late addition to the injury report Wednesday morning. If the superstar point guard is unable to give it a go, Brandon Williams and De'Anthony Melton would be candidates for increased playing time, while Will Richard could rejoin the rotation.",
+                      "date": "2026-12-16T21:34Z",
+                      "headline": "Curry (elbow) won't play in Wednesday's game against the Pacers, Brett Siegel of ClutchPoints.com reports.",
+                      "text": "Curry is sidelined after being downgraded to questionable earlier Wednesday, so Golden State will be without its lead guard for this matchup with Indiana. His absence removes a major offensive source from the lineup and should lead to added backcourt minutes especially for De'Anthony Melton, who stands out as an obvious choice to make his 10th start of the 2026-27 campaign.",
                       "source": "RotoWire",
                       "injury": {
-                        "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3975/injuries/543868?lang=en&region=us"
+                        "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3975/injuries/543953?lang=en&region=us"
                       }
                     }
                   ]
@@ -23086,21 +23086,21 @@
                 "state": "basic"
               },
               "type": {
-                "id": "6",
-                "name": "INJURY_STATUS_DAYTODAY",
-                "description": "day-to-day",
-                "abbreviation": "DD"
+                "id": "4",
+                "name": "INJURY_STATUS_OUT",
+                "description": "out",
+                "abbreviation": "O"
               },
               "details": {
                 "fantasyStatus": {
-                  "description": "GTD",
-                  "abbreviation": "GTD"
+                  "description": "OUT",
+                  "abbreviation": "OUT"
                 },
                 "type": "Elbow",
                 "location": "Arm",
                 "detail": "Inflammation",
                 "side": "Right",
-                "returnDate": "2026-12-16"
+                "returnDate": "2026-12-18"
               }
             },
             {
@@ -54057,11 +54057,11 @@
           "displayName": "Phoenix Suns",
           "injuries": [
             {
-              "id": "-63309",
+              "id": "-63316",
               "longComment": "With Kennard coming off multiple missed games due to a back issue, another likely absence would keep Phoenix without one of its reserve backcourt shooting options. His next chance to play is set to come Friday in Milwaukee, while Jordan Goodwin has a chance to maintain a larger role Wednesday.",
               "shortComment": "Kennard (back soreness) is doubtful for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com.",
               "status": "Out",
-              "date": "2026-12-16T20:48Z",
+              "date": "2026-12-16T21:33Z",
               "athlete": {
                 "firstName": "Luke",
                 "lastName": "Kennard",
@@ -54632,14 +54632,14 @@
                 "notes": {
                   "items": [
                     {
-                      "id": "-63307",
+                      "id": "-63316",
                       "type": "news",
-                      "date": "2026-12-16T20:01Z",
+                      "date": "2026-12-16T21:33Z",
                       "headline": "Kennard (back soreness) is doubtful for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com.",
                       "text": "With Kennard coming off multiple missed games due to a back issue, another likely absence would keep Phoenix without one of its reserve backcourt shooting options. His next chance to play is set to come Friday in Milwaukee, while Jordan Goodwin has a chance to maintain a larger role Wednesday.",
                       "source": "RotoWire",
                       "injury": {
-                        "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3913174/injuries/-63307?lang=en&region=us"
+                        "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3913174/injuries/-63316?lang=en&region=us"
                       }
                     }
                   ]
