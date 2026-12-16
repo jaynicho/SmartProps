@@ -2,7 +2,11 @@
 const SOURCES = [
   { key: "nba", label: "NBA stats & defense", getTime: d => d?.updated_at, staleAfter: 2 * 60 * 60 * 1000, cadence: "Hourly feed" },
   { key: "odds", label: "FanDuel prop lines", getTime: d => d?.updated_at, staleAfter: 90 * 60 * 1000, cadence: "30-minute feed" },
-  { key: "shots", label: "Shot charts & zones", getTime: d => d?.updated_at, staleAfter: 7 * 24 * 60 * 60 * 1000, cadence: "Season cache · manual refresh" }
+  { key: "shots", label: "Shot charts & zones", getTime: d => d?.updated_at, getCoverage: d => {
+      const players = Object.keys(d?.players || {}).length;
+      const teams = Object.keys(d?.teams || {}).length;
+      return `${players} player chart${players === 1 ? "" : "s"} · ${teams} team chart${teams === 1 ? "" : "s"}`;
+    }, staleAfter: 7 * 24 * 60 * 60 * 1000, cadence: "Season cache · scheduled low-budget refresh" }
 ];
 
 function ageLabel(ms) {
@@ -27,7 +31,11 @@ function describe(source, data) {
 
 export default function DataFreshness({ nba, odds, shotcharts }) {
   const values = { nba, odds, shots: shotcharts };
-  const rows = SOURCES.map(source => ({ ...source, ...describe(source, values[source.key]) }));
+  const rows = SOURCES.map(source => ({
+    ...source,
+    ...describe(source, values[source.key]),
+    coverage: source.getCoverage?.(values[source.key]) || ""
+  }));
   const issues = rows.filter(row => row.status !== "fresh");
   return <section className="sp-freshness" aria-label="Data freshness">
     <div className="sp-freshness-head">
@@ -38,7 +46,7 @@ export default function DataFreshness({ nba, odds, shotcharts }) {
       {rows.map(row => <div className={"sp-freshness-item " + row.status} key={row.key}>
         <div className="sp-freshness-label"><i/><b>{row.label}</b></div>
         <strong>{row.age}</strong>
-        <small>{row.status === "missing" ? row.time : row.time + " · " + row.cadence}</small>
+        <small>{row.status === "missing" ? row.time : row.time + " · " + row.cadence + (row.coverage ? " · " + row.coverage : "")}</small>
         {row.status === "stale" && <em>Older than expected</em>}
         {row.status === "missing" && <em>Feed unavailable</em>}
       </div>)}
