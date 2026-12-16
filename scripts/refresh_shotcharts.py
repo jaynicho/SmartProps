@@ -83,6 +83,7 @@ def main():
         }, key)
         cache["teams"][team] = {
             "team": team, "season": args.season, "opponent": True,
+            "chart_updated_at": datetime.now(timezone.utc).isoformat(),
             **data
         }
         spent += 10
@@ -114,19 +115,22 @@ def main():
         }, key)
         cache["players"][player_id] = {
             "player_id": player_id, "name": match.get("name", name),
-            "team": match.get("team"), "season": args.season, **data
+            "team": match.get("team"), "season": args.season,
+            "chart_updated_at": datetime.now(timezone.utc).isoformat(),
+            **data
         }
         spent += 11
         successes += 1
         print(f"Saved player chart for {match.get('name', name)} (11 credits including lookup).")
 
-    cache["updated_at"] = datetime.now(timezone.utc).isoformat()
-    cache["credits_used_this_run"] = spent
-    cache["source"] = "DunkAPI"
-    OUT.write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
-    print(f"Updated {OUT}: {successes} new charts, {spent}/{args.max_credits} credits used.")
-    if successes == 0:
-        print("No new chart requests were needed.")
+    if successes:
+        cache["updated_at"] = datetime.now(timezone.utc).isoformat()
+        cache["credits_used_this_run"] = spent
+        cache["source"] = "DunkAPI"
+        OUT.write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
+        print(f"Updated {OUT}: {successes} new charts, {spent}/{args.max_credits} credits used.")
+    else:
+        print("No new chart requests were needed; preserving the original data timestamp.")
 
 
 if __name__ == "__main__":
