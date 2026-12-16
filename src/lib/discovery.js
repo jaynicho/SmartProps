@@ -1,4 +1,4 @@
-import { hitRate } from "./analytics";
+import { hitRate } from "./analytics.js";
 
 const CORE = {
   player_points: "points", player_points_alternate: "points",
