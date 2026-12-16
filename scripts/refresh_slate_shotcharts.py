@@ -56,6 +56,7 @@ def main():
     parser.add_argument("--refresh-after-days", type=int, default=7)
     parser.add_argument("--season", type=int, default=2027)
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--dry-run", action="store_true", help="Show slate priorities and credit plan without calling DunkAPI")
     args = parser.parse_args()
 
     if not 1 <= args.max_credits <= 100:
@@ -65,7 +66,7 @@ def main():
     if not 1 <= args.refresh_after_days <= 30:
         raise SystemExit("refresh-after-days must be between 1 and 30.")
     key = os.environ.get("DUNKAPI_API_KEY")
-    if not key:
+    if not key and not args.dry_run:
         raise SystemExit("Missing DUNKAPI_API_KEY GitHub Actions secret.")
     if not ODDS.exists() or not NBA.exists():
         raise SystemExit("Slate refresh requires data/odds.json and data/nba.json.")
@@ -140,6 +141,11 @@ def main():
             return False
         if spent + 10 > args.max_credits:
             return False
+        if args.dry_run:
+            spent += 10
+            successes += 1
+            print(f"PLAN team chart: {team} (10 credits)")
+            return True
         data = post("get_shot_chart", {
             "team": team, "opponent": True, "season": args.season,
             "season_type": "regular", "include_shots": True, "league": "nba"
@@ -162,6 +168,11 @@ def main():
             return False
         if spent + 11 > args.max_credits:
             return False
+        if args.dry_run:
+            spent += 11
+            successes += 1
+            print(f"PLAN player chart: {name} (11 credits including lookup)")
+            return True
         found = post("search_players", {"name": name, "limit": 10, "league": "nba"}, key)
         spent += 1
         candidates = found.get("players", [])
@@ -208,14 +219,16 @@ def main():
         if not is_fresh(cache["teams"].get(team)):
             fetch_team(team)
 
-    if successes:
+    if successes and not args.dry_run:
         cache["updated_at"] = datetime.now(timezone.utc).isoformat()
         cache["credits_used_this_run"] = spent
         cache["source"] = "DunkAPI"
         cache["refresh_mode"] = "current_fanduel_slate"
         cache["slate_matchups"] = sorted(slate_matchups)
         OUT.write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
-    print(f"Run complete: {successes} charts updated; {spent}/{args.max_credits} credits used.")
+    label = "Dry run" if args.dry_run else "Run complete"
+    unit = "planned" if args.dry_run else "used"
+    print(f"{label}: {successes} charts selected; {spent}/{args.max_credits} credits {unit}.")
     if spent > args.max_credits:
         raise RuntimeError("Internal budget guard breached.")
 
