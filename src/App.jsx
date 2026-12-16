@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, CalendarDays, Clock3, Database, Plus, RefreshCw, Search, Users, CircleHelp, Trash2, ChevronRight } from "lucide-react";
 import { useLiveProps } from "./hooks/useLiveProps";
 import { hitRate } from "./lib/analytics";
+import { buildMatchupZoneRows, summarizeMatchupZones } from "./lib/matchupEngine";
 
 const NAV=["Home","Player Props","Player Profile","Matchups","Defense","My Slip"];
 const MARKETS=[{key:"points",label:"Points",short:"PTS"},{key:"rebounds",label:"Rebounds",short:"REB"},{key:"assists",label:"Assists",short:"AST"}];
@@ -140,25 +141,30 @@ export default function App(){
   </section>;
  }
  function MatchupZoneRead({playerChart,defenseChart,opponentCode,opponentName,leagueDefense}){
-  const keys=[["restricted_area","Restricted area"],["paint","Paint"],["midrange","Mid-range"],["corner_3","Corner threes"],["above_break_3","Above-the-break threes"]];
-  const normalize=value=>{const v=String(value||"").toLowerCase().replace(/[ -]+/g,"_");return ({restricted:"restricted_area",at_rim:"restricted_area",in_the_paint:"paint",mid_range:"midrange",corner_threes:"corner_3",above_the_break_3:"above_break_3"})[v]||v;};
-  const pMap=Object.fromEntries((playerChart?.zones||[]).map(z=>[normalize(z.zone),z]));
-  const dMap=Object.fromEntries((defenseChart?.zones||[]).map(z=>[normalize(z.zone),z]));
-  const rankFor=key=>(leagueDefense?.zones?.[key]||[]).find(x=>String(x.team||"").toUpperCase()===String(opponentCode||"").toUpperCase())?.rank;
-  const rows=keys.map(([key,name])=>{const p=pMap[key],d=dMap[key],rank=rankFor(key);return {key,name,p,d,rank,playerPct:Number.isFinite(Number(p?.pct))?Number(p.pct):null,oppPct:Number.isFinite(Number(d?.pct))?Number(d.pct):null,attempts:Number(p?.attempts)||0};}).filter(x=>x.p&&x.d&&x.playerPct!==null&&x.oppPct!==null&&x.attempts>=5);
-  const soft=rows.filter(x=>Number.isFinite(x.rank)&&x.rank<=10).sort((a,b)=>((b.playerPct-b.oppPct)-(a.playerPct-a.oppPct)));
-  const tough=rows.filter(x=>Number.isFinite(x.rank)&&x.rank>=26).sort((a,b)=>((a.playerPct-a.oppPct)-(b.playerPct-b.oppPct)));
-  const best=soft[0]||rows.slice().sort((a,b)=>((b.playerPct-b.oppPct)-(a.playerPct-a.oppPct)))[0];
-  const worst=tough[0]||rows.slice().sort((a,b)=>((a.playerPct-a.oppPct)-(b.playerPct-b.oppPct)))[0];
-  const fmt=v=>(v*100).toFixed(1)+"%";
-  const rankLabel=r=>!Number.isFinite(r)?"Rank unavailable":r<=10?"SOFT · "+r+"/30":r<=20?"MIDDLE · "+r+"/30":r<=25?"TOUGH · "+r+"/30":"TOUGHEST · "+r+"/30";
-  return <section className="pm-panel matchup-read"><div className="pm-panel-head"><div><span className="eyebrow">PLAYER ADVANTAGE REPORT</span><h3>{playerChart?.name||"Player"} vs. {opponentName||"opponent"}</h3></div><span className="pm-panel-meta">SHOT ZONE MATCHUP</span></div>
-   {best?<div className="matchup-signal-grid">
-    <div className="matchup-signal advantage"><small>BEST SCORING OPPORTUNITY</small><b>{best.name}</b><p>Player shoots {fmt(best.playerPct)} in this zone ({best.attempts} attempts). {opponentName||"Opponent"} allows {fmt(best.oppPct)} here. {rankLabel(best.rank)}.</p></div>
-    <div className="matchup-signal disadvantage"><small>AREA TO BE CAREFUL</small><b>{worst?.name||"No clear tough zone"}</b><p>{worst? "Player shoots "+fmt(worst.playerPct)+" here; opponent allows "+fmt(worst.oppPct)+". "+rankLabel(worst.rank)+".":"No clear difficult zone could be identified from the available sample."}</p></div>
-   </div>:<div className="pm-data-empty compact"><b>Advantage summary is waiting for verified zone data</b><p>SmartProp needs player and opponent shot percentages, plus the opponent's league rank, before it can call a zone an advantage. It will not guess when a sample or rank is missing.</p></div>}
-   <div className="matchup-zone-list">{rows.map(x=><div className="matchup-zone-row" key={x.key}><b>{x.name}</b><span>Player {fmt(x.playerPct)} · {x.attempts} FGA</span><span>Allowed {fmt(x.oppPct)}</span><em className={x.rank<=10?"advantage-text":x.rank>=26?"disadvantage-text":"mixed-text"}>{rankLabel(x.rank)}</em></div>)}</div>
-   <div className="court-data-note">Advantage summaries compare the player's actual field-goal percentage in each zone with the opponent's allowed percentage and league rank. This is a shot-profile matchup signal, not a guarantee or a substitute for minutes, usage, defender assignments, or the betting line.</div>
+  const rows=buildMatchupZoneRows({playerChart,defenseChart,leagueDefense,opponentCode});
+  const {best,danger,available}=summarizeMatchupZones(rows);
+  const fmt=v=>v===null||v===undefined?"—":(v*100).toFixed(1)+"%";
+  const num=v=>v===null||v===undefined?"—":Number(v).toFixed(2);
+  const rankText=r=>r===null?"RANK N/A":r<=10?"SOFT SPOT · #"+r+"/30":r>=26?"ELITE DEFENSE · #"+r+"/30":"RANK #"+r+"/30";
+  const ZoneCard=({zone,kind})=><div className={"matchup-signal "+(kind==="danger"?"disadvantage":"advantage")} style={{minHeight:0}}>
+   <small>{kind==="danger"?"DANGER ZONE":"BEST MATCHUP FIT"}</small>
+   <b>{zone.name}</b>
+   <p>{zone.defenseWhy}</p>
+   <p>{zone.playerWhy}</p>
+   <div className="court-data-note">Player: {fmt(zone.playerPct)} FG · {num(zone.playerPps)} pts/shot · {zone.attempts} FGA · {fmt(zone.share)} shot share</div>
+  </div>;
+  return <section className="pm-panel matchup-read">
+   <div className="pm-panel-head"><div><span className="eyebrow">MATCHUP INTELLIGENCE / WEAKNESS → PLAYER FIT</span><h3>{playerChart?.name||"Player"} vs. {opponentName||"opponent"}</h3></div><span className="pm-panel-meta">SHOT ZONE MATCHUP</span></div>
+   {best||danger?<div className="matchup-signal-grid">
+    {best?<ZoneCard zone={best} kind="best"/>:<div className="pm-data-empty compact"><b>No verified player advantage</b><p>No zone currently combines a top-10 opponent weakness with at least 10 player attempts and usable efficiency data.</p></div>}
+    {danger?<ZoneCard zone={danger} kind="danger"/>:<div className="pm-data-empty compact"><b>No major danger zone identified</b><p>No zone currently meets the top-5 defensive-rank threshold with a sufficient player sample. That does not mean every zone is favorable.</p></div>}
+   </div>:<div className="pm-data-empty compact"><b>Advantage summary is waiting for verified zone data</b><p>SmartProp needs player attempts and efficiency, opponent zone defense, and a league rank. Missing values remain unavailable instead of being treated as zero.</p></div>}
+   <div className="pm-panel-head" style={{marginTop:18}}><div><span className="eyebrow">ZONE-BY-ZONE EVIDENCE</span><h3>Why the matchup looks this way</h3></div><span className="pm-panel-meta">{available} ZONES WITH DATA</span></div>
+   <div className="matchup-zone-list">{rows.map(x=><div className="matchup-zone-row" key={x.key} style={{display:"grid",gridTemplateColumns:"minmax(100px,1fr) minmax(0,2fr)",gap:8,alignItems:"start",padding:"12px 0"}}>
+    <div><b>{x.name}</b><div className="court-data-note">{rankText(x.rank)} · {x.sample} SAMPLE</div></div>
+    <div><span>Player {fmt(x.playerPct)} FG · {num(x.playerPps)} pts/shot · {x.attempts} FGA</span><p style={{margin:"5px 0",color:"var(--muted,#9aa8b8)"}}>{x.defenseWhy}</p><p style={{margin:"5px 0",color:"var(--muted,#9aa8b8)"}}>{x.playerWhy}</p></div>
+   </div>)}</div>
+   <div className="court-data-note">Method: defensive rank is based on opponent FG% allowed by zone (rank 1 = softest, rank 30 = toughest). Player fit uses the player's own shot volume and points-per-shot versus expected efficiency. A top-10 weakness alone is not enough: the player must have a meaningful sample in that zone. Shot zones describe scoring fit, not rebounds or assists, and do not establish an individual defender assignment.</div>
   </section>;
  }
  function PlayerProfile(){
