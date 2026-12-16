@@ -74,10 +74,10 @@ def build_position_defense(season_players):
             ranked = sorted(
                 [row for row in rows if row["position"] == position and row.get(f"{stat}_allowed_l10") is not None],
                 key=lambda row: row[f"{stat}_allowed_l10"],
-                reverse=True,
             )
             for rank, row in enumerate(ranked, 1):
                 row[f"{stat}_allowed_rank_l10"] = rank
+                row[f"{stat}_allowed_rank_count_l10"] = len(ranked)
 
     rows.sort(key=lambda row: (row["team"], row["position"]))
     return {
@@ -85,6 +85,6 @@ def build_position_defense(season_players):
         "source": "ESPN public season player game logs + current roster positions",
         "position_granularity": "G/F/C",
         "count": len(rows),
-        "note": "Opponent stats allowed per game, grouped by broad ESPN roster position. This is not five-position PG/SG/SF/PF/C DvP. Samples reflect available player logs and can be incomplete.",
+        "note": "Rank 1 = least opponent production allowed (toughest); highest rank = most production allowed (weakest). Opponent stats are grouped by broad ESPN roster position, not five-position PG/SG/SF/PF/C DvP. Samples reflect available player logs and can be incomplete.",
         "teams": rows,
     }
