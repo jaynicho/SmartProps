@@ -17,7 +17,7 @@ export default function DailySlateBoard({onSelectPlayer,onAddLeg}){
     if(!metric||!player||String(outcome.side||"").toLowerCase()!=="over")return [];
     const matchupTeams=[event.home_team,event.away_team].map(norm);
     if(!matchupTeams.includes(norm(player.teamName))||!matchupTeams.includes(norm(player.nextGame?.opponentName)))return [];
-    return [{id:[player.playerId,market,outcome.line,outcome.odds].join("-"),playerId:player.playerId,playerName:player.name,team:player.teamName,opponent:player.nextGame.opponentName,metric,line:Number(outcome.line),odds:Number(outcome.odds),side:"over",sportsbook:oddsData.provider||"FanDuel",lastUpdate:outcome.last_update}];
+    return [{id:[player.playerId,market,outcome.line,outcome.odds].join("-"),playerId:player.playerId,playerName:player.name,team:player.teamName,opponent:player.nextGame.opponentName,metric,line:Number(outcome.line),odds:Number(outcome.odds),side:"over",sportsbook:event.bookmaker||"FanDuel",lastUpdate:outcome.last_update}];
   }));
 },[data,oddsData]);
  const slate=useMemo(()=>buildDailySlate(data?{...data,props:joinedProps}:null,{maxSoftRank:rank,minGames:5,minHitRateL10:60,minOdds:-200}),[data,joinedProps,rank]);
