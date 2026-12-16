@@ -1,5 +1,5 @@
-import { hitRate } from "./analytics";
-import { buildMatchupZoneRows, summarizeMatchupZones } from "./matchupEngine";
+import { hitRate } from "./analytics.js";
+import { buildMatchupZoneRows, summarizeMatchupZones } from "./matchupEngine.js";
 
 const MARKET_KEYS = {
   player_points: "points",
