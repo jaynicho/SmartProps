@@ -1,0 +1,70 @@
+name: Refresh NBA Stats shadow shot charts
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_players:
+        description: "Number of active slate players to test (5–10)"
+        required: true
+        default: "8"
+        type: choice
+        options: ["5", "6", "7", "8", "9", "10"]
+      refresh_after_days:
+        description: "Skip player charts refreshed within this many days"
+        required: true
+        default: "7"
+        type: string
+      force:
+        description: "Refresh even when cached charts are fresh"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-stats-shadow-shots
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free NBA Stats client
+        run: python -m pip install nba_api
+      - name: Validate collector syntax and schema tests
+        run: |
+          python -m py_compile scripts/refresh_nba_shots.py
+          python -m unittest tests.test_refresh_nba_shots -v
+      - name: Preview selected active slate players
+        run: |
+          python scripts/refresh_nba_shots.py \
+            --max-players "${{ inputs.max_players }}" \
+            --refresh-after-days "${{ inputs.refresh_after_days }}" \
+            --dry-run
+      - name: Fetch NBA Stats player shots into isolated shadow cache
+        run: |
+          python scripts/refresh_nba_shots.py \
+            --max-players "${{ inputs.max_players }}" \
+            --refresh-after-days "${{ inputs.refresh_after_days }}" \
+            ${{ inputs.force && '--force' || '' }}
+      - name: Commit shadow cache only
+        run: |
+          git add data/nba_shots_v2/
+          if git diff --cached --quiet; then
+            echo "No shadow-cache changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git commit -m "Refresh NBA Stats shadow shot charts"
+          git pull --rebase -X theirs origin main
+          git push
