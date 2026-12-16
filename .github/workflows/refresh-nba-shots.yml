@@ -43,7 +43,7 @@ jobs:
       - name: Validate collector syntax and schema tests
         run: |
           python -m py_compile scripts/refresh_nba_shots.py
-          python -m unittest tests.test_refresh_nba_shots -v
+          python -m unittest discover -s tests -p "test_refresh_nba_shots.py" -v
       - name: Preview selected active slate players
         run: |
           python scripts/refresh_nba_shots.py \
