@@ -41,8 +41,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
-      MAX_PLAYERS: ${{ inputs.max_players || '8' }}
-      REFRESH_AFTER_DAYS: ${{ inputs.refresh_after_days || '7' }}
+      MAX_PLAYERS: ${{ github.event.inputs.max_players || '8' }}
+      REFRESH_AFTER_DAYS: ${{ github.event.inputs.refresh_after_days || '7' }}
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -69,7 +69,7 @@ jobs:
           python scripts/refresh_nba_shots.py \
             --max-players "$MAX_PLAYERS" \
             --refresh-after-days "$REFRESH_AFTER_DAYS" \
-            ${{ inputs.force && '--force' || '' }}
+            ${{ github.event.inputs.force == 'true' && '--force' || '' }}
       - name: Audit refreshed shadow cache
         run: |
           python scripts/validate_shot_cache.py \
