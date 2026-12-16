@@ -81,8 +81,9 @@ export default function App(){
     if(courtView==="defense"){
       const rank=rankFor(key);
       if(rank===null)return{fill:"#14263a",label:"RANK PENDING",rank:null};
-      if(rank<=10)return{fill:"#c83d48",label:"TOUGHEST",rank};
-      if(rank<=20)return{fill:"#d5bd32",label:"MIDDLE",rank};
+      if(rank<=5)return{fill:"#c83d48",label:"TOUGHEST",rank};
+      if(rank<=10)return{fill:"#e98532",label:"TOUGH",rank};
+       if(rank<=20)return{fill:"#d5bd32",label:"MIDDLE",rank};
       if(rank<=25)return{fill:"#e98532",label:"SOFT",rank};
       return{fill:"#15965b",label:"WEAKEST",rank};
     }
