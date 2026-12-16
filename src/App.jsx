@@ -191,7 +191,7 @@ export default function App(){
   <div className="pm-profile-tabs"><span className="active">OVERVIEW</span><span>SHOT PROFILE</span><span>MATCHUP</span><span>GAME LOG</span></div>
   <section className="pm-panel" style={{marginTop:14}}>
    <div className="pm-panel-head"><div><span className="eyebrow">PROPSEASON-STYLE PLAYER RESEARCH</span><h3>{player.player} · {selectedProfileMarket.label}</h3></div><span className="pm-panel-meta">ESPN GAME LOG + FANDUEL</span></div>
-   <div className="pm-market-controls"><label htmlFor="profile-market-select">Research market</label><select id="profile-market-select" className="select" value={profileMarket} onChange={e=>setProfileMarket(e.target.value)}>{profileMarkets.map(m=><option key={m.key} value={m.key}>{m.label}</option>)}</select></div>
+   <div className="pm-market-controls"><label htmlFor="research-market-select">Research market</label><select id="research-market-select" className="select" value={profileMarket} onChange={e=>setProfileMarket(e.target.value)}>{profileMarkets.map(m=><option key={m.key} value={m.key}>{m.label}</option>)}</select></div>
    <div className="pm-research-grid">
     <div className="pm-research-stat"><small>MATCHUP GRADE</small><b className="pm-grade-neutral">{matchupGrade}</b><span>Positional DvP grade not connected</span></div>
     <div className="pm-research-stat"><small>RECENT-FORM PROJECTION</small><b>{projection===null?"—":formatMarketValue(projection)}</b><span>Mean of last {projectionRows.length} recorded games</span></div>
