@@ -3,23 +3,23 @@ name: Refresh DunkAPI shot charts
 on:
   workflow_dispatch:
     inputs:
-      players:
-        description: "Comma-separated player names (each new player chart costs 11 credits)"
-        required: false
-        default: "Donovan Mitchell"
-        type: string
-      teams:
-        description: "DunkAPI abbreviations for opponent defence charts (10 credits each; Spurs = SAS)"
-        required: false
-        default: "SAS"
-        type: string
       max_credits:
-        description: "Maximum credits this run (1–100; default 100)"
+        description: "Hard maximum credits this run (1–100)"
         required: true
         default: "100"
         type: string
+      team_budget:
+        description: "First-pass budget for opponent defence charts (0–100)"
+        required: true
+        default: "40"
+        type: string
+      refresh_after_days:
+        description: "Refresh existing charts only when older than this many days"
+        required: true
+        default: "7"
+        type: string
       force:
-        description: "Refresh charts even when the same season is already cached"
+        description: "Refresh cached charts regardless of age (uses more credits)"
         required: false
         default: false
         type: boolean
@@ -43,15 +43,16 @@ jobs:
           python-version: "3.12"
       - name: Install request client
         run: python -m pip install requests
-      - name: Fetch selected shot charts
+      - name: Select and refresh current-slate charts
         env:
           DUNKAPI_API_KEY: ${{ secrets.DUNKAPI_API_KEY }}
         run: |
-          args=(--max-credits "${{ inputs.max_credits }}" --season 2027)
-          if [ -n "${{ inputs.players }}" ]; then args+=(--players "${{ inputs.players }}"); fi
-          if [ -n "${{ inputs.teams }}" ]; then args+=(--teams "${{ inputs.teams }}"); fi
-          if [ "${{ inputs.force }}" = "true" ]; then args+=(--force); fi
-          python scripts/refresh_shotcharts.py "${args[@]}"
+          python scripts/refresh_slate_shotcharts.py \
+            --max-credits "${{ inputs.max_credits }}" \
+            --team-budget "${{ inputs.team_budget }}" \
+            --refresh-after-days "${{ inputs.refresh_after_days }}" \
+            --season 2027 \
+            ${{ inputs.force && '--force' || '' }}
       - name: Commit shot-chart cache
         run: |
           git add data/shotcharts.json
@@ -61,6 +62,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git commit -m "Refresh selected DunkAPI shot charts"
+          git commit -m "Refresh current-slate DunkAPI shot charts"
           git pull --rebase -X theirs origin main
           git push
