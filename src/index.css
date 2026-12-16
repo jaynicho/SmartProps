@@ -905,3 +905,22 @@
  .pm-unified-game-meta .pm-chart-dvp{font-size:7.5px!important}
  .pm-unified-chart-legend span{font-size:8px}
 }
+
+
+/* Performance chart: taller vertical layout, always contained within viewport */
+.pm-unified-chart-scroll{width:100%;max-width:100%;overflow-x:hidden!important;overflow-y:visible!important;padding-bottom:4px}
+.pm-unified-chart-svg{display:block;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;aspect-ratio:360 / 210}
+.pm-unified-game-meta{width:calc(100% - 22px)!important;min-width:0!important;max-width:calc(100% - 22px)!important;grid-template-columns:repeat(10,minmax(0,1fr));margin-left:22px!important;gap:0!important}
+.pm-unified-game-meta>div{min-width:0!important}
+.pm-unified-game-meta img,.pm-unified-logo-fallback{width:20px!important;height:20px!important}
+.pm-unified-game-meta small{font-size:8px!important;line-height:1.25;white-space:nowrap}
+.pm-unified-game-meta .pm-chart-dvp{font-size:7px!important}
+.pm-unified-chart-legend{font-size:9px}
+@media(max-width:650px){
+ .pm-unified-chart-scroll{overflow-x:hidden!important}
+ .pm-unified-chart-svg{width:100%!important;min-width:0!important;height:auto!important}
+ .pm-unified-game-meta{width:calc(100% - 22px)!important;min-width:0!important}
+ .pm-unified-game-meta img,.pm-unified-logo-fallback{width:18px!important;height:18px!important}
+ .pm-unified-game-meta small{font-size:7px!important}
+ .pm-unified-game-meta .pm-chart-dvp{font-size:6.5px!important}
+}
