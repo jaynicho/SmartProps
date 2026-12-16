@@ -192,3 +192,33 @@
 .pm-research-explanation>b{font-size:10px;letter-spacing:.1em;color:#69d7b1}
 .pm-research-explanation p{margin:8px 0 0;color:#d5dfeb;font-size:13px;line-height:1.6}
 @media(max-width:650px){.pm-research-grid{grid-template-columns:1fr}.pm-research-hit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Rebuilt PropsMadness-inspired zone court */
+.pm-court-module{display:grid;gap:13px;min-width:0;padding:16px;border:1px solid #27384b;border-radius:9px;background:linear-gradient(155deg,#111d2b,#09131f 78%);box-shadow:0 12px 28px #0004}
+.pm-court-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pm-court-head h3{margin:5px 0 4px;color:#f1f5f9;font-size:15px;font-weight:800;letter-spacing:-.025em}
+.pm-court-head p{margin:0;color:#8497aa;font-size:10px;line-height:1.5}
+.pm-court-toggle{display:flex;flex:0 0 auto;gap:4px;padding:4px;border:1px solid #2c3d50;border-radius:7px;background:#08121d}
+.pm-court-toggle button{padding:8px 10px;border:0;border-radius:5px;background:transparent;color:#91a1b3;font:800 8px "DM Mono",monospace;letter-spacing:.06em;cursor:pointer}
+.pm-court-toggle button.active{background:#1b3b32;color:#7ce4bd;box-shadow:inset 0 0 0 1px #326c57}
+.pm-court-toggle button:disabled{opacity:.35;cursor:not-allowed}
+.pm-court-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.pm-court-summary>div{display:grid;gap:5px;padding:10px;border:1px solid #26384b;border-radius:6px;background:#0b1723}
+.pm-court-summary small{color:#8295aa;font:800 7px "DM Mono",monospace;letter-spacing:.08em}
+.pm-court-summary b{color:#f0f5fa;font:800 16px "DM Mono",monospace}
+.pm-court-stage{display:flex;justify-content:center;padding:12px 8px;border:1px solid #26384b;border-radius:8px;background:radial-gradient(ellipse at 50% 45%,#1a2b3b 0%,#0a1420 72%)}
+.pm-pro-court{display:block;width:100%;max-width:540px;height:auto;border-radius:4px;filter:drop-shadow(0 8px 12px #0005)}
+.pm-court-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;color:#a9b8c7;font:800 8px "DM Mono",monospace}
+.pm-court-legend span{display:inline-flex;align-items:center;gap:6px}
+.pm-court-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.pm-court-zone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.pm-court-zone-card{display:grid;gap:6px;min-width:0;padding:10px;border:1px solid #2a3b4f;border-top:3px solid var(--zone-color,#34465a);border-radius:6px;background:#0c1824}
+.pm-court-zone-card>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pm-court-zone-card b{color:#c9d5e1;font:800 8px "DM Mono",monospace;text-transform:uppercase}
+.pm-court-zone-card strong{color:#f5f7fa;font:900 16px "DM Mono",monospace}
+.pm-court-zone-card>span{color:var(--zone-color,#9aabbd);font:800 8px "DM Mono",monospace}
+.pm-court-zone-card>small{color:#7e91a6;font-size:8px}
+.pm-court-zone-card.missing{border-top-color:#26384b}
+.pm-court-footnote{padding:10px 11px;border-left:2px solid #4d9b7b;background:#0a1722;color:#8296aa;font-size:9px;line-height:1.55}
+@media(max-width:650px){.pm-court-module{padding:11px}.pm-court-head{flex-direction:column}.pm-court-toggle{width:100%}.pm-court-toggle button{flex:1}.pm-court-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-court-zone-grid{grid-template-columns:1fr}.pm-court-stage{padding:5px 2px}}
