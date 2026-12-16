@@ -229,22 +229,32 @@ def fetch_nba_payload(player_id: int, season: str, timeout: int = 35) -> dict[st
     return {"headers": list(result[0].keys()), "rows": result}
 
 
-def refresh_one(player: dict[str, str], season_year: int, max_retries: int = 3) -> dict[str, Any]:
+def refresh_one(player: dict[str, str], season_year: int, max_retries: int = 3,\n                refresh_after_days: int = 7, force: bool = False) -> dict[str, Any]:
     player_id = int(player["player_id"])
     season = f"{season_year}-{str(season_year + 1)[-2:]}"
     raw_file = RAW_DIR / f"p{player_id}_{season.replace('-', '_')}_regular_fga.json"
     chart_file = OUT_DIR / "players" / f"{player_id}.json"
     last_error = None
+    if chart_file.exists() and not force:
+        try:
+            cached = json.loads(chart_file.read_text(encoding="utf-8"))
+            stamp = datetime.fromisoformat(str(cached.get("chart_updated_at", "")).replace("Z", "+00:00"))
+            age_seconds = (datetime.now(timezone.utc) - stamp).total_seconds()
+            if cached.get("season") == season_year and age_seconds < refresh_after_days * 86400:
+                return {"name": player["name"], "status": "fresh_cache",
+                        "attempts": 0, "shots": cached.get("field_goal_attempts", 0)}
+        except (ValueError, TypeError, json.JSONDecodeError):
+            pass
     for attempt in range(1, max_retries + 1):
         try:
             payload = fetch_nba_payload(player_id, season)
             payload = validate_shot_payload(payload)
             stamp = datetime.now(timezone.utc).isoformat()
-            atomic_write_json(raw_file, payload)
             chart = build_smartprop_player_chart(
                 player["name"], str(player_id), player.get("team", ""),
                 season_year, payload, stamp,
             )
+            atomic_write_json(raw_file, payload)
             atomic_write_json(chart_file, chart)
             return {"name": player["name"], "status": "updated",
                     "attempts": attempt, "shots": chart["field_goal_attempts"]}
@@ -261,7 +271,7 @@ def refresh_one(player: dict[str, str], season_year: int, max_retries: int = 3) 
 
 
 def run(max_players: int = 8, season_year: int | None = None,
-        player_names: list[str] | None = None, dry_run: bool = False) -> dict[str, Any]:
+        player_names: list[str] | None = None, dry_run: bool = False,\n        refresh_after_days: int = 7, force: bool = False) -> dict[str, Any]:
     season_year = season_year or (datetime.now(timezone.utc).year if datetime.now(timezone.utc).month >= 7
                                   else datetime.now(timezone.utc).year - 1)
     if player_names:
@@ -294,7 +304,7 @@ def run(max_players: int = 8, season_year: int | None = None,
     for index, player in enumerate(selected):
         if index:
             time.sleep(random.uniform(1.2, 2.4))
-        result = refresh_one(player, season_year)
+        result = refresh_one(player, season_year, refresh_after_days=refresh_after_days, force=force)
         results.append(result)
         if result["status"] == "updated":
             chart_file = OUT_DIR / "players" / f"{player['player_id']}.json"
@@ -324,13 +334,11 @@ def main() -> None:
                         help="Season start year; defaults to the current NBA season.")
     parser.add_argument("--player-names", default="",
                         help="Optional comma-separated exact NBA player names for a controlled test.")
-    parser.add_argument("--dry-run", action="store_true", help="Select players without making NBA Stats requests.")
-    args = parser.parse_args()
+    parser.add_argument("--dry-run", action="store_true", help="Select players without making NBA Stats requests.")\n    parser.add_argument("--refresh-after-days", type=int, default=7)\n    parser.add_argument("--force", action="store_true", help="Refresh even when a player chart is still fresh.")\n    args = parser.parse_args()
     if not 1 <= args.max_players <= 10:
         raise SystemExit("--max-players must be between 1 and 10.")
     names = [x.strip() for x in args.player_names.split(",") if x.strip()] or None
-    run(args.max_players, args.season_year, names, args.dry_run)
-
+    if not 1 <= args.refresh_after_days <= 30:\n        raise SystemExit("--refresh-after-days must be between 1 and 30.")\n    run(args.max_players, args.season_year, names, args.dry_run,\n        args.refresh_after_days, args.force)\n
 
 if __name__ == "__main__":
     try:
