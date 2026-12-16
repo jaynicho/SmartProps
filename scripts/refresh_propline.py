@@ -61,20 +61,12 @@ def fetch_board():
 
 def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    now = datetime.now(timezone.utc).isoformat()
     if not API_KEY:
-        payload = {
-            "ok": False,
-            "source": "PropLine",
-            "provider": "PropLine",
-            "updated_at": now,
-            "error": "PROPLINE_API_KEY GitHub Actions secret is not configured.",
-            "events": [],
-        }
-        OUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-        print(payload["error"])
-        return
+        raise SystemExit(
+            "Missing PROPLINE_API_KEY; refusing to overwrite the last known-good FanDuel props snapshot."
+        )
 
+    now = datetime.now(timezone.utc).isoformat()
     response, quota = fetch_board()
     events = response if isinstance(response, list) else response.get("data", response.get("events", []))
     if isinstance(events, dict):
