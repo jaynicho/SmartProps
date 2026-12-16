@@ -97,8 +97,7 @@ export default function App(){
       if(rank<=5)return{fill:"#c83d48",label:"TOUGHEST",rank};
       if(rank<=10)return{fill:"#e98532",label:"TOUGH",rank};
        if(rank<=20)return{fill:"#d5bd32",label:"MIDDLE",rank};
-      if(rank<=25)return{fill:"#e98532",label:"SOFT",rank};
-      return{fill:"#15965b",label:"WEAKEST",rank};
+      return{fill:"#15965b",label:"SOFT",rank};
     }
     const expected=Number(z.expected_points_per_shot),actual=Number(z.points_per_shot);
     if(Number.isFinite(expected)&&Number.isFinite(actual)){
@@ -152,7 +151,7 @@ export default function App(){
      {badge("above_break_3",250,110)}{badge("corner_3",61,284)}{badge("corner_3",439,284)}{badge("midrange",250,225)}{badge("paint",250,344)}{badge("restricted_area",250,405)}
     </svg>
    </div>
-   <div className="pm-court-legend">{courtView==="defense"?<><span><i style={{background:"#c83d48"}}/>Toughest · 1–10</span><span><i style={{background:"#d5bd32"}}/>Middle · 11–20</span><span><i style={{background:"#e98532"}}/>Soft · 21–25</span><span><i style={{background:"#15965b"}}/>Weakest · 26–30</span></>:<><span><i style={{background:"#15965b"}}/>Above expected</span><span><i style={{background:"#d5bd32"}}/>Near expected</span><span><i style={{background:"#c83d48"}}/>Below expected</span></>}</div>
+   <div className="pm-court-legend">{courtView==="defense"?<><span><i style={{background:"#c83d48"}}/>Toughest · 1–5</span><span><i style={{background:"#e98532"}}/>Tough · 6–10</span><span><i style={{background:"#d5bd32"}}/>Middle · 11–20</span><span><i style={{background:"#15965b"}}/>Soft · 21–30</span></>:<><span><i style={{background:"#15965b"}}/>Above expected</span><span><i style={{background:"#d5bd32"}}/>Near expected</span><span><i style={{background:"#c83d48"}}/>Below expected</span></>}</div>
    <div className="pm-court-zone-grid">{zoneDefs.map(card)}</div>
    <div className="pm-court-footnote">{courtView==="defense"?"Opponent colors use league-wide opponent FG% allowed by zone. Rank 1 means the toughest defense; rank 30 means the weakest defense. Unranked zones stay visibly marked as pending rather than being assigned a made-up rank.":"Player colors compare points per shot with the source's expected points per shot. Green is above expectation; red is below expectation. The source combines left and right corner-three data, so both corner labels repeat the same combined figure."} </div>
   </section>;
