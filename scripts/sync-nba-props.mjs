@@ -128,6 +128,7 @@ export function normalizeSnapshot(source, now = Date.now()) {
       playerId,
       name: raw.player,
       team,
+      teamName: roster?.team || null,
       position,
       nextGame: nextGame ? { ...nextGame, opponentName } : null,
       matchup: opponentDvP ? { opponent: opponentName, positionGroup: position, dvp: opponentDvP } : null,
@@ -148,8 +149,8 @@ export function normalizeSnapshot(source, now = Date.now()) {
       playerCount: players.length,
       gameLogCount: players.reduce((sum, p) => sum + p.games.length, 0),
       positionGranularity: "G/F/C only; PG/SG/SF/PF/C splits are not supplied by this source",
-      propLinesStatus: "unavailable",
-      propLinesNote: "No verified sportsbook prop-line feed is connected. No lines, odds, hit rates, or slip qualifiers are fabricated.",
+      propLinesStatus: "separate_verified_fanduel_feed",
+      propLinesNote: "Verified FanDuel outcomes are joined from public/data/odds.json in the Daily Slate UI; this normalized ESPN file does not duplicate sportsbook lines.",
       dvpRanking: "#1 toughest (least allowed); #30 softest (most allowed)",
       slipRules: { oversOnly: true, noDuplicatePlayers: true, excludedMarkets: ["3pm"], minimumAmericanOdds: -200 }
     },
