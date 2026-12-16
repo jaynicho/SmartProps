@@ -1,7 +1,7 @@
 name: Deploy SmartProp (Vite)
 
 on:
-  # Publish application changes and fresh data snapshots automatically.
+  # Publish application changes and every browser-consumed data snapshot.
   push:
     branches: [main]
     paths:
@@ -10,10 +10,13 @@ on:
       - "package.json"
       - "package-lock.json"
       - "vite.config.*"
+      - "scripts/copy-data.mjs"
       - ".github/workflows/deploy-pages.yml"
       - "data/nba.json"
       - "data/odds.json"
       - "data/shotcharts.json"
+      - "data/zone_defense.json"
+      - "data/player_zone_profiles.json"
   workflow_dispatch:
 
 permissions:
