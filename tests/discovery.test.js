@@ -61,7 +61,7 @@ test("does not call a strong recent player a best matchup when defense is not so
 
 
 test("best bets returns only qualified unique players and never fills empty slots", () => {
-  const make = (player, market, score, rank=3) => ({
+  const make = (player, market, score, rank=28) => ({
     key: player + market, player, market, assessment:{qualified:true,exploitConfirmed:true,score,grade:"A"},
     defense:{rank,rankCount:30,allowed:25,sample:20}, priceGap:5, line:20.5, odds:110,
     matchup:"Team A @ Team B", team:"Team A", opponent:"Team B", historicalRate:70, impliedProbability:47.6
@@ -69,7 +69,7 @@ test("best bets returns only qualified unique players and never fills empty slot
   const board = [
     make("Alpha","points",90), make("Alpha","points",85),
     make("Beta","points",80), make("Gamma","rebounds",75),
-    make("Delta","assists",70), make("Epsilon","assists",68,28)
+    make("Delta","assists",70), make("Epsilon","assists",68,23)
   ];
   const result = buildBestBets(board,5);
   assert.equal(result.points.length,2);
