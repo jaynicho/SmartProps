@@ -21,7 +21,7 @@ test("normalizes real logs, uses #30 as soft, and does not fabricate sportsbook 
   const out=normalizeSnapshot(fixture(),Date.parse("2026-12-16T13:00:00Z"));
   assert.equal(out.players.length,2);
   assert.equal(out.players[0].props.length,0);
-  assert.equal(out.meta.propLinesStatus,"unavailable");
+  assert.equal(out.meta.propLinesStatus,"separate_verified_fanduel_feed");
   assert.equal(out.dvp.G["Team 1"].metrics.points.rank,30);
   assert.equal(out.dvp.G["Team 1"].metrics.points.tier,"SOFT");
   assert.equal(out.players.find(p=>p.playerId==="1").nextGame.opponent,"T1");
