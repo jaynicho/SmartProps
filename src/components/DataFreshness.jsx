@@ -42,11 +42,11 @@ export default function DataFreshness({ nba, odds, playerZoneProfiles, zoneDefen
     }
   ];
   const issues = rows.filter(row => row.status !== "fresh" || row.coverageLimited);
-  return <section className="sp-freshness" aria-label="Data freshness">
-    <div className="sp-freshness-head">
-      <div><span className="sp-eyebrow">SOURCE MONITOR</span><b>Data freshness</b></div>
+  return <details className="sp-freshness" aria-label="Data freshness">
+    <summary className="sp-freshness-head">
+      <div><span className="sp-eyebrow">SOURCE MONITOR</span><b>Data freshness · {rows.length} feeds</b></div>
       <span className={"sp-freshness-summary " + (issues.length ? "has-issues" : "all-fresh")}>{issues.length ? issues.length + " SOURCE" + (issues.length === 1 ? "" : "S") + " NEED ATTENTION" : "ALL SOURCES FRESH"}</span>
-    </div>
+    </summary>
     <div className="sp-freshness-grid">
       {rows.map(row => <div className={"sp-freshness-item " + row.status} key={row.key}>
         <div className="sp-freshness-label"><i/><b>{row.label}</b></div>
@@ -58,5 +58,5 @@ export default function DataFreshness({ nba, odds, playerZoneProfiles, zoneDefen
       </div>)}
     </div>
     {issues.length > 0 && <p className="sp-freshness-note">Use caution with shortlist grades when a required source is stale or unavailable. Missing data is not filled in or estimated.</p>}
-  </section>;
+  </details>;
 }
