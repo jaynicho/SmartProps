@@ -141,6 +141,61 @@ export default function App(){
    <div className="pm-court-footnote">{courtView==="defense"?"Opponent colors use league-wide opponent FG% allowed by zone. Rank 1 means the softest defense; rank 30 means the toughest. Unranked zones stay visibly marked as pending rather than being assigned a made-up rank.":"Player colors compare points per shot with the source's expected points per shot. Green is above expectation; red is below expectation. The source combines left and right corner-three data, so both corner labels repeat the same combined figure."} </div>
   </section>;
  }
+
+ function ESPNMatchupCourt({profile, defense, opponentCode, opponentName}){
+  const zones=[
+   ["Restricted Area","Restricted area","restricted_area"],
+   ["In The Paint (Non-RA)","Paint","paint"],
+   ["Mid-Range","Mid-range","midrange"],
+   ["Left Corner 3","Left corner 3","corner_left"],
+   ["Right Corner 3","Right corner 3","corner_right"],
+   ["Above the Break 3","Above the break","above_break_3"]
+  ];
+  const team=defense?.teams?.[opponentCode]||null;
+  const rows=zones.map(([source,label,key])=>{
+   const p=profile?.zones?.[source]||null, d=team?.[source]||null;
+   const qualified=d?.sample_status==="qualified"&&Number.isFinite(Number(d?.defensive_rank));
+   const rank=qualified?Number(d.defensive_rank):null;
+   const diff=qualified&&Number.isFinite(Number(d.diff_vs_league_pct))?Number(d.diff_vs_league_pct):null;
+   const playerFga=Number(p?.fga)||0;
+   const playerFg=Number.isFinite(Number(p?.fg_pct))?Number(p.fg_pct):null;
+   const soft=rank!==null&&rank>=21;
+   const tough=rank!==null&&rank<=10;
+   const fill=!qualified?"#263445":soft?"#168653":tough?"#b83d49":"#b89b35";
+   const status=!qualified?"SAMPLE PENDING":soft?"SOFT SPOT":tough?"TOUGH DEFENSE":"MIDDLE";
+   return {source,label,key,p,d,rank,diff,playerFga,playerFg,fill,status};
+  });
+  const qualified=rows.filter(x=>x.rank!==null);
+  const soft=qualified.filter(x=>x.rank>=21).sort((a,b)=>(b.diff??-999)-(a.diff??-999));
+  const strong=rows.filter(x=>x.playerFga>=5&&x.playerFg!==null).sort((a,b)=>(b.playerFg-a.playerFg));
+  const best=soft.find(x=>x.playerFga>=5)||soft[0]||null;
+  const fmt=v=>v===null||v===undefined?"—":Number(v).toFixed(1)+"%";
+  const badge=(row,x,y)=> <g key={row.key} transform={"translate("+x+" "+y+")"}><rect x="-36" y="-15" width="72" height="30" rx="5" fill="#07111c" fillOpacity=".94" stroke="#fff" strokeOpacity=".65"/><text x="0" y="-1" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="900">{row.rank===null?"—":"#"+row.rank}</text><text x="0" y="10" textAnchor="middle" fill="#fff" fontSize="7" fontWeight="800">{row.status}</text></g>;
+  const byKey=Object.fromEntries(rows.map(x=>[x.key,x]));
+  const fill=k=>byKey[k]?.fill||"#263445";
+  return <section className="pm-court-module">
+   <div className="pm-court-head"><div><span className="eyebrow">ESPN SHOT DATA · LIVE MATCHUP</span><h3>{profile?.name||"Player"} vs. {opponentName||"opponent"}</h3><p>Opponent weakness first, then the player's real shot volume and conversion in each zone.</p></div><span className="pm-panel-meta">{defense?.date_range?.start||"—"} to {defense?.date_range?.end||"—"}</span></div>
+   <div className="pm-court-summary"><div><small>PLAYER FGA</small><b>{profile?.fga?.toLocaleString?.()||"—"}</b></div><div><small>PLAYER FG%</small><b>{profile?.fga?fmt(rows.reduce((n,x)=>n+(x.playerFga*x.playerFg/100||0),0)/profile.fga*100):"—"}</b></div><div><small>OPPONENT</small><b>{opponentCode||"—"}</b></div><div><small>SHOT SAMPLE</small><b>{profile?.game_count||0} games</b></div></div>
+   <div className="pm-court-stage"><svg className="pm-pro-court" viewBox="0 0 500 460" role="img" aria-label={"Opponent defensive zones against "+(profile?.name||"player")}>
+    <defs><clipPath id="espn-matchup-court-clip"><rect x="42" y="18" width="416" height="420" rx="2"/></clipPath></defs>
+    <g clipPath="url(#espn-matchup-court-clip)"><rect x="42" y="18" width="416" height="420" fill="#101b28"/>
+     <path d="M42 18H458V250H420V438H80V250H42Z" fill={fill("above_break_3")}/>
+     <path d="M42 250H80V438H42Z" fill={fill("corner_left")}/><path d="M420 250H458V438H420Z" fill={fill("corner_right")}/>
+     <path d="M80 250 Q250 18 420 250 L420 438H80Z" fill={fill("midrange")}/>
+     <rect x="170" y="270" width="160" height="168" fill={fill("paint")}/>
+     <path d="M208 390 A42 42 0 0 1 292 390 L292 438H208Z" fill={fill("restricted_area")}/>
+    </g>
+    <g fill="none" stroke="#f0f3f6" strokeWidth="2.5"><rect x="42" y="18" width="416" height="420"/><path d="M80 438V250 Q250 18 420 250V438"/><rect x="170" y="270" width="160" height="168"/><path d="M170 270H330"/><circle cx="250" cy="270" r="58"/><path d="M208 390A42 42 0 0 1 292 390"/><path d="M225 414H275" strokeWidth="5"/></g>
+    <g fontFamily="Arial,sans-serif" fontWeight="900" textAnchor="middle" fill="#fff" fontSize="10"><text x="250" y="82">ABOVE THE BREAK</text><text x="250" y="245">MID-RANGE</text><text x="250" y="330">PAINT</text><text x="250" y="380">RESTRICTED AREA</text><text x="60" y="340" transform="rotate(-90 60 340)">LEFT CORNER</text><text x="440" y="340" transform="rotate(90 440 340)">RIGHT CORNER</text></g>
+    {badge(byKey.above_break_3,250,110)}{badge(byKey.corner_left,61,284)}{badge(byKey.corner_right,439,284)}{badge(byKey.midrange,250,225)}{badge(byKey.paint,250,344)}{badge(byKey.restricted_area,250,405)}
+   </svg></div>
+   <div className="pm-court-legend"><span><i style={{background:"#168653"}}/>Soft · rank 21–30</span><span><i style={{background:"#b89b35"}}/>Middle · 11–20</span><span><i style={{background:"#b83d49"}}/>Tough · 1–10</span><span><i style={{background:"#263445"}}/>Insufficient sample</span></div>
+   <div className="matchup-signal-grid"><div className="matchup-signal advantage"><small>BEST OPPONENT SOFT SPOT</small><b>{best?.label||"Not established"}</b><p>{best?opponentName+" allows "+fmt(best.d.fg_pct_allowed)+" on "+best.d.fga_allowed+" attempts ("+best.rank+"/30; "+(best.diff>0?"+":"")+best.diff+" pts vs league). "+(best.playerFga>=5?"This player has "+best.playerFga+" attempts and shoots "+fmt(best.playerFg)+" here.":"Player sample is still limited here."):"No zone has enough opponent attempts to be ranked."}</p></div><div className="matchup-signal disadvantage"><small>PLAYER'S MOST USED / EFFICIENT ZONE</small><b>{strong[0]?.label||"Not enough player attempts"}</b><p>{strong[0]?"Player: "+strong[0].playerFga+" FGA · "+fmt(strong[0].playerFg)+" FG · "+fmt(strong[0].p?.shot_share_pct)+" shot share.":"No player zone has at least five tracked attempts in this sample."}</p></div></div>
+   <div className="pm-court-zone-grid">{rows.map(x=><div className="pm-court-zone-card" key={x.key} style={{"--zone-color":x.fill}}><div><b>{x.label}</b><strong>{x.rank===null?"—":"#"+x.rank+"/30"}</strong></div><span className="pm-court-zone-status">{x.status}{x.diff!==null?" · "+(x.diff>0?"+":"")+x.diff+" pts vs league":""}</span><small>Player {x.playerFga} FGA · {fmt(x.playerFg)} FG · Opp {x.d?.fga_allowed??0} FGA · {fmt(x.d?.fg_pct_allowed)}</small></div>)}</div>
+   <div className="pm-court-footnote">Source: ESPN game-level shot locations. Defensive rank 30 = softest and rank 1 = toughest. A defensive rank is shown only after at least 30 opponent attempts in that zone. Player profile currently covers {profile?.game_count||0} games and {profile?.fga||0} shots; this is a directional shot-profile matchup, not a points-prop projection.</div>
+  </section>;
+ }
+
  function MatchupZoneRead({playerChart,defenseChart,opponentCode,opponentName,leagueDefense}){
   const keys=[["restricted_area","Restricted area"],["paint","Paint"],["midrange","Mid-range"],["corner_3","Corner threes"],["above_break_3","Above-the-break threes"]];
   const normalize=value=>{const v=String(value||"").toLowerCase().replace(/[ -]+/g,"_");return ({restricted:"restricted_area",at_rim:"restricted_area",in_the_paint:"paint",mid_range:"midrange",corner_threes:"corner_3",above_the_break_3:"above_break_3"})[v]||v;};
@@ -168,6 +223,7 @@ export default function App(){
   const game=games.find(e=>(e.competitions?.[0]?.competitors||[]).some(c=>teamName(c)===player.team)),cs=game?.competitions?.[0]?.competitors||[],opp=cs.find(c=>teamName(c)!==player.team),opponent=opp?teamName(opp):null,abbr=roster.find(p=>p.team===opponent)?.team_abbreviation,code=({SA:"SAS",GS:"GSW",NO:"NOP",NY:"NYK",UTAH:"UTA",WSH:"WAS"})[abbr]||abbr;
   const defChart=remoteDefenseShot||shotcharts?.teams?.[code]||shotcharts?.teams?.[abbr]||Object.values(shotcharts?.teams||{}).find(x=>String(x.team||"").toUpperCase()===String(code||"").toUpperCase());
   const displayedPlayerShot=remotePlayerShot||playerShot;
+  const espnPlayerProfile=playerZoneProfiles?.players?.[String(player.player_id)]||Object.values(playerZoneProfiles?.players||{}).find(x=>String(x.name||"").toLowerCase()===String(player.player).toLowerCase())||null;
   const lines=(odds?.events||[]).flatMap(e=>(e.outcomes||[]).filter(o=>String(o.player||"").toLowerCase()===player.player.toLowerCase()).map(o=>({...o,matchup:(e.away_team||"")+" @ "+(e.home_team||"")})));
   const recent=playerGames.slice(0,10).slice().reverse(),max=Math.max(1,...recent.map(g=>Number(g.points)||0));
   const profileMarkets=[{key:"points",label:"Points",unit:"PTS"},{key:"rebounds",label:"Rebounds",unit:"REB"},{key:"assists",label:"Assists",unit:"AST"},{key:"threes",label:"Three-pointers made",unit:"3PM"},{key:"pts_ast",label:"Points + Assists",unit:"P+A"},{key:"pts_reb",label:"Points + Rebounds",unit:"P+R"},{key:"reb_ast",label:"Rebounds + Assists",unit:"R+A"},{key:"pts_reb_ast",label:"Points + Rebounds + Assists",unit:"PRA"},{key:"steals",label:"Steals",unit:"STL"},{key:"blocks",label:"Blocks",unit:"BLK"},{key:"turnovers",label:"Turnovers",unit:"TOV"},{key:"fouls",label:"Personal fouls",unit:"PF"},{key:"ft_attempted",label:"Free throws attempted",unit:"FTA"},{key:"double_double",label:"Double-double",unit:"DD"},{key:"triple_double",label:"Triple-double",unit:"TD"}];
@@ -242,22 +298,7 @@ export default function App(){
     <div className="pm-market-footnote">Sample: {marketRows.length} recorded games. L-window averages use the most recent available games. Double/triple-double values show the percentage of games recorded with that result.</div>
     <div className="pm-market-coverage"><b>Additional market coverage</b><span>Not currently supplied by the connected free game-log feed: 1Q/1H splits, fantasy scores, catch-and-shoot, pull-up, and under-10-foot shot-type splits. These remain unavailable until a reliable source is connected.</span></div>
    </section>
-   {displayedPlayerShot?<CourtDiagram chart={displayedPlayerShot} defenseChart={defChart} defenseRanks={leagueDefense?.zones} defenseTeam={code} titleText={player.player+" · "+(opponent?"vs "+opponent:"shooting profile")}/>:<section className="pm-panel"><div className="pm-data-empty"><b>{shotLoading?"Loading player shot chart…":"Player shot chart unavailable"}</b><p>{shotError|| (shotchartApiConfigured?"The chart will appear here when the secure request completes.":"Connect the Cloudflare Worker to enable automatic chart loading.")}</p></div></section>}
-<section className="pm-panel">
- <div className="pm-panel-head"><div><span className="eyebrow">MATCHUP EXPLORER</span><h3>Where the advantage may be</h3></div><span className="pm-panel-meta">PLAYER VS {opponent?.toUpperCase()||"OPPONENT"}</span></div>
- <div className="pm-market-tabs" style={{marginBottom:14}}>{["shots","assists","rebounds"].map(v=><button key={v} className={profileView===v?"active":""} onClick={()=>setProfileView(v)}>{v.toUpperCase()}</button>)}</div>
- {profileView==="shots"?(()=>{
-  const zoneLabels=[["restricted_area","Restricted area"],["paint","Paint"],["midrange","Mid-range"],["corner_3","Corner threes"],["above_break_3","Above-the-break threes"]];
-  const pz=Object.fromEntries((displayedPlayerShot?.zones||[]).map(z=>[String(z.zone).toLowerCase(),z]));
-  const dz=Object.fromEntries((defChart?.zones||[]).map(z=>[String(z.zone).toLowerCase(),z]));
-  const total=(displayedPlayerShot?.zones||[]).filter(z=>z.zone!=="free_throw").reduce((n,z)=>n+(Number(z.attempts)||0),0);
-  const rows=zoneLabels.map(([key,label])=>{const p=pz[key],d=dz[key],attempts=Number(p?.attempts)||0,share=Number.isFinite(Number(displayedPlayerShot?.share?.[key]))?Number(displayedPlayerShot.share[key]):(total?attempts/total:null);return {key,label,p,d,attempts,share};});
-  const top=rows.filter(x=>x.attempts>0).slice().sort((x,y)=>y.attempts-x.attempts).slice(0,3);
-  return <><div className="pm-market-coverage" style={{marginBottom:14}}><b>League-wide defensive zone rankings</b><span>Compare all 30 NBA defenses by opponent field-goal percentage allowed in each zone. Rank 1 = softest defense. First build can use up to 300 DunkAPI credits; results are cached for 24 hours.</span><button className="btn primary" disabled={leagueDefenseLoading} onClick={async()=>{setLeagueDefenseLoading(true);setLeagueDefenseError("");try{const data=await getLeagueDefenseZones(2027);setLeagueDefense(data);}catch(e){setLeagueDefenseError(e.message||"Unable to load league rankings.");}finally{setLeagueDefenseLoading(false);}}}>{leagueDefenseLoading?"Building 30-team rankings…":leagueDefense?"Refresh / load cached rankings":"Build league rankings"}</button>{leagueDefenseError?<small>{leagueDefenseError}</small>:null}{leagueDefense?<small>{leagueDefense.teams_loaded}/{leagueDefense.teams_expected} teams · {leagueDefense.cached?"cached":"newly built"} · {new Date(leagueDefense.updated_at).toLocaleString("en-CA",{timeZone:"America/Toronto"})} · {leagueDefense.credits_estimated} credits estimated for build</small>:null}</div><div className="pm-market-coverage" style={{marginBottom:14}}><b>Top scoring zones</b><span>{top.length?top.map((z,i)=>(i+1)+". "+z.label+" · "+(z.share===null?"—":Math.round(z.share*100)+"% of shots")+" · "+(Number.isFinite(Number(z.p?.pct))?Math.round(Number(z.p.pct)*100)+"% FG":"FG% unavailable")).join("  |  "):"Player zone data unavailable."}</span></div>
-   <div className="table-wrap"><table><thead><tr><th>ZONE</th><th>SHOT SHARE</th><th>PLAYER FG%</th><th>PLAYER FGA</th><th>OPPONENT FG%</th><th>OPPONENT FGA</th><th>LEAGUE RANK</th></tr></thead><tbody>{rows.map(z=>{const ranked=(leagueDefense?.zones?.[z.key]||[]).find(r=>r.team===code);return <tr key={z.key}><td className="player-name">{z.label}</td><td>{z.share===null?"—":Math.round(z.share*100)+"%"}</td><td>{Number.isFinite(Number(z.p?.pct))?Math.round(Number(z.p.pct)*100)+"%":"—"}</td><td>{z.p?safe(z.p.attempts):"—"}</td><td>{Number.isFinite(Number(z.d?.pct))?Math.round(Number(z.d.pct)*100)+"%":"—"}</td><td>{z.d?safe(z.d.attempts):"—"}</td><td>{ranked?ranked.rank+"/30":"—"}</td></tr>})}</tbody></table></div>
-   <div className="court-data-note">League rank uses all 30 teams’ opponent FG% allowed in that zone (rank 1 = highest FG% allowed / softest). Corner threes are currently combined by the source; left- and right-corner splits are not supplied in this feed.</div></>;
- })():<div className="pm-data-empty compact"><b>{profileView==="assists"?"Assist matchup data is not connected yet.":"Rebound matchup data is not connected yet."}</b><p>SmartProp will not infer assist or rebound zones from shot locations. This view needs verified play-by-play, rebound-location and matchup data before it can display player advantages.</p></div>}
-</section>
+   {displayedPlayerShot?<ESPNMatchupCourt profile={espnPlayerProfile} defense={zoneDefense} opponentCode={code} opponentName={opponent}/>:<section className="pm-panel"><div className="pm-data-empty"><b>{shotLoading?"Loading player shot chart…":"Player shot chart unavailable"}</b><p>{shotError|| (shotchartApiConfigured?"The chart will appear here when the secure request completes.":"Connect the Cloudflare Worker to enable automatic chart loading.")}</p></div></section>}
 <section className="pm-panel">
  <div className="pm-panel-head"><div><span className="eyebrow">ROLE & CREATION CONTEXT</span><h3>Teammate availability and assisted baskets</h3></div><span className="pm-panel-meta">DATA COVERAGE</span></div>
  <div className="pm-market-coverage"><b>When a teammate sits</b><span>On/off splits are not included in the current ESPN game-log or DunkAPI shot-chart feeds. Minutes, usage, points, assists, rebounds and shot mix with selected teammates off will remain unavailable until a verified lineup/on-off source is connected.</span></div>
