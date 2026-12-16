@@ -9,7 +9,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from matchup_engine import ZONES, load_all_shots
+try:
+    from .matchup_engine import ZONES, load_all_shots
+except ImportError:
+    from matchup_engine import ZONES, load_all_shots
 
 DEFAULT_INPUT = Path("data/nba_shots_v2/games")
 DEFAULT_OUTPUT = Path("data/zone_defense.json")
@@ -77,7 +80,8 @@ def build_zone_defense(shots: list[dict[str, Any]], min_attempts: int = 30) -> d
             output_teams[team][zone]["defensive_rank"] = 1 + sum(
                 other_pct < pct for _, _, other_pct in qualified
             )
-        output_teams[team][zone]["qualified_teams"] = len(qualified) if teams else 0
+        for team in teams:
+            output_teams[team][zone]["qualified_teams"] = len(qualified)
 
     return {
         "source": "ESPN NBA Site API v2",
