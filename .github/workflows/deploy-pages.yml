@@ -1,7 +1,13 @@
 name: Deploy SmartProp (Vite)
 
 on:
-  # Keep publishing manual until SmartProp is ready for public release.
+  # Publish fresh data snapshots automatically; keep code-only releases manual.
+  push:
+    branches: [main]
+    paths:
+      - "data/nba.json"
+      - "data/odds.json"
+      - "data/shotcharts.json"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +21,6 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
