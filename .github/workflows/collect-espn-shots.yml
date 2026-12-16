@@ -24,14 +24,17 @@ jobs:
           python -m py_compile scripts/espn_shot_collector.py scripts/matchup_engine.py
           python -m unittest discover -s tests -p "test_espn_shot_collector.py" -v
           python -m unittest discover -s tests -p "test_matchup_engine.py" -v
+          python -m unittest discover -s tests -p "test_build_zone_defense.py" -v
       - name: Backfill the last 7 Eastern calendar days; existing games are skipped
         run: python scripts/espn_shot_collector.py --days 7
+      - name: Build defensive zone dataset
+        run: python scripts/build_zone_defense.py --min-attempts 30
       - name: Commit normalized game files
         run: |
-          if git status --short data/nba_shots_v2/games | grep -q .; then
+          if git status --short data/nba_shots_v2/games data/zone_defense.json | grep -q .; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/nba_shots_v2/games
+            git add data/nba_shots_v2/games data/zone_defense.json
             git commit -m "Collect ESPN NBA shot locations"
             git push
           else
