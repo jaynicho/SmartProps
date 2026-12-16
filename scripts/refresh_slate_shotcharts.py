@@ -124,6 +124,14 @@ def main():
     cache = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"source": "DunkAPI", "players": {}, "teams": {}}
     cache.setdefault("players", {})
     cache.setdefault("teams", {})
+    # Freeze the legacy cache timestamp onto old entries before the root
+    # timestamp is advanced by this run; otherwise untouched charts look new.
+    legacy_stamp = cache.get("updated_at")
+    if legacy_stamp:
+        for entry in cache["players"].values():
+            entry.setdefault("chart_updated_at", legacy_stamp)
+        for entry in cache["teams"].values():
+            entry.setdefault("chart_updated_at", legacy_stamp)
     spent = 0
     successes = 0
 
