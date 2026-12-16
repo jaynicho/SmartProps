@@ -34,7 +34,11 @@ export default function DataFreshness({ nba, odds, shotcharts }) {
   const rows = SOURCES.map(source => ({
     ...source,
     ...describe(source, values[source.key]),
-    coverage: source.getCoverage?.(values[source.key]) || ""
+    coverage: source.getCoverage?.(values[source.key]) || "",
+    coverageLimited: source.key === "shots" && (
+      Object.keys(values.shots?.players || {}).length < 5 ||
+      Object.keys(values.shots?.teams || {}).length < 5
+    )
   }));
   const issues = rows.filter(row => row.status !== "fresh");
   return <section className="sp-freshness" aria-label="Data freshness">
@@ -49,6 +53,7 @@ export default function DataFreshness({ nba, odds, shotcharts }) {
         <small>{row.status === "missing" ? row.time : row.time + " · " + row.cadence + (row.coverage ? " · " + row.coverage : "")}</small>
         {row.status === "stale" && <em>Older than expected</em>}
         {row.status === "missing" && <em>Feed unavailable</em>}
+        {row.coverageLimited && <em>Coverage limited — fewer than 5 player or team charts cached</em>}
       </div>)}
     </div>
     {issues.length > 0 && <p className="sp-freshness-note">Use caution with shortlist grades when a required source is stale or unavailable. Missing data is not filled in or estimated.</p>}
