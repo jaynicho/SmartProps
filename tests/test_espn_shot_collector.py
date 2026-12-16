@@ -45,9 +45,10 @@ class EspnCollectorTests(unittest.TestCase):
                 "team": {"id": "1"}, "type": {"text": "Free Throw"},
             }],
         }
-        rows = parse_game_shots(summary)
+        rows = parse_game_shots(summary, game_date_override="2026-12-15")
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["PLAYER_ID"], "123")
+        self.assertEqual(rows[0]["GAME_DATE"], "2026-12-15")
         self.assertEqual(rows[0]["PLAYER_NAME"], "Jayson Tatum")
         self.assertEqual(rows[0]["OPP_TEAM"], "NYK")
         self.assertEqual(rows[0]["LOC_X"], 0.0)
