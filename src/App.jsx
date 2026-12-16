@@ -95,41 +95,42 @@ export default function App(){
    <div className="court-heading"><b>{titleText}</b><span>{totalFga.toLocaleString()} FIELD-GOAL ATTEMPTS</span></div>
    <div className="court-kpis"><div><small>FIELD GOAL ATTEMPTS</small><b>{totalFga?totalFga.toLocaleString():"—"}</b></div><div><small>FIELD GOAL %</small><b>{fgPct===null?"—":fgPct+"%"}</b></div><div><small>POINTS / SHOT</small><b>{pps===null?"—":pps.toFixed(2)}</b></div><div><small>SEASON</small><b>{chart?.season||"2026–27"}</b></div></div>
    <div className="heatmap-heading"><b>{isDefense?"OPPONENT SHOT EFFICIENCY":"PLAYER SHOOTING EFFICIENCY"}</b><span>{stateLabel}</span></div>
-   <svg className="shot-court shot-court-pro heat-court heat-court-real" viewBox="0 0 500 470" role="img" aria-label={titleText+" standardized half-court zone heat map"}>
+   <svg className="shot-court shot-court-pro heat-court heat-court-real" viewBox="0 0 500 440" role="img" aria-label={titleText+" standardized half-court zone heat map"}>
     <defs>
-     <linearGradient id="courtWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c99d69"/><stop offset=".55" stopColor="#b78653"/><stop offset="1" stopColor="#986b43"/></linearGradient>
-     <pattern id="woodGrain" width="80" height="470" patternUnits="userSpaceOnUse"><path d="M0 0V470M40 0V470" stroke="#f7dfb9" strokeOpacity=".10" strokeWidth="1"/><path d="M5 70H35M45 190H75M5 330H35" stroke="#57391f" strokeOpacity=".09"/></pattern>
+     <clipPath id="halfCourtClip"><rect x="4" y="4" width="492" height="432"/></clipPath>
     </defs>
-    <rect x="2" y="2" width="496" height="466" rx="3" fill="url(#courtWood)" stroke="#e8cda4" strokeWidth="3"/>
-    <rect x="4" y="4" width="492" height="462" fill="url(#woodGrain)"/>
-    <path d="M4 4H496V155H430A230 230 0 0 0 70 155H4Z" fill={zoneState("midrange").fill} fillOpacity=".82"/>
-    <path d="M4 155H70A230 230 0 0 1 430 155H496V466H4Z" fill={zoneState("above_break_3").fill} fillOpacity=".86"/>
-    <path d="M4 155H70V466H4Z M430 155H496V466H430Z" fill={zoneState("corner_3").fill} fillOpacity=".92"/>
-    <rect x="185" y="4" width="130" height="176" fill={zoneState("paint").fill} fillOpacity=".94"/>
-    <path d="M210 78 A40 40 0 0 1 290 78 L290 4 H210Z" fill={zoneState("restricted_area").fill} fillOpacity=".98"/>
-    <g fill="none" stroke="#f5e8d4" strokeWidth="2.3" strokeOpacity=".95">
-     <rect x="3" y="3" width="494" height="464"/>
-     <path d="M185 4V180H315V4M185 180H315"/>
-     <circle cx="250" cy="180" r="60"/>
-     <path d="M70 155A230 230 0 0 0 430 155"/>
-     <path d="M210 78A40 40 0 0 0 290 78"/>
-     <path d="M205 42H295" strokeWidth="3"/>
-     <path d="M220 24H280" strokeWidth="4"/>
-     <path d="M190 4A60 60 0 0 1 310 4" strokeDasharray="5 5" strokeOpacity=".55"/>
+    <g clipPath="url(#halfCourtClip)">
+     <rect x="4" y="4" width="492" height="432" fill="#172536"/>
+     <path d="M4 4H496V240H465V436H35V240H4Z" fill={zoneState("above_break_3").fill} fillOpacity=".88"/>
+     <path d="M4 240H35V436H4Z M465 240H496V436H465Z" fill={zoneState("corner_3").fill} fillOpacity=".96"/>
+     <path d="M35 240A215 215 0 0 1 465 240L465 436H35Z" fill={zoneState("midrange").fill} fillOpacity=".82"/>
+     <rect x="180" y="290" width="140" height="146" fill={zoneState("paint").fill} fillOpacity=".96"/>
+     <path d="M195 390A55 55 0 0 1 305 390Z" fill={zoneState("restricted_area").fill} fillOpacity="1"/>
     </g>
-    <g className="court-floor-labels">
-     <text x="250" y="125">PAINT</text>
-     <text x="250" y="207">MID-RANGE</text>
-     <text x="250" y="350">ABOVE THE BREAK</text>
-     <text x="34" y="350" transform="rotate(-90 34 350)">CORNER 3</text>
-     <text x="466" y="350" transform="rotate(90 466 350)">CORNER 3</text>
-     <text x="250" y="65">RESTRICTED</text>
+    <g fill="none" stroke="#e8edf3" strokeWidth="2.5" strokeOpacity=".95">
+     <rect x="4" y="4" width="492" height="432"/>
+     <path d="M35 436V240 M465 436V240 M35 240A215 215 0 0 1 465 240"/>
+     <rect x="180" y="290" width="140" height="146"/>
+     <path d="M180 290H320"/>
+     <circle cx="250" cy="290" r="60"/>
+     <path d="M195 390A55 55 0 0 1 305 390"/>
+     <path d="M225 414H275" strokeWidth="5"/>
+     <path d="M230 402H270" strokeWidth="3"/>
+     <path d="M210 436A40 40 0 0 1 290 436" strokeDasharray="5 5" strokeOpacity=".6"/>
     </g>
-    <g className="court-floor-status">
-     <text x="250" y="143">{zoneState("paint").label}</text>
-     <text x="250" y="226">{zoneState("midrange").label}</text>
-     <text x="250" y="370">{zoneState("above_break_3").label}</text>
-     <text x="250" y="85">{zoneState("restricted_area").label}</text>
+    <g fill="#f7f9fc" fontSize="13" fontWeight="800" textAnchor="middle" letterSpacing="1.1">
+     <text x="250" y="105">ABOVE THE BREAK</text>
+     <text x="250" y="255">MID-RANGE</text>
+     <text x="250" y="335">PAINT</text>
+     <text x="250" y="383">RESTRICTED AREA</text>
+     <text x="18" y="340" transform="rotate(-90 18 340)">CORNER 3</text>
+     <text x="482" y="340" transform="rotate(90 482 340)">CORNER 3</text>
+    </g>
+    <g fill="#ffffff" fontSize="10" fontWeight="900" textAnchor="middle">
+     <text x="250" y="124">{zoneState("above_break_3").label}</text>
+     <text x="250" y="273">{zoneState("midrange").label}</text>
+     <text x="250" y="354">{zoneState("paint").label}</text>
+     <text x="250" y="370">{zoneState("restricted_area").label}</text>
     </g>
    </svg>   <div className={"court-legend "+(isDefense?"defense-legend":"player-legend")}>{isDefense?<><span><i style={{background:"#16834a"}}></i>Soft (1st–10th)</span><span><i style={{background:"#d6ad25"}}></i>Middle (11th–20th)</span><span><i style={{background:"#e77b24"}}></i>Tough (21st–25th)</span><span><i style={{background:"#b9363e"}}></i>Toughest (26th–30th)</span></>:<><span><i className="zone-legend-hot"></i>Hot · player above expected</span><span><i className="zone-legend-mid"></i>Near expected efficiency</span><span><i className="zone-legend-cold"></i>Cold · player below expected</span></>}</div>
    {zones.length?<div className="zone-detail-wrap"><div className="zone-detail-head"><b>ZONE-BY-ZONE BREAKDOWN</b><span>Actual zone results compared with expected points per shot where available</span></div><div className="zone-detail-grid">{zoneNames.filter(([key])=>zoneByKey[key]).map(zoneCard)}</div></div>:<div className="court-placeholder"><p>Zone totals are not available for this sample.</p></div>}
