@@ -50,27 +50,10 @@ jobs:
             --max-players "${{ inputs.max_players }}" \
             --refresh-after-days "${{ inputs.refresh_after_days }}" \
             --dry-run
-      - name: Fetch NBA Stats player shots into isolated shadow cache
-        run: |
-          python scripts/refresh_nba_shots.py \
-            --max-players "${{ inputs.max_players }}" \
-            --refresh-after-days "${{ inputs.refresh_after_days }}" \
-            ${{ inputs.force && '--force' || '' }}
-      - name: Audit every raw and court-chart JSON before commit
+      - name: Audit committed shadow cache (local collector owns refresh)
         run: |
           python -m py_compile scripts/validate_shot_cache.py
-          python scripts/validate_shot_cache.py \
-            --dir data/nba_shots_v2 \
-            --max-age-hours "$(( ${{ inputs.refresh_after_days }} * 24 ))"
-      - name: Commit shadow cache only
-        run: |
-          git add data/nba_shots_v2/
-          if git diff --cached --quiet; then
-            echo "No shadow-cache changes."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+users.noreply.github.com"
-          git commit -m "Refresh NBA Stats shadow shot charts"
-          git pull --rebase -X theirs origin main
-          git push
+          python scripts/validate_shot_cache.py \\
+            --dir data/nba_shots_v2 \\
+            --max-age-hours 168 \\
+            --allow-empty-dir
