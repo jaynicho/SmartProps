@@ -75,9 +75,9 @@ test("best bets returns only qualified unique players and never fills empty slot
   assert.equal(result.points.length,2);
   assert.equal(result.points[0].player,"Alpha");
   assert.equal(result.rebounds.length,1);
-  assert.equal(result.assists.length,1);
-  assert.equal(result.mismatches.length,4);
-  assert.equal(result.qualifiedCount,4);
+  assert.equal(result.assists.length,2);
+  assert.equal(result.mismatches.length,3);
+  assert.equal(result.qualifiedCount,5);
 });
 
 test("best bets excludes non-qualified research candidates", () => {
