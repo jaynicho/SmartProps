@@ -231,16 +231,12 @@ def collect_date_games(game_date: str, out_dir: Path = DEFAULT_OUT) -> dict[str,
         event_id = str(event.get("id") or "")
         if not event_id:
             continue
-        time.sleep(random.uniform(0.5, 1.0))
-        summary = fetch_json(f"{BASE}/summary?event={event_id}")
-        rows = parse_game_shots(summary)
-        if not rows:
-            skipped.append({"game_id": event_id, "reason": "No located field-goal attempts with shooter IDs."})
-            continue
         target = out_dir / f"game_{game_date}_{event_id}.json"
         if target.exists():
             skipped.append({"game_id": event_id, "reason": "Already cached."})
             continue
+        time.sleep(random.uniform(0.5, 1.0))
+        summary = fetch_json(f"{BASE}/summary?event={event_id}")
         rows = parse_game_shots(summary, game_date_override=f"{game_date[:4]}-{game_date[4:6]}-{game_date[6:8]}")
         if not rows:
             skipped.append({"game_id": event_id, "reason": "No located field-goal attempts with shooter IDs."})
