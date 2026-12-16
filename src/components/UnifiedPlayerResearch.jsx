@@ -6,21 +6,26 @@ const normalize=s=>String(s||"").trim().toLowerCase();
 function tier(rank,count=30){if(rank==null||!Number.isFinite(Number(rank)))return"unranked";const n=Number(rank),soft=Math.max(1,count-9);return n>=soft?"soft":n>=soft-10?"middle":n>=soft-15?"tough":"toughest";}
 export default function UnifiedPlayerResearch({player,opponent,market,markets,onMarketChange,marketValue,marketRows,games:gameRows=[],line,odds,positionDefenseRows=[]}){
  const [manualLine,setManualLine]=useState(line==null?"":String(line));
+ const [chartRange,setChartRange]=useState("L10");
+ const [venue,setVenue]=useState("all");
  useEffect(()=>setManualLine(line==null?"":String(line)),[market,line]);
  const activeLine=manualLine.trim()===""?null:num(manualLine);
- const games=gameRows.filter(g=>marketValue(g)!==null);
+ const allGames=gameRows.filter(g=>marketValue(g)!==null);
+ const venueAvailable=allGames.some(g=>g.home_away||g.venue);
+ const games=allGames.filter(g=>(chartRange!=="H2H"||normalize(g.opponent)===normalize(opponent))&&(venue==="all"||(venueAvailable&&String(g.home_away||g.venue||"").toLowerCase().includes(venue))));
+ const rangeGames=chartRange==="L5"?games.slice(0,5):chartRange==="L10"||chartRange==="H2H"?games.slice(0,10):games;
  const avg=rows=>rows.length?rows.reduce((s,g)=>s+(num(marketValue(g))||0),0)/rows.length:null;
  const mins=(rows)=>{const a=rows.map(g=>num(g.minutes)).filter(v=>v!==null);return a.length? a.reduce((s,v)=>s+v,0)/a.length:null;};
  const selected=markets.find(m=>m.key===market)||markets[0];
  const hit=rows=>{if(activeLine===null)return null;const decided=rows.map(marketValue).filter(v=>num(v)!==null&&Number(v)!==activeLine);const wins=decided.filter(v=>Number(v)>activeLine).length;return{wins,total:decided.length,pct:decided.length?Math.round(wins/decided.length*100):null};};
- const h5=hit(games.slice(0,5)),h10=hit(games.slice(0,10)),h20=hit(games.slice(0,20)),season=hit(games);
+ const h5=hit(allGames.slice(0,5)),h10=hit(allGames.slice(0,10)),h20=hit(allGames.slice(0,20)),season=hit(allGames);
  const position=broad(player.position);
  const dvpRows=positionDefenseRows.filter(r=>String(r.position||"").toUpperCase()===position);
  const current=dvpRows.find(r=>normalize(r.team)===normalize(opponent));
  const stat=({points:"points",rebounds:"rebounds",assists:"assists",steals:"steals",blocks:"blocks",turnovers:"turnovers",pts_ast:"points",pts_reb:"points",reb_ast:"rebounds",pts_reb_ast:"points"})[market]||"points";
  const key=stat+"_allowed_l10",rankKey=stat+"_allowed_rank_l10";
- const faced=games.slice(0,10).map(g=>{const d=dvpRows.find(r=>normalize(r.team)===normalize(g.opponent));return{...g,dvp:d};});
- const sample=games.slice(0,10);
+ const faced=rangeGames.slice(0,10).map(g=>{const d=dvpRows.find(r=>normalize(r.team)===normalize(g.opponent));return{...g,dvp:d};});
+ const sample=rangeGames.slice(0,10);
  const teamCodes={ATL:"atl",BOS:"bos",BKN:"bkn",CHA:"cha",CHI:"chi",CLE:"cle",DAL:"dal",DEN:"den",DET:"det",GSW:"gs",GS:"gs",HOU:"hou",IND:"ind",LAC:"lac",LAL:"lal",MEM:"mem",MIA:"mia",MIL:"mil",MIN:"min",NOP:"no",NO:"no",NYK:"ny",NY:"ny",OKC:"okc",ORL:"orl",PHI:"phi",PHX:"phx",POR:"por",SAC:"sac",SAS:"sa",SA:"sa",TOR:"tor",UTA:"utah",UTAH:"utah",WAS:"wsh",WSH:"wsh"};
  const teamNames={"atlanta hawks":"atl","boston celtics":"bos","brooklyn nets":"bkn","charlotte hornets":"cha","chicago bulls":"chi","cleveland cavaliers":"cle","dallas mavericks":"dal","denver nuggets":"den","detroit pistons":"det","golden state warriors":"gs","houston rockets":"hou","indiana pacers":"ind","los angeles clippers":"lac","la clippers":"lac","los angeles lakers":"lal","la lakers":"lal","memphis grizzlies":"mem","miami heat":"mia","milwaukee bucks":"mil","minnesota timberwolves":"min","new orleans pelicans":"no","new york knicks":"ny","oklahoma city thunder":"okc","orlando magic":"orl","philadelphia 76ers":"phi","phoenix suns":"phx","portland trail blazers":"por","sacramento kings":"sac","san antonio spurs":"sa","toronto raptors":"tor","utah jazz":"utah","washington wizards":"wsh"};
  const logoCode=value=>teamCodes[String(value||"").trim().toUpperCase()]||teamNames[normalize(value)]||teamCodes[String(value||"").trim().slice(0,3).toUpperCase()]||null;
@@ -31,14 +36,14 @@ export default function UnifiedPlayerResearch({player,opponent,market,markets,on
   </div>
   <div className="pm-unified-hitrow">{[["L5",h5],["L10",h10],["L20",h20],["SEASON",season]].map(([label,h])=><div key={label}><small>{label} OVER HIT RATE</small><b>{h?.pct==null?"—":h.pct+"%"}</b><span>{h?h.wins+"/"+h.total+" decided": "No line / sample"}</span></div>)}</div>
   <div className="pm-unified-chart">
-   <div className="pm-unified-loghead"><b>LAST 10 GAMES · PERFORMANCE CHART</b><span>{selected.label} · minutes below</span></div>
-   {sample.length?<><div className="pm-unified-chart-scroll"><svg viewBox="0 0 360 96" role="img" aria-label={selected.label+" results over the last ten games compared with your selected line"} className="pm-unified-chart-svg">
-    {(()=>{const vals=sample.map(g=>num(marketValue(g))).filter(v=>v!==null);const top=Math.max(1,...vals,...(activeLine!==null?[activeLine]:[]))*1.12;const y=v=>78-(v/top)*62;const threshold=activeLine;return <g>
-     {[0,.5,1].map((p,i)=><g key={i}><line x1="22" x2="350" y1={78-p*62} y2={78-p*62} stroke="currentColor" opacity=".13" strokeDasharray="3 5"/><text x="18" y={81-p*62} textAnchor="end" fontSize="7" fill="currentColor" opacity=".65">{(top*p).toFixed(0)}</text></g>)}
+   <div className="pm-unified-loghead"><b>{chartRange==="H2H"?"HEAD-TO-HEAD":chartRange==="SEASON"?"SEASON":chartRange==="L5"?"LAST 5 GAMES":"LAST 10 GAMES"} · PERFORMANCE CHART</b><span>{selected.label} · date, minutes & DvP</span></div><div className="pm-unified-chart-filters"><label>Sample<select className="select" value={chartRange} onChange={e=>setChartRange(e.target.value)}><option value="H2H">H2H · {opponent||"Upcoming opponent"}</option><option value="L5">Last 5</option><option value="L10">Last 10</option><option value="SEASON">Season</option></select></label><label>Venue<select className="select" value={venue} onChange={e=>setVenue(e.target.value)} disabled={!venueAvailable}><option value="all">{venueAvailable?"All venues":"Venue data unavailable"}</option>{venueAvailable?<><option value="home">Home</option><option value="away">Away</option></>:null}</select></label></div>
+   {sample.length?<><div className="pm-unified-chart-scroll"><svg viewBox="0 0 360 86" role="img" aria-label={selected.label+" results over the last ten games compared with your selected line"} className="pm-unified-chart-svg">
+    {(()=>{const vals=sample.map(g=>num(marketValue(g))).filter(v=>v!==null);const top=Math.ceil(Math.max(10,...vals,...(activeLine!==null?[activeLine]:[]))/10)*10;const y=v=>78-(v/top)*62;const threshold=activeLine;return <g>
+     {Array.from({length:Math.floor(top/10)+1},(_,i)=>i*10).map(v=><g key={v}><line x1="22" x2="350" y1={78-(v/top)*62} y2={78-(v/top)*62} stroke="#f4f8ff" opacity=".48" strokeWidth=".65"/><text x="18" y={80.5-(v/top)*62} textAnchor="end" fontSize="7" fontWeight="700" fill="#ffffff">{v}</text></g>)}</text></g>)}
      {threshold!==null?<g><line x1="22" x2="350" y1={y(threshold)} y2={y(threshold)} stroke="#f0b84b" strokeWidth="1.5" strokeDasharray="5 4"/><text x="348" y={Math.max(8,y(threshold)-4)} textAnchor="end" fontSize="7" fontWeight="800" fill="#f0b84b">YOUR LINE {threshold}</text></g>:null}
      {sample.map((g,i)=>{const v=num(marketValue(g));const x=29+i*32.8;const barY=v===null?78:y(v);const h=v===null?0:78-barY;const won=threshold!==null&&v!==null&&v>threshold;return <g key={g.game_id||g.date||i}><title>{g.opponent||"Opponent unavailable"} · {v===null?"No stat":v} · {num(g.minutes)===null?"Minutes unavailable":Math.round(num(g.minutes))+" minutes"}</title><rect x={x} y={barY} width="19" height={h} rx="3" fill={v===null?"#64748b":won?"#22c55e":"#38bdf8"} opacity=".9"/>{v!==null?<text x={x+9.5} y={Math.max(8,barY-4)} textAnchor="middle" fontSize="7" fontWeight="800" fill="currentColor">{v}</text>:null}</g>;})}
     </g>})()}
-   </svg></div><div className="pm-unified-game-meta">{sample.map((g,i)=>{const code=logoCode(g.opponent);return <div key={g.game_id||g.date||i} title={g.opponent||"Opponent unavailable"}>{code?<img src={"https://a.espncdn.com/i/teamlogos/nba/500/"+code+".png"} alt={g.opponent||"NBA team"} loading="lazy"/>:<span className="pm-unified-logo-fallback">{String(g.opponent||"?").slice(0,2).toUpperCase()}</span>}<small>{num(g.minutes)===null?"—":Math.round(num(g.minutes))+"m"}</small></div>;})}</div></>:<div className="pm-data-empty compact">No verified game-log values are available to chart.</div>}
+   </svg></div><div className="pm-unified-game-meta">{sample.map((g,i)=>{const code=logoCode(g.opponent),d=dvpRows.find(r=>normalize(r.team)===normalize(g.opponent)),date=g.date?new Date(g.date).toLocaleDateString("en-CA",{month:"short",day:"numeric",timeZone:"America/Toronto"}):"—";return <div key={g.game_id||g.date||i} title={(g.opponent||"Opponent unavailable")+" · "+date+" · DvP "+fmt(d?.[key])+" allowed · rank "+(d?.[rankKey]??"unavailable")}>{code?<img src={"https://a.espncdn.com/i/teamlogos/nba/500/"+code+".png"} alt={g.opponent||"NBA team"} loading="lazy"/>:<span className="pm-unified-logo-fallback">{String(g.opponent||"?").slice(0,2).toUpperCase()}</span>}<small className="pm-chart-date">{date}</small><small>{num(g.minutes)===null?"—":Math.round(num(g.minutes))+"m"}</small><small className="pm-chart-dvp">{d?.[rankKey]==null?"DvP —":"DvP #"+d[rankKey]}</small></div>;})}</div></>:<div className="pm-data-empty compact">No verified game-log values are available to chart.</div>}
    <div className="pm-unified-chart-legend"><span><i style={{background:"#38bdf8"}}/>Below / equal to line</span><span><i style={{background:"#22c55e"}}/>Over hit</span><span><i style={{background:"#f0b84b"}}/>Your line</span></div>
   </div>
   <div className="pm-unified-controls">
