@@ -17,7 +17,7 @@ class PositionDefenseTests(unittest.TestCase):
         self.assertEqual(center["points_allowed_l10"], 8)
         self.assertEqual(guard["games_sampled"], 1)
 
-    def test_averages_by_game_and_ranks_softest_defense_first(self):
+    def test_averages_by_game_and_ranks_toughest_defense_first(self):
         feed = build_position_defense([
             {"position": "G", "games": [
                 {"game_id": "a1", "date": "2026-12-15", "opponent": "Soft", "points": 30},
@@ -28,8 +28,9 @@ class PositionDefenseTests(unittest.TestCase):
         soft = next(row for row in feed["teams"] if row["team"] == "Soft")
         tough = next(row for row in feed["teams"] if row["team"] == "Tough")
         self.assertEqual(soft["points_allowed_l10"], 25)
-        self.assertEqual(soft["points_allowed_rank_l10"], 1)
-        self.assertEqual(tough["points_allowed_rank_l10"], 2)
+        self.assertEqual(tough["points_allowed_rank_l10"], 1)
+        self.assertEqual(soft["points_allowed_rank_l10"], 2)
+        self.assertEqual(soft["points_allowed_rank_count_l10"], 2)
 
     def test_ignores_unknown_positions_and_missing_stats(self):
         feed = build_position_defense([
