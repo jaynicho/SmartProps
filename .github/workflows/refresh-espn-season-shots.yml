@@ -1,0 +1,71 @@
+name: Refresh ESPN full-season shot cache
+
+on:
+  schedule:
+    - cron: "35 10 * * *"
+  workflow_dispatch:
+    inputs:
+      season_backfill:
+        description: "Scan from season start (existing game files are preserved)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: espn-full-season-shot-cache
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect missing game files
+        run: |
+          if [ "${{ inputs.season_backfill }}" = "true" ]; then
+            python scripts/espn_shot_collector.py --season-to-date --season-start 20261001
+          else
+            python scripts/espn_shot_collector.py --days 3
+          fi
+      - name: Build season and L20 profiles
+        run: |
+          python -m py_compile scripts/espn_shot_collector.py scripts/build_player_zone_profiles.py scripts/build_zone_defense.py
+          python -m unittest discover -s tests -p "test_espn_shot_collector.py" -v
+          python scripts/build_player_zone_profiles.py
+          python scripts/build_zone_defense.py --min-attempts 30
+      - name: Validate generated JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          profiles=json.loads(Path("data/player_zone_profiles.json").read_text())
+          defense=json.loads(Path("data/zone_defense.json").read_text())
+          assert profiles["game_count"] > 0, "No games in season shot cache"
+          assert profiles["player_count"] > 0, "No player profiles generated"
+          assert all("season" in p.get("windows", {}) and "last20" in p.get("windows", {}) for p in profiles["players"].values())
+          assert defense["shot_count"] > 0 and len(defense["teams"]) >= 20
+          print(json.dumps({"games":profiles["game_count"],"players":profiles["player_count"],
+            "shots":sum(p["fga"] for p in profiles["players"].values()),
+            "teams":len(defense["teams"]),"date_range":profiles["date_range"]},indent=2))
+          PY
+      - name: Commit season cache and derived datasets
+        run: |
+          git add data/nba_shots_v2/games data/player_zone_profiles.json data/zone_defense.json
+          if git diff --cached --quiet; then
+            echo "No new shot files or profile changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git commit -m "Refresh full-season ESPN shot cache and L20 profiles"
+          git pull --rebase -X theirs origin main
+          git push
