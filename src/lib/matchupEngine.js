@@ -71,13 +71,16 @@ export function buildMatchupZoneRows({ playerChart, defenseChart, leagueDefense,
       ? playerPps - playerExpected
       : null;
 
+    const efficiencyContext = defenseDelta === null
+      ? " Allowed points per shot versus expected efficiency is unavailable."
+      : ` It allows ${pps(allowedPps)} points per shot versus ${pps(allowedExpected)} expected (${defenseDelta >= 0.03 ? "above" : defenseDelta <= -0.03 ? "below" : "near"} expected scoring efficiency).`;
     const defenseWhy = rank === null
-      ? "The opponent's league rank is not available, so this zone cannot be graded as a defensive weakness."
+      ? "The opponent's league rank is not available, so this zone cannot be graded as a defensive weakness." + efficiencyContext
       : rank <= 10
-        ? `The opponent is ${rankLabel(rank).toLowerCase()} in this zone (#${rank}/30), allowing ${pct(allowedPct)} shooting across ${allowedAttempts ?? "an unreported"} attempts. This is a league-relative weakness, not just a high raw percentage.`
+        ? `The opponent is ${rankLabel(rank).toLowerCase()} in this zone (#${rank}/30), allowing ${pct(allowedPct)} shooting across ${allowedAttempts ?? "an unreported"} attempts. This is a league-relative weakness, not just a high raw percentage.` + efficiencyContext
         : rank >= 26
-          ? `The opponent is one of the strongest defenses here (#${rank}/30), allowing ${pct(allowedPct)} shooting across ${allowedAttempts ?? "an unreported"} attempts.`
-          : `The opponent ranks #${rank}/30 here. That is not a top-10 soft spot; treat it as a neutral-to-tough area rather than a clear defensive target.`;
+          ? `The opponent is one of the strongest defenses here (#${rank}/30), allowing ${pct(allowedPct)} shooting across ${allowedAttempts ?? "an unreported"} attempts.` + efficiencyContext
+          : `The opponent ranks #${rank}/30 here. That is not a top-10 soft spot; treat it as a neutral-to-tough area rather than a clear defensive target.` + efficiencyContext;
 
     const playerWhy = playerDelta === null
       ? `The player has ${attempts} attempts in this zone; efficiency-versus-expectation is unavailable.`
