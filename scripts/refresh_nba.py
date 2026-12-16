@@ -296,6 +296,81 @@ try:
 except Exception as exc:
     snapshot["feeds"]["season_gamelogs"] = PREVIOUS_SNAPSHOT.get("feeds", {}).get("season_gamelogs", {"ok": False, "error": str(exc), "players": []})
 
+# Build transparent position-based defensive splits from full-season game logs.
+# ESPN currently supplies only broad G/F/C roster positions in this feed. Do not
+# relabel these as PG/SG/SF/PF/C; the UI should display the source granularity.
+try:
+    season_players = snapshot.get("feeds", {}).get("season_gamelogs", {}).get("players", [])
+    by_game = defaultdict(lambda: {"opponent": None, "position": None, "players": []})
+    for player in season_players:
+        position = str(player.get("position") or "").upper()
+        if position not in ("G", "F", "C"):
+            continue
+        for game in player.get("games", []):
+            game_id = str(game.get("game_id") or "")
+            opponent = str(game.get("opponent") or "").strip()
+            if not game_id or not opponent:
+                continue
+            key = (game_id, opponent.casefold(), position)
+            bucket = by_game[key]
+            bucket["opponent"] = opponent
+            bucket["position"] = position
+            bucket["players"].append(game)
+
+    allowed_by_team_position = defaultdict(list)
+    for (_, opponent_key, position), bucket in by_game.items():
+        stat_totals = {}
+        for stat in ("points", "rebounds", "assists", "steals", "blocks", "turnovers"):
+            values = [float(row[stat]) for row in bucket["players"]
+                      if row.get(stat) is not None and str(row.get(stat)).strip() != ""]
+            if values:
+                stat_totals[stat] = round(sum(values), 2)
+        if stat_totals:
+            allowed_by_team_position[(opponent_key, position)].append({
+                "opponent": bucket["opponent"],
+                "position": position,
+                "game_id": next((row.get("game_id") for row in bucket["players"] if row.get("game_id")), None),
+                **stat_totals,
+            })
+
+    position_rows = []
+    for (opponent_key, position), records in allowed_by_team_position.items():
+        records.sort(key=lambda row: str(row.get("game_id") or ""), reverse=True)
+        row = {
+            "team": records[0]["opponent"],
+            "position": position,
+            "games_sampled": len(records),
+        }
+        for window in (5, 10, 20):
+            sample = records[:window]
+            for stat in ("points", "rebounds", "assists", "steals", "blocks", "turnovers"):
+                values = [game[stat] for game in sample if game.get(stat) is not None]
+                row[f"{stat}_allowed_l{window}"] = round(sum(values) / len(values), 2) if values else None
+                row[f"{stat}_games_l{window}"] = len(values)
+        row["recent_games"] = records[:10]
+        position_rows.append(row)
+
+    for position in ("G", "F", "C"):
+        for stat in ("points", "rebounds", "assists", "steals", "blocks", "turnovers"):
+            ranked = sorted(
+                [row for row in position_rows if row["position"] == position and row.get(f"{stat}_allowed_l10") is not None],
+                key=lambda row: row[f"{stat}_allowed_l10"], reverse=True
+            )
+            for rank, row in enumerate(ranked, 1):
+                row[f"{stat}_allowed_rank_l10"] = rank
+
+    snapshot["feeds"]["position_defense"] = {
+        "ok": bool(position_rows),
+        "source": "ESPN public season player game logs + current roster positions",
+        "position_granularity": "G/F/C",
+        "count": len(position_rows),
+        "note": "Opponent stats allowed per game, grouped by broad ESPN roster position. This is not five-position PG/SG/SF/PF/C DvP. Samples reflect available player logs and can be incomplete.",
+        "teams": sorted(position_rows, key=lambda row: (row["team"], row["position"])),
+    }
+except Exception as exc:
+    snapshot["feeds"]["position_defense"] = {"ok": False, "error": str(exc), "teams": []}
+
+
 # Build team-level defensive soft spots from completed box scores over the
 # last 10 calendar days. These are team averages allowed, not position DvP.
 try:
