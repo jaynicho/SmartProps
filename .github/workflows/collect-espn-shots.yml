@@ -21,21 +21,24 @@ jobs:
           python-version: "3.12"
       - name: Test collector and matchup engine
         run: |
-          python -m py_compile scripts/espn_shot_collector.py scripts/matchup_engine.py
+          python -m py_compile scripts/espn_shot_collector.py scripts/matchup_engine.py scripts/build_zone_defense.py scripts/build_player_zone_profiles.py
           python -m unittest discover -s tests -p "test_espn_shot_collector.py" -v
           python -m unittest discover -s tests -p "test_matchup_engine.py" -v
           python -m unittest discover -s tests -p "test_build_zone_defense.py" -v
+          python -m unittest discover -s tests -p "test_build_player_zone_profiles.py" -v
       - name: Backfill the last 7 Eastern calendar days; existing games are skipped
         run: python scripts/espn_shot_collector.py --days 7
       - name: Build defensive zone dataset
         run: python scripts/build_zone_defense.py --min-attempts 30
-      - name: Commit normalized game files
+      - name: Build player shooting-zone profiles
+        run: python scripts/build_player_zone_profiles.py
+      - name: Commit normalized game and zone datasets
         run: |
-          if git status --short data/nba_shots_v2/games data/zone_defense.json | grep -q .; then
+          if git status --short data/nba_shots_v2/games data/zone_defense.json data/player_zone_profiles.json | grep -q .; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/nba_shots_v2/games data/zone_defense.json
-            git commit -m "Collect ESPN NBA shot locations"
+            git add data/nba_shots_v2/games data/zone_defense.json data/player_zone_profiles.json
+            git commit -m "Build ESPN player and defensive zone profiles"
             git push
           else
             echo "No new completed game shot files."
