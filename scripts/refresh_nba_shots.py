@@ -229,7 +229,8 @@ def fetch_nba_payload(player_id: int, season: str, timeout: int = 35) -> dict[st
     return {"headers": list(result[0].keys()), "rows": result}
 
 
-def refresh_one(player: dict[str, str], season_year: int, max_retries: int = 3,\n                refresh_after_days: int = 7, force: bool = False) -> dict[str, Any]:
+def refresh_one(player: dict[str, str], season_year: int, max_retries: int = 3,
+                refresh_after_days: int = 7, force: bool = False) -> dict[str, Any]:
     player_id = int(player["player_id"])
     season = f"{season_year}-{str(season_year + 1)[-2:]}"
     raw_file = RAW_DIR / f"p{player_id}_{season.replace('-', '_')}_regular_fga.json"
@@ -271,7 +272,8 @@ def refresh_one(player: dict[str, str], season_year: int, max_retries: int = 3,\
 
 
 def run(max_players: int = 8, season_year: int | None = None,
-        player_names: list[str] | None = None, dry_run: bool = False,\n        refresh_after_days: int = 7, force: bool = False) -> dict[str, Any]:
+        player_names: list[str] | None = None, dry_run: bool = False,
+        refresh_after_days: int = 7, force: bool = False) -> dict[str, Any]:
     season_year = season_year or (datetime.now(timezone.utc).year if datetime.now(timezone.utc).month >= 7
                                   else datetime.now(timezone.utc).year - 1)
     if player_names:
@@ -334,11 +336,18 @@ def main() -> None:
                         help="Season start year; defaults to the current NBA season.")
     parser.add_argument("--player-names", default="",
                         help="Optional comma-separated exact NBA player names for a controlled test.")
-    parser.add_argument("--dry-run", action="store_true", help="Select players without making NBA Stats requests.")\n    parser.add_argument("--refresh-after-days", type=int, default=7)\n    parser.add_argument("--force", action="store_true", help="Refresh even when a player chart is still fresh.")\n    args = parser.parse_args()
+    parser.add_argument("--dry-run", action="store_true", help="Select players without making NBA Stats requests.")
+    parser.add_argument("--refresh-after-days", type=int, default=7)
+    parser.add_argument("--force", action="store_true", help="Refresh even when a player chart is still fresh.")
+    args = parser.parse_args()
     if not 1 <= args.max_players <= 10:
         raise SystemExit("--max-players must be between 1 and 10.")
     names = [x.strip() for x in args.player_names.split(",") if x.strip()] or None
-    if not 1 <= args.refresh_after_days <= 30:\n        raise SystemExit("--refresh-after-days must be between 1 and 30.")\n    run(args.max_players, args.season_year, names, args.dry_run,\n        args.refresh_after_days, args.force)\n
+    if not 1 <= args.refresh_after_days <= 30:
+        raise SystemExit("--refresh-after-days must be between 1 and 30.")
+    run(args.max_players, args.season_year, names, args.dry_run,
+        args.refresh_after_days, args.force)
+
 
 if __name__ == "__main__":
     try:
