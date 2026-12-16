@@ -40,7 +40,7 @@ export default function DataFreshness({ nba, odds, shotcharts }) {
       Object.keys(values.shots?.teams || {}).length < 5
     )
   }));
-  const issues = rows.filter(row => row.status !== "fresh");
+  const issues = rows.filter(row => row.status !== "fresh" || row.coverageLimited);
   return <section className="sp-freshness" aria-label="Data freshness">
     <div className="sp-freshness-head">
       <div><span className="sp-eyebrow">SOURCE MONITOR</span><b>Data freshness</b></div>
