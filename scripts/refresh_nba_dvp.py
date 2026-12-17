@@ -32,8 +32,8 @@ NBA_TEAMS = {
 }
 POSITIONS = ("G", "F", "C")
 POSITION_MAP = {
-    "PG": "G", "SG": "G", "G": "G", "GUARD": "G",
-    "SF": "F", "PF": "F", "F": "F", "FORWARD": "F",
+    "PG": "G", "POINTGUARD": "G", "SG": "G", "SHOOTINGGUARD": "G", "G": "G", "GUARD": "G",
+    "SF": "F", "SMALLFORWARD": "F", "PF": "F", "POWERFORWARD": "F", "F": "F", "FORWARD": "F",
     "C": "C", "CENTER": "C",
 }
 STATS = ("points", "rebounds", "assists", "steals", "blocks", "turnovers")
@@ -164,6 +164,10 @@ def normalize_boxscore(payload, scheduled_game):
     game_id = str(game.get("gameId") or "")
     if game_id != scheduled_game["game_id"]:
         raise ValueError("NBA CDN box-score game ID does not match schedule")
+    status = str(game.get("gameStatus") or "")
+    status_text = str(game.get("gameStatusText") or "").lower()
+    if status != "3" and "final" not in status_text:
+        raise ValueError("NBA CDN box score is not marked final")
     home = _normalize_side(game.get("homeTeam") or {})
     away = _normalize_side(game.get("awayTeam") or {})
     if home["team_id"] != scheduled_game["home_team_id"] or away["team_id"] != scheduled_game["away_team_id"]:
