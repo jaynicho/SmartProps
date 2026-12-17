@@ -7,7 +7,7 @@ Ambiguous hybrid labels are excluded rather than guessed.
 """
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 import os
 import re
 from pathlib import Path
@@ -266,12 +266,19 @@ def build_player_position_map(game_cache, scheduled_games):
         if starts < 3:
             continue
         latest = last5[-1]
+        try:
+            days_since_last_game = (datetime.now(timezone.utc).date() - date.fromisoformat(latest["date"])).days
+        except (TypeError, ValueError):
+            continue
+        if days_since_last_game < 0 or days_since_last_game > 14:
+            continue
         resolved[player_id] = {
             "position": position,
             "starts_last5": starts,
             "games_last5": len(last5),
             "team": latest["team"],
             "last_game_date": latest["date"],
+            "days_since_last_game": days_since_last_game,
             "name": latest["name"],
         }
     return resolved
