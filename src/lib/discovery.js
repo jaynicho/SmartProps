@@ -113,7 +113,9 @@ function assessOpportunity({ defense, windows, l10Average, l20Average, seasonAve
       : `Opponent DvP is ${weakness.toLowerCase()} (L10 rank #${defense.rank}/30; ${defensiveSample} stat games), not a soft spot.`);
     reasons.push(`DvP trend: L20 ${defense.tierL20==="unranked"?"rank pending ("+(defense.rankCountL20??0)+"/30)": "#"+defense.rankL20+"/30 "+defense.tierL20}; season ${defense.tierSeason==="unranked"?"rank pending ("+(defense.rankCountSeason??0)+"/30)": "#"+defense.rankSeason+"/30 "+defense.tierSeason}.`);
   } else reasons.push(defense
-    ? `DvP rank is unverified: ${defensiveSample} qualifying L10 stat games and ${rankCount??0}/30 teams ranked. No tier is assigned until all 30 teams meet the sample requirement.`
+    ? defensiveSample < 8
+      ? `Opponent DvP sample is only ${defensiveSample}/10 stat games; at least 8 are required before this team can receive a rank.`
+      : `DvP league coverage is ${rankCount??0}/30 teams for this stat. Partial-league ranks are withheld; no tier is assigned.`
     : "DvP data is missing; matchup is unverified.");
   reasons.push(`L10 exact-line OVER rate: ${l10.hits}/${l10.count} (${l10.pct??"—"}%); minimum 5 decided games.`);
   reasons.push(`L20 exact-line OVER rate: ${l20.hits}/${l20.count} (${l20.pct??"—"}%); minimum 8 decided games.`);
