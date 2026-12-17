@@ -60,13 +60,16 @@ class PositionDefenseTests(unittest.TestCase):
         self.assertTrue(all(row["points_allowed_rank_l10"] is None for row in feed["teams"]))
         self.assertTrue(all(row["points_allowed_rank_count_l10"] == 0 for row in feed["teams"]))
 
-    def test_ignores_unknown_positions_and_missing_stats(self):
+    def test_normalizes_fine_positions_and_ignores_unknown_positions(self):
         feed = build_position_defense([
             {"position": "PG", "games": [{"game_id": "x", "date": "2026-12-15", "opponent": "Alpha", "points": 99}]},
             {"position": "G", "games": [{"game_id": "y", "date": "2026-12-15", "opponent": "Beta", "points": None, "rebounds": ""}]},
+            {"position": "Unknown", "games": [{"game_id": "z", "date": "2026-12-15", "opponent": "Gamma", "points": 50}]},
         ])
         self.assertEqual(feed["position_granularity"], "G/F/C")
-        self.assertEqual(len(feed["teams"]), 0)
+        self.assertEqual(len(feed["teams"]), 1)
+        self.assertEqual(feed["teams"][0]["position"], "G")
+        self.assertEqual(feed["teams"][0]["points_allowed_l10"], 99)
 
 
 if __name__ == "__main__":
