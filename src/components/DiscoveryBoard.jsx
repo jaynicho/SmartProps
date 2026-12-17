@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Activity, ChevronRight } from "lucide-react";
 import { buildDiscoveryBoard, buildBestBets } from "../lib/discovery";
+import AIAnalysis from "./AIAnalysis.jsx";
 
 const safe = v => v === null || v === undefined || v === "" ? "—" : v;
 const oddsLabel = v => Number(v) > 0 ? "+" + v : String(v);
@@ -28,7 +29,7 @@ export default function DiscoveryBoard({ odds, roster, season, positionDefense, 
       <b className="pm-player-name">{row.player}</b><span className="pm-player-role">{row.team} vs {row.opponent} · {row.market.toUpperCase()}</span>
       <div className="pm-line-price"><div><small>FANDUEL OVER</small><b>{row.line}</b></div><div><small>FANDUEL PRICE</small><b className="pm-odds">{oddsLabel(row.odds)}</b></div><div><small>DEFENSE</small><b>{row.defense ? "#"+row.defense.rank+" · "+row.defense.allowed.toFixed(1)+" allowed" : "UNVERIFIED"}</b></div></div>
       <div className="pm-research-explanation" style={{marginTop:9,textAlign:"left"}}><b>PRICE VS HISTORICAL RESULTS</b><p>{row.historicalRate === null ? "Not enough decided L10 games to compare price." : "L10 cleared this line "+row.historicalRate+"% of the time; odds imply "+row.impliedProbability+"% break-even. Historical gap: "+(row.priceGap > 0 ? "+" : "")+row.priceGap+" percentage points. This is descriptive, not a predictive edge."}</p></div>
-      <div className="pm-card-open">OPEN MATCHUP RESEARCH <ChevronRight size={12}/></div>
+      <AIAnalysis row={row}/><div className="pm-card-open">OPEN MATCHUP RESEARCH <ChevronRight size={12}/></div>
      </button>)}</div> : <div className="pm-data-empty compact">No opportunities currently pass the defensive and player-evidence gates. SmartProp will not fill this list with weaker props.</div>}
    </section>
   )}
@@ -39,7 +40,7 @@ export default function DiscoveryBoard({ odds, roster, season, positionDefense, 
    <b className="pm-player-name">{row.player}</b><span className="pm-player-role">{row.team} vs {row.opponent} · {row.market.toUpperCase()}</span>
    <div className="pm-line-price"><div><small>FANDUEL OVER</small><b>{row.line}</b></div><div><small>AMERICAN ODDS</small><b className="pm-odds">{oddsLabel(row.odds)}</b></div><div><small>DEFENSE</small><b>{row.defense ? "#"+row.defense.rank+" · "+row.weaknessLabel : row.weaknessLabel}</b></div></div>
    <div className="pm-card-stats"><div><small>SEASON AVG</small><b>{safe(row.seasonAverage)}</b></div><div><small>L5 AVG</small><b>{safe(row.l5)}</b></div><div><small>L10 AVG</small><b>{safe(row.l10)}</b></div><div><small>L15 AVG</small><b>{safe(row.l15)}</b></div><div><small>L20 AVG</small><b>{safe(row.l20)}</b></div><div><small>L10 HIT</small><b>{row.windows[10].pct === null ? "—" : row.windows[10].pct+"%"}</b><small>{row.windows[10].hits}/{row.windows[10].count} decided</small></div></div>
-   <div className="pm-research-explanation" style={{marginTop:10,textAlign:"left"}}><b>{row.assessment.label.toUpperCase()}</b><p>{row.assessment.reasons.join(" ")}</p><b style={{display:"block",marginTop:8}}>MATCHUP DETAILS</b><p>{row.reasons.slice(row.assessment.reasons.length).join(" ")}</p></div><div className="pm-card-open">OPEN PLAYER RESEARCH <ChevronRight size={12}/></div>
+   <div className="pm-research-explanation" style={{marginTop:10,textAlign:"left"}}><b>{row.assessment.label.toUpperCase()}</b><p>{row.assessment.reasons.join(" ")}</p><b style={{display:"block",marginTop:8}}>MATCHUP DETAILS</b><p>{row.reasons.slice(row.assessment.reasons.length).join(" ")}</p></div><AIAnalysis row={row}/><div className="pm-card-open">OPEN PLAYER RESEARCH <ChevronRight size={12}/></div>
   </button>)}</div> : <div className="pm-no-lines"><Activity size={22}/><b>No matched props available</b><p>No joinable FanDuel over lines were found for these matchups, or the player/defensive data has not refreshed. No synthetic lines are created.</p></div>}
   <div className="court-data-note">Grades are deterministic evidence classifications, not projected probabilities or betting guarantees. Defensive ranks are broad G/F/C splits, not PG/SG/SF/PF/C. Hit rates exclude pushes. Lines and odds come from the supplied FanDuel feed. Missing or thin data lowers the grade instead of being estimated.</div>
  </div>;
