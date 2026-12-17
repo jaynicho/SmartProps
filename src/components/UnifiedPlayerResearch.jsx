@@ -3,7 +3,7 @@ import AIAnalysis from "./AIAnalysis.jsx";
 import { dvpTier, normalizeDvpTeam } from "../lib/dvpCalculator.js";
 const num=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?null:Number(v);
 const fmt=v=>v===null||v===undefined?"—":Number(v).toFixed(1);
-const broad=p=>({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"}[String(p||"").toUpperCase()]||String(p||"").toUpperCase());
+const broad=p=>String(p||"").toUpperCase();
 const normalize=s=>String(s||"").trim().toLowerCase();
 function tier(rank,count){const value=dvpTier(rank,count);return value==="neutral"?"middle":value==="tough"?"toughest":value;}
 export default function UnifiedPlayerResearch({player,opponent,market,markets,onMarketChange,marketValue,marketRows,games:gameRows=[],line,odds,quotes=[],injury,positionDefenseRows=[]}){
