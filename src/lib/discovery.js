@@ -23,8 +23,10 @@ function findPlayer(name, roster, seasonPlayers) {
   return seasonPlayer ? { ...rosterPlayer, ...seasonPlayer, id: rosterPlayer.id } : null;
 }
 function matchupDefense(opponent, position, market, defenseRows) {
+  const rawPosition = String(position || "").toUpperCase();
+  const broadPosition = ({PG:"G",SG:"G",G:"G",SF:"F",PF:"F",F:"F",C:"C"})[rawPosition] || rawPosition;
   const row = (defenseRows || []).find(d =>
-    normalize(d.team) === normalize(opponent) && String(d.position || "").toUpperCase() === String(position || "").toUpperCase()
+    normalize(d.team) === normalize(opponent) && String(d.position || "").toUpperCase() === broadPosition
   );
   if (!row) return null;
   const rank = num(row[market + "_allowed_rank_l10"]);
