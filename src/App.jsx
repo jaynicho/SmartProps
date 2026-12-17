@@ -467,7 +467,7 @@ export default function App(){
   <div className="pm-profile-columns" style={{gridTemplateColumns:"minmax(0,1fr)"}}>
   <div className="pm-profile-side">
    <ESPNMatchupCourt profile={espnPlayerProfile} defense={zoneDefense} opponentCode={code} opponentName={opponent}/>
-   <section className="pm-panel"><div className="pm-panel-head"><div><span className="eyebrow">TEAM DEFENSE</span><h3>Opponent tendencies</h3></div></div>{defense?<div className="pm-def-stats"><div><span>Games sampled</span><b>{safe(defense.games_sampled)}</b></div><div><span>Points allowed / game</span><b>{safe(defense.points_allowed_l10)}</b></div><div><span>Rebounds allowed / game</span><b>{safe(defense.rebounds_allowed_l10)}</b></div><div><span>Assists allowed / game</span><b>{safe(defense.assists_allowed_l10)}</b></div><small>Recent 10-day sample · {safe(defense.games_sampled)} games · not position-specific DvP.</small></div>:<div className="pm-data-empty compact">No team defense sample available.</div>}</section>
+   
    {injury&&<section className="pm-panel pm-injury"><span className="eyebrow">INJURY REPORT</span><b>{injury.status}</b><p>{injury.note}</p></section>}
   </div></div><div className="dunk-credit">Shot locations and zone data by <a href="https://dunkapi.com/data/nba-shot-chart-data" target="_blank" rel="noreferrer">DunkAPI</a>.</div></div>;
  }
