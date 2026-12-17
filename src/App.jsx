@@ -25,6 +25,8 @@ const fanDuelMarketLabel=k=>({
 }[k]||String(k||"").replace("player_","").replaceAll("_"," ").replace(" alternate","").toUpperCase());
 const teamName=c=>typeof c.team==="string"?c.team:c.team?.displayName||c.team?.name||"Unknown";
 const dateLabel=v=>v?new Date(v).toLocaleString("en-CA",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}):"Time TBA";
+const teamLogoCode=team=>{const abbr=rosterTeamAbbr(team);return ({SA:"sas",GS:"gs",NO:"no",NY:"ny",UTAH:"utah",WSH:"wsh",PHO:"phx"})[abbr]||String(abbr||"").toLowerCase();};
+function rosterTeamAbbr(team){return window.__smartPropsRoster?.find?.(p=>p.team===team)?.team_abbreviation||"";}
 
 function injuriesByName(feed){const map=new Map();for(const t of feed?.items||[])for(const i of t.injuries||[]){const n=i.athlete?.displayName;if(n)map.set(n.toLowerCase(),{status:i.status||i.type?.description||"Status unavailable",note:i.shortComment||i.longComment||""});}return map;}
 
@@ -113,7 +115,7 @@ export default function App(){
   <div style={{display:"grid",gridTemplateColumns:"minmax(0,1.7fr) repeat(3,minmax(38px,.65fr))",gap:5,paddingBottom:6,borderBottom:"1px solid #26372d",color:"#7e9586",font:"8px 'DM Mono',monospace"}}><span>TEAM / PROJ</span><span>SPREAD</span><span>ML</span><span>TOTAL</span></div>
   {[[g.away,"AWAY",g.awayProj,g.awaySpread,g.awayML,"O",g.awayBest,g.awayLineup],[g.home,"HOME",g.homeProj,g.homeSpread,g.homeML,"U",g.homeBest,g.homeLineup]].map(([team,side,proj,spread,ml,totalSide,best,lineup])=><div key={team}>
    <div style={{display:"grid",gridTemplateColumns:"minmax(0,1.7fr) repeat(3,minmax(38px,.65fr))",gap:5,alignItems:"center",padding:"9px 0 5px",borderBottom:"1px solid #1d2b22"}}>
-    <div style={{minWidth:0,display:"grid",gap:3}}><b style={{fontSize:11,color:"#e8f0e9",lineHeight:1.2}}>{team}</b><small style={{fontSize:8,color:"#91a69a"}}>{side} · PROJ {proj??"—"}</small></div>
+    <div style={{minWidth:0,display:"grid",gap:3}}><div style={{display:"flex",alignItems:"center",gap:7,minWidth:0}}><img src={"https://a.espncdn.com/i/teamlogos/nba/500/"+(({SA:"sas",GS:"gsw",NO:"nop",NY:"nyk",UTAH:"uta",WSH:"wsh"})[roster.find(p=>p.team===team)?.team_abbreviation]||String(roster.find(p=>p.team===team)?.team_abbreviation||"").toLowerCase())+".png"} alt="" aria-hidden="true" style={{width:25,height:25,objectFit:"contain",flex:"0 0 25px"}}/><b style={{fontSize:11,color:"#e8f0e9",lineHeight:1.2}}>{team}</b></div><small style={{fontSize:8,color:"#91a69a"}}>{side} · PROJ {proj??"—"}</small></div>
     <b style={{fontSize:10,color:"#d8e5da"}}>{spread===null?"—":spread>0?"+"+spread:spread}</b><b style={{fontSize:10,color:"#d8e5da"}}>{ml===null?"—":ml>0?"+"+ml:ml}</b><b style={{fontSize:10,color:"#d8e5da"}}>{g.total===null?"—":totalSide+" "+g.total}</b>
    </div>
    <div style={{padding:"3px 0 5px",fontSize:9,color:best?"#78dfa5":"#718276",textAlign:"left"}}>{best?<><b style={{color:"#a5edbd"}}>{best.player}</b> <span style={{color:"#77d99c"}}>{best.assessment.grade}</span> · {best.market.toUpperCase()} <span style={{color:"#81958a"}}>· DvP edge</span></>:"No qualified DvP player identified"}</div>
