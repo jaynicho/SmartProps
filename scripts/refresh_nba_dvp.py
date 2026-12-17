@@ -275,7 +275,7 @@ def normalize_summary(payload, scheduled_game):
     }
 
 
-def build_player_position_map(game_cache):
+def build_player_position_map(game_cache, today=None):
     appearances = defaultdict(list)
     for game in sorted(game_cache.values(), key=lambda row: (row.get("date", ""), row.get("game_id", ""))):
         for player in game.get("players", []) or []:
@@ -289,7 +289,7 @@ def build_player_position_map(game_cache):
                 "position": player.get("position"),
             })
     resolved = {}
-    today = utc_now().date()
+    today = today or utc_now().date()
     for player_id, rows in appearances.items():
         if not rows:
             continue
@@ -394,19 +394,23 @@ def build_position_defense(game_cache, scheduled_games, schedule_errors=None):
             row["games_sampled"] = row["valid_games"]
             rows.append(row)
 
-    for window, minimum in MIN_RANK_SAMPLES.items():
-        for stat in STATS:
-            candidates = [
-                row for row in rows
-                if row[f"{stat}_allowed_{window}"] is not None
-                and row[f"{stat}_games_{window}"] >= minimum
-            ]
-            rank_count = len(candidates)
-            ranked = sorted(candidates, key=lambda row: (row[f"{stat}_allowed_{window}"], row["team"]))
-            rank_by_team = {row["team_id"]: index + 1 for index, row in enumerate(ranked)} if rank_count == 30 else {}
-            for row in rows:
-                row[f"{stat}_allowed_rank_{window}"] = rank_by_team.get(row["team_id"])
-                row[f"{stat}_allowed_rank_count_{window}"] = rank_count
+    for position in POSITIONS:
+        for window, minimum in MIN_RANK_SAMPLES.items():
+            for stat in STATS:
+                candidates = [
+                    row for row in rows
+                    if row["position"] == position
+                    and row[f"{stat}_allowed_{window}"] is not None
+                    and row[f"{stat}_games_{window}"] >= minimum
+                ]
+                rank_count = len(candidates)
+                ranked = sorted(candidates, key=lambda row: (row[f"{stat}_allowed_{window}"], row["team"]))
+                rank_by_team = {row["team_id"]: index + 1 for index, row in enumerate(ranked)} if rank_count == 30 else {}
+                for row in rows:
+                    if row["position"] != position:
+                        continue
+                    row[f"{stat}_allowed_rank_{window}"] = rank_by_team.get(row["team_id"])
+                    row[f"{stat}_allowed_rank_count_{window}"] = rank_count
 
     player_positions = build_player_position_map(game_cache)
     schedule_game_count = len(scheduled_games)
