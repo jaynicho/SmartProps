@@ -480,7 +480,6 @@ def main():
     season_start = date(season_year - 1, 10, 1)
     snapshot = read_json(DATA_PATH, {})
     cache = read_json(CACHE_PATH, {})
-    athlete_positions = cache.get("athlete_positions", {}) if isinstance(cache.get("athlete_positions"), dict) else {}
     if int(cache.get("collector_version") or 0) < 3:
         game_cache = {}
     else:
@@ -522,12 +521,6 @@ def main():
     season_game_ids = {game["game_id"] for game in scheduled_games}
     game_cache = {game_id: row for game_id, row in game_cache.items() if game_id in season_game_ids}
 
-    player_ids = sorted({
-        str(player.get("player_id"))
-        for game in game_cache.values()
-        for player in (game.get("players") or [])
-        if player.get("player_id")
-    })
     # ESPN Core NBA profiles also use broad G/F/C labels; do not pretend they resolve five positions.
     positions_resolved = resolve_cached_game_positions(game_cache, {})
 
