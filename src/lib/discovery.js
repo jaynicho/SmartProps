@@ -154,8 +154,9 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const tier = defense ? dvpTier(defense.rank, defense.rankCount) : "unranked";
       const weaknessLabel = tier === "soft" ? "SOFT SPOT" : tier === "neutral" ? "NEUTRAL" : tier === "tough" ? "TOUGH" : "DVP RANK UNVERIFIED";
       const reasons = [];
-      if (defense) reasons.push(`${opponent} ranks #${defense.rank} of ${positionDefense.filter(d => d.position === player.position && num(d[market + "_allowed_rank_l10"]) !== null).length || 30} in ${player.position} ${market} allowed (${defense.allowed.toFixed(1)} per game, ${defense.sample} games).`);
-      else reasons.push(`No verified ${player.position || "position"}-specific ${market} defense rank is available for ${opponent}; defensive weakness is ungraded.`);
+      if (defense && dvpTier(defense.rank, defense.rankCount) !== "unranked") reasons.push(`${opponent} ranks #${defense.rank}/30 (${defense.tier}) for ${defense.position} ${market} allowed (${defense.allowed.toFixed(1)} per game; ${defense.sample} qualifying games).`);
+      else if (defense) reasons.push(`${opponent} allows ${defense.allowed.toFixed(1)} ${market} per game to ${defense.position}, but the DvP rank is pending (${defense.rankCount ?? 0}/30 teams meet the sample requirement).`);
+      else reasons.push(`No verified ${player.position || "position"}-group ${market} defense data is available for ${opponent}; defensive weakness is ungraded.`);
       if (edge !== null) reasons.push(`${player.player} averages ${formAverage.toFixed(1)} ${market} over the recent-form baseline versus the actual ${line} FanDuel over line (${edge >= 0 ? "+" : ""}${edge.toFixed(1)}).`);
       if (windows[10].pct !== null) reasons.push(`L10 cleared this line in ${windows[10].hits} of ${windows[10].count} decided games (${windows[10].pct}%; pushes excluded).`);
       if (shot) reasons.push(`Shot-zone fit: ${shot.zone.replaceAll("_"," ")} — player produces ${shot.playerPps.toFixed(2)} points/shot vs ${shot.playerExpected.toFixed(2)} expected, while ${opponent} allows ${shot.allowedPps.toFixed(2)} vs ${shot.allowedExpected.toFixed(2)} expected (${shot.opponentAttempts} opponent attempts).`);
