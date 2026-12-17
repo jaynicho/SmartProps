@@ -66,7 +66,29 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   const found=rosterMatches.length===1?rosterMatches[0]:rosterMatches.find(p=>queryName.includes(normalizePlayerName(p.name)))||contextPlayer;
   if(!found){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I couldn't match a player name in the current NBA roster. Try a full name, for example: “Should I take Jayson Tatum over 25.5 points?”"}]);setQuestion("");return;}
   const player=seasonByName.get(normalizePlayerName(found.name));
-  if(!player){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I found "+found.name+" on the roster, but there is no matching verified game-log profile in the current feed."}]);setQuestion("");return;}
+  const asksExploit=/\\b(exploit|take advantage|weakness|weak spot|defensive matchup|matchup|defend|defense|defence|allow|allows|allowed)\\b/.test(normalized);
+  if(!player&&asksExploit){
+   const playerId=found.player_id??found.id;
+   const posRecord=playerPositions[String(playerId)]||{};
+   const position=String(posRecord.position||found.position||found.pos||"").toUpperCase();
+   const matchup=games.map(g=>({teams:g.competitions?.[0]?.competitors||[]})).find(x=>x.teams.some(t=>String(t.team?.displayName||t.team?.name||t.team||"").toLowerCase()===String(found.team).toLowerCase()));
+   const opponent=matchup?.teams.map(t=>t.team?.displayName||t.team?.name||t.team).find(t=>String(t).toLowerCase()!==String(found.team).toLowerCase())||"";
+   const rows=position&&opponent?positionDefenseRows.filter(r=>normalizeDvpTeam(r.team)===normalizeDvpTeam(opponent)&&String(r.position||"").toUpperCase()===position):[];
+   const stats=["points","rebounds","assists","steals","blocks"];
+   const ranked=rows.flatMap(r=>stats.map(stat=>({stat,allowed:num(r[stat+"_allowed_l10"]),rank:num(r[stat+"_allowed_rank_l10"]),count:num(r[stat+"_allowed_rank_count_l10"]),games:num(r[stat+"_games_l10"])}))).filter(x=>x.rank!==null&&x.count===30);
+   const soft=ranked.filter(x=>x.rank>=21&&x.rank<=30).sort((a,b)=>b.rank-a.rank);
+   const tough=ranked.filter(x=>x.rank>=1&&x.rank<=10).sort((a,b)=>a.rank-b.rank);
+   const lead=soft[0]||null;
+   const text= !opponent ? found.name+" is on "+found.team+", but no confirmed opponent is available on the current slate. I can still answer once the matchup is confirmed; a missing game-log profile does not block defensive analysis."
+    : !position ? found.name+"’s opponent is "+opponent+", but the current feed does not verify his playing position, so I won’t guess a position-specific DvP matchup. The game-log profile is also unavailable; defensive ranks cannot be assigned reliably yet."
+    : !ranked.length ? found.name+" is facing "+opponent+" at "+position+", but the current feed has no complete 30-team L10 DvP ranks for that position. I can confirm the matchup, but won’t invent a defensive weakness."
+    : lead ? found.name+" ("+found.team+") can look to attack "+opponent+"’s "+position+" defense, which is softest against "+lead.stat+" (rank #"+lead.rank+"/30; "+lead.allowed+" allowed per game across "+(lead.games??"—")+" games). Other soft spots: "+soft.slice(1,3).map(x=>x.stat+" #"+x.rank).join(", ")+". Toughest areas: "+(tough.length?tough.slice(0,2).map(x=>x.stat+" #"+x.rank).join(", "):"none fully ranked")+". His verified game-log profile is missing, so this is a matchup scouting read—not a prop projection."
+    : found.name+" is facing "+opponent+" at "+position+". The available complete L10 ranks show no soft defensive spot (#21–#30) against that position. Toughest areas: "+(tough.length?tough.slice(0,3).map(x=>x.stat+" #"+x.rank).join(", "):"not established")+". His game-log profile is missing, so I can assess the matchup but not calculate a reliable prop probability.";
+   setAnalysis({kind:"matchup",player:found.name,team:found.team,opponent,position,soft,tough,ranked});
+   setMessages(old=>[...old,userMessage,{role:"assistant",text,metrics:[{label:"DEF VS "+(position||"POS"),value:lead?"#"+lead.rank:"—"},{label:"EDGE",value:"N/A"},{label:"PROB",value:"N/A"}]}]);
+   setQuestion("");return;
+  }
+  if(!player){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I found "+found.name+" on the roster. His game-log profile is unavailable, but I can still check his confirmed matchup, position-specific defensive ranks and injury context. Ask about his opponent’s weaknesses or a prop line once a verified line is available."}]);setQuestion("");return;}
   const market=markets.find(m=>m.aliases.some(a=>normalized.includes(a)))||markets[0];
   const lineMatch=normalized.match(/\b(?:over|under|o|u)\s*(\d+(?:\.\d+)?)/i)||normalized.match(/\b(\d+\.\d+)\s*(?:points|pts|rebounds|reb|assists|ast|threes|3pm)/i);
   const line=lineMatch?Number(lineMatch[1]):null,side=/\bunder\b|\bu\s*\d/.test(normalized)?"under":"over";
