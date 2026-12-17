@@ -1090,3 +1090,10 @@
 .pm-game-log-chart .pm-unified-loghead span{font-size:9px;color:#9eacc0;text-align:right}
 
 .pm-game-log-chart .pm-unified-chart-svg{aspect-ratio:390 / 258}
+
+/* Clear return path from player profile to player props */
+.pm-profile-crumb .pm-crumb-back{padding:7px 10px;border:1px solid #347a55;border-radius:6px;background:#12291c;color:#8cebb0;font:900 9px "DM Mono",monospace;letter-spacing:.04em}
+.pm-profile-crumb .pm-crumb-back:hover{background:#1a3c29;color:#c0f7d3;border-color:#55b77c}
+.pm-profile-actions .pm-back-to-props{border-color:#3b8e60;background:#153522;color:#a4f0bd;font-weight:900;white-space:nowrap}
+.pm-profile-actions .pm-back-to-props:hover{background:#1d4b30;border-color:#65d78c;color:#e0ffea}
+@media(max-width:650px){.pm-profile-actions .pm-back-to-props{flex:1;min-height:40px;font-size:11px}.pm-profile-crumb .pm-crumb-back{min-height:34px;font-size:10px}}
