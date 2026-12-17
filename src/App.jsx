@@ -386,8 +386,8 @@ export default function App(){
   const Signal=({item,kind})=>item?<div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"||kind==="best-tough"?"disadvantage":"neutral")}><small>{kind==="soft"?"SOFT DvP SPOT · POTENTIAL OPENING":kind==="tough"?"TOUGHEST DvP AREA":kind==="best-tough"?"BEST AVAILABLE MATCHUP · STILL TOUGH":"BEST AVAILABLE MATCHUP · NEUTRAL"}</small><b>{item.label}</b><p>{rankSentence(item)}</p><p className="dvp-support-copy">{supportCopy(item)}</p><small className="dvp-player-reference">{playerReference(item)}</small></div>:null;
   const coverageText=stats.map(x=>x.label+": "+x.coverage+"/30 teams; opponent sample "+x.sample+"/10").join(" · ");
   return <section className="pm-panel matchup-read pm-dvp-first-look">
-   <div className="pm-panel-head"><div><span className="eyebrow">FIRST LOOK · DEFENSE VS POSITION</span><h3>{opponent?opponent+" vs "+positionLabel:"Opponent DvP overview"}</h3></div><span className="pm-panel-meta">#1–10 TOUGH · #11–20 NEUTRAL · #21–30 SOFT</span></div>
-   <div className="dvp-rank-explainer"><b>Strict 30-team scale:</b> #1–#10 = tough, #11–#20 = neutral, #21–#30 = soft. A rank is only valid when all 30 teams meet the minimum sample for that stat. Partial rankings are never stretched or called soft.</div>
+   <div className="pm-panel-head"><div><span className="eyebrow">FIRST LOOK · DEFENSE VS POSITION</span><h3>{opponent?opponent+" vs "+positionLabel:"Opponent DvP overview"}</h3></div></div>
+   <div className="dvp-rank-explainer">#1–#10 = Tough · #11–#20 = Neutral · #21–#30 = Soft</div>
    {soft||tough||bestAvailable?<div className="matchup-signal-grid">
     {soft?<Signal item={soft} kind="soft"/>:<Signal item={bestAvailable} kind={bestAvailable?.tier==="tough"?"best-tough":"neutral"}/>}
     {tough&&soft?<Signal item={tough} kind="tough"/>:null}
