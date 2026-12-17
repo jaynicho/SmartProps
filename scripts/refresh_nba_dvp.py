@@ -176,7 +176,7 @@ def _normalize_side(team):
         if player_id:
             player_rows.append({
                 "player_id": player_id,
-                "name": str(player.get("name") or player.get("nameI") or ""),
+                "name": str((" ".join([str(player.get("firstName") or "").strip(), str(player.get("familyName") or "").strip()])).strip() or player.get("name") or player.get("nameI") or ""),
                 "played": played,
                 "starter": bool(starter and position),
                 "position": position if starter else None,
