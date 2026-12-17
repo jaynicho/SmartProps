@@ -118,6 +118,11 @@ class OfficialDvpTests(unittest.TestCase):
         guards = [row for row in feed["teams"] if row["position"] == "G"]
         self.assertTrue(all(row["points_allowed_rank_l10"] is None for row in guards))
         self.assertTrue(all(row["points_allowed_rank_count_l10"] < 30 for row in guards))
+        affected = {schedule[-1]["home_team_id"], schedule[-1]["away_team_id"]}
+        for row in guards:
+            if row["team_id"] in affected:
+                self.assertIsNone(row["points_allowed_l10"])
+                self.assertEqual(row["points_games_l10"], 0)
 
     def test_incomplete_league_does_not_create_soft_rank(self):
         schedule, cache = make_schedule_and_cache()
