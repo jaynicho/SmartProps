@@ -178,12 +178,16 @@ def month_starts(start_date, end_date):
             month = 1
 
 
+def filter_nba_schedule(games, allowed_team_ids):
+    allowed = {str(value) for value in (allowed_team_ids or [])}
+    return [
+        game for game in games
+        if len(game.get("teams") or []) == 2
+        and all(str(team.get("team_id")) in allowed for team in game["teams"])
+    ]
+
+
 def fetch_season_schedule(season_start, end_date, allowed_team_ids=None):
-    allowed_team_ids = {str(value) for value in (allowed_team_ids or [])}
-    def nba_only(rows):
-        if not allowed_team_ids:
-            return rows
-        return [game for game in rows if len(game["teams"]) == 2 and all(team["team_id"] in allowed_team_ids for team in game["teams"])]
     games_by_id = {}
     errors = []
     for month_start in month_starts(season_start, end_date):
@@ -193,7 +197,7 @@ def fetch_season_schedule(season_start, end_date, allowed_team_ids=None):
         month_end = min(end_date, next_month - timedelta(days=1))
         try:
             payload = fetch_json(url)
-            month_games = nba_only(parse_scoreboard(payload, season_start, end_date))
+            month_games = filter_nba_schedule(parse_scoreboard(payload, season_start, end_date), allowed_team_ids)
         except Exception:
             month_games = []
         # A real full-month NBA schedule contains many games. If ESPN returns
@@ -208,7 +212,7 @@ def fetch_season_schedule(season_start, end_date, allowed_team_ids=None):
                 day_url = f"{BASE}/scoreboard?{urllib.parse.urlencode({'dates': cursor.strftime('%Y%m%d'), 'seasontype': 2, 'limit': 1000})}"
                 try:
                     day_payload = fetch_json(day_url)
-                    for game in nba_only(parse_scoreboard(day_payload, season_start, end_date)):
+                    for game in filter_nba_schedule(parse_scoreboard(day_payload, season_start, end_date), allowed_team_ids):
                         games_by_id[game["game_id"]] = game
                 except Exception as exc:
                     errors.append(f"{cursor.isoformat()}: {exc}")
