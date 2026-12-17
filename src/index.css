@@ -1223,3 +1223,10 @@
 @media(max-width:650px){
  .sp-app .pm-player-banner .pm-player-photo img{transform:scale(1.42)!important}
 }
+
+
+/* Fine-tune player portrait scale: slightly larger while keeping the feet anchored */
+.sp-app .pm-player-banner .pm-player-photo img{transform:scale(1.62)!important}
+@media(max-width:650px){
+ .sp-app .pm-player-banner .pm-player-photo img{transform:scale(1.55)!important}
+}
