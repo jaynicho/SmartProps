@@ -15,15 +15,15 @@ from scripts.refresh_nba_dvp import (
 
 
 class ESPNBoxscoreDvPTests(unittest.TestCase):
-    def test_exact_five_positions_only(self):
-        self.assertEqual(normalize_position({"abbreviation": "PG"}), "PG")
-        self.assertEqual(normalize_position("Point Guard"), "PG")
-        self.assertEqual(normalize_position("Shooting Guard"), "SG")
-        self.assertEqual(normalize_position("Small Forward"), "SF")
-        self.assertEqual(normalize_position("Power Forward"), "PF")
+    def test_only_verified_three_position_groups_are_used(self):
+        self.assertEqual(normalize_position({"abbreviation": "PG"}), "G")
+        self.assertEqual(normalize_position("Point Guard"), "G")
+        self.assertEqual(normalize_position("Shooting Guard"), "G")
+        self.assertEqual(normalize_position("Small Forward"), "F")
+        self.assertEqual(normalize_position("Power Forward"), "F")
         self.assertEqual(normalize_position("Center"), "C")
-        self.assertIsNone(normalize_position("G"))
-        self.assertIsNone(normalize_position("F"))
+        self.assertEqual(normalize_position("G"), "G")
+        self.assertEqual(normalize_position("F"), "F")
         self.assertIsNone(normalize_position("G-F"))
         self.assertIsNone(normalize_position(None))
 
@@ -101,15 +101,15 @@ class ESPNBoxscoreDvPTests(unittest.TestCase):
             }
         }
         game = {"game_id": "401700001", "date": "2026-12-16"}
-        result = normalize_summary(payload, game, {"103": "SF"})
+        result = normalize_summary(payload, game, {"103": "F"})
         self.assertEqual(len(result["players"]), 4)
         self.assertTrue(result["position_complete"])
         bench = next(player for player in result["players"] if player["player_id"] == "102")
-        self.assertEqual(bench["position"], "PG")
+        self.assertEqual(bench["position"], "G")
         self.assertFalse(bench["starter"])
         self.assertEqual(bench["stats"]["points"], 5)
         resolved = next(player for player in result["players"] if player["player_id"] == "103")
-        self.assertEqual(resolved["position"], "SF")
+        self.assertEqual(resolved["position"], "F")
 
     def test_schedule_excludes_non_nba_opponents(self):
         games = [
@@ -126,10 +126,10 @@ class ESPNBoxscoreDvPTests(unittest.TestCase):
                 {"player_id": "102", "position": "C", "minutes": 20},
             ]}
         }
-        resolved = resolve_cached_game_positions(cache, {"101": "PG"})
+        resolved = resolve_cached_game_positions(cache, {"101": "G"})
         self.assertEqual(resolved, 1)
         self.assertTrue(cache["g1"]["position_complete"])
-        self.assertEqual(cache["g1"]["players"][0]["position"], "PG")
+        self.assertEqual(cache["g1"]["players"][0]["position"], "G")
 
     def test_unknown_athlete_position_keeps_game_incomplete(self):
         cache = {"g1": {"players": [{"player_id": "101", "position": None, "minutes": 20}]}}
@@ -146,17 +146,17 @@ class ESPNBoxscoreDvPTests(unittest.TestCase):
                 "date": game_date,
                 "players": [
                     {"player_id": "101", "name": "Starter", "team_id": "1", "team": "Atlanta Hawks",
-                     "position": "PG" if index < 4 else "SG", "minutes": 25},
+                     "position": "G", "minutes": 25},
                     {"player_id": "102", "name": "Bench", "team_id": "1", "team": "Atlanta Hawks",
-                     "position": "SG", "minutes": 12},
+                     "position": "G", "minutes": 12},
                     {"player_id": "103", "name": "Position Switcher", "team_id": "1", "team": "Atlanta Hawks",
-                     "position": "PG" if index < 2 else "SG" if index < 4 else None, "minutes": 10},
+                     "position": "G" if index < 4 else "F", "minutes": 10},
                 ],
             }
         result = build_player_position_map(cache, today=today)
-        self.assertEqual(result["101"]["position"], "PG")
-        self.assertEqual(result["101"]["position_games_last5"], 4)
-        self.assertEqual(result["102"]["position"], "SG")
+        self.assertEqual(result["101"]["position"], "G")
+        self.assertEqual(result["101"]["position_games_last5"], 5)
+        self.assertEqual(result["102"]["position"], "G")
         self.assertEqual(result["102"]["position_games_last5"], 5)
         self.assertNotIn("103", result)
 
@@ -174,7 +174,7 @@ class ESPNBoxscoreDvPTests(unittest.TestCase):
                     "name": "Traded Player",
                     "team_id": team_id,
                     "team": team_name,
-                    "position": "PG" if index < 3 else "SG",
+                    "position": "G",
                     "minutes": 20,
                 }],
             }
@@ -239,8 +239,8 @@ class ESPNBoxscoreDvPTests(unittest.TestCase):
         feed = build_position_defense(cache, schedule)
         self.assertTrue(feed["ok"])
         self.assertEqual(feed["coverage"]["league_team_coverage"], 30)
-        self.assertEqual(len(feed["teams"]), 150)
-        team0 = next(row for row in feed["teams"] if row["team_id"] == "0" and row["position"] == "PG")
+        self.assertEqual(len(feed["teams"]), 90)
+        team0 = next(row for row in feed["teams"] if row["team_id"] == "0" and row["position"] == "G")
         team29 = next(row for row in feed["teams"] if row["team_id"] == "29" and row["position"] == "PG")
         self.assertEqual(team0["points_allowed_rank_l10"], 1)
         self.assertEqual(team29["points_allowed_rank_l10"], 30)
