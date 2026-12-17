@@ -24,8 +24,8 @@ class PositionDefenseTests(unittest.TestCase):
     def test_sums_players_in_same_position_and_game(self):
         feed = build_position_defense([
             {"position": "G", "games": [{"game_id": "g1", "date": "2026-12-15", "opponent": "Atlanta Hawks", "points": 20, "rebounds": 3}]},
-            {"position": "G", "games": [{"game_id": "g1", "date": "2026-12-15", "opponent": "Alpha", "points": 10, "rebounds": 2}]},
-            {"position": "C", "games": [{"game_id": "g1", "date": "2026-12-15", "opponent": "Alpha", "points": 8}]},
+            {"position": "G", "games": [{"game_id": "g1", "date": "2026-12-15", "opponent": "Atlanta Hawks", "points": 10, "rebounds": 2}]},
+            {"position": "C", "games": [{"game_id": "g1", "date": "2026-12-15", "opponent": "Atlanta Hawks", "points": 8}]},
         ])
         guard = next(row for row in feed["teams"] if row["position"] == "G")
         center = next(row for row in feed["teams"] if row["position"] == "C")
@@ -71,7 +71,7 @@ class PositionDefenseTests(unittest.TestCase):
 
     def test_normalizes_fine_positions_and_ignores_unknown_positions(self):
         feed = build_position_defense([
-            {"position": "PG", "games": [{"game_id": "x", "date": "2026-12-15", "opponent": "Alpha", "points": 99}]},
+            {"position": "PG", "games": [{"game_id": "x", "date": "2026-12-15", "opponent": "Atlanta Hawks", "points": 99}]},
             {"position": "G", "games": [{"game_id": "y", "date": "2026-12-15", "opponent": "Boston Celtics", "points": None, "rebounds": ""}]},
             {"position": "Unknown", "games": [{"game_id": "z", "date": "2026-12-15", "opponent": "G League Ignite", "points": 50}]},
         ])
