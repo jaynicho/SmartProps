@@ -80,7 +80,7 @@ class ESPNBoxscoreDvPTests(unittest.TestCase):
                                  "starter": True, "stats": ["30:00", "20", "5", "7", "1", "0", "2"]},
                                 {"athlete": {"id": "102", "displayName": "Bench Guard", "position": {"abbreviation": "PG"}},
                                  "starter": False, "stats": ["12:00", "5", "2", "1", "0", "0", "1"]},
-                                {"athlete": {"id": "103", "displayName": "Unclassified Player", "position": {"abbreviation": "G"}},
+                                {"athlete": {"id": "103", "displayName": "Unclassified Player", "position": None},
                                  "starter": False, "stats": ["10:00", "2", "1", "0", "0", "0", "0"]},
                                 {"athlete": {"id": "104", "displayName": "Did Not Play", "position": {"abbreviation": "SG"}},
                                  "starter": False, "stats": ["0:00", "0", "0", "0", "0", "0", "0"]},
