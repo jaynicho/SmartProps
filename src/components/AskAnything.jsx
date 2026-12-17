@@ -39,7 +39,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   }
   const asksStrength=/\b(strength|strengths|strong|best defense|best at|good at|shut down|shuts down|toughest|strongest)\b/.test(normalized);
   const asksTeamDefense=/\b(weakness|weaknesses|weak|strength|strengths|strong|defen[cs]e|allow|allows|allowed|giving up|give up|against|position|positions|matchup|matchups)\b/.test(normalized);
-  if(matchedTeam&&asksTeamDefense){
+  if(matchedTeam&&asksTeamDefense&&!entities.primaryPlayer){
    const team=matchedTeam.name;
    const overall=teamDefenseRows.find(r=>normalizeDvpTeam(r.team)===normalizeDvpTeam(team))||null;
    const positions=positionDefenseRows.filter(r=>normalizeDvpTeam(r.team)===normalizeDvpTeam(team));
@@ -67,8 +67,24 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   }
   const found=entities.primaryPlayer;
   if(entities.hasMultiplePlayers){
-   const names=entities.players.map(p=>p.name);
-   setMessages(old=>[...old,userMessage,{role:"assistant",text:"I recognized multiple players: "+names.join(", ")+". I won't silently analyze only one. This multi-player request is identified, but side-by-side player evaluation is not yet enabled; ask for one player's prop or matchup at a time for a verified analysis."}]);setQuestion("");setAnalysis(null);return;
+   const market=markets.find(m=>m.aliases.some(a=>normalized.includes(a)))||markets[0];
+   const lineMatch=normalized.match(/\\b(?:over|under|o|u)\\s*(\\d+(?:\\.\\d+)?)/i);
+   const line=lineMatch?Number(lineMatch[1]):null;
+   const opponent=entities.teams.find(t=>!entities.players.some(p=>normalizeDvpTeam(p.team)===normalizeDvpTeam(t)))||"";
+   const rows=entities.players.map(p=>{
+    const profile=seasonByName.get(normalizePlayerName(p.name));
+    const logs=(profile?.games||[]).filter(g=>num(g[market.field])!==null);
+    const avg=n=>{const sample=logs.slice(0,n);return sample.length?sample.reduce((sum,g)=>sum+num(g[market.field]),0)/sample.length:null;};
+    const position=playerPositions[String(p.player_id??p.id)]?.position||p.position||"";
+    const defense=opponent?positionDefenseRows.find(r=>normalizeDvpTeam(r.team)===normalizeDvpTeam(opponent)&&String(r.position||"").toUpperCase()===String(position).toUpperCase()):null;
+    const rank=num(defense?.[market.key+"_allowed_rank_l10"]),count=num(defense?.[market.key+"_allowed_rank_count_l10"]);
+    const decided=line===null?[]:logs.slice(0,10).filter(g=>num(g[market.field])!==line);
+    const hits=line===null?null:decided.filter(g=>num(g[market.field])>line).length;
+    return {name:p.name,team:p.team,position,profile,l5:avg(5),l10:avg(10),season:avg(logs.length),rank:count===30?rank:null,hits,total:decided.length};
+   });
+   const comparison=rows.map(r=>r.name+" ("+r.team+") — "+market.label+": L5 "+(r.l5===null?"—":r.l5.toFixed(1))+", L10 "+(r.l10===null?"—":r.l10.toFixed(1))+", season "+(r.season===null?"—":r.season.toFixed(1))+(r.rank!==null&&opponent?" · "+opponent+" vs "+r.position+" DvP #"+r.rank+"/30":"")+(line!==null?" · over "+line+" L10 "+r.hits+"/"+r.total:"")+(r.profile?"":" · game logs missing")).join("\\n");
+   setAnalysis(null);
+   setMessages(old=>[...old,userMessage,{role:"assistant",text:"I identified "+rows.length+" players"+(opponent?" and the "+opponent+" matchup":"")+". Side-by-side recent-form comparison (same market for each):\\n"+comparison+"\\nThis is a descriptive comparison, not a projection. DvP is shown only where a complete 30-team positional rank exists."}]);setQuestion("");return;
   }
   const player=seasonByName.get(normalizePlayerName(found.name));
   const injuryImpact=buildInjuryImpact({player:found,roster,season,injuries});
