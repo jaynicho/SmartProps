@@ -406,6 +406,6 @@ export default function App(){
     <footer className="sp-footer">ESPN snapshot {updated} · FanDuel odds {odds?.updated_at?new Date(odds.updated_at).toLocaleString("en-CA",{timeZone:"America/Toronto"}):"unavailable"} · Team defense is not positional DvP. Verify sportsbook lines before betting.</footer>
    </main>
   </div>
-  <nav className="sp-bottom-nav">{navItems.map(([n,ic])=><button key={n} className={section===n?"active":""} onClick={()=>setSection(n)}><span>{ic}</span><small>{n==="Player Profile"?"Profile":n==="Player Props"?"Props":n==="Matchups"?"Matchup":n==="My Slip"?"Slip":n}</small></button>)}</nav>
+  <nav className="sp-bottom-nav">{[["Home","⌂"],["Discover","✦"],["ZONES","◉"],["Player Props","▤"]].map(([n,ic])=><button key={n} className={section===n?"active":""} onClick={()=>setSection(n)}><span>{ic}</span><small>{n==="Player Props"?"Props":n==="ZONES"?"Zones":n}</small></button>)}</nav>
  </div>;
 }
