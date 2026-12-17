@@ -104,7 +104,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    setQuestion("");return;
   }
   const asksExploit=/\b(exploit|take advantage|weakness|weak spot|defensive matchup|matchup|defend|defense|defence|allow|allows|allowed)\b/.test(normalized);
-  if(!player&&asksExploit){
+  if(asksExploit&&!intent.intents.includes("prop_analysis")){
    const playerId=found.player_id??found.id;
    const posRecord=playerPositions[String(playerId)]||{};
    const position=String(posRecord.position||found.position||found.pos||"").toUpperCase();
