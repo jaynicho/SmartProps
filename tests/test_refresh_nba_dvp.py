@@ -241,7 +241,7 @@ class ESPNBoxscoreDvPTests(unittest.TestCase):
         self.assertEqual(feed["coverage"]["league_team_coverage"], 30)
         self.assertEqual(len(feed["teams"]), 90)
         team0 = next(row for row in feed["teams"] if row["team_id"] == "0" and row["position"] == "G")
-        team29 = next(row for row in feed["teams"] if row["team_id"] == "29" and row["position"] == "PG")
+        team29 = next(row for row in feed["teams"] if row["team_id"] == "29" and row["position"] == "G")
         self.assertEqual(team0["points_allowed_rank_l10"], 1)
         self.assertEqual(team29["points_allowed_rank_l10"], 30)
         self.assertEqual(team0["points_allowed_rank_count_l10"], 30)
