@@ -2,7 +2,7 @@ import React,{useMemo,useState} from "react";
 import {MessageCircle,Send,ArrowUpRight,Sparkles,BarChart3} from "lucide-react";
 import {dvpTier,normalizeDvpTeam} from "../lib/dvpCalculator.js";
 const num=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?null:Number(v);
-const pct=v=>v===null?"—":Math.round(v)+"%";
+const pct=v=>v===null?"—":Number(v).toFixed(1)+"%";
 const implied=o=>o<0?Math.abs(o)/(Math.abs(o)+100)*100:100/(o+100)*100;
 const fmtOdds=o=>o>0?"+"+o:String(o);
 const markets=[
@@ -58,7 +58,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    }
    lines.push("Team-wide recent results: "+overallStats.map(x=>x.stat.toUpperCase()+" "+(x.allowed===null?"—":x.allowed)+"/game"+(x.rank!==null&&x.count===30?" · rank #"+x.rank+"/30":" · rank pending")).join(" | ")+".");
    lines.push("Position ranks use the current L10 sample; L20 is shown for trend context. Team-wide sample: "+(overall?.games_sampled??0)+" games. This separates team totals from position-specific DvP.");
-   setMessages(old=>[...old,userMessage,{role:"assistant",text:lines.join(" ")}]);setQuestion("");return;
+   setMessages(old=>[...old,userMessage,{role:"assistant",text:lines.join(" "),metrics:[{label:"BEST DEF VS",value:weak[0]?(weak[0].position+" · "+weak[0].stat.toUpperCase()):"NOT RANKED"},{label:"RANK",value:weak[0]?(("#"+weak[0].rank+"/30")):"—"},{label:"SAMPLE",value:weak[0]?(weak[0].games+" GAMES"):"—"}]}]);setQuestion("");return;
   }
   const found=[...roster].sort((a,b)=>String(b.name||"").length-String(a.name||"").length).find(p=>p.name&&normalized.includes(p.name.toLowerCase()));
   if(!found){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I couldn't match a player name in the current NBA roster. Try a full name, for example: “Should I take Jayson Tatum over 25.5 points?”"}]);setQuestion("");return;}
@@ -106,8 +106,8 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   const injuryLine=teammateAbsences.length?"Teammate availability: "+teammateAbsences.slice(0,5).map(x=>x.name+" ("+x.status+")").join(", ")+". These absences may open minutes or shots, but the feed does not prove a direct usage increase; confirm rotation/starting news before betting.":"Teammate availability: no confirmed teammate absence was matched to "+found.team+" in the connected injury feed. I won't invent an injury boost.";
   const priceLine="Betting check: "+(actualLine===null?"No line or matching FanDuel quote is available, so I cannot grade the price.":(l10?("L10 hit rate "+(l10.hits+"/"+l10.total)+" ("+pct(l10.pct)+")"):"L10 hit rate unavailable")+(price!==null?", FanDuel "+fmtOdds(price)+" (break-even "+fmt(breakEven)+"%)"+(edge!==null?", historical hit-rate difference "+(edge>0?"+":"")+fmt(edge)+" percentage points":""):", FanDuel price unavailable.") );
   const verdictLine=verdict==="PLAY"?"Verdict: PLAY candidate. The recent sample clears the price hurdle, the average is on the correct side of the line, and the opponent is not rated a tough matchup.":verdict==="LEAN"?"Verdict: LEAN only. There is some support in recent production, but the evidence is not strong enough for a top-tier recommendation.":"Verdict: PASS for now based on the player/line evidence—not simply because DvP is missing. Check the minutes trend, hit rate, price and role before reconsidering.";
-  const answer=actualLine===null?"I found "+result.player+". "+formLine+" "+minutesLine+" "+matchupLine+" "+injuryLine+" Add the exact FanDuel points line and odds for a price-sensitive verdict.": [formLine,minutesLine,matchupLine,injuryLine,priceLine,verdictLine].join("\\n\\n");
-  setMessages(old=>[...old,userMessage,{role:"assistant",text:answer}]);setQuestion("");
+  const answer=actualLine===null?"I found "+result.player+". "+formLine+" "+minutesLine+" "+matchupLine+" "+injuryLine+" Add the exact FanDuel points line and odds for a price-sensitive verdict.": [formLine,minutesLine,matchupLine,injuryLine,priceLine,verdictLine].join("\n\n");
+  setMessages(old=>[...old,userMessage,{role:"assistant",text:answer,metrics:[{label:"DEF VS POS",value:tier==="unranked"?"UNRANKED":("#"+rank+"/30")},{label:"EDGE",value:edge===null?"—":((edge>0?"+":"")+edge.toFixed(1)+"%")},{label:"PROB · L10",value:l10?.pct===null||l10?.pct===undefined?"—":(l10.pct.toFixed(1)+"%")}]}]);setQuestion("");
  };
  const isPlayerAnalysis=analysis?.kind!=="team"&&!!analysis?.market;
  const chartRows=isPlayerAnalysis?(analysis.logs||[]).slice(0,chartRange==="L3"?3:chartRange==="L5"?5:10).slice().reverse():[];
@@ -121,7 +121,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
     <div className="sp-ask-chat-head"><div className="sp-ask-avatar"><Sparkles size={17}/></div><div><b>SmartProps AI</b><small>{league} · Ask your prop question</small></div><span className="sp-ask-online">ONLINE</span></div>
     <div className="sp-ask-messages">
      {!messages.length&&<div className="sp-ask-welcome"><div className="sp-ask-welcome-icon"><MessageCircle size={22}/></div><h3>What are we researching?</h3><p>Ask about a player, prop line, matchup or price. I’ll check the available data and show what passes—and what doesn’t.</p><div className="sp-ask-chips">{quickPrompts.map(c=><button key={c} onClick={()=>runQuestion(c)}>{c}<ArrowUpRight size={12}/></button>)}</div></div>}
-     {messages.map((m,i)=><div className={"sp-chat-message "+m.role} key={i}><span className="sp-chat-label">{m.role==="user"?"YOU":"SMARTPROPS AI"}</span><p>{m.text}</p></div>)}
+     {messages.map((m,i)=><div className={"sp-chat-message "+m.role} key={i}><span className="sp-chat-label">{m.role==="user"?"YOU":"SMARTPROPS AI"}</span><p>{m.text}</p>{m.metrics?.length>0&&<div className="sp-prop-metrics sp-chat-metrics">{m.metrics.map(metric=><div key={metric.label}><small>{metric.label}</small><b>{metric.value}</b></div>)}</div>}</div>)}
     </div>
     <form className="sp-ask-input" onSubmit={e=>{e.preventDefault();runQuestion(question);}}><input value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Ask about a player, line or matchup…"/><button type="submit" disabled={!question.trim()} aria-label="Send question"><Send size={16}/></button></form>
    </section>
