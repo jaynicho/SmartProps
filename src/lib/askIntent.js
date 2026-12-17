@@ -1,14 +1,13 @@
 const normalize = value => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-/** Deterministic, multi-label intent routing. Entity resolution is performed by the caller
- * against the live roster/slate before the selected analysis modules run. */
+/** Deterministic multi-label intent routing. Entity resolution uses live roster/slate data. */
 export function routeAskIntent(question) {
   const q = normalize(question);
   const intents = [];
-  const injury = /\b(injur|out |out\b|doubtful|questionable|day to day|available|availability|teammate|who benefits|next man up|replacement|minutes bump|role change)\b/.test(q);
-  const prop = /\b(over|under|prop|line|odds|price|worth it|bet|hit rate|probability|prob)\b/.test(q);
-  const team = /\b(team|defense|defence|weakness|weak|strength|strong|allow|allows|allowed|giving up|matchup|positions)\b/.test(q);
-  const matchup = /\b(matchup|versus|\bvs\b|exploit|take advantage|defend|defense|defence|dvp)\b/.test(q);
+  const injury = /injur|\\bout\\b|doubtful|questionable|day to day|available|availability|teammate|who benefits|next man up|replacement|minutes bump|role change/.test(q);
+  const prop = /\\bover\\b|\\bunder\\b|prop|line|odds|price|worth it|\\bbet\\b|hit rate|probability|\\bprob\\b/.test(q);
+  const team = /\\bteam\\b|defens|weakness|\\bweak\\b|strength|\\bstrong\\b|allow|matchup|positions/.test(q);
+  const matchup = /matchup|versus|\\bvs\\b|exploit|take advantage|defend|defens|dvp/.test(q);
   if (injury) intents.push("injury_impact");
   if (team) intents.push("team_weakness");
   if (matchup) intents.push("player_matchup");
