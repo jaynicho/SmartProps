@@ -193,7 +193,8 @@ def fetch_season_schedule(season_start, end_date):
         # A real full-month NBA schedule contains many games. If ESPN returns
         # only a handful (for example, a single-day response), fetch the days
         # individually instead of trusting a partial month payload.
-        if (month_end - month_start).days >= 10 and len(month_games) < 10:
+        month_game_days = len({game["date"] for game in month_games})
+        if (month_end - month_start).days >= 10 and (len(month_games) < 10 or month_game_days < 5):
             month_games = []
         if not month_games:
             cursor = month_start
