@@ -353,8 +353,11 @@ export default function App(){
    const gap=valid(allowed)&&leagueAvg!==null?Number(allowed)-leagueAvg:null;
    const rank=row?.[stat+"_allowed_rank_l10"];
    const count=row?.[stat+"_allowed_rank_count_l10"];
+   const rankL20=row?.[stat+"_allowed_rank_l20"],countL20=row?.[stat+"_allowed_rank_count_l20"];
+   const rankSeason=row?.[stat+"_allowed_rank_season"],countSeason=row?.[stat+"_allowed_rank_count_season"];
    return {stat,label:({points:"Points",rebounds:"Rebounds",assists:"Assists"})[stat],allowed,rank,count,
-    tier:dvpTier(rank,count),playerAvg:player?.season_averages?.[stat],leagueAvg,gap,
+    tier:dvpTier(rank,count),rankL20,countL20,tierL20:dvpTier(rankL20,countL20),rankSeason,countSeason,tierSeason:dvpTier(rankSeason,countSeason),
+    playerAvg:player?.season_averages?.[stat],leagueAvg,gap,
     sample:row?.[stat+"_games_l10"]??0,coverage:count??0};
   }).filter(x=>valid(x.allowed));
   const ranked=stats.filter(x=>x.tier!=="unranked");
@@ -372,7 +375,8 @@ export default function App(){
    if(x.tier==="tough")return "Ranking ("+rank(x)+"): "+opponent+" allow the "+rankMeaning(x)+" "+x.label.toLowerCase()+" to "+broadLabel.toLowerCase()+" over their last "+x.sample+" games.";
    return "Ranking ("+rank(x)+"): "+opponent+" are in the neutral range for "+x.label.toLowerCase()+" allowed to "+broadLabel.toLowerCase()+".";
   };
-  const supportCopy=x=>fmt(x.allowed)+" allowed per game · League avg: "+fmt(x.leagueAvg)+" · "+leagueContext(x)+" · Sample: "+x.sample+"/10 games.";
+  const rankLabel=(rank,count,tier)=>tier==="unranked"?"pending":"#"+rank+"/30 "+tier;
+  const supportCopy=x=>fmt(x.allowed)+" allowed per game · League avg: "+fmt(x.leagueAvg)+" · "+leagueContext(x)+" · L10: "+rankLabel(x.rank,x.count,x.tier)+" · L20: "+rankLabel(x.rankL20,x.countL20,x.tierL20)+" · Season: "+rankLabel(x.rankSeason,x.countSeason,x.tierSeason)+".";
   const playerReference=x=>valid(x.playerAvg)?"Player's season average: "+fmt(x.playerAvg)+" per game (individual average; not directly comparable to the combined position-group total).":"Player season average unavailable.";
   const Signal=({item,kind})=>item?<div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"?"disadvantage":"neutral")}><small>{kind==="soft"?"SOFT DvP SPOT · POTENTIAL OPENING":kind==="tough"?"TOUGHEST DvP AREA":"BEST AVAILABLE MATCHUP · NOT A SOFT SPOT"}</small><b>{item.label}</b><p>{rankSentence(item)}</p><p className="dvp-support-copy">{supportCopy(item)}</p><small className="dvp-player-reference">{playerReference(item)}</small></div>:null;
   const coverage=stats.length?Math.max(...stats.map(x=>Number(x.coverage)||0)):0;
