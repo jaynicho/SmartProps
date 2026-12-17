@@ -1259,3 +1259,41 @@
 .sp-app.light-mode input,.sp-app.light-mode textarea,.sp-app.light-mode select{color:#17212b!important;background:#fff!important}
 .sp-app.light-mode input::placeholder,.sp-app.light-mode textarea::placeholder{color:#687789!important;opacity:1!important}
 .sp-app.light-mode svg text{fill:#263442!important}
+
+
+/* Light mode: preserve readable contrast inside green action and status surfaces */
+.sp-app.light-mode .sp-refresh,
+.sp-app.light-mode .sp-theme-toggle,
+.sp-app.light-mode .btn.primary,
+.sp-app.light-mode button.primary{
+ background:#d9f4e3!important;
+ border-color:#78c99a!important;
+ color:#124b2d!important;
+}
+.sp-app.light-mode .sp-refresh :is(span,svg),
+.sp-app.light-mode .sp-theme-toggle :is(span,svg),
+.sp-app.light-mode .btn.primary :is(span,svg),
+.sp-app.light-mode button.primary :is(span,svg){color:#124b2d!important;stroke:currentColor!important}
+.sp-app.light-mode .pm-game-lineup{
+ background:#e8f6ed!important;
+ border-left-color:#269653!important;
+}
+.sp-app.light-mode .pm-game-lineup>span,
+.sp-app.light-mode .pm-game-lineup>span.confirmed,
+.sp-app.light-mode .pm-game-lineup>span.expected,
+.sp-app.light-mode .pm-game-lineup>span.pending{
+ color:#155b35!important;
+}
+.sp-app.light-mode .pm-game-lineup small{color:#334b3d!important}
+.sp-app.light-mode .pm-roster-role strong,
+.sp-app.light-mode .pm-roster-open{color:#17683c!important}
+.sp-app.light-mode .pm-roster-role span,
+.sp-app.light-mode .pm-roster-stats small{color:#526273!important}
+.sp-app.light-mode .sp-nav-item.active,
+.sp-app.light-mode .sp-bottom-nav button.active{
+ background:#e1f4e8!important;
+ color:#125b34!important;
+ border-color:#a8d9b8!important;
+}
+.sp-app.light-mode .sp-nav-item.active *,
+.sp-app.light-mode .sp-bottom-nav button.active *{color:#125b34!important}
