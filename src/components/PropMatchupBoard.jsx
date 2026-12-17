@@ -1,6 +1,6 @@
 import React from "react";
 import { buildSplitSummary } from "../lib/propAnalytics";
-import { dvpTier } from "../lib/dvpCalculator.js";
+import { dvpTier, normalizeDvpTeam } from "../lib/dvpCalculator.js";
 
 const STAT_LABELS = [
   ["points", "PTS"], ["rebounds", "REB"], ["assists", "AST"],
@@ -18,7 +18,7 @@ export default function PropMatchupBoard({ playerName, position, opponent, marke
   const splits = statKey ? buildSplitSummary(games, statKey, line, opponent) : null;
   const rawPosition = String(position || "").toUpperCase();
   const positionKey = ({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"})[rawPosition] || rawPosition;
-  const dvp = positionDefenseRows.find(row => normalize(row.team) === normalize(opponent) && String(row.position || "").toUpperCase() === positionKey) || null;
+  const dvp = positionDefenseRows.find(row => normalizeDvpTeam(row.team) === normalizeDvpTeam(opponent) && String(row.position || "").toUpperCase() === positionKey) || null;
   const chartGames = games.slice(0, 10).slice().reverse();
   const values = chartGames.map(game => valueForGame(game)).filter(value => Number.isFinite(value));
   const max = Math.max(1, Number(line) || 0, ...values) * 1.2;
@@ -32,7 +32,7 @@ export default function PropMatchupBoard({ playerName, position, opponent, marke
     <div className="pm-matchup-chart">
       {chartGames.length ? chartGames.map((game,index) => {
         const value = valueForGame(game), hit = Number.isFinite(Number(line)) && value > Number(line);
-        const opponentRow = positionDefenseRows.find(row => normalize(row.team) === normalize(game.opponent) && String(row.position || "").toUpperCase() === positionKey);
+        const opponentRow = positionDefenseRows.find(row => normalizeDvpTeam(row.team) === normalizeDvpTeam(game.opponent) && String(row.position || "").toUpperCase() === positionKey);
         const rank = statKey ? opponentRow?.[statKey + "_allowed_rank_l10"] : null;
         return <div className="pm-matchup-bar-col" key={game.game_id || game.date || index}>
           <span className={"pm-matchup-rbadge " + tier(Number(rank), Number(opponentRow?.[statKey + "_allowed_rank_count_l10"] || 30))}>{dvpTier(rank, opponentRow?.[statKey + "_allowed_rank_count_l10"])==="unranked" ? "R:PENDING" : "R:" + rank}</span>
