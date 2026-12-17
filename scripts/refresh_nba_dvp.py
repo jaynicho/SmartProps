@@ -430,7 +430,7 @@ def build_position_defense(game_cache, scheduled_games, schedule_errors=None):
         "player_positions": player_positions,
         "teams": rows,
     }
-    feed["ok"] = team_coverage == 30 and schedule_game_count > 0 and not schedule_errors
+    feed["ok"] = team_coverage == 30 and schedule_game_count > 0 and valid_game_count > 0 and not schedule_errors
     return feed
 
 
@@ -484,7 +484,6 @@ def main():
 
     feed = build_position_defense(game_cache, scheduled_games, schedule_errors)
     feed["fetch_errors"] = fetch_errors[-40:]
-    feed["ok"] = feed["ok"] and not fetch_errors
     snapshot.setdefault("feeds", {})
     snapshot["feeds"]["position_defense"] = feed
     snapshot["feeds"]["position_defense_source"] = {
