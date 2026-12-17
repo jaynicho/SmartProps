@@ -5,7 +5,7 @@ const n = v => v === null || v === undefined || v === "" || !Number.isFinite(Num
 const pct = v => v === null ? "—" : v + "%";
 const americanImplied = odds => odds > 0 ? 100 / (odds + 100) * 100 : 10000 / (Math.abs(odds) + 100);
 const normalize = s => String(s || "").trim().toLowerCase();
-const broad = p => ({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"}[String(p || "").toUpperCase()] || String(p || "").toUpperCase());
+const broad = p => String(p || "").toUpperCase();
 
 function summarize(rows, valueOf, line, side, count) {
   const sample = rows.slice(0, count).map(g => n(valueOf(g))).filter(v => v !== null);
@@ -14,7 +14,7 @@ function summarize(rows, valueOf, line, side, count) {
   return {wins, count:decided.length, pushes:sample.length-decided.length, rate:decided.length ? Math.round(wins/decided.length*100) : null, average:sample.length ? sample.reduce((a,b)=>a+b,0)/sample.length : null};
 }
 
-export default function AIAnalysis({ player, opponent, market, marketRows = [], marketValue, quotes = [], positionDefenseRows = [], injury, row }) {
+export default function AIAnalysis({ player, opponent, market, marketRows = [], marketValue, quotes = [], positionDefenseRows = [], injury, row, dvpPosition = "" }) {
   if (row) {
     const priceGap = n(row.priceGap);
     const rowTier = dvpTier(row.defense?.rank, row.defense?.rankCount);
@@ -41,9 +41,9 @@ export default function AIAnalysis({ player, opponent, market, marketRows = [], 
   }
 
   const usableQuotes = (quotes || []).filter(q => n(q.line) !== null && n(q.odds) !== null && n(q.odds) !== 0 && ["over","under"].includes(normalize(q.side)));
-  const dvpPosition = broad(player?.position);
+  const dvpPositionKey = broad(dvpPosition);
   const dvpStat = ({points:"points",rebounds:"rebounds",assists:"assists",threes:"points",pts_ast:"points",pts_reb:"points",reb_ast:"rebounds",pts_reb_ast:"points",steals:"steals",blocks:"blocks",turnovers:"turnovers"})[market] || market;
-  const dvp = positionDefenseRows.find(r => normalizeDvpTeam(r.team) === normalizeDvpTeam(opponent) && String(r.position || "").toUpperCase() === dvpPosition);
+  const dvp = positionDefenseRows.find(r => normalizeDvpTeam(r.team) === normalizeDvpTeam(opponent) && String(r.position || "").toUpperCase() === dvpPositionKey);
   const rawRank = n(dvp?.[dvpStat + "_allowed_rank_l10"]);
   const rankCount = n(dvp?.[dvpStat + "_allowed_rank_count_l10"]);
   const rank = dvpTier(rawRank, rankCount) === "unranked" ? null : rawRank;

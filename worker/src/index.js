@@ -16,6 +16,61 @@ const json = (body, status = 200, origin = ALLOWED_ORIGIN) => new Response(JSON.
 
 const normalize = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 const teamAliases = { SA: "SAS", GS: "GSW", NO: "NOP", NY: "NYK", UTAH: "UTA", WSH: "WAS" };
+const NBA_CDN = "https://cdn.nba.com/static/json";
+const NBA_CDN_HEADERS = {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36",
+  "Accept": "application/json, text/plain, */*",
+  "Accept-Language": "en-US,en;q=0.9",
+  "Origin": "https://www.nba.com",
+  "Referer": "https://www.nba.com/"
+};
+
+async function nbaUpstream(url) {
+  const response = await fetch(url, { headers: NBA_CDN_HEADERS });
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(`NBA CDN returned HTTP ${response.status}`);
+  if (!payload || typeof payload !== "object") throw new Error("NBA CDN returned invalid JSON.");
+  return payload;
+}
+
+async function nbaSchedule(env, origin) {
+  const key = "nba:official-schedule:current";
+  const cached = await env.SHOTCHART_CACHE.get(key, "json");
+  if (cached) return json(cached, 200, origin);
+  const paths = [
+    "/staticData/scheduleLeagueV2.json",
+    "/staticData/scheduleLeagueV2_2.json",
+    "/staticData/scheduleLeagueV2_1.json"
+  ];
+  const failures = [];
+  for (const path of paths) {
+    try {
+      const payload = await nbaUpstream(`${NBA_CDN}${path}`);
+      const dates = payload?.leagueSchedule?.gameDates;
+      if (!Array.isArray(dates) || !dates.length) throw new Error("Schedule payload is missing leagueSchedule.gameDates.");
+      await env.SHOTCHART_CACHE.put(key, JSON.stringify(payload), { expirationTtl: 1800 });
+      return json(payload, 200, origin);
+    } catch (error) {
+      failures.push(`${path}: ${error.message}`);
+    }
+  }
+  throw new Error(`Official NBA schedule unavailable: ${failures.join(" | ")}`);
+}
+
+async function nbaBoxscore(url, env, origin) {
+  const gameId = String(url.searchParams.get("game_id") || "");
+  if (!/^002\d{7}$/.test(gameId)) return json({ error: "A valid 10-digit regular-season NBA game ID is required." }, 400, origin);
+  const key = `nba:official-boxscore:${gameId}`;
+  const cached = await env.SHOTCHART_CACHE.get(key, "json");
+  if (cached) return json(cached, 200, origin);
+  const payload = await nbaUpstream(`${NBA_CDN}/liveData/boxscore/boxscore_${gameId}.json`);
+  const game = payload?.game || {};
+  if (String(game.gameId || "") !== gameId || Number(game.gameStatus) !== 3) {
+    throw new Error(`Official box score ${gameId} is missing or not final.`);
+  }
+  await env.SHOTCHART_CACHE.put(key, JSON.stringify(payload), { expirationTtl: 3600 });
+  return json(payload, 200, origin);
+}
 
 async function dunkPost(tool, payload, env) {
   const response = await fetch(`${API}/${tool}`, {
@@ -126,11 +181,15 @@ export default {
       headers: { "Access-Control-Allow-Origin": corsOrigin, "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" }
     });
     if (origin && origin !== ALLOWED_ORIGIN) return json({ error: "Origin not allowed." }, 403, "null");
-    if (!env.DUNKAPI_API_KEY) return json({ error: "DunkAPI key is not configured on the server." }, 503, corsOrigin);
     if (!env.SHOTCHART_CACHE) return json({ error: "Shot chart cache is not configured." }, 503, corsOrigin);
     const url = new URL(request.url);
     try {
       if (request.method !== "GET") return json({ error: "Method not allowed." }, 405, corsOrigin);
+      // Fixed-path, read-only proxy for official NBA schedule and game box scores.
+      // This is not an arbitrary URL proxy and does not expose any API keys.
+      if (url.pathname === "/api/nba-schedule") return await nbaSchedule(env, corsOrigin);
+      if (url.pathname === "/api/nba-boxscore") return await nbaBoxscore(url, env, corsOrigin);
+      if (!env.DUNKAPI_API_KEY) return json({ error: "DunkAPI key is not configured on the server." }, 503, corsOrigin);
       if (url.pathname === "/api/player-chart") return await playerChart(url, env);
       if (url.pathname === "/api/team-defense-chart") return await teamChart(url, env);
       if (url.pathname === "/api/league-defense-zones") return await leagueDefenseZones(url, env);
