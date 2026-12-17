@@ -1,5 +1,5 @@
 import { hitRate } from "./analytics.js";
-import { dvpTier } from "./dvpCalculator.js";
+import { dvpTier, normalizeDvpTeam } from "./dvpCalculator.js";
 
 const CORE = {
   player_points: "points", player_points_alternate: "points",
@@ -26,7 +26,7 @@ function matchupDefense(opponent, position, market, defenseRows) {
   const rawPosition = String(position || "").toUpperCase();
   const broadPosition = ({PG:"G",SG:"G",G:"G",SF:"F",PF:"F",F:"F",C:"C"})[rawPosition] || rawPosition;
   const row = (defenseRows || []).find(d =>
-    normalize(d.team) === normalize(opponent) && String(d.position || "").toUpperCase() === broadPosition
+    normalizeDvpTeam(d.team) === normalizeDvpTeam(opponent) && String(d.position || "").toUpperCase() === broadPosition
   );
   if (!row) return null;
   const rank = num(row[market + "_allowed_rank_l10"]);
