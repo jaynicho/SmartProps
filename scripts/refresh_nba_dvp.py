@@ -110,7 +110,7 @@ def parse_schedule(payload):
 
 
 def position_bucket(value):
-    """Return only an unambiguous broad G/F/C position; never guess hybrids."""
+    """Return only an exact official starter slot; never infer bench positions."""
     token = str(value or "").strip().upper().replace(" ", "")
     if not token or any(separator in token for separator in ("-", "/", "&")):
         return None
