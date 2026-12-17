@@ -25,8 +25,6 @@ const fanDuelMarketLabel=k=>({
 }[k]||String(k||"").replace("player_","").replaceAll("_"," ").replace(" alternate","").toUpperCase());
 const teamName=c=>typeof c.team==="string"?c.team:c.team?.displayName||c.team?.name||"Unknown";
 const dateLabel=v=>v?new Date(v).toLocaleString("en-CA",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}):"Time TBA";
-const teamLogoCode=team=>{const abbr=rosterTeamAbbr(team);return ({SA:"sas",GS:"gs",NO:"no",NY:"ny",UTAH:"utah",WSH:"wsh",PHO:"phx"})[abbr]||String(abbr||"").toLowerCase();};
-function rosterTeamAbbr(team){return window.__smartPropsRoster?.find?.(p=>p.team===team)?.team_abbreviation||"";}
 
 function injuriesByName(feed){const map=new Map();for(const t of feed?.items||[])for(const i of t.injuries||[]){const n=i.athlete?.displayName;if(n)map.set(n.toLowerCase(),{status:i.status||i.type?.description||"Status unavailable",note:i.shortComment||i.longComment||""});}return map;}
 
