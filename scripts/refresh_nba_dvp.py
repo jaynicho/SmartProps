@@ -394,6 +394,7 @@ def build_position_defense(game_cache, scheduled_games, schedule_errors=None):
                         row[f"{stat}_allowed_{window}"] = None
                 row[f"games_{window}"] = len(valid_ids)
                 row[f"complete_{window}"] = complete
+            row["games_sampled"] = row["valid_games"]
             rows.append(row)
 
     for window, minimum in MIN_RANK_SAMPLES.items():
