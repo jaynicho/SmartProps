@@ -22,11 +22,13 @@ function findPlayer(name, roster, seasonPlayers) {
   );
   return seasonPlayer ? { ...rosterPlayer, ...seasonPlayer, id: rosterPlayer.id } : null;
 }
-function matchupDefense(opponent, position, market, defenseRows) {
-  const rawPosition = String(position || "").toUpperCase();
-  const broadPosition = ({PG:"G",SG:"G",G:"G",SF:"F",PF:"F",F:"F",C:"C"})[rawPosition] || rawPosition;
+function matchupDefense(opponent, position, market, defenseRows, startsLast5 = 0) {
+  // Official NBA box scores provide position slots only for starters. Do not
+  // assign those starter-only ranks to bench players based on roster position.
+  if (num(startsLast5) < 3) return null;
+  const exactPosition = String(position || "").toUpperCase();
   const row = (defenseRows || []).find(d =>
-    normalizeDvpTeam(d.team) === normalizeDvpTeam(opponent) && String(d.position || "").toUpperCase() === broadPosition
+    normalizeDvpTeam(d.team) === normalizeDvpTeam(opponent) && String(d.position || "").toUpperCase() === exactPosition
   );
   if (!row) return null;
   const rank = num(row[market + "_allowed_rank_l10"]);
@@ -143,7 +145,7 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const team = player.team;
       const opponent = normalize(team) === normalize(home) ? away : normalize(team) === normalize(away) ? home : "";
       if (!opponent) continue;
-      const defense = matchupDefense(opponent, player.position, market, positionDefense);
+      const defense = matchupDefense(opponent, player.position, market, positionDefense, player.starts_last5);
       const games = player.games || [];
       const windows = Object.fromEntries([5,10,15,20].map(n => [n, hitRate(games, market, line, n)]));
       const seasonAverage = num(player.season_averages?.[market]);
