@@ -341,10 +341,11 @@ export default function App(){
   const broad=({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"})[String(player?.position||"").toUpperCase()]||String(player?.position||"").toUpperCase();
   const broadLabel=({G:"Guards",F:"Forwards (SF + PF)",C:"Centers"})[broad]||broad;
   const norm=s=>String(s||"").trim().toLowerCase();
+  const valid=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v));
   const row=positionDefenseRows.find(r=>String(r.position||"").toUpperCase()===broad&&norm(r.team)===norm(opponent));
   const stats=["points","rebounds","assists"].map(stat=>{
    const allowed=row?.[stat+"_allowed_l10"];
-   const leagueRows=positionDefenseRows.filter(r=>String(r.position||"").toUpperCase()===broad&&Number.isFinite(Number(r[stat+"_allowed_l10"])));
+   const leagueRows=positionDefenseRows.filter(r=>String(r.position||"").toUpperCase()===broad&&valid(r[stat+"_allowed_l10"]));
    const leagueAvg=leagueRows.length?leagueRows.reduce((sum,r)=>sum+Number(r[stat+"_allowed_l10"]),0)/leagueRows.length:null;
    const gap=Number.isFinite(Number(allowed))&&leagueAvg!==null?Number(allowed)-leagueAvg:null;
    return {
@@ -361,7 +362,7 @@ export default function App(){
   const ordinal=n=>{const v=Number(n),m=v%100;if(m>=11&&m<=13)return v+"th";return v+(v%10===1?"st":v%10===2?"nd":v%10===3?"rd":"th");};
   const rankMeaning=x=>Number(x.rank)===1?"fewest allowed":Number(x.rank)===Number(x.count)?"most allowed":ordinal(x.rank)+"-fewest allowed";
   const leagueContext=x=>x.gap===null?"League comparison unavailable":Math.abs(x.gap)<0.05?"about league average":fmt(Math.abs(x.gap))+" "+(x.gap<0?"below":"above")+" league average ("+fmt(Math.abs(x.gap)/x.leagueAvg*100)+"% "+(x.gap<0?"less":"more")+")";
-  const playerReference=x=>Number.isFinite(Number(x.playerAvg))?"Player season average: "+fmt(x.playerAvg)+" per game. This is the player's own average—not a like-for-like comparison with the combined position-group total.":"Player season average unavailable.";
+  const playerReference=x=>valid(x.playerAvg)?"Player season average: "+fmt(x.playerAvg)+" per game. This is the player's own average—not a like-for-like comparison with the combined position-group total.":"Player season average unavailable.";
   const cardCopy=x=>opponent+" allowed "+fmt(x.allowed)+" "+x.label.toLowerCase()+" per game to all "+broadLabel.toLowerCase()+". League average: "+fmt(x.leagueAvg)+". "+leagueContext(x)+". "+rank(x)+" means "+rankMeaning(x)+". Sample: "+x.sample+" games. "+playerReference(x);
   return <section className="pm-panel matchup-read pm-dvp-first-look">
    <div className="pm-panel-head"><div><span className="eyebrow">FIRST LOOK · DEFENSE VS POSITION</span><h3>{opponent?opponent+" vs "+broadLabel:"Opponent DvP overview"}</h3></div><span className="pm-panel-meta">#1 FEWEST ALLOWED · #30 MOST ALLOWED</span></div>
