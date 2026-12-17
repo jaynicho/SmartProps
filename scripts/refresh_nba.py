@@ -14,7 +14,6 @@ import json
 import time
 import urllib.request
 
-from position_defense import build_position_defense
 
 # Daily free-data snapshot consumed by the SmartProp NBA dashboard.
 BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
