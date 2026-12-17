@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from "react";
 import AIAnalysis from "./AIAnalysis.jsx";
-import { dvpTier } from "../lib/dvpCalculator.js";
+import { dvpTier, normalizeDvpTeam } from "../lib/dvpCalculator.js";
 const num=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?null:Number(v);
 const fmt=v=>v===null||v===undefined?"—":Number(v).toFixed(1);
 const broad=p=>({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"}[String(p||"").toUpperCase()]||String(p||"").toUpperCase());
@@ -22,7 +22,7 @@ export default function UnifiedPlayerResearch({player,opponent,market,markets,on
  const h5=hit(allGames.slice(0,5)),h10=hit(allGames.slice(0,10)),h20=hit(allGames.slice(0,20)),season=hit(allGames);
  const position=broad(player.position);
  const dvpRows=positionDefenseRows.filter(r=>String(r.position||"").toUpperCase()===position);
- const current=dvpRows.find(r=>normalize(r.team)===normalize(opponent));
+ const current=dvpRows.find(r=>normalizeDvpTeam(r.team)===normalizeDvpTeam(opponent));
  const stat=({points:"points",rebounds:"rebounds",assists:"assists",steals:"steals",blocks:"blocks",turnovers:"turnovers",pts_ast:"points",pts_reb:"points",reb_ast:"rebounds",pts_reb_ast:"points"})[market]||"points";
  const key=stat+"_allowed_l10",rankKey=stat+"_allowed_rank_l10";
  const faced=rangeGames.slice(0,10).map(g=>{const d=dvpRows.find(r=>normalize(r.team)===normalize(g.opponent));return{...g,dvp:d};});
