@@ -3,6 +3,7 @@ import {MessageCircle,Send,ArrowUpRight,Sparkles,BarChart3} from "lucide-react";
 import {dvpTier,normalizeDvpTeam} from "../lib/dvpCalculator.js";
 import {routeAskIntent} from "../lib/askIntent.js";
 import {buildInjuryImpact} from "../lib/injuryImpact.js";
+import {resolveAskEntities} from "../lib/entityResolver.js";
 const num=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?null:Number(v);
 const normalizePlayerName=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const pct=v=>v===null?"—":Number(v).toFixed(1)+"%";
@@ -31,11 +32,11 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   if(league!=="NBA"){setMessages(old=>[...old,userMessage,{role:"assistant",text:league+" prop data is not connected yet. I won't invent player logs, defensive ranks, odds or recommendations. NBA is the only currently connected league in this workspace."}]);setQuestion("");setAnalysis(null);return;}
   const normalized=q.toLowerCase();
   const intent=routeAskIntent(q);
-  const teamOptions=[...new Map(roster.filter(p=>p.team).map(p=>[p.team,{name:p.team,abbr:p.team_abbreviation||""}])).values()];
-  const teamCities={"Atlanta Hawks":"Atlanta","Boston Celtics":"Boston","Brooklyn Nets":"Brooklyn","Charlotte Hornets":"Charlotte","Chicago Bulls":"Chicago","Cleveland Cavaliers":"Cleveland","Dallas Mavericks":"Dallas","Denver Nuggets":"Denver","Detroit Pistons":"Detroit","Golden State Warriors":"Golden State","Houston Rockets":"Houston","Indiana Pacers":"Indiana","LA Clippers":"LA Clippers","Los Angeles Clippers":"Los Angeles","Los Angeles Lakers":"Los Angeles","Memphis Grizzlies":"Memphis","Miami Heat":"Miami","Milwaukee Bucks":"Milwaukee","Minnesota Timberwolves":"Minnesota","New Orleans Pelicans":"New Orleans","New York Knicks":"New York","Oklahoma City Thunder":"Oklahoma City","Orlando Magic":"Orlando","Philadelphia 76ers":"Philadelphia","Phoenix Suns":"Phoenix","Portland Trail Blazers":"Portland","Sacramento Kings":"Sacramento","San Antonio Spurs":"San Antonio","Toronto Raptors":"Toronto","Utah Jazz":"Utah","Washington Wizards":"Washington"};
-  const teamAliases=teamOptions.map(t=>({...t,city:teamCities[t.name]||t.name.split(" ")[0]}));
-  const queryTokens=normalized.split(/[^a-z]+/).filter(Boolean);
-  const matchedTeam=teamAliases.sort((a,b)=>b.name.length-a.name.length).find(t=>normalized.includes(t.name.toLowerCase())||normalized.includes(t.city.toLowerCase())||(t.abbr&&queryTokens.includes(t.abbr.toLowerCase())));
+  const entities=resolveAskEntities(q,{roster,contextPlayer});
+  const matchedTeam=entities.teams.length===1?{name:entities.teams[0]}:null;
+  if(entities.teams.length>1&&/weak|strength|defen|allow|matchup/i.test(normalized)){
+   setMessages(old=>[...old,userMessage,{role:"assistant",text:"I identified multiple teams: "+entities.teams.join(", ")+". Which defense do you want me to break down? I won't choose one silently."}]);setQuestion("");setAnalysis(null);return;
+  }
   const asksStrength=/\b(strength|strengths|strong|best defense|best at|good at|shut down|shuts down|toughest|strongest)\b/.test(normalized);
   const asksTeamDefense=/\b(weakness|weaknesses|weak|strength|strengths|strong|defen[cs]e|allow|allows|allowed|giving up|give up|against|position|positions|matchup|matchups)\b/.test(normalized);
   if(matchedTeam&&asksTeamDefense){
@@ -64,10 +65,11 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    lines.push("Position ranks use the current L10 sample; L20 is shown for trend context. Team-wide sample: "+(overall?.games_sampled??0)+" games. This separates team totals from position-specific DvP.");
    const lead=weak[0]||tough[0]||null;const teamSummary=lead?team+" allows "+(lead.allowed??"—")+" "+lead.stat+" per game to "+lead.position+"s over "+(lead.games??"—")+" games, ranking #"+lead.rank+"/30. "+(tough[0]?"Its toughest area is "+tough[0].position+" vs "+tough[0].stat+" (#"+tough[0].rank+").":""):"The current feed has no complete 30-team positional rank for "+team+".";setMessages(old=>[...old,userMessage,{role:"assistant",text:teamSummary,metrics:[{label:"DEF VS "+(lead?.position||"POS"),value:lead?"#"+lead.rank:"—"},{label:"EDGE",value:"—"},{label:"PROB",value:"—"}]}]);setQuestion("");return;
   }
-  const queryName=normalizePlayerName(q);
-  const rosterMatches=[...roster].filter(p=>{const full=normalizePlayerName(p.name);if(!full)return false;const surname=full.split(" ").at(-1);return queryName.includes(full)||((surname.length>=4)&&queryName.split(" ").includes(surname));}).sort((a,b)=>normalizePlayerName(b.name).length-normalizePlayerName(a.name).length);
-  const found=rosterMatches.length===1?rosterMatches[0]:rosterMatches.find(p=>queryName.includes(normalizePlayerName(p.name)))||contextPlayer;
-  if(!found){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I couldn't match a player name in the current NBA roster. Try a full name, for example: “Should I take Jayson Tatum over 25.5 points?”"}]);setQuestion("");return;}
+  const found=entities.primaryPlayer;
+  if(entities.hasMultiplePlayers){
+   const names=entities.players.map(p=>p.name);
+   setMessages(old=>[...old,userMessage,{role:"assistant",text:"I recognized multiple players: "+names.join(", ")+". I won't silently analyze only one. This multi-player request is identified, but side-by-side player evaluation is not yet enabled; ask for one player's prop or matchup at a time for a verified analysis."}]);setQuestion("");setAnalysis(null);return;
+  }
   const player=seasonByName.get(normalizePlayerName(found.name));
   const injuryImpact=buildInjuryImpact({player:found,roster,season,injuries});
   if(intent.intents.includes("injury_impact")&&(!intent.intents.includes("prop_analysis")||!player)){
