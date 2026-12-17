@@ -1,7 +1,7 @@
 import unittest
 
 from scripts.refresh_nba_dvp import (
-    NBA_TEAMS, build_position_defense, normalize_boxscore,
+    NBA_TEAMS, build_player_position_map, build_position_defense, normalize_boxscore,
     parse_schedule, position_bucket,
 )
 
@@ -87,17 +87,17 @@ class OfficialDvpTests(unittest.TestCase):
         payload = {"game": {
             "gameId": "0022600001", "gameStatus": 3,
             "homeTeam": {"teamId": 1, "teamTricode": "ATL", "players": [
-                {"played": True, "minutes": "PT30M", "position": "PG",
+                {"personId": 101, "starter": "1", "played": True, "minutes": "PT30M", "position": "PG",
                  "statistics": {"points": 12, "reboundsTotal": 3, "assists": 5, "steals": 1, "blocks": 0, "turnovers": 2}},
-                {"played": "1", "minutes": "PT20M", "position": "SG",
+                {"personId": 102, "starter": "1", "played": "1", "minutes": "PT20M", "position": "SG",
                  "statistics": {"points": 9, "reboundsTotal": 4, "assists": 2}},
-                {"played": True, "minutes": "PT15M", "position": None,
+                {"personId": 103, "starter": "0", "played": True, "minutes": "PT15M", "position": None,
                  "statistics": {"points": 8, "reboundsTotal": 3, "assists": 2}},
-                {"played": False, "minutes": "PT00M", "position": "C",
+                {"personId": 104, "starter": "0", "played": False, "minutes": "PT00M", "position": None,
                  "statistics": {"points": 0, "reboundsTotal": 0, "assists": 0}},
             ]},
             "awayTeam": {"teamId": 2, "teamTricode": "BOS", "players": [
-                {"played": True, "minutes": "PT30M", "position": "C",
+                {"personId": 201, "starter": "1", "played": True, "minutes": "PT30M", "position": "C",
                  "statistics": {"points": 18, "reboundsTotal": 11, "assists": 1, "steals": 0, "blocks": 2, "turnovers": 1}},
             ]},
         }}
@@ -106,6 +106,29 @@ class OfficialDvpTests(unittest.TestCase):
         self.assertEqual(result["home"]["positions"]["SG"]["points"], 9)
         self.assertNotIn("SF", result["home"]["positions"])
         self.assertEqual(result["away"]["positions"]["C"]["rebounds"], 11)
+
+    def test_player_position_map_uses_actual_last_five_starter_slots(self):
+        schedule = []
+        cache = {}
+        for i in range(5):
+            game_id = f"0022601{i:04d}"
+            schedule.append({"game_id": game_id, "date": f"2026-11-{i + 1:02d}"})
+            cache[game_id] = {
+                "home": {"team": "Atlanta Hawks", "players": [
+                    {"player_id": "101", "name": "Starter", "played": True,
+                     "starter": i < 4, "position": "PG" if i < 4 else None},
+                    {"player_id": "102", "name": "Bench", "played": True,
+                     "starter": False, "position": None},
+                    {"player_id": "103", "name": "Position switcher", "played": True,
+                     "starter": i < 2, "position": "PG" if i < 2 else None},
+                ]},
+                "away": {"team": "Boston Celtics", "players": []},
+            }
+        result = build_player_position_map(cache, schedule)
+        self.assertEqual(result["101"]["position"], "PG")
+        self.assertEqual(result["101"]["starts_last5"], 4)
+        self.assertNotIn("102", result)
+        self.assertNotIn("103", result)
 
     def test_full_30_team_coverage_produces_fixed_30_team_ranks(self):
         schedule, cache = make_schedule_and_cache()
