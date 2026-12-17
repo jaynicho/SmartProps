@@ -109,7 +109,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const posRecord=playerPositions[String(playerId)]||{};
    const position=String(posRecord.position||found.position||found.pos||"").toUpperCase();
    const matchup=games.map(g=>({teams:g.competitions?.[0]?.competitors||[]})).find(x=>x.teams.some(t=>String(t.team?.displayName||t.team?.name||t.team||"").toLowerCase()===String(found.team).toLowerCase()));
-   const opponent=matchup?.teams.map(t=>t.team?.displayName||t.team?.name||t.team).find(t=>String(t).toLowerCase()!==String(found.team).toLowerCase())||"";
+   const slateOpponent=matchup?.teams.map(t=>t.team?.displayName||t.team?.name||t.team).find(t=>normalizeDvpTeam(t)!==normalizeDvpTeam(found.team))||"";const opponent=entities.teams.find(t=>normalizeDvpTeam(t)!==normalizeDvpTeam(found.team))||slateOpponent;
    const rows=position&&opponent?positionDefenseRows.filter(r=>normalizeDvpTeam(r.team)===normalizeDvpTeam(opponent)&&String(r.position||"").toUpperCase()===position):[];
    const stats=["points","rebounds","assists","steals","blocks"];
    const ranked=rows.flatMap(r=>stats.map(stat=>({stat,allowed:num(r[stat+"_allowed_l10"]),rank:num(r[stat+"_allowed_rank_l10"]),count:num(r[stat+"_allowed_rank_count_l10"]),games:num(r[stat+"_games_l10"])}))).filter(x=>x.rank!==null&&x.count===30);
@@ -130,7 +130,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   const lineMatch=normalized.match(/\b(?:over|under|o|u)\s*(\d+(?:\.\d+)?)/i)||normalized.match(/\b(\d+\.\d+)\s*(?:points|pts|rebounds|reb|assists|ast|threes|3pm)/i);
   const line=lineMatch?Number(lineMatch[1]):null,side=/\bunder\b|\bu\s*\d/.test(normalized)?"under":"over";
   const matchup=games.map(g=>({teams:g.competitions?.[0]?.competitors||[]})).find(x=>x.teams.some(t=>String(t.team?.displayName||t.team?.name||t.team||"").toLowerCase()===String(found.team).toLowerCase()));
-  const opponent=matchup?.teams.map(t=>t.team?.displayName||t.team?.name||t.team).find(t=>String(t).toLowerCase()!==String(found.team).toLowerCase())||"";
+  const slateOpponent=matchup?.teams.map(t=>t.team?.displayName||t.team?.name||t.team).find(t=>normalizeDvpTeam(t)!==normalizeDvpTeam(found.team))||"";const opponent=entities.teams.find(t=>normalizeDvpTeam(t)!==normalizeDvpTeam(found.team))||slateOpponent;
   const logs=(player.games||[]).filter(g=>num(g[market.field])!==null);
   const quotes=(odds?.events||[]).flatMap(e=>(e.outcomes||[]).filter(o=>String(o.player||"").toLowerCase()===String(player.player||found.name).toLowerCase()&&market.provider.includes(o.provider_market||o.market)).map(o=>({...o,matchup:(e.away_team||"")+" @ "+(e.home_team||"")})));
   const quote=quotes.filter(x=>num(x.line)!==null&&num(x.odds)!==null).sort((a,b)=>line===null?0:Math.abs(Number(a.line)-line)-Math.abs(Number(b.line)-line))[0]||null;
