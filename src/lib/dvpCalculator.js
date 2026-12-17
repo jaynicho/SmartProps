@@ -81,7 +81,7 @@ const DVP_TEAM_ALIASES = {
 };
 
 export function normalizeDvpTeam(value) {
-  const key = String(value || "").trim().toLowerCase().replace(/\\s+/g, " ");
+  const key = String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
   return DVP_TEAM_ALIASES[key] || key;
 }
 
