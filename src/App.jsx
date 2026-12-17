@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, CalendarDays, Clock3, Database, Plus, RefreshCw, Search, Users, CircleHelp, Trash2, ChevronRight } from "lucide-react";
 import { useLiveProps } from "./hooks/useLiveProps";
 import { hitRate } from "./lib/analytics";
-import { dvpTier, normalizeDvpTeam } from "./lib/dvpCalculator.js";
+import { dvpTier, normalizeDvpTeam, selectDvpMatchupSignals } from "./lib/dvpCalculator.js";
 import { buildDiscoveryBoard } from "./lib/discovery";
 import DiscoveryBoard from "./components/DiscoveryBoard";
 import DataFreshness from "./components/DataFreshness";
@@ -366,10 +366,11 @@ export default function App(){
     playerAvg:player?.season_averages?.[stat],leagueAvg,gap,
     sample:row?.[stat+"_games_l10"]??0,coverage:count??0};
   }).filter(x=>valid(x.allowed));
-  const ranked=stats.filter(x=>x.tier!=="unranked");
-  const soft=ranked.filter(x=>x.tier==="soft").sort((a,b)=>Number(b.rank)-Number(a.rank))[0]||null;
-  const tough=ranked.filter(x=>x.tier==="tough").sort((a,b)=>Number(a.rank)-Number(b.rank))[0]||null;
-  const bestAvailable=ranked.slice().sort((a,b)=>Number(b.rank)-Number(a.rank))[0]||null;
+  const signals=selectDvpMatchupSignals(stats);
+  const soft=signals.soft;
+  const tough=signals.toughest;
+  const bestAvailable=signals.bestAvailable;
+  const bestAvailableKind=signals.bestAvailableKind;
   const fmt=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1);
   const ordinal=n=>{const v=Number(n),m=v%100;if(m>=11&&m<=13)return v+"th";return v+(v%10===1?"st":v%10===2?"nd":v%10===3?"rd":"th");};
   const rank=x=>"#"+x.rank+"/30";
@@ -384,7 +385,7 @@ export default function App(){
   const rankLabel=(rank,count,tier)=>tier==="unranked"?"pending":"#"+rank+"/30 "+tier;
   const supportCopy=x=>fmt(x.allowed)+" allowed per game · League avg: "+fmt(x.leagueAvg)+" · "+leagueContext(x)+" · L10: "+rankLabel(x.rank,x.count,x.tier)+" · L20: "+rankLabel(x.rankL20,x.countL20,x.tierL20)+" · Season: "+rankLabel(x.rankSeason,x.countSeason,x.tierSeason)+".";
   const playerReference=x=>valid(x.playerAvg)?"Player's season average: "+fmt(x.playerAvg)+" per game (individual average; not directly comparable to the combined position-group total).":"Player season average unavailable.";
-  const Signal=({item,kind})=>item?<div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"||kind==="best-tough"?"disadvantage":"neutral")}><small>{kind==="soft"?"SOFT DvP SPOT · POTENTIAL OPENING":kind==="tough"?"TOUGHEST DvP AREA":kind==="best-tough"?"BEST AVAILABLE MATCHUP · STILL TOUGH":"BEST AVAILABLE MATCHUP · NEUTRAL"}</small><b>{item.label}</b><p>{rankSentence(item)}</p><p className="dvp-support-copy">{supportCopy(item)}</p><small className="dvp-player-reference">{playerReference(item)}</small></div>:null;
+  const Signal=({item,kind})=>item?<div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"||kind==="all-tough"?"disadvantage":"neutral")}><small>{kind==="soft"?"SOFT DvP SPOT · POTENTIAL OPENING":kind==="tough"?"TOUGHEST DvP AREA":kind==="all-tough"?"ALL AVAILABLE MATCHUPS ARE TOUGH":"BEST AVAILABLE MATCHUP · NEUTRAL"}</small><b>{item.label}</b><p>{rankSentence(item)}</p><p className="dvp-support-copy">{supportCopy(item)}</p><small className="dvp-player-reference">{playerReference(item)}</small></div>:null;
   const coverageText=stats.map(x=>x.label+": "+x.coverage+"/30 teams; opponent sample "+x.sample+"/10").join(" · ");
   return <section className="pm-panel matchup-read pm-dvp-first-look">
    <div className="pm-panel-head"><div><span className="eyebrow">FIRST LOOK · DEFENSE VS POSITION</span><h3>{opponent?opponent+" vs "+positionLabel:"Opponent DvP overview"}</h3></div></div>
