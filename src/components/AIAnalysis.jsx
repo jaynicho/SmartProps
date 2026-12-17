@@ -20,9 +20,10 @@ export default function AIAnalysis({ player, opponent, market, marketRows = [], 
     const rowTier = dvpTier(row.defense?.rank, row.defense?.rankCount);
     const qualified = !!row.assessment?.qualified && rowTier === "soft";
     const decision = qualified && priceGap !== null && priceGap >= 5 ? "OVER" : "PASS";
+    const trendLabel=(rank,count,tier)=>tier==="unranked"?"pending ("+(count??0)+"/30)":"#"+rank+"/30 "+tier;
     const dvpReason = rowTier === "unranked"
       ? `DvP rank pending: ${row.defense?.rankCount ?? 0}/30 teams qualified; no soft-spot label is assigned.`
-      : `Opponent DvP is ${rowTier.toUpperCase()} at #${row.defense.rank}/30 (${row.defense.sample} stat games).`;
+      : `Opponent DvP is ${rowTier.toUpperCase()} at #${row.defense.rank}/30 (${row.defense.sample} stat games). L20: ${trendLabel(row.defense.rankL20,row.defense.rankCountL20,row.defense.tierL20)}; season: ${trendLabel(row.defense.rankSeason,row.defense.rankCountSeason,row.defense.tierSeason)}.`;
     const reasons = [
       row.windows?.[10]?.count >= 5 ? `L10: ${row.windows[10].hits}/${row.windows[10].count} decided games (${row.windows[10].pct}%).` : "L10 sample is too small.",
       row.windows?.[20]?.count >= 8 ? `L20: ${row.windows[20].hits}/${row.windows[20].count} decided games (${row.windows[20].pct}%).` : "L20 sample is limited.",
@@ -64,9 +65,10 @@ export default function AIAnalysis({ player, opponent, market, marketRows = [], 
   const best = evaluated[0];
   const decision = best?.supported ? best.side.toUpperCase() : "PASS";
   const directionText = best ? `${best.side.toUpperCase()} ${best.line} at ${Number(best.odds)>0?"+"+best.odds:best.odds}` : "No verified FanDuel quote";
+  const rankText=(value,count)=>dvpTier(value,count)==="unranked"?"pending ("+(count??0)+"/30)":"#"+value+"/30 "+dvpTier(value,count);
   const dvpText = rank === null
     ? `Opponent DvP rank unverified (${rankCount ?? 0}/30 teams qualified); no soft-spot label is assigned.`
-    : `Opponent DvP is ${dvpBand.toUpperCase()} at rank #${rank}/30 (${dvp?.[dvpStat+"_games_l10"] ?? "—"} recent games in the stat sample).`;
+    : `Opponent DvP is ${dvpBand.toUpperCase()} at L10 rank #${rank}/30 (${dvp?.[dvpStat+"_games_l10"] ?? "—"} stat games). L20: ${rankText(dvp?.[dvpStat+"_allowed_rank_l20"],dvp?.[dvpStat+"_allowed_rank_count_l20"])}; season: ${rankText(dvp?.[dvpStat+"_allowed_rank_season"],dvp?.[dvpStat+"_allowed_rank_count_season"])}.`;
   const reasons = best ? [
     `L10 ${best.side} rate: ${pct(best.l10.rate)} (${best.l10.wins}/${best.l10.count}; ${best.l10.pushes} pushes excluded).`,
     `L20 ${best.side} rate: ${pct(best.l20.rate)} (${best.l20.wins}/${best.l20.count}).`,
