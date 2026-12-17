@@ -1074,3 +1074,7 @@
 .sp-ask-footnote{margin:12px 2px 0;color:#70869d;font-size:9px;line-height:1.5}
 @media(max-width:850px){.sp-ask-layout{grid-template-columns:1fr}.sp-ask-chat{min-height:470px}.sp-ask-messages{min-height:320px}.sp-ask-result{min-height:400px}}
 @media(max-width:480px){.sp-ask-title{align-items:flex-start;flex-direction:column}.sp-ask-title h2{font-size:23px}.sp-ask-result{padding:12px}.sp-prop-metrics{gap:5px}.sp-prop-metrics>div{padding:9px 7px}.sp-prop-metrics b{font-size:16px}.sp-prop-metrics span{font-size:8px}.sp-prop-bars{height:165px}.sp-prop-card-head h3{font-size:18px}}
+
+.sp-prop-bars{position:relative}
+.sp-prop-threshold{position:absolute;z-index:2;left:0;right:0;border-top:1.5px dashed #d4b2ff;pointer-events:none}
+.sp-prop-threshold span{position:absolute;right:0;top:-14px;padding:2px 4px;border-radius:3px;background:#201a2d;color:#d8baff;font:800 8px 'DM Mono',monospace}
