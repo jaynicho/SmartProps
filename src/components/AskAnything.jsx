@@ -66,7 +66,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   const found=rosterMatches.length===1?rosterMatches[0]:rosterMatches.find(p=>queryName.includes(normalizePlayerName(p.name)))||contextPlayer;
   if(!found){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I couldn't match a player name in the current NBA roster. Try a full name, for example: “Should I take Jayson Tatum over 25.5 points?”"}]);setQuestion("");return;}
   const player=seasonByName.get(normalizePlayerName(found.name));
-  const asksExploit=/\\b(exploit|take advantage|weakness|weak spot|defensive matchup|matchup|defend|defense|defence|allow|allows|allowed)\\b/.test(normalized);
+  const asksExploit=/\b(exploit|take advantage|weakness|weak spot|defensive matchup|matchup|defend|defense|defence|allow|allows|allowed)\b/.test(normalized);
   if(!player&&asksExploit){
    const playerId=found.player_id??found.id;
    const posRecord=playerPositions[String(playerId)]||{};
