@@ -1211,3 +1211,15 @@
  .sp-app .pm-profile-side>.pm-panel,
  .sp-app .pm-profile-side>.pm-court-module{padding:12px!important}
 }
+
+
+/* Scale the ESPN cutout inside its frame so the portrait fills the banner */
+.sp-app .pm-player-banner .pm-player-photo{overflow:hidden!important}
+.sp-app .pm-player-banner .pm-player-photo img{
+ width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center bottom!important;
+ transform:scale(1.48)!important;transform-origin:center bottom!important;
+}
+@media(max-width:650px){
+ .sp-app .pm-player-banner .pm-player-photo img{transform:scale(1.42)!important}
+}
