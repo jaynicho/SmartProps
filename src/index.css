@@ -963,3 +963,11 @@
 .pm-roster-injury{display:block!important;margin-top:5px!important;color:#ffb4a9!important;font-size:10px!important;line-height:1.35!important;text-align:left!important}
 .pm-roster-player:has(.pm-roster-injury){border-color:#68413f!important}
 .pm-roster-player:has(.pm-roster-injury) .pm-roster-role strong{color:#ff9d91!important}
+
+
+.pm-game-lineup{display:grid;gap:4px;padding:5px 7px 7px;margin:0 0 6px;border-left:2px solid #34465a;background:#0b141e;text-align:left}
+.pm-game-lineup>span{font:800 7px "DM Mono",monospace;letter-spacing:.06em;color:#9caec3}
+.pm-game-lineup>span.confirmed{color:#5de0a1}
+.pm-game-lineup>span.expected{color:#e8c77a}
+.pm-game-lineup>span.pending{color:#91a4b9}
+.pm-game-lineup small{font-size:8px;line-height:1.4;color:#c1ccda;overflow-wrap:anywhere}
