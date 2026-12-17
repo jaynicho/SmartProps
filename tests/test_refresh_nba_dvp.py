@@ -89,8 +89,10 @@ class OfficialDvpTests(unittest.TestCase):
             "homeTeam": {"teamId": 1, "teamTricode": "ATL", "players": [
                 {"played": True, "minutes": "PT30M", "position": "PG",
                  "statistics": {"points": 12, "reboundsTotal": 3, "assists": 5, "steals": 1, "blocks": 0, "turnovers": 2}},
-                {"played": True, "minutes": "PT20M", "position": None,
+                {"played": "1", "minutes": "PT20M", "position": "SG",
                  "statistics": {"points": 9, "reboundsTotal": 4, "assists": 2}},
+                {"played": True, "minutes": "PT15M", "position": None,
+                 "statistics": {"points": 8, "reboundsTotal": 3, "assists": 2}},
                 {"played": False, "minutes": "PT00M", "position": "C",
                  "statistics": {"points": 0, "reboundsTotal": 0, "assists": 0}},
             ]},
@@ -101,6 +103,7 @@ class OfficialDvpTests(unittest.TestCase):
         }}
         result = normalize_boxscore(payload, scheduled)
         self.assertEqual(result["home"]["positions"]["PG"]["points"], 12)
+        self.assertEqual(result["home"]["positions"]["SG"]["points"], 9)
         self.assertNotIn("SF", result["home"]["positions"])
         self.assertEqual(result["away"]["positions"]["C"]["rebounds"], 11)
 
