@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check NBA collector syntax
-        run: python -m py_compile scripts/refresh_nba.py scripts/position_defense.py scripts/refresh_shotcharts.py scripts/refresh_slate_shotcharts.py scripts/refresh_nba_shots.py scripts/espn_shot_collector.py scripts/matchup_engine.py scripts/validate_shot_cache.py
+        run: python -m py_compile scripts/refresh_nba.py scripts/refresh_nba_dvp.py scripts/position_defense.py scripts/refresh_shotcharts.py scripts/refresh_slate_shotcharts.py scripts/refresh_nba_shots.py scripts/espn_shot_collector.py scripts/matchup_engine.py scripts/validate_shot_cache.py
       - name: Run position-defense tests
         run: python -m unittest discover -s tests -p "test_*.py"
       - name: Install dependencies
