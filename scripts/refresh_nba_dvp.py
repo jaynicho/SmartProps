@@ -209,10 +209,6 @@ def fetch_season_schedule(season_start, end_date):
         else:
             for game in month_games:
                 games_by_id[game["game_id"]] = game
-        if month_error and not month_games:
-            # Daily fallback may have succeeded; only its individual failures
-            # are relevant to schedule completeness.
-            pass
     games = sorted(games_by_id.values(), key=lambda row: (row["date"], row["game_id"]))
     return games, errors
 
