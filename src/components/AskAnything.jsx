@@ -28,11 +28,11 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   if(league!=="NBA"){setMessages(old=>[...old,userMessage,{role:"assistant",text:league+" prop data is not connected yet. I won't invent player logs, defensive ranks, odds or recommendations. NBA is the only currently connected league in this workspace."}]);setQuestion("");setAnalysis(null);return;}
   const normalized=q.toLowerCase();
   const teamOptions=[...new Map(roster.filter(p=>p.team).map(p=>[p.team,{name:p.team,abbr:p.team_abbreviation||""}])).values()];
-  const teamAliases=teamOptions.flatMap(t=>[{...t,match:t.name.toLowerCase()},{...t,match:t.abbr.toLowerCase()}]).filter(t=>t.match.length>=3);
-  const matchedTeam=teamAliases.sort((a,b)=>b.match.length-a.match.length).find(t=>new RegExp("(^|[^a-z])"+t.match.replace(/[.*+?^${}()|[\]\\]/g,"\\  const normalized=q.toLowerCase();
-  const found=[...roster].sort((a,b)=>String(b.name||"").length-String(a.name||"").length).find(p=>p.name&&normalized.includes(p.name.toLowerCase()));")+"([^a-z]|$)","i").test(normalized));
-  const asksStrength=/\\b(strength|strengths|strong|best defense|best at|good at|shut down|shuts down|toughest|strongest)\\b/.test(normalized);
-  const asksTeamDefense=/\\b(weakness|weaknesses|weak|strength|strengths|strong|defen[cs]e|allow|allows|allowed|giving up|give up|against|position|positions|matchup|matchups)\\b/.test(normalized);
+  const teamAliases=teamOptions;
+  const queryTokens=normalized.split(/[^a-z]+/).filter(Boolean);
+  const matchedTeam=teamAliases.sort((a,b)=>b.name.length-a.name.length).find(t=>normalized.includes(t.name.toLowerCase())||(t.abbr&&queryTokens.includes(t.abbr.toLowerCase())));
+  const asksStrength=/\b(strength|strengths|strong|best defense|best at|good at|shut down|shuts down|toughest|strongest)\b/.test(normalized);
+  const asksTeamDefense=/\b(weakness|weaknesses|weak|strength|strengths|strong|defen[cs]e|allow|allows|allowed|giving up|give up|against|position|positions|matchup|matchups)\b/.test(normalized);
   if(matchedTeam&&asksTeamDefense){
    const team=matchedTeam.name;
    const overall=teamDefenseRows.find(r=>normalizeDvpTeam(r.team)===normalizeDvpTeam(team))||null;
