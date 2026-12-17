@@ -63,7 +63,6 @@ export default function AIAnalysis({ player, opponent, market, marketRows = [], 
   const best = evaluated[0];
   const decision = best?.supported ? best.side.toUpperCase() : "PASS";
   const directionText = best ? best.side.toUpperCase()+" "+best.line+" · FD "+fmtOdds(best.odds) : "No verified FanDuel quote";
-  const rankText=(value,count)=>dvpTier(value,count)==="unranked"?"Pending ("+(count??0)+"/30)":"#"+value+"/30 "+dvpTier(value,count);
   const dvpText = rank === null
     ? "DvP pending · "+(rankCount ?? 0)+"/30 teams meet the minimum sample"
     : "DvP "+dvpBand.toUpperCase()+" · #"+rank+"/30";
