@@ -29,8 +29,8 @@ const odds = { updated_at:"2026-12-16T00:00:00Z", events:[
 ]};
 const defense = [...makePositionDefense("PG","Team B",28),...makePositionDefense("PF","Team A",23)];
 const playerPositions = {
-  alpha: {name:"Alpha Guard",team:"Team A",position:"PG",position_games_last5:5},
-  beta: {name:"Beta Forward",team:"Team B",position:"PF",position_games_last5:4},
+  "1": {name:"Alpha Guard",team:"Team A",position:"PG",position_games_last5:5},
+  "2": {name:"Beta Forward",team:"Team B",position:"PF",position_games_last5:4},
 };
 
 test("joins only available over props to player, opponent defense and game logs", () => {
