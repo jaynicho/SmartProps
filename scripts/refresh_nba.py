@@ -54,6 +54,41 @@ for name, url in {
         data = fetch(url)
         if name == "scoreboard":
             events = data.get("events", [])
+
+            # ESPN's free game summary exposes pickcenter odds (spread, total,
+            # moneyline and provider). Fetch one summary per scheduled game.
+            # A missing odds array stays empty; never synthesize betting lines.
+            def get_game_odds(event):
+                event_id = str(event.get("id") or "")
+                if not event_id:
+                    return event_id, [], "Missing ESPN event id"
+                try:
+                    summary = fetch(f"{BASE}/summary?event={event_id}")
+                    picks = summary.get("pickcenter") or summary.get("odds") or []
+                    return event_id, picks if isinstance(picks, list) else [], None
+                except Exception as exc:
+                    return event_id, [], str(exc)[:180]
+
+            odds_by_event, odds_errors = {}, []
+            if events:
+                with ThreadPoolExecutor(max_workers=6) as pool:
+                    futures = [pool.submit(get_game_odds, event) for event in events]
+                    for future in as_completed(futures):
+                        event_id, picks, error = future.result()
+                        odds_by_event[event_id] = picks
+                        if error:
+                            odds_errors.append({"event_id": event_id, "error": error})
+
+            events_with_odds = sum(bool(odds_by_event.get(str(event.get("id") or ""))) for event in events)
+            snapshot["feeds"]["game_odds"] = {
+                "ok": events_with_odds > 0,
+                "source": "ESPN public game summary / pickcenter (free)",
+                "updated_at": NOW.isoformat(),
+                "events_count": len(events),
+                "events_with_odds": events_with_odds,
+                "provider_note": "Provider is reported per game; it may not be FanDuel.",
+                "errors": odds_errors[:10],
+            }
             snapshot["feeds"][name] = {
                 "ok": True, "count": len(events),
                 "events": [{
@@ -66,7 +101,8 @@ for name, url in {
                             "team": c.get("team", {}).get("displayName"),
                             "score": c.get("score"),
                             "home_away": c.get("homeAway"),
-                        } for c in comp.get("competitors", [])]
+                        } for c in comp.get("competitors", [])],
+                        "odds": odds_by_event.get(str(event.get("id") or ""), []),
                     } for comp in event.get("competitions", [])]
                 } for event in events],
             }
