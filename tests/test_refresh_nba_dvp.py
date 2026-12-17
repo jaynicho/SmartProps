@@ -130,6 +130,23 @@ class OfficialDvpTests(unittest.TestCase):
         self.assertNotIn("102", result)
         self.assertNotIn("103", result)
 
+    def test_player_slot_map_does_not_carry_position_across_trade(self):
+        schedule = []
+        cache = {}
+        for i in range(5):
+            game_id = f"0022602{i:04d}"
+            team = "Atlanta Hawks" if i < 3 else "Boston Celtics"
+            schedule.append({"game_id": game_id, "date": f"2026-12-{i + 1:02d}"})
+            cache[game_id] = {
+                "home": {"team": team, "players": [
+                    {"player_id": "traded", "name": "Traded Player", "played": True,
+                     "starter": True, "position": "PG" if i < 3 else "SG"},
+                ]},
+                "away": {"team": "Opponent", "players": []},
+            }
+        result = build_player_position_map(cache, schedule)
+        self.assertNotIn("traded", result)
+
     def test_full_30_team_coverage_produces_fixed_30_team_ranks(self):
         schedule, cache = make_schedule_and_cache()
         feed = build_position_defense(cache, schedule)
