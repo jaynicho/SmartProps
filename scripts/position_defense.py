@@ -30,10 +30,10 @@ for alias, canonical in {
     "gs":"Golden State Warriors", "gsw":"Golden State Warriors", "hou":"Houston Rockets", "houston":"Houston Rockets", "ind":"Indiana Pacers", "indiana":"Indiana Pacers",
     "lac":"Los Angeles Clippers", "lal":"Los Angeles Lakers", "mem":"Memphis Grizzlies",
     "mia":"Miami Heat", "mil":"Milwaukee Bucks", "min":"Minnesota Timberwolves",
-    "nop":"New Orleans Pelicans", "nyk":"New York Knicks", "okc":"Oklahoma City Thunder",
+    "no":"New Orleans Pelicans", "nop":"New Orleans Pelicans", "nyk":"New York Knicks", "okc":"Oklahoma City Thunder",
     "orl":"Orlando Magic", "orlando":"Orlando Magic", "phi":"Philadelphia 76ers", "phx":"Phoenix Suns",
     "por":"Portland Trail Blazers", "sac":"Sacramento Kings", "sas":"San Antonio Spurs",
-    "tor":"Toronto Raptors", "toronto":"Toronto Raptors", "uta":"Utah Jazz", "was":"Washington Wizards", "washington":"Washington Wizards",
+    "tor":"Toronto Raptors", "toronto":"Toronto Raptors", "uta":"Utah Jazz", "utah":"Utah Jazz", "was":"Washington Wizards", "washington":"Washington Wizards",
 }.items():
     TEAM_ALIASES[alias] = canonical
 STATS = ("points", "rebounds", "assists", "steals", "blocks", "turnovers")
