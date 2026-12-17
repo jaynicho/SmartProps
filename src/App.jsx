@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, CalendarDays, Clock3, Database, Plus, RefreshCw, Search, Users, CircleHelp, Trash2, ChevronRight } from "lucide-react";
 import { useLiveProps } from "./hooks/useLiveProps";
 import { hitRate } from "./lib/analytics";
-import { dvpTier } from "./lib/dvpCalculator.js";
+import { dvpTier, normalizeDvpTeam } from "./lib/dvpCalculator.js";
 import { buildDiscoveryBoard } from "./lib/discovery";
 import DiscoveryBoard from "./components/DiscoveryBoard";
 import DataFreshness from "./components/DataFreshness";
@@ -53,7 +53,7 @@ export default function App(){
  const currentOpponent=currentOpp?teamName(currentOpp):"";
  const currentOpponentAbbr=currentOpponent?roster.find(p=>p.team===currentOpponent)?.team_abbreviation:"";
  const playerDvpPosition=({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"})[String(player?.position||"").toUpperCase()]||String(player?.position||"").toUpperCase();
- const positionDefense=(feeds.position_defense?.teams||[]).find(t=>String(t.team||"").toLowerCase()===currentOpponent.toLowerCase()&&t.position===playerDvpPosition)||null;
+ const positionDefense=(feeds.position_defense?.teams||[]).find(t=>normalizeDvpTeam(t.team)===normalizeDvpTeam(currentOpponent)&&t.position===playerDvpPosition)||null;
  const positionStat=["points","rebounds","assists"].includes(market)?market:"points";
  const positionRank=positionDefense?.[positionStat+"_allowed_rank_l10"];
  const positionRankCount=positionDefense?.[positionStat+"_allowed_rank_count_l10"]??null;
@@ -345,7 +345,7 @@ export default function App(){
   const broadLabel=({G:"Guards",F:"Forwards (SF + PF)",C:"Centers"})[broad]||broad;
   const norm=s=>String(s||"").trim().toLowerCase();
   const valid=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v));
-  const row=positionDefenseRows.find(r=>String(r.position||"").toUpperCase()===broad&&norm(r.team)===norm(opponent));
+  const row=positionDefenseRows.find(r=>String(r.position||"").toUpperCase()===broad&&normalizeDvpTeam(r.team)===normalizeDvpTeam(opponent));
   const stats=["points","rebounds","assists"].map(stat=>{
    const allowed=row?.[stat+"_allowed_l10"];
    const leagueRows=positionDefenseRows.filter(r=>String(r.position||"").toUpperCase()===broad&&valid(r[stat+"_allowed_l10"])&&Number(r[stat+"_allowed_rank_count_l10"])===30&&Number(r[stat+"_games_l10"]||0)>=8);
