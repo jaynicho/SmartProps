@@ -19,6 +19,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+CORE_ATHLETE_BASE = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes"
 DATA_PATH = Path("data/nba.json")
 CACHE_PATH = Path("data/nba_dvp_games.json")
 POSITIONS = ("PG", "SG", "SF", "PF", "C")
@@ -214,7 +215,8 @@ def fetch_season_schedule(season_start, end_date):
     return games, errors
 
 
-def normalize_summary(payload, scheduled_game):
+def normalize_summary(payload, scheduled_game, athlete_positions=None):
+    athlete_positions = athlete_positions or {}
     boxscore = payload.get("boxscore") or {}
     groups = boxscore.get("players") or []
     if len(groups) < 2:
@@ -247,12 +249,13 @@ def normalize_summary(payload, scheduled_game):
                     minutes = parse_minutes(athlete_row.get("minutes"))
                 if minutes is None or minutes <= 0:
                     continue
+                player_id = str(athlete.get("id") or athlete_row.get("id") or "")
                 position = normalize_position(athlete.get("position") or athlete_row.get("position"))
+                position = position or normalize_position(athlete_positions.get(player_id))
                 if position not in POSITIONS:
                     position_complete = False
                 for stat in STATS:
                     stats[stat] = float(stats.get(stat) or 0)
-                player_id = str(athlete.get("id") or athlete_row.get("id") or "")
                 players.append({
                     "player_id": player_id,
                     "name": str(athlete.get("displayName") or athlete.get("fullName") or athlete.get("shortName") or ""),
@@ -273,6 +276,28 @@ def normalize_summary(payload, scheduled_game):
         "position_complete": position_complete,
         "source": "ESPN per-game summary box score",
     }
+
+
+def fetch_athlete_position(player_id):
+    payload = fetch_json(f"{CORE_ATHLETE_BASE}/{urllib.parse.quote(str(player_id))}", attempts=2)
+    return normalize_position(payload.get("position"))
+
+
+def resolve_cached_game_positions(game_cache, athlete_positions):
+    resolved = 0
+    for game in game_cache.values():
+        complete = True
+        for player in game.get("players", []) or []:
+            if float(player.get("minutes") or 0) <= 0:
+                continue
+            position = normalize_position(player.get("position")) or normalize_position(athlete_positions.get(str(player.get("player_id") or "")))
+            if position:
+                player["position"] = position
+                resolved += 1
+            else:
+                complete = False
+        game["position_complete"] = complete and bool(game.get("players"))
+    return resolved
 
 
 def build_player_position_map(game_cache, today=None):
