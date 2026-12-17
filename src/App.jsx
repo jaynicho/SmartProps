@@ -52,7 +52,8 @@ export default function App(){
  const currentOpp=(currentGame?.competitions?.[0]?.competitors||[]).find(c=>teamName(c)!==player?.team);
  const currentOpponent=currentOpp?teamName(currentOpp):"";
  const currentOpponentAbbr=currentOpponent?roster.find(p=>p.team===currentOpponent)?.team_abbreviation:"";
- const positionDefense=(feeds.position_defense?.teams||[]).find(t=>String(t.team||"").toLowerCase()===currentOpponent.toLowerCase()&&t.position===player?.position)||null;
+ const playerDvpPosition=({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"})[String(player?.position||"").toUpperCase()]||String(player?.position||"").toUpperCase();
+ const positionDefense=(feeds.position_defense?.teams||[]).find(t=>String(t.team||"").toLowerCase()===currentOpponent.toLowerCase()&&t.position===playerDvpPosition)||null;
  const positionStat=["points","rebounds","assists"].includes(market)?market:"points";
  const positionRank=positionDefense?.[positionStat+"_allowed_rank_l10"];
  const positionRankCount=positionDefense?.[positionStat+"_allowed_rank_count_l10"]??null;
