@@ -34,10 +34,12 @@ NBA_TEAMS = {
     "POR": "Portland Trail Blazers", "SAC": "Sacramento Kings", "SAS": "San Antonio Spurs",
     "TOR": "Toronto Raptors", "UTA": "Utah Jazz", "WAS": "Washington Wizards",
 }
-POSITIONS = ("G", "F", "C")
+POSITIONS = ("PG", "SG", "SF", "PF", "C")
 POSITION_MAP = {
-    "PG": "G", "POINTGUARD": "G", "SG": "G", "SHOOTINGGUARD": "G", "G": "G", "GUARD": "G",
-    "SF": "F", "SMALLFORWARD": "F", "PF": "F", "POWERFORWARD": "F", "F": "F", "FORWARD": "F",
+    "PG": "PG", "POINTGUARD": "PG",
+    "SG": "SG", "SHOOTINGGUARD": "SG",
+    "SF": "SF", "SMALLFORWARD": "SF",
+    "PF": "PF", "POWERFORWARD": "PF",
     "C": "C", "CENTER": "C",
 }
 STATS = ("points", "rebounds", "assists", "steals", "blocks", "turnovers")
@@ -125,12 +127,15 @@ def _number(value):
 
 
 def _played(player):
-    if player.get("played") is False:
+    # The official CDN serializes this flag as "1"/"0" in some feeds and
+    # booleans in others. Treat only explicit positive evidence as played.
+    played = player.get("played")
+    if played is False or played == 0 or str(played).strip().lower() in ("0", "false", "no"):
         return False
+    if played is True or played == 1 or str(played).strip().lower() in ("1", "true", "yes"):
+        return True
     minutes = _number(player.get("minutes"))
-    if minutes is not None:
-        return minutes > 0
-    return player.get("played") is True
+    return minutes is not None and minutes > 0
 
 
 def _normalize_side(team):
@@ -309,8 +314,8 @@ def build_position_defense(game_cache, scheduled_games, updated_at=None, fetch_e
     return {
         "ok": bool(clean_rows),
         "source": "NBA official CDN season schedule + per-game box scores",
-        "position_source": "Position field recorded in each official game box score; current roster position is not backfilled.",
-        "position_granularity": "G/F/C",
+        "position_source": "Official box-score starting-lineup slot (PG/SG/SF/PF/C); non-starters have no position slot and are excluded.",
+        "position_granularity": "PG/SG/SF/PF/C starting slots only",
         "league_team_coverage": 30,
         "team_identity_policy": "Official NBA team tricodes normalized to the 30 current NBA franchises.",
         "rank_scale": "Fixed 30-team league ranks: #1–#10 tough, #11–#20 neutral, #21–#30 soft.",
@@ -321,7 +326,7 @@ def build_position_defense(game_cache, scheduled_games, updated_at=None, fetch_e
         "boxscores_cached": cached_scheduled,
         "boxscore_coverage_pct": round(100 * cached_scheduled / total_scheduled, 1) if total_scheduled else 0,
         "fetch_errors": (fetch_errors or [])[:20],
-        "note": "Allowed production is the combined points, rebounds, assists, steals, blocks and turnovers by the opposing team's players at the position listed in that game's official box score, averaged per game. These are listed-position groups, not live on-court assignments. Hybrid/unknown positions are excluded. Missing scheduled games suppress ranks rather than shifting the sample window.",
+        "note": "Starter-position DvP: allowed production is the points, rebounds, assists, steals, blocks and turnovers recorded by the opposing starter assigned to each official PG/SG/SF/PF/C lineup slot. The NBA CDN leaves position blank for non-starters, so bench players are excluded and must not inherit a starter DvP grade. These are starting slots, not every on-court matchup. Hybrid/unknown positions are excluded. Missing scheduled games suppress averages and ranks rather than shifting the sample window.",
         "updated_at": updated_at or datetime.now(timezone.utc).isoformat(),
         "count": len(clean_rows),
         "teams": clean_rows,
