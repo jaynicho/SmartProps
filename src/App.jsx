@@ -77,12 +77,22 @@ export default function App(){
   const valueBoard=useMemo(()=>buildDiscoveryBoard({odds,roster,seasonPlayers:season,positionDefense:feeds.position_defense?.teams||[],shotcharts,selectedTeams:selectedGameTeams}),[odds,roster,season,feeds.position_defense,shotcharts,selectedGameTeams]);
   const matchups=games.map(e=>{
    const cs=e.competitions?.[0]?.competitors||[],a=cs.find(c=>c.home_away==="away")||cs[0],h=cs.find(c=>c.home_away==="home")||cs[1];
-   const away=a?teamName(a):"Away",home=h?teamName(h):"Home",go=e.competitions?.[0]?.odds?.[0]||e.odds?.[0]||e.odds||{},ho=go.homeTeamOdds||{},ao=go.awayTeamOdds||{};
-   const total=Number(go.overUnder??go.total??go.total_points),hs=ho.spread??go.home_spread??go.spread_home,as=ao.spread??go.away_spread??go.spread_away;
-   const homeSpread=hs==null?null:Number(hs),awaySpread=as==null?(homeSpread==null?null:-homeSpread):Number(as),validTotal=Number.isFinite(total)&&total>0;
-   const projectionSpread=homeSpread??(awaySpread==null?null:-awaySpread),homeProj=validTotal&&projectionSpread!==null?((total-projectionSpread)/2).toFixed(1):null,awayProj=validTotal&&projectionSpread!==null?((total+projectionSpread)/2).toFixed(1):null;
+   const away=a?teamName(a):"Away",home=h?teamName(h):"Home";
+   const oddsRows=e.competitions?.[0]?.odds||e.odds||[];
+   const go=(Array.isArray(oddsRows)?oddsRows.find(x=>String(x.provider?.name||x.provider_name||"").toLowerCase().includes("fanduel"))||[...oddsRows].sort((x,y)=>(Number(x.provider?.priority??x.provider_priority??99))-(Number(y.provider?.priority??y.provider_priority??99)))[0]:oddsRows)||{};
+   const ho=go.homeTeamOdds||{},ao=go.awayTeamOdds||{};
+   const total=Number(go.overUnder??go.over_under??go.total??go.total_points);
+   const rawHomeSpread=ho.spread??go.spread??go.home_spread??go.spread_home;
+   const homeSpread=rawHomeSpread==null?null:Number(rawHomeSpread);
+   const rawAwaySpread=ao.spread??go.away_spread??go.spread_away;
+   const awaySpread=rawAwaySpread==null?(homeSpread===null?null:-homeSpread):Number(rawAwaySpread);
+   const validTotal=Number.isFinite(total)&&total>0;
+   const projectionSpread=homeSpread??(awaySpread==null?null:-awaySpread);
+   const homeProj=validTotal&&projectionSpread!==null?((total-projectionSpread)/2).toFixed(1):null;
+   const awayProj=validTotal&&projectionSpread!==null?((total+projectionSpread)/2).toFixed(1):null;
    const bestFor=team=>valueBoard.filter(r=>r.team===team&&r.assessment?.qualified&&["points","rebounds","assists"].includes(r.market)).sort((x,y)=>y.assessment.score-x.assessment.score)[0]||null;
-   return{id:e.id,away,home,time:e.date?new Date(e.date).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}):"Time TBA",status:e.status||"Scheduled",total:validTotal?total:null,awaySpread,homeSpread,awayML:ao.moneyLine??ao.moneyline??go.away_moneyline??null,homeML:ho.moneyLine??ho.moneyline??go.home_moneyline??null,awayProj,homeProj,awayBest:bestFor(away),homeBest:bestFor(home)};
+   const provider=go.provider?.name||go.provider_name||"ESPN odds";
+   return{id:e.id,away,home,provider,time:e.date?new Date(e.date).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}):"Time TBA",status:e.status||"Scheduled",total:validTotal?total:null,awaySpread,homeSpread,awayML:ao.moneyLine??ao.moneyline??go.away_team_odds_money_line??go.away_moneyline??null,homeML:ho.moneyLine??ho.moneyline??go.home_team_odds_money_line??go.home_moneyline??null,awayProj,homeProj,awayBest:bestFor(away),homeBest:bestFor(home)};
   });
   const qualified=valueBoard.filter(row=>row.assessment.qualified).slice(0,8);
   const qualifiedCount=valueBoard.filter(row=>row.assessment.qualified).length;
@@ -97,7 +107,7 @@ export default function App(){
    </div>
    <div style={{padding:"3px 0 7px",fontSize:9,color:best?"#78dfa5":"#718276",textAlign:"left"}}>{best?<><b style={{color:"#a5edbd"}}>{best.player}</b> <span style={{color:"#77d99c"}}>{best.assessment.grade}</span> · {best.market.toUpperCase()} <span style={{color:"#81958a"}}>· DvP edge</span></>:"No qualified DvP player identified"}</div>
   </div>)}
-  <div className="pm-game-status" style={{marginTop:2}}><i/> {g.status} · {g.total===null?"Game lines unavailable from current feed":"Verified game lines"}</div>
+  <div className="pm-game-status" style={{marginTop:2}}><i/> {g.status} · {g.total===null?"Game lines unavailable":"Odds: "+g.provider}</div>
  </button>):<div className="empty">No games in the latest scoreboard snapshot.</div>}</div></section>
   <div className="pm-board-head"><div><span className="eyebrow">DVP + PLAYER FORM + FANDUEL PRICE</span><h3>Best DvP value on today's slate</h3><p>Only verified defensive soft spots with supporting player evidence. No forced picks.</p></div><span className="pm-count">{qualifiedCount} QUALIFIED</span></div>
   {qualified.length?<div className="pm-player-grid">{qualified.map((row,index)=><button className="pm-player-card" key={row.key} onClick={()=>{selectPlayer(row.playerId,"Player Profile");setMarket(row.market);setLine(String(row.line));setPrice(String(row.odds));}}><div className="pm-card-top"><span className="pm-team-pill">#{index+1} · GRADE {row.assessment.grade}</span><span className="pm-team-pill">{row.position}</span><span className="pm-card-match">{row.matchup}</span><ChevronRight size={13}/></div><b className="pm-player-name">{row.player}</b><span className="pm-player-role">{row.team} vs {row.opponent} · {row.market.toUpperCase()}</span><div className="pm-line-price"><div><small>FANDUEL OVER</small><b>{row.line}</b></div><div><small>FANDUEL ODDS</small><b className="pm-odds">{formatOdds(row.odds)}</b></div><div><small>DVP SOFT SPOT</small><b>#{row.defense.rank}/{row.defense.rankCount}</b></div></div><div className="pm-card-stats"><div><small>L10 HIT</small><b>{row.windows[10].pct===null?"—":row.windows[10].pct+"%"}</b><small>{row.windows[10].hits}/{row.windows[10].count} decided</small></div><div><small>L20 HIT</small><b>{row.windows[20].pct===null?"—":row.windows[20].pct+"%"}</b><small>{row.windows[20].hits}/{row.windows[20].count} decided</small></div><div><small>RECENT AVG VS LINE</small><b>{row.edge===null?"—":(row.edge>0?"+":"")+row.edge.toFixed(1)}</b><small>Recent form baseline</small></div><div><small>DEFENSE ALLOWS</small><b>{row.defense.allowed.toFixed(1)}</b><small>{row.position} · {row.defense.sample} games</small></div></div><div className="pm-research-explanation" style={{marginTop:9,textAlign:"left"}}><b>{row.assessment.label.toUpperCase()}</b><p>{row.assessment.reasons.slice(0,3).join(" ")}</p></div><div className="pm-card-open">OPEN PLAYER RESEARCH <ChevronRight size={12}/></div></button>)}</div>:<div className="pm-no-lines"><Activity size={22}/><b>No qualified DvP value spots right now</b><p>There are no props on this slate that currently pass both the defensive-soft-spot and player-evidence checks. SmartProp won't fill this space with ordinary prop lines. Check Discover for the full research board.</p><button className="btn ghost" onClick={()=>setSection("Discover")}>Open full discovery board <ChevronRight size={12}/></button></div>}
