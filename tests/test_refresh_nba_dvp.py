@@ -2,7 +2,7 @@ import unittest
 
 from scripts.refresh_nba_dvp import (
     NBA_TEAMS, build_player_position_map, build_position_defense, normalize_boxscore,
-    parse_schedule, position_bucket,
+    parse_schedule, position_bucket, resolve_proxy_url,
 )
 
 
@@ -49,6 +49,18 @@ def make_schedule_and_cache(team_count=30, games_per_team=20):
 
 
 class OfficialDvpTests(unittest.TestCase):
+    def test_fixed_nba_cdn_urls_use_worker_proxy(self):
+        base = "https://smartprop-shotcharts.example.workers.dev"
+        self.assertEqual(
+            resolve_proxy_url("https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json", base),
+            base + "/api/nba-schedule",
+        )
+        self.assertEqual(
+            resolve_proxy_url("https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600001.json", base),
+            base + "/api/nba-boxscore?game_id=0022600001",
+        )
+        self.assertEqual(resolve_proxy_url("https://example.com/other.json", base), "https://example.com/other.json")
+
     def test_maps_only_unambiguous_game_positions(self):
         self.assertEqual(position_bucket("PG"), "PG")
         self.assertEqual(position_bucket("SG"), "SG")
