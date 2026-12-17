@@ -229,23 +229,30 @@ def build_position_defense(game_cache, scheduled_games, updated_at=None, fetch_e
                 "games_sampled": len(records),
             }
             record_ids = [record["game_id"] for record in records]
+            # Every displayed window average must represent the actual latest
+            # scheduled games. Missing box scores/position rows suppress values
+            # instead of silently substituting an older game.
             for window in (5, 10, 20):
+                required = scheduled_by_team[team_id][-window:]
+                complete_window = _window_complete(required, record_ids)
+                row[f"_complete_l{window}"] = complete_window
                 sample = records[:window]
-                row[f"games_l{window}"] = len(sample)
+                row[f"games_l{window}"] = len(sample) if complete_window else 0
                 for stat in STATS:
                     values = [game[stat] for game in sample if game.get(stat) is not None]
-                    row[f"{stat}_allowed_l{window}"] = round(sum(values) / len(values), 2) if values else None
-                    row[f"{stat}_games_l{window}"] = len(values)
+                    row[f"{stat}_allowed_l{window}"] = (
+                        round(sum(values) / len(values), 2) if values and complete_window else None
+                    )
+                    row[f"{stat}_games_l{window}"] = len(values) if complete_window else 0
+            season_complete = _window_complete(scheduled_by_team[team_id], record_ids)
+            row["_complete_season"] = season_complete
             for stat in STATS:
                 values = [game[stat] for game in records if game.get(stat) is not None]
-                row[f"{stat}_allowed_season"] = round(sum(values) / len(values), 2) if values else None
-                row[f"{stat}_games_season"] = len(values)
-            row["recent_games"] = records[:10]
-            # The latest N scheduled games must all have a usable position row.
-            # This prevents missing box scores from silently pulling older games into L10/L20.
-            for window, (limit, _) in RANK_WINDOWS.items():
-                required = scheduled_by_team[team_id][-limit:] if limit else scheduled_by_team[team_id]
-                row[f"_complete_{window}"] = _window_complete(required, record_ids)
+                row[f"{stat}_allowed_season"] = (
+                    round(sum(values) / len(values), 2) if values and season_complete else None
+                )
+                row[f"{stat}_games_season"] = len(values) if season_complete else 0
+            row["recent_games"] = records[:10] if row["_complete_l10"] else []
             rows.append(row)
 
     for position in POSITIONS:
