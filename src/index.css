@@ -1124,3 +1124,53 @@
  .pm-banner-team img{width:43px;height:43px}
  .pm-banner-team b{font-size:8px}
 }
+
+
+/* Player banner spacing: portrait anchored left, player details centered in their own column */
+.pm-player-banner{
+ display:grid!important;
+ grid-template-columns:112px minmax(0,1fr) 76px!important;
+ align-items:center!important;
+ column-gap:30px!important;
+ padding:14px 22px!important;
+}
+.pm-player-banner .pm-player-photo{
+ grid-column:1;
+ justify-self:start;
+ align-self:end;
+}
+.pm-player-banner .pm-player-identity{
+ grid-column:2;
+ justify-self:start;
+ width:100%;
+ min-width:0;
+ padding-left:8px;
+}
+.pm-player-banner .pm-banner-team{
+ grid-column:3;
+ justify-self:end;
+ margin-left:0;
+}
+@media(max-width:650px){
+ .pm-player-banner{
+  grid-template-columns:76px minmax(0,1fr) 42px!important;
+  column-gap:16px!important;
+  min-height:132px;
+  padding:10px 12px!important;
+ }
+ .pm-player-banner .pm-player-photo{
+  width:76px;
+  height:108px;
+  flex-basis:76px;
+ }
+ .pm-player-banner .pm-player-identity{
+  padding-left:4px;
+ }
+ .pm-player-banner .pm-player-identity h2{font-size:19px}
+ .pm-player-banner .pm-player-identity p{font-size:8px;line-height:1.45}
+ .pm-banner-meta{gap:4px;margin-top:7px}
+ .pm-banner-meta span{font-size:7px;padding:4px 5px}
+ .pm-player-banner .pm-banner-team{flex-basis:42px}
+ .pm-player-banner .pm-banner-team img{width:38px;height:38px}
+ .pm-player-banner .pm-banner-team b{font-size:7px}
+}
