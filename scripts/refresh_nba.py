@@ -65,17 +65,36 @@ for name, url in {
                 try:
                     summary = fetch(f"{BASE}/summary?event={event_id}")
                     picks = summary.get("pickcenter") or summary.get("odds") or []
-                    return event_id, picks if isinstance(picks, list) else [], None
+                    confirmed = {}
+                    for group in (summary.get("boxscore") or {}).get("players", []):
+                        team = group.get("team") or {}
+                        team_id = str(team.get("id") or "")
+                        if not team_id:
+                            continue
+                        found = {}
+                        for category in group.get("statistics", []):
+                            for row in category.get("athletes", []):
+                                athlete = row.get("athlete") or {}
+                                pid = str(athlete.get("id") or "")
+                                if not pid:
+                                    continue
+                                starter = row.get("starter") is True or str(row.get("starter", "")).lower() in ("1", "true", "yes")
+                                if starter and row.get("active") is not False:
+                                    found[pid] = {"id": pid, "name": athlete.get("displayName") or athlete.get("fullName") or "Unknown", "position": (athlete.get("position") or {}).get("abbreviation") if isinstance(athlete.get("position"), dict) else athlete.get("position")}
+                        if len(found) == 5:
+                            confirmed[team_id] = list(found.values())
+                    return event_id, picks if isinstance(picks, list) else [], confirmed, None
                 except Exception as exc:
                     return event_id, [], str(exc)[:180]
 
-            odds_by_event, odds_errors = {}, []
+            odds_by_event, confirmed_by_event, odds_errors = {}, {}, []
             if events:
                 with ThreadPoolExecutor(max_workers=6) as pool:
                     futures = [pool.submit(get_game_odds, event) for event in events]
                     for future in as_completed(futures):
-                        event_id, picks, error = future.result()
+                        event_id, picks, confirmed, error = future.result()
                         odds_by_event[event_id] = picks
+                        confirmed_by_event[event_id] = confirmed
                         if error:
                             odds_errors.append({"event_id": event_id, "error": error})
 
@@ -103,6 +122,14 @@ for name, url in {
                             "home_away": c.get("homeAway"),
                         } for c in comp.get("competitors", [])],
                         "odds": odds_by_event.get(str(event.get("id") or ""), []),
+                        "lineups": [{
+                            "team_id": str(c.get("id") or c.get("team", {}).get("id") or ""),
+                            "team": c.get("team", {}).get("displayName") or c.get("team", {}).get("name") or "Unknown",
+                            "status": "Confirmed" if len(confirmed_by_event.get(str(event.get("id") or ""), {}).get(str(c.get("id") or c.get("team", {}).get("id") or ""), [])) == 5 else "Not announced",
+                            "confirmed": confirmed_by_event.get(str(event.get("id") or ""), {}).get(str(c.get("id") or c.get("team", {}).get("id") or ""), []),
+                            "expected": [],
+                            "source": "ESPN game summary boxscore",
+                        } for c in comp.get("competitors", [])]
                     } for comp in event.get("competitions", [])]
                 } for event in events],
             }
@@ -354,30 +381,6 @@ try:
             if status.get("completed") and event.get("id"):
                 games.append({"id": event["id"], "date": event.get("date"), "competitors": event.get("competitions", [{}])[0].get("competitors", [])})
     unique_games = {game["id"]: game for game in games}
-    # Count starts across each team's five most recent completed games.
-    team_recent_game_ids = defaultdict(list)
-    for game in sorted(unique_games.values(), key=lambda x: x.get("date") or "", reverse=True):
-        for competitor in game.get("competitors", []):
-            team_id = str(competitor.get("id") or competitor.get("team", {}).get("id") or "")
-            if team_id and len(team_recent_game_ids[team_id]) < 5:
-                team_recent_game_ids[team_id].append(game["id"])
-    rotation_by_player = {}
-    for player_id, starts in player_starts.items():
-        team_id = str(starts[0].get("team_id") or "")
-        sample_ids = set(team_recent_game_ids.get(team_id, []))
-        sample = [row for row in starts if row.get("game_id") in sample_ids]
-        rotation_by_player[player_id] = {
-            "starts_last5": sum(1 for row in sample if row.get("started")),
-            "team_games_sampled": len(sample_ids),
-            "last_started_date": next((row.get("date") for row in sorted(sample, key=lambda x: x.get("date") or "", reverse=True) if row.get("started")), None),
-            "rotation_sample_source": "ESPN completed-game boxscores",
-        }
-    for roster_player in snapshot.get("feeds", {}).get("rosters", {}).get("players", []):
-        roster_player.update(rotation_by_player.get(str(roster_player.get("id")), {
-            "starts_last5": None, "team_games_sampled": 0,
-            "last_started_date": None,
-            "rotation_sample_source": "No verified recent boxscore sample",
-        }))
     allowed = defaultdict(list)
     player_games = defaultdict(list)
     player_starts = defaultdict(list)
@@ -482,6 +485,64 @@ try:
                     "date": game.get("date"), **values
                 })
         time.sleep(0.7)
+
+    # Count starts across each team's five most recent completed games.
+    team_recent_game_ids = defaultdict(list)
+    for game in sorted(unique_games.values(), key=lambda x: x.get("date") or "", reverse=True):
+        for competitor in game.get("competitors", []):
+            team_id = str(competitor.get("id") or competitor.get("team", {}).get("id") or "")
+            if team_id and len(team_recent_game_ids[team_id]) < 5:
+                team_recent_game_ids[team_id].append(game["id"])
+    rotation_by_player = {}
+    for player_id, starts in player_starts.items():
+        team_id = str(starts[0].get("team_id") or "")
+        sample_ids = set(team_recent_game_ids.get(team_id, []))
+        sample = [row for row in starts if row.get("game_id") in sample_ids]
+        rotation_by_player[player_id] = {
+            "starts_last5": sum(1 for row in sample if row.get("started")),
+            "team_games_sampled": len(sample_ids),
+            "last_started_date": next((row.get("date") for row in sorted(sample, key=lambda x: x.get("date") or "", reverse=True) if row.get("started")), None),
+            "rotation_sample_source": "ESPN completed-game boxscores",
+        }
+    for roster_player in snapshot.get("feeds", {}).get("rosters", {}).get("players", []):
+        roster_player.update(rotation_by_player.get(str(roster_player.get("id")), {
+            "starts_last5": None, "team_games_sampled": 0,
+            "last_started_date": None,
+            "rotation_sample_source": "No verified recent boxscore sample",
+        }))
+
+    injury_by_id = {}
+    for injury_team in snapshot.get("feeds", {}).get("injuries", {}).get("items", []):
+        for injury in injury_team.get("injuries", []):
+            athlete = injury.get("athlete") or {}
+            pid = str(athlete.get("id") or injury.get("id") or "")
+            if pid:
+                injury_by_id[pid] = {"status": injury.get("status") or "Unknown", "note": injury.get("shortComment") or ""}
+    roster_by_team = defaultdict(list)
+    for player in snapshot.get("feeds", {}).get("rosters", {}).get("players", []):
+        roster_by_team[str(player.get("team_id") or "")].append(player)
+    for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
+        for lineup in event.get("competitions", [{}])[0].get("lineups", []):
+            team_id = str(lineup.get("team_id") or "")
+            confirmed = lineup.get("confirmed") or []
+            if len(confirmed) == 5:
+                lineup["status"] = "Confirmed"
+                lineup["expected"] = confirmed
+                continue
+            candidates = []
+            for player in roster_by_team.get(team_id, []):
+                starts = player.get("starts_last5")
+                if starts is None or int(starts or 0) < 1:
+                    continue
+                injury = injury_by_id.get(str(player.get("id")))
+                status = str((injury or {}).get("status") or "").lower()
+                if any(token in status for token in ("out", "inactive", "suspend", "injured reserve")):
+                    continue
+                candidates.append({"id": str(player.get("id")), "name": player.get("name"), "position": player.get("position"), "starts_last5": int(starts), "injury_status": (injury or {}).get("status")})
+            candidates.sort(key=lambda p: p["starts_last5"], reverse=True)
+            lineup["expected"] = candidates[:5] if len(candidates) >= 5 else []
+            lineup["status"] = "Expected" if len(candidates) >= 5 else "Not announced"
+            lineup["source"] = "ESPN recent starting history + current injury report"
 
     defense = []
     for team_id, records in allowed.items():
