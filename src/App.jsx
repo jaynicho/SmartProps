@@ -376,9 +376,9 @@ export default function App(){
   const leagueContext=x=>x.gap===null?"League comparison unavailable":Math.abs(x.gap)<0.05?"About league average":fmt(Math.abs(x.gap))+" "+(x.gap<0?"below":"above")+" league average.";
   const rankSentence=x=>{
    if(!x||x.tier==="unranked")return "A full 30-team ranking is not available for this category.";
-   if(x.tier==="soft")return "Ranking ("+rank(x)+"): "+opponent+" allow the "+rankMeaning(x)+" "+x.label.toLowerCase()+" to "+("starting "+positionLabel+"s").toLowerCase()+" over their last "+x.sample+" games.";
-   if(x.tier==="tough")return "Ranking ("+rank(x)+"): "+opponent+" allow the "+rankMeaning(x)+" "+x.label.toLowerCase()+" to "+("starting "+positionLabel+"s").toLowerCase()+" over their last "+x.sample+" games.";
-   return "Ranking ("+rank(x)+"): "+opponent+" are in the neutral range for "+x.label.toLowerCase()+" allowed to "+("starting "+positionLabel+"s").toLowerCase()+".";
+   if(x.tier==="soft")return "Ranking ("+rank(x)+"): "+opponent+" allow the "+rankMeaning(x)+" "+x.label.toLowerCase()+" to "+("players listed at "+positionLabel).toLowerCase()+" over their last "+x.sample+" games.";
+   if(x.tier==="tough")return "Ranking ("+rank(x)+"): "+opponent+" allow the "+rankMeaning(x)+" "+x.label.toLowerCase()+" to "+("players listed at "+positionLabel).toLowerCase()+" over their last "+x.sample+" games.";
+   return "Ranking ("+rank(x)+"): "+opponent+" are in the neutral range for "+x.label.toLowerCase()+" allowed to "+("players listed at "+positionLabel).toLowerCase()+".";
   };
   const rankLabel=(rank,count,tier)=>tier==="unranked"?"pending":"#"+rank+"/30 "+tier;
   const supportCopy=x=>fmt(x.allowed)+" allowed per game · League avg: "+fmt(x.leagueAvg)+" · "+leagueContext(x)+" · L10: "+rankLabel(x.rank,x.count,x.tier)+" · L20: "+rankLabel(x.rankL20,x.countL20,x.tierL20)+" · Season: "+rankLabel(x.rankSeason,x.countSeason,x.tierSeason)+".";
