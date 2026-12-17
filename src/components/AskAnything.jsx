@@ -28,9 +28,10 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   if(league!=="NBA"){setMessages(old=>[...old,userMessage,{role:"assistant",text:league+" prop data is not connected yet. I won't invent player logs, defensive ranks, odds or recommendations. NBA is the only currently connected league in this workspace."}]);setQuestion("");setAnalysis(null);return;}
   const normalized=q.toLowerCase();
   const teamOptions=[...new Map(roster.filter(p=>p.team).map(p=>[p.team,{name:p.team,abbr:p.team_abbreviation||""}])).values()];
-  const teamAliases=teamOptions;
+  const teamCities={"Atlanta Hawks":"Atlanta","Boston Celtics":"Boston","Brooklyn Nets":"Brooklyn","Charlotte Hornets":"Charlotte","Chicago Bulls":"Chicago","Cleveland Cavaliers":"Cleveland","Dallas Mavericks":"Dallas","Denver Nuggets":"Denver","Detroit Pistons":"Detroit","Golden State Warriors":"Golden State","Houston Rockets":"Houston","Indiana Pacers":"Indiana","LA Clippers":"LA Clippers","Los Angeles Clippers":"Los Angeles","Los Angeles Lakers":"Los Angeles","Memphis Grizzlies":"Memphis","Miami Heat":"Miami","Milwaukee Bucks":"Milwaukee","Minnesota Timberwolves":"Minnesota","New Orleans Pelicans":"New Orleans","New York Knicks":"New York","Oklahoma City Thunder":"Oklahoma City","Orlando Magic":"Orlando","Philadelphia 76ers":"Philadelphia","Phoenix Suns":"Phoenix","Portland Trail Blazers":"Portland","Sacramento Kings":"Sacramento","San Antonio Spurs":"San Antonio","Toronto Raptors":"Toronto","Utah Jazz":"Utah","Washington Wizards":"Washington"};
+  const teamAliases=teamOptions.map(t=>({...t,city:teamCities[t.name]||t.name.split(" ")[0]}));
   const queryTokens=normalized.split(/[^a-z]+/).filter(Boolean);
-  const matchedTeam=teamAliases.sort((a,b)=>b.name.length-a.name.length).find(t=>normalized.includes(t.name.toLowerCase())||(t.abbr&&queryTokens.includes(t.abbr.toLowerCase())));
+  const matchedTeam=teamAliases.sort((a,b)=>b.name.length-a.name.length).find(t=>normalized.includes(t.name.toLowerCase())||normalized.includes(t.city.toLowerCase())||(t.abbr&&queryTokens.includes(t.abbr.toLowerCase())));
   const asksStrength=/\b(strength|strengths|strong|best defense|best at|good at|shut down|shuts down|toughest|strongest)\b/.test(normalized);
   const asksTeamDefense=/\b(weakness|weaknesses|weak|strength|strengths|strong|defen[cs]e|allow|allows|allowed|giving up|give up|against|position|positions|matchup|matchups)\b/.test(normalized);
   if(matchedTeam&&asksTeamDefense){
