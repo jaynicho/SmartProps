@@ -339,24 +339,38 @@ export default function App(){
  }
  function PlayerDvpSummary({player,opponent,positionDefenseRows=[]}){
   const broad=({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"})[String(player?.position||"").toUpperCase()]||String(player?.position||"").toUpperCase();
+  const broadLabel=({G:"Guards",F:"Forwards (SF + PF)",C:"Centers"})[broad]||broad;
   const norm=s=>String(s||"").trim().toLowerCase();
+  const valid=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v));
   const row=positionDefenseRows.find(r=>String(r.position||"").toUpperCase()===broad&&norm(r.team)===norm(opponent));
-  const stats=["points","rebounds","assists"].map(stat=>({
-   stat,label:({points:"Points",rebounds:"Rebounds",assists:"Assists"})[stat],
-   allowed:row?.[stat+"_allowed_l10"],rank:row?.[stat+"_allowed_rank_l10"],count:row?.[stat+"_allowed_rank_count_l10"],
-   playerAvg:player?.season_averages?.[stat]
-  })).filter(x=>Number.isFinite(Number(x.rank))&&Number.isFinite(Number(x.allowed)));
+  const stats=["points","rebounds","assists"].map(stat=>{
+   const allowed=row?.[stat+"_allowed_l10"];
+   const leagueRows=positionDefenseRows.filter(r=>String(r.position||"").toUpperCase()===broad&&valid(r[stat+"_allowed_l10"]));
+   const leagueAvg=leagueRows.length?leagueRows.reduce((sum,r)=>sum+Number(r[stat+"_allowed_l10"]),0)/leagueRows.length:null;
+   const gap=valid(allowed)&&leagueAvg!==null?Number(allowed)-leagueAvg:null;
+   return {
+    stat,label:({points:"Points",rebounds:"Rebounds",assists:"Assists"})[stat],
+    allowed,rank:row?.[stat+"_allowed_rank_l10"],count:row?.[stat+"_allowed_rank_count_l10"],
+    playerAvg:player?.season_averages?.[stat],leagueAvg,gap,
+    sample:row?.[stat+"_games_l10"]??row?.games_sampled??0,leagueTeams:leagueRows.length
+   };
+  }).filter(x=>valid(x.rank)&&valid(x.allowed));
   const soft=stats.slice().sort((a,b)=>Number(b.rank)-Number(a.rank))[0];
   const tough=stats.slice().sort((a,b)=>Number(a.rank)-Number(b.rank))[0];
   const fmt=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1);
   const rank=x=>"#"+x.rank+"/"+(x.count||30);
+  const ordinal=n=>{const v=Number(n),m=v%100;if(m>=11&&m<=13)return v+"th";return v+(v%10===1?"st":v%10===2?"nd":v%10===3?"rd":"th");};
+  const rankMeaning=x=>Number(x.rank)===1?"fewest allowed":Number(x.rank)===Number(x.count)?"most allowed":ordinal(x.rank)+"-fewest allowed";
+  const leagueContext=x=>x.gap===null?"League comparison unavailable":Math.abs(x.gap)<0.05?"about league average":fmt(Math.abs(x.gap))+" "+(x.gap<0?"below":"above")+" league average ("+fmt(Math.abs(x.gap)/x.leagueAvg*100)+"% "+(x.gap<0?"less":"more")+")";
+  const playerReference=x=>valid(x.playerAvg)?"Player season average: "+fmt(x.playerAvg)+" per game. This is the player's own average—not a like-for-like comparison with the combined position-group total.":"Player season average unavailable.";
+  const cardCopy=x=>opponent+" allowed "+fmt(x.allowed)+" "+x.label.toLowerCase()+" per game to all "+broadLabel.toLowerCase()+". League average: "+fmt(x.leagueAvg)+". "+leagueContext(x)+". "+rank(x)+" means "+rankMeaning(x)+". Sample: "+x.sample+" games. "+playerReference(x);
   return <section className="pm-panel matchup-read pm-dvp-first-look">
-   <div className="pm-panel-head"><div><span className="eyebrow">FIRST LOOK · DEFENSE VS POSITION</span><h3>{opponent?opponent+" vs "+broad:"Opponent DvP overview"}</h3></div><span className="pm-panel-meta">RANK 1 TOUGHEST · HIGHER = SOFTER</span></div>
-   {soft&&tough?<><div className="matchup-signal-grid">
-    <div className="matchup-signal advantage"><small>BEST DvP OPENING</small><b>{soft.label}</b><p>{opponent} allows {fmt(soft.allowed)} per game to {broad}s · rank {rank(soft)}. {player.player} averages {fmt(soft.playerAvg)} {soft.label.toLowerCase()} per game this season.</p></div>
-    <div className="matchup-signal disadvantage"><small>TOUGHEST DvP AREA</small><b>{tough.label}</b><p>{opponent} allows {fmt(tough.allowed)} per game to {broad}s · rank {rank(tough)}. {player.player} averages {fmt(tough.playerAvg)} {tough.label.toLowerCase()} per game this season.</p></div>
-   </div><div className="matchup-zone-list">{stats.map(x=><div className="matchup-zone-row" key={x.stat}><b>{x.label}</b><span>Player avg {fmt(x.playerAvg)}</span><span>Allowed {fmt(x.allowed)} / game</span><em className={Number(x.rank)>=(x.count||30)-9?"advantage-text":Number(x.rank)<=5?"disadvantage-text":"mixed-text"}>{rank(x)}</em></div>)}</div></>:<div className="pm-data-empty compact"><b>Verified DvP summary unavailable</b><p>No complete {broad} position DvP row with valid points, rebounds and assists ranks was found for {opponent||"the current opponent"}. SmartProp will not invent a soft spot or toughest category.</p></div>}
-   <div className="court-data-note">This is a position-group DvP snapshot (G/F/C where supplied), not a five-position split. Best opening = highest opponent allowed-rank among PTS/REB/AST; toughest = lowest. Use it as the first filter, then check the player's role, minutes, game log and line.</div>
+   <div className="pm-panel-head"><div><span className="eyebrow">FIRST LOOK · DEFENSE VS POSITION</span><h3>{opponent?opponent+" vs "+broadLabel:"Opponent DvP overview"}</h3></div><span className="pm-panel-meta">#1 FEWEST ALLOWED · #30 MOST ALLOWED</span></div>
+   {soft&&tough?<><div className="dvp-rank-explainer"><b>How to read this:</b> lower rank = less production allowed = tougher defense. Higher rank = more production allowed = softer defense. The allowed number is the combined production of the whole position group, not one defender's allowance to one player.</div><div className="matchup-signal-grid">
+    <div className="matchup-signal advantage"><small>SOFTEST DvP AREA · BEST OPENING</small><b>{soft.label}</b><p>{cardCopy(soft)}</p></div>
+    <div className="matchup-signal disadvantage"><small>TOUGHEST DvP AREA</small><b>{tough.label}</b><p>{cardCopy(tough)}</p></div>
+   </div><div className="matchup-zone-list">{stats.map(x=><div className="matchup-zone-row" key={x.stat}><b>{x.label}</b><span>Allowed {fmt(x.allowed)} / game</span><span>League avg {fmt(x.leagueAvg)}</span><span>{leagueContext(x)}</span><em className={Number(x.rank)>=(x.count||30)-9?"advantage-text":Number(x.rank)<=10?"disadvantage-text":"mixed-text"}>{rank(x)} · {rankMeaning(x)}</em></div>)}</div></>:<div className="pm-data-empty compact"><b>Verified DvP summary unavailable</b><p>No complete {broadLabel} position DvP row with valid points, rebounds and assists ranks was found for {opponent||"the current opponent"}. SmartProp will not invent a soft spot or toughest category.</p></div>}
+   <div className="court-data-note">Data scope: broad ESPN position groups only—Guards (G), Forwards (F = SF + PF), and Centers (C), not PG/SG/SF/PF/C-specific matchups. Values are the combined position-group production allowed per game over the last 10 recorded games. Ranks are calculated from lowest allowed (#1, toughest) to highest allowed (#30, softest). Player season averages are shown only as separate context; they are not directly comparable to the combined group total. Use DvP as one filter, then check player role, minutes, game log, injuries and the actual betting line.</div>
   </section>;
  }
  function PlayerProfile(){

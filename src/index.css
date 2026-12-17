@@ -971,3 +971,11 @@
 .pm-game-lineup>span.expected{color:#e8c77a}
 .pm-game-lineup>span.pending{color:#91a4b9}
 .pm-game-lineup small{font-size:8px;line-height:1.4;color:#c1ccda;overflow-wrap:anywhere}
+
+
+/* DvP rank explainer: make rank direction and position-group totals explicit */
+.dvp-rank-explainer{padding:10px 12px;border:1px solid #31546a;border-left:3px solid #38bdf8;border-radius:6px;background:#0a1b28;color:#c9eafa;font-size:11px;line-height:1.55}
+.dvp-rank-explainer b{color:#f0fbff}
+.pm-dvp-first-look .matchup-signal p{font-size:10px;line-height:1.65;color:#b8cbd8}
+.pm-dvp-first-look .matchup-zone-row{grid-template-columns:minmax(70px,.7fr) repeat(3,minmax(0,1fr)) minmax(105px,auto)}
+@media(max-width:600px){.pm-dvp-first-look .matchup-zone-row{grid-template-columns:1fr 1fr;gap:7px}.pm-dvp-first-look .matchup-zone-row>b{grid-column:1/-1}.pm-dvp-first-look .matchup-zone-row>em{justify-self:start}}
