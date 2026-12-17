@@ -1,4 +1,5 @@
 import { hitRate } from "./analytics.js";
+import { dvpTier, normalizeDvpTeam } from "./dvpCalculator.js";
 
 const CORE = {
   player_points: "points", player_points_alternate: "points",
@@ -22,14 +23,22 @@ function findPlayer(name, roster, seasonPlayers) {
   return seasonPlayer ? { ...rosterPlayer, ...seasonPlayer, id: rosterPlayer.id } : null;
 }
 function matchupDefense(opponent, position, market, defenseRows) {
+  const rawPosition = String(position || "").toUpperCase();
+  const broadPosition = ({PG:"G",SG:"G",G:"G",SF:"F",PF:"F",F:"F",C:"C"})[rawPosition] || rawPosition;
   const row = (defenseRows || []).find(d =>
-    normalize(d.team) === normalize(opponent) && String(d.position || "").toUpperCase() === String(position || "").toUpperCase()
+    normalizeDvpTeam(d.team) === normalizeDvpTeam(opponent) && String(d.position || "").toUpperCase() === broadPosition
   );
   if (!row) return null;
   const rank = num(row[market + "_allowed_rank_l10"]);
   const allowed = num(row[market + "_allowed_l10"]);
-  if (rank === null || allowed === null) return null;
-  return { rank, allowed, sample: num(row.games_sampled) || 0, rankCount: num(row[market + "_allowed_rank_count_l10"]) || 30, position: row.position };
+  if (allowed === null) return null;
+  const rankCount = num(row[market + "_allowed_rank_count_l10"]);
+  const sample = num(row[market + "_games_l10"]) || 0;
+  const rankL20 = num(row[market + "_allowed_rank_l20"]);
+  const rankCountL20 = num(row[market + "_allowed_rank_count_l20"]);
+  const rankSeason = num(row[market + "_allowed_rank_season"]);
+  const rankCountSeason = num(row[market + "_allowed_rank_count_season"]);
+  return { rank, allowed, sample, rankCount, tier: dvpTier(rank, rankCount), rankL20, rankCountL20, tierL20:dvpTier(rankL20,rankCountL20), rankSeason, rankCountSeason, tierSeason:dvpTier(rankSeason,rankCountSeason), position: row.position };
 }
 function playerShotStrength(player, opponent, roster, shotcharts) {
   const charts = shotcharts?.players || {};
@@ -67,16 +76,16 @@ function averageLast(games, market, count) {
 function assessOpportunity({ defense, windows, l10Average, l20Average, seasonAverage, line, odds, shot }) {
   const l10=windows[10], l20=windows[20];
   const defensiveSample=defense?.sample||0;
-  const rankCount=defense?.rankCount||30;
-  const softFloor=Math.max(1,rankCount-9);
-  const weakness=!defense?"UNVERIFIED":defense.rank>=softFloor?"SOFT_SPOT":defense.rank>=Math.max(1,softFloor-10)?"NEUTRAL":"TOUGH";
+  const rankCount=defense?.rankCount??null;
+  const tier=defense?dvpTier(defense.rank,rankCount):"unranked";
+  const weakness=tier==="soft"?"SOFT_SPOT":tier==="neutral"?"NEUTRAL":tier==="tough"?"TOUGH":"UNVERIFIED";
   const implied=odds>0?100/(odds+100)*100:10000/(Math.abs(odds)+100);
   const priceGap=l10.pct===null?null:Number((l10.pct-implied).toFixed(1));
   const l10Edge=l10Average===null?null:Number((l10Average-line).toFixed(2));
   const seasonEdge=seasonAverage===null?null:Number((seasonAverage-line).toFixed(2));
   const priceAllowed=Number.isFinite(odds)&&odds>=-200&&odds!==0;
-  const defenseVerified=!!defense&&defensiveSample>=5;
-  const exploitConfirmed=defenseVerified&&defense.rank>=softFloor;
+  const defenseVerified=!!defense&&defensiveSample>=8&&tier!=="unranked";
+  const exploitConfirmed=defenseVerified&&tier==="soft";
   const samplesPass=l10.count>=5&&l20.count>=8;
   const productionPass=l10Edge!==null&&l10Edge>0&&seasonEdge!==null&&seasonEdge>0;
   const pricePass=priceAllowed&&priceGap!==null&&priceGap>=5;
@@ -98,10 +107,16 @@ function assessOpportunity({ defense, windows, l10Average, l20Average, seasonAve
   else if(!productionPass) {grade="D";label="Recent/season production does not clear line";}
   else if(!pricePass) {grade="D";label="FanDuel price does not clear value threshold";}
   const reasons=[];
-  if(defenseVerified) reasons.push(defense.rank>=softFloor
-    ? `Opponent is a soft DvP matchup (rank #${defense.rank}/${rankCount}; ${defensiveSample} games).`
-    : `Opponent DvP is ${weakness.toLowerCase()} (rank #${defense.rank}/${rankCount}; ${defensiveSample} games), not a soft spot.`);
-  else reasons.push("DvP sample is missing or too small; matchup is unverified.");
+  if(defenseVerified) {
+    reasons.push(tier==="soft"
+      ? `Opponent is a SOFT DvP matchup (L10 rank #${defense.rank}/30; ${defensiveSample} stat games).`
+      : `Opponent DvP is ${weakness.toLowerCase()} (L10 rank #${defense.rank}/30; ${defensiveSample} stat games), not a soft spot.`);
+    reasons.push(`DvP trend: L20 ${defense.tierL20==="unranked"?"rank pending ("+(defense.rankCountL20??0)+"/30)": "#"+defense.rankL20+"/30 "+defense.tierL20}; season ${defense.tierSeason==="unranked"?"rank pending ("+(defense.rankCountSeason??0)+"/30)": "#"+defense.rankSeason+"/30 "+defense.tierSeason}.`);
+  } else reasons.push(defense
+    ? defensiveSample < 8
+      ? `Opponent DvP sample is only ${defensiveSample}/10 stat games; at least 8 are required before this team can receive a rank.`
+      : `DvP league coverage is ${rankCount??0}/30 teams for this stat. Partial-league ranks are withheld; no tier is assigned.`
+    : "DvP data is missing; matchup is unverified.");
   reasons.push(`L10 exact-line OVER rate: ${l10.hits}/${l10.count} (${l10.pct??"—"}%); minimum 5 decided games.`);
   reasons.push(`L20 exact-line OVER rate: ${l20.hits}/${l20.count} (${l20.pct??"—"}%); minimum 8 decided games.`);
   reasons.push(l10Average===null?"L10 average unavailable.":`L10 average ${l10Average.toFixed(1)} vs ${line} line (${l10Edge>=0?"+":""}${l10Edge.toFixed(1)}).`);
@@ -146,11 +161,12 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const impliedProbability = price > 0 ? 100 / (price + 100) * 100 : 10000 / (Math.abs(price) + 100);
       const historicalRate = windows[10].count >= 5 ? windows[10].pct : null;
       const priceGap = historicalRate === null ? null : Number((historicalRate - impliedProbability).toFixed(1));
-      const softFloor = defense ? Math.max(1, defense.rankCount - 9) : 99;
-      const weaknessLabel = !defense ? "DEFENSE DATA MISSING" : defense.rank >= softFloor ? "SOFT SPOT" : defense.rank <= Math.min(10, Math.ceil(defense.rankCount/3)) ? "TOUGH" : "MIDDLE";
+      const tier = defense ? dvpTier(defense.rank, defense.rankCount) : "unranked";
+      const weaknessLabel = tier === "soft" ? "SOFT SPOT" : tier === "neutral" ? "NEUTRAL" : tier === "tough" ? "TOUGH" : "DVP RANK UNVERIFIED";
       const reasons = [];
-      if (defense) reasons.push(`${opponent} ranks #${defense.rank} of ${positionDefense.filter(d => d.position === player.position && num(d[market + "_allowed_rank_l10"]) !== null).length || 30} in ${player.position} ${market} allowed (${defense.allowed.toFixed(1)} per game, ${defense.sample} games).`);
-      else reasons.push(`No verified ${player.position || "position"}-specific ${market} defense rank is available for ${opponent}; defensive weakness is ungraded.`);
+      if (defense && dvpTier(defense.rank, defense.rankCount) !== "unranked") reasons.push(`${opponent} ranks #${defense.rank}/30 (${defense.tier}) for ${defense.position} ${market} allowed (${defense.allowed.toFixed(1)} per game; ${defense.sample} qualifying games).`);
+      else if (defense) reasons.push(`${opponent} allows ${defense.allowed.toFixed(1)} ${market} per game to ${defense.position}, but the DvP rank is pending (${defense.rankCount ?? 0}/30 teams meet the sample requirement).`);
+      else reasons.push(`No verified ${player.position || "position"}-group ${market} defense data is available for ${opponent}; defensive weakness is ungraded.`);
       if (edge !== null) reasons.push(`${player.player} averages ${formAverage.toFixed(1)} ${market} over the recent-form baseline versus the actual ${line} FanDuel over line (${edge >= 0 ? "+" : ""}${edge.toFixed(1)}).`);
       if (windows[10].pct !== null) reasons.push(`L10 cleared this line in ${windows[10].hits} of ${windows[10].count} decided games (${windows[10].pct}%; pushes excluded).`);
       if (shot) reasons.push(`Shot-zone fit: ${shot.zone.replaceAll("_"," ")} — player produces ${shot.playerPps.toFixed(2)} points/shot vs ${shot.playerExpected.toFixed(2)} expected, while ${opponent} allows ${shot.allowedPps.toFixed(2)} vs ${shot.allowedExpected.toFixed(2)} expected (${shot.opponentAttempts} opponent attempts).`);
@@ -196,7 +212,7 @@ export function buildBestBets(board, limit = 5) {
       (b.defense?.rank ?? 0) - (a.defense?.rank ?? 0))
     .slice(0, limit);
   const mismatches = qualified
-    .filter(row => row.assessment.exploitConfirmed && row.defense && row.defense.rank >= (row.defense.rankCount || 30) - 4)
+    .filter(row => row.assessment.exploitConfirmed && row.defense && dvpTier(row.defense.rank, row.defense.rankCount) === "soft" && row.defense.rank >= 26)
     .sort((a, b) => (b.defense.rank - a.defense.rank) ||
       b.assessment.score - a.assessment.score ||
       (b.priceGap ?? -999) - (a.priceGap ?? -999))
