@@ -1078,3 +1078,12 @@
 .sp-prop-bars{position:relative}
 .sp-prop-threshold{position:absolute;z-index:2;left:0;right:0;border-top:1.5px dashed #d4b2ff;pointer-events:none}
 .sp-prop-threshold span{position:absolute;right:0;top:-14px;padding:2px 4px;border-radius:3px;background:#201a2d;color:#d8baff;font:800 8px 'DM Mono',monospace}
+
+
+/* Game log chart controls: match the unified performance chart */
+.pm-game-log-ranges{display:flex;align-items:center;gap:6px;margin:9px 0 10px}
+.pm-game-log-ranges button{min-width:42px;padding:6px 10px;border:1px solid #293b52;border-radius:6px;background:#0b1521;color:#aebbd0;font:800 9px "DM Mono",monospace;cursor:pointer}
+.pm-game-log-ranges button.active{border-color:#4388ff;background:#142b49;color:#eaf3ff;box-shadow:inset 0 0 0 1px #4388ff44}
+.pm-game-log-chart .pm-unified-loghead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pm-game-log-chart .pm-unified-loghead b{font-size:12px;letter-spacing:.06em}
+.pm-game-log-chart .pm-unified-loghead span{font-size:9px;color:#9eacc0;text-align:right}
