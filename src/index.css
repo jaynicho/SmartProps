@@ -1297,3 +1297,24 @@
 }
 .sp-app.light-mode .sp-nav-item.active *,
 .sp-app.light-mode .sp-bottom-nav button.active *{color:#125b34!important}
+
+
+/* Global light-mode fix: dark text on every green status, badge and action surface */
+/* Buttons and action chips */
+.sp-app.light-mode :is(.sp-refresh,.sp-theme-toggle,.btn.primary,button.primary,.pm-profile-crumb .pm-crumb-back,.pm-profile-actions .pm-back-to-props){
+ background:#dff5e7!important;border-color:#8bcda2!important;color:#124b2d!important;
+}
+.sp-app.light-mode :is(.sp-refresh,.sp-theme-toggle,.btn.primary,button.primary,.pm-profile-crumb .pm-crumb-back,.pm-profile-actions .pm-back-to-props) *{color:#124b2d!important;stroke:#124b2d!important}
+/* Green status panels, soft DvP ranks, hit indicators and selected tabs */
+.sp-app.light-mode :is(.sp-mode-pill,.sp-freshness-summary.all-fresh,.pm-dvp-rank.soft,.pm-matchup-rbadge.soft,.pm-team-pill,.pm-zone-game-active,.pm-market-tabs button.active,.pm-template-tabs button.active,.pm-template-filters button.active,.pm-date-switch button.active,.sp-nav-item.active,.sp-bottom-nav button.active,.pm-profile-tabs span.active){
+ background:#e1f4e8!important;border-color:#9acfab!important;color:#124b2d!important;
+}
+.sp-app.light-mode :is(.sp-mode-pill,.sp-freshness-summary.all-fresh,.pm-dvp-rank.soft,.pm-matchup-rbadge.soft,.pm-team-pill,.pm-zone-game-active,.pm-market-tabs button.active,.pm-template-tabs button.active,.pm-template-filters button.active,.pm-date-switch button.active,.sp-nav-item.active,.sp-bottom-nav button.active,.pm-profile-tabs span.active) *{color:#124b2d!important;fill:#124b2d!important;stroke:#124b2d!important}
+/* Lineup and roster green labels */
+.sp-app.light-mode :is(.pm-game-lineup,.pm-research-explanation,.pm-template-player-line,.pm-unified-line,.note-box,.dvp-rank-explainer){
+ color:#263442!important;
+}
+.sp-app.light-mode :is(.pm-game-lineup,.pm-research-explanation,.pm-template-player-line,.pm-unified-line,.note-box,.dvp-rank-explainer) :is(b,strong,span,small,em){color:#263442!important}
+.sp-app.light-mode :is(.pm-roster-role strong,.pm-roster-open,.pm-profile-tabs span.active){color:#124b2d!important}
+/* Text over green chart bars remains white only when the bar is dark enough; all other green labels are dark */
+.sp-app.light-mode :is(.pm-prop-bar.over,.pm-bar,.pm-market-bar.has-value) b{color:#fff!important}
