@@ -169,7 +169,6 @@ export default function App(){
     {group.bench.length?<div className="pm-roster-grid">{group.bench.map(entry=><PlayerCard entry={entry} role="bench" key={entry.p.id}/>)}</div>:<div className="pm-data-empty compact">No additional active rotation players.</div>}
     {group.unavailable.length?<><div className="pm-roster-group-head bench"><b>Injured / unavailable</b><span>Kept separate so unavailable players cannot be presented as starters</span></div><div className="pm-roster-grid">{group.unavailable.map(entry=><PlayerCard entry={entry} role="unavailable" key={entry.p.id}/>)}</div></>:null}
    </section>):<div className="pm-data-empty"><b>No players found for this game</b><p>Check the selected matchup or clear the player search.</p></div>}
-   <p className="court-data-note">Lineup method: starters are selected from verified ESPN box-score starter flags across each team's five most recent completed games. Current OUT / inactive / suspended players are moved to Injured / unavailable. Players with no verified start are not promoted just because they have high minutes. This is recent starting history, not a confirmed lineup for tonight; questionable / probable statuses remain visible on the player card.</p>
   </div>;
  }
 
