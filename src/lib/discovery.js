@@ -146,7 +146,7 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const opponent = normalize(team) === normalize(home) ? away : normalize(team) === normalize(away) ? home : "";
       if (!opponent) continue;
       const officialSlot = Object.values(playerPositions || {}).find(slot =>
-        normalize(slot.name) === normalize(player.player || player.name) &&
+        normalizePlayerName(slot.name) === normalizePlayerName(player.player || player.name) &&
         normalizeDvpTeam(slot.team) === normalizeDvpTeam(player.team)
       ) || null;
       const defense = matchupDefense(opponent, officialSlot?.position, market, positionDefense, officialSlot?.starts_last5);
