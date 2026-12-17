@@ -15,29 +15,28 @@ function summarize(rows, valueOf, line, side, count) {
 }
 
 export default function AIAnalysis({ player, opponent, market, marketRows = [], marketValue, quotes = [], positionDefenseRows = [], injury, row, dvpPosition = "" }) {
+  const fmtOdds = odds => Number(odds)>0 ? "+"+odds : String(odds);
   if (row) {
     const priceGap = n(row.priceGap);
     const rowTier = dvpTier(row.defense?.rank, row.defense?.rankCount);
     const qualified = !!row.assessment?.qualified && rowTier === "soft";
-    const decision = qualified && priceGap !== null && priceGap >= 5 ? "OVER" : "PASS";
-    const trendLabel=(rank,count,tier)=>tier==="unranked"?"pending ("+(count??0)+"/30)":"#"+rank+"/30 "+tier;
+    const decision = qualified && priceGap !== null && priceGap >= 5 ? "PLAY" : "PASS";
     const dvpReason = rowTier === "unranked"
-      ? `DvP rank pending: opponent sample ${row.defense?.sample ?? 0}/10; league coverage ${row.defense?.rankCount ?? 0}/30. No soft-spot label is assigned.`
-      : `Opponent DvP is ${rowTier.toUpperCase()} at #${row.defense.rank}/30 (${row.defense.sample} stat games). L20: ${trendLabel(row.defense.rankL20,row.defense.rankCountL20,row.defense.tierL20)}; season: ${trendLabel(row.defense.rankSeason,row.defense.rankCountSeason,row.defense.tierSeason)}.`;
+      ? "DvP rank pending · "+(row.defense?.rankCount ?? 0)+"/30 teams qualified"
+      : "DvP #"+row.defense.rank+"/30 · "+rowTier.toUpperCase();
     const reasons = [
-      row.windows?.[10]?.count >= 5 ? `L10: ${row.windows[10].hits}/${row.windows[10].count} decided games (${row.windows[10].pct}%).` : "L10 sample is too small.",
-      row.windows?.[20]?.count >= 8 ? `L20: ${row.windows[20].hits}/${row.windows[20].count} decided games (${row.windows[20].pct}%).` : "L20 sample is limited.",
-      row.l10Average !== null && row.l10Average !== undefined ? `L10 average is ${Number(row.l10Average).toFixed(1)} versus the ${row.line} FanDuel line.` : "L10 average versus line unavailable.",
-      row.seasonAverage !== null && row.seasonAverage !== undefined ? `Season average is ${Number(row.seasonAverage).toFixed(1)} versus the line.` : "Season average unavailable.",
-      row.odds !== null && row.odds !== undefined ? `Actual FanDuel price ${Number(row.odds)>0?"+"+row.odds:row.odds}; break-even ${row.impliedProbability ?? "—"}%; historical L10 gap ${priceGap===null?"—":(priceGap>0?"+":"")+priceGap+" points"}.` : "FanDuel price unavailable.",
+      row.windows?.[10]?.count >= 5 ? "L10 "+row.windows[10].hits+"/"+row.windows[10].count+" ("+row.windows[10].pct+"%)" : "L10 sample limited",
+      row.windows?.[20]?.count >= 8 ? "L20 "+row.windows[20].hits+"/"+row.windows[20].count+" ("+row.windows[20].pct+"%)" : "L20 sample limited",
+      row.l10Average !== null && row.l10Average !== undefined ? "L10 avg "+Number(row.l10Average).toFixed(1)+" vs "+row.line : "L10 average unavailable",
+      row.seasonAverage !== null && row.seasonAverage !== undefined ? "Season avg "+Number(row.seasonAverage).toFixed(1) : "Season average unavailable",
+      row.odds !== null && row.odds !== undefined ? "FanDuel "+fmtOdds(row.odds)+" · break-even "+(row.impliedProbability ?? "—")+"% · hit-rate gap "+(priceGap===null?"—":(priceGap>0?"+":"")+priceGap+" pts") : "FanDuel price unavailable",
       dvpReason
     ];
-    return <div className="pm-market-coverage" style={{marginTop:10,textAlign:"left",borderColor:decision==="OVER"?"#16845f":"#475569"}}>
-      <b>✦ AI ANALYSIS · {decision==="OVER"?"OVER CANDIDATE":"PASS"}</b>
-      <span>{decision==="OVER" ? "The soft DvP matchup, recent and season production, sample sizes, and actual FanDuel price all clear the evidence gates." : "This prop does not clear every matchup, production, sample-size, and FanDuel price gate. SmartProps will not force an OVER."}</span>
-      <span>{reasons.join(" ")}</span>
-      <small style={{display:"block",marginTop:5,opacity:.75}}>This card has an actual FanDuel OVER quote. The current recommendation record does not establish an UNDER price; no under wager is suggested without its actual quote.</small>
-    </div>;
+    return <section className="sp-ai-card" style={{marginTop:10}}>
+      <header className="sp-ai-head"><div><span className="sp-ai-kicker">SMARTPROPS <i/> ANALYSIS</span><h3>AI Analysis</h3></div><span className={"sp-ai-verdict "+(decision==="PLAY"?"play":"pass")}>{decision}</span></header>
+      <div className="sp-ai-summary"><b>{decision==="PLAY"?"Evidence checks passed":"No qualifying edge"}</b><span>{decision==="PLAY"?"This prop clears the current matchup, sample, production and price requirements.":"This prop does not clear every required evidence check. No play is forced."}</span></div>
+      <div className="sp-ai-reasons">{reasons.map((item,i)=><span key={i}><b>{["TREND","FORM","L10 AVG","SEASON","PRICE","MATCHUP"][i]}</b>{item}</span>)}</div>
+    </section>;
   }
 
   const usableQuotes = (quotes || []).filter(q => n(q.line) !== null && n(q.odds) !== null && n(q.odds) !== 0 && ["over","under"].includes(normalize(q.side)));
@@ -49,8 +48,7 @@ export default function AIAnalysis({ player, opponent, market, marketRows = [], 
   const rank = dvpTier(rawRank, rankCount) === "unranked" ? null : rawRank;
   const dvpBand = dvpTier(rank, rankCount);
   const evaluated = usableQuotes.map(q => {
-    const side = normalize(q.side);
-    const line = Number(q.line);
+    const side = normalize(q.side), line = Number(q.line);
     const l10 = summarize(marketRows, marketValue, line, side, 10);
     const l20 = summarize(marketRows, marketValue, line, side, 20);
     const season = summarize(marketRows, marketValue, line, side, marketRows.length);
@@ -64,25 +62,53 @@ export default function AIAnalysis({ player, opponent, market, marketRows = [], 
   }).sort((a,b) => Number(b.supported)-Number(a.supported) || (b.gap ?? -999)-(a.gap ?? -999));
   const best = evaluated[0];
   const decision = best?.supported ? best.side.toUpperCase() : "PASS";
-  const directionText = best ? `${best.side.toUpperCase()} ${best.line} at ${Number(best.odds)>0?"+"+best.odds:best.odds}` : "No verified FanDuel quote";
-  const rankText=(value,count)=>dvpTier(value,count)==="unranked"?"pending ("+(count??0)+"/30)":"#"+value+"/30 "+dvpTier(value,count);
+  const directionText = best ? best.side.toUpperCase()+" "+best.line+" · FD "+fmtOdds(best.odds) : "No verified FanDuel quote";
+  const rankText=(value,count)=>dvpTier(value,count)==="unranked"?"Pending ("+(count??0)+"/30)":"#"+value+"/30 "+dvpTier(value,count);
   const dvpText = rank === null
-    ? `Opponent DvP rank unverified (opponent L10 sample ${dvp?.[dvpStat+"_games_l10"] ?? 0}/10; league coverage ${rankCount ?? 0}/30); no soft-spot label is assigned.`
-    : `Opponent DvP is ${dvpBand.toUpperCase()} at L10 rank #${rank}/30 (${dvp?.[dvpStat+"_games_l10"] ?? "—"} stat games). L20: ${rankText(dvp?.[dvpStat+"_allowed_rank_l20"],dvp?.[dvpStat+"_allowed_rank_count_l20"])}; season: ${rankText(dvp?.[dvpStat+"_allowed_rank_season"],dvp?.[dvpStat+"_allowed_rank_count_season"])}.`;
-  const reasons = best ? [
-    `L10 ${best.side} rate: ${pct(best.l10.rate)} (${best.l10.wins}/${best.l10.count}; ${best.l10.pushes} pushes excluded).`,
-    `L20 ${best.side} rate: ${pct(best.l20.rate)} (${best.l20.wins}/${best.l20.count}).`,
-    `Season sample average: ${best.season.average === null ? "—" : best.season.average.toFixed(1)} versus line ${best.line}.`,
-    `FanDuel implied break-even: ${best.implied.toFixed(1)}%; historical L10 gap: ${best.gap === null ? "—" : (best.gap>0?"+":"")+best.gap+" points"}.`,
-    dvpText
-  ] : [dvpText];
+    ? "DvP pending · "+(rankCount ?? 0)+"/30 teams meet the minimum sample"
+    : "DvP "+dvpBand.toUpperCase()+" · #"+rank+"/30";
   const hasUnder = usableQuotes.some(q => normalize(q.side) === "under");
-  return <section className="pm-panel" style={{marginTop:14,borderColor:decision==="PASS"?"#475569":"#16845f"}}>
-    <div className="pm-panel-head"><div><span className="eyebrow">✦ SMARTPROPS EVIDENCE ENGINE</span><h3>AI Analysis</h3></div><span className="pm-team-pill"> {decision} </span></div>
-    <div className="pm-market-coverage"><b>{directionText}</b><span>{best?.supported ? "Historical evidence and price pass the minimum gates. This is an evidence-based lean, not a guarantee." : "PASS — no available quote currently clears all required sample, historical-rate, and average-versus-line checks."}</span></div>
-    {best ? <><div className="pm-unified-hitrow" style={{marginTop:10}}><div><small>L10 {best.side.toUpperCase()}</small><b>{pct(best.l10.rate)}</b><span>{best.l10.wins}/{best.l10.count} decided</span></div><div><small>L20 {best.side.toUpperCase()}</small><b>{pct(best.l20.rate)}</b><span>{best.l20.wins}/{best.l20.count} decided</span></div><div><small>FD BREAK-EVEN</small><b>{best.implied.toFixed(1)}%</b><span>Actual posted odds</span></div><div><small>HISTORICAL GAP</small><b>{best.gap===null?"—":(best.gap>0?"+":"")+best.gap+" pts"}</b><span>Not a forecast</span></div></div>
-    <ul style={{margin:"12px 0 0",paddingLeft:18}}>{reasons.map((r,i)=><li key={i}>{r}</li>)}<li>{dvpText}{rank===null?"; matchup confidence reduced.":". DvP is contextual, not a projection."}</li>{injury?<li>Injury feed: {injury.status}. {injury.note||""}</li>:<li>No player-specific injury flag was supplied to this analysis.</li>}</ul></> : <p className="court-data-note">No verified line/odds plus sufficient game-log sample is available. {usableQuotes.length===0?"The current FanDuel feed has no usable quote for this market.": "The available history is too thin or does not support either side at its posted price."}</p>}
-    {!hasUnder && <p className="court-data-note" style={{marginTop:8}}>The current FanDuel feed does not provide an UNDER quote for this market. SmartProps will not invent an under price or recommend an under wager without one.</p>}
-    <p className="court-data-note" style={{marginTop:8}}>Method: an OVER requires a verified 30-team soft DvP rank (#21–#30), at least 5 decided L10 and 8 decided L20 games, L10 and season averages above the exact line, and a historical L10 hit-rate gap of at least 5 percentage points over actual FanDuel break-even. A partial-league rank never counts as a soft spot. Pushes are excluded. Missing data means PASS. Historical rates are not forecasts.</p>
+  const breakEven = best ? best.implied : null;
+  const barStyle = value => ({width: Math.max(0,Math.min(100,value ?? 0))+"%"});
+  const avgDiff = best?.season.average === null || !best ? null : best.side==="over" ? best.season.average-best.line : best.line-best.season.average;
+  const edgeText = best?.gap === null || !best ? "—" : (best.gap>0?"+":"")+best.gap.toFixed(1)+"%";
+  const injuryText = injury ? "INJURY · "+(injury.status || "Status available") : "INJURY · No flag";
+  return <section className="sp-ai-card">
+    <header className="sp-ai-head">
+      <div><span className="sp-ai-kicker">SMARTPROPS <i/> ANALYSIS</span><h3>AI Analysis</h3></div>
+      <span className={"sp-ai-verdict "+(decision==="PASS"?"pass": "play")}>{decision}</span>
+    </header>
+    <div className={"sp-ai-summary "+(decision==="PASS"?"is-pass":"is-play")}>
+      <div><b>{decision==="PASS"?"No qualifying edge":"Evidence checks passed"}</b><span>{directionText}</span></div>
+      <p>{best?.supported ? "The available history, matchup and FanDuel price meet the current evidence requirements." : "No available quote clears every required sample, hit-rate, average-versus-line and matchup check. No play is forced."}</p>
+    </div>
+    {best ? <>
+      <div className="sp-ai-section">
+        <div className="sp-ai-section-title"><b>HISTORICAL HIT RATE</b><span>Break-even {best.implied.toFixed(1)}%</span></div>
+        {[["L10",best.l10],["L20",best.l20]].map(([label,data])=><div className="sp-ai-rate" key={label}>
+          <div><b>{label} {best.side.toUpperCase()}</b><span>{data.wins}/{data.count} decided</span><strong>{pct(data.rate)}</strong></div>
+          <div className="sp-ai-track"><i style={barStyle(data.rate)} className={(data.rate??0)>=best.implied?"positive": "negative"}/><em style={{left:best.implied+"%"}}/></div>
+        </div>)}
+      </div>
+      <div className="sp-ai-metrics">
+        <div><small>SEASON AVG</small><b>{best.season.average===null?"—":best.season.average.toFixed(1)}</b><span className={avgDiff!==null&&avgDiff>0?"good":"bad"}>{avgDiff===null?"vs line unavailable":(avgDiff>0?"+":"")+avgDiff.toFixed(1)+" vs line"}</span></div>
+        <div><small>FD IMPLIED</small><b>{best.implied.toFixed(1)}%</b><span>At {fmtOdds(best.odds)}</span></div>
+        <div><small>L10 EDGE</small><b className={best.gap!==null&&best.gap>=0?"good":"bad"}>{edgeText}</b><span>vs break-even</span></div>
+      </div>
+    </> : <p className="sp-ai-empty">No verified FanDuel quote with enough game-log history is available for this market.</p>}
+    <div className="sp-ai-tags">
+      <span className={"sp-ai-tag "+(dvpBand==="soft"?"good":dvpBand==="tough"?"bad":"neutral")}>{dvpText}</span>
+      <span className="sp-ai-tag neutral">{injuryText}</span>
+      {best&&<span className="sp-ai-tag neutral">FD {fmtOdds(best.odds)}</span>}
+    </div>
+    <div className="sp-ai-takeaway">
+      <b>AI TAKEAWAY</b>
+      {best ? <ul>
+        <li><strong>Trend</strong> L10 {best.l10.wins}/{best.l10.count}; L20 {best.l20.wins}/{best.l20.count} decided games.</li>
+        <li><strong>Production</strong> Season average {best.season.average===null?"—":best.season.average.toFixed(1)} against the {best.line} line.</li>
+        <li><strong>Matchup</strong> {dvpText}. {rank===null?"No verified 30-team rank; no soft-spot credit is given.":"DvP is context, not a projection."}</li>
+        {injury&&<li><strong>Availability</strong> {injury.status}. {injury.note||""}</li>}
+      </ul> : <p>{usableQuotes.length===0?"FanDuel has no usable quote for this market.":"The available sample or price does not support a recommendation."} {dvpText}.</p>}
+    </div>
   </section>;
 }
