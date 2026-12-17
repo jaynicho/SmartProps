@@ -57,7 +57,7 @@ HEADERS = {
 
 def resolve_proxy_url(url, base_url=None):
     """Route only the two fixed NBA CDN resources through the SmartProps Worker."""
-    base = (base_url or os.environ.get("NBA_CDN_PROXY_URL") or os.environ.get("SHOTCHART_API_URL") or "").rstrip("/")
+    base = (base_url or os.environ.get("NBA_CDN_PROXY_URL") or os.environ.get("SHOTCHART_API_URL") or "https://smartprop-shotcharts.jaynicho1994.workers.dev").rstrip("/")
     if not base:
         return url
     if "/staticData/scheduleLeagueV2" in url:
