@@ -6,6 +6,7 @@ only published when all 30 NBA teams have adequate samples for that stat/window.
 from collections import defaultdict
 
 POSITIONS = ("G", "F", "C")
+POSITION_MAP = {"PG":"G","SG":"G","G":"G","GUARD":"G","SF":"F","PF":"F","F":"F","FORWARD":"F","C":"C","CENTER":"C"}
 STATS = ("points", "rebounds", "assists", "steals", "blocks", "turnovers")
 NBA_TEAM_COUNT = 30
 RANK_WINDOWS = {
@@ -35,7 +36,7 @@ def build_position_defense(season_players):
     """
     by_game = defaultdict(lambda: {"opponent": None, "players": []})
     for player in season_players or []:
-        position = str(player.get("position") or "").upper()
+        position = POSITION_MAP.get(str(player.get("position") or "").strip().upper())
         if position not in POSITIONS:
             continue
         for game in player.get("games", []) or []:
