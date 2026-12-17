@@ -1,7 +1,8 @@
-"""Evidence-gated opponent production allowed by broad roster position.
+"""LEGACY diagnostic only: broad G/F/C roster-position DvP.
 
-ESPN exposes broad G/F/C roster positions in the current free feed. Ranks are
-only published when all 30 NBA teams have adequate samples for that stat/window.
+This module is not used by the active SmartProps feed. Active DvP is built by
+refresh_nba_dvp.py from ESPN per-game box-score positions (PG/SG/SF/PF/C).
+Do not use this broad-position output for current player recommendations.
 """
 from collections import defaultdict
 
