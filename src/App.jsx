@@ -122,18 +122,22 @@ export default function App(){
      const r=seasonMap.get(String(p.id));
      const l5=Number(r?.minutes_l5),seasonMin=Number(r?.season_averages?.minutes);
      const minutes=Number.isFinite(l5)&&l5>0?l5:Number.isFinite(seasonMin)&&seasonMin>0?seasonMin:null;
-     return {p,r,minutes};
+     const injury=injuryMap.get(String(p.name||"").toLowerCase())||null;
+     const status=String(injury?.status||"").toLowerCase();
+     const unavailable=/out|inactive|suspend|injured reserve|not with team/.test(status);
+     const starts=Number.isFinite(Number(p.starts_last5))?Number(p.starts_last5):null;
+     return {p,r,minutes,injury,unavailable,starts};
     }).sort((a,b)=>(b.minutes??-1)-(a.minutes??-1)||a.p.name.localeCompare(b.p.name));
-    const rotation=ranked.filter(x=>x.minutes!==null);
-    const likelyStarters=rotation.slice(0,5);
-    const starterIds=new Set(likelyStarters.map(x=>String(x.p.id)));
-    return {team,players:ranked,starters:ranked.filter(x=>starterIds.has(String(x.p.id))),bench:ranked.filter(x=>!starterIds.has(String(x.p.id)))};
+    const starters=ranked.filter(x=>!x.unavailable&&x.starts!==null&&x.starts>0)
+     .sort((a,b)=>b.starts-a.starts||(b.minutes??-1)-(a.minutes??-1)).slice(0,5);
+    const starterIds=new Set(starters.map(x=>String(x.p.id)));
+    return {team,players:ranked,starters,unavailable:ranked.filter(x=>x.unavailable),bench:ranked.filter(x=>!x.unavailable&&!starterIds.has(String(x.p.id)))};
    }).filter(group=>group.players.length);
   const PlayerCard=({entry,role,rank})=>{
    const {p,r,minutes}=entry;
    return <button className="pm-roster-player" key={p.id} onClick={()=>selectPlayer(p.id,"Player Profile")}>
     <div className="pm-roster-player-top"><b>{p.name}</b><span>{p.team_abbreviation} · {p.position||"—"}{p.jersey?" · #"+p.jersey:""}</span></div>
-    <div className="pm-roster-role"><strong>{role==="starter"?"STARTING GROUP":"BENCH / ROTATION"}</strong><span>{minutes===null?"MIN N/A":minutes.toFixed(1)+" MPG"}{rank?" · #"+rank:""}</span></div>
+    <div className="pm-roster-role"><strong>{role==="starter"?"RECENT STARTER":role==="unavailable"?"UNAVAILABLE":"BENCH / ROTATION"}</strong><span>{minutes===null?"MIN N/A":minutes.toFixed(1)+" MPG"}{entry.starts!==null?" · "+entry.starts+"/5 starts":""}{rank?" · #"+rank:""}</span>{entry.injury?<small className="pm-roster-injury">{entry.injury.status}{entry.injury.note?" · "+entry.injury.note:""}</small>:null}</div>
     <div className="pm-roster-stats"><span><small>L5 PTS</small><b>{safe(r?.points_l5)}</b></span><span><small>L5 REB</small><b>{safe(r?.rebounds_l5)}</b></span><span><small>L5 AST</small><b>{safe(r?.assists_l5)}</b></span><span><small>SEASON MIN</small><b>{safe(r?.season_averages?.minutes)}</b></span></div>
     <span className="pm-roster-open">OPEN PLAYER RESEARCH →</span>
    </button>;
@@ -143,12 +147,13 @@ export default function App(){
    <section className="pm-panel pm-roster-controls"><div className="pm-panel-head"><h3>Find a player</h3><span className="pm-panel-meta">{teamGroups.length} TEAMS</span></div><div className="pm-filters"><div className="field pm-search"><label>Search player</label><div className="pm-searchbox"><Search size={14}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Player name..."/></div></div><div className="field"><label>Team</label><select className="select" value={teamFilter} onChange={e=>setTeamFilter(e.target.value)}><option>All teams</option>{(selectedGameTeams||teamsPlaying).map(t=><option key={t}>{t}</option>)}</select></div></div></section>
    {teamGroups.length?teamGroups.map(group=><section className="pm-panel pm-roster-team" key={group.team}>
     <div className="pm-roster-team-head"><div><span className="eyebrow">TEAM ROSTER</span><h3>{group.team}</h3></div><span className="pm-count">{group.players.length} PLAYERS</span></div>
-    <div className="pm-roster-group-head"><b>Likely starting five</b><span>Top 5 by recent minutes · not an official confirmed lineup</span></div>
-    {group.starters.length?<div className="pm-roster-grid">{group.starters.map((entry,i)=><PlayerCard entry={entry} role="starter" rank={i+1} key={entry.p.id}/>)}</div>:<div className="pm-data-empty compact">No recent-minute sample to identify a likely starting group.</div>}
-    <div className="pm-roster-group-head bench"><b>Bench / remaining rotation</b><span>Ordered by recent minutes, highest first</span></div>
-    {group.bench.length?<div className="pm-roster-grid">{group.bench.map(entry=><PlayerCard entry={entry} role="bench" key={entry.p.id}/>)}</div>:<div className="pm-data-empty compact">No additional roster players in this feed.</div>}
+    <div className="pm-roster-group-head"><b>Recent starting lineup</b><span>Based on verified starts in each team's last five completed games</span></div>
+    {group.starters.length?<div className="pm-roster-grid">{group.starters.map((entry,i)=><PlayerCard entry={entry} role="starter" rank={i+1} key={entry.p.id}/>)}</div>:<div className="pm-data-empty compact">No verified recent starts are available. SmartProps will not guess a starting five.</div>}
+    <div className="pm-roster-group-head bench"><b>Bench / rotation</b><span>Active players without a verified start in the recent sample · ordered by minutes</span></div>
+    {group.bench.length?<div className="pm-roster-grid">{group.bench.map(entry=><PlayerCard entry={entry} role="bench" key={entry.p.id}/>)}</div>:<div className="pm-data-empty compact">No additional active rotation players.</div>}
+    {group.unavailable.length?<><div className="pm-roster-group-head bench"><b>Injured / unavailable</b><span>Kept separate so unavailable players cannot be presented as starters</span></div><div className="pm-roster-grid">{group.unavailable.map(entry=><PlayerCard entry={entry} role="unavailable" key={entry.p.id}/>)}</div></>:null}
    </section>):<div className="pm-data-empty"><b>No players found for this game</b><p>Check the selected matchup or clear the player search.</p></div>}
-   <p className="court-data-note">Important: the free roster feed does not provide confirmed starting-lineup status. The starting group shown here is a transparent top-five recent-minutes estimate (L5 MPG, with season MPG fallback), not a confirmed starting five. Players without a minutes sample remain in the bench / remaining-rotation group until verified lineup data is available.</p>
+   <p className="court-data-note">Lineup method: starters are selected from verified ESPN box-score starter flags across each team's five most recent completed games. Current OUT / inactive / suspended players are moved to Injured / unavailable. Players with no verified start are not promoted just because they have high minutes. This is recent starting history, not a confirmed lineup for tonight; questionable / probable statuses remain visible on the player card.</p>
   </div>;
  }
 
