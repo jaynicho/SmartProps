@@ -34,7 +34,11 @@ function matchupDefense(opponent, position, market, defenseRows) {
   if (allowed === null) return null;
   const rankCount = num(row[market + "_allowed_rank_count_l10"]);
   const sample = num(row[market + "_games_l10"]) || 0;
-  return { rank, allowed, sample, rankCount, tier: dvpTier(rank, rankCount), position: row.position };
+  const rankL20 = num(row[market + "_allowed_rank_l20"]);
+  const rankCountL20 = num(row[market + "_allowed_rank_count_l20"]);
+  const rankSeason = num(row[market + "_allowed_rank_season"]);
+  const rankCountSeason = num(row[market + "_allowed_rank_count_season"]);
+  return { rank, allowed, sample, rankCount, tier: dvpTier(rank, rankCount), rankL20, rankCountL20, tierL20:dvpTier(rankL20,rankCountL20), rankSeason, rankCountSeason, tierSeason:dvpTier(rankSeason,rankCountSeason), position: row.position };
 }
 function playerShotStrength(player, opponent, roster, shotcharts) {
   const charts = shotcharts?.players || {};
@@ -103,11 +107,13 @@ function assessOpportunity({ defense, windows, l10Average, l20Average, seasonAve
   else if(!productionPass) {grade="D";label="Recent/season production does not clear line";}
   else if(!pricePass) {grade="D";label="FanDuel price does not clear value threshold";}
   const reasons=[];
-  if(defenseVerified) reasons.push(tier==="soft"
-    ? `Opponent is a SOFT DvP matchup (rank #${defense.rank}/30; ${defensiveSample} games).`
-    : `Opponent DvP is ${weakness.toLowerCase()} (rank #${defense.rank}/30; ${defensiveSample} games), not a soft spot.`);
-  else reasons.push(defense
-    ? `DvP rank is unverified: ${defensiveSample} qualifying games and ${rankCount??0}/30 teams ranked. No tier is assigned until all 30 teams meet the sample requirement.`
+  if(defenseVerified) {
+    reasons.push(tier==="soft"
+      ? `Opponent is a SOFT DvP matchup (L10 rank #${defense.rank}/30; ${defensiveSample} stat games).`
+      : `Opponent DvP is ${weakness.toLowerCase()} (L10 rank #${defense.rank}/30; ${defensiveSample} stat games), not a soft spot.`);
+    reasons.push(`DvP trend: L20 ${defense.tierL20==="unranked"?"rank pending ("+(defense.rankCountL20??0)+"/30)": "#"+defense.rankL20+"/30 "+defense.tierL20}; season ${defense.tierSeason==="unranked"?"rank pending ("+(defense.rankCountSeason??0)+"/30)": "#"+defense.rankSeason+"/30 "+defense.tierSeason}.`);
+  } else reasons.push(defense
+    ? `DvP rank is unverified: ${defensiveSample} qualifying L10 stat games and ${rankCount??0}/30 teams ranked. No tier is assigned until all 30 teams meet the sample requirement.`
     : "DvP data is missing; matchup is unverified.");
   reasons.push(`L10 exact-line OVER rate: ${l10.hits}/${l10.count} (${l10.pct??"—"}%); minimum 5 decided games.`);
   reasons.push(`L20 exact-line OVER rate: ${l20.hits}/${l20.count} (${l20.pct??"—"}%); minimum 8 decided games.`);
