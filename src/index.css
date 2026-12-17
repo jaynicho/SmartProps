@@ -1658,3 +1658,85 @@
 .sp-app.light-mode .pm-board-head :is(h3,p){color:#263442!important}
 .sp-app.light-mode .pm-market-tabs button{background:#f5f8fa!important;color:#526273!important;border-color:#d5dfe6!important}
 .sp-app.light-mode .pm-market-tabs button.active{background:#e1f4e8!important;color:#125b34!important;border-color:#9acfab!important}
+
+
+/* Targeted light-mode repair for the player DvP summary and shot-zone matchup cards */
+.sp-app.light-mode .pm-dvp-first-look .dvp-rank-explainer,
+.sp-app.light-mode .dvp-rank-explainer{
+  background:#edf5fa!important;border:1px solid #bfd4e1!important;border-left:4px solid #3685ad!important;
+  color:#25465b!important;
+}
+.sp-app.light-mode .pm-dvp-first-look .matchup-signal,
+.sp-app.light-mode .matchup-signal{
+  background:#f5f8fa!important;border:1px solid #d1dce4!important;border-top-width:3px!important;
+  box-shadow:0 2px 9px #17212b0c!important;color:#263442!important;
+}
+.sp-app.light-mode .pm-dvp-first-look .matchup-signal.advantage,
+.sp-app.light-mode .matchup-signal.advantage{
+  background:linear-gradient(145deg,#eaf7ef,#f7fbf8)!important;border-color:#b8ddc5!important;border-top-color:#25965d!important;
+}
+.sp-app.light-mode .pm-dvp-first-look .matchup-signal.disadvantage,
+.sp-app.light-mode .matchup-signal.disadvantage{
+  background:linear-gradient(145deg,#fff0ef,#fffafa)!important;border-color:#e7c6c3!important;border-top-color:#c65b55!important;
+}
+.sp-app.light-mode .pm-dvp-first-look .matchup-signal.neutral,
+.sp-app.light-mode .matchup-signal.neutral{
+  background:linear-gradient(145deg,#edf5fa,#fbfdff)!important;border-color:#c8dce8!important;border-top-color:#4389b2!important;
+}
+.sp-app.light-mode .matchup-signal :is(small,b,p,.dvp-support-copy,.dvp-player-reference){
+  color:#344454!important;
+}
+.sp-app.light-mode .matchup-signal b{color:#142331!important}
+.sp-app.light-mode .matchup-signal.advantage small{color:#17613c!important}
+.sp-app.light-mode .matchup-signal.disadvantage small{color:#963d37!important}
+.sp-app.light-mode .matchup-signal.neutral small{color:#285d7b!important}
+.sp-app.light-mode .matchup-zone-list{
+  background:#fff!important;border:1px solid #cbd7df!important;
+}
+.sp-app.light-mode .matchup-zone-row{
+  background:#fff!important;border-bottom:1px solid #dce4e9!important;color:#263442!important;
+}
+.sp-app.light-mode .matchup-zone-row:nth-child(even){background:#f4f7f9!important}
+.sp-app.light-mode .matchup-zone-row>b{color:#17212b!important}
+.sp-app.light-mode .matchup-zone-row>span{color:#526273!important}
+.sp-app.light-mode .matchup-zone-row>em{font-weight:900!important}
+.sp-app.light-mode .matchup-zone-row>em.advantage-text{color:#08783e!important}
+.sp-app.light-mode .matchup-zone-row>em.disadvantage-text{color:#b42318!important}
+.sp-app.light-mode .matchup-zone-row>em.mixed-text{color:#775500!important}
+
+/* Court summary metrics, shot-zone cards and supporting notes */
+.sp-app.light-mode .pm-court-summary>div,
+.sp-app.light-mode .pm-court-zone-card{
+  background:#fff!important;border:1px solid #d2dce3!important;
+  border-top:3px solid var(--zone-color,#718096)!important;color:#263442!important;
+  box-shadow:0 2px 8px #17212b0a!important;
+}
+.sp-app.light-mode .pm-court-summary small{color:#526273!important}
+.sp-app.light-mode .pm-court-summary b{color:#17212b!important}
+.sp-app.light-mode .pm-court-zone-card b{color:#263442!important}
+.sp-app.light-mode .pm-court-zone-card strong{color:#142331!important}
+.sp-app.light-mode .pm-court-zone-card>span{color:#344454!important}
+.sp-app.light-mode .pm-court-zone-card>small{color:#526273!important}
+.sp-app.light-mode .pm-court-zone-card.missing{background:#f4f6f8!important}
+.sp-app.light-mode .pm-court-legend{color:#344454!important}
+.sp-app.light-mode .pm-court-footnote{
+  background:#f1f6f4!important;border-left-color:#269653!important;color:#435b50!important;
+}
+.sp-app.light-mode .pm-court-stage{
+  background:radial-gradient(ellipse at center,#e9f0ed,#dce6e1 75%)!important;border-color:#c4d1ca!important;
+}
+.sp-app.light-mode .pm-pro-court text{fill:#ffffff!important}
+.sp-app.light-mode .pm-pro-court [stroke="#e7edf5"]{stroke:#ffffff!important}
+.sp-app.light-mode .pm-court-stage .pm-pro-court{filter:drop-shadow(0 5px 8px #17212b24)!important}
+.sp-app.light-mode .pm-template-unavailable{
+  background:#f5f8fa!important;border-color:#d5dfe6!important;color:#526273!important;
+}
+.sp-app.light-mode .pm-template-unavailable :is(b,strong){color:#17212b!important}
+.sp-app.light-mode .pm-template-unavailable :is(p,span,small){color:#526273!important}
+.sp-app.light-mode .court-data-note{color:#526273!important}
+@media(max-width:600px){
+ .sp-app.light-mode .pm-dvp-first-look .matchup-zone-row{padding:11px!important}
+ .sp-app.light-mode .pm-dvp-first-look .matchup-zone-row>span{font-size:10px!important;line-height:1.45!important}
+ .sp-app.light-mode .pm-dvp-first-look .matchup-zone-row>em{font-size:9px!important}
+ .sp-app.light-mode .pm-court-zone-card>small{font-size:11px!important;line-height:1.45!important}
+}
