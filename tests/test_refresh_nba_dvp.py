@@ -79,7 +79,7 @@ class OfficialDvpTests(unittest.TestCase):
             "away_team_id": "2", "away_team": "Boston Celtics",
         }
         payload = {"game": {
-            "gameId": "0022600001",
+            "gameId": "0022600001", "gameStatus": 3,
             "homeTeam": {"teamId": 1, "teamTricode": "ATL", "players": [
                 {"played": True, "minutes": "PT30M", "position": "G",
                  "statistics": {"points": 12, "reboundsTotal": 3, "assists": 5, "steals": 1, "blocks": 0, "turnovers": 2}},
