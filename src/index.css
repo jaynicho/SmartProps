@@ -1813,3 +1813,65 @@
 .sp-app.light-mode .sp-team-analysis td{background:#fff!important;color:#263442!important}
 .sp-app.light-mode .sp-team-analysis tr:nth-child(even) td{background:#f6f8fa!important}
 .sp-app.light-mode .sp-ask-open-profile{background:#e5f1f7!important;border:1px solid #b9d4e2!important;color:#174b68!important}
+
+
+/* Matchup team tabs replace the roster-wide team dropdown */
+.sp-app .pm-team-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;border-bottom:1px solid #263445;padding-bottom:0}
+.sp-app .pm-team-tabs button{border:1px solid #2b3b4e;border-bottom:0;border-radius:7px 7px 0 0;padding:10px 14px;background:#101a27;color:#a9b7c8;font-size:11px;font-weight:800}
+.sp-app .pm-team-tabs button.active{background:#153629;border-color:#398b69;color:#6de5b5}
+.sp-app.light-mode .pm-team-tabs{border-color:#d5dfe6}
+.sp-app.light-mode .pm-team-tabs button{background:#f1f5f8;border-color:#d5dfe6;color:#526273}
+.sp-app.light-mode .pm-team-tabs button.active{background:#e3f4e9;border-color:#a8d8b8;color:#17663e}
+
+/* Ask Anything: remove remaining dark surfaces when light theme is active */
+.sp-app.light-mode .sp-ask-page .sp-ask-chat,
+.sp-app.light-mode .sp-ask-page .sp-ask-result,
+.sp-app.light-mode .sp-ask-page .sp-ask-chat-head,
+.sp-app.light-mode .sp-ask-page .sp-ask-messages,
+.sp-app.light-mode .sp-ask-page .sp-ask-input,
+.sp-app.light-mode .sp-ask-page .sp-ask-welcome,
+.sp-app.light-mode .sp-ask-page .sp-ask-empty,
+.sp-app.light-mode .sp-ask-page .sp-team-analysis,
+.sp-app.light-mode .sp-ask-page .sp-player-analysis,
+.sp-app.light-mode .sp-ask-page .sp-prop-details,
+.sp-app.light-mode .sp-ask-page .sp-prop-metrics,
+.sp-app.light-mode .sp-ask-page .sp-prop-chart,
+.sp-app.light-mode .sp-ask-page .sp-prop-chart-wrap,
+.sp-app.light-mode .sp-ask-page .sp-ask-result-card,
+.sp-app.light-mode .sp-ask-page .sp-team-stat,
+.sp-app.light-mode .sp-ask-page .sp-weakness-row,
+.sp-app.light-mode .sp-ask-page .sp-strength-row{
+  background-color:#fff!important;
+  color:#263442!important;
+  border-color:#d5dfe6!important;
+}
+.sp-app.light-mode .sp-ask-page [class*="sp-prop-"],
+.sp-app.light-mode .sp-ask-page [class*="sp-team-"],
+.sp-app.light-mode .sp-ask-page [class*="sp-player-"],
+.sp-app.light-mode .sp-ask-page [class*="sp-analysis-"]{
+  color:#263442;
+}
+.sp-app.light-mode .sp-ask-page [class*="sp-prop-"] b,
+.sp-app.light-mode .sp-ask-page [class*="sp-team-"] b,
+.sp-app.light-mode .sp-ask-page [class*="sp-player-"] b,
+.sp-app.light-mode .sp-ask-page [class*="sp-analysis-"] b{
+  color:#17212b!important;
+}
+.sp-app.light-mode .sp-ask-page [class*="sp-prop-"] small,
+.sp-app.light-mode .sp-ask-page [class*="sp-team-"] small,
+.sp-app.light-mode .sp-ask-page [class*="sp-player-"] small,
+.sp-app.light-mode .sp-ask-page [class*="sp-analysis-"] small{
+  color:#526273!important;
+}
+.sp-app.light-mode .sp-ask-page .sp-prop-details>div,
+.sp-app.light-mode .sp-ask-page .sp-prop-metrics>div,
+.sp-app.light-mode .sp-ask-page .sp-prop-chart-wrap,
+.sp-app.light-mode .sp-ask-page .sp-team-analysis>div:not(.sp-prop-card-head){
+  background:#f4f7f9!important;border-color:#d5dfe6!important;color:#263442!important;
+}
+.sp-app.light-mode .sp-ask-page .sp-prop-card-head p,
+.sp-app.light-mode .sp-ask-page .sp-prop-details span,
+.sp-app.light-mode .sp-ask-page .sp-prop-metrics span,
+.sp-app.light-mode .sp-ask-page .sp-ask-empty span{
+  color:#526273!important;
+}
