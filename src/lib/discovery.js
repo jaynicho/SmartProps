@@ -130,7 +130,7 @@ function assessOpportunity({ defense, windows, l10Average, l20Average, seasonAve
 }
 
 
-export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], positionDefense = [], shotcharts = {}, selectedTeams = null } = {}) {
+export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], positionDefense = [], playerPositions = {}, shotcharts = {}, selectedTeams = null } = {}) {
   const selected = selectedTeams?.map(normalize);
   const rows = [];
   for (const event of odds?.events || []) {
@@ -145,7 +145,11 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const team = player.team;
       const opponent = normalize(team) === normalize(home) ? away : normalize(team) === normalize(away) ? home : "";
       if (!opponent) continue;
-      const defense = matchupDefense(opponent, player.position, market, positionDefense, player.starts_last5);
+      const officialSlot = Object.values(playerPositions || {}).find(slot =>
+        normalize(slot.name) === normalize(player.player || player.name) &&
+        normalizeDvpTeam(slot.team) === normalizeDvpTeam(player.team)
+      ) || null;
+      const defense = matchupDefense(opponent, officialSlot?.position, market, positionDefense, officialSlot?.starts_last5);
       const games = player.games || [];
       const windows = Object.fromEntries([5,10,15,20].map(n => [n, hitRate(games, market, line, n)]));
       const seasonAverage = num(player.season_averages?.[market]);
