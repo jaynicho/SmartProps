@@ -24,16 +24,16 @@ for alias, canonical in {
     "golden state":"Golden State Warriors", "oklahoma city":"Oklahoma City Thunder",
     "phoenix":"Phoenix Suns", "portland":"Portland Trail Blazers",
     "san antonio":"San Antonio Spurs", "new orleans":"New Orleans Pelicans",
-    "atl":"Atlanta Hawks", "bos":"Boston Celtics", "bkn":"Brooklyn Nets",
-    "cha":"Charlotte Hornets", "chi":"Chicago Bulls", "cle":"Cleveland Cavaliers",
-    "dal":"Dallas Mavericks", "den":"Denver Nuggets", "det":"Detroit Pistons",
-    "gsw":"Golden State Warriors", "hou":"Houston Rockets", "ind":"Indiana Pacers",
+    "atl":"Atlanta Hawks", "atlanta":"Atlanta Hawks", "bos":"Boston Celtics", "boston":"Boston Celtics", "bkn":"Brooklyn Nets", "brooklyn":"Brooklyn Nets",
+    "cha":"Charlotte Hornets", "charlotte":"Charlotte Hornets", "chi":"Chicago Bulls", "chicago":"Chicago Bulls", "cle":"Cleveland Cavaliers", "cleveland":"Cleveland Cavaliers",
+    "dal":"Dallas Mavericks", "dallas":"Dallas Mavericks", "den":"Denver Nuggets", "denver":"Denver Nuggets", "det":"Detroit Pistons", "detroit":"Detroit Pistons",
+    "gsw":"Golden State Warriors", "hou":"Houston Rockets", "houston":"Houston Rockets", "ind":"Indiana Pacers", "indiana":"Indiana Pacers",
     "lac":"Los Angeles Clippers", "lal":"Los Angeles Lakers", "mem":"Memphis Grizzlies",
     "mia":"Miami Heat", "mil":"Milwaukee Bucks", "min":"Minnesota Timberwolves",
     "nop":"New Orleans Pelicans", "nyk":"New York Knicks", "okc":"Oklahoma City Thunder",
-    "orl":"Orlando Magic", "phi":"Philadelphia 76ers", "phx":"Phoenix Suns",
+    "orl":"Orlando Magic", "orlando":"Orlando Magic", "phi":"Philadelphia 76ers", "phx":"Phoenix Suns",
     "por":"Portland Trail Blazers", "sac":"Sacramento Kings", "sas":"San Antonio Spurs",
-    "tor":"Toronto Raptors", "uta":"Utah Jazz", "was":"Washington Wizards",
+    "tor":"Toronto Raptors", "toronto":"Toronto Raptors", "uta":"Utah Jazz", "was":"Washington Wizards", "washington":"Washington Wizards",
 }.items():
     TEAM_ALIASES[alias] = canonical
 STATS = ("points", "rebounds", "assists", "steals", "blocks", "turnovers")
