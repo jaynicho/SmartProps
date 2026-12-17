@@ -346,7 +346,7 @@ except Exception as exc:
 # last 10 calendar days. These are team averages allowed, not position DvP.
 try:
     games = []
-    for offset in range(10):
+    for offset in range(14):
         day = (NOW - timedelta(days=offset)).strftime("%Y%m%d")
         data = fetch(f"{BASE}/scoreboard?dates={day}")
         for event in data.get("events", []):
@@ -354,8 +354,33 @@ try:
             if status.get("completed") and event.get("id"):
                 games.append({"id": event["id"], "date": event.get("date"), "competitors": event.get("competitions", [{}])[0].get("competitors", [])})
     unique_games = {game["id"]: game for game in games}
+    # Count starts across each team's five most recent completed games.
+    team_recent_game_ids = defaultdict(list)
+    for game in sorted(unique_games.values(), key=lambda x: x.get("date") or "", reverse=True):
+        for competitor in game.get("competitors", []):
+            team_id = str(competitor.get("id") or competitor.get("team", {}).get("id") or "")
+            if team_id and len(team_recent_game_ids[team_id]) < 5:
+                team_recent_game_ids[team_id].append(game["id"])
+    rotation_by_player = {}
+    for player_id, starts in player_starts.items():
+        team_id = str(starts[0].get("team_id") or "")
+        sample_ids = set(team_recent_game_ids.get(team_id, []))
+        sample = [row for row in starts if row.get("game_id") in sample_ids]
+        rotation_by_player[player_id] = {
+            "starts_last5": sum(1 for row in sample if row.get("started")),
+            "team_games_sampled": len(sample_ids),
+            "last_started_date": next((row.get("date") for row in sorted(sample, key=lambda x: x.get("date") or "", reverse=True) if row.get("started")), None),
+            "rotation_sample_source": "ESPN completed-game boxscores",
+        }
+    for roster_player in snapshot.get("feeds", {}).get("rosters", {}).get("players", []):
+        roster_player.update(rotation_by_player.get(str(roster_player.get("id")), {
+            "starts_last5": None, "team_games_sampled": 0,
+            "last_started_date": None,
+            "rotation_sample_source": "No verified recent boxscore sample",
+        }))
     allowed = defaultdict(list)
     player_games = defaultdict(list)
+    player_starts = defaultdict(list)
     for event_id, game in unique_games.items():
         summary = fetch(f"{BASE}/summary?event={event_id}")
         box = summary.get("boxscore", {})
@@ -390,6 +415,12 @@ try:
                                 values[stat_name] = value
                         except (TypeError, ValueError):
                             continue
+                    started_raw = athlete_row.get("starter", athlete_row.get("isStarter", False))
+                    started = started_raw is True or str(started_raw).strip().lower() in ("true", "1", "yes")
+                    player_starts[str(athlete["id"])].append({
+                        "team_id": team_id, "game_id": event_id,
+                        "date": game.get("date"), "started": started,
+                    })
                     if any(k in values for k in ("points", "rebounds", "assists")):
                         player_games[str(athlete["id"])].append({
                             "player_id": str(athlete["id"]),
@@ -398,6 +429,7 @@ try:
                             "team": team_name,
                             "date": game.get("date"),
                             "game_id": event_id,
+                            "started": started,
                             **values,
                         })
         if len(teams) < 2:
