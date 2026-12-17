@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, CalendarDays, Clock3, Database, Plus, RefreshCw, Search, Users, CircleHelp, Trash2, ChevronRight } from "lucide-react";
 import { useLiveProps } from "./hooks/useLiveProps";
 import { hitRate } from "./lib/analytics";
+import { dvpTier } from "./lib/dvpCalculator.js";
 import { buildDiscoveryBoard } from "./lib/discovery";
 import DiscoveryBoard from "./components/DiscoveryBoard";
 import DataFreshness from "./components/DataFreshness";
@@ -54,9 +55,9 @@ export default function App(){
  const positionDefense=(feeds.position_defense?.teams||[]).find(t=>String(t.team||"").toLowerCase()===currentOpponent.toLowerCase()&&t.position===player?.position)||null;
  const positionStat=["points","rebounds","assists"].includes(market)?market:"points";
  const positionRank=positionDefense?.[positionStat+"_allowed_rank_l10"];
- const positionRankCount=(feeds.position_defense?.teams||[]).filter(t=>t.position===player?.position&&t[positionStat+"_allowed_rank_l10"]!=null).length;
- const positionWeakFloor=Math.max(1,positionRankCount-9);
- const positionRead=positionRank==null?"No grade":positionRank<=Math.min(10,Math.max(1,Math.ceil(positionRankCount/3)))?"Tough matchup":positionRank>=positionWeakFloor?"Soft spot":"Middle range";
+ const positionRankCount=positionDefense?.[positionStat+"_allowed_rank_count_l10"]??null;
+ const positionTier=dvpTier(positionRank,positionRankCount);
+ const positionRead=positionTier==="tough"?"Tough matchup":positionTier==="neutral"?"Neutral matchup":positionTier==="soft"?"Soft spot":"Rank unverified";
  const currentOpponentCode=({SA:"SAS",GS:"GSW",NO:"NOP",NY:"NYK",UTAH:"UTA",WSH:"WAS"})[currentOpponentAbbr]||currentOpponentAbbr;
  useEffect(()=>{let active=true;setRemotePlayerShot(null);setRemoteDefenseShot(null);setShotError("");if(!player||!shotchartApiConfigured)return;setShotLoading(true);Promise.allSettled([getPlayerShotChart(player.player),currentOpponentCode?getTeamDefenseChart(currentOpponentCode):Promise.resolve(null)]).then(([p,d])=>{if(!active)return;if(p.status==="fulfilled")setRemotePlayerShot(p.value);else setShotError(p.reason?.message||"Player shot chart unavailable.");if(d.status==="fulfilled")setRemoteDefenseShot(d.value);else setShotError(old=>old||d.reason?.message||"Opponent defense chart unavailable.");}).finally(()=>{if(active)setShotLoading(false);});return()=>{active=false;};},[player?.player_id,currentOpponentCode,shotchartApiConfigured,getPlayerShotChart,getTeamDefenseChart]);
  const marketInfo=MARKETS.find(m=>m.key===market),hit=line!==""&&player?hitRate(playerGames,market,Number(line)):null,updated=snapshot?.updated_at?new Date(snapshot.updated_at).toLocaleString("en-CA",{timeZone:"America/Toronto"}):"—";
@@ -345,35 +346,46 @@ export default function App(){
   const row=positionDefenseRows.find(r=>String(r.position||"").toUpperCase()===broad&&norm(r.team)===norm(opponent));
   const stats=["points","rebounds","assists"].map(stat=>{
    const allowed=row?.[stat+"_allowed_l10"];
-   const leagueRows=positionDefenseRows.filter(r=>String(r.position||"").toUpperCase()===broad&&valid(r[stat+"_allowed_l10"]));
-   const leagueAvg=leagueRows.length?leagueRows.reduce((sum,r)=>sum+Number(r[stat+"_allowed_l10"]),0)/leagueRows.length:null;
+   const leagueRows=positionDefenseRows.filter(r=>String(r.position||"").toUpperCase()===broad&&valid(r[stat+"_allowed_l10"])&&Number(r[stat+"_allowed_rank_count_l10"])===30&&Number(r[stat+"_games_l10"]||0)>=8);
+   const leagueAvg=leagueRows.length===30?leagueRows.reduce((sum,r)=>sum+Number(r[stat+"_allowed_l10"]),0)/30:null;
    const gap=valid(allowed)&&leagueAvg!==null?Number(allowed)-leagueAvg:null;
-   return {
-    stat,label:({points:"Points",rebounds:"Rebounds",assists:"Assists"})[stat],
-    allowed,rank:row?.[stat+"_allowed_rank_l10"],count:row?.[stat+"_allowed_rank_count_l10"],
-    playerAvg:player?.season_averages?.[stat],leagueAvg,gap,
-    sample:row?.[stat+"_games_l10"]??row?.games_sampled??0,leagueTeams:leagueRows.length
-   };
-  }).filter(x=>valid(x.rank)&&valid(x.allowed));
-  const soft=stats.slice().sort((a,b)=>Number(b.rank)-Number(a.rank))[0];
-  const tough=stats.slice().sort((a,b)=>Number(a.rank)-Number(b.rank))[0];
+   const rank=row?.[stat+"_allowed_rank_l10"];
+   const count=row?.[stat+"_allowed_rank_count_l10"];
+   return {stat,label:({points:"Points",rebounds:"Rebounds",assists:"Assists"})[stat],allowed,rank,count,
+    tier:dvpTier(rank,count),playerAvg:player?.season_averages?.[stat],leagueAvg,gap,
+    sample:row?.[stat+"_games_l10"]??0,coverage:count??0};
+  }).filter(x=>valid(x.allowed));
+  const ranked=stats.filter(x=>x.tier!=="unranked");
+  const soft=ranked.filter(x=>x.tier==="soft").sort((a,b)=>Number(b.rank)-Number(a.rank))[0]||null;
+  const tough=ranked.filter(x=>x.tier==="tough").sort((a,b)=>Number(a.rank)-Number(b.rank))[0]||null;
+  const bestAvailable=ranked.slice().sort((a,b)=>Number(b.rank)-Number(a.rank))[0]||null;
   const fmt=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1);
-  const rank=x=>"#"+x.rank+"/"+(x.count||30);
   const ordinal=n=>{const v=Number(n),m=v%100;if(m>=11&&m<=13)return v+"th";return v+(v%10===1?"st":v%10===2?"nd":v%10===3?"rd":"th");};
-  const rankMeaning=x=>Number(x.rank)===1?"fewest":Number(x.rank)===Number(x.count)?"most":ordinal(x.rank)+"-fewest";
-  const leagueContext=x=>x.gap===null?"League comparison unavailable":Math.abs(x.gap)<0.05?"About league average":fmt(Math.abs(x.gap))+" "+(x.gap<0?"below":"above")+" league average ("+fmt(Math.abs(x.gap)/x.leagueAvg*100)+"% "+(x.gap<0?"less":"more")+")";
-  const rankSentence=x=>"Ranking ("+rank(x)+"): "+opponent+" allow the "+rankMeaning(x)+" "+x.label.toLowerCase()+" to "+broadLabel.toLowerCase()+" over their last "+x.sample+" games.";
-  const supportCopy=x=>fmt(x.allowed)+" allowed per game · League average: "+fmt(x.leagueAvg)+" · "+leagueContext(x)+".";
+  const rank=x=>"#"+x.rank+"/30";
+  const rankMeaning=x=>Number(x.rank)<=10?ordinal(x.rank)+"-fewest allowed":ordinal(31-Number(x.rank))+"-most allowed";
+  const leagueContext=x=>x.gap===null?"League comparison unavailable":Math.abs(x.gap)<0.05?"About league average":fmt(Math.abs(x.gap))+" "+(x.gap<0?"below":"above")+" league average.";
+  const rankSentence=x=>{
+   if(!x||x.tier==="unranked")return "A full 30-team ranking is not available for this category.";
+   if(x.tier==="soft")return "Ranking ("+rank(x)+"): "+opponent+" allow the "+rankMeaning(x)+" "+x.label.toLowerCase()+" to "+broadLabel.toLowerCase()+" over their last "+x.sample+" games.";
+   if(x.tier==="tough")return "Ranking ("+rank(x)+"): "+opponent+" allow the "+rankMeaning(x)+" "+x.label.toLowerCase()+" to "+broadLabel.toLowerCase()+" over their last "+x.sample+" games.";
+   return "Ranking ("+rank(x)+"): "+opponent+" are in the neutral range for "+x.label.toLowerCase()+" allowed to "+broadLabel.toLowerCase()+".";
+  };
+  const supportCopy=x=>fmt(x.allowed)+" allowed per game · League avg: "+fmt(x.leagueAvg)+" · "+leagueContext(x)+" · Sample: "+x.sample+"/10 games.";
   const playerReference=x=>valid(x.playerAvg)?"Player's season average: "+fmt(x.playerAvg)+" per game (individual average; not directly comparable to the combined position-group total).":"Player season average unavailable.";
+  const Signal=({item,kind})=>item?<div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"?"disadvantage":"neutral")}><small>{kind==="soft"?"SOFT DvP SPOT · POTENTIAL OPENING":kind==="tough"?"TOUGHEST DvP AREA":"BEST AVAILABLE MATCHUP · NOT A SOFT SPOT"}</small><b>{item.label}</b><p>{rankSentence(item)}</p><p className="dvp-support-copy">{supportCopy(item)}</p><small className="dvp-player-reference">{playerReference(item)}</small></div>:null;
+  const coverage=stats.length?Math.max(...stats.map(x=>Number(x.coverage)||0)):0;
   return <section className="pm-panel matchup-read pm-dvp-first-look">
-   <div className="pm-panel-head"><div><span className="eyebrow">FIRST LOOK · DEFENSE VS POSITION</span><h3>{opponent?opponent+" vs "+broadLabel:"Opponent DvP overview"}</h3></div><span className="pm-panel-meta">#1 FEWEST ALLOWED · #30 MOST ALLOWED</span></div>
-   {soft&&tough?<><div className="dvp-rank-explainer"><b>How to read the ranking:</b> #1 = toughest defense (allows the fewest). #30 = softest defense (allows the most). This is the combined production of the position group, not one defender's allowance to one player.</div><div className="matchup-signal-grid">
-    <div className="matchup-signal advantage"><small>SOFTEST DvP AREA · BEST OPENING</small><b>{soft.label}</b><p>{rankSentence(soft)}</p><p className="dvp-support-copy">{supportCopy(soft)}</p><small className="dvp-player-reference">{playerReference(soft)}</small></div>
-    <div className="matchup-signal disadvantage"><small>TOUGHEST DvP AREA</small><b>{tough.label}</b><p>{rankSentence(tough)}</p><p className="dvp-support-copy">{supportCopy(tough)}</p><small className="dvp-player-reference">{playerReference(tough)}</small></div>
-   </div><div className="matchup-zone-list">{stats.map(x=><div className="matchup-zone-row" key={x.stat}><b>{x.label}</b><span>Allowed {fmt(x.allowed)} / game</span><span>League avg {fmt(x.leagueAvg)}</span><span>{leagueContext(x)}</span><em className={Number(x.rank)>=(x.count||30)-9?"advantage-text":Number(x.rank)<=10?"disadvantage-text":"mixed-text"}>{rank(x)} · {rankMeaning(x)}</em></div>)}</div></>:<div className="pm-data-empty compact"><b>Verified DvP summary unavailable</b><p>No complete {broadLabel} position DvP row with valid points, rebounds and assists ranks was found for {opponent||"the current opponent"}. SmartProp will not invent a soft spot or toughest category.</p></div>}
-   <div className="court-data-note">Data scope: broad ESPN position groups only—Guards (G), Forwards (F = SF + PF), and Centers (C), not PG/SG/SF/PF/C-specific matchups. Values are the combined position-group production allowed per game over the last 10 recorded games. Ranks are calculated from lowest allowed (#1, toughest) to highest allowed (#30, softest). Player season averages are shown only as separate context; they are not directly comparable to the combined group total. Use DvP as one filter, then check player role, minutes, game log, injuries and the actual betting line.</div>
+   <div className="pm-panel-head"><div><span className="eyebrow">FIRST LOOK · DEFENSE VS POSITION</span><h3>{opponent?opponent+" vs "+broadLabel:"Opponent DvP overview"}</h3></div><span className="pm-panel-meta">#1–10 TOUGH · #11–20 NEUTRAL · #21–30 SOFT</span></div>
+   <div className="dvp-rank-explainer"><b>Strict 30-team scale:</b> #1–#10 = tough, #11–#20 = neutral, #21–#30 = soft. A rank is only valid when all 30 teams meet the minimum sample for that stat. Partial rankings are never stretched or called soft.</div>
+   {soft||tough||bestAvailable?<div className="matchup-signal-grid">
+    {soft?<Signal item={soft} kind="soft"/>:<Signal item={bestAvailable} kind={bestAvailable?.tier==="tough"?"tough":"neutral"}/>}
+    {tough&&soft?<Signal item={tough} kind="tough"/>:null}
+   </div>:<div className="pm-data-empty compact"><b>No verified DvP rank yet</b><p>{opponent||"This opponent"} has {coverage}/30 teams meeting the required sample for this position/stat ranking. SmartProps will show allowed averages as context but will not invent a #1–#30 rank or call anything a soft spot.</p></div>}
+   <div className="matchup-zone-list">{stats.map(x=><div className="matchup-zone-row" key={x.stat}><b>{x.label}</b><span>Allowed {fmt(x.allowed)} / game</span><span>League avg {fmt(x.leagueAvg)}</span><span>{leagueContext(x)}</span><em className={x.tier==="soft"?"advantage-text":x.tier==="tough"?"disadvantage-text":"mixed-text"}>{x.tier==="unranked"?"RANK PENDING · "+x.coverage+"/30":rank(x)+" · "+x.tier.toUpperCase()}</em></div>)}</div>
+   <div className="court-data-note">Data scope: ESPN's free feed currently supplies broad Guards (G), Forwards (F = SF + PF), and Centers (C), not reliable PG/SG/SF/PF/C-specific DvP. Values are combined position-group production allowed per game. L10 ranks require at least 8 stat samples for each of all 30 teams. Player averages are shown separately and are not compared directly with group totals.</div>
   </section>;
  }
+
  function PlayerProfile(){
   if(!player)return <div className="pm-empty-profile"><div className="eyebrow">PLAYER RESEARCH</div><h2>Select a player</h2><p>Choose a name from today's prop board to open the full player breakdown.</p><button className="btn primary" onClick={()=>setSection("Home")}>Back to today's board</button></div>;
   const game=games.find(e=>(e.competitions?.[0]?.competitors||[]).some(c=>teamName(c)===player.team)),cs=game?.competitions?.[0]?.competitors||[],opp=cs.find(c=>teamName(c)!==player.team),opponent=opp?teamName(opp):null,abbr=roster.find(p=>p.team===opponent)?.team_abbreviation,code=({SA:"SAS",GS:"GSW",NO:"NOP",NY:"NYK",UTAH:"UTA",WSH:"WAS"})[abbr]||abbr;
