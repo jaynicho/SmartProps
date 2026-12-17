@@ -41,7 +41,7 @@ export default function AIAnalysis({ player, opponent, market, marketRows = [], 
   }
 
   const usableQuotes = (quotes || []).filter(q => n(q.line) !== null && n(q.odds) !== null && n(q.odds) !== 0 && ["over","under"].includes(normalize(q.side)));
-  const dvpPositionKey = broad(dvpPosition || player?.position);
+  const dvpPositionKey = broad(dvpPosition);
   const dvpStat = ({points:"points",rebounds:"rebounds",assists:"assists",threes:"points",pts_ast:"points",pts_reb:"points",reb_ast:"rebounds",pts_reb_ast:"points",steals:"steals",blocks:"blocks",turnovers:"turnovers"})[market] || market;
   const dvp = positionDefenseRows.find(r => normalizeDvpTeam(r.team) === normalizeDvpTeam(opponent) && String(r.position || "").toUpperCase() === dvpPositionKey);
   const rawRank = n(dvp?.[dvpStat + "_allowed_rank_l10"]);
