@@ -178,7 +178,12 @@ def month_starts(start_date, end_date):
             month = 1
 
 
-def fetch_season_schedule(season_start, end_date):
+def fetch_season_schedule(season_start, end_date, allowed_team_ids=None):
+    allowed_team_ids = {str(value) for value in (allowed_team_ids or [])}
+    def nba_only(rows):
+        if not allowed_team_ids:
+            return rows
+        return [game for game in rows if len(game["teams"]) == 2 and all(team["team_id"] in allowed_team_ids for team in game["teams"])]
     games_by_id = {}
     errors = []
     for month_start in month_starts(season_start, end_date):
@@ -188,7 +193,7 @@ def fetch_season_schedule(season_start, end_date):
         month_end = min(end_date, next_month - timedelta(days=1))
         try:
             payload = fetch_json(url)
-            month_games = parse_scoreboard(payload, season_start, end_date)
+            month_games = nba_only(parse_scoreboard(payload, season_start, end_date))
         except Exception:
             month_games = []
         # A real full-month NBA schedule contains many games. If ESPN returns
@@ -203,7 +208,7 @@ def fetch_season_schedule(season_start, end_date):
                 day_url = f"{BASE}/scoreboard?{urllib.parse.urlencode({'dates': cursor.strftime('%Y%m%d'), 'seasontype': 2, 'limit': 1000})}"
                 try:
                     day_payload = fetch_json(day_url)
-                    for game in parse_scoreboard(day_payload, season_start, end_date):
+                    for game in nba_only(parse_scoreboard(day_payload, season_start, end_date)):
                         games_by_id[game["game_id"]] = game
                 except Exception as exc:
                     errors.append(f"{cursor.isoformat()}: {exc}")
@@ -470,6 +475,7 @@ def main():
     season_start = date(season_year - 1, 10, 1)
     snapshot = read_json(DATA_PATH, {})
     cache = read_json(CACHE_PATH, {})
+    athlete_positions = cache.get("athlete_positions", {}) if isinstance(cache.get("athlete_positions"), dict) else {}
     if int(cache.get("collector_version") or 0) < 3:
         game_cache = {}
     else:
