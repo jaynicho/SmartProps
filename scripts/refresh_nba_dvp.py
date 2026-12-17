@@ -510,8 +510,12 @@ def main():
         snapshot = json.loads(NBA_PATH.read_text(encoding="utf-8"))
     except Exception:
         snapshot = {"feeds": {}}
-    snapshot.setdefault("feeds", {})["position_defense"] = feed
-    snapshot["feeds"]["position_defense_source"] = {
+    # Keep the all-player ESPN G/F/C feed as the primary UI feed. This official
+    # NBA CDN collector currently has starter-slot positions only and can fail
+    # when the CDN schedule is unavailable; it must never overwrite the
+    # broader feed with an empty or narrower dataset.
+    snapshot.setdefault("feeds", {})["position_defense_official"] = feed
+    snapshot["feeds"]["position_defense_official_source"] = {
         "ok": feed.get("ok") is True and not schedule_error,
         "source": feed.get("source"),
         "updated_at": updated_at,
