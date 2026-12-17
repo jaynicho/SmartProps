@@ -84,6 +84,9 @@ def parse_schedule(payload):
             if status != "3" and "final" not in status_text:
                 continue
             game_id = str(game.get("gameId") or "")
+            # DvP is regular-season only; exclude preseason, play-in and playoffs.
+            if not game_id.startswith("002"):
+                continue
             home = _team(game.get("homeTeam"))
             away = _team(game.get("awayTeam"))
             if len(game_id) != 10 or not home or not away:
@@ -356,8 +359,7 @@ def main():
     feed = build_position_defense(game_cache, scheduled_games, updated_at, errors)
     if schedule_error:
         feed["schedule_error"] = schedule_error
-        if not scheduled_games:
-            feed.update({"ok": False, "teams": [], "count": 0, "rank_policy": "Unavailable: official schedule could not be loaded."})
+        feed.update({"ok": False, "teams": [], "count": 0, "rank_policy": "Unavailable: official schedule refresh failed; no DvP ranks are published."})
     try:
         snapshot = json.loads(NBA_PATH.read_text(encoding="utf-8"))
     except Exception:
