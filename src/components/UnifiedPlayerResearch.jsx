@@ -1,10 +1,11 @@
 import React, {useEffect, useState} from "react";
+import AIAnalysis from "./AIAnalysis.jsx";
 const num=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?null:Number(v);
 const fmt=v=>v===null||v===undefined?"—":Number(v).toFixed(1);
 const broad=p=>({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"}[String(p||"").toUpperCase()]||String(p||"").toUpperCase());
 const normalize=s=>String(s||"").trim().toLowerCase();
 function tier(rank,count=30){if(rank==null||!Number.isFinite(Number(rank)))return"unranked";const n=Number(rank),soft=Math.max(1,count-9);return n>=soft?"soft":n>=soft-10?"middle":n>=soft-15?"tough":"toughest";}
-export default function UnifiedPlayerResearch({player,opponent,market,markets,onMarketChange,marketValue,marketRows,games:gameRows=[],line,odds,positionDefenseRows=[]}){
+export default function UnifiedPlayerResearch({player,opponent,market,markets,onMarketChange,marketValue,marketRows,games:gameRows=[],line,odds,quotes=[],injury,positionDefenseRows=[]}){
  const [manualLine,setManualLine]=useState(line==null?"":String(line));
  const [chartRange,setChartRange]=useState("L10");
  const [selectedGame,setSelectedGame]=useState(null);
@@ -57,6 +58,7 @@ export default function UnifiedPlayerResearch({player,opponent,market,markets,on
    <div className="pm-unified-line"><small>FANDUEL REFERENCE</small><b>{line===null?"Not available":line+" OVER"}</b><span>{odds===undefined?"Odds unavailable":Number(odds)>0?"+"+odds:odds}</span></div>
    <label className="pm-unified-custom-line">YOUR LINE<input className="input" type="number" inputMode="decimal" step="0.5" min="0" value={manualLine} placeholder="Enter line" onChange={e=>setManualLine(e.target.value)}/><button type="button" className="pm-unified-reset" onClick={()=>setManualLine(line==null?"":String(line))} disabled={line==null||String(line)===manualLine}>Use FD line</button></label>
   </div>
+  <AIAnalysis player={player} opponent={opponent} market={market} marketRows={allGames} marketValue={marketValue} quotes={quotes} injury={injury} positionDefenseRows={positionDefenseRows}/>
   <div className="pm-unified-dvp"><div className="pm-dvp-head"><div><b>{opponent||"Upcoming opponent"} · {position} defense vs position</b><span>Rank #1 toughest → highest rank softest · sample-based</span></div><span className="pm-panel-meta">{current?.games_sampled?current.games_sampled+" GAMES":"NO DVP ROW"}</span></div>
    {current?<div className="pm-unified-dvpgrid">{["points","rebounds","assists"].map(k=><div key={k}><small>{k.toUpperCase()} ALLOWED / GAME</small><b>{fmt(current[k+"_allowed_l10"])}</b><span className={"pm-dvp-rank "+tier(current[k+"_allowed_rank_l10"],current[k+"_allowed_rank_count_l10"])}>{current[k+"_allowed_rank_l10"]==null?"Rank unavailable":"#"+current[k+"_allowed_rank_l10"]+" / "+(current[k+"_allowed_rank_count_l10"]||"—")}</span></div>)}</div>:<p className="court-data-note">No verified {position} DvP row for {opponent||"this opponent"}. The feed may provide only broad G/F/C groups; no five-position split is estimated.</p>}
   </div>
