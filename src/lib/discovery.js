@@ -7,7 +7,6 @@ const CORE = {
   player_assists: "assists", player_assists_alternate: "assists",
 };
 const normalize = value => String(value || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
-const normalizePlayerName = value => normalize(value);
 const num = value => value === null || value === undefined || value === "" ? null : Number.isFinite(Number(value)) ? Number(value) : null;
 
 function eventTeams(event) {
