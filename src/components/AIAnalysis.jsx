@@ -5,7 +5,7 @@ const n = v => v === null || v === undefined || v === "" || !Number.isFinite(Num
 const pct = v => v === null ? "—" : v + "%";
 const americanImplied = odds => odds > 0 ? 100 / (odds + 100) * 100 : 10000 / (Math.abs(odds) + 100);
 const normalize = s => String(s || "").trim().toLowerCase();
-const broad = p => ({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"}[String(p || "").toUpperCase()] || String(p || "").toUpperCase());
+const broad = p => String(p || "").toUpperCase();
 
 function summarize(rows, valueOf, line, side, count) {
   const sample = rows.slice(0, count).map(g => n(valueOf(g))).filter(v => v !== null);
