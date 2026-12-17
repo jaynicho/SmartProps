@@ -15,7 +15,7 @@ def make_schedule_and_cache(team_count=30, games_per_team=20):
         for pair_index in range(team_count // 2):
             home = teams[pair_index]
             away = teams[pair_index + team_count // 2]
-            game_id = f"002{round_index:02d}{pair_index:04d}"
+            game_id = f"002{round_index:03d}{pair_index:04d}"
             game = {
                 "game_id": game_id, "date": f"2026-11-{round_index + 1:02d}",
                 "home_team_id": home[0], "home_team": home[1], "home_tricode": home[2],
@@ -121,8 +121,8 @@ class OfficialDvpTests(unittest.TestCase):
 
     def test_incomplete_league_does_not_create_soft_rank(self):
         schedule, cache = make_schedule_and_cache()
-        schedule = schedule[:-1]
-        cache.pop(schedule[-1]["game_id"], None)
+        missing = schedule[-1]["game_id"]
+        cache.pop(missing, None)
         feed = build_position_defense(cache, schedule)
         self.assertTrue(all(row["points_allowed_rank_l10"] is None for row in feed["teams"] if row["position"] == "G"))
 
