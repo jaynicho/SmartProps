@@ -1179,3 +1179,35 @@
 /* Lift player portrait to align its visual center with the player details */
 .pm-player-banner .pm-player-photo{align-self:center!important;transform:translateY(-7px)!important}
 @media(max-width:650px){.pm-player-banner .pm-player-photo{transform:translateY(-6px)!important}}
+
+
+/* Give the player profile more presence and use the available workspace */
+.sp-app .pm-profile{width:100%!important;max-width:1600px!important;margin-left:auto!important;margin-right:auto!important}
+.sp-app .pm-profile-columns,.sp-app .pm-profile-side{width:100%!important;min-width:0!important}
+.sp-app .pm-player-banner{
+ min-height:174px!important;
+ grid-template-columns:128px minmax(0,1fr) 88px!important;
+ column-gap:34px!important;
+ padding:18px 28px!important;
+}
+.sp-app .pm-player-banner .pm-player-photo{
+ width:128px!important;height:150px!important;flex-basis:128px!important;
+}
+.sp-app .pm-player-banner .pm-player-identity h2{font-size:clamp(25px,3.2vw,35px)!important}
+.sp-app .pm-player-banner .pm-banner-team img{width:64px!important;height:64px!important}
+.sp-app .pm-profile-side{gap:16px!important}
+.sp-app .pm-profile-side>.pm-panel,
+.sp-app .pm-profile-side>.pm-court-module{padding:19px!important}
+@media(max-width:650px){
+ .sp-app .pm-player-banner{
+  min-height:132px!important;
+  grid-template-columns:76px minmax(0,1fr) 42px!important;
+  column-gap:16px!important;
+  padding:10px 12px!important;
+ }
+ .sp-app .pm-player-banner .pm-player-photo{width:76px!important;height:108px!important;flex-basis:76px!important}
+ .sp-app .pm-player-banner .pm-player-identity h2{font-size:19px!important}
+ .sp-app .pm-player-banner .pm-banner-team img{width:38px!important;height:38px!important}
+ .sp-app .pm-profile-side>.pm-panel,
+ .sp-app .pm-profile-side>.pm-court-module{padding:12px!important}
+}
