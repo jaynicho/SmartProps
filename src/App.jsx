@@ -128,8 +128,10 @@ export default function App(){
   <div className="pm-home-footer"><div><b>{games.length}</b><span>games today</span></div><div><b>{players.length}</b><span>players on slate</span></div><div><b>{feeds.season_gamelogs?.players_with_games??season.length}</b><span>players with game logs</span></div><button className="btn ghost" onClick={()=>setSection("Discover")}>Full prop discovery <ChevronRight size={12}/></button></div></div>;
  }
  function PlayerTrends(){
-  const teamGroups=(selectedGameTeams||teamsPlaying)
-   .filter(team=>teamFilter==="All teams"||teamFilter===team)
+  const rosterTeams=selectedGameTeams||teamsPlaying;
+  const activeRosterTeam=rosterTeams.includes(teamFilter)?teamFilter:(rosterTeams[0]||"");
+  const teamGroups=rosterTeams
+   .filter(team=>team===activeRosterTeam)
    .map(team=>{
     const teamPlayers=roster.filter(p=>p.team===team&&(!query||p.name.toLowerCase().includes(query.toLowerCase())));
     const ranked=teamPlayers.map(p=>{
@@ -157,8 +159,8 @@ export default function App(){
    </button>;
   };
   return <div className="pm-home pm-roster-page">
-   <div className="pm-page-head"><div><div className="eyebrow">TEAM-BY-TEAM ROTATION</div><h2>{selectedGameLabel||"Today's player pool"}</h2><p>Players are separated by team and ordered using recent minutes, from the highest-minute group down to the bench.</p>{selectedGameTeams&&<button className="btn ghost" style={{marginTop:9}} onClick={()=>{setSelectedGameTeams(null);setSelectedGameLabel("");setTeamFilter("All teams");setQuery("");setSection("Home");}}>← Show all games</button>}</div><div className="pm-data-state"><b>{teamGroups.reduce((n,g)=>n+g.players.length,0)} PLAYERS</b><small>ESPN roster · L5 minutes where available</small></div></div>
-   <section className="pm-panel pm-roster-controls"><div className="pm-panel-head"><h3>Find a player</h3><span className="pm-panel-meta">{teamGroups.length} TEAMS</span></div><div className="pm-filters"><div className="field pm-search"><label>Search player</label><div className="pm-searchbox"><Search size={14}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Player name..."/></div></div><div className="field"><label>Team</label><select className="select" value={teamFilter} onChange={e=>setTeamFilter(e.target.value)}><option>All teams</option>{(selectedGameTeams||teamsPlaying).map(t=><option key={t}>{t}</option>)}</select></div></div></section>
+   <div className="pm-page-head"><div><div className="eyebrow">TEAM ROTATION</div><h2>{selectedGameLabel||"Today's matchup"}</h2></div></div>
+   <section className="pm-panel pm-roster-controls"><div className="pm-panel-head"><h3>Find a player</h3></div><div className="pm-filters"><div className="field pm-search"><label>Search player</label><div className="pm-searchbox"><Search size={14}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Player name..."/></div></div></div><div className="pm-team-tabs" role="tablist" aria-label="Matchup teams">{rosterTeams.map(t=><button type="button" role="tab" aria-selected={activeRosterTeam===t} className={activeRosterTeam===t?"active":""} key={t} onClick={()=>setTeamFilter(t)}>{t}</button>)}</div></section>
    {teamGroups.length?teamGroups.map(group=><section className="pm-panel pm-roster-team" key={group.team}>
     <div className="pm-roster-team-head"><div><span className="eyebrow">TEAM ROSTER</span><h3>{group.team}</h3></div><span className="pm-count">{group.players.length} PLAYERS</span></div>
     <div className="pm-roster-group-head"><b>Recent starting lineup</b><span>Based on verified starts in each team's last five completed games</span></div>
