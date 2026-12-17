@@ -7,7 +7,7 @@ Ambiguous hybrid labels are excluded rather than guessed.
 """
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import json
 import time
@@ -230,7 +230,11 @@ def build_player_position_map(game_cache, scheduled_games):
     resolved = {}
     for player_id, rows in appearances.items():
         played_games = [row for row in rows if row["played"]]
-        last5 = played_games[-5:]
+        if not played_games:
+            continue
+        latest_team = played_games[-1]["team"]
+        current_team_games = [row for row in played_games if row["team"] == latest_team]
+        last5 = current_team_games[-5:]
         if len(last5) < 3:
             continue
         slot_counts = Counter(
@@ -430,7 +434,12 @@ def main():
         scheduled_games = cache.get("scheduled_games", []) if isinstance(cache.get("scheduled_games"), list) else []
 
     errors = []
-    todo = [game for game in scheduled_games if game["game_id"] not in game_cache]
+    refresh_cutoff = (datetime.now(timezone.utc).date() - timedelta(days=7)).isoformat()
+    # Recheck the latest week daily so official stat corrections are picked up.
+    todo = [
+        game for game in scheduled_games
+        if game["game_id"] not in game_cache or game["date"] >= refresh_cutoff
+    ]
     if todo:
         with ThreadPoolExecutor(max_workers=5) as pool:
             futures = {
