@@ -3,8 +3,8 @@
   "meta": {
     "sport": "NBA",
     "source": "ESPN public Web API v3 + ESPN position-defense aggregation",
-    "sourceUpdatedAt": "2026-12-17T05:46:36.511Z",
-    "sourceAgeHours": 0.09,
+    "sourceUpdatedAt": "2026-12-17T06:26:18.912Z",
+    "sourceAgeHours": 0.71,
     "season": 2027,
     "playerCount": 530,
     "gameLogCount": 8350,
@@ -20,7 +20,7 @@
       ],
       "minimumAmericanOdds": -200
     },
-    "contentHash": "17341c14ec63b8181964fe1483750b7c9c570f5c0429a7144386f8cd2f98f9ec"
+    "contentHash": "5dde9be7f398e1cea4f46a5d6acc6ff2db8e8df8675f83dd4a0fbc2f94b14006"
   },
   "schedule": [
     {
@@ -488,6 +488,96 @@
                 "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit gamblinghelplinema.org (MA). Call 877-8-HOPENY/text HOPENY (467369) (NY). Call 888-789-7777/visit ccpg.org (CT), or visit www.mdgamblinghelp.org (MD), 1-800-981-0023 (PR). 21+ and present in most states. (18+ DC/KY/NH/PR/WY). Void in ONT. Eligibility restrictions apply. Terms: draftkings.com/sportsbook. On behalf of Boot Hill Casino (KS). Pass-thru of per wager tax may apply in IL."
               }
             }
+          ],
+          "lineups": [
+            {
+              "team_id": "11",
+              "team": "Indiana Pacers",
+              "status": "Expected",
+              "confirmed": [],
+              "expected": [
+                {
+                  "id": "4396909",
+                  "name": "Aaron Nesmith",
+                  "position": "G",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4395712",
+                  "name": "Andrew Nembhard",
+                  "position": "G",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4017837",
+                  "name": "Ivica Zubac",
+                  "position": "C",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "3149673",
+                  "name": "Pascal Siakam",
+                  "position": "F",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4396993",
+                  "name": "Tyrese Haliburton",
+                  "position": "G",
+                  "starts_last5": 3,
+                  "injury_status": null
+                }
+              ],
+              "source": "ESPN recent starting history + current injury report"
+            },
+            {
+              "team_id": "22",
+              "team": "Portland Trail Blazers",
+              "status": "Expected",
+              "confirmed": [],
+              "expected": [
+                {
+                  "id": "4683021",
+                  "name": "Deni Avdija",
+                  "position": "F",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "5105565",
+                  "name": "Donovan Clingan",
+                  "position": "C",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4279888",
+                  "name": "Ja Morant",
+                  "position": "G",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4431736",
+                  "name": "Toumani Camara",
+                  "position": "F",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4703889",
+                  "name": "Jayson Kent",
+                  "position": "G",
+                  "starts_last5": 2,
+                  "injury_status": null
+                }
+              ],
+              "source": "ESPN recent starting history + current injury report"
+            }
           ]
         }
       ]
@@ -532,16 +622,16 @@
                   }
                 ]
               },
-              "details": "PHI -7.5",
+              "details": "PHI -8.5",
               "overUnder": 223.5,
-              "spread": -7.5,
-              "overOdds": -110,
-              "underOdds": -110,
+              "spread": -8.5,
+              "overOdds": -115,
+              "underOdds": -105,
               "awayTeamOdds": {
                 "favorite": false,
                 "underdog": true,
-                "moneyLine": 229,
-                "spreadOdds": -110,
+                "moneyLine": 250,
+                "spreadOdds": -118,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/6?lang=en&region=us"
                 },
@@ -551,8 +641,8 @@
               "homeTeamOdds": {
                 "favorite": true,
                 "underdog": false,
-                "moneyLine": -280,
-                "spreadOdds": -110,
+                "moneyLine": -309,
+                "spreadOdds": -102,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/20?lang=en&region=us"
                 },
@@ -615,7 +705,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0HC87699030N750_1",
+                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0HC87699030N850_1",
                   "text": "Home Point Spread",
                   "shortText": "Home Point Spread",
                   "isExternal": true,
@@ -628,7 +718,7 @@
                       "gameId": 401910131,
                       "betSide": "none",
                       "betType": "straight",
-                      "betDetails": "Spread:PHI-7.5"
+                      "betDetails": "Spread:PHI-8.5"
                     }
                   }
                 },
@@ -639,7 +729,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0HC87699030P750_3",
+                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0HC87699030P850_3",
                   "text": "Away Point Spread",
                   "shortText": "Away Point Spread",
                   "isExternal": true,
@@ -652,7 +742,7 @@
                       "gameId": 401910131,
                       "betSide": "none",
                       "betType": "straight",
-                      "betDetails": "Spread:DAL+7.5"
+                      "betDetails": "Spread:DAL+8.5"
                     }
                   }
                 },
@@ -723,7 +813,7 @@
                 "shortDisplayName": "ML",
                 "home": {
                   "close": {
-                    "odds": "-280",
+                    "odds": "-309",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -755,7 +845,7 @@
                 },
                 "away": {
                   "close": {
-                    "odds": "+229",
+                    "odds": "+250",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -791,8 +881,8 @@
                 "shortDisplayName": "Spread",
                 "home": {
                   "close": {
-                    "line": "-7.5",
-                    "odds": "-110",
+                    "line": "-8.5",
+                    "odds": "-102",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -800,7 +890,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0HC87699030N750_1",
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0HC87699030N850_1",
                       "text": "Home Point Spread",
                       "shortText": "Home Point Spread",
                       "isExternal": true,
@@ -813,7 +903,7 @@
                           "gameId": 401910131,
                           "betSide": "none",
                           "betType": "straight",
-                          "betDetails": "Spread:PHI-7.5"
+                          "betDetails": "Spread:PHI-8.5"
                         }
                       }
                     }
@@ -825,8 +915,8 @@
                 },
                 "away": {
                   "close": {
-                    "line": "+7.5",
-                    "odds": "-110",
+                    "line": "+8.5",
+                    "odds": "-118",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -834,7 +924,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0HC87699030P750_3",
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0HC87699030P850_3",
                       "text": "Away Point Spread",
                       "shortText": "Away Point Spread",
                       "isExternal": true,
@@ -847,7 +937,7 @@
                           "gameId": 401910131,
                           "betSide": "none",
                           "betType": "straight",
-                          "betDetails": "Spread:DAL+7.5"
+                          "betDetails": "Spread:DAL+8.5"
                         }
                       }
                     }
@@ -864,7 +954,7 @@
                 "over": {
                   "close": {
                     "line": "o223.5",
-                    "odds": "-110",
+                    "odds": "-115",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -898,7 +988,7 @@
                 "under": {
                   "close": {
                     "line": "u223.5",
-                    "odds": "-110",
+                    "odds": "-105",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -957,6 +1047,96 @@
                 "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit gamblinghelplinema.org (MA). Call 877-8-HOPENY/text HOPENY (467369) (NY). Call 888-789-7777/visit ccpg.org (CT), or visit www.mdgamblinghelp.org (MD), 1-800-981-0023 (PR). 21+ and present in most states. (18+ DC/KY/NH/PR/WY). Void in ONT. Eligibility restrictions apply. Terms: draftkings.com/sportsbook. On behalf of Boot Hill Casino (KS). Pass-thru of per wager tax may apply in IL."
               }
             }
+          ],
+          "lineups": [
+            {
+              "team_id": "20",
+              "team": "Philadelphia 76ers",
+              "status": "Expected",
+              "confirmed": [],
+              "expected": [
+                {
+                  "id": "3059318",
+                  "name": "Joel Embiid",
+                  "position": "C",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "1966",
+                  "name": "LeBron James",
+                  "position": "F",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4431678",
+                  "name": "Tyrese Maxey",
+                  "position": "G",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "5124612",
+                  "name": "VJ Edgecombe",
+                  "position": "G",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4870562",
+                  "name": "Dominick Barlow",
+                  "position": "F",
+                  "starts_last5": 3,
+                  "injury_status": null
+                }
+              ],
+              "source": "ESPN recent starting history + current injury report"
+            },
+            {
+              "team_id": "6",
+              "team": "Dallas Mavericks",
+              "status": "Expected",
+              "confirmed": [],
+              "expected": [
+                {
+                  "id": "5041939",
+                  "name": "Cooper Flagg",
+                  "position": "F",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4278049",
+                  "name": "Daniel Gafford",
+                  "position": "F",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "3138160",
+                  "name": "Caleb Martin",
+                  "position": "F",
+                  "starts_last5": 3,
+                  "injury_status": null
+                },
+                {
+                  "id": "6442",
+                  "name": "Kyrie Irving",
+                  "position": "G",
+                  "starts_last5": 3,
+                  "injury_status": null
+                },
+                {
+                  "id": "4278078",
+                  "name": "P.J. Washington",
+                  "position": "F",
+                  "starts_last5": 3,
+                  "injury_status": null
+                }
+              ],
+              "source": "ESPN recent starting history + current injury report"
+            }
           ]
         }
       ]
@@ -1002,14 +1182,14 @@
                 ]
               },
               "details": "DEN -5.5",
-              "overUnder": 234.5,
+              "overUnder": 233.5,
               "spread": -5.5,
-              "overOdds": -106,
-              "underOdds": -114,
+              "overOdds": -113,
+              "underOdds": -107,
               "awayTeamOdds": {
                 "favorite": false,
                 "underdog": true,
-                "moneyLine": 165,
+                "moneyLine": 159,
                 "spreadOdds": -114,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/1?lang=en&region=us"
@@ -1020,7 +1200,7 @@
               "homeTeamOdds": {
                 "favorite": true,
                 "underdog": false,
-                "moneyLine": -198,
+                "moneyLine": -191,
                 "spreadOdds": -106,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/7?lang=en&region=us"
@@ -1132,7 +1312,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0OU87699031O23450_1",
+                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0OU87699031O23350_1",
                   "text": "Over Odds",
                   "shortText": "Over Odds",
                   "isExternal": true,
@@ -1145,7 +1325,7 @@
                       "gameId": 401910132,
                       "betSide": "over",
                       "betType": "straight",
-                      "betDetails": "Over:234.5"
+                      "betDetails": "Over:233.5"
                     }
                   }
                 },
@@ -1156,7 +1336,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0OU87699031U23450_3",
+                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0OU87699031U23350_3",
                   "text": "Under Odds",
                   "shortText": "Under Odds",
                   "isExternal": true,
@@ -1169,7 +1349,7 @@
                       "gameId": 401910132,
                       "betSide": "under",
                       "betType": "straight",
-                      "betDetails": "Under:234.5"
+                      "betDetails": "Under:233.5"
                     }
                   }
                 },
@@ -1192,7 +1372,7 @@
                 "shortDisplayName": "ML",
                 "home": {
                   "close": {
-                    "odds": "-198",
+                    "odds": "-191",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1224,7 +1404,7 @@
                 },
                 "away": {
                   "close": {
-                    "odds": "+165",
+                    "odds": "+159",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1332,8 +1512,8 @@
                 "shortDisplayName": "Total",
                 "over": {
                   "close": {
-                    "line": "o234.5",
-                    "odds": "-106",
+                    "line": "o233.5",
+                    "odds": "-113",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1341,7 +1521,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0OU87699031O23450_1",
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0OU87699031O23350_1",
                       "text": "Over Odds",
                       "shortText": "Over Odds",
                       "isExternal": true,
@@ -1354,7 +1534,7 @@
                           "gameId": 401910132,
                           "betSide": "over",
                           "betType": "straight",
-                          "betDetails": "Over:234.5"
+                          "betDetails": "Over:233.5"
                         }
                       }
                     }
@@ -1366,8 +1546,8 @@
                 },
                 "under": {
                   "close": {
-                    "line": "u234.5",
-                    "odds": "-114",
+                    "line": "u233.5",
+                    "odds": "-107",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1375,7 +1555,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0OU87699031U23450_3",
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0OU87699031U23350_3",
                       "text": "Under Odds",
                       "shortText": "Under Odds",
                       "isExternal": true,
@@ -1388,7 +1568,7 @@
                           "gameId": 401910132,
                           "betSide": "under",
                           "betType": "straight",
-                          "betDetails": "Under:234.5"
+                          "betDetails": "Under:233.5"
                         }
                       }
                     }
@@ -1425,6 +1605,96 @@
               "footer": {
                 "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit gamblinghelplinema.org (MA). Call 877-8-HOPENY/text HOPENY (467369) (NY). Call 888-789-7777/visit ccpg.org (CT), or visit www.mdgamblinghelp.org (MD), 1-800-981-0023 (PR). 21+ and present in most states. (18+ DC/KY/NH/PR/WY). Void in ONT. Eligibility restrictions apply. Terms: draftkings.com/sportsbook. On behalf of Boot Hill Casino (KS). Pass-thru of per wager tax may apply in IL."
               }
+            }
+          ],
+          "lineups": [
+            {
+              "team_id": "7",
+              "team": "Denver Nuggets",
+              "status": "Expected",
+              "confirmed": [],
+              "expected": [
+                {
+                  "id": "3138196",
+                  "name": "Cameron Johnson",
+                  "position": "F",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4431767",
+                  "name": "Christian Braun",
+                  "position": "G",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "3936099",
+                  "name": "Derrick Jones Jr.",
+                  "position": "F",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "3936299",
+                  "name": "Jamal Murray",
+                  "position": "G",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "3112335",
+                  "name": "Nikola Jokic",
+                  "position": "C",
+                  "starts_last5": 4,
+                  "injury_status": null
+                }
+              ],
+              "source": "ESPN recent starting history + current injury report"
+            },
+            {
+              "team_id": "1",
+              "team": "Atlanta Hawks",
+              "status": "Expected",
+              "confirmed": [],
+              "expected": [
+                {
+                  "id": "4869342",
+                  "name": "Dyson Daniels",
+                  "position": "G",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "5149077",
+                  "name": "Kingston Flemings",
+                  "position": "G",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4278039",
+                  "name": "Nickeil Alexander-Walker",
+                  "position": "G",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4431680",
+                  "name": "Onyeka Okongwu",
+                  "position": "F",
+                  "starts_last5": 4,
+                  "injury_status": null
+                },
+                {
+                  "id": "4701230",
+                  "name": "Jalen Johnson",
+                  "position": "F",
+                  "starts_last5": 3,
+                  "injury_status": null
+                }
+              ],
+              "source": "ESPN recent starting history + current injury report"
             }
           ]
         }
