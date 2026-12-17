@@ -17,15 +17,19 @@ function summarize(rows, valueOf, line, side, count) {
 export default function AIAnalysis({ player, opponent, market, marketRows = [], marketValue, quotes = [], positionDefenseRows = [], injury, row }) {
   if (row) {
     const priceGap = n(row.priceGap);
-    const qualified = !!row.assessment?.qualified;
+    const rowTier = dvpTier(row.defense?.rank, row.defense?.rankCount);
+    const qualified = !!row.assessment?.qualified && rowTier === "soft";
     const decision = qualified && priceGap !== null && priceGap >= 5 ? "OVER" : "PASS";
+    const dvpReason = rowTier === "unranked"
+      ? `DvP rank pending: ${row.defense?.rankCount ?? 0}/30 teams qualified; no soft-spot label is assigned.`
+      : `Opponent DvP is ${rowTier.toUpperCase()} at #${row.defense.rank}/30 (${row.defense.sample} stat games).`;
     const reasons = [
       row.windows?.[10]?.count >= 5 ? `L10: ${row.windows[10].hits}/${row.windows[10].count} decided games (${row.windows[10].pct}%).` : "L10 sample is too small.",
       row.windows?.[20]?.count >= 8 ? `L20: ${row.windows[20].hits}/${row.windows[20].count} decided games (${row.windows[20].pct}%).` : "L20 sample is limited.",
       row.l10Average !== null && row.l10Average !== undefined ? `L10 average is ${Number(row.l10Average).toFixed(1)} versus the ${row.line} FanDuel line.` : "L10 average versus line unavailable.",
       row.seasonAverage !== null && row.seasonAverage !== undefined ? `Season average is ${Number(row.seasonAverage).toFixed(1)} versus the line.` : "Season average unavailable.",
       row.odds !== null && row.odds !== undefined ? `Actual FanDuel price ${Number(row.odds)>0?"+"+row.odds:row.odds}; break-even ${row.impliedProbability ?? "—"}%; historical L10 gap ${priceGap===null?"—":(priceGap>0?"+":"")+priceGap+" points"}.` : "FanDuel price unavailable.",
-      row.defense ? `Opponent DvP rank #${row.defense.rank} of ${row.defense.rankCount}; ${row.defense.sample} games sampled.` : "Opponent DvP is not verified."
+      dvpReason
     ];
     return <div className="pm-market-coverage" style={{marginTop:10,textAlign:"left",borderColor:decision==="OVER"?"#16845f":"#475569"}}>
       <b>✦ AI ANALYSIS · {decision==="OVER"?"OVER CANDIDATE":"PASS"}</b>
