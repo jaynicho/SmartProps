@@ -73,9 +73,13 @@ def fetch_json(url, attempts=6):
     for attempt in range(attempts):
         try:
             request_url = resolve_proxy_url(url)
-            request_headers = HEADERS if request_url == url else {
-                key: value for key, value in HEADERS.items() if key.lower() != "origin"
-            }
+            request_headers = dict(HEADERS)
+            if request_url != url:
+                request_headers.pop("Origin", None)
+                # The Worker only accepts browser-origin requests from the
+                # SmartProps Pages site; identify this fixed server relay as
+                # that same first-party origin.
+                request_headers["Origin"] = "https://jaynicho.github.io"
             request = urllib.request.Request(request_url, headers=request_headers)
             with urllib.request.urlopen(request, timeout=30) as response:
                 raw = response.read().decode("utf-8")
