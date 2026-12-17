@@ -19,7 +19,7 @@ function summarize(games,field,line,side,count){
  const decided=sample.filter(v=>v!==line),hits=decided.filter(v=>side==="under"?v<line:v>line).length;
  return {hits,total:decided.length,pct:decided.length?hits/decided.length*100:null,avg:sample.length?sample.reduce((a,b)=>a+b,0)/sample.length:null};
 }
-export default function AskAnything({roster=[],season=[],odds,positionDefenseRows=[],playerPositions={},games=[],injuries=[],onSelectPlayer}){
+export default function AskAnything({roster=[],season=[],odds,positionDefenseRows=[],teamDefenseRows=[],playerPositions={},games=[],injuries=[],dataUpdatedAt="",onSelectPlayer}){
  const [league,setLeague]=useState("NBA"),[question,setQuestion]=useState(""),[messages,setMessages]=useState([]),[chartRange,setChartRange]=useState("L10"),[analysis,setAnalysis]=useState(null);
  const seasonByName=useMemo(()=>new Map(season.map(p=>[String(p.player||p.name||"").toLowerCase(),p])),[season]);
  const runQuestion=raw=>{
@@ -27,6 +27,38 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   const userMessage={role:"user",text:q};
   if(league!=="NBA"){setMessages(old=>[...old,userMessage,{role:"assistant",text:league+" prop data is not connected yet. I won't invent player logs, defensive ranks, odds or recommendations. NBA is the only currently connected league in this workspace."}]);setQuestion("");setAnalysis(null);return;}
   const normalized=q.toLowerCase();
+  const teamOptions=[...new Map(roster.filter(p=>p.team).map(p=>[p.team,{name:p.team,abbr:p.team_abbreviation||""}])).values()];
+  const teamAliases=teamOptions.flatMap(t=>[{...t,match:t.name.toLowerCase()},{...t,match:t.abbr.toLowerCase()}]).filter(t=>t.match.length>=3);
+  const matchedTeam=teamAliases.sort((a,b)=>b.match.length-a.match.length).find(t=>new RegExp("(^|[^a-z])"+t.match.replace(/[.*+?^${}()|[\]\\]/g,"\\  const normalized=q.toLowerCase();
+  const found=[...roster].sort((a,b)=>String(b.name||"").length-String(a.name||"").length).find(p=>p.name&&normalized.includes(p.name.toLowerCase()));")+"([^a-z]|$)","i").test(normalized));
+  const asksStrength=/\\b(strength|strengths|strong|best defense|best at|good at|shut down|shuts down|toughest|strongest)\\b/.test(normalized);
+  const asksTeamDefense=/\\b(weakness|weaknesses|weak|strength|strengths|strong|defen[cs]e|allow|allows|allowed|giving up|give up|against|position|positions|matchup|matchups)\\b/.test(normalized);
+  if(matchedTeam&&asksTeamDefense){
+   const team=matchedTeam.name;
+   const overall=teamDefenseRows.find(r=>normalizeDvpTeam(r.team)===normalizeDvpTeam(team))||null;
+   const positions=positionDefenseRows.filter(r=>normalizeDvpTeam(r.team)===normalizeDvpTeam(team));
+   const metrics=["points","rebounds","assists","steals","blocks"];
+   const positionInsights=positions.flatMap(row=>metrics.map(stat=>{
+    const rank=num(row[stat+"_allowed_rank_l10"]),count=num(row[stat+"_allowed_rank_count_l10"]),rank20=num(row[stat+"_allowed_rank_l20"]),count20=num(row[stat+"_allowed_rank_count_l20"]);
+    return {position:row.position,stat,rank,count,rank20,count20,allowed:num(row[stat+"_allowed_l10"]),allowed20:num(row[stat+"_allowed_l20"]),games:num(row[stat+"_games_l10"]),games20:num(row[stat+"_games_l20"]),tier:dvpTier(rank,count),tier20:dvpTier(rank20,count20)};
+   })).filter(x=>x.rank!==null&&x.count===30);
+   const weak=positionInsights.filter(x=>x.tier==="soft").sort((a,b)=>b.rank-a.rank);
+   const tough=positionInsights.filter(x=>x.tier==="tough").sort((a,b)=>a.rank-b.rank);
+   const overallStats=["points","rebounds","assists"].map(stat=>({stat,allowed:num(overall?.[stat+"_allowed_l10"]),rank:num(overall?.[stat+"_allowed_rank_l10"]),count:num(overall?.[stat+"_allowed_rank_count_l10"])}));
+   const result={kind:"team",team,overall,overallStats,weak,tough,positionInsights,asksStrength,dataUpdatedAt};
+   setAnalysis(result);setChartRange("L10");
+   const lines=[];
+   if(asksStrength){
+    lines.push(tough.length?"Strongest positional matchups: "+tough.slice(0,5).map(x=>x.position+" vs "+x.stat+" (rank #"+x.rank+"/30, "+x.games+" games)").join("; ")+".":"No fully qualified tough positional ranks are available.");
+    lines.push(weak.length?"Potential vulnerabilities still showing: "+weak.slice(0,5).map(x=>x.position+" vs "+x.stat+" (rank #"+x.rank+"/30, "+x.games+" games)").join("; ")+".":"No fully qualified soft positional ranks are available.");
+   }else{
+    lines.push(weak.length?"Biggest positional weaknesses: "+weak.slice(0,6).map(x=>x.position+" allow "+x.stat+" at rank #"+x.rank+"/30 ("+x.allowed+" per game, "+x.games+" games)").join("; ")+".":"No complete 30-team soft positional ranks are available for this team.");
+    lines.push(tough.length?"Strong areas: "+tough.slice(0,4).map(x=>x.position+" vs "+x.stat+" rank #"+x.rank+"/30").join("; ")+".":"No fully qualified tough positional ranks are available.");
+   }
+   lines.push("Team-wide recent results: "+overallStats.map(x=>x.stat.toUpperCase()+" "+(x.allowed===null?"—":x.allowed)+"/game"+(x.rank!==null&&x.count===30?" · rank #"+x.rank+"/30":" · rank pending")).join(" | ")+".");
+   lines.push("Position ranks use the current L10 sample; L20 is shown for trend context. Team-wide sample: "+(overall?.games_sampled??0)+" games. This separates team totals from position-specific DvP.");
+   setMessages(old=>[...old,userMessage,{role:"assistant",text:lines.join(" ")}]);setQuestion("");return;
+  }
   const found=[...roster].sort((a,b)=>String(b.name||"").length-String(a.name||"").length).find(p=>p.name&&normalized.includes(p.name.toLowerCase()));
   if(!found){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I couldn't match a player name in the current NBA roster. Try a full name, for example: “Should I take Jayson Tatum over 25.5 points?”"}]);setQuestion("");return;}
   const player=seasonByName.get(String(found.name).toLowerCase());
@@ -59,7 +91,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
  const chartMax=Math.max(1,analysis?.line||0,...chartRows.map(g=>num(g[analysis.market.field])||0));
  const quickPrompts=roster.slice(0,3).map(p=>"Analyze "+p.name+" points prop");
  return <div className="sp-ask-page">
-  <div className="sp-ask-title"><div><span className="eyebrow">SMARTPROPS INTELLIGENCE</span><h2>Ask Anything</h2><p>Ask a prop question in plain English. Get the verdict and the evidence together.</p></div><span className="sp-ask-status"><i/> LIVE NBA DATA</span></div>
+  <div className="sp-ask-title"><div><span className="eyebrow">SMARTPROPS INTELLIGENCE</span><h2>Ask Anything</h2><p>Ask about team strengths, defensive weaknesses, positional matchups, players and prop lines.</p></div><span className="sp-ask-status"><i/> LIVE NBA DATA</span></div>
   <div className="sp-league-switch">{["NFL","NBA","NHL","MLB"].map(x=><button key={x} className={league===x?"active":""} onClick={()=>{setLeague(x);setAnalysis(null);}}>{x}</button>)}</div>
   <div className="sp-ask-layout">
    <section className="sp-ask-chat">
@@ -71,7 +103,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
     <form className="sp-ask-input" onSubmit={e=>{e.preventDefault();runQuestion(question);}}><input value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Ask about a player, line or matchup…"/><button type="submit" disabled={!question.trim()} aria-label="Send question"><Send size={16}/></button></form>
    </section>
    <section className="sp-ask-result">
-    {!analysis?<div className="sp-ask-empty"><BarChart3 size={25}/><b>Your prop breakdown appears here</b><span>Ask a question or choose a quick prompt to generate the matchup card, metrics and game-log chart.</span></div>:<>
+    {!analysis?<div className="sp-ask-empty"><BarChart3 size={25}/><b>Your research breakdown appears here</b><span>Ask about a team’s strengths, weaknesses, positional defense or a player prop.</span></div>:analysis.kind==="team"?<div className="sp-team-analysis"><div className="sp-prop-card-head"><div><span className="eyebrow">TEAM DEFENSE INTELLIGENCE · NBA</span><h3>{analysis.team}</h3><p>{analysis.asksStrength?"DEFENSIVE STRENGTHS & WEAKNESSES":"DEFENSIVE WEAKNESS REPORT"} · L10 / L20 POSITIONAL DVP</p></div><span className="sp-prop-verdict">{analysis.positionInsights.length?"30-TEAM RANKS":"PENDING"}</span></div><div className="sp-prop-metrics"><div><small>TEAM PTS ALLOWED</small><b>{analysis.overallStats[0]?.allowed??"—"}</b><span>Per game · {analysis.overall?.games_sampled??0} games</span></div><div><small>TEAM REB ALLOWED</small><b>{analysis.overallStats[1]?.allowed??"—"}</b><span>Per game · recent sample</span></div><div><small>TEAM AST ALLOWED</small><b>{analysis.overallStats[2]?.allowed??"—"}</b><span>Per game · recent sample</span></div></div><div className="sp-prop-details"><div><b>Team-wide ranks</b><span>{analysis.overallStats.map(x=>x.stat.toUpperCase()+" "+(x.rank!==null&&x.count===30?"#"+x.rank+"/30":"Pending")).join(" · ")}</span></div><div><b>Biggest soft spots · L10</b><span>{analysis.weak.length?analysis.weak.slice(0,8).map(x=>x.position+" "+x.stat.toUpperCase()+" #"+x.rank+" ("+x.allowed+" allowed, "+x.games+" games)").join(" · "):"No qualified soft spots (ranks #21–#30) found."}</span></div><div><b>Toughest areas · L10</b><span>{analysis.tough.length?analysis.tough.slice(0,8).map(x=>x.position+" "+x.stat.toUpperCase()+" #"+x.rank+" ("+x.allowed+" allowed, "+x.games+" games)").join(" · "):"No qualified tough ranks (#1–#10) found."}</span></div></div><section className="sp-prop-chart"><div className="sp-prop-chart-head"><div><b>POSITIONAL DEFENSE DETAIL</b><span>L10 current form · L20 trend comparison</span></div></div><div className="table-wrap"><table><thead><tr><th>POS</th><th>STAT</th><th>L10 ALLOWED</th><th>L10 RANK</th><th>L20 RANK</th><th>GAMES</th></tr></thead><tbody>{analysis.positionInsights.sort((a,b)=>a.position.localeCompare(b.position)||a.stat.localeCompare(b.stat)).map((x,i)=><tr key={x.position+"-"+x.stat}><td>{x.position}</td><td>{x.stat.toUpperCase()}</td><td>{x.allowed??"—"}</td><td>{x.rank!==null?"#"+x.rank+"/30": "—"}</td><td>{x.rank20!==null&&x.count20===30?"#"+x.rank20+"/30":"Pending"}</td><td>{x.games??"—"}</td></tr>)}</tbody></table></div></section><div className="sp-prop-details"><div><b>How to read ranks</b><span>#1–#10 Tough · #11–#20 Neutral · #21–#30 Soft. Higher allowed ranks mean a more favorable matchup for the offense.</span></div><div><b>Data coverage</b><span>Position-specific L10 and L20 ESPN box-score DvP. Team-wide totals use the latest {analysis.overall?.games_sampled??0} completed games. Snapshot: {analysis.dataUpdatedAt?new Date(analysis.dataUpdatedAt).toLocaleString():"timestamp unavailable"}.</span></div></div></div>:<>
      <div className="sp-prop-card-head"><div><span className="eyebrow">{analysis.team} {analysis.opponent?"VS "+analysis.opponent:""} · {analysis.market.label.toUpperCase()}</span><h3>{analysis.player}</h3><p>{analysis.side.toUpperCase()} {analysis.line??"LINE NEEDED"} {analysis.market.label.toUpperCase()} {analysis.price!==null?"· FD "+fmtOdds(analysis.price):"· PRICE UNAVAILABLE"}</p></div><span className={"sp-prop-verdict "+analysis.verdict.toLowerCase()}>{analysis.verdict}</span></div>
      <div className="sp-prop-metrics"><div><small>DEF VS POS</small><b>{analysis.tier==="unranked"?"PENDING":analysis.rank+"/30"}</b><span>{analysis.tier==="unranked"?(analysis.rankCount??0)+"/30 teams":analysis.tier.toUpperCase()}</span></div><div><small>EDGE</small><b>{analysis.edge===null?"—":(analysis.edge>0?"+":"")+analysis.edge.toFixed(1)+"%"}</b><span>vs break-even</span></div><div><small>PROB</small><b>{pct(analysis.l10?.pct??null)}</b><span>Historical L10 hit rate</span></div></div>
      <div className="sp-prop-chart"><div className="sp-prop-chart-head"><div><b>GAME LOG</b><span>Results vs {analysis.line??"your line"}</span></div><div className="sp-prop-range">{["L10","L5","L3"].map(x=><button key={x} className={chartRange===x?"active":""} onClick={()=>setChartRange(x)}>{x}</button>)}</div></div>
@@ -83,6 +115,6 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
     </>}
    </section>
   </div>
-  <p className="sp-ask-footnote">Historical hit rate is descriptive, not a true predictive probability. Implied break-even uses American odds. DvP is labeled soft only with a complete qualified 30-team rank. NFL, NHL and MLB data are not yet connected.</p>
+  <p className="sp-ask-footnote">Answers are grounded in the latest connected NBA feeds. Team-wide defense and position-specific DvP are kept separate. Ranks: #1–#10 tough, #11–#20 neutral, #21–#30 soft. NFL, NHL and MLB data are not yet connected.</p>
  </div>;
 }
