@@ -364,7 +364,12 @@ except Exception as exc:
 # Position splits use full-season player logs and the source's broad G/F/C labels.
 try:
     position_players = snapshot.get("feeds", {}).get("season_gamelogs", {}).get("players", [])
-    snapshot["feeds"]["position_defense"] = build_position_defense(position_players)
+    position_feed = build_position_defense(position_players)
+    position_feed["updated_at"] = NOW.isoformat()
+    position_feed["season"] = season_year
+    position_feed["rank_scale"] = "#1-#10 tough; #11-#20 neutral; #21-#30 soft"
+    position_feed["rank_coverage_required"] = 30
+    snapshot["feeds"]["position_defense"] = position_feed
 except Exception as exc:
     snapshot["feeds"]["position_defense"] = {"ok": False, "error": str(exc), "teams": []}
 
