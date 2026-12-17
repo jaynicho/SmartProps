@@ -60,6 +60,15 @@ class PositionDefenseTests(unittest.TestCase):
         self.assertTrue(all(row["points_allowed_rank_l10"] is None for row in feed["teams"]))
         self.assertTrue(all(row["points_allowed_rank_count_l10"] == 0 for row in feed["teams"]))
 
+    def test_canonical_team_aliases_are_combined(self):
+        feed = build_position_defense([
+            {"position": "G", "games": [{"game_id": "clipper-game", "date": "2026-12-15", "opponent": "LA Clippers", "points": 10}]},
+            {"position": "G", "games": [{"game_id": "clipper-game", "date": "2026-12-15", "opponent": "Los Angeles Clippers", "points": 20}]},
+        ])
+        self.assertEqual(len(feed["teams"]), 1)
+        self.assertEqual(feed["teams"][0]["team"], "Los Angeles Clippers")
+        self.assertEqual(feed["teams"][0]["points_allowed_l10"], 30)
+
     def test_normalizes_fine_positions_and_ignores_unknown_positions(self):
         feed = build_position_defense([
             {"position": "PG", "games": [{"game_id": "x", "date": "2026-12-15", "opponent": "Alpha", "points": 99}]},
