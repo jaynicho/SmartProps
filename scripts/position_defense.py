@@ -7,6 +7,35 @@ from collections import defaultdict
 
 POSITIONS = ("G", "F", "C")
 POSITION_MAP = {"PG":"G","SG":"G","G":"G","GUARD":"G","SF":"F","PF":"F","F":"F","FORWARD":"F","C":"C","CENTER":"C"}
+NBA_TEAMS = (
+    "Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets",
+    "Chicago Bulls", "Cleveland Cavaliers", "Dallas Mavericks", "Denver Nuggets",
+    "Detroit Pistons", "Golden State Warriors", "Houston Rockets", "Indiana Pacers",
+    "Los Angeles Clippers", "Los Angeles Lakers", "Memphis Grizzlies", "Miami Heat",
+    "Milwaukee Bucks", "Minnesota Timberwolves", "New Orleans Pelicans", "New York Knicks",
+    "Oklahoma City Thunder", "Orlando Magic", "Philadelphia 76ers", "Phoenix Suns",
+    "Portland Trail Blazers", "Sacramento Kings", "San Antonio Spurs", "Toronto Raptors",
+    "Utah Jazz", "Washington Wizards",
+)
+TEAM_ALIASES = {name.casefold(): name for name in NBA_TEAMS}
+for alias, canonical in {
+    "la clippers":"Los Angeles Clippers", "la lakers":"Los Angeles Lakers",
+    "gs warriors":"Golden State Warriors", "new york":"New York Knicks",
+    "golden state":"Golden State Warriors", "oklahoma city":"Oklahoma City Thunder",
+    "phoenix":"Phoenix Suns", "portland":"Portland Trail Blazers",
+    "san antonio":"San Antonio Spurs", "new orleans":"New Orleans Pelicans",
+    "atl":"Atlanta Hawks", "bos":"Boston Celtics", "bkn":"Brooklyn Nets",
+    "cha":"Charlotte Hornets", "chi":"Chicago Bulls", "cle":"Cleveland Cavaliers",
+    "dal":"Dallas Mavericks", "den":"Denver Nuggets", "det":"Detroit Pistons",
+    "gsw":"Golden State Warriors", "hou":"Houston Rockets", "ind":"Indiana Pacers",
+    "lac":"Los Angeles Clippers", "lal":"Los Angeles Lakers", "mem":"Memphis Grizzlies",
+    "mia":"Miami Heat", "mil":"Milwaukee Bucks", "min":"Minnesota Timberwolves",
+    "nop":"New Orleans Pelicans", "nyk":"New York Knicks", "okc":"Oklahoma City Thunder",
+    "orl":"Orlando Magic", "phi":"Philadelphia 76ers", "phx":"Phoenix Suns",
+    "por":"Portland Trail Blazers", "sac":"Sacramento Kings", "sas":"San Antonio Spurs",
+    "tor":"Toronto Raptors", "uta":"Utah Jazz", "was":"Washington Wizards",
+}.items():
+    TEAM_ALIASES[alias] = canonical
 STATS = ("points", "rebounds", "assists", "steals", "blocks", "turnovers")
 NBA_TEAM_COUNT = 30
 RANK_WINDOWS = {
@@ -14,6 +43,10 @@ RANK_WINDOWS = {
     "l20": 15,      # at least 15 of the most recent 20 opponent games
     "season": 20,   # at least 20 completed opponent games in the season
 }
+
+
+def _canonical_team(value):
+    return TEAM_ALIASES.get(str(value or "").strip().casefold())
 
 
 def _number(value):
@@ -41,7 +74,7 @@ def build_position_defense(season_players):
             continue
         for game in player.get("games", []) or []:
             game_id = str(game.get("game_id") or "")
-            opponent = str(game.get("opponent") or "").strip()
+            opponent = _canonical_team(game.get("opponent"))
             if not game_id or not opponent:
                 continue
             bucket = by_game[(game_id, opponent.casefold(), position)]
@@ -104,7 +137,7 @@ def build_position_defense(season_players):
                     and row.get(allowed_key) is not None
                     and int(row.get(sample_key) or 0) >= minimum
                 ]
-                complete = len(candidates) == NBA_TEAM_COUNT
+                complete = len(candidates) == NBA_TEAM_COUNT and len({row["team"] for row in candidates}) == NBA_TEAM_COUNT
                 for row in rows:
                     if row["position"] != position:
                         continue
@@ -142,6 +175,8 @@ def build_position_defense(season_players):
         "ok": bool(rows),
         "source": "ESPN public season player game logs + current roster positions (free; unofficial)",
         "position_granularity": "G/F/C",
+        "league_team_coverage": NBA_TEAM_COUNT,
+        "team_identity_policy": "Opponent names and abbreviations are normalized to the canonical 30 NBA teams; non-NBA/unknown teams are excluded from rankings.",
         "rank_scale": "Fixed 30-team league ranks: #1–#10 tough, #11–#20 neutral, #21–#30 soft.",
         "minimum_rank_samples": RANK_WINDOWS,
         "rank_policy": "Ranks are withheld unless all 30 NBA teams meet the minimum sample for that position, stat and window.",
