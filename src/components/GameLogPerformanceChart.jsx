@@ -27,7 +27,7 @@ export default function GameLogPerformanceChart({games=[],market="points",market
  const fmtDate=v=>v?new Date(v).toLocaleDateString("en-CA",{month:"numeric",day:"numeric",timeZone:"America/Toronto"}):"—";
  const selected=selectedGame===null?null:rows.find((g,i)=>(g.game_id||g.date||i)===selectedGame);
  return <div className="pm-unified-chart pm-game-log-chart">
-  <div className="pm-unified-loghead"><b>GAME LOG</b><span>Results vs {activeLine===null?"your line":activeLine} · {marketLabel} · date, minutes & DvP</span></div>
+  <div className="pm-unified-loghead"><b>RESULTS VS {activeLine===null?"LINE":activeLine}</b><span>{marketLabel} · date, minutes & DvP</span></div>
   <div className="pm-game-log-ranges" role="group" aria-label="Game log range">{["L10","L5","L3"].map(v=><button type="button" key={v} className={range===v?"active":""} onClick={()=>{setRange(v);setSelectedGame(null);}}>{v}</button>)}</div>
   {rows.length?<><div className="pm-unified-chart-scroll"><svg viewBox="0 0 390 258" role="img" aria-label={marketLabel+" game log compared with line, minutes and opponent DvP"} className="pm-unified-chart-svg">
    <text x="7" y="110" transform="rotate(-90 7 110)" textAnchor="middle" fontSize="9" fontWeight="800" fill="#e7edf5">{marketLabel}</text>
