@@ -62,7 +62,7 @@ def resolve_proxy_url(url, base_url=None):
         return url
     if "/staticData/scheduleLeagueV2" in url:
         return base + "/api/nba-schedule"
-    match = re.search(r"/boxscore/boxscore_(\\d{10})\\.json$", url)
+    match = re.search(r"/boxscore/boxscore_(\d{10})\.json$", url)
     if match:
         return base + "/api/nba-boxscore?game_id=" + match.group(1)
     return url
