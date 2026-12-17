@@ -27,7 +27,7 @@ for alias, canonical in {
     "atl":"Atlanta Hawks", "atlanta":"Atlanta Hawks", "bos":"Boston Celtics", "boston":"Boston Celtics", "bkn":"Brooklyn Nets", "brooklyn":"Brooklyn Nets",
     "cha":"Charlotte Hornets", "charlotte":"Charlotte Hornets", "chi":"Chicago Bulls", "chicago":"Chicago Bulls", "cle":"Cleveland Cavaliers", "cleveland":"Cleveland Cavaliers",
     "dal":"Dallas Mavericks", "dallas":"Dallas Mavericks", "den":"Denver Nuggets", "denver":"Denver Nuggets", "det":"Detroit Pistons", "detroit":"Detroit Pistons",
-    "gsw":"Golden State Warriors", "hou":"Houston Rockets", "houston":"Houston Rockets", "ind":"Indiana Pacers", "indiana":"Indiana Pacers",
+    "gs":"Golden State Warriors", "gsw":"Golden State Warriors", "hou":"Houston Rockets", "houston":"Houston Rockets", "ind":"Indiana Pacers", "indiana":"Indiana Pacers",
     "lac":"Los Angeles Clippers", "lal":"Los Angeles Lakers", "mem":"Memphis Grizzlies",
     "mia":"Miami Heat", "mil":"Milwaukee Bucks", "min":"Minnesota Timberwolves",
     "nop":"New Orleans Pelicans", "nyk":"New York Knicks", "okc":"Oklahoma City Thunder",
