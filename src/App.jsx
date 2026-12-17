@@ -391,9 +391,9 @@ export default function App(){
    <div className="pm-panel-head"><div><span className="eyebrow">FIRST LOOK · DEFENSE VS POSITION</span><h3>{opponent?opponent+" vs "+positionLabel:"Opponent DvP overview"}</h3></div></div>
    <div className="dvp-rank-explainer">#1–#10 = Tough · #11–#20 = Neutral · #21–#30 = Soft</div>
    {soft||tough||bestAvailable?<div className="matchup-signal-grid">
-    {soft?<Signal item={soft} kind="soft"/>:<Signal item={bestAvailable} kind={bestAvailable?.tier==="tough"?"best-tough":"neutral"}/>}
-    {tough&&soft?<Signal item={tough} kind="tough"/>:null}
-   </div>:<div className="pm-data-empty compact"><b>{hasPositionEvidence?"No verified per-game position DvP rank yet":"No stable per-game position evidence for this player"}</b><p>{!hasPositionEvidence?"A verified DvP position is not available for this player yet.":"A complete DvP ranking is not available yet."} No estimated rank is shown.</p></div>}
+    {soft?<Signal item={soft} kind="soft"/>:<Signal item={bestAvailable} kind={bestAvailableKind==="all-tough"?"all-tough":"neutral"}/>}
+     {tough&&(soft||signals.neutral)?<Signal item={tough} kind="tough"/>:null}
+    </div>:<div className="pm-data-empty compact"><b>{hasPositionEvidence?"No verified per-game position DvP rank yet":"No stable per-game position evidence for this player"}</b><p>{!hasPositionEvidence?"A verified DvP position is not available for this player yet.":"A complete DvP ranking is not available yet."} No estimated rank is shown.</p></div>}
    <div className="matchup-zone-list">{stats.map(x=><div className="matchup-zone-row" key={x.stat}><b>{x.label}</b><span>Allowed {fmt(x.allowed)} / game</span><span>League avg {fmt(x.leagueAvg)}</span><span>{leagueContext(x)}</span><em className={x.tier==="soft"?"advantage-text":x.tier==="tough"?"disadvantage-text":"mixed-text"}>{x.tier==="unranked"?"RANK PENDING · "+x.coverage+"/30":rank(x)+" · "+x.tier.toUpperCase()}</em></div>)}</div>
    
   </section>;
