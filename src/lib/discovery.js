@@ -56,41 +56,60 @@ function playerShotStrength(player, opponent, roster, shotcharts) {
   return { ...best, weightedEfficiencyEdge:weightedPlayerEdge, attempts:playerTotal, opponentCode };
 }
 
-function assessOpportunity({ defense, windows, edge, seasonAverage, line, shot }) {
-  const l10 = windows[10], l20 = windows[20];
-  const defensiveSample = defense?.sample || 0;
-  const softFloor = defense ? Math.max(1, defense.rankCount - 9) : 99;
-  const weakness = !defense ? null : defense.rank >= softFloor && defense.rankCount - defense.rank < 5 ? "ELITE_SOFT_SPOT" : defense.rank >= softFloor ? "SOFT_SPOT" : defense.rank >= Math.max(1, softFloor - 5) ? "MILD_EDGE" : "NO_CLEAR_WEAKNESS";
-  const defensePoints = !defense ? 0 : defense.rank >= softFloor && defense.rankCount - defense.rank < 5 ? 30 : defense.rank >= softFloor ? 24 : defense.rank >= Math.max(1, softFloor - 5) ? 12 : 0;
-  const samplePoints = !defense ? 0 : defensiveSample >= 15 ? 10 : defensiveSample >= 10 ? 7 : defensiveSample >= 5 ? 3 : 0;
-  const hitPoints = l10.pct === null ? 0 : l10.pct >= 70 ? 20 : l10.pct >= 60 ? 16 : l10.pct >= 50 ? 12 : l10.pct >= 40 ? 6 : 0;
-  const longerHitPoints = l20.pct === null ? 0 : l20.pct >= 65 ? 15 : l20.pct >= 55 ? 11 : l20.pct >= 50 ? 7 : l20.pct >= 40 ? 3 : 0;
-  const edgePoints = edge === null ? 0 : edge >= 4 ? 15 : edge >= 2 ? 12 : edge >= 0.5 ? 8 : edge >= 0 ? 4 : 0;
-  const shotPoints = shot && shot.playerEdge > 0 && shot.opponentEdge > 0 ? 10 : shot && (shot.playerEdge > 0 || shot.opponentEdge > 0) ? 4 : 0;
-  const score = defensePoints + samplePoints + hitPoints + longerHitPoints + edgePoints + shotPoints;
-  const defenseVerified = !!defense && defensiveSample >= 5;
-  const exploitConfirmed = defenseVerified && defense.rank >= softFloor;
-  const playerSupported = l10.count >= 5 && (l20.count >= 10 || edge !== null);
-  let grade = "D";
-  let label = "Weak evidence";
-  if (!defenseVerified || l10.count < 5) { grade = "N/A"; label = "Insufficient evidence"; }
-  else if (exploitConfirmed && playerSupported && score >= 75) { grade = "A"; label = "Strong matchup + player fit"; }
-  else if (exploitConfirmed && playerSupported && score >= 60) { grade = "B"; label = "Good matchup + player fit"; }
-  else if (exploitConfirmed && playerSupported && score >= 45) { grade = "C"; label = "Some supporting evidence"; }
-  else if (!exploitConfirmed) { grade = "D"; label = "No verified defensive soft spot"; }
-  const reasons = [];
-  if (defenseVerified) reasons.push(defense.rank >= softFloor
-    ? `Opponent is a verified soft spot (rank #${defense.rank} of ${defense.rankCount}; ${defensiveSample} games).`
-    : `Opponent is not in the weakest defensive tier (rank #${defense.rank} of ${defense.rankCount}; ${defensiveSample} games).`);
-  else reasons.push("Defensive weakness is not verified with a sufficient sample.");
-  if (l10.count >= 5) reasons.push(`L10 over hit rate: ${l10.hits}/${l10.count} (${l10.pct}%).`);
-  else reasons.push("Fewer than five decided L10 games; recent hit-rate evidence is limited.");
-  if (l20.count >= 10) reasons.push(`L20 over hit rate: ${l20.hits}/${l20.count} (${l20.pct}%).`);
-  if (edge !== null) reasons.push(`Recent average is ${edge >= 0 ? "+" : ""}${edge.toFixed(1)} versus the line.`);
-  if (shot) reasons.push(shot.playerEdge > 0 && shot.opponentEdge > 0
-    ? `Player efficiency and opponent allowance both support the ${shot.zone.replaceAll("_"," ")} zone.`
-    : "Shot-zone evidence is mixed; it does not independently confirm an advantage.");
-  return { score, grade, label, weakness, exploitConfirmed, defenseVerified, playerSupported, qualified: ["A","B","C"].includes(grade), reasons };
+function averageLast(games, market, count) {
+  const rows = (games || []).filter(g => num(g?.[market]) !== null).slice().sort((a,b) => {
+    const at=Date.parse(a.date||""), bt=Date.parse(b.date||"");
+    return Number.isFinite(at)&&Number.isFinite(bt)?bt-at:0;
+  }).slice(0,count);
+  return rows.length ? rows.reduce((sum,g)=>sum+Number(g[market]),0)/rows.length : null;
+}
+
+function assessOpportunity({ defense, windows, l10Average, l20Average, seasonAverage, line, odds, shot }) {
+  const l10=windows[10], l20=windows[20];
+  const defensiveSample=defense?.sample||0;
+  const rankCount=defense?.rankCount||30;
+  const softFloor=Math.max(1,rankCount-9);
+  const weakness=!defense?"UNVERIFIED":defense.rank>=softFloor?"SOFT_SPOT":defense.rank>=Math.max(1,softFloor-10)?"NEUTRAL":"TOUGH";
+  const implied=odds>0?100/(odds+100)*100:10000/(Math.abs(odds)+100);
+  const priceGap=l10.pct===null?null:Number((l10.pct-implied).toFixed(1));
+  const l10Edge=l10Average===null?null:Number((l10Average-line).toFixed(2));
+  const seasonEdge=seasonAverage===null?null:Number((seasonAverage-line).toFixed(2));
+  const priceAllowed=Number.isFinite(odds)&&odds>=-200&&odds!==0;
+  const defenseVerified=!!defense&&defensiveSample>=5;
+  const exploitConfirmed=defenseVerified&&defense.rank>=softFloor;
+  const samplesPass=l10.count>=5&&l20.count>=8;
+  const productionPass=l10Edge!==null&&l10Edge>0&&seasonEdge!==null&&seasonEdge>0;
+  const pricePass=priceAllowed&&priceGap!==null&&priceGap>=5;
+  const playerSupported=samplesPass&&productionPass&&pricePass;
+  const shotPoints=shot&&shot.playerEdge>0&&shot.opponentEdge>0?5:0;
+  const score=(exploitConfirmed?25:0)+(defenseVerified?Math.min(10,defensiveSample):0)+
+    (l10.pct===null?0:Math.min(20,Math.max(0,l10.pct-40)/2))+
+    (l20.pct===null?0:Math.min(15,Math.max(0,l20.pct-40)/2))+
+    (l10Edge===null?0:Math.min(10,Math.max(0,l10Edge*2)))+
+    (seasonEdge===null?0:Math.min(10,Math.max(0,seasonEdge)))+
+    (priceGap===null?0:Math.min(10,Math.max(0,priceGap)))+shotPoints;
+  let grade="D",label="No qualifying OVER";
+  if(!defenseVerified||l10.count<5||l20.count<8||l10Average===null||seasonAverage===null||!Number.isFinite(odds)) {
+    grade="N/A"; label="Insufficient evidence";
+  } else if(exploitConfirmed&&playerSupported&&score>=75) {grade="A";label="Strong matchup + player + price evidence";}
+  else if(exploitConfirmed&&playerSupported&&score>=60) {grade="B";label="Supported OVER candidate";}
+  else if(exploitConfirmed&&playerSupported) {grade="C";label="Marginal qualifying OVER";}
+  else if(!exploitConfirmed) {grade="D";label="No verified defensive soft spot";}
+  else if(!productionPass) {grade="D";label="Recent/season production does not clear line";}
+  else if(!pricePass) {grade="D";label="FanDuel price does not clear value threshold";}
+  const reasons=[];
+  if(defenseVerified) reasons.push(defense.rank>=softFloor
+    ? `Opponent is a soft DvP matchup (rank #${defense.rank}/${rankCount}; ${defensiveSample} games).`
+    : `Opponent DvP is ${weakness.toLowerCase()} (rank #${defense.rank}/${rankCount}; ${defensiveSample} games), not a soft spot.`);
+  else reasons.push("DvP sample is missing or too small; matchup is unverified.");
+  reasons.push(`L10 exact-line OVER rate: ${l10.hits}/${l10.count} (${l10.pct??"—"}%); minimum 5 decided games.`);
+  reasons.push(`L20 exact-line OVER rate: ${l20.hits}/${l20.count} (${l20.pct??"—"}%); minimum 8 decided games.`);
+  reasons.push(l10Average===null?"L10 average unavailable.":`L10 average ${l10Average.toFixed(1)} vs ${line} line (${l10Edge>=0?"+":""}${l10Edge.toFixed(1)}).`);
+  reasons.push(seasonAverage===null?"Season average unavailable.":`Season average ${seasonAverage.toFixed(1)} vs ${line} line (${seasonEdge>=0?"+":""}${seasonEdge.toFixed(1)}).`);
+  reasons.push(priceGap===null?"FanDuel price comparison unavailable.":`FanDuel ${odds>0?"+"+odds:odds} implies ${implied.toFixed(1)}% break-even; L10 rate gap is ${priceGap>=0?"+":""}${priceGap} points (need +5).`);
+  if(!priceAllowed) reasons.push("Price is shorter than -200 or invalid; excluded from qualifying OVERs.");
+  if(shot) reasons.push(shot.playerEdge>0&&shot.opponentEdge>0?"Shot-zone fit also supports this matchup.":"Shot-zone evidence is mixed and is not counted as confirmation.");
+  return {score:Math.round(score),grade,label,weakness,exploitConfirmed,defenseVerified,playerSupported,pricePass,productionPass,qualified:["A","B","C"].includes(grade),reasons};
 }
 
 
@@ -114,14 +133,16 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const windows = Object.fromEntries([5,10,15,20].map(n => [n, hitRate(games, market, line, n)]));
       const seasonAverage = num(player.season_averages?.[market]);
       const l5 = num(player[market + "_l5"]), l10 = num(player[market + "_l10"]);
-      const formAverage = l10 ?? l5 ?? seasonAverage;
+      const l10Average = l10 ?? averageLast(games, market, 10);
+      const l20Average = num(player[market + "_l20"]) ?? averageLast(games, market, 20);
+      const formAverage = l10Average ?? l5 ?? seasonAverage;
       const edge = formAverage === null ? null : Number((formAverage - line).toFixed(2));
       const shot = market === "points" ? playerShotStrength(player, opponent, roster, shotcharts) : null;
       const defenseScore = defense ? defense.rank : 0;
       const playerScore = (edge === null ? 0 : Math.max(-5, Math.min(5, edge))) +
         (shot ? Math.max(-1, Math.min(1, shot.weightedEfficiencyEdge * 3)) : 0);
       const lineScore = windows[10].pct === null ? (edge === null ? -99 : edge) : windows[10].pct;
-      const assessment = assessOpportunity({ defense, windows, edge, seasonAverage, line, shot });
+      const assessment = assessOpportunity({ defense, windows, l10Average, l20Average, seasonAverage, line, odds:price, shot });
       const impliedProbability = price > 0 ? 100 / (price + 100) * 100 : 10000 / (Math.abs(price) + 100);
       const historicalRate = windows[10].count >= 5 ? windows[10].pct : null;
       const priceGap = historicalRate === null ? null : Number((historicalRate - impliedProbability).toFixed(1));
@@ -138,7 +159,7 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
         playerId: String(player.id), player: player.player || player.name, team, position: player.position || "—",
         opponent, matchup: `${away} @ ${home}`, market, line, odds: price, bookmakerLink: event.bookmaker_link || null,
         defense, defenseScore, weaknessLabel, seasonAverage, l5: num(player[market + "_l5"]), l10: num(player[market + "_l10"]),
-        l15: num(player[market + "_l15"]), l20: num(player[market + "_l20"]), edge, windows, shot,
+        l15: num(player[market + "_l15"]), l20: num(player[market + "_l20"]), l10Average, l20Average, edge, windows, shot,
         playerScore, lineScore, assessment, impliedProbability: Number(impliedProbability.toFixed(1)), historicalRate, priceGap, reasons: [...assessment.reasons, ...reasons], sourceUpdatedAt: odds.updated_at || null,
       });
     }
