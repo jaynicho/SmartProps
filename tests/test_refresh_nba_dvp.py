@@ -223,7 +223,10 @@ class ESPNBoxscoreDvPTests(unittest.TestCase):
 
     def test_missing_boxscore_withholds_full_league_rank(self):
         schedule, cache = self.make_league_schedule()
-        missing_game = schedule[-1]["game_id"]
+        missing_game = next(
+            game["game_id"] for game in reversed(schedule)
+            if any(team["team_id"] == "0" for team in game["teams"])
+        )
         cache.pop(missing_game)
         feed = build_position_defense(cache, schedule)
         team0 = next(row for row in feed["teams"] if row["team_id"] == "0" and row["position"] == "PG")
