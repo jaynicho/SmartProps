@@ -68,7 +68,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   const found=entities.primaryPlayer;
   if(entities.hasMultiplePlayers){
    const market=markets.find(m=>m.aliases.some(a=>normalized.includes(a)))||markets[0];
-   const lineMatch=normalized.match(/\\b(?:over|under|o|u)\\s*(\\d+(?:\\.\\d+)?)/i);
+   const lineMatch=normalized.match(/\b(?:over|under|o|u)\s*(\d+(?:\.\d+)?)/i);
    const line=lineMatch?Number(lineMatch[1]):null;
    const opponent=entities.teams.find(t=>!entities.players.some(p=>normalizeDvpTeam(p.team)===normalizeDvpTeam(t)))||"";
    const rows=entities.players.map(p=>{
@@ -82,9 +82,9 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
     const hits=line===null?null:decided.filter(g=>num(g[market.field])>line).length;
     return {name:p.name,team:p.team,position,profile,l5:avg(5),l10:avg(10),season:avg(logs.length),rank:count===30?rank:null,hits,total:decided.length};
    });
-   const comparison=rows.map(r=>r.name+" ("+r.team+") — "+market.label+": L5 "+(r.l5===null?"—":r.l5.toFixed(1))+", L10 "+(r.l10===null?"—":r.l10.toFixed(1))+", season "+(r.season===null?"—":r.season.toFixed(1))+(r.rank!==null&&opponent?" · "+opponent+" vs "+r.position+" DvP #"+r.rank+"/30":"")+(line!==null?" · over "+line+" L10 "+r.hits+"/"+r.total:"")+(r.profile?"":" · game logs missing")).join("\\n");
+   const comparison=rows.map(r=>r.name+" ("+r.team+") — "+market.label+": L5 "+(r.l5===null?"—":r.l5.toFixed(1))+", L10 "+(r.l10===null?"—":r.l10.toFixed(1))+", season "+(r.season===null?"—":r.season.toFixed(1))+(r.rank!==null&&opponent?" · "+opponent+" vs "+r.position+" DvP #"+r.rank+"/30":"")+(line!==null?" · over "+line+" L10 "+r.hits+"/"+r.total:"")+(r.profile?"":" · game logs missing")).join("\n");
    setAnalysis(null);
-   setMessages(old=>[...old,userMessage,{role:"assistant",text:"I identified "+rows.length+" players"+(opponent?" and the "+opponent+" matchup":"")+". Side-by-side recent-form comparison (same market for each):\\n"+comparison+"\\nThis is a descriptive comparison, not a projection. DvP is shown only where a complete 30-team positional rank exists."}]);setQuestion("");return;
+   setMessages(old=>[...old,userMessage,{role:"assistant",text:"I identified "+rows.length+" players"+(opponent?" and the "+opponent+" matchup":"")+". Side-by-side recent-form comparison (same market for each):\n"+comparison+"\nThis is a descriptive comparison, not a projection. DvP is shown only where a complete 30-team positional rank exists."}]);setQuestion("");return;
   }
   const player=seasonByName.get(normalizePlayerName(found.name));
   const injuryImpact=buildInjuryImpact({player:found,roster,season,injuries});
