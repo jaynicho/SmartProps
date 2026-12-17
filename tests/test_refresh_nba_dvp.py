@@ -150,7 +150,7 @@ class ESPNBoxscoreDvPTests(unittest.TestCase):
                     {"player_id": "102", "name": "Bench", "team_id": "1", "team": "Atlanta Hawks",
                      "position": "G", "minutes": 12},
                     {"player_id": "103", "name": "Position Switcher", "team_id": "1", "team": "Atlanta Hawks",
-                     "position": "G" if index < 4 else "F", "minutes": 10},
+                     "position": "G" if index < 2 else "F" if index < 4 else None, "minutes": 10},
                 ],
             }
         result = build_player_position_map(cache, today=today)
@@ -256,7 +256,7 @@ class ESPNBoxscoreDvPTests(unittest.TestCase):
         )
         cache.pop(missing_game)
         feed = build_position_defense(cache, schedule)
-        team0 = next(row for row in feed["teams"] if row["team_id"] == "0" and row["position"] == "PG")
+        team0 = next(row for row in feed["teams"] if row["team_id"] == "0" and row["position"] == "G")
         self.assertIsNone(team0["points_allowed_l10"])
         self.assertIsNone(team0["points_allowed_rank_l10"])
         self.assertLess(team0["points_allowed_rank_count_l10"], 30)
