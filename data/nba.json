@@ -1,292 +1,1422 @@
 {
-  "updated_at": "2026-12-17T04:57:47.727131+00:00",
+  "updated_at": "2026-12-17T05:46:36.511468+00:00",
   "source": "ESPN public site API (unofficial; free)",
   "feeds": {
+    "game_odds": {
+      "ok": true,
+      "source": "ESPN public game summary / pickcenter (free)",
+      "updated_at": "2026-12-17T05:46:36.511468+00:00",
+      "events_count": 3,
+      "events_with_odds": 3,
+      "provider_note": "Provider is reported per game; it may not be FanDuel.",
+      "errors": []
+    },
     "scoreboard": {
       "ok": true,
-      "count": 13,
+      "count": 3,
       "events": [
         {
-          "id": "401910117",
-          "name": "Washington Wizards at Boston Celtics",
-          "date": "2026-12-17T00:00Z",
-          "status": "Final",
-          "competitions": [
-            {
-              "competitors": [
-                {
-                  "team": "Boston Celtics",
-                  "score": "119",
-                  "home_away": "home"
-                },
-                {
-                  "team": "Washington Wizards",
-                  "score": "114",
-                  "home_away": "away"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "401910118",
-          "name": "LA Clippers at Charlotte Hornets",
-          "date": "2026-12-17T00:00Z",
-          "status": "Final",
-          "competitions": [
-            {
-              "competitors": [
-                {
-                  "team": "Charlotte Hornets",
-                  "score": "109",
-                  "home_away": "home"
-                },
-                {
-                  "team": "LA Clippers",
-                  "score": "86",
-                  "home_away": "away"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "401910119",
-          "name": "Phoenix Suns at Detroit Pistons",
-          "date": "2026-12-17T00:00Z",
-          "status": "Final",
-          "competitions": [
-            {
-              "competitors": [
-                {
-                  "team": "Detroit Pistons",
-                  "score": "108",
-                  "home_away": "home"
-                },
-                {
-                  "team": "Phoenix Suns",
-                  "score": "120",
-                  "home_away": "away"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "401910120",
-          "name": "Golden State Warriors at Indiana Pacers",
-          "date": "2026-12-17T00:00Z",
-          "status": "Final",
+          "id": "401910130",
+          "name": "Portland Trail Blazers at Indiana Pacers",
+          "date": "2026-12-18T00:00Z",
+          "status": "Thu, December 17th at 7:00 PM EST",
           "competitions": [
             {
               "competitors": [
                 {
                   "team": "Indiana Pacers",
-                  "score": "129",
+                  "score": "0",
                   "home_away": "home"
                 },
                 {
-                  "team": "Golden State Warriors",
-                  "score": "106",
+                  "team": "Portland Trail Blazers",
+                  "score": "0",
                   "home_away": "away"
+                }
+              ],
+              "odds": [
+                {
+                  "provider": {
+                    "id": "100",
+                    "name": "Draft Kings",
+                    "priority": 1,
+                    "logos": [
+                      {
+                        "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+                        "rel": [
+                          "light"
+                        ]
+                      },
+                      {
+                        "href": "https://a.espncdn.com/i/betting/Draftkings_Dark.svg",
+                        "rel": [
+                          "dark"
+                        ]
+                      }
+                    ]
+                  },
+                  "details": "POR -1.5",
+                  "overUnder": 225.5,
+                  "spread": 1.5,
+                  "overOdds": -111.0,
+                  "underOdds": -109.0,
+                  "awayTeamOdds": {
+                    "favorite": true,
+                    "underdog": false,
+                    "moneyLine": -124,
+                    "spreadOdds": -109.0,
+                    "team": {
+                      "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/22?lang=en&region=us"
+                    },
+                    "teamId": "22",
+                    "favoriteAtOpen": true
+                  },
+                  "homeTeamOdds": {
+                    "favorite": false,
+                    "underdog": true,
+                    "moneyLine": 105,
+                    "spreadOdds": -111.0,
+                    "team": {
+                      "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/11?lang=en&region=us"
+                    },
+                    "teamId": "11",
+                    "favoriteAtOpen": false
+                  },
+                  "links": [
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "home",
+                        "desktop",
+                        "bets",
+                        "draft-kings"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570%3Foutcomes%3D0ML87699028_1",
+                      "text": "Home Bet",
+                      "shortText": "Home Bet",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910130,
+                          "betSide": "home",
+                          "betType": "straight"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "away",
+                        "desktop",
+                        "bets",
+                        "draft-kings"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570%3Foutcomes%3D0ML87699028_3",
+                      "text": "Away Bet",
+                      "shortText": "Away Bet",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910130,
+                          "betSide": "away",
+                          "betType": "straight"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "homeSpread",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570%3Foutcomes%3D0HC87699028P150_1",
+                      "text": "Home Point Spread",
+                      "shortText": "Home Point Spread",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910130,
+                          "betSide": "none",
+                          "betType": "straight",
+                          "betDetails": "Spread:IND+1.5"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "awaySpread",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570%3Foutcomes%3D0HC87699028N150_3",
+                      "text": "Away Point Spread",
+                      "shortText": "Away Point Spread",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910130,
+                          "betSide": "none",
+                          "betType": "straight",
+                          "betDetails": "Spread:POR-1.5"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "over",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570%3Foutcomes%3D0OU87699028O22550_1",
+                      "text": "Over Odds",
+                      "shortText": "Over Odds",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910130,
+                          "betSide": "over",
+                          "betType": "straight",
+                          "betDetails": "Over:225.5"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "under",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570%3Foutcomes%3D0OU87699028U22550_3",
+                      "text": "Under Odds",
+                      "shortText": "Under Odds",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910130,
+                          "betSide": "under",
+                          "betType": "straight",
+                          "betDetails": "Under:225.5"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "game",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570",
+                      "text": "Game",
+                      "shortText": "Game",
+                      "isExternal": true,
+                      "isPremium": false
+                    }
+                  ],
+                  "moneyline": {
+                    "displayName": "Moneyline",
+                    "shortDisplayName": "ML",
+                    "home": {
+                      "close": {
+                        "odds": "+105",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "home",
+                            "desktop",
+                            "bets",
+                            "draft-kings"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570%3Foutcomes%3D0ML87699028_1",
+                          "text": "Home Bet",
+                          "shortText": "Home Bet",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910130,
+                              "betSide": "home",
+                              "betType": "straight"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "odds": "-106"
+                      }
+                    },
+                    "away": {
+                      "close": {
+                        "odds": "-124",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "away",
+                            "desktop",
+                            "bets",
+                            "draft-kings"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570%3Foutcomes%3D0ML87699028_3",
+                          "text": "Away Bet",
+                          "shortText": "Away Bet",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910130,
+                              "betSide": "away",
+                              "betType": "straight"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "odds": "-112"
+                      }
+                    }
+                  },
+                  "pointSpread": {
+                    "displayName": "Spread",
+                    "shortDisplayName": "Spread",
+                    "home": {
+                      "close": {
+                        "line": "+1.5",
+                        "odds": "-111",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "homeSpread",
+                            "desktop",
+                            "bets"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570%3Foutcomes%3D0HC87699028P150_1",
+                          "text": "Home Point Spread",
+                          "shortText": "Home Point Spread",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910130,
+                              "betSide": "none",
+                              "betType": "straight",
+                              "betDetails": "Spread:IND+1.5"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "line": "+1.5",
+                        "odds": "-116"
+                      }
+                    },
+                    "away": {
+                      "close": {
+                        "line": "-1.5",
+                        "odds": "-109",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "awaySpread",
+                            "desktop",
+                            "bets"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570%3Foutcomes%3D0HC87699028N150_3",
+                          "text": "Away Point Spread",
+                          "shortText": "Away Point Spread",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910130,
+                              "betSide": "none",
+                              "betType": "straight",
+                              "betDetails": "Spread:POR-1.5"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "line": "-1.5",
+                        "odds": "-104"
+                      }
+                    }
+                  },
+                  "total": {
+                    "displayName": "Total",
+                    "shortDisplayName": "Total",
+                    "over": {
+                      "close": {
+                        "line": "o225.5",
+                        "odds": "-111",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "over",
+                            "desktop",
+                            "bets"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570%3Foutcomes%3D0OU87699028O22550_1",
+                          "text": "Over Odds",
+                          "shortText": "Over Odds",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910130,
+                              "betSide": "over",
+                              "betType": "straight",
+                              "betDetails": "Over:225.5"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "line": "o225.5",
+                        "odds": "-111"
+                      }
+                    },
+                    "under": {
+                      "close": {
+                        "line": "u225.5",
+                        "odds": "-109",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "under",
+                            "desktop",
+                            "bets"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200570%3Foutcomes%3D0OU87699028U22550_3",
+                          "text": "Under Odds",
+                          "shortText": "Under Odds",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910130,
+                              "betSide": "under",
+                              "betType": "straight",
+                              "betDetails": "Under:225.5"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "line": "u225.5",
+                        "odds": "-109"
+                      }
+                    }
+                  },
+                  "link": {
+                    "language": "en-US",
+                    "rel": [
+                      "odds",
+                      "desktop",
+                      "event"
+                    ],
+                    "href": "https://www.espn.com/nba/odds/_/gameId/401910130",
+                    "text": "See More Odds and Props",
+                    "shortText": "Odds",
+                    "isExternal": false,
+                    "isPremium": false
+                  },
+                  "header": {
+                    "logo": {
+                      "dark": "https://a.espncdn.com/i/espnbet/dark/espn-bet-square-off.svg",
+                      "light": "https://a.espncdn.com/i/espnbet/espn-bet-square-off.svg",
+                      "exclusivesLogoDark": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg",
+                      "exclusivesLogoLight": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg"
+                    },
+                    "text": "Game Odds"
+                  },
+                  "showTeamLogos": true,
+                  "footer": {
+                    "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit gamblinghelplinema.org (MA). Call 877-8-HOPENY/text HOPENY (467369) (NY). Call 888-789-7777/visit ccpg.org (CT), or visit www.mdgamblinghelp.org (MD), 1-800-981-0023 (PR). 21+ and present in most states. (18+ DC/KY/NH/PR/WY). Void in ONT. Eligibility restrictions apply. Terms: draftkings.com/sportsbook. On behalf of Boot Hill Casino (KS). Pass-thru of per wager tax may apply in IL."
+                  }
                 }
               ]
             }
           ]
         },
         {
-          "id": "401910121",
-          "name": "Cleveland Cavaliers at Orlando Magic",
-          "date": "2026-12-17T00:00Z",
-          "status": "Final",
+          "id": "401910131",
+          "name": "Dallas Mavericks at Philadelphia 76ers",
+          "date": "2026-12-18T00:00Z",
+          "status": "Thu, December 17th at 7:00 PM EST",
           "competitions": [
             {
               "competitors": [
                 {
-                  "team": "Orlando Magic",
-                  "score": "112",
-                  "home_away": "home"
-                },
-                {
-                  "team": "Cleveland Cavaliers",
-                  "score": "130",
-                  "home_away": "away"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "401910122",
-          "name": "Dallas Mavericks at Brooklyn Nets",
-          "date": "2026-12-17T00:30Z",
-          "status": "Final",
-          "competitions": [
-            {
-              "competitors": [
-                {
-                  "team": "Brooklyn Nets",
-                  "score": "118",
+                  "team": "Philadelphia 76ers",
+                  "score": "0",
                   "home_away": "home"
                 },
                 {
                   "team": "Dallas Mavericks",
-                  "score": "124",
+                  "score": "0",
                   "home_away": "away"
+                }
+              ],
+              "odds": [
+                {
+                  "provider": {
+                    "id": "100",
+                    "name": "Draft Kings",
+                    "priority": 1,
+                    "logos": [
+                      {
+                        "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+                        "rel": [
+                          "light"
+                        ]
+                      },
+                      {
+                        "href": "https://a.espncdn.com/i/betting/Draftkings_Dark.svg",
+                        "rel": [
+                          "dark"
+                        ]
+                      }
+                    ]
+                  },
+                  "details": "PHI -7.5",
+                  "overUnder": 223.5,
+                  "spread": -7.5,
+                  "overOdds": -110.0,
+                  "underOdds": -110.0,
+                  "awayTeamOdds": {
+                    "favorite": false,
+                    "underdog": true,
+                    "moneyLine": 229,
+                    "spreadOdds": -110.0,
+                    "team": {
+                      "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/6?lang=en&region=us"
+                    },
+                    "teamId": "6",
+                    "favoriteAtOpen": false
+                  },
+                  "homeTeamOdds": {
+                    "favorite": true,
+                    "underdog": false,
+                    "moneyLine": -280,
+                    "spreadOdds": -110.0,
+                    "team": {
+                      "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/20?lang=en&region=us"
+                    },
+                    "teamId": "20",
+                    "favoriteAtOpen": true
+                  },
+                  "links": [
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "home",
+                        "desktop",
+                        "bets",
+                        "draft-kings"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0ML87699030_1",
+                      "text": "Home Bet",
+                      "shortText": "Home Bet",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910131,
+                          "betSide": "home",
+                          "betType": "straight"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "away",
+                        "desktop",
+                        "bets",
+                        "draft-kings"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0ML87699030_3",
+                      "text": "Away Bet",
+                      "shortText": "Away Bet",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910131,
+                          "betSide": "away",
+                          "betType": "straight"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "homeSpread",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0HC87699030N750_1",
+                      "text": "Home Point Spread",
+                      "shortText": "Home Point Spread",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910131,
+                          "betSide": "none",
+                          "betType": "straight",
+                          "betDetails": "Spread:PHI-7.5"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "awaySpread",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0HC87699030P750_3",
+                      "text": "Away Point Spread",
+                      "shortText": "Away Point Spread",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910131,
+                          "betSide": "none",
+                          "betType": "straight",
+                          "betDetails": "Spread:DAL+7.5"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "over",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0OU87699030O22350_1",
+                      "text": "Over Odds",
+                      "shortText": "Over Odds",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910131,
+                          "betSide": "over",
+                          "betType": "straight",
+                          "betDetails": "Over:223.5"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "under",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0OU87699030U22350_3",
+                      "text": "Under Odds",
+                      "shortText": "Under Odds",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910131,
+                          "betSide": "under",
+                          "betType": "straight",
+                          "betDetails": "Under:223.5"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "game",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572",
+                      "text": "Game",
+                      "shortText": "Game",
+                      "isExternal": true,
+                      "isPremium": false
+                    }
+                  ],
+                  "moneyline": {
+                    "displayName": "Moneyline",
+                    "shortDisplayName": "ML",
+                    "home": {
+                      "close": {
+                        "odds": "-280",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "home",
+                            "desktop",
+                            "bets",
+                            "draft-kings"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0ML87699030_1",
+                          "text": "Home Bet",
+                          "shortText": "Home Bet",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910131,
+                              "betSide": "home",
+                              "betType": "straight"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "odds": "-223"
+                      }
+                    },
+                    "away": {
+                      "close": {
+                        "odds": "+229",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "away",
+                            "desktop",
+                            "bets",
+                            "draft-kings"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0ML87699030_3",
+                          "text": "Away Bet",
+                          "shortText": "Away Bet",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910131,
+                              "betSide": "away",
+                              "betType": "straight"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "odds": "+185"
+                      }
+                    }
+                  },
+                  "pointSpread": {
+                    "displayName": "Spread",
+                    "shortDisplayName": "Spread",
+                    "home": {
+                      "close": {
+                        "line": "-7.5",
+                        "odds": "-110",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "homeSpread",
+                            "desktop",
+                            "bets"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0HC87699030N750_1",
+                          "text": "Home Point Spread",
+                          "shortText": "Home Point Spread",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910131,
+                              "betSide": "none",
+                              "betType": "straight",
+                              "betDetails": "Spread:PHI-7.5"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "line": "-5.5",
+                        "odds": "-110"
+                      }
+                    },
+                    "away": {
+                      "close": {
+                        "line": "+7.5",
+                        "odds": "-110",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "awaySpread",
+                            "desktop",
+                            "bets"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0HC87699030P750_3",
+                          "text": "Away Point Spread",
+                          "shortText": "Away Point Spread",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910131,
+                              "betSide": "none",
+                              "betType": "straight",
+                              "betDetails": "Spread:DAL+7.5"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "line": "+5.5",
+                        "odds": "-109"
+                      }
+                    }
+                  },
+                  "total": {
+                    "displayName": "Total",
+                    "shortDisplayName": "Total",
+                    "over": {
+                      "close": {
+                        "line": "o223.5",
+                        "odds": "-110",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "over",
+                            "desktop",
+                            "bets"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0OU87699030O22350_1",
+                          "text": "Over Odds",
+                          "shortText": "Over Odds",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910131,
+                              "betSide": "over",
+                              "betType": "straight",
+                              "betDetails": "Over:223.5"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "line": "o224.5",
+                        "odds": "-110"
+                      }
+                    },
+                    "under": {
+                      "close": {
+                        "line": "u223.5",
+                        "odds": "-110",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "under",
+                            "desktop",
+                            "bets"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200572%3Foutcomes%3D0OU87699030U22350_3",
+                          "text": "Under Odds",
+                          "shortText": "Under Odds",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910131,
+                              "betSide": "under",
+                              "betType": "straight",
+                              "betDetails": "Under:223.5"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "line": "u224.5",
+                        "odds": "-110"
+                      }
+                    }
+                  },
+                  "link": {
+                    "language": "en-US",
+                    "rel": [
+                      "odds",
+                      "desktop",
+                      "event"
+                    ],
+                    "href": "https://www.espn.com/nba/odds/_/gameId/401910131",
+                    "text": "See More Odds and Props",
+                    "shortText": "Odds",
+                    "isExternal": false,
+                    "isPremium": false
+                  },
+                  "header": {
+                    "logo": {
+                      "dark": "https://a.espncdn.com/i/espnbet/dark/espn-bet-square-off.svg",
+                      "light": "https://a.espncdn.com/i/espnbet/espn-bet-square-off.svg",
+                      "exclusivesLogoDark": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg",
+                      "exclusivesLogoLight": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg"
+                    },
+                    "text": "Game Odds"
+                  },
+                  "showTeamLogos": true,
+                  "footer": {
+                    "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit gamblinghelplinema.org (MA). Call 877-8-HOPENY/text HOPENY (467369) (NY). Call 888-789-7777/visit ccpg.org (CT), or visit www.mdgamblinghelp.org (MD), 1-800-981-0023 (PR). 21+ and present in most states. (18+ DC/KY/NH/PR/WY). Void in ONT. Eligibility restrictions apply. Terms: draftkings.com/sportsbook. On behalf of Boot Hill Casino (KS). Pass-thru of per wager tax may apply in IL."
+                  }
                 }
               ]
             }
           ]
         },
         {
-          "id": "401910123",
-          "name": "San Antonio Spurs at Toronto Raptors",
-          "date": "2026-12-17T00:30Z",
-          "status": "Final",
+          "id": "401910132",
+          "name": "Atlanta Hawks at Denver Nuggets",
+          "date": "2026-12-18T02:00Z",
+          "status": "Thu, December 17th at 9:00 PM EST",
           "competitions": [
             {
               "competitors": [
                 {
-                  "team": "Toronto Raptors",
-                  "score": "93",
+                  "team": "Denver Nuggets",
+                  "score": "0",
                   "home_away": "home"
                 },
                 {
-                  "team": "San Antonio Spurs",
-                  "score": "106",
+                  "team": "Atlanta Hawks",
+                  "score": "0",
                   "home_away": "away"
                 }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "401910124",
-          "name": "Utah Jazz at Chicago Bulls",
-          "date": "2026-12-17T01:00Z",
-          "status": "Final",
-          "competitions": [
-            {
-              "competitors": [
+              ],
+              "odds": [
                 {
-                  "team": "Chicago Bulls",
-                  "score": "131",
-                  "home_away": "home"
-                },
-                {
-                  "team": "Utah Jazz",
-                  "score": "96",
-                  "home_away": "away"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "401910125",
-          "name": "Miami Heat at Memphis Grizzlies",
-          "date": "2026-12-17T01:00Z",
-          "status": "Final",
-          "competitions": [
-            {
-              "competitors": [
-                {
-                  "team": "Memphis Grizzlies",
-                  "score": "113",
-                  "home_away": "home"
-                },
-                {
-                  "team": "Miami Heat",
-                  "score": "106",
-                  "home_away": "away"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "401910126",
-          "name": "New York Knicks at New Orleans Pelicans",
-          "date": "2026-12-17T01:00Z",
-          "status": "Final",
-          "competitions": [
-            {
-              "competitors": [
-                {
-                  "team": "New Orleans Pelicans",
-                  "score": "113",
-                  "home_away": "home"
-                },
-                {
-                  "team": "New York Knicks",
-                  "score": "114",
-                  "home_away": "away"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "401910127",
-          "name": "Sacramento Kings at Oklahoma City Thunder",
-          "date": "2026-12-17T01:00Z",
-          "status": "Final",
-          "competitions": [
-            {
-              "competitors": [
-                {
-                  "team": "Oklahoma City Thunder",
-                  "score": "113",
-                  "home_away": "home"
-                },
-                {
-                  "team": "Sacramento Kings",
-                  "score": "102",
-                  "home_away": "away"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "401910128",
-          "name": "Milwaukee Bucks at Houston Rockets",
-          "date": "2026-12-17T01:30Z",
-          "status": "Final",
-          "competitions": [
-            {
-              "competitors": [
-                {
-                  "team": "Houston Rockets",
-                  "score": "122",
-                  "home_away": "home"
-                },
-                {
-                  "team": "Milwaukee Bucks",
-                  "score": "111",
-                  "home_away": "away"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "401910129",
-          "name": "Los Angeles Lakers at Minnesota Timberwolves",
-          "date": "2026-12-17T02:47Z",
-          "status": "3:57 - 4th Quarter",
-          "competitions": [
-            {
-              "competitors": [
-                {
-                  "team": "Minnesota Timberwolves",
-                  "score": "112",
-                  "home_away": "home"
-                },
-                {
-                  "team": "Los Angeles Lakers",
-                  "score": "114",
-                  "home_away": "away"
+                  "provider": {
+                    "id": "100",
+                    "name": "Draft Kings",
+                    "priority": 1,
+                    "logos": [
+                      {
+                        "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+                        "rel": [
+                          "light"
+                        ]
+                      },
+                      {
+                        "href": "https://a.espncdn.com/i/betting/Draftkings_Dark.svg",
+                        "rel": [
+                          "dark"
+                        ]
+                      }
+                    ]
+                  },
+                  "details": "DEN -5.5",
+                  "overUnder": 234.5,
+                  "spread": -5.5,
+                  "overOdds": -106.0,
+                  "underOdds": -114.0,
+                  "awayTeamOdds": {
+                    "favorite": false,
+                    "underdog": true,
+                    "moneyLine": 165,
+                    "spreadOdds": -114.0,
+                    "team": {
+                      "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/1?lang=en&region=us"
+                    },
+                    "teamId": "1",
+                    "favoriteAtOpen": false
+                  },
+                  "homeTeamOdds": {
+                    "favorite": true,
+                    "underdog": false,
+                    "moneyLine": -198,
+                    "spreadOdds": -106.0,
+                    "team": {
+                      "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/7?lang=en&region=us"
+                    },
+                    "teamId": "7",
+                    "favoriteAtOpen": true
+                  },
+                  "links": [
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "home",
+                        "desktop",
+                        "bets",
+                        "draft-kings"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0ML87699031_1",
+                      "text": "Home Bet",
+                      "shortText": "Home Bet",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910132,
+                          "betSide": "home",
+                          "betType": "straight"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "away",
+                        "desktop",
+                        "bets",
+                        "draft-kings"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0ML87699031_3",
+                      "text": "Away Bet",
+                      "shortText": "Away Bet",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910132,
+                          "betSide": "away",
+                          "betType": "straight"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "homeSpread",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0HC87699031N550_1",
+                      "text": "Home Point Spread",
+                      "shortText": "Home Point Spread",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910132,
+                          "betSide": "none",
+                          "betType": "straight",
+                          "betDetails": "Spread:DEN-5.5"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "awaySpread",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0HC87699031P550_3",
+                      "text": "Away Point Spread",
+                      "shortText": "Away Point Spread",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910132,
+                          "betSide": "none",
+                          "betType": "straight",
+                          "betDetails": "Spread:ATL+5.5"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "over",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0OU87699031O23450_1",
+                      "text": "Over Odds",
+                      "shortText": "Over Odds",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910132,
+                          "betSide": "over",
+                          "betType": "straight",
+                          "betDetails": "Over:234.5"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "under",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0OU87699031U23450_3",
+                      "text": "Under Odds",
+                      "shortText": "Under Odds",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910132,
+                          "betSide": "under",
+                          "betType": "straight",
+                          "betDetails": "Under:234.5"
+                        }
+                      }
+                    },
+                    {
+                      "language": "en-US",
+                      "rel": [
+                        "game",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573",
+                      "text": "Game",
+                      "shortText": "Game",
+                      "isExternal": true,
+                      "isPremium": false
+                    }
+                  ],
+                  "moneyline": {
+                    "displayName": "Moneyline",
+                    "shortDisplayName": "ML",
+                    "home": {
+                      "close": {
+                        "odds": "-198",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "home",
+                            "desktop",
+                            "bets",
+                            "draft-kings"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0ML87699031_1",
+                          "text": "Home Bet",
+                          "shortText": "Home Bet",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910132,
+                              "betSide": "home",
+                              "betType": "straight"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "odds": "-242"
+                      }
+                    },
+                    "away": {
+                      "close": {
+                        "odds": "+165",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "away",
+                            "desktop",
+                            "bets",
+                            "draft-kings"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0ML87699031_3",
+                          "text": "Away Bet",
+                          "shortText": "Away Bet",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910132,
+                              "betSide": "away",
+                              "betType": "straight"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "odds": "+200"
+                      }
+                    }
+                  },
+                  "pointSpread": {
+                    "displayName": "Spread",
+                    "shortDisplayName": "Spread",
+                    "home": {
+                      "close": {
+                        "line": "-5.5",
+                        "odds": "-106",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "homeSpread",
+                            "desktop",
+                            "bets"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0HC87699031N550_1",
+                          "text": "Home Point Spread",
+                          "shortText": "Home Point Spread",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910132,
+                              "betSide": "none",
+                              "betType": "straight",
+                              "betDetails": "Spread:DEN-5.5"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "line": "-7.5",
+                        "odds": "-106"
+                      }
+                    },
+                    "away": {
+                      "close": {
+                        "line": "+5.5",
+                        "odds": "-114",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "awaySpread",
+                            "desktop",
+                            "bets"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0HC87699031P550_3",
+                          "text": "Away Point Spread",
+                          "shortText": "Away Point Spread",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910132,
+                              "betSide": "none",
+                              "betType": "straight",
+                              "betDetails": "Spread:ATL+5.5"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "line": "+7.5",
+                        "odds": "-114"
+                      }
+                    }
+                  },
+                  "total": {
+                    "displayName": "Total",
+                    "shortDisplayName": "Total",
+                    "over": {
+                      "close": {
+                        "line": "o234.5",
+                        "odds": "-106",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "over",
+                            "desktop",
+                            "bets"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0OU87699031O23450_1",
+                          "text": "Over Odds",
+                          "shortText": "Over Odds",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910132,
+                              "betSide": "over",
+                              "betType": "straight",
+                              "betDetails": "Over:234.5"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "line": "o232.5",
+                        "odds": "-110"
+                      }
+                    },
+                    "under": {
+                      "close": {
+                        "line": "u234.5",
+                        "odds": "-114",
+                        "link": {
+                          "language": "en-US",
+                          "rel": [
+                            "under",
+                            "desktop",
+                            "bets"
+                          ],
+                          "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35200573%3Foutcomes%3D0OU87699031U23450_3",
+                          "text": "Under Odds",
+                          "shortText": "Under Odds",
+                          "isExternal": true,
+                          "isPremium": false,
+                          "tracking": {
+                            "campaign": "betting-integrations",
+                            "tags": {
+                              "league": "nba",
+                              "sport": "basketball",
+                              "gameId": 401910132,
+                              "betSide": "under",
+                              "betType": "straight",
+                              "betDetails": "Under:234.5"
+                            }
+                          }
+                        }
+                      },
+                      "open": {
+                        "line": "u232.5",
+                        "odds": "-110"
+                      }
+                    }
+                  },
+                  "link": {
+                    "language": "en-US",
+                    "rel": [
+                      "odds",
+                      "desktop",
+                      "event"
+                    ],
+                    "href": "https://www.espn.com/nba/odds/_/gameId/401910132",
+                    "text": "See More Odds and Props",
+                    "shortText": "Odds",
+                    "isExternal": false,
+                    "isPremium": false
+                  },
+                  "header": {
+                    "logo": {
+                      "dark": "https://a.espncdn.com/i/espnbet/dark/espn-bet-square-off.svg",
+                      "light": "https://a.espncdn.com/i/espnbet/espn-bet-square-off.svg",
+                      "exclusivesLogoDark": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg",
+                      "exclusivesLogoLight": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg"
+                    },
+                    "text": "Game Odds"
+                  },
+                  "showTeamLogos": true,
+                  "footer": {
+                    "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit gamblinghelplinema.org (MA). Call 877-8-HOPENY/text HOPENY (467369) (NY). Call 888-789-7777/visit ccpg.org (CT), or visit www.mdgamblinghelp.org (MD), 1-800-981-0023 (PR). 21+ and present in most states. (18+ DC/KY/NH/PR/WY). Void in ONT. Eligibility restrictions apply. Terms: draftkings.com/sportsbook. On behalf of Boot Hill Casino (KS). Pass-thru of per wager tax may apply in IL."
+                  }
                 }
               ]
             }
@@ -46619,11 +47749,11 @@
           "displayName": "Oklahoma City Thunder",
           "injuries": [
             {
-              "id": "544010",
-              "longComment": "Caruso appeared to step on an opposing player's foot before rolling his ankle. The veteran wing can be considered questionable to return until more information comes to light.",
-              "shortComment": "Caruso exited to the locker room in the third quarter of Wednesday's game against the Kings due to an apparent left ankle injury, Justin Martinez of The Oklahoman reports.",
+              "id": "544038",
+              "longComment": "Caruso rolled his ankle after stepping on an opposing player's foot, and he's now been diagnosed with a sprained left ankle. He totaled four points, three rebounds, one assist and one steal across eight minutes prior to his exit. Oklahoma City will provide an update on the severity of Caruso's injury once it is available, though he should be considered questionable for Friday's road tilt against the Hornets.",
+              "shortComment": "Caruso did not return to Wednesday's 113-102 win over the Kings after exiting in the third quarter due to a sprained left ankle, Justin Martinez of The Oklahoman reports.",
               "status": "Day-To-Day",
-              "date": "2026-12-17T01:57Z",
+              "date": "2026-12-17T05:33Z",
               "athlete": {
                 "firstName": "Alex",
                 "lastName": "Caruso",
@@ -47194,14 +48324,14 @@
                 "notes": {
                   "items": [
                     {
-                      "id": "544010",
+                      "id": "544038",
                       "type": "news",
-                      "date": "2026-12-17T01:57Z",
-                      "headline": "Caruso exited to the locker room in the third quarter of Wednesday's game against the Kings due to an apparent left ankle injury, Justin Martinez of The Oklahoman reports.",
-                      "text": "Caruso appeared to step on an opposing player's foot before rolling his ankle. The veteran wing can be considered questionable to return until more information comes to light.",
+                      "date": "2026-12-17T05:33Z",
+                      "headline": "Caruso did not return to Wednesday's 113-102 win over the Kings after exiting in the third quarter due to a sprained left ankle, Justin Martinez of The Oklahoman reports.",
+                      "text": "Caruso rolled his ankle after stepping on an opposing player's foot, and he's now been diagnosed with a sprained left ankle. He totaled four points, three rebounds, one assist and one steal across eight minutes prior to his exit. Oklahoma City will provide an update on the severity of Caruso's injury once it is available, though he should be considered questionable for Friday's road tilt against the Hornets.",
                       "source": "RotoWire",
                       "injury": {
-                        "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/athletes/2991350/injuries/544010?lang=en&region=us"
+                        "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/athletes/2991350/injuries/544038?lang=en&region=us"
                       }
                     }
                   ]
@@ -55897,11 +57027,11 @@
           "displayName": "Phoenix Suns",
           "injuries": [
             {
-              "id": "-63444",
+              "id": "-63446",
               "longComment": "Kennard will miss his fourth consecutive outing due to a cervical thoracic sprain. He was listed as doubtful coming into Wednesday's matchup, so his absence doesn't come as much of a surprise. Jordan Goodwin will continue earning additional opportunities off the bench.",
               "shortComment": "Kennard (back) has been ruled out for Wednesday's game against the Pistons, Duane Rankin of The Arizona Republic reports.",
               "status": "Out",
-              "date": "2026-12-17T04:01Z",
+              "date": "2026-12-17T05:01Z",
               "athlete": {
                 "firstName": "Luke",
                 "lastName": "Kennard",
@@ -56472,14 +57602,14 @@
                 "notes": {
                   "items": [
                     {
-                      "id": "-63444",
+                      "id": "-63446",
                       "type": "news",
-                      "date": "2026-12-17T04:01Z",
+                      "date": "2026-12-17T05:01Z",
                       "headline": "Kennard (back) has been ruled out for Wednesday's game against the Pistons, Duane Rankin of The Arizona Republic reports.",
                       "text": "Kennard will miss his fourth consecutive outing due to a cervical thoracic sprain. He was listed as doubtful coming into Wednesday's matchup, so his absence doesn't come as much of a surprise. Jordan Goodwin will continue earning additional opportunities off the bench.",
                       "source": "RotoWire",
                       "injury": {
-                        "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3913174/injuries/-63444?lang=en&region=us"
+                        "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3913174/injuries/-63446?lang=en&region=us"
                       }
                     }
                   ]
@@ -359432,6 +360562,57 @@
           "assists_allowed_rank_count_l10": 30
         },
         {
+          "team_id": "16",
+          "team": "Minnesota Timberwolves",
+          "games_sampled": 4,
+          "points_allowed_l5": 116.0,
+          "rebounds_allowed_l5": 40.0,
+          "assists_allowed_l5": 23.8,
+          "points_allowed_l10": 116.0,
+          "rebounds_allowed_l10": 40.0,
+          "assists_allowed_l10": 23.8,
+          "recent_games": [
+            {
+              "team": "Minnesota Timberwolves",
+              "opponent": "Los Angeles Lakers",
+              "date": "2026-12-17T02:47Z",
+              "rebounds": 43.0,
+              "assists": 23.0,
+              "points": 121.0
+            },
+            {
+              "team": "Minnesota Timberwolves",
+              "opponent": "Utah Jazz",
+              "date": "2026-12-15T02:00Z",
+              "rebounds": 37.0,
+              "assists": 28.0,
+              "points": 115.0
+            },
+            {
+              "team": "Minnesota Timberwolves",
+              "opponent": "Phoenix Suns",
+              "date": "2026-12-13T02:00Z",
+              "rebounds": 32.0,
+              "assists": 26.0,
+              "points": 119.0
+            },
+            {
+              "team": "Minnesota Timberwolves",
+              "opponent": "Sacramento Kings",
+              "date": "2026-12-11T03:00Z",
+              "rebounds": 48.0,
+              "assists": 18.0,
+              "points": 109.0
+            }
+          ],
+          "points_allowed_rank_l10": 21,
+          "points_allowed_rank_count_l10": 30,
+          "rebounds_allowed_rank_l10": 8,
+          "rebounds_allowed_rank_count_l10": 30,
+          "assists_allowed_rank_l10": 8,
+          "assists_allowed_rank_count_l10": 30
+        },
+        {
           "team_id": "12",
           "team": "LA Clippers",
           "games_sampled": 3,
@@ -359467,7 +360648,7 @@
               "points": 127.0
             }
           ],
-          "points_allowed_rank_l10": 21,
+          "points_allowed_rank_l10": 20,
           "points_allowed_rank_count_l10": 30,
           "rebounds_allowed_rank_l10": 30,
           "rebounds_allowed_rank_count_l10": 30,
@@ -359518,54 +360699,11 @@
               "points": 116.0
             }
           ],
-          "points_allowed_rank_l10": 20,
+          "points_allowed_rank_l10": 19,
           "points_allowed_rank_count_l10": 30,
           "rebounds_allowed_rank_l10": 2,
           "rebounds_allowed_rank_count_l10": 30,
           "assists_allowed_rank_l10": 16,
-          "assists_allowed_rank_count_l10": 30
-        },
-        {
-          "team_id": "16",
-          "team": "Minnesota Timberwolves",
-          "games_sampled": 3,
-          "points_allowed_l5": 114.3,
-          "rebounds_allowed_l5": 39.0,
-          "assists_allowed_l5": 24.0,
-          "points_allowed_l10": 114.3,
-          "rebounds_allowed_l10": 39.0,
-          "assists_allowed_l10": 24.0,
-          "recent_games": [
-            {
-              "team": "Minnesota Timberwolves",
-              "opponent": "Utah Jazz",
-              "date": "2026-12-15T02:00Z",
-              "rebounds": 37.0,
-              "assists": 28.0,
-              "points": 115.0
-            },
-            {
-              "team": "Minnesota Timberwolves",
-              "opponent": "Phoenix Suns",
-              "date": "2026-12-13T02:00Z",
-              "rebounds": 32.0,
-              "assists": 26.0,
-              "points": 119.0
-            },
-            {
-              "team": "Minnesota Timberwolves",
-              "opponent": "Sacramento Kings",
-              "date": "2026-12-11T03:00Z",
-              "rebounds": 48.0,
-              "assists": 18.0,
-              "points": 109.0
-            }
-          ],
-          "points_allowed_rank_l10": 19,
-          "points_allowed_rank_count_l10": 30,
-          "rebounds_allowed_rank_l10": 7,
-          "rebounds_allowed_rank_count_l10": 30,
-          "assists_allowed_rank_l10": 10,
           "assists_allowed_rank_count_l10": 30
         },
         {
@@ -359655,11 +360793,54 @@
               "points": 106.0
             }
           ],
-          "points_allowed_rank_l10": 17,
+          "points_allowed_rank_l10": 16,
           "points_allowed_rank_count_l10": 30,
           "rebounds_allowed_rank_l10": 26,
           "rebounds_allowed_rank_count_l10": 30,
           "assists_allowed_rank_l10": 4,
+          "assists_allowed_rank_count_l10": 30
+        },
+        {
+          "team_id": "13",
+          "team": "Los Angeles Lakers",
+          "games_sampled": 3,
+          "points_allowed_l5": 113.7,
+          "rebounds_allowed_l5": 39.3,
+          "assists_allowed_l5": 30.7,
+          "points_allowed_l10": 113.7,
+          "rebounds_allowed_l10": 39.3,
+          "assists_allowed_l10": 30.7,
+          "recent_games": [
+            {
+              "team": "Los Angeles Lakers",
+              "opponent": "Minnesota Timberwolves",
+              "date": "2026-12-17T02:47Z",
+              "rebounds": 42.0,
+              "assists": 36.0,
+              "points": 118.0
+            },
+            {
+              "team": "Los Angeles Lakers",
+              "opponent": "New Orleans Pelicans",
+              "date": "2026-12-15T03:00Z",
+              "rebounds": 38.0,
+              "assists": 21.0,
+              "points": 103.0
+            },
+            {
+              "team": "Los Angeles Lakers",
+              "opponent": "Utah Jazz",
+              "date": "2026-12-11T03:00Z",
+              "rebounds": 38.0,
+              "assists": 35.0,
+              "points": 120.0
+            }
+          ],
+          "points_allowed_rank_l10": 17,
+          "points_allowed_rank_count_l10": 30,
+          "rebounds_allowed_rank_l10": 7,
+          "rebounds_allowed_rank_count_l10": 30,
+          "assists_allowed_rank_l10": 24,
           "assists_allowed_rank_count_l10": 30
         },
         {
@@ -359706,11 +360887,11 @@
               "points": 105.0
             }
           ],
-          "points_allowed_rank_l10": 16,
+          "points_allowed_rank_l10": 15,
           "points_allowed_rank_count_l10": 30,
           "rebounds_allowed_rank_l10": 29,
           "rebounds_allowed_rank_count_l10": 30,
-          "assists_allowed_rank_l10": 24,
+          "assists_allowed_rank_l10": 23,
           "assists_allowed_rank_count_l10": 30
         },
         {
@@ -359757,7 +360938,7 @@
               "points": 113.0
             }
           ],
-          "points_allowed_rank_l10": 15,
+          "points_allowed_rank_l10": 14,
           "points_allowed_rank_count_l10": 30,
           "rebounds_allowed_rank_l10": 16,
           "rebounds_allowed_rank_count_l10": 30,
@@ -359808,7 +360989,7 @@
               "points": 119.0
             }
           ],
-          "points_allowed_rank_l10": 14,
+          "points_allowed_rank_l10": 13,
           "points_allowed_rank_count_l10": 30,
           "rebounds_allowed_rank_l10": 19,
           "rebounds_allowed_rank_count_l10": 30,
@@ -359859,46 +361040,11 @@
               "points": 109.0
             }
           ],
-          "points_allowed_rank_l10": 13,
-          "points_allowed_rank_count_l10": 30,
-          "rebounds_allowed_rank_l10": 6,
-          "rebounds_allowed_rank_count_l10": 30,
-          "assists_allowed_rank_l10": 21,
-          "assists_allowed_rank_count_l10": 30
-        },
-        {
-          "team_id": "13",
-          "team": "Los Angeles Lakers",
-          "games_sampled": 2,
-          "points_allowed_l5": 111.5,
-          "rebounds_allowed_l5": 38.0,
-          "assists_allowed_l5": 28.0,
-          "points_allowed_l10": 111.5,
-          "rebounds_allowed_l10": 38.0,
-          "assists_allowed_l10": 28.0,
-          "recent_games": [
-            {
-              "team": "Los Angeles Lakers",
-              "opponent": "New Orleans Pelicans",
-              "date": "2026-12-15T03:00Z",
-              "rebounds": 38.0,
-              "assists": 21.0,
-              "points": 103.0
-            },
-            {
-              "team": "Los Angeles Lakers",
-              "opponent": "Utah Jazz",
-              "date": "2026-12-11T03:00Z",
-              "rebounds": 38.0,
-              "assists": 35.0,
-              "points": 120.0
-            }
-          ],
           "points_allowed_rank_l10": 12,
           "points_allowed_rank_count_l10": 30,
-          "rebounds_allowed_rank_l10": 4,
+          "rebounds_allowed_rank_l10": 5,
           "rebounds_allowed_rank_count_l10": 30,
-          "assists_allowed_rank_l10": 23,
+          "assists_allowed_rank_l10": 21,
           "assists_allowed_rank_count_l10": 30
         },
         {
@@ -359949,7 +361095,7 @@
           "points_allowed_rank_count_l10": 30,
           "rebounds_allowed_rank_l10": 15,
           "rebounds_allowed_rank_count_l10": 30,
-          "assists_allowed_rank_l10": 8,
+          "assists_allowed_rank_l10": 9,
           "assists_allowed_rank_count_l10": 30
         },
         {
@@ -360000,7 +361146,7 @@
           "points_allowed_rank_count_l10": 30,
           "rebounds_allowed_rank_l10": 3,
           "rebounds_allowed_rank_count_l10": 30,
-          "assists_allowed_rank_l10": 9,
+          "assists_allowed_rank_l10": 10,
           "assists_allowed_rank_count_l10": 30
         },
         {
@@ -360049,7 +361195,7 @@
           ],
           "points_allowed_rank_l10": 9,
           "points_allowed_rank_count_l10": 30,
-          "rebounds_allowed_rank_l10": 8,
+          "rebounds_allowed_rank_l10": 6,
           "rebounds_allowed_rank_count_l10": 30,
           "assists_allowed_rank_l10": 22,
           "assists_allowed_rank_count_l10": 30
@@ -360449,7 +361595,7 @@
           ],
           "points_allowed_rank_l10": 1,
           "points_allowed_rank_count_l10": 30,
-          "rebounds_allowed_rank_l10": 5,
+          "rebounds_allowed_rank_l10": 4,
           "rebounds_allowed_rank_count_l10": 30,
           "assists_allowed_rank_l10": 1,
           "assists_allowed_rank_count_l10": 30
@@ -360459,7 +361605,7 @@
     "player_logs": {
       "ok": true,
       "window_days": 10,
-      "count": 405,
+      "count": 407,
       "note": "Player box-score averages from completed games in the last 10 calendar days; sample sizes vary.",
       "players": [
         {
@@ -371114,6 +372260,475 @@
           "minutes_l10": 17.8
         },
         {
+          "player_id": "4431671",
+          "player": "Jaden McDaniels",
+          "team_id": "16",
+          "team": "Minnesota Timberwolves",
+          "games_sampled": 4,
+          "recent_games": [
+            {
+              "player_id": "4431671",
+              "player": "Jaden McDaniels",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 39.0,
+              "points": 15.0,
+              "rebounds": 5.0,
+              "assists": 4.0
+            },
+            {
+              "player_id": "4431671",
+              "player": "Jaden McDaniels",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-15T02:00Z",
+              "game_id": "401910113",
+              "minutes": 39.0,
+              "points": 21.0,
+              "rebounds": 13.0,
+              "assists": 7.0
+            },
+            {
+              "player_id": "4431671",
+              "player": "Jaden McDaniels",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-13T02:00Z",
+              "game_id": "401910095",
+              "minutes": 30.0,
+              "points": 11.0,
+              "rebounds": 4.0,
+              "assists": 4.0
+            },
+            {
+              "player_id": "4431671",
+              "player": "Jaden McDaniels",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937116",
+              "minutes": 39.0,
+              "points": 7.0,
+              "rebounds": 5.0,
+              "assists": 7.0
+            }
+          ],
+          "games_l5": 4,
+          "points_l5": 13.5,
+          "rebounds_l5": 6.8,
+          "assists_l5": 5.5,
+          "minutes_l5": 36.8,
+          "games_l10": 4,
+          "points_l10": 13.5,
+          "rebounds_l10": 6.8,
+          "assists_l10": 5.5,
+          "minutes_l10": 36.8
+        },
+        {
+          "player_id": "4433247",
+          "player": "Jonathan Kuminga",
+          "team_id": "16",
+          "team": "Minnesota Timberwolves",
+          "games_sampled": 4,
+          "recent_games": [
+            {
+              "player_id": "4433247",
+              "player": "Jonathan Kuminga",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 34.0,
+              "points": 18.0,
+              "rebounds": 5.0,
+              "assists": 2.0
+            },
+            {
+              "player_id": "4433247",
+              "player": "Jonathan Kuminga",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-15T02:00Z",
+              "game_id": "401910113",
+              "minutes": 29.0,
+              "points": 7.0,
+              "rebounds": 3.0,
+              "assists": 1.0
+            },
+            {
+              "player_id": "4433247",
+              "player": "Jonathan Kuminga",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-13T02:00Z",
+              "game_id": "401910095",
+              "minutes": 35.0,
+              "points": 25.0,
+              "rebounds": 6.0,
+              "assists": 2.0
+            },
+            {
+              "player_id": "4433247",
+              "player": "Jonathan Kuminga",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937116",
+              "minutes": 28.0,
+              "points": 9.0,
+              "rebounds": 4.0,
+              "assists": 2.0
+            }
+          ],
+          "games_l5": 4,
+          "points_l5": 14.8,
+          "rebounds_l5": 4.5,
+          "assists_l5": 1.8,
+          "minutes_l5": 31.5,
+          "games_l10": 4,
+          "points_l10": 14.8,
+          "rebounds_l10": 4.5,
+          "assists_l10": 1.8,
+          "minutes_l10": 31.5
+        },
+        {
+          "player_id": "3032976",
+          "player": "Rudy Gobert",
+          "team_id": "16",
+          "team": "Minnesota Timberwolves",
+          "games_sampled": 4,
+          "recent_games": [
+            {
+              "player_id": "3032976",
+              "player": "Rudy Gobert",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 18.0,
+              "points": 5.0,
+              "rebounds": 5.0,
+              "assists": 3.0
+            },
+            {
+              "player_id": "3032976",
+              "player": "Rudy Gobert",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-15T02:00Z",
+              "game_id": "401910113",
+              "minutes": 36.0,
+              "points": 9.0,
+              "rebounds": 12.0,
+              "assists": 2.0
+            },
+            {
+              "player_id": "3032976",
+              "player": "Rudy Gobert",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-13T02:00Z",
+              "game_id": "401910095",
+              "minutes": 35.0,
+              "points": 12.0,
+              "rebounds": 9.0,
+              "assists": 6.0
+            },
+            {
+              "player_id": "3032976",
+              "player": "Rudy Gobert",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937116",
+              "minutes": 36.0,
+              "points": 11.0,
+              "rebounds": 13.0,
+              "assists": 1.0
+            }
+          ],
+          "games_l5": 4,
+          "points_l5": 9.2,
+          "rebounds_l5": 9.8,
+          "assists_l5": 3.0,
+          "minutes_l5": 31.2,
+          "games_l10": 4,
+          "points_l10": 9.2,
+          "rebounds_l10": 9.8,
+          "assists_l10": 3.0,
+          "minutes_l10": 31.2
+        },
+        {
+          "player_id": "4397002",
+          "player": "Ayo Dosunmu",
+          "team_id": "16",
+          "team": "Minnesota Timberwolves",
+          "games_sampled": 4,
+          "recent_games": [
+            {
+              "player_id": "4397002",
+              "player": "Ayo Dosunmu",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 42.0,
+              "points": 28.0,
+              "rebounds": 10.0,
+              "assists": 3.0
+            },
+            {
+              "player_id": "4397002",
+              "player": "Ayo Dosunmu",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-15T02:00Z",
+              "game_id": "401910113",
+              "minutes": 36.0,
+              "points": 18.0,
+              "rebounds": 4.0,
+              "assists": 2.0
+            },
+            {
+              "player_id": "4397002",
+              "player": "Ayo Dosunmu",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-13T02:00Z",
+              "game_id": "401910095",
+              "minutes": 36.0,
+              "points": 23.0,
+              "rebounds": 2.0,
+              "assists": 8.0
+            },
+            {
+              "player_id": "4397002",
+              "player": "Ayo Dosunmu",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937116",
+              "minutes": 35.0,
+              "points": 21.0,
+              "rebounds": 5.0,
+              "assists": 2.0
+            }
+          ],
+          "games_l5": 4,
+          "points_l5": 22.5,
+          "rebounds_l5": 5.2,
+          "assists_l5": 3.8,
+          "minutes_l5": 37.2,
+          "games_l10": 4,
+          "points_l10": 22.5,
+          "rebounds_l10": 5.2,
+          "assists_l10": 3.8,
+          "minutes_l10": 37.2
+        },
+        {
+          "player_id": "3136196",
+          "player": "Trey Lyles",
+          "team_id": "16",
+          "team": "Minnesota Timberwolves",
+          "games_sampled": 4,
+          "recent_games": [
+            {
+              "player_id": "3136196",
+              "player": "Trey Lyles",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 26.0,
+              "points": 21.0,
+              "rebounds": 7.0,
+              "assists": 2.0
+            },
+            {
+              "player_id": "3136196",
+              "player": "Trey Lyles",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-15T02:00Z",
+              "game_id": "401910113",
+              "minutes": 18.0,
+              "points": 11.0,
+              "rebounds": 4.0,
+              "assists": 0.0
+            },
+            {
+              "player_id": "3136196",
+              "player": "Trey Lyles",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-13T02:00Z",
+              "game_id": "401910095",
+              "minutes": 29.0,
+              "points": 2.0,
+              "rebounds": 6.0,
+              "assists": 0.0
+            },
+            {
+              "player_id": "3136196",
+              "player": "Trey Lyles",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937116",
+              "minutes": 23.0,
+              "points": 10.0,
+              "rebounds": 7.0,
+              "assists": 1.0
+            }
+          ],
+          "games_l5": 4,
+          "points_l5": 11.0,
+          "rebounds_l5": 6.0,
+          "assists_l5": 0.8,
+          "minutes_l5": 24.0,
+          "games_l10": 4,
+          "points_l10": 11.0,
+          "rebounds_l10": 6.0,
+          "assists_l10": 0.8,
+          "minutes_l10": 24.0
+        },
+        {
+          "player_id": "4433569",
+          "player": "Johni Broome",
+          "team_id": "16",
+          "team": "Minnesota Timberwolves",
+          "games_sampled": 4,
+          "recent_games": [
+            {
+              "player_id": "4433569",
+              "player": "Johni Broome",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 5.0,
+              "points": 2.0,
+              "rebounds": 3.0,
+              "assists": 0.0
+            },
+            {
+              "player_id": "4433569",
+              "player": "Johni Broome",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-15T02:00Z",
+              "game_id": "401910113",
+              "minutes": 4.0,
+              "points": 0.0,
+              "rebounds": 0.0,
+              "assists": 0.0
+            },
+            {
+              "player_id": "4433569",
+              "player": "Johni Broome",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-13T02:00Z",
+              "game_id": "401910095",
+              "minutes": 13.0,
+              "points": 5.0,
+              "rebounds": 3.0,
+              "assists": 0.0
+            },
+            {
+              "player_id": "4433569",
+              "player": "Johni Broome",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937116",
+              "minutes": 12.0,
+              "points": 2.0,
+              "rebounds": 5.0,
+              "assists": 0.0
+            }
+          ],
+          "games_l5": 4,
+          "points_l5": 2.2,
+          "rebounds_l5": 2.8,
+          "assists_l5": 0.0,
+          "minutes_l5": 8.5,
+          "games_l10": 4,
+          "points_l10": 2.2,
+          "rebounds_l10": 2.8,
+          "assists_l10": 0.0,
+          "minutes_l10": 8.5
+        },
+        {
+          "player_id": "4592979",
+          "player": "Zyon Pullin",
+          "team_id": "16",
+          "team": "Minnesota Timberwolves",
+          "games_sampled": 4,
+          "recent_games": [
+            {
+              "player_id": "4592979",
+              "player": "Zyon Pullin",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 18.0,
+              "points": 2.0,
+              "rebounds": 2.0,
+              "assists": 2.0
+            },
+            {
+              "player_id": "4592979",
+              "player": "Zyon Pullin",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-15T02:00Z",
+              "game_id": "401910113",
+              "minutes": 15.0,
+              "points": 4.0,
+              "rebounds": 1.0,
+              "assists": 3.0
+            },
+            {
+              "player_id": "4592979",
+              "player": "Zyon Pullin",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-13T02:00Z",
+              "game_id": "401910095",
+              "minutes": 25.0,
+              "points": 25.0,
+              "rebounds": 1.0,
+              "assists": 4.0
+            },
+            {
+              "player_id": "4592979",
+              "player": "Zyon Pullin",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937116",
+              "minutes": 17.0,
+              "points": 12.0,
+              "rebounds": 3.0,
+              "assists": 1.0
+            }
+          ],
+          "games_l5": 4,
+          "points_l5": 10.8,
+          "rebounds_l5": 1.8,
+          "assists_l5": 2.5,
+          "minutes_l5": 18.8,
+          "games_l10": 4,
+          "points_l10": 10.8,
+          "rebounds_l10": 1.8,
+          "assists_l10": 2.5,
+          "minutes_l10": 18.8
+        },
+        {
           "player_id": "3078576",
           "player": "Derrick White",
           "team_id": "2",
@@ -375581,6 +377196,501 @@
           "minutes_l10": 10.0
         },
         {
+          "player_id": "4592691",
+          "player": "Jake LaRavia",
+          "team_id": "13",
+          "team": "Los Angeles Lakers",
+          "games_sampled": 3,
+          "recent_games": [
+            {
+              "player_id": "4592691",
+              "player": "Jake LaRavia",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 28.0,
+              "points": 6.0,
+              "rebounds": 4.0,
+              "assists": 4.0
+            },
+            {
+              "player_id": "4592691",
+              "player": "Jake LaRavia",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-15T03:00Z",
+              "game_id": "401910114",
+              "minutes": 29.0,
+              "points": 15.0,
+              "rebounds": 8.0,
+              "assists": 3.0
+            },
+            {
+              "player_id": "4592691",
+              "player": "Jake LaRavia",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937115",
+              "minutes": 24.0,
+              "points": 2.0,
+              "rebounds": 4.0,
+              "assists": 3.0
+            }
+          ],
+          "games_l5": 3,
+          "points_l5": 7.7,
+          "rebounds_l5": 5.3,
+          "assists_l5": 3.3,
+          "minutes_l5": 27.0,
+          "games_l10": 3,
+          "points_l10": 7.7,
+          "rebounds_l10": 5.3,
+          "assists_l10": 3.3,
+          "minutes_l10": 27.0
+        },
+        {
+          "player_id": "4433136",
+          "player": "Walker Kessler",
+          "team_id": "13",
+          "team": "Los Angeles Lakers",
+          "games_sampled": 3,
+          "recent_games": [
+            {
+              "player_id": "4433136",
+              "player": "Walker Kessler",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 34.0,
+              "points": 7.0,
+              "rebounds": 12.0,
+              "assists": 4.0
+            },
+            {
+              "player_id": "4433136",
+              "player": "Walker Kessler",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-15T03:00Z",
+              "game_id": "401910114",
+              "minutes": 34.0,
+              "points": 10.0,
+              "rebounds": 10.0,
+              "assists": 2.0
+            },
+            {
+              "player_id": "4433136",
+              "player": "Walker Kessler",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937115",
+              "minutes": 35.0,
+              "points": 12.0,
+              "rebounds": 12.0,
+              "assists": 4.0
+            }
+          ],
+          "games_l5": 3,
+          "points_l5": 9.7,
+          "rebounds_l5": 11.3,
+          "assists_l5": 3.3,
+          "minutes_l5": 34.3,
+          "games_l10": 3,
+          "points_l10": 9.7,
+          "rebounds_l10": 11.3,
+          "assists_l10": 3.3,
+          "minutes_l10": 34.3
+        },
+        {
+          "player_id": "3907498",
+          "player": "Matisse Thybulle",
+          "team_id": "13",
+          "team": "Los Angeles Lakers",
+          "games_sampled": 3,
+          "recent_games": [
+            {
+              "player_id": "3907498",
+              "player": "Matisse Thybulle",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 25.0,
+              "points": 0.0,
+              "rebounds": 4.0,
+              "assists": 2.0
+            },
+            {
+              "player_id": "3907498",
+              "player": "Matisse Thybulle",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-15T03:00Z",
+              "game_id": "401910114",
+              "minutes": 27.0,
+              "points": 9.0,
+              "rebounds": 2.0,
+              "assists": 0.0
+            },
+            {
+              "player_id": "3907498",
+              "player": "Matisse Thybulle",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937115",
+              "minutes": 26.0,
+              "points": 10.0,
+              "rebounds": 5.0,
+              "assists": 3.0
+            }
+          ],
+          "games_l5": 3,
+          "points_l5": 6.3,
+          "rebounds_l5": 3.7,
+          "assists_l5": 1.7,
+          "minutes_l5": 26.0,
+          "games_l10": 3,
+          "points_l10": 6.3,
+          "rebounds_l10": 3.7,
+          "assists_l10": 1.7,
+          "minutes_l10": 26.0
+        },
+        {
+          "player_id": "4066457",
+          "player": "Austin Reaves",
+          "team_id": "13",
+          "team": "Los Angeles Lakers",
+          "games_sampled": 3,
+          "recent_games": [
+            {
+              "player_id": "4066457",
+              "player": "Austin Reaves",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 39.0,
+              "points": 35.0,
+              "rebounds": 10.0,
+              "assists": 4.0
+            },
+            {
+              "player_id": "4066457",
+              "player": "Austin Reaves",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-15T03:00Z",
+              "game_id": "401910114",
+              "minutes": 36.0,
+              "points": 31.0,
+              "rebounds": 3.0,
+              "assists": 10.0
+            },
+            {
+              "player_id": "4066457",
+              "player": "Austin Reaves",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937115",
+              "minutes": 35.0,
+              "points": 34.0,
+              "rebounds": 3.0,
+              "assists": 7.0
+            }
+          ],
+          "games_l5": 3,
+          "points_l5": 33.3,
+          "rebounds_l5": 5.3,
+          "assists_l5": 7.0,
+          "minutes_l5": 36.7,
+          "games_l10": 3,
+          "points_l10": 33.3,
+          "rebounds_l10": 5.3,
+          "assists_l10": 7.0,
+          "minutes_l10": 36.7
+        },
+        {
+          "player_id": "4278580",
+          "player": "Sandro Mamukelashvili",
+          "team_id": "13",
+          "team": "Los Angeles Lakers",
+          "games_sampled": 3,
+          "recent_games": [
+            {
+              "player_id": "4278580",
+              "player": "Sandro Mamukelashvili",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 17.0,
+              "points": 4.0,
+              "rebounds": 0.0,
+              "assists": 3.0
+            },
+            {
+              "player_id": "4278580",
+              "player": "Sandro Mamukelashvili",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-15T03:00Z",
+              "game_id": "401910114",
+              "minutes": 22.0,
+              "points": 9.0,
+              "rebounds": 3.0,
+              "assists": 1.0
+            },
+            {
+              "player_id": "4278580",
+              "player": "Sandro Mamukelashvili",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937115",
+              "minutes": 17.0,
+              "points": 10.0,
+              "rebounds": 1.0,
+              "assists": 0.0
+            }
+          ],
+          "games_l5": 3,
+          "points_l5": 7.7,
+          "rebounds_l5": 1.3,
+          "assists_l5": 1.3,
+          "minutes_l5": 18.7,
+          "games_l10": 3,
+          "points_l10": 7.7,
+          "rebounds_l10": 1.3,
+          "assists_l10": 1.3,
+          "minutes_l10": 18.7
+        },
+        {
+          "player_id": "4433137",
+          "player": "Ziaire Williams",
+          "team_id": "13",
+          "team": "Los Angeles Lakers",
+          "games_sampled": 3,
+          "recent_games": [
+            {
+              "player_id": "4433137",
+              "player": "Ziaire Williams",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 13.0,
+              "points": 3.0,
+              "rebounds": 3.0,
+              "assists": 0.0
+            },
+            {
+              "player_id": "4433137",
+              "player": "Ziaire Williams",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-15T03:00Z",
+              "game_id": "401910114",
+              "minutes": 17.0,
+              "points": 4.0,
+              "rebounds": 3.0,
+              "assists": 3.0
+            },
+            {
+              "player_id": "4433137",
+              "player": "Ziaire Williams",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937115",
+              "minutes": 21.0,
+              "points": 5.0,
+              "rebounds": 2.0,
+              "assists": 0.0
+            }
+          ],
+          "games_l5": 3,
+          "points_l5": 4.0,
+          "rebounds_l5": 2.7,
+          "assists_l5": 1.0,
+          "minutes_l5": 17.0,
+          "games_l10": 3,
+          "points_l10": 4.0,
+          "rebounds_l10": 2.7,
+          "assists_l10": 1.0,
+          "minutes_l10": 17.0
+        },
+        {
+          "player_id": "5060631",
+          "player": "Adou Thiero",
+          "team_id": "13",
+          "team": "Los Angeles Lakers",
+          "games_sampled": 3,
+          "recent_games": [
+            {
+              "player_id": "5060631",
+              "player": "Adou Thiero",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 8.0,
+              "points": 4.0,
+              "rebounds": 1.0,
+              "assists": 0.0
+            },
+            {
+              "player_id": "5060631",
+              "player": "Adou Thiero",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-15T03:00Z",
+              "game_id": "401910114",
+              "minutes": 11.0,
+              "points": 3.0,
+              "rebounds": 1.0,
+              "assists": 1.0
+            },
+            {
+              "player_id": "5060631",
+              "player": "Adou Thiero",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937115",
+              "minutes": 9.0,
+              "points": 2.0,
+              "rebounds": 2.0,
+              "assists": 0.0
+            }
+          ],
+          "games_l5": 3,
+          "points_l5": 3.0,
+          "rebounds_l5": 1.3,
+          "assists_l5": 0.3,
+          "minutes_l5": 9.3,
+          "games_l10": 3,
+          "points_l10": 3.0,
+          "rebounds_l10": 1.3,
+          "assists_l10": 0.3,
+          "minutes_l10": 9.3
+        },
+        {
+          "player_id": "4277811",
+          "player": "Collin Sexton",
+          "team_id": "13",
+          "team": "Los Angeles Lakers",
+          "games_sampled": 3,
+          "recent_games": [
+            {
+              "player_id": "4277811",
+              "player": "Collin Sexton",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 11.0,
+              "points": 6.0,
+              "rebounds": 1.0,
+              "assists": 1.0
+            },
+            {
+              "player_id": "4277811",
+              "player": "Collin Sexton",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-15T03:00Z",
+              "game_id": "401910114",
+              "minutes": 18.0,
+              "points": 9.0,
+              "rebounds": 1.0,
+              "assists": 4.0
+            },
+            {
+              "player_id": "4277811",
+              "player": "Collin Sexton",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937115",
+              "minutes": 20.0,
+              "points": 16.0,
+              "rebounds": 3.0,
+              "assists": 2.0
+            }
+          ],
+          "games_l5": 3,
+          "points_l5": 10.3,
+          "rebounds_l5": 1.7,
+          "assists_l5": 2.3,
+          "minutes_l5": 16.3,
+          "games_l10": 3,
+          "points_l10": 10.3,
+          "rebounds_l10": 1.7,
+          "assists_l10": 2.3,
+          "minutes_l10": 16.3
+        },
+        {
+          "player_id": "4397014",
+          "player": "Quentin Grimes",
+          "team_id": "13",
+          "team": "Los Angeles Lakers",
+          "games_sampled": 3,
+          "recent_games": [
+            {
+              "player_id": "4397014",
+              "player": "Quentin Grimes",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 32.0,
+              "points": 14.0,
+              "rebounds": 4.0,
+              "assists": 1.0
+            },
+            {
+              "player_id": "4397014",
+              "player": "Quentin Grimes",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-15T03:00Z",
+              "game_id": "401910114",
+              "minutes": 40.0,
+              "points": 19.0,
+              "rebounds": 8.0,
+              "assists": 5.0
+            },
+            {
+              "player_id": "4397014",
+              "player": "Quentin Grimes",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-11T03:00Z",
+              "game_id": "401937115",
+              "minutes": 39.0,
+              "points": 24.0,
+              "rebounds": 2.0,
+              "assists": 3.0
+            }
+          ],
+          "games_l5": 3,
+          "points_l5": 19.0,
+          "rebounds_l5": 4.7,
+          "assists_l5": 3.0,
+          "minutes_l5": 37.0,
+          "games_l10": 3,
+          "points_l10": 19.0,
+          "rebounds_l10": 4.7,
+          "assists_l10": 3.0,
+          "minutes_l10": 37.0
+        },
+        {
           "player_id": "3064290",
           "player": "Aaron Gordon",
           "team_id": "7",
@@ -378056,336 +380166,6 @@
           "minutes_l10": 28.7
         },
         {
-          "player_id": "4431671",
-          "player": "Jaden McDaniels",
-          "team_id": "16",
-          "team": "Minnesota Timberwolves",
-          "games_sampled": 3,
-          "recent_games": [
-            {
-              "player_id": "4431671",
-              "player": "Jaden McDaniels",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-15T02:00Z",
-              "game_id": "401910113",
-              "minutes": 39.0,
-              "points": 21.0,
-              "rebounds": 13.0,
-              "assists": 7.0
-            },
-            {
-              "player_id": "4431671",
-              "player": "Jaden McDaniels",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-13T02:00Z",
-              "game_id": "401910095",
-              "minutes": 30.0,
-              "points": 11.0,
-              "rebounds": 4.0,
-              "assists": 4.0
-            },
-            {
-              "player_id": "4431671",
-              "player": "Jaden McDaniels",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937116",
-              "minutes": 39.0,
-              "points": 7.0,
-              "rebounds": 5.0,
-              "assists": 7.0
-            }
-          ],
-          "games_l5": 3,
-          "points_l5": 13.0,
-          "rebounds_l5": 7.3,
-          "assists_l5": 6.0,
-          "minutes_l5": 36.0,
-          "games_l10": 3,
-          "points_l10": 13.0,
-          "rebounds_l10": 7.3,
-          "assists_l10": 6.0,
-          "minutes_l10": 36.0
-        },
-        {
-          "player_id": "4433247",
-          "player": "Jonathan Kuminga",
-          "team_id": "16",
-          "team": "Minnesota Timberwolves",
-          "games_sampled": 3,
-          "recent_games": [
-            {
-              "player_id": "4433247",
-              "player": "Jonathan Kuminga",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-15T02:00Z",
-              "game_id": "401910113",
-              "minutes": 29.0,
-              "points": 7.0,
-              "rebounds": 3.0,
-              "assists": 1.0
-            },
-            {
-              "player_id": "4433247",
-              "player": "Jonathan Kuminga",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-13T02:00Z",
-              "game_id": "401910095",
-              "minutes": 35.0,
-              "points": 25.0,
-              "rebounds": 6.0,
-              "assists": 2.0
-            },
-            {
-              "player_id": "4433247",
-              "player": "Jonathan Kuminga",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937116",
-              "minutes": 28.0,
-              "points": 9.0,
-              "rebounds": 4.0,
-              "assists": 2.0
-            }
-          ],
-          "games_l5": 3,
-          "points_l5": 13.7,
-          "rebounds_l5": 4.3,
-          "assists_l5": 1.7,
-          "minutes_l5": 30.7,
-          "games_l10": 3,
-          "points_l10": 13.7,
-          "rebounds_l10": 4.3,
-          "assists_l10": 1.7,
-          "minutes_l10": 30.7
-        },
-        {
-          "player_id": "3032976",
-          "player": "Rudy Gobert",
-          "team_id": "16",
-          "team": "Minnesota Timberwolves",
-          "games_sampled": 3,
-          "recent_games": [
-            {
-              "player_id": "3032976",
-              "player": "Rudy Gobert",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-15T02:00Z",
-              "game_id": "401910113",
-              "minutes": 36.0,
-              "points": 9.0,
-              "rebounds": 12.0,
-              "assists": 2.0
-            },
-            {
-              "player_id": "3032976",
-              "player": "Rudy Gobert",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-13T02:00Z",
-              "game_id": "401910095",
-              "minutes": 35.0,
-              "points": 12.0,
-              "rebounds": 9.0,
-              "assists": 6.0
-            },
-            {
-              "player_id": "3032976",
-              "player": "Rudy Gobert",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937116",
-              "minutes": 36.0,
-              "points": 11.0,
-              "rebounds": 13.0,
-              "assists": 1.0
-            }
-          ],
-          "games_l5": 3,
-          "points_l5": 10.7,
-          "rebounds_l5": 11.3,
-          "assists_l5": 3.0,
-          "minutes_l5": 35.7,
-          "games_l10": 3,
-          "points_l10": 10.7,
-          "rebounds_l10": 11.3,
-          "assists_l10": 3.0,
-          "minutes_l10": 35.7
-        },
-        {
-          "player_id": "4397002",
-          "player": "Ayo Dosunmu",
-          "team_id": "16",
-          "team": "Minnesota Timberwolves",
-          "games_sampled": 3,
-          "recent_games": [
-            {
-              "player_id": "4397002",
-              "player": "Ayo Dosunmu",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-15T02:00Z",
-              "game_id": "401910113",
-              "minutes": 36.0,
-              "points": 18.0,
-              "rebounds": 4.0,
-              "assists": 2.0
-            },
-            {
-              "player_id": "4397002",
-              "player": "Ayo Dosunmu",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-13T02:00Z",
-              "game_id": "401910095",
-              "minutes": 36.0,
-              "points": 23.0,
-              "rebounds": 2.0,
-              "assists": 8.0
-            },
-            {
-              "player_id": "4397002",
-              "player": "Ayo Dosunmu",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937116",
-              "minutes": 35.0,
-              "points": 21.0,
-              "rebounds": 5.0,
-              "assists": 2.0
-            }
-          ],
-          "games_l5": 3,
-          "points_l5": 20.7,
-          "rebounds_l5": 3.7,
-          "assists_l5": 4.0,
-          "minutes_l5": 35.7,
-          "games_l10": 3,
-          "points_l10": 20.7,
-          "rebounds_l10": 3.7,
-          "assists_l10": 4.0,
-          "minutes_l10": 35.7
-        },
-        {
-          "player_id": "3136196",
-          "player": "Trey Lyles",
-          "team_id": "16",
-          "team": "Minnesota Timberwolves",
-          "games_sampled": 3,
-          "recent_games": [
-            {
-              "player_id": "3136196",
-              "player": "Trey Lyles",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-15T02:00Z",
-              "game_id": "401910113",
-              "minutes": 18.0,
-              "points": 11.0,
-              "rebounds": 4.0,
-              "assists": 0.0
-            },
-            {
-              "player_id": "3136196",
-              "player": "Trey Lyles",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-13T02:00Z",
-              "game_id": "401910095",
-              "minutes": 29.0,
-              "points": 2.0,
-              "rebounds": 6.0,
-              "assists": 0.0
-            },
-            {
-              "player_id": "3136196",
-              "player": "Trey Lyles",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937116",
-              "minutes": 23.0,
-              "points": 10.0,
-              "rebounds": 7.0,
-              "assists": 1.0
-            }
-          ],
-          "games_l5": 3,
-          "points_l5": 7.7,
-          "rebounds_l5": 5.7,
-          "assists_l5": 0.3,
-          "minutes_l5": 23.3,
-          "games_l10": 3,
-          "points_l10": 7.7,
-          "rebounds_l10": 5.7,
-          "assists_l10": 0.3,
-          "minutes_l10": 23.3
-        },
-        {
-          "player_id": "4433569",
-          "player": "Johni Broome",
-          "team_id": "16",
-          "team": "Minnesota Timberwolves",
-          "games_sampled": 3,
-          "recent_games": [
-            {
-              "player_id": "4433569",
-              "player": "Johni Broome",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-15T02:00Z",
-              "game_id": "401910113",
-              "minutes": 4.0,
-              "points": 0.0,
-              "rebounds": 0.0,
-              "assists": 0.0
-            },
-            {
-              "player_id": "4433569",
-              "player": "Johni Broome",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-13T02:00Z",
-              "game_id": "401910095",
-              "minutes": 13.0,
-              "points": 5.0,
-              "rebounds": 3.0,
-              "assists": 0.0
-            },
-            {
-              "player_id": "4433569",
-              "player": "Johni Broome",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937116",
-              "minutes": 12.0,
-              "points": 2.0,
-              "rebounds": 5.0,
-              "assists": 0.0
-            }
-          ],
-          "games_l5": 3,
-          "points_l5": 2.3,
-          "rebounds_l5": 2.7,
-          "assists_l5": 0.0,
-          "minutes_l5": 9.7,
-          "games_l10": 3,
-          "points_l10": 2.3,
-          "rebounds_l10": 2.7,
-          "assists_l10": 0.0,
-          "minutes_l10": 9.7
-        },
-        {
           "player_id": "4592492",
           "player": "Bones Hyland",
           "team_id": "16",
@@ -378439,61 +380219,6 @@
           "rebounds_l10": 5.3,
           "assists_l10": 4.0,
           "minutes_l10": 28.0
-        },
-        {
-          "player_id": "4592979",
-          "player": "Zyon Pullin",
-          "team_id": "16",
-          "team": "Minnesota Timberwolves",
-          "games_sampled": 3,
-          "recent_games": [
-            {
-              "player_id": "4592979",
-              "player": "Zyon Pullin",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-15T02:00Z",
-              "game_id": "401910113",
-              "minutes": 15.0,
-              "points": 4.0,
-              "rebounds": 1.0,
-              "assists": 3.0
-            },
-            {
-              "player_id": "4592979",
-              "player": "Zyon Pullin",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-13T02:00Z",
-              "game_id": "401910095",
-              "minutes": 25.0,
-              "points": 25.0,
-              "rebounds": 1.0,
-              "assists": 4.0
-            },
-            {
-              "player_id": "4592979",
-              "player": "Zyon Pullin",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937116",
-              "minutes": 17.0,
-              "points": 12.0,
-              "rebounds": 3.0,
-              "assists": 1.0
-            }
-          ],
-          "games_l5": 3,
-          "points_l5": 13.7,
-          "rebounds_l5": 1.7,
-          "assists_l5": 2.7,
-          "minutes_l5": 19.0,
-          "games_l10": 3,
-          "points_l10": 13.7,
-          "rebounds_l10": 1.7,
-          "assists_l10": 2.7,
-          "minutes_l10": 19.0
         },
         {
           "player_id": "5041955",
@@ -379884,6 +381609,49 @@
           "minutes_l10": 5.0
         },
         {
+          "player_id": "4432816",
+          "player": "LaMelo Ball",
+          "team_id": "16",
+          "team": "Minnesota Timberwolves",
+          "games_sampled": 2,
+          "recent_games": [
+            {
+              "player_id": "4432816",
+              "player": "LaMelo Ball",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 39.0,
+              "points": 22.0,
+              "rebounds": 5.0,
+              "assists": 17.0
+            },
+            {
+              "player_id": "4432816",
+              "player": "LaMelo Ball",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-15T02:00Z",
+              "game_id": "401910113",
+              "minutes": 30.0,
+              "points": 29.0,
+              "rebounds": 4.0,
+              "assists": 7.0
+            }
+          ],
+          "games_l5": 2,
+          "points_l5": 25.5,
+          "rebounds_l5": 4.5,
+          "assists_l5": 12.0,
+          "minutes_l5": 34.5,
+          "games_l10": 2,
+          "points_l10": 25.5,
+          "rebounds_l10": 4.5,
+          "assists_l10": 12.0,
+          "minutes_l10": 34.5
+        },
+        {
           "player_id": "6440",
           "player": "Tobias Harris",
           "team_id": "24",
@@ -380355,393 +382123,6 @@
           "rebounds_l10": 5.5,
           "assists_l10": 1.0,
           "minutes_l10": 17.0
-        },
-        {
-          "player_id": "4592691",
-          "player": "Jake LaRavia",
-          "team_id": "13",
-          "team": "Los Angeles Lakers",
-          "games_sampled": 2,
-          "recent_games": [
-            {
-              "player_id": "4592691",
-              "player": "Jake LaRavia",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-15T03:00Z",
-              "game_id": "401910114",
-              "minutes": 29.0,
-              "points": 15.0,
-              "rebounds": 8.0,
-              "assists": 3.0
-            },
-            {
-              "player_id": "4592691",
-              "player": "Jake LaRavia",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937115",
-              "minutes": 24.0,
-              "points": 2.0,
-              "rebounds": 4.0,
-              "assists": 3.0
-            }
-          ],
-          "games_l5": 2,
-          "points_l5": 8.5,
-          "rebounds_l5": 6.0,
-          "assists_l5": 3.0,
-          "minutes_l5": 26.5,
-          "games_l10": 2,
-          "points_l10": 8.5,
-          "rebounds_l10": 6.0,
-          "assists_l10": 3.0,
-          "minutes_l10": 26.5
-        },
-        {
-          "player_id": "4433136",
-          "player": "Walker Kessler",
-          "team_id": "13",
-          "team": "Los Angeles Lakers",
-          "games_sampled": 2,
-          "recent_games": [
-            {
-              "player_id": "4433136",
-              "player": "Walker Kessler",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-15T03:00Z",
-              "game_id": "401910114",
-              "minutes": 34.0,
-              "points": 10.0,
-              "rebounds": 10.0,
-              "assists": 2.0
-            },
-            {
-              "player_id": "4433136",
-              "player": "Walker Kessler",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937115",
-              "minutes": 35.0,
-              "points": 12.0,
-              "rebounds": 12.0,
-              "assists": 4.0
-            }
-          ],
-          "games_l5": 2,
-          "points_l5": 11.0,
-          "rebounds_l5": 11.0,
-          "assists_l5": 3.0,
-          "minutes_l5": 34.5,
-          "games_l10": 2,
-          "points_l10": 11.0,
-          "rebounds_l10": 11.0,
-          "assists_l10": 3.0,
-          "minutes_l10": 34.5
-        },
-        {
-          "player_id": "3907498",
-          "player": "Matisse Thybulle",
-          "team_id": "13",
-          "team": "Los Angeles Lakers",
-          "games_sampled": 2,
-          "recent_games": [
-            {
-              "player_id": "3907498",
-              "player": "Matisse Thybulle",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-15T03:00Z",
-              "game_id": "401910114",
-              "minutes": 27.0,
-              "points": 9.0,
-              "rebounds": 2.0,
-              "assists": 0.0
-            },
-            {
-              "player_id": "3907498",
-              "player": "Matisse Thybulle",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937115",
-              "minutes": 26.0,
-              "points": 10.0,
-              "rebounds": 5.0,
-              "assists": 3.0
-            }
-          ],
-          "games_l5": 2,
-          "points_l5": 9.5,
-          "rebounds_l5": 3.5,
-          "assists_l5": 1.5,
-          "minutes_l5": 26.5,
-          "games_l10": 2,
-          "points_l10": 9.5,
-          "rebounds_l10": 3.5,
-          "assists_l10": 1.5,
-          "minutes_l10": 26.5
-        },
-        {
-          "player_id": "4066457",
-          "player": "Austin Reaves",
-          "team_id": "13",
-          "team": "Los Angeles Lakers",
-          "games_sampled": 2,
-          "recent_games": [
-            {
-              "player_id": "4066457",
-              "player": "Austin Reaves",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-15T03:00Z",
-              "game_id": "401910114",
-              "minutes": 36.0,
-              "points": 31.0,
-              "rebounds": 3.0,
-              "assists": 10.0
-            },
-            {
-              "player_id": "4066457",
-              "player": "Austin Reaves",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937115",
-              "minutes": 35.0,
-              "points": 34.0,
-              "rebounds": 3.0,
-              "assists": 7.0
-            }
-          ],
-          "games_l5": 2,
-          "points_l5": 32.5,
-          "rebounds_l5": 3.0,
-          "assists_l5": 8.5,
-          "minutes_l5": 35.5,
-          "games_l10": 2,
-          "points_l10": 32.5,
-          "rebounds_l10": 3.0,
-          "assists_l10": 8.5,
-          "minutes_l10": 35.5
-        },
-        {
-          "player_id": "4397014",
-          "player": "Quentin Grimes",
-          "team_id": "13",
-          "team": "Los Angeles Lakers",
-          "games_sampled": 2,
-          "recent_games": [
-            {
-              "player_id": "4397014",
-              "player": "Quentin Grimes",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-15T03:00Z",
-              "game_id": "401910114",
-              "minutes": 40.0,
-              "points": 19.0,
-              "rebounds": 8.0,
-              "assists": 5.0
-            },
-            {
-              "player_id": "4397014",
-              "player": "Quentin Grimes",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937115",
-              "minutes": 39.0,
-              "points": 24.0,
-              "rebounds": 2.0,
-              "assists": 3.0
-            }
-          ],
-          "games_l5": 2,
-          "points_l5": 21.5,
-          "rebounds_l5": 5.0,
-          "assists_l5": 4.0,
-          "minutes_l5": 39.5,
-          "games_l10": 2,
-          "points_l10": 21.5,
-          "rebounds_l10": 5.0,
-          "assists_l10": 4.0,
-          "minutes_l10": 39.5
-        },
-        {
-          "player_id": "4278580",
-          "player": "Sandro Mamukelashvili",
-          "team_id": "13",
-          "team": "Los Angeles Lakers",
-          "games_sampled": 2,
-          "recent_games": [
-            {
-              "player_id": "4278580",
-              "player": "Sandro Mamukelashvili",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-15T03:00Z",
-              "game_id": "401910114",
-              "minutes": 22.0,
-              "points": 9.0,
-              "rebounds": 3.0,
-              "assists": 1.0
-            },
-            {
-              "player_id": "4278580",
-              "player": "Sandro Mamukelashvili",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937115",
-              "minutes": 17.0,
-              "points": 10.0,
-              "rebounds": 1.0,
-              "assists": 0.0
-            }
-          ],
-          "games_l5": 2,
-          "points_l5": 9.5,
-          "rebounds_l5": 2.0,
-          "assists_l5": 0.5,
-          "minutes_l5": 19.5,
-          "games_l10": 2,
-          "points_l10": 9.5,
-          "rebounds_l10": 2.0,
-          "assists_l10": 0.5,
-          "minutes_l10": 19.5
-        },
-        {
-          "player_id": "4433137",
-          "player": "Ziaire Williams",
-          "team_id": "13",
-          "team": "Los Angeles Lakers",
-          "games_sampled": 2,
-          "recent_games": [
-            {
-              "player_id": "4433137",
-              "player": "Ziaire Williams",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-15T03:00Z",
-              "game_id": "401910114",
-              "minutes": 17.0,
-              "points": 4.0,
-              "rebounds": 3.0,
-              "assists": 3.0
-            },
-            {
-              "player_id": "4433137",
-              "player": "Ziaire Williams",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937115",
-              "minutes": 21.0,
-              "points": 5.0,
-              "rebounds": 2.0,
-              "assists": 0.0
-            }
-          ],
-          "games_l5": 2,
-          "points_l5": 4.5,
-          "rebounds_l5": 2.5,
-          "assists_l5": 1.5,
-          "minutes_l5": 19.0,
-          "games_l10": 2,
-          "points_l10": 4.5,
-          "rebounds_l10": 2.5,
-          "assists_l10": 1.5,
-          "minutes_l10": 19.0
-        },
-        {
-          "player_id": "5060631",
-          "player": "Adou Thiero",
-          "team_id": "13",
-          "team": "Los Angeles Lakers",
-          "games_sampled": 2,
-          "recent_games": [
-            {
-              "player_id": "5060631",
-              "player": "Adou Thiero",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-15T03:00Z",
-              "game_id": "401910114",
-              "minutes": 11.0,
-              "points": 3.0,
-              "rebounds": 1.0,
-              "assists": 1.0
-            },
-            {
-              "player_id": "5060631",
-              "player": "Adou Thiero",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937115",
-              "minutes": 9.0,
-              "points": 2.0,
-              "rebounds": 2.0,
-              "assists": 0.0
-            }
-          ],
-          "games_l5": 2,
-          "points_l5": 2.5,
-          "rebounds_l5": 1.5,
-          "assists_l5": 0.5,
-          "minutes_l5": 10.0,
-          "games_l10": 2,
-          "points_l10": 2.5,
-          "rebounds_l10": 1.5,
-          "assists_l10": 0.5,
-          "minutes_l10": 10.0
-        },
-        {
-          "player_id": "4277811",
-          "player": "Collin Sexton",
-          "team_id": "13",
-          "team": "Los Angeles Lakers",
-          "games_sampled": 2,
-          "recent_games": [
-            {
-              "player_id": "4277811",
-              "player": "Collin Sexton",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-15T03:00Z",
-              "game_id": "401910114",
-              "minutes": 18.0,
-              "points": 9.0,
-              "rebounds": 1.0,
-              "assists": 4.0
-            },
-            {
-              "player_id": "4277811",
-              "player": "Collin Sexton",
-              "team_id": "13",
-              "team": "Los Angeles Lakers",
-              "date": "2026-12-11T03:00Z",
-              "game_id": "401937115",
-              "minutes": 20.0,
-              "points": 16.0,
-              "rebounds": 3.0,
-              "assists": 2.0
-            }
-          ],
-          "games_l5": 2,
-          "points_l5": 12.5,
-          "rebounds_l5": 2.0,
-          "assists_l5": 3.0,
-          "minutes_l5": 19.0,
-          "games_l10": 2,
-          "points_l10": 12.5,
-          "rebounds_l10": 2.0,
-          "assists_l10": 3.0,
-          "minutes_l10": 19.0
         },
         {
           "player_id": "4687718",
@@ -381897,6 +383278,68 @@
           "minutes_l10": 12.0
         },
         {
+          "player_id": "3945274",
+          "player": "Luka Doncic",
+          "team_id": "13",
+          "team": "Los Angeles Lakers",
+          "games_sampled": 1,
+          "recent_games": [
+            {
+              "player_id": "3945274",
+              "player": "Luka Doncic",
+              "team_id": "13",
+              "team": "Los Angeles Lakers",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 35.0,
+              "points": 42.0,
+              "rebounds": 4.0,
+              "assists": 4.0
+            }
+          ],
+          "games_l5": 1,
+          "points_l5": 42.0,
+          "rebounds_l5": 4.0,
+          "assists_l5": 4.0,
+          "minutes_l5": 35.0,
+          "games_l10": 1,
+          "points_l10": 42.0,
+          "rebounds_l10": 4.0,
+          "assists_l10": 4.0,
+          "minutes_l10": 35.0
+        },
+        {
+          "player_id": "4432247",
+          "player": "Jaylen Clark",
+          "team_id": "16",
+          "team": "Minnesota Timberwolves",
+          "games_sampled": 1,
+          "recent_games": [
+            {
+              "player_id": "4432247",
+              "player": "Jaylen Clark",
+              "team_id": "16",
+              "team": "Minnesota Timberwolves",
+              "date": "2026-12-17T02:47Z",
+              "game_id": "401910129",
+              "minutes": 17.0,
+              "points": 5.0,
+              "rebounds": 0.0,
+              "assists": 3.0
+            }
+          ],
+          "games_l5": 1,
+          "points_l5": 5.0,
+          "rebounds_l5": 0.0,
+          "assists_l5": 3.0,
+          "minutes_l5": 17.0,
+          "games_l10": 1,
+          "points_l10": 5.0,
+          "rebounds_l10": 0.0,
+          "assists_l10": 3.0,
+          "minutes_l10": 17.0
+        },
+        {
           "player_id": "4432737",
           "player": "Jaden Bradley",
           "team_id": "28",
@@ -382236,37 +383679,6 @@
           "rebounds_l10": 0.0,
           "assists_l10": 0.0,
           "minutes_l10": 3.0
-        },
-        {
-          "player_id": "4432816",
-          "player": "LaMelo Ball",
-          "team_id": "16",
-          "team": "Minnesota Timberwolves",
-          "games_sampled": 1,
-          "recent_games": [
-            {
-              "player_id": "4432816",
-              "player": "LaMelo Ball",
-              "team_id": "16",
-              "team": "Minnesota Timberwolves",
-              "date": "2026-12-15T02:00Z",
-              "game_id": "401910113",
-              "minutes": 30.0,
-              "points": 29.0,
-              "rebounds": 4.0,
-              "assists": 7.0
-            }
-          ],
-          "games_l5": 1,
-          "points_l5": 29.0,
-          "rebounds_l5": 4.0,
-          "assists_l5": 7.0,
-          "minutes_l5": 30.0,
-          "games_l10": 1,
-          "points_l10": 29.0,
-          "rebounds_l10": 4.0,
-          "assists_l10": 7.0,
-          "minutes_l10": 30.0
         },
         {
           "player_id": "5279133",
