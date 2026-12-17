@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build conservative NBA DvP from ESPN per-game box-score positions.
+"""Build conservative NBA DvP from ESPN game summaries and exact player positions.
 
-No current-roster position backfill is used. Only players who logged minutes
-and have an exact PG/SG/SF/PF/C position in that game's box score are counted.
-If a played player has an unknown/hybrid position, that game is withheld from
-position DvP so the position totals are not silently understated.
+Only players who logged minutes and have an exact PG/SG/SF/PF/C position from
+the game summary or ESPN's athlete core profile are counted. Broad G/F labels
+are never guessed into specific positions; games with unresolved players are
+withheld from DvP so position totals are not silently understated.
 """
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+CORE_ATHLETE_BASE = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes"
 DATA_PATH = Path("data/nba.json")
 CACHE_PATH = Path("data/nba_dvp_games.json")
 POSITIONS = ("PG", "SG", "SF", "PF", "C")
@@ -177,7 +178,16 @@ def month_starts(start_date, end_date):
             month = 1
 
 
-def fetch_season_schedule(season_start, end_date):
+def filter_nba_schedule(games, allowed_team_ids):
+    allowed = {str(value) for value in (allowed_team_ids or [])}
+    return [
+        game for game in games
+        if len(game.get("teams") or []) == 2
+        and all(str(team.get("team_id")) in allowed for team in game["teams"])
+    ]
+
+
+def fetch_season_schedule(season_start, end_date, allowed_team_ids=None):
     games_by_id = {}
     errors = []
     for month_start in month_starts(season_start, end_date):
@@ -187,7 +197,7 @@ def fetch_season_schedule(season_start, end_date):
         month_end = min(end_date, next_month - timedelta(days=1))
         try:
             payload = fetch_json(url)
-            month_games = parse_scoreboard(payload, season_start, end_date)
+            month_games = filter_nba_schedule(parse_scoreboard(payload, season_start, end_date), allowed_team_ids)
         except Exception:
             month_games = []
         # A real full-month NBA schedule contains many games. If ESPN returns
@@ -202,7 +212,7 @@ def fetch_season_schedule(season_start, end_date):
                 day_url = f"{BASE}/scoreboard?{urllib.parse.urlencode({'dates': cursor.strftime('%Y%m%d'), 'seasontype': 2, 'limit': 1000})}"
                 try:
                     day_payload = fetch_json(day_url)
-                    for game in parse_scoreboard(day_payload, season_start, end_date):
+                    for game in filter_nba_schedule(parse_scoreboard(day_payload, season_start, end_date), allowed_team_ids):
                         games_by_id[game["game_id"]] = game
                 except Exception as exc:
                     errors.append(f"{cursor.isoformat()}: {exc}")
@@ -214,7 +224,8 @@ def fetch_season_schedule(season_start, end_date):
     return games, errors
 
 
-def normalize_summary(payload, scheduled_game):
+def normalize_summary(payload, scheduled_game, athlete_positions=None):
+    athlete_positions = athlete_positions or {}
     boxscore = payload.get("boxscore") or {}
     groups = boxscore.get("players") or []
     if len(groups) < 2:
@@ -247,12 +258,13 @@ def normalize_summary(payload, scheduled_game):
                     minutes = parse_minutes(athlete_row.get("minutes"))
                 if minutes is None or minutes <= 0:
                     continue
+                player_id = str(athlete.get("id") or athlete_row.get("id") or "")
                 position = normalize_position(athlete.get("position") or athlete_row.get("position"))
+                position = position or normalize_position(athlete_positions.get(player_id))
                 if position not in POSITIONS:
                     position_complete = False
                 for stat in STATS:
                     stats[stat] = float(stats.get(stat) or 0)
-                player_id = str(athlete.get("id") or athlete_row.get("id") or "")
                 players.append({
                     "player_id": player_id,
                     "name": str(athlete.get("displayName") or athlete.get("fullName") or athlete.get("shortName") or ""),
@@ -273,6 +285,30 @@ def normalize_summary(payload, scheduled_game):
         "position_complete": position_complete,
         "source": "ESPN per-game summary box score",
     }
+
+
+def fetch_athlete_position(player_id):
+    payload = fetch_json(f"{CORE_ATHLETE_BASE}/{urllib.parse.quote(str(player_id))}", attempts=2)
+    return normalize_position(payload.get("position"))
+
+
+def resolve_cached_game_positions(game_cache, athlete_positions):
+    resolved = 0
+    for game in game_cache.values():
+        complete = True
+        for player in game.get("players", []) or []:
+            if float(player.get("minutes") or 0) <= 0:
+                continue
+            position = normalize_position(player.get("position"))
+            if not position:
+                position = normalize_position(athlete_positions.get(str(player.get("player_id") or "")))
+                if position:
+                    player["position"] = position
+                    resolved += 1
+            if not position:
+                complete = False
+        game["position_complete"] = complete and bool(game.get("players"))
+    return resolved
 
 
 def build_player_position_map(game_cache, today=None):
@@ -422,8 +458,8 @@ def build_position_defense(game_cache, scheduled_games, schedule_errors=None):
         "season": f"{season_for_now() - 1}-{str(season_for_now())[-2:]}",
         "rank_scale": "1=fewest allowed (toughest), 30=most allowed (softest)",
         "rank_policy": "Ranks publish only when all 30 NBA teams have complete game coverage for the window and meet the stat-specific minimum sample.",
-        "position_source": "ESPN athlete.position in each game's box score; no current-roster position backfill.",
-        "position_granularity": "PG/SG/SF/PF/C per-game listed positions",
+        "position_source": "Exact ESPN athlete position in the game box score; exact ESPN Core athlete primary position is used only when the game summary supplies broad G/F labels.",
+        "position_granularity": "PG/SG/SF/PF/C listed positions; exact ESPN Core primary-position fallback for broad box-score slots",
         "note": "Includes every player who logged minutes, including starters and bench players. A game is excluded from position DvP if any played player has a missing or ambiguous position. These are listed-position splits, not live on-court defender assignments.",
         "coverage": {
             "league_team_coverage": team_coverage,
@@ -435,7 +471,7 @@ def build_position_defense(game_cache, scheduled_games, schedule_errors=None):
         "player_positions": player_positions,
         "teams": rows,
     }
-    feed["ok"] = team_coverage == 30 and schedule_game_count > 0 and valid_game_count > 0 and not schedule_errors
+    feed["ok"] = team_coverage == 30 and schedule_game_count > 0 and valid_game_count / max(schedule_game_count, 1) >= 0.95 and not schedule_errors
     return feed
 
 
@@ -445,14 +481,21 @@ def main():
     season_start = date(season_year - 1, 10, 1)
     snapshot = read_json(DATA_PATH, {})
     cache = read_json(CACHE_PATH, {})
+    athlete_positions = cache.get("athlete_positions", {}) if isinstance(cache.get("athlete_positions"), dict) else {}
     if int(cache.get("collector_version") or 0) < 3:
         game_cache = {}
     else:
         game_cache = cache.get("games", {}) if isinstance(cache.get("games"), dict) else {}
 
-    scheduled_games, schedule_errors = fetch_season_schedule(season_start, today)
+    roster_players = snapshot.get("feeds", {}).get("rosters", {}).get("players", []) or []
+    allowed_team_ids = {str(player.get("team_id")) for player in roster_players if player.get("team_id")}
+    schedule_errors = []
+    if len(allowed_team_ids) != 30:
+        schedule_errors.append(f"Expected 30 NBA roster team IDs, found {len(allowed_team_ids)}.")
+    scheduled_games, schedule_fetch_errors = fetch_season_schedule(season_start, today, allowed_team_ids)
+    schedule_errors.extend(schedule_fetch_errors)
     if not scheduled_games:
-        schedule_errors.append("No completed regular-season ESPN scoreboard events were returned.")
+        schedule_errors.append("No completed regular-season ESPN NBA scoreboard events were returned.")
     refresh_cutoff = (today - timedelta(days=7)).isoformat()
     todo = [
         game for game in scheduled_games
@@ -476,19 +519,46 @@ def main():
                 if index % 25 == 0 or index == len(futures):
                     print(f"ESPN DvP: processed {index}/{len(futures)} summaries; errors={len(fetch_errors)}")
 
-    # Keep only this season's completed games, so the cache cannot mix seasons.
+    # Keep only this season's completed NBA games, so the cache cannot mix seasons.
     season_game_ids = {game["game_id"] for game in scheduled_games}
     game_cache = {game_id: row for game_id, row in game_cache.items() if game_id in season_game_ids}
+
+    player_ids = sorted({
+        str(player.get("player_id"))
+        for game in game_cache.values()
+        for player in (game.get("players") or [])
+        if player.get("player_id")
+    })
+    missing_position_ids = [player_id for player_id in player_ids if player_id not in athlete_positions]
+    position_errors = []
+    if missing_position_ids:
+        print(f"ESPN DvP: resolving exact positions for {len(missing_position_ids)} player profiles.")
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            futures = {pool.submit(fetch_athlete_position, player_id): player_id for player_id in missing_position_ids}
+            for index, future in enumerate(as_completed(futures), 1):
+                player_id = futures[future]
+                try:
+                    position = future.result()
+                    if position in POSITIONS:
+                        athlete_positions[player_id] = position
+                except Exception as exc:
+                    position_errors.append(f"{player_id}: {str(exc)[:160]}")
+                if index % 100 == 0 or index == len(futures):
+                    print(f"ESPN DvP: resolved {index}/{len(futures)} player profiles; errors={len(position_errors)}")
+    positions_resolved = resolve_cached_game_positions(game_cache, athlete_positions)
     cache_out = {
-        "collector_version": 3,
+        "collector_version": 4,
         "season": f"{season_year - 1}-{str(season_year)[-2:]}",
         "updated_at": utc_now().isoformat(),
         "games": game_cache,
+        "athlete_positions": athlete_positions,
     }
     write_json(CACHE_PATH, cache_out)
 
     feed = build_position_defense(game_cache, scheduled_games, schedule_errors)
     feed["fetch_errors"] = fetch_errors[-40:]
+    feed["position_lookup_errors"] = position_errors[-40:]
+    feed["position_lookup_coverage"] = {"players_with_exact_position": len(athlete_positions), "players_seen": len(player_ids), "game_positions_resolved": positions_resolved}
     snapshot.setdefault("feeds", {})
     snapshot["feeds"]["position_defense"] = feed
     snapshot["feeds"]["position_defense_source"] = {
@@ -501,6 +571,8 @@ def main():
         "boxscore_coverage_pct": feed["coverage"]["boxscore_coverage_pct"],
         "schedule_errors": feed["coverage"]["schedule_errors"],
         "fetch_errors": len(fetch_errors),
+        "position_lookup_errors": len(position_errors),
+        "position_lookup_players": len(athlete_positions),
     }
     write_json(DATA_PATH, snapshot)
     print(

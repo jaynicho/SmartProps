@@ -9,6 +9,8 @@ from scripts.refresh_nba_dvp import (
     normalize_summary,
     parse_minutes,
     parse_scoreboard,
+    filter_nba_schedule,
+    resolve_cached_game_positions,
 )
 
 
@@ -99,15 +101,40 @@ class ESPNBoxscoreDvPTests(unittest.TestCase):
             }
         }
         game = {"game_id": "401700001", "date": "2026-12-16"}
-        result = normalize_summary(payload, game)
+        result = normalize_summary(payload, game, {"103": "SF"})
         self.assertEqual(len(result["players"]), 4)
-        self.assertFalse(result["position_complete"])
+        self.assertTrue(result["position_complete"])
         bench = next(player for player in result["players"] if player["player_id"] == "102")
         self.assertEqual(bench["position"], "PG")
         self.assertFalse(bench["starter"])
         self.assertEqual(bench["stats"]["points"], 5)
-        unknown = next(player for player in result["players"] if player["player_id"] == "103")
-        self.assertIsNone(unknown["position"])
+        resolved = next(player for player in result["players"] if player["player_id"] == "103")
+        self.assertEqual(resolved["position"], "SF")
+
+    def test_schedule_excludes_non_nba_opponents(self):
+        games = [
+            {"game_id": "nba", "teams": [{"team_id": "1"}, {"team_id": "2"}]},
+            {"game_id": "exhibition", "teams": [{"team_id": "29"}, {"team_id": "999"}]},
+        ]
+        filtered = filter_nba_schedule(games, {str(value) for value in range(1, 31)})
+        self.assertEqual([game["game_id"] for game in filtered], ["nba"])
+
+    def test_exact_athlete_positions_resolve_broad_boxscore_slots(self):
+        cache = {
+            "g1": {"players": [
+                {"player_id": "101", "position": None, "minutes": 20},
+                {"player_id": "102", "position": "C", "minutes": 20},
+            ]}
+        }
+        resolved = resolve_cached_game_positions(cache, {"101": "PG"})
+        self.assertEqual(resolved, 1)
+        self.assertTrue(cache["g1"]["position_complete"])
+        self.assertEqual(cache["g1"]["players"][0]["position"], "PG")
+
+    def test_unknown_athlete_position_keeps_game_incomplete(self):
+        cache = {"g1": {"players": [{"player_id": "101", "position": None, "minutes": 20}]}}
+        resolve_cached_game_positions(cache, {})
+        self.assertFalse(cache["g1"]["position_complete"])
 
     def test_player_position_map_uses_per_game_position_for_starters_and_bench(self):
         today = date(2026, 12, 17)
