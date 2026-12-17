@@ -6,7 +6,7 @@ const fmt=v=>v===null||v===undefined?"—":Number(v).toFixed(1);
 const broad=p=>String(p||"").toUpperCase();
 const normalize=s=>String(s||"").trim().toLowerCase();
 function tier(rank,count){const value=dvpTier(rank,count);return value==="neutral"?"middle":value==="tough"?"toughest":value;}
-export default function UnifiedPlayerResearch({player,opponent,market,markets,onMarketChange,marketValue,marketRows,games:gameRows=[],line,odds,quotes=[],injury,positionDefenseRows=[]}){
+export default function UnifiedPlayerResearch({player,opponent,market,markets,onMarketChange,marketValue,marketRows,games:gameRows=[],line,odds,quotes=[],injury,positionDefenseRows=[],dvpPosition=""}){
  const [manualLine,setManualLine]=useState(line==null?"":String(line));
  const [chartRange,setChartRange]=useState("L10");
  const [selectedGame,setSelectedGame]=useState(null);
@@ -20,7 +20,7 @@ export default function UnifiedPlayerResearch({player,opponent,market,markets,on
  const selected=markets.find(m=>m.key===market)||markets[0];
  const hit=rows=>{if(activeLine===null)return null;const decided=rows.map(marketValue).filter(v=>num(v)!==null&&Number(v)!==activeLine);const wins=decided.filter(v=>Number(v)>activeLine).length;return{wins,total:decided.length,pct:decided.length?Math.round(wins/decided.length*100):null};};
  const h5=hit(allGames.slice(0,5)),h10=hit(allGames.slice(0,10)),h20=hit(allGames.slice(0,20)),season=hit(allGames);
- const position=broad(player.position);
+ const position=broad(dvpPosition||player.position);
  const dvpRows=positionDefenseRows.filter(r=>String(r.position||"").toUpperCase()===position);
  const current=dvpRows.find(r=>normalizeDvpTeam(r.team)===normalizeDvpTeam(opponent));
  const stat=({points:"points",rebounds:"rebounds",assists:"assists",steals:"steals",blocks:"blocks",turnovers:"turnovers",pts_ast:"points",pts_reb:"points",reb_ast:"rebounds",pts_reb_ast:"points"})[market]||"points";
@@ -59,7 +59,7 @@ export default function UnifiedPlayerResearch({player,opponent,market,markets,on
    <div className="pm-unified-line"><small>FANDUEL REFERENCE</small><b>{line===null?"Not available":line+" OVER"}</b><span>{odds===undefined?"Odds unavailable":Number(odds)>0?"+"+odds:odds}</span></div>
    <label className="pm-unified-custom-line">YOUR LINE<input className="input" type="number" inputMode="decimal" step="0.5" min="0" value={manualLine} placeholder="Enter line" onChange={e=>setManualLine(e.target.value)}/><button type="button" className="pm-unified-reset" onClick={()=>setManualLine(line==null?"":String(line))} disabled={line==null||String(line)===manualLine}>Use FD line</button></label>
   </div>
-  <AIAnalysis player={player} opponent={opponent} market={market} marketRows={allGames} marketValue={marketValue} quotes={quotes} injury={injury} positionDefenseRows={positionDefenseRows}/>
+  <AIAnalysis player={player} opponent={opponent} market={market} marketRows={allGames} marketValue={marketValue} quotes={quotes} injury={injury} positionDefenseRows={positionDefenseRows} dvpPosition={position}/>
   <div className="pm-unified-dvp"><div className="pm-dvp-head"><div><b>{opponent||"Upcoming opponent"} · {position} defense vs position</b><span>#1–10 tough · #11–20 neutral · #21–30 soft · full 30-team rank only</span></div><span className="pm-panel-meta">{current?.games_sampled?current.games_sampled+" GAMES":"NO DVP ROW"}</span></div>
    {current?<div className="pm-unified-dvpgrid">{["points","rebounds","assists"].map(k=><div key={k}><small>{k.toUpperCase()} ALLOWED / GAME</small><b>{fmt(current[k+"_allowed_l10"])}</b><span className={"pm-dvp-rank "+tier(current[k+"_allowed_rank_l10"],current[k+"_allowed_rank_count_l10"])}>{dvpTier(current[k+"_allowed_rank_l10"],current[k+"_allowed_rank_count_l10"])==="unranked"?"L10 pending · "+(current[k+"_allowed_rank_count_l10"]||0)+"/30":"L10 #"+current[k+"_allowed_rank_l10"]+"/30 · "+dvpTier(current[k+"_allowed_rank_l10"],current[k+"_allowed_rank_count_l10"]).toUpperCase()}</span><small>L20: {dvpTier(current[k+"_allowed_rank_l20"],current[k+"_allowed_rank_count_l20"])==="unranked"?"pending":"#"+current[k+"_allowed_rank_l20"]+"/30 "+dvpTier(current[k+"_allowed_rank_l20"],current[k+"_allowed_rank_count_l20"])} · Season: {dvpTier(current[k+"_allowed_rank_season"],current[k+"_allowed_rank_count_season"])==="unranked"?"pending":"#"+current[k+"_allowed_rank_season"]+"/30 "+dvpTier(current[k+"_allowed_rank_season"],current[k+"_allowed_rank_count_season"])}</small></div>)}</div>:<p className="court-data-note">No verified {position} starter-slot DvP row for {opponent||"this opponent"}. Bench players are not assigned an inferred position grade.</p>}
   </div>
