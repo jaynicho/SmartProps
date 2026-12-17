@@ -1,0 +1,131 @@
+import unittest
+
+from scripts.refresh_nba_dvp import (
+    NBA_TEAMS, build_position_defense, normalize_boxscore,
+    parse_schedule, position_bucket,
+)
+
+
+def make_schedule_and_cache(team_count=30, games_per_team=20):
+    tricodes = list(NBA_TEAMS)
+    teams = [(str(1000 + i), NBA_TEAMS[code], code) for i, code in enumerate(tricodes[:team_count])]
+    schedule = []
+    cache = {}
+    for round_index in range(games_per_team):
+        for pair_index in range(team_count // 2):
+            home = teams[pair_index]
+            away = teams[pair_index + team_count // 2]
+            game_id = f"002{round_index:02d}{pair_index:04d}"
+            game = {
+                "game_id": game_id, "date": f"2026-11-{round_index + 1:02d}",
+                "home_team_id": home[0], "home_team": home[1], "home_tricode": home[2],
+                "away_team_id": away[0], "away_team": away[1], "away_tricode": away[2],
+            }
+            schedule.append(game)
+            cache[game_id] = {
+                "game_id": game_id, "date": game["date"],
+                "home": {
+                    "team_id": home[0], "team": home[1],
+                    "positions": {
+                        "G": {"points": 10 + pair_index, "rebounds": 4, "assists": 3, "steals": 1, "blocks": 1, "turnovers": 2},
+                        "F": {"points": 20 + pair_index, "rebounds": 6, "assists": 2, "steals": 1, "blocks": 1, "turnovers": 2},
+                        "C": {"points": 30 + pair_index, "rebounds": 10, "assists": 1, "steals": 1, "blocks": 2, "turnovers": 2},
+                    },
+                },
+                "away": {
+                    "team_id": away[0], "team": away[1],
+                    "positions": {
+                        "G": {"points": 10 + pair_index + 15, "rebounds": 4, "assists": 3, "steals": 1, "blocks": 1, "turnovers": 2},
+                        "F": {"points": 20 + pair_index + 15, "rebounds": 6, "assists": 2, "steals": 1, "blocks": 1, "turnovers": 2},
+                        "C": {"points": 30 + pair_index + 15, "rebounds": 10, "assists": 1, "steals": 1, "blocks": 2, "turnovers": 2},
+                    },
+                },
+            }
+    return schedule, cache
+
+
+class OfficialDvpTests(unittest.TestCase):
+    def test_maps_only_unambiguous_game_positions(self):
+        self.assertEqual(position_bucket("PG"), "G")
+        self.assertEqual(position_bucket("SG"), "G")
+        self.assertEqual(position_bucket("SF"), "F")
+        self.assertEqual(position_bucket("PF"), "F")
+        self.assertEqual(position_bucket("C"), "C")
+        self.assertIsNone(position_bucket("G-F"))
+        self.assertIsNone(position_bucket("F/C"))
+        self.assertIsNone(position_bucket(""))
+
+    def test_schedule_only_accepts_final_regular_season_games(self):
+        payload = {"leagueSchedule": {"gameDates": [{
+            "games": [
+                {"gameId": "0022600001", "gameStatus": 3, "gameDateEst": "2026-10-20",
+                 "homeTeam": {"teamId": 1, "teamTricode": "ATL"},
+                 "awayTeam": {"teamId": 2, "teamTricode": "BOS"}},
+                {"gameId": "0022600002", "gameStatus": 1, "gameDateEst": "2026-10-21",
+                 "homeTeam": {"teamId": 1, "teamTricode": "ATL"},
+                 "awayTeam": {"teamId": 2, "teamTricode": "BOS"}},
+                {"gameId": "0012600001", "gameStatus": 3, "gameDateEst": "2026-10-10",
+                 "homeTeam": {"teamId": 1, "teamTricode": "ATL"},
+                 "awayTeam": {"teamId": 2, "teamTricode": "BOS"}},
+            ]
+        }]}}
+        games = parse_schedule(payload)
+        self.assertEqual([game["game_id"] for game in games], ["0022600001"])
+
+    def test_normalizes_official_boxscore_and_excludes_hybrid_positions(self):
+        scheduled = {
+            "game_id": "0022600001", "date": "2026-10-20",
+            "home_team_id": "1", "home_team": "Atlanta Hawks",
+            "away_team_id": "2", "away_team": "Boston Celtics",
+        }
+        payload = {"game": {
+            "gameId": "0022600001",
+            "homeTeam": {"teamId": 1, "teamTricode": "ATL", "players": [
+                {"played": True, "minutes": "PT30M", "position": "G",
+                 "statistics": {"points": 12, "reboundsTotal": 3, "assists": 5, "steals": 1, "blocks": 0, "turnovers": 2}},
+                {"played": True, "minutes": "PT20M", "position": "G-F",
+                 "statistics": {"points": 9, "reboundsTotal": 4, "assists": 2}},
+                {"played": False, "minutes": "PT00M", "position": "C",
+                 "statistics": {"points": 0, "reboundsTotal": 0, "assists": 0}},
+            ]},
+            "awayTeam": {"teamId": 2, "teamTricode": "BOS", "players": [
+                {"played": True, "minutes": "PT30M", "position": "C",
+                 "statistics": {"points": 18, "reboundsTotal": 11, "assists": 1, "steals": 0, "blocks": 2, "turnovers": 1}},
+            ]},
+        }}
+        result = normalize_boxscore(payload, scheduled)
+        self.assertEqual(result["home"]["positions"]["G"]["points"], 12)
+        self.assertNotIn("F", result["home"]["positions"])
+        self.assertEqual(result["away"]["positions"]["C"]["rebounds"], 11)
+
+    def test_full_30_team_coverage_produces_fixed_30_team_ranks(self):
+        schedule, cache = make_schedule_and_cache()
+        feed = build_position_defense(cache, schedule)
+        self.assertTrue(feed["ok"])
+        self.assertEqual(feed["league_team_coverage"], 30)
+        self.assertEqual(feed["boxscore_coverage_pct"], 100)
+        guards = [row for row in feed["teams"] if row["position"] == "G"]
+        self.assertEqual(len(guards), 30)
+        self.assertTrue(all(row["points_allowed_rank_l10"] is not None for row in guards))
+        self.assertTrue(all(row["points_allowed_rank_count_l10"] == 30 for row in guards))
+        self.assertTrue(all(row["points_allowed_rank_season"] is not None for row in guards))
+
+    def test_missing_scheduled_game_suppresses_rank_instead_of_shifting_window(self):
+        schedule, cache = make_schedule_and_cache()
+        missing = schedule[-1]["game_id"]
+        del cache[missing]
+        feed = build_position_defense(cache, schedule)
+        guards = [row for row in feed["teams"] if row["position"] == "G"]
+        self.assertTrue(all(row["points_allowed_rank_l10"] is None for row in guards))
+        self.assertTrue(all(row["points_allowed_rank_count_l10"] < 30 for row in guards))
+
+    def test_incomplete_league_does_not_create_soft_rank(self):
+        schedule, cache = make_schedule_and_cache()
+        schedule = schedule[:-1]
+        cache.pop(schedule[-1]["game_id"], None)
+        feed = build_position_defense(cache, schedule)
+        self.assertTrue(all(row["points_allowed_rank_l10"] is None for row in feed["teams"] if row["position"] == "G"))
+
+
+if __name__ == "__main__":
+    unittest.main()
