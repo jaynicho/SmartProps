@@ -1,6 +1,8 @@
 import React,{useMemo,useState} from "react";
 import {MessageCircle,Send,ArrowUpRight,Sparkles,BarChart3} from "lucide-react";
 import {dvpTier,normalizeDvpTeam} from "../lib/dvpCalculator.js";
+import {routeAskIntent} from "../lib/askIntent.js";
+import {buildInjuryImpact} from "../lib/injuryImpact.js";
 const num=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?null:Number(v);
 const normalizePlayerName=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const pct=v=>v===null?"—":Number(v).toFixed(1)+"%";
@@ -28,6 +30,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   const userMessage={role:"user",text:q};
   if(league!=="NBA"){setMessages(old=>[...old,userMessage,{role:"assistant",text:league+" prop data is not connected yet. I won't invent player logs, defensive ranks, odds or recommendations. NBA is the only currently connected league in this workspace."}]);setQuestion("");setAnalysis(null);return;}
   const normalized=q.toLowerCase();
+  const intent=routeAskIntent(q);
   const teamOptions=[...new Map(roster.filter(p=>p.team).map(p=>[p.team,{name:p.team,abbr:p.team_abbreviation||""}])).values()];
   const teamCities={"Atlanta Hawks":"Atlanta","Boston Celtics":"Boston","Brooklyn Nets":"Brooklyn","Charlotte Hornets":"Charlotte","Chicago Bulls":"Chicago","Cleveland Cavaliers":"Cleveland","Dallas Mavericks":"Dallas","Denver Nuggets":"Denver","Detroit Pistons":"Detroit","Golden State Warriors":"Golden State","Houston Rockets":"Houston","Indiana Pacers":"Indiana","LA Clippers":"LA Clippers","Los Angeles Clippers":"Los Angeles","Los Angeles Lakers":"Los Angeles","Memphis Grizzlies":"Memphis","Miami Heat":"Miami","Milwaukee Bucks":"Milwaukee","Minnesota Timberwolves":"Minnesota","New Orleans Pelicans":"New Orleans","New York Knicks":"New York","Oklahoma City Thunder":"Oklahoma City","Orlando Magic":"Orlando","Philadelphia 76ers":"Philadelphia","Phoenix Suns":"Phoenix","Portland Trail Blazers":"Portland","Sacramento Kings":"Sacramento","San Antonio Spurs":"San Antonio","Toronto Raptors":"Toronto","Utah Jazz":"Utah","Washington Wizards":"Washington"};
   const teamAliases=teamOptions.map(t=>({...t,city:teamCities[t.name]||t.name.split(" ")[0]}));
@@ -66,6 +69,22 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   const found=rosterMatches.length===1?rosterMatches[0]:rosterMatches.find(p=>queryName.includes(normalizePlayerName(p.name)))||contextPlayer;
   if(!found){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I couldn't match a player name in the current NBA roster. Try a full name, for example: “Should I take Jayson Tatum over 25.5 points?”"}]);setQuestion("");return;}
   const player=seasonByName.get(normalizePlayerName(found.name));
+  const injuryImpact=buildInjuryImpact({player:found,roster,season,injuries});
+  if(intent.intents.includes("injury_impact")&&(!intent.intents.includes("prop_analysis")||!player)){
+   const absences=injuryImpact.teammateAbsences||[];
+   const fmtMinutes=v=>v===null||v===undefined?"not available":Number(v).toFixed(1)+" MPG";
+   const own=injuryImpact.ownInjury?found.name+" is listed "+injuryImpact.ownInjury.status+(injuryImpact.ownInjury.detail?" ("+injuryImpact.ownInjury.detail+")":".") : found.name+" has no injury listing in the current feed.";
+   const absenceText=absences.length?absences.map(a=>{
+    const peers=a.candidates||[];
+    const peerText=peers.length?peers.slice(0,3).map(p=>p.name+" ("+p.position+", L5 "+fmtMinutes(p.avgMinutesL5)+", L10 "+fmtMinutes(p.avgMinutesL10)+", starts L5 "+(p.startsLast5??"—")+"/5)").join("; "):"No same-position rotation candidates with verified roster data.";
+    return a.absent+" is "+a.status+"; same-position candidates: "+peerText+".";
+   }).join(" "):"No out/doubtful/questionable teammates were found for "+found.team+" in the current injury feed.";
+   const gaps=player?"":" "+found.name+"'s season game-log profile is missing, so a prop projection cannot be calculated.";
+   const answer=(own+" "+absenceText+gaps+" These are rotation candidates, not confirmed replacements; minutes history does not establish a future usage or production increase. Starting-lineup and late-scratch status may change.");
+   setAnalysis(null);
+   setMessages(old=>[...old,userMessage,{role:"assistant",text:answer,metrics:[{label:"PLAYER STATUS",value:injuryImpact.ownInjury?injuryImpact.ownInjury.status:"NO LISTING"},{label:"TEAMMATE ABSENCES",value:String(absences.length)},{label:"LOG COVERAGE",value:player?"AVAILABLE":"MISSING"}]}]);
+   setQuestion("");return;
+  }
   const asksExploit=/\b(exploit|take advantage|weakness|weak spot|defensive matchup|matchup|defend|defense|defence|allow|allows|allowed)\b/.test(normalized);
   if(!player&&asksExploit){
    const playerId=found.player_id??found.id;
@@ -110,13 +129,8 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   const play=!!(enough&&l10?.pct!=null&&edge!==null&&edge>=5&&favorableAverage&&!dvpIsTough);
   const lean=!!(enough&&favorableAverage&&(edge===null||edge>=0)&&!dvpIsTough);
   const verdict=play?"PLAY":lean?"LEAN":"PASS";
-  const injuryGroups=(injuries||[]).flatMap(group=>(group.injuries||[]).map(i=>({item:i,team:group.team?.displayName||group.team?.name||group.team_name||group.team||""})));
-  const injury=injuryGroups.find(x=>String(x.item.athlete?.displayName||"").toLowerCase()===String(found.name).toLowerCase())?.item||null;
-  const teammateAbsences=injuryGroups.filter(x=>{
-   const sameTeam=String(x.team).toLowerCase()===String(found.team||"").toLowerCase()||String(x.team).toLowerCase()===(String(found.team_abbreviation||"").toLowerCase());
-   const status=String(x.item.status||"").toLowerCase();
-   return sameTeam&&x.item.athlete?.displayName&&/out|doubtful|questionable|injur|suspend/.test(status)&&String(x.item.athlete.displayName).toLowerCase()!==String(found.name).toLowerCase();
-  }).map(x=>({name:x.item.athlete.displayName,status:x.item.status,detail:x.item.shortComment||x.item.longComment||""}));
+  const injury=injuryImpact.ownInjury;
+  const teammateAbsences=(injuryImpact.teammateAbsences||[]).map(x=>({name:x.absent,status:x.status,detail:x.detail,candidates:x.candidates||[]}));
   const minuteValues=logs.slice(0,10).map(g=>num(g.minutes??g.min)).filter(v=>v!==null);
   const l5MinuteValues=logs.slice(0,5).map(g=>num(g.minutes??g.min)).filter(v=>v!==null);
   const avgMinutes=minuteValues.length?minuteValues.reduce((a,b)=>a+b,0)/minuteValues.length:null;
@@ -128,7 +142,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   const formText=l5?.avg!=null&&seasonAverage!=null?"He is averaging "+fmt(l5.avg)+" "+market.label.toLowerCase()+" over his last five games, compared with "+fmt(seasonAverage) +" for the season. ":"";
   const minutesText=l5Minutes!=null&&avgMinutes!=null&&Math.abs(l5Minutes-avgMinutes)>=1.5?"His last-five workload is "+fmt(l5Minutes)+" minutes versus "+fmt(avgMinutes)+" over the last ten. ":"";
   const matchupText=opponent?(tier==="unranked"?opponent+" has no complete 30-team positional rank in the current feed. ":opponent+" ranks #"+rank+"/30 against "+(pos.position||"")+"s for "+market.label.toLowerCase()+", a "+tier+" matchup. "):"The opponent is not confirmed on the current slate. ";
-  const availabilityText=teammateAbsences.length?"With "+teammateAbsences.slice(0,2).map(x=>x.name+" ("+x.status+")").join(" and ")+" unavailable or questionable, his role could change. ":"";
+  const availabilityText=teammateAbsences.length?"With "+teammateAbsences.slice(0,2).map(x=>x.name+" ("+x.status+")").join(" and ")+" listed unavailable/questionable, same-position rotation candidates include "+teammateAbsences.flatMap(x=>x.candidates).slice(0,3).map(x=>x.name+" (L5 "+(x.avgMinutesL5===null?"minutes unavailable":x.avgMinutesL5.toFixed(1)+" MPG")+", starts L5 "+(x.startsLast5??"—")+"/5)").join(", ")+". This is opportunity context, not a projected bump. ":"";
   const priceText=actualLine===null?"A current prop line is needed to calculate probability and price edge. ":l10?.pct!=null?"At "+actualLine+", he has cleared the line in "+l10.hits+" of "+l10.total+" last-ten games. ":"The last-ten sample is incomplete. ";
   const summary=(formText+minutesText+matchupText+availabilityText+priceText).trim().split(/\s+/).slice(0,55).join(" ");
   const answer=summary;
