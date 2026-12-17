@@ -27,16 +27,20 @@ def make_schedule_and_cache(team_count=30, games_per_team=20):
                 "home": {
                     "team_id": home[0], "team": home[1],
                     "positions": {
-                        "G": {"points": 10 + pair_index, "rebounds": 4, "assists": 3, "steals": 1, "blocks": 1, "turnovers": 2},
-                        "F": {"points": 20 + pair_index, "rebounds": 6, "assists": 2, "steals": 1, "blocks": 1, "turnovers": 2},
+                        "PG": {"points": 10 + pair_index, "rebounds": 4, "assists": 3, "steals": 1, "blocks": 1, "turnovers": 2},
+                        "SG": {"points": 11 + pair_index, "rebounds": 4, "assists": 3, "steals": 1, "blocks": 1, "turnovers": 2},
+                        "SF": {"points": 20 + pair_index, "rebounds": 6, "assists": 2, "steals": 1, "blocks": 1, "turnovers": 2},
+                        "PF": {"points": 21 + pair_index, "rebounds": 6, "assists": 2, "steals": 1, "blocks": 1, "turnovers": 2},
                         "C": {"points": 30 + pair_index, "rebounds": 10, "assists": 1, "steals": 1, "blocks": 2, "turnovers": 2},
                     },
                 },
                 "away": {
                     "team_id": away[0], "team": away[1],
                     "positions": {
-                        "G": {"points": 10 + pair_index + 15, "rebounds": 4, "assists": 3, "steals": 1, "blocks": 1, "turnovers": 2},
-                        "F": {"points": 20 + pair_index + 15, "rebounds": 6, "assists": 2, "steals": 1, "blocks": 1, "turnovers": 2},
+                        "PG": {"points": 10 + pair_index + 15, "rebounds": 4, "assists": 3, "steals": 1, "blocks": 1, "turnovers": 2},
+                        "SG": {"points": 11 + pair_index + 15, "rebounds": 4, "assists": 3, "steals": 1, "blocks": 1, "turnovers": 2},
+                        "SF": {"points": 20 + pair_index + 15, "rebounds": 6, "assists": 2, "steals": 1, "blocks": 1, "turnovers": 2},
+                        "PF": {"points": 21 + pair_index + 15, "rebounds": 6, "assists": 2, "steals": 1, "blocks": 1, "turnovers": 2},
                         "C": {"points": 30 + pair_index + 15, "rebounds": 10, "assists": 1, "steals": 1, "blocks": 2, "turnovers": 2},
                     },
                 },
@@ -46,11 +50,13 @@ def make_schedule_and_cache(team_count=30, games_per_team=20):
 
 class OfficialDvpTests(unittest.TestCase):
     def test_maps_only_unambiguous_game_positions(self):
-        self.assertEqual(position_bucket("PG"), "G")
-        self.assertEqual(position_bucket("SG"), "G")
-        self.assertEqual(position_bucket("SF"), "F")
-        self.assertEqual(position_bucket("PF"), "F")
+        self.assertEqual(position_bucket("PG"), "PG")
+        self.assertEqual(position_bucket("SG"), "SG")
+        self.assertEqual(position_bucket("SF"), "SF")
+        self.assertEqual(position_bucket("PF"), "PF")
         self.assertEqual(position_bucket("C"), "C")
+        self.assertIsNone(position_bucket("G"))
+        self.assertIsNone(position_bucket("F"))
         self.assertIsNone(position_bucket("G-F"))
         self.assertIsNone(position_bucket("F/C"))
         self.assertIsNone(position_bucket(""))
@@ -81,9 +87,9 @@ class OfficialDvpTests(unittest.TestCase):
         payload = {"game": {
             "gameId": "0022600001", "gameStatus": 3,
             "homeTeam": {"teamId": 1, "teamTricode": "ATL", "players": [
-                {"played": True, "minutes": "PT30M", "position": "G",
+                {"played": True, "minutes": "PT30M", "position": "PG",
                  "statistics": {"points": 12, "reboundsTotal": 3, "assists": 5, "steals": 1, "blocks": 0, "turnovers": 2}},
-                {"played": True, "minutes": "PT20M", "position": "G-F",
+                {"played": True, "minutes": "PT20M", "position": None,
                  "statistics": {"points": 9, "reboundsTotal": 4, "assists": 2}},
                 {"played": False, "minutes": "PT00M", "position": "C",
                  "statistics": {"points": 0, "reboundsTotal": 0, "assists": 0}},
@@ -94,8 +100,8 @@ class OfficialDvpTests(unittest.TestCase):
             ]},
         }}
         result = normalize_boxscore(payload, scheduled)
-        self.assertEqual(result["home"]["positions"]["G"]["points"], 12)
-        self.assertNotIn("F", result["home"]["positions"])
+        self.assertEqual(result["home"]["positions"]["PG"]["points"], 12)
+        self.assertNotIn("SF", result["home"]["positions"])
         self.assertEqual(result["away"]["positions"]["C"]["rebounds"], 11)
 
     def test_full_30_team_coverage_produces_fixed_30_team_ranks(self):
@@ -104,7 +110,7 @@ class OfficialDvpTests(unittest.TestCase):
         self.assertTrue(feed["ok"])
         self.assertEqual(feed["league_team_coverage"], 30)
         self.assertEqual(feed["boxscore_coverage_pct"], 100)
-        guards = [row for row in feed["teams"] if row["position"] == "G"]
+        guards = [row for row in feed["teams"] if row["position"] == "PG"]
         self.assertEqual(len(guards), 30)
         self.assertTrue(all(row["points_allowed_rank_l10"] is not None for row in guards))
         self.assertTrue(all(row["points_allowed_rank_count_l10"] == 30 for row in guards))
@@ -115,7 +121,7 @@ class OfficialDvpTests(unittest.TestCase):
         missing = schedule[-1]["game_id"]
         del cache[missing]
         feed = build_position_defense(cache, schedule)
-        guards = [row for row in feed["teams"] if row["position"] == "G"]
+        guards = [row for row in feed["teams"] if row["position"] == "PG"]
         self.assertTrue(all(row["points_allowed_rank_l10"] is None for row in guards))
         self.assertTrue(all(row["points_allowed_rank_count_l10"] < 30 for row in guards))
         affected = {schedule[-1]["home_team_id"], schedule[-1]["away_team_id"]}
@@ -129,7 +135,7 @@ class OfficialDvpTests(unittest.TestCase):
         missing = schedule[-1]["game_id"]
         cache.pop(missing, None)
         feed = build_position_defense(cache, schedule)
-        self.assertTrue(all(row["points_allowed_rank_l10"] is None for row in feed["teams"] if row["position"] == "G"))
+        self.assertTrue(all(row["points_allowed_rank_l10"] is None for row in feed["teams"] if row["position"] == "PG"))
 
 
 if __name__ == "__main__":
