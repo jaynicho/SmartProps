@@ -68,7 +68,7 @@ def resolve_proxy_url(url, base_url=None):
     return url
 
 
-def fetch_json(url, attempts=4):
+def fetch_json(url, attempts=6):
     last_error = None
     for attempt in range(attempts):
         try:
@@ -83,7 +83,7 @@ def fetch_json(url, attempts=4):
         except Exception as exc:
             last_error = exc
             if attempt + 1 < attempts:
-                time.sleep(1.5 * (attempt + 1))
+                time.sleep(2 * (attempt + 1))
     raise RuntimeError(str(last_error))
 
 
@@ -431,7 +431,12 @@ def main():
     schedule_url_used = None
     scheduled_games = []
     schedule_failures = []
+    attempted_schedule_requests = set()
     for schedule_url in SCHEDULE_URLS:
+        request_url = resolve_proxy_url(schedule_url)
+        if request_url in attempted_schedule_requests:
+            continue
+        attempted_schedule_requests.add(request_url)
         try:
             schedule_payload = fetch_json(schedule_url)
             league_schedule = schedule_payload.get("leagueSchedule") or {}
