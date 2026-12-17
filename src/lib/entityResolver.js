@@ -1,4 +1,4 @@
-const normalize = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const phraseIn = (text, phrase) => (" " + text + " ").includes(" " + phrase + " ");
 
 const TEAM_ALIASES = {
