@@ -13,7 +13,7 @@ const markets=[
  {key:"steals",label:"Steals",aliases:["steals","stl"],field:"steals",provider:["player_steals","player_steals_alternate"]},
  {key:"blocks",label:"Blocks",aliases:["blocks","blk"],field:"blocks",provider:["player_blocks","player_blocks_alternate"]}
 ];
-const prompts=["Should I take Jayson Tatum over 25.5 points?","Best NBA points props tonight","Is Shai over 6.5 assists a good play?"];
+
 function summarize(games,field,line,side,count){
  const sample=games.slice(0,count).map(g=>num(g[field])).filter(v=>v!==null);
  const decided=sample.filter(v=>v!==line),hits=decided.filter(v=>side==="under"?v<line:v>line).length;
@@ -56,6 +56,8 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   setMessages(old=>[...old,userMessage,{role:"assistant",text:answer}]);setQuestion("");
  };
  const chartRows=analysis?analysis.logs.slice(0,chartRange==="L3"?3:chartRange==="L5"?5:10).slice().reverse():[];
+ const chartMax=Math.max(1,analysis?.line||0,...chartRows.map(g=>num(g[analysis.market.field])||0));
+ const quickPrompts=roster.slice(0,3).map(p=>"Analyze "+p.name+" points prop");
  return <div className="sp-ask-page">
   <div className="sp-ask-title"><div><span className="eyebrow">SMARTPROPS INTELLIGENCE</span><h2>Ask Anything</h2><p>Ask a prop question in plain English. Get the verdict and the evidence together.</p></div><span className="sp-ask-status"><i/> LIVE NBA DATA</span></div>
   <div className="sp-league-switch">{["NFL","NBA","NHL","MLB"].map(x=><button key={x} className={league===x?"active":""} onClick={()=>{setLeague(x);setAnalysis(null);}}>{x}</button>)}</div>
@@ -63,7 +65,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    <section className="sp-ask-chat">
     <div className="sp-ask-chat-head"><div className="sp-ask-avatar"><Sparkles size={17}/></div><div><b>SmartProps AI</b><small>{league} · Ask your prop question</small></div><span className="sp-ask-online">ONLINE</span></div>
     <div className="sp-ask-messages">
-     {!messages.length&&<div className="sp-ask-welcome"><div className="sp-ask-welcome-icon"><MessageCircle size={22}/></div><h3>What are we researching?</h3><p>Ask about a player, prop line, matchup or price. I’ll check the available data and show what passes—and what doesn’t.</p><div className="sp-ask-chips">{prompts.map(c=><button key={c} onClick={()=>runQuestion(c)}>{c}<ArrowUpRight size={12}/></button>)}</div></div>}
+     {!messages.length&&<div className="sp-ask-welcome"><div className="sp-ask-welcome-icon"><MessageCircle size={22}/></div><h3>What are we researching?</h3><p>Ask about a player, prop line, matchup or price. I’ll check the available data and show what passes—and what doesn’t.</p><div className="sp-ask-chips">{quickPrompts.map(c=><button key={c} onClick={()=>runQuestion(c)}>{c}<ArrowUpRight size={12}/></button>)}</div></div>}
      {messages.map((m,i)=><div className={"sp-chat-message "+m.role} key={i}><span className="sp-chat-label">{m.role==="user"?"YOU":"SMARTPROPS AI"}</span><p>{m.text}</p></div>)}
     </div>
     <form className="sp-ask-input" onSubmit={e=>{e.preventDefault();runQuestion(question);}}><input value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Ask about a player, line or matchup…"/><button type="submit" disabled={!question.trim()} aria-label="Send question"><Send size={16}/></button></form>
@@ -73,7 +75,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
      <div className="sp-prop-card-head"><div><span className="eyebrow">{analysis.team} {analysis.opponent?"VS "+analysis.opponent:""} · {analysis.market.label.toUpperCase()}</span><h3>{analysis.player}</h3><p>{analysis.side.toUpperCase()} {analysis.line??"LINE NEEDED"} {analysis.market.label.toUpperCase()} {analysis.price!==null?"· FD "+fmtOdds(analysis.price):"· PRICE UNAVAILABLE"}</p></div><span className={"sp-prop-verdict "+analysis.verdict.toLowerCase()}>{analysis.verdict}</span></div>
      <div className="sp-prop-metrics"><div><small>DEF VS POS</small><b>{analysis.tier==="unranked"?"PENDING":analysis.rank+"/30"}</b><span>{analysis.tier==="unranked"?(analysis.rankCount??0)+"/30 teams":analysis.tier.toUpperCase()}</span></div><div><small>EDGE</small><b>{analysis.edge===null?"—":(analysis.edge>0?"+":"")+analysis.edge.toFixed(1)+"%"}</b><span>vs break-even</span></div><div><small>PROB</small><b>{pct(analysis.l10?.pct??null)}</b><span>Historical L10 hit rate</span></div></div>
      <div className="sp-prop-chart"><div className="sp-prop-chart-head"><div><b>GAME LOG</b><span>Results vs {analysis.line??"your line"}</span></div><div className="sp-prop-range">{["L10","L5","L3"].map(x=><button key={x} className={chartRange===x?"active":""} onClick={()=>setChartRange(x)}>{x}</button>)}</div></div>
-      {chartRows.length?<div className="sp-prop-bars">{chartRows.map((g,i)=>{const v=num(g[analysis.market.field]),max=Math.max(1,analysis.line||0,...chartRows.map(x=>num(x[analysis.market.field])||0)),height=Math.max(5,Math.min(100,(v/max)*100)),win=analysis.line!==null&&(analysis.side==="under"?v<analysis.line:v>analysis.line);return <div className="sp-prop-bar-col" key={g.game_id||g.date||i}><span>{v??"—"}</span><div className={"sp-prop-bar "+(analysis.line===null?"unknown":win?"hit":"miss")} style={{height:height+"%"}}/><small>{g.opponent||"—"}</small></div>;})}</div>:<div className="sp-ask-empty compact">No verified game-log values to chart.</div>}
+      {chartRows.length?<div className="sp-prop-bars">{analysis.line!==null&&<div className="sp-prop-threshold" style={{bottom:Math.min(100,analysis.line/chartMax*100)+"%"}}><span>LINE {analysis.line}</span></div>}{chartRows.map((g,i)=>{const v=num(g[analysis.market.field]),height=Math.max(5,Math.min(100,(v/chartMax)*100)),win=analysis.line!==null&&(analysis.side==="under"?v<analysis.line:v>analysis.line);return <div className="sp-prop-bar-col" key={g.game_id||g.date||i}><span>{v??"—"}</span><div className={"sp-prop-bar "+(analysis.line===null?"unknown":win?"hit":"miss")} style={{height:height+"%"}}/><small>{g.opponent||"—"}</small></div>;})}</div>:<div className="sp-ask-empty compact">No verified game-log values to chart.</div>}
       <div className="sp-prop-line-key"><i/> Line {analysis.line??"—"} <span>Green = hit · Red = miss</span></div>
      </div>
      <div className="sp-prop-details"><div><b>Trend</b><span>L10 {analysis.l10?analysis.l10.hits+"/"+analysis.l10.total+" ("+pct(analysis.l10.pct)+")":"—"} · L5 {analysis.l5?analysis.l5.hits+"/"+analysis.l5.total:"—"} · L3 {analysis.l3?analysis.l3.hits+"/"+analysis.l3.total:"—"}</span></div><div><b>Price</b><span>{analysis.price===null?"FanDuel odds unavailable":"Implied break-even "+analysis.breakEven.toFixed(1)+"% at "+fmtOdds(analysis.price)}</span></div><div><b>Defense</b><span>{analysis.tier==="unranked"?"No full 30-team rank; no soft-spot credit.":"Opponent rank #"+analysis.rank+"/30 is "+analysis.tier+"."}</span></div>{analysis.injury&&<div><b>Availability</b><span>{analysis.injury.status} · {analysis.injury.shortComment||analysis.injury.longComment||""}</span></div>}</div>
