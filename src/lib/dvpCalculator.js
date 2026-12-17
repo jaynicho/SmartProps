@@ -64,6 +64,27 @@ export function computePositionDvP(playerGameRows, targetPosition) {
   return rows.sort((a,b) => a.team.localeCompare(b.team));
 }
 
+
+const DVP_TEAM_ALIASES = {
+  "atl":"atlanta hawks","bos":"boston celtics","bkn":"brooklyn nets","cha":"charlotte hornets",
+  "chi":"chicago bulls","cle":"cleveland cavaliers","dal":"dallas mavericks","den":"denver nuggets",
+  "det":"detroit pistons","gs":"golden state warriors","gsw":"golden state warriors",
+  "hou":"houston rockets","ind":"indiana pacers","lac":"los angeles clippers","la clippers":"los angeles clippers",
+  "lal":"los angeles lakers","la lakers":"los angeles lakers","mem":"memphis grizzlies","mia":"miami heat",
+  "mil":"milwaukee bucks","min":"minnesota timberwolves","no":"new orleans pelicans","nop":"new orleans pelicans",
+  "nyk":"new york knicks","okc":"oklahoma city thunder","orl":"orlando magic","phi":"philadelphia 76ers",
+  "phx":"phoenix suns","por":"portland trail blazers","sas":"san antonio spurs","sa":"san antonio spurs",
+  "sac":"sacramento kings","tor":"toronto raptors","uta":"utah jazz","utah":"utah jazz",
+  "was":"washington wizards","wsh":"washington wizards","golden state":"golden state warriors",
+  "new york":"new york knicks","new orleans":"new orleans pelicans","oklahoma city":"oklahoma city thunder",
+  "phoenix":"phoenix suns","portland":"portland trail blazers","san antonio":"san antonio spurs"
+};
+
+export function normalizeDvpTeam(value) {
+  const key = String(value || "").trim().toLowerCase().replace(/\\s+/g, " ");
+  return DVP_TEAM_ALIASES[key] || key;
+}
+
 export function dvpTier(rank, rankCount = null) {
   const value = numeric(rank);
   const count = numeric(rankCount);
