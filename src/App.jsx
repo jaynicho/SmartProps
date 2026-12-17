@@ -347,14 +347,14 @@ export default function App(){
    const allowed=row?.[stat+"_allowed_l10"];
    const leagueRows=positionDefenseRows.filter(r=>String(r.position||"").toUpperCase()===broad&&valid(r[stat+"_allowed_l10"]));
    const leagueAvg=leagueRows.length?leagueRows.reduce((sum,r)=>sum+Number(r[stat+"_allowed_l10"]),0)/leagueRows.length:null;
-   const gap=Number.isFinite(Number(allowed))&&leagueAvg!==null?Number(allowed)-leagueAvg:null;
+   const gap=valid(allowed)&&leagueAvg!==null?Number(allowed)-leagueAvg:null;
    return {
     stat,label:({points:"Points",rebounds:"Rebounds",assists:"Assists"})[stat],
     allowed,rank:row?.[stat+"_allowed_rank_l10"],count:row?.[stat+"_allowed_rank_count_l10"],
     playerAvg:player?.season_averages?.[stat],leagueAvg,gap,
     sample:row?.[stat+"_games_l10"]??row?.games_sampled??0,leagueTeams:leagueRows.length
    };
-  }).filter(x=>Number.isFinite(Number(x.rank))&&Number.isFinite(Number(x.allowed)));
+  }).filter(x=>valid(x.rank)&&valid(x.allowed));
   const soft=stats.slice().sort((a,b)=>Number(b.rank)-Number(a.rank))[0];
   const tough=stats.slice().sort((a,b)=>Number(a.rank)-Number(b.rank))[0];
   const fmt=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1);
