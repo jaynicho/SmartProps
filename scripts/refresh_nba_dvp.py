@@ -8,6 +8,8 @@ Ambiguous hybrid labels are excluded rather than guessed.
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
+import os
+import re
 from pathlib import Path
 import json
 import time
@@ -53,11 +55,25 @@ HEADERS = {
 }
 
 
+def resolve_proxy_url(url, base_url=None):
+    """Route only the two fixed NBA CDN resources through the SmartProps Worker."""
+    base = (base_url or os.environ.get("NBA_CDN_PROXY_URL") or os.environ.get("SHOTCHART_API_URL") or "").rstrip("/")
+    if not base:
+        return url
+    if "/staticData/scheduleLeagueV2" in url:
+        return base + "/api/nba-schedule"
+    match = re.search(r"/boxscore/boxscore_(\\d{10})\\.json$", url)
+    if match:
+        return base + "/api/nba-boxscore?game_id=" + match.group(1)
+    return url
+
+
 def fetch_json(url, attempts=4):
     last_error = None
     for attempt in range(attempts):
         try:
-            request = urllib.request.Request(url, headers=HEADERS)
+            request_url = resolve_proxy_url(url)
+            request = urllib.request.Request(request_url, headers=HEADERS)
             with urllib.request.urlopen(request, timeout=30) as response:
                 raw = response.read().decode("utf-8")
             parsed = json.loads(raw)
