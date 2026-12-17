@@ -57,7 +57,6 @@ GitHub Pages is static and cannot run this serverless function. On GitHub Pages,
 ## Data limitations
 
 - ESPN endpoints are unofficial public endpoints and may change.
-- Team-defense rows are recent team-level box-score summaries. The separate position-defense feed is based on broad G/F/C groups only and must not be described as five-position DvP.
 - No proprietary competitor code, feeds or models are copied.
 - Odds are not guaranteed for every player, game or market.
 - Hit rates describe historical samples, not predictions or guarantees.
