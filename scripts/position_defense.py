@@ -1,16 +1,37 @@
-"""Position-group opponent production derived from recorded player game logs."""
+"""Evidence-gated opponent production allowed by broad roster position.
+
+ESPN exposes broad G/F/C roster positions in the current free feed. Ranks are
+only published when all 30 NBA teams have adequate samples for that stat/window.
+"""
 from collections import defaultdict
 
 POSITIONS = ("G", "F", "C")
 STATS = ("points", "rebounds", "assists", "steals", "blocks", "turnovers")
+NBA_TEAM_COUNT = 30
+RANK_WINDOWS = {
+    "l10": 8,       # at least 8 of the most recent 10 opponent games
+    "l20": 15,      # at least 15 of the most recent 20 opponent games
+    "season": 20,   # at least 20 completed opponent games in the season
+}
+
+
+def _number(value):
+    if value is None or str(value).strip() == "":
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
 
 
 def build_position_defense(season_players):
-    """Return opponent allowed averages by broad ESPN position group.
+    """Aggregate opponent production by position and publish only full-league ranks.
 
-    A game is counted once per opponent/position. Missing stat values are
-    omitted rather than converted to zero. The returned ranks are relative to
-    teams with sufficient recorded data, not fabricated 30-team rankings.
+    Each opponent game is counted once per broad position group. The allowed
+    figure is the combined production of all logged players in that group,
+    divided by games with a recorded value for that stat. Missing values are
+    omitted, never changed to zero. A rank is suppressed unless all 30 NBA
+    teams have the minimum stat sample for that window.
     """
     by_game = defaultdict(lambda: {"opponent": None, "players": []})
     for player in season_players or []:
@@ -30,15 +51,8 @@ def build_position_defense(season_players):
     for (_, _, position), bucket in by_game.items():
         totals = {}
         for stat in STATS:
-            values = []
-            for game in bucket["players"]:
-                value = game.get(stat)
-                if value is None or str(value).strip() == "":
-                    continue
-                try:
-                    values.append(float(value))
-                except (TypeError, ValueError):
-                    continue
+            values = [_number(game.get(stat)) for game in bucket["players"]]
+            values = [value for value in values if value is not None]
             if values:
                 totals[stat] = round(sum(values), 2)
         if not totals:
@@ -62,29 +76,76 @@ def build_position_defense(season_players):
         }
         for window in (5, 10, 20):
             sample = records[:window]
+            row[f"games_l{window}"] = len(sample)
             for stat in STATS:
                 values = [game[stat] for game in sample if game.get(stat) is not None]
                 row[f"{stat}_allowed_l{window}"] = round(sum(values) / len(values), 2) if values else None
                 row[f"{stat}_games_l{window}"] = len(values)
+        for stat in STATS:
+            values = [game[stat] for game in records if game.get(stat) is not None]
+            row[f"{stat}_allowed_season"] = round(sum(values) / len(values), 2) if values else None
+            row[f"{stat}_games_season"] = len(values)
         row["recent_games"] = records[:10]
         rows.append(row)
 
+    # Never create a misleading rank out of a partial league. The published
+    # rank scale is always the same 30-team scale used by the UI.
     for position in POSITIONS:
         for stat in STATS:
-            ranked = sorted(
-                [row for row in rows if row["position"] == position and row.get(f"{stat}_allowed_l10") is not None],
-                key=lambda row: row[f"{stat}_allowed_l10"],
-            )
-            for rank, row in enumerate(ranked, 1):
-                row[f"{stat}_allowed_rank_l10"] = rank
-                row[f"{stat}_allowed_rank_count_l10"] = len(ranked)
+            for window, minimum in RANK_WINDOWS.items():
+                allowed_key = f"{stat}_allowed_{window}"
+                sample_key = f"{stat}_games_{window}"
+                rank_key = f"{stat}_allowed_rank_{window}"
+                count_key = f"{stat}_allowed_rank_count_{window}"
+                candidates = [
+                    row for row in rows
+                    if row["position"] == position
+                    and row.get(allowed_key) is not None
+                    and int(row.get(sample_key) or 0) >= minimum
+                ]
+                complete = len(candidates) == NBA_TEAM_COUNT
+                for row in rows:
+                    if row["position"] != position:
+                        continue
+                    row[rank_key] = None
+                    row[count_key] = len(candidates)
+                    row[f"{stat}_rank_status_{window}"] = (
+                        "complete" if complete else "incomplete_league_coverage"
+                    )
+                if not complete:
+                    continue
+                ranked = sorted(candidates, key=lambda row: row[allowed_key])
+                for row in ranked:
+                    value = row[allowed_key]
+                    row[rank_key] = 1 + sum(
+                        other[allowed_key] < value for other in ranked
+                    )
+                    row[count_key] = NBA_TEAM_COUNT
+                    row[f"{stat}_rank_status_{window}"] = "complete"
 
     rows.sort(key=lambda row: (row["team"], row["position"]))
+    coverage = {}
+    for position in POSITIONS:
+        coverage[position] = {}
+        for stat in STATS:
+            coverage[position][stat] = {
+                window: sum(
+                    1 for row in rows
+                    if row["position"] == position
+                    and row.get(f"{stat}_games_{window}") is not None
+                    and int(row.get(f"{stat}_games_{window}") or 0) >= minimum
+                )
+                for window, minimum in RANK_WINDOWS.items()
+            }
     return {
         "ok": bool(rows),
-        "source": "ESPN public season player game logs + current roster positions",
+        "source": "ESPN public season player game logs + current roster positions (free; unofficial)",
         "position_granularity": "G/F/C",
+        "rank_scale": "Fixed 30-team league ranks: #1–#10 tough, #11–#20 neutral, #21–#30 soft.",
+        "minimum_rank_samples": RANK_WINDOWS,
+        "rank_policy": "Ranks are withheld unless all 30 NBA teams meet the minimum sample for that position, stat and window.",
         "count": len(rows),
-        "note": "Rank 1 = least opponent production allowed (toughest); highest rank = most production allowed (weakest). Opponent stats are grouped by broad ESPN roster position, not five-position PG/SG/SF/PF/C DvP. Samples reflect available player logs and can be incomplete.",
+        "coverage": coverage,
+        "note": "Opponent stats are combined production allowed to broad G/F/C roster groups, not five-position PG/SG/SF/PF/C DvP. L10/L20/season samples and league coverage are reported separately. Incomplete rankings remain unranked; no partial rank is stretched onto a 30-team scale.",
         "teams": rows,
     }
