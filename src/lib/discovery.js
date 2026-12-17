@@ -23,8 +23,8 @@ function findPlayer(name, roster, seasonPlayers) {
   return seasonPlayer ? { ...rosterPlayer, ...seasonPlayer, id: rosterPlayer.id } : null;
 }
 function matchupDefense(opponent, position, market, defenseRows, positionGamesLast5 = 0) {
-  // Official NBA box scores provide position slots only for starters. Do not
-  // assign those starter-only ranks to bench players based on roster position.
+  // Require stable per-game ESPN listed-position evidence. Never infer a
+  // player's historical position from today's roster record.
   if (num(positionGamesLast5) < 3) return null;
   const exactPosition = String(position || "").toUpperCase();
   const row = (defenseRows || []).find(d =>
