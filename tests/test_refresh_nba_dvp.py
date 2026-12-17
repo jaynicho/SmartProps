@@ -124,7 +124,7 @@ class OfficialDvpTests(unittest.TestCase):
         cache = {}
         for i in range(5):
             game_id = f"0022601{i:04d}"
-            schedule.append({"game_id": game_id, "date": f"2026-11-{i + 1:02d}"})
+            schedule.append({"game_id": game_id, "date": f"2026-12-{i + 13:02d}"})
             cache[game_id] = {
                 "home": {"team": "Atlanta Hawks", "players": [
                     {"player_id": "101", "name": "Starter", "played": True,
@@ -148,7 +148,7 @@ class OfficialDvpTests(unittest.TestCase):
         for i in range(5):
             game_id = f"0022602{i:04d}"
             team = "Atlanta Hawks" if i < 3 else "Boston Celtics"
-            schedule.append({"game_id": game_id, "date": f"2026-12-{i + 1:02d}"})
+            schedule.append({"game_id": game_id, "date": f"2026-12-{i + 13:02d}"})
             cache[game_id] = {
                 "home": {"team": team, "players": [
                     {"player_id": "traded", "name": "Traded Player", "played": True,
