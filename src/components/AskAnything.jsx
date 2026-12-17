@@ -88,8 +88,9 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   const answer=actualLine===null?"I found "+result.player+", but no line was supplied and no matching FanDuel quote was available. Add a line so I can grade the prop.":verdict==="PLAY"?"The evidence supports a PLAY at this line and price: recent hit rate clears break-even by at least five points, the recent average is on the right side of the line, and the opponent has a fully qualified soft DvP rank.":verdict==="LEAN"?"This is a LEAN, not a strong play. Recent production and price show some support, but the full matchup/evidence gate is not cleared.":"PASS for now. The available evidence does not clear every required check. A missing or incomplete 30-team DvP rank receives no soft-spot credit.";
   setMessages(old=>[...old,userMessage,{role:"assistant",text:answer}]);setQuestion("");
  };
- const chartRows=analysis?analysis.logs.slice(0,chartRange==="L3"?3:chartRange==="L5"?5:10).slice().reverse():[];
- const chartMax=Math.max(1,analysis?.line||0,...chartRows.map(g=>num(g[analysis.market.field])||0));
+ const isPlayerAnalysis=analysis?.kind!=="team"&&!!analysis?.market;
+ const chartRows=isPlayerAnalysis?(analysis.logs||[]).slice(0,chartRange==="L3"?3:chartRange==="L5"?5:10).slice().reverse():[];
+ const chartMax=isPlayerAnalysis?Math.max(1,analysis.line||0,...chartRows.map(g=>num(g[analysis.market.field])||0)):1;
  const quickPrompts=roster.slice(0,3).map(p=>"Analyze "+p.name+" points prop");
  return <div className="sp-ask-page">
   <div className="sp-ask-title"><div><span className="eyebrow">SMARTPROPS INTELLIGENCE</span><h2>Ask Anything</h2><p>Ask about team strengths, defensive weaknesses, positional matchups, players and prop lines.</p></div><span className="sp-ask-status"><i/> LIVE NBA DATA</span></div>
