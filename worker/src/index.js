@@ -59,7 +59,7 @@ async function nbaSchedule(env, origin) {
 
 async function nbaBoxscore(url, env, origin) {
   const gameId = String(url.searchParams.get("game_id") || "");
-  if (!/^002\\d{7}$/.test(gameId)) return json({ error: "A valid 10-digit regular-season NBA game ID is required." }, 400, origin);
+  if (!/^002\d{7}$/.test(gameId)) return json({ error: "A valid 10-digit regular-season NBA game ID is required." }, 400, origin);
   const key = `nba:official-boxscore:${gameId}`;
   const cached = await env.SHOTCHART_CACHE.get(key, "json");
   if (cached) return json(cached, 200, origin);
