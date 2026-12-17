@@ -1,4 +1,4 @@
-const POSITIONS = new Set(["PG", "SG", "SF", "PF", "C"]);
+const POSITIONS = new Set(["G", "F", "C"]);
 
 const numeric = value => value === null || value === undefined || value === "" ? null : Number.isFinite(Number(value)) ? Number(value) : null;
 
