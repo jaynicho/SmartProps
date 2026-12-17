@@ -1528,3 +1528,133 @@
 }
 .sp-app.light-mode .pm-profile .pm-data-empty b{color:#17212b!important}
 .sp-app.light-mode .pm-profile .pm-data-empty p{color:#526273!important}
+
+
+/* Comprehensive light-mode readability audit: player profile, AI, charts and every research card */
+.sp-app.light-mode :is(.pm-profile,.pm-home,.pm-panel,.pm-unified-research,.pm-matchup-board,.sp-ask-layout,.sp-ask-chat,.sp-ask-result,.sp-ai-card){
+  color:#263442!important;
+}
+.sp-app.light-mode :is(.pm-unified-kpis>div,.pm-unified-hitrow>div,.pm-unified-dvpgrid>div,.pm-matchup-split,.pm-dvp-cell,.pm-card-stats>div,.pm-line-item,.pm-prop-metrics>div,.sp-prop-metrics>div,.sp-ai-metrics>div,.sp-ai-rate,.sp-prop-details>div){
+  background:#f5f8fa!important;border-color:#d5dfe6!important;color:#263442!important;
+}
+.sp-app.light-mode :is(.pm-unified-kpis small,.pm-unified-hitrow small,.pm-unified-dvpgrid small,.pm-matchup-split small,.pm-dvp-cell small,.pm-card-stats small,.pm-line-price small,.pm-prop-metrics small,.sp-prop-metrics small,.sp-ai-metrics small,.sp-ai-section-title,.sp-ai-section-title span,.sp-ai-rate>div:first-child span,.sp-ai-reasons>span b,.sp-prop-chart-head span,.sp-prop-details b,.sp-prop-range,.sp-prop-opponent){
+  color:#526273!important;
+}
+.sp-app.light-mode :is(.pm-unified-kpis b,.pm-unified-hitrow b,.pm-unified-dvpgrid b,.pm-matchup-split b,.pm-dvp-cell b,.pm-card-stats b,.pm-line-price b,.pm-matchup-value,.sp-prop-metrics b,.sp-ai-metrics b,.sp-ai-rate strong,.sp-ai-rate>div:first-child b,.sp-ai-section-title b,.sp-ai-takeaway>b){
+  color:#17212b!important;
+}
+.sp-app.light-mode :is(.pm-unified-hitrow span,.pm-unified-dvpgrid>div>small:last-child,.pm-matchup-split span,.pm-matchup-bar-col small,.pm-matchup-bar-col>span:last-child,.pm-card-match,.pm-card-open,.pm-player-role,.pm-data-state small,.pm-line-price em){
+  color:#526273!important;
+}
+
+/* Profile chart canvas, controls, range tabs and selected-game detail */
+.sp-app.light-mode :is(.pm-unified-chart,.pm-prop-chart,.pm-matchup-chart){
+  background:#f5f8fa!important;border-color:#d5dfe6!important;color:#263442!important;
+}
+.sp-app.light-mode .pm-unified-chart .pm-unified-loghead :is(b,span),
+.sp-app.light-mode .pm-prop-chart-head :is(b,span){color:#263442!important}
+.sp-app.light-mode .pm-unified-chart-filters label,
+.sp-app.light-mode .pm-unified-controls>label{color:#526273!important}
+.sp-app.light-mode :is(.pm-game-log-ranges button,.pm-unified-chart-filters .select,.pm-unified-controls .select,.pm-unified-custom-line .input){
+  background:#fff!important;color:#17212b!important;border-color:#cbd6df!important;
+}
+.sp-app.light-mode .pm-game-log-ranges button.active{
+  background:#e4f5ea!important;color:#125b34!important;border-color:#8bcda2!important;
+}
+.sp-app.light-mode .pm-chart-game-summary{
+  background:#fff!important;border-color:#cbd6df!important;box-shadow:0 4px 14px #26344212!important;
+}
+.sp-app.light-mode .pm-chart-game-summary :is(b,small,span,div,p){color:#263442!important}
+.sp-app.light-mode .pm-chart-game-summary-head button{background:#edf2f5!important;color:#17212b!important;border-color:#cbd6df!important}
+.sp-app.light-mode .pm-unified-chart-legend :is(span,b){color:#526273!important}
+.sp-app.light-mode .pm-unified-dvp{background:#fff!important;border-color:#d5dfe6!important}
+.sp-app.light-mode .pm-dvp-head :is(b,span){color:#263442!important}
+.sp-app.light-mode .court-data-note{color:#526273!important}
+
+/* Matchup board and daily discovery cards */
+.sp-app.light-mode .pm-matchup-chart{border-bottom-color:#d5dfe6!important}
+.sp-app.light-mode .pm-matchup-bar-track{background:#e5ebef!important}
+.sp-app.light-mode .pm-matchup-rbadge{background:#edf1f4!important;color:#344454!important;border:1px solid #d5dfe6!important}
+.sp-app.light-mode .pm-dvp-cell{background:#f5f8fa!important;border:1px solid #d5dfe6!important;border-radius:7px;padding:9px!important}
+.sp-app.light-mode .pm-market-coverage{
+  background:#fff9e9!important;border-color:#e7d7ad!important;border-left-color:#b18a32!important;
+}
+.sp-app.light-mode .pm-market-coverage :is(b,span){color:#594719!important}
+.sp-app.light-mode .pm-player-card{
+  background:linear-gradient(145deg,#fff,#f5f8fa)!important;border-color:#d5dfe6!important;color:#263442!important;
+  box-shadow:0 2px 9px #2634420a!important;
+}
+.sp-app.light-mode .pm-player-card :is(.pm-player-name,.pm-card-stats b,.pm-line-price b){color:#17212b!important}
+.sp-app.light-mode .pm-player-card :is(.pm-player-role,.pm-card-match,.pm-card-open){color:#526273!important}
+.sp-app.light-mode .pm-player-card .pm-team-pill{background:#e7f4eb!important;border-color:#b8d9c2!important;color:#155b35!important}
+.sp-app.light-mode .pm-player-card .pm-line-price{border-color:#d5dfe6!important}
+.sp-app.light-mode .pm-research-explanation{
+  background:#edf7f0!important;border-color:#c9e5d1!important;color:#294b36!important;
+}
+.sp-app.light-mode .pm-research-explanation :is(b,p){color:#294b36!important}
+.sp-app.light-mode .pm-no-lines,.sp-app.light-mode .pm-data-empty,.sp-app.light-mode .pm-data-state{
+  background:#f5f8fa!important;border-color:#d5dfe6!important;color:#526273!important;
+}
+.sp-app.light-mode .pm-data-empty :is(b,strong){color:#17212b!important}
+.sp-app.light-mode .pm-data-empty :is(p,span,small){color:#526273!important}
+.sp-app.light-mode .pm-data-state{border:1px solid #d5dfe6!important}
+
+/* Ask Anything chat: message bubbles, prompts, results, tables and inputs */
+.sp-app.light-mode :is(.sp-ask-chat,.sp-ask-result){
+  background:#fff!important;border-color:#d5dfe6!important;box-shadow:0 5px 18px #2634420d!important;
+}
+.sp-app.light-mode .sp-ask-chat-head,
+.sp-app.light-mode .sp-ask-input{background:#f5f8fa!important;border-color:#d5dfe6!important}
+.sp-app.light-mode .sp-ask-chat-head :is(b,small){color:#263442!important}
+.sp-app.light-mode .sp-ask-messages{background:#fff!important}
+.sp-app.light-mode .sp-ask-welcome :is(h3,p){color:#263442!important}
+.sp-app.light-mode .sp-ask-welcome-icon{background:#eaf3f8!important;border-color:#cbdce5!important;color:#245d7b!important}
+.sp-app.light-mode .sp-ask-chips button{
+  background:#f5f8fa!important;border-color:#d5dfe6!important;color:#263442!important;
+}
+.sp-app.light-mode .sp-ask-chips button:hover{background:#eaf3f8!important;border-color:#9dbacb!important}
+.sp-app.light-mode .sp-ask-input input{
+  background:#fff!important;color:#17212b!important;border-color:#cbd6df!important;
+  -webkit-text-fill-color:#17212b!important;
+}
+.sp-app.light-mode .sp-ask-input input::placeholder{color:#718096!important;-webkit-text-fill-color:#718096!important}
+.sp-app.light-mode .sp-ask-input button{background:#dcecf5!important;border-color:#a9c8d9!important;color:#174b68!important}
+.sp-app.light-mode .sp-ask-result :is(h2,h3,h4,b,strong,p,span,small,td,th,li){color:#263442!important}
+.sp-app.light-mode .sp-ask-result :is(.sp-ask-status,.sp-ask-empty,.sp-ask-open-profile){background:#f5f8fa!important;border-color:#d5dfe6!important;color:#526273!important}
+.sp-app.light-mode .sp-prop-card-head,.sp-app.light-mode .sp-prop-chart{
+  background:#f5f8fa!important;border-color:#d5dfe6!important;
+}
+.sp-app.light-mode .sp-prop-chart-head :is(b,span){color:#263442!important}
+.sp-app.light-mode .sp-prop-bars{border-bottom-color:#cbd6df!important;background:repeating-linear-gradient(to top,transparent 0,transparent 46px,#dce4ea 47px,#dce4ea 48px)!important}
+.sp-app.light-mode .sp-prop-details>div{border-bottom-color:#d5dfe6!important}
+.sp-app.light-mode .sp-prop-details :is(b,span){color:#344454!important}
+.sp-app.light-mode .table-wrap{background:#fff!important;border-color:#d5dfe6!important}
+.sp-app.light-mode .table-wrap :is(th,td){color:#263442!important;border-color:#d5dfe6!important}
+
+/* AI analysis cards, verdicts, reasons and probability bars */
+.sp-app.light-mode .sp-ai-card{
+  background:linear-gradient(145deg,#fff,#f5f8fa)!important;border-color:#d5dfe6!important;color:#263442!important;
+  box-shadow:0 4px 14px #2634420d!important;
+}
+.sp-app.light-mode .sp-ai-head :is(h3,.sp-ai-kicker){color:#17212b!important}
+.sp-app.light-mode .sp-ai-summary{
+  background:#f5f8fa!important;border-color:#d5dfe6!important;
+}
+.sp-app.light-mode .sp-ai-summary :is(b,span,p){color:#263442!important}
+.sp-app.light-mode .sp-ai-reasons>span{color:#344454!important}
+.sp-app.light-mode .sp-ai-reasons>span b{color:#526273!important}
+.sp-app.light-mode .sp-ai-track{background:#e5ebef!important}
+.sp-app.light-mode .sp-ai-metrics>div{background:#f5f8fa!important;border-color:#d5dfe6!important}
+.sp-app.light-mode .sp-ai-empty,.sp-app.light-mode .sp-ai-takeaway{background:#f5f8fa!important;border-color:#d5dfe6!important;color:#263442!important}
+.sp-app.light-mode .sp-ai-tag{background:#f5f8fa!important;color:#344454!important;border-color:#cbd6df!important}
+.sp-app.light-mode .sp-ai-verdict.play{background:#dff5e7!important;color:#124b2d!important;border-color:#8bcda2!important}
+.sp-app.light-mode .sp-ai-verdict.pass{background:#fff3d8!important;color:#6d4b00!important;border-color:#e5cf83!important}
+
+/* General controls and secondary labels across the remaining screens */
+.sp-app.light-mode :is(.field label,.pm-filters label,.pm-zones-controls label){color:#526273!important}
+.sp-app.light-mode :is(.input,.select,select,textarea){background:#fff!important;color:#17212b!important;border-color:#cbd6df!important}
+.sp-app.light-mode :is(.empty,.note-box){background:#f5f8fa!important;border-color:#d5dfe6!important;color:#526273!important}
+.sp-app.light-mode .btn.ghost{background:#f5f8fa!important;color:#344454!important;border-color:#cbd6df!important}
+.sp-app.light-mode .pm-board-head :is(h3,p){color:#263442!important}
+.sp-app.light-mode .pm-market-tabs button{background:#f5f8fa!important;color:#526273!important;border-color:#d5dfe6!important}
+.sp-app.light-mode .pm-market-tabs button.active{background:#e1f4e8!important;color:#125b34!important;border-color:#9acfab!important}
