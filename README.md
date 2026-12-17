@@ -23,7 +23,7 @@ The `prebuild` script copies `data/nba.json` into `public/data/nba.json`. Keep t
 ## Data architecture
 
 - **ESPN snapshot:** schedule, teams, current rosters, injuries, team-level recent defense and season player game logs. Refreshed by `.github/workflows/refresh-nba-data.yml`.
-- **Position defense (DvP):** built from the NBA's official season schedule and per-game CDN box scores, relayed through the existing Cloudflare Worker because GitHub-hosted runners receive HTTP 403 from the NBA CDN directly. SmartProps uses the official NBA box score's PG/SG/SF/PF/C starting-lineup slot. The feed assigns these slots to the five starters only; non-starters have no position slot and are excluded rather than assigned a current roster position. A player is matched to a DvP slot only when that same official slot appears in at least three of their last five games played with their current team, and the latest appearance is no more than 14 days old. This is starter-slot DvP, not every player matchup or full-rotation position DvP. Rank bands are fixed: #1–#10 tough, #11–#20 neutral, #21–#30 soft. A rank is published only when all 30 teams have complete scheduled-game coverage for the requested window and meet the stat sample minimum (L10 8, L20 15, season 20). Missing games suppress ranks; ESPN is not used as a silent DvP fallback.
+- **Position defense (DvP):** built from ESPN per-game NBA box-score summaries, using each player's listed PG/SG/SF/PF/C position in that specific game. It includes every player who logged minutes, starters and bench, and does not backfill today's roster position into older games. A player is matched to a position only when the same listed position appears in at least three of their last five games with their current team, with the latest appearance no more than 14 days old. Games with missing or ambiguous played-player positions are excluded. These are listed-position splits, not live defender assignments. Rank bands are fixed: #1–#10 tough, #11–#20 neutral, #21–#30 soft. A rank is published only when all 30 teams have complete game coverage for the requested window and meet the stat sample minimum (L10 8, L20 15, season 20). Missing games suppress averages and ranks.
 - **FanDuel alternate odds:** `scripts/refresh_odds.py` writes `data/odds.json`. The Odds API key is read only by GitHub Actions and is never embedded in browser JavaScript.
 - **BallDontLie:** optional Vercel serverless proxy at `api/balldontlie.js`. The key stays server-side. ESPN remains the fallback. Stats endpoint access depends on the provider plan.
 - **Hit rates:** calculated from stored player game logs against the exact line entered. Pushes are excluded from the denominator; missing games are not estimated.
@@ -57,7 +57,6 @@ GitHub Pages is static and cannot run this serverless function. On GitHub Pages,
 ## Data limitations
 
 - ESPN endpoints are unofficial public endpoints and may change.
-- Team-defense rows are recent team-level box-score summaries. The separate position-defense feed is based on broad G/F/C groups only and must not be described as five-position DvP.
 - No proprietary competitor code, feeds or models are copied.
 - Odds are not guaranteed for every player, game or market.
 - Hit rates describe historical samples, not predictions or guarantees.

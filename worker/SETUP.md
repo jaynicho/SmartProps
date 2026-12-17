@@ -29,8 +29,6 @@ Cloudflare build settings:
 
 ## Endpoints
 
-- `GET /api/nba-schedule` — cached, read-only relay of the official NBA current-season schedule.
-- `GET /api/nba-boxscore?game_id=0022600001` — cached, read-only relay of one completed official NBA game box score. Only regular-season game IDs are accepted.
 - `GET /api/player-chart?name=Player%20Name&season=2027`
 - `GET /api/team-defense-chart?team=SAS&season=2027`
 
@@ -40,6 +38,6 @@ The first uncached player request costs 11 DunkAPI credits (lookup + chart); the
 
 - Keep `DUNKAPI_API_KEY` as a Cloudflare Worker secret only.
 - NBA schedule/box-score proxy routes use fixed upstream URLs only; they do not accept arbitrary URLs or expose the DunkAPI key.
-- Browser requests with an Origin header are accepted only from `https://jaynicho.github.io`. The NBA relay routes are fixed, read-only endpoints for the official schedule and validated regular-season game IDs; they are not arbitrary URL proxies.
+- Browser requests with an Origin header are accepted only from `https://jaynicho.github.io`.
 - Never place a GitHub token or DunkAPI key in the React app or a Vite `VITE_*` variable.
 - Cloudflare free-plan quotas apply. No paid upgrade or credit top-up is configured.

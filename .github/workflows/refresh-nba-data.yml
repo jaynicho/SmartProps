@@ -32,9 +32,7 @@ jobs:
           python-version: "3.12"
       - name: Refresh public NBA feeds
         run: python scripts/refresh_nba.py
-      - name: Refresh official NBA DvP
-        env:
-          NBA_CDN_PROXY_URL: ${{ vars.SHOTCHART_API_URL }}
+      - name: Refresh ESPN per-game DvP
         run: python scripts/refresh_nba_dvp.py
       - name: Commit updated snapshot
         run: |

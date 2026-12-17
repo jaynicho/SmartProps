@@ -7,7 +7,6 @@ const CORE = {
   player_assists: "assists", player_assists_alternate: "assists",
 };
 const normalize = value => String(value || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
-const normalizePlayerName = value => normalize(value);
 const num = value => value === null || value === undefined || value === "" ? null : Number.isFinite(Number(value)) ? Number(value) : null;
 
 function eventTeams(event) {
@@ -23,10 +22,10 @@ function findPlayer(name, roster, seasonPlayers) {
   );
   return seasonPlayer ? { ...rosterPlayer, ...seasonPlayer, id: rosterPlayer.id } : null;
 }
-function matchupDefense(opponent, position, market, defenseRows, startsLast5 = 0) {
-  // Official NBA box scores provide position slots only for starters. Do not
-  // assign those starter-only ranks to bench players based on roster position.
-  if (num(startsLast5) < 3) return null;
+function matchupDefense(opponent, position, market, defenseRows, positionGamesLast5 = 0) {
+  // Require stable per-game ESPN listed-position evidence. Never infer a
+  // player's historical position from today's roster record.
+  if (num(positionGamesLast5) < 3) return null;
   const exactPosition = String(position || "").toUpperCase();
   const row = (defenseRows || []).find(d =>
     normalizeDvpTeam(d.team) === normalizeDvpTeam(opponent) && String(d.position || "").toUpperCase() === exactPosition
@@ -146,11 +145,8 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const team = player.team;
       const opponent = normalize(team) === normalize(home) ? away : normalize(team) === normalize(away) ? home : "";
       if (!opponent) continue;
-      const officialSlot = Object.values(playerPositions || {}).find(slot =>
-        normalizePlayerName(slot.name) === normalizePlayerName(player.player || player.name) &&
-        normalizeDvpTeam(slot.team) === normalizeDvpTeam(player.team)
-      ) || null;
-      const defense = matchupDefense(opponent, officialSlot?.position, market, positionDefense, officialSlot?.starts_last5);
+      const playerPositionEvidence = playerPositions[String(player.player_id)] || playerPositions[String(player.id)] || null;
+      const defense = matchupDefense(opponent, playerPositionEvidence?.position, market, positionDefense, playerPositionEvidence?.position_games_last5);
       const games = player.games || [];
       const windows = Object.fromEntries([5,10,15,20].map(n => [n, hitRate(games, market, line, n)]));
       const seasonAverage = num(player.season_averages?.[market]);
