@@ -84,7 +84,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
     : !ranked.length ? found.name+" is facing "+opponent+" at "+position+", but the current feed has no complete 30-team L10 DvP ranks for that position. I can confirm the matchup, but won’t invent a defensive weakness."
     : lead ? found.name+" ("+found.team+") can look to attack "+opponent+"’s "+position+" defense, which is softest against "+lead.stat+" (rank #"+lead.rank+"/30; "+lead.allowed+" allowed per game across "+(lead.games??"—")+" games). Other soft spots: "+soft.slice(1,3).map(x=>x.stat+" #"+x.rank).join(", ")+". Toughest areas: "+(tough.length?tough.slice(0,2).map(x=>x.stat+" #"+x.rank).join(", "):"none fully ranked")+". His verified game-log profile is missing, so this is a matchup scouting read—not a prop projection."
     : found.name+" is facing "+opponent+" at "+position+". The available complete L10 ranks show no soft defensive spot (#21–#30) against that position. Toughest areas: "+(tough.length?tough.slice(0,3).map(x=>x.stat+" #"+x.rank).join(", "):"not established")+". His game-log profile is missing, so I can assess the matchup but not calculate a reliable prop probability.";
-   setAnalysis({kind:"matchup",player:found.name,team:found.team,opponent,position,soft,tough,ranked});
+   setAnalysis(null);
    setMessages(old=>[...old,userMessage,{role:"assistant",text,metrics:[{label:"DEF VS "+(position||"POS"),value:lead?"#"+lead.rank:"—"},{label:"EDGE",value:"N/A"},{label:"PROB",value:"N/A"}]}]);
    setQuestion("");return;
   }
