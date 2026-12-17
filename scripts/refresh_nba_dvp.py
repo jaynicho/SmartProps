@@ -73,7 +73,10 @@ def fetch_json(url, attempts=6):
     for attempt in range(attempts):
         try:
             request_url = resolve_proxy_url(url)
-            request = urllib.request.Request(request_url, headers=HEADERS)
+            request_headers = HEADERS if request_url == url else {
+                key: value for key, value in HEADERS.items() if key.lower() != "origin"
+            }
+            request = urllib.request.Request(request_url, headers=request_headers)
             with urllib.request.urlopen(request, timeout=30) as response:
                 raw = response.read().decode("utf-8")
             parsed = json.loads(raw)
