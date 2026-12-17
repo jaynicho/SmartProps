@@ -1,5 +1,5 @@
 import React from "react";
-import { dvpTier } from "../lib/dvpCalculator.js";
+import { dvpTier, normalizeDvpTeam } from "../lib/dvpCalculator.js";
 
 const n = v => v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? null : Number(v);
 const pct = v => v === null ? "—" : v + "%";
@@ -43,7 +43,7 @@ export default function AIAnalysis({ player, opponent, market, marketRows = [], 
   const usableQuotes = (quotes || []).filter(q => n(q.line) !== null && n(q.odds) !== null && n(q.odds) !== 0 && ["over","under"].includes(normalize(q.side)));
   const dvpPosition = broad(player?.position);
   const dvpStat = ({points:"points",rebounds:"rebounds",assists:"assists",threes:"points",pts_ast:"points",pts_reb:"points",reb_ast:"rebounds",pts_reb_ast:"points",steals:"steals",blocks:"blocks",turnovers:"turnovers"})[market] || market;
-  const dvp = positionDefenseRows.find(r => normalize(r.team) === normalize(opponent) && String(r.position || "").toUpperCase() === dvpPosition);
+  const dvp = positionDefenseRows.find(r => normalizeDvpTeam(r.team) === normalizeDvpTeam(opponent) && String(r.position || "").toUpperCase() === dvpPosition);
   const rawRank = n(dvp?.[dvpStat + "_allowed_rank_l10"]);
   const rankCount = n(dvp?.[dvpStat + "_allowed_rank_count_l10"]);
   const rank = dvpTier(rawRank, rankCount) === "unranked" ? null : rawRank;
