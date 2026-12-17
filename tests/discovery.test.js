@@ -85,7 +85,7 @@ test("a soft DvP spot alone cannot qualify an OVER when recent production is bel
   const games = Array.from({length:20},(_,i)=>({date:`2026-12-${String(20-i).padStart(2,"0")}`,points:i<10?19:20}));
   const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:20},points_l5:19,points_l10:19.5,points_l15:19.7,points_l20:19.5}];
   const lines = {events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points_alternate",line:22.5,odds:105,side:"Over"}]}]};
-  const softDefense = makePositionDefense("G","Team B",28);
+  const softDefense = makePositionDefense("PG","Team B",28);
   const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:softDefense,playerPositions})[0];
   assert.equal(row.assessment.exploitConfirmed,true);
   assert.equal(row.assessment.qualified,false);
@@ -96,7 +96,7 @@ test("a soft DvP spot and strong player production still fail when FanDuel price
   const games = Array.from({length:20},(_,i)=>({date:`2026-12-${String(20-i).padStart(2,"0")}`,points:i<15?28:18}));
   const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:24},points_l5:28,points_l10:28,points_l15:26,points_l20:25}];
   const lines = {events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points_alternate",line:22.5,odds:-250,side:"Over"}]}]};
-  const softDefense = makePositionDefense("G","Team B",28);
+  const softDefense = makePositionDefense("PG","Team B",28);
   const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:softDefense,playerPositions})[0];
   assert.equal(row.assessment.exploitConfirmed,true);
   assert.equal(row.assessment.qualified,false);
