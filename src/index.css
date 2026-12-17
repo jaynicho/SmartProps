@@ -958,3 +958,8 @@
 .pm-unified-game-meta small{display:block!important;white-space:nowrap!important;text-align:center!important;line-height:1.1!important;font-size:7px!important}
 .pm-unified-game-meta .pm-chart-date{margin-top:2px!important}
 @media(max-width:650px){.pm-unified-game-meta{width:440px!important;min-width:440px!important;margin-left:28px!important;grid-template-columns:repeat(10,44px)!important}.pm-unified-game-meta>div{width:44px!important;min-width:44px!important}.pm-unified-game-meta img,.pm-unified-game-meta .pm-unified-logo-fallback{width:17px!important;height:17px!important}.pm-unified-game-meta small{font-size:6.5px!important}}
+
+
+.pm-roster-injury{display:block!important;margin-top:5px!important;color:#ffb4a9!important;font-size:10px!important;line-height:1.35!important;text-align:left!important}
+.pm-roster-player:has(.pm-roster-injury){border-color:#68413f!important}
+.pm-roster-player:has(.pm-roster-injury) .pm-roster-role strong{color:#ff9d91!important}
