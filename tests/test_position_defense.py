@@ -34,7 +34,7 @@ class PositionDefenseTests(unittest.TestCase):
         self.assertEqual(center["points_allowed_l10"], 8)
         self.assertEqual(guard["games_sampled"], 1)
         self.assertIsNone(guard["points_allowed_rank_l10"])
-        self.assertEqual(guard["points_allowed_rank_count_l10"], 1)
+        self.assertEqual(guard["points_allowed_rank_count_l10"], 0)
 
     def test_full_30_team_sample_uses_fixed_rank_bands(self):
         feed = build_position_defense(make_feed(30, 20))
