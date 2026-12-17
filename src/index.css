@@ -1174,3 +1174,8 @@
  .pm-player-banner .pm-banner-team img{width:38px;height:38px}
  .pm-player-banner .pm-banner-team b{font-size:7px}
 }
+
+
+/* Lift player portrait to align its visual center with the player details */
+.pm-player-banner .pm-player-photo{align-self:center!important;transform:translateY(-7px)!important}
+@media(max-width:650px){.pm-player-banner .pm-player-photo{transform:translateY(-6px)!important}}
