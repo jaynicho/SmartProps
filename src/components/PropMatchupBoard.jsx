@@ -17,7 +17,7 @@ export default function PropMatchupBoard({ playerName, position, opponent, marke
   const statKey = ({ points:"points", rebounds:"rebounds", assists:"assists", steals:"steals", blocks:"blocks", turnovers:"turnovers" })[marketKey];
   const splits = statKey ? buildSplitSummary(games, statKey, line, opponent) : null;
   const rawPosition = String(position || "").toUpperCase();
-  const positionKey = ({PG:"G",SG:"G",SF:"F",PF:"F",C:"C"})[rawPosition] || rawPosition;
+  const positionKey = rawPosition;
   const dvp = positionDefenseRows.find(row => normalizeDvpTeam(row.team) === normalizeDvpTeam(opponent) && String(row.position || "").toUpperCase() === positionKey) || null;
   const chartGames = games.slice(0, 10).slice().reverse();
   const values = chartGames.map(game => valueForGame(game)).filter(value => Number.isFinite(value));
