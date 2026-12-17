@@ -924,3 +924,28 @@
  .pm-unified-game-meta small{font-size:7px!important}
  .pm-unified-game-meta .pm-chart-dvp{font-size:6.5px!important}
 }
+
+
+/* Performance chart: points left axis, minutes right axis, selectable game detail */
+.pm-unified-chart-svg{width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible}
+.pm-unified-chart-legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:13px;margin-top:8px}
+.pm-unified-chart-legend span{display:inline-flex;align-items:center;gap:6px;color:#aab7c9;font:500 9px "DM Mono",monospace}
+.pm-unified-chart-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.pm-unified-chart-legend .pm-chart-legend-line{width:16px;height:0;border-top:3px solid #c9a0f5;border-radius:0;background:transparent!important}
+.pm-unified-chart-legend .pm-chart-legend-minute{position:relative;width:22px;height:3px;border-radius:0;background:#4388ff!important}
+.pm-unified-chart-legend .pm-chart-legend-minute:before,.pm-unified-chart-legend .pm-chart-legend-minute:after{content:"";position:absolute;top:-3px;width:8px;height:8px;border:2px solid #4388ff;background:#091724;border-radius:50%}
+.pm-unified-chart-legend .pm-chart-legend-minute:before{left:-1px}.pm-unified-chart-legend .pm-chart-legend-minute:after{right:-1px}
+.pm-chart-game-summary{margin:9px 0 5px;padding:12px;border:1px solid #263b58;border-radius:9px;background:linear-gradient(120deg,#101c2a,#0b1420);box-shadow:0 8px 22px #0003}
+.pm-chart-game-summary-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pm-chart-game-summary-head>div{display:grid;gap:4px;min-width:0}
+.pm-chart-game-summary-head small{font:800 8px "DM Mono",monospace;letter-spacing:.08em;color:#6fa8ff}
+.pm-chart-game-summary-head b{font-size:12px;color:#eef5ff}
+.pm-chart-game-summary-head button{width:27px;height:27px;border:1px solid #31445d;border-radius:6px;background:#17263a;color:#dce9fa;font-size:19px;line-height:1;cursor:pointer}
+.pm-chart-game-summary-result{display:flex;justify-content:space-between;align-items:center;margin:9px 0;padding:7px 9px;border-radius:5px;background:#142235;color:#82b7ff;font:800 9px "DM Mono",monospace}
+.pm-chart-game-summary-result b{color:#f1f6fd;font-size:13px}
+.pm-chart-game-summary-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pm-chart-game-summary-stats>div{display:grid;gap:4px;padding:8px 7px;border:1px solid #25364b;border-radius:5px;background:#0b1521}
+.pm-chart-game-summary-stats small{color:#7f94ae;font:700 7px "DM Mono",monospace}
+.pm-chart-game-summary-stats b{color:#f0f5fb;font:800 14px "DM Mono",monospace}
+.pm-chart-game-summary-foot{margin-top:8px;color:#93a9c4;font-size:8px}
+@media(max-width:600px){.pm-unified-chart-legend{gap:9px}.pm-unified-chart-legend span{font-size:8px}.pm-chart-game-summary{padding:9px}.pm-chart-game-summary-stats{gap:5px}.pm-chart-game-summary-stats>div{padding:7px 5px}.pm-chart-game-summary-stats b{font-size:12px}}
