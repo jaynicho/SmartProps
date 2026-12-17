@@ -1,534 +1,518 @@
 #!/usr/bin/env python3
-"""Build SmartProps DvP from official NBA schedule and per-game box scores.
+"""Build conservative NBA DvP from ESPN per-game box-score positions.
 
-Positions are the position labels carried by each game's official box score.
-They are not inferred from today's roster and are not live on-court assignments.
-Ambiguous hybrid labels are excluded rather than guessed.
+No current-roster position backfill is used. Only players who logged minutes
+and have an exact PG/SG/SF/PF/C position in that game's box score are counted.
+If a played player has an unknown/hybrid position, that game is withheld from
+position DvP so the position totals are not silently understated.
 """
+from __future__ import annotations
+
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, datetime, timezone, timedelta
-import os
-import re
-from pathlib import Path
+from datetime import date, datetime, timedelta, timezone
 import json
+from pathlib import Path
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 
-BASE = "https://cdn.nba.com/static/json"
-SCHEDULE_URLS = [
-    BASE + "/staticData/scheduleLeagueV2.json",
-    BASE + "/staticData/scheduleLeagueV2_2.json",
-    BASE + "/staticData/scheduleLeagueV2_1.json",
-]
-BOX_URL = BASE + "/liveData/boxscore/boxscore_{game_id}.json"
+BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+DATA_PATH = Path("data/nba.json")
 CACHE_PATH = Path("data/nba_dvp_games.json")
-NBA_PATH = Path("data/nba.json")
-NBA_TEAMS = {
-    "ATL": "Atlanta Hawks", "BOS": "Boston Celtics", "BKN": "Brooklyn Nets",
-    "CHA": "Charlotte Hornets", "CHI": "Chicago Bulls", "CLE": "Cleveland Cavaliers",
-    "DAL": "Dallas Mavericks", "DEN": "Denver Nuggets", "DET": "Detroit Pistons",
-    "GSW": "Golden State Warriors", "HOU": "Houston Rockets", "IND": "Indiana Pacers",
-    "LAC": "Los Angeles Clippers", "LAL": "Los Angeles Lakers", "MEM": "Memphis Grizzlies",
-    "MIA": "Miami Heat", "MIL": "Milwaukee Bucks", "MIN": "Minnesota Timberwolves",
-    "NOP": "New Orleans Pelicans", "NYK": "New York Knicks", "OKC": "Oklahoma City Thunder",
-    "ORL": "Orlando Magic", "PHI": "Philadelphia 76ers", "PHX": "Phoenix Suns",
-    "POR": "Portland Trail Blazers", "SAC": "Sacramento Kings", "SAS": "San Antonio Spurs",
-    "TOR": "Toronto Raptors", "UTA": "Utah Jazz", "WAS": "Washington Wizards",
-}
 POSITIONS = ("PG", "SG", "SF", "PF", "C")
-POSITION_MAP = {
-    "PG": "PG", "POINTGUARD": "PG",
-    "SG": "SG", "SHOOTINGGUARD": "SG",
-    "SF": "SF", "SMALLFORWARD": "SF",
-    "PF": "PF", "POWERFORWARD": "PF",
+STATS = ("points", "rebounds", "assists", "steals", "blocks", "turnovers")
+WINDOWS = {"l5": 5, "l10": 10, "l20": 20, "season": None}
+MIN_RANK_SAMPLES = {"l10": 8, "l20": 15, "season": 20}
+POSITION_ALIASES = {
+    "PG": "PG", "POINT GUARD": "PG", "POINTGUARD": "PG",
+    "SG": "SG", "SHOOTING GUARD": "SG", "SHOOTINGGUARD": "SG",
+    "SF": "SF", "SMALL FORWARD": "SF", "SMALLFORWARD": "SF",
+    "PF": "PF", "POWER FORWARD": "PF", "POWERFORWARD": "PF",
     "C": "C", "CENTER": "C",
 }
-STATS = ("points", "rebounds", "assists", "steals", "blocks", "turnovers")
-RANK_WINDOWS = {"l10": (10, 8), "l20": (20, 15), "season": (None, 20)}
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36",
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Origin": "https://www.nba.com",
-    "Referer": "https://www.nba.com/",
+STAT_ALIASES = {
+    "PTS": "points", "POINTS": "points",
+    "REB": "rebounds", "REBOUNDS": "rebounds", "TRB": "rebounds",
+    "AST": "assists", "ASSISTS": "assists",
+    "STL": "steals", "STEALS": "steals",
+    "BLK": "blocks", "BLOCKS": "blocks",
+    "TO": "turnovers", "TOV": "turnovers", "TURNOVERS": "turnovers",
+    "MIN": "minutes", "MINS": "minutes", "MINUTES": "minutes",
 }
 
 
-def resolve_proxy_url(url, base_url=None):
-    """Route only the two fixed NBA CDN resources through the SmartProps Worker."""
-    base = (base_url or os.environ.get("NBA_CDN_PROXY_URL") or os.environ.get("SHOTCHART_API_URL") or "https://smartprop-shotcharts.jaynicho1994.workers.dev").rstrip("/")
-    if not base:
-        return url
-    if "/staticData/scheduleLeagueV2" in url:
-        return base + "/api/nba-schedule"
-    match = re.search(r"/boxscore/boxscore_(\d{10})\.json$", url)
-    if match:
-        return base + "/api/nba-boxscore?game_id=" + match.group(1)
-    return url
+def utc_now():
+    return datetime.now(timezone.utc)
 
 
-def fetch_json(url, attempts=6):
-    last_error = None
+def season_for_now(today=None):
+    today = today or utc_now().date()
+    return today.year + 1 if today.month >= 7 else today.year
+
+
+def read_json(path, default):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def write_json(path, payload):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+
+
+def fetch_json(url, attempts=3):
+    errors = []
     for attempt in range(attempts):
         try:
-            request_url = resolve_proxy_url(url)
-            request_headers = dict(HEADERS)
-            if request_url != url:
-                request_headers.pop("Origin", None)
-                # The Worker only accepts browser-origin requests from the
-                # SmartProps Pages site; identify this fixed server relay as
-                # that same first-party origin.
-                request_headers["Origin"] = "https://jaynicho.github.io"
-            request = urllib.request.Request(request_url, headers=request_headers)
-            with urllib.request.urlopen(request, timeout=30) as response:
-                raw = response.read().decode("utf-8")
-            parsed = json.loads(raw)
-            if not isinstance(parsed, dict):
-                raise ValueError("NBA CDN returned a non-object JSON payload")
-            return parsed
-        except Exception as exc:
-            last_error = exc
+            request = urllib.request.Request(url, headers={"Accept": "application/json"})
+            with urllib.request.urlopen(request, timeout=25) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except Exception as exc:  # network errors are recorded by the caller
+            errors.append(str(exc))
             if attempt + 1 < attempts:
-                time.sleep(2 * (attempt + 1))
-    raise RuntimeError(str(last_error))
+                time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"ESPN request failed: {url} :: {' | '.join(errors[-2:])}")
 
 
-def _team(team):
-    tricode = str((team or {}).get("teamTricode") or (team or {}).get("teamTricodeName") or "").upper()
-    name = NBA_TEAMS.get(tricode)
-    team_id = str((team or {}).get("teamId") or "")
-    if not name or not team_id:
-        return None
-    return {"team_id": team_id, "team": name, "tricode": tricode}
+def normalize_position(raw):
+    if isinstance(raw, dict):
+        raw = raw.get("abbreviation") or raw.get("shortName") or raw.get("displayName") or raw.get("name")
+    value = " ".join(str(raw or "").upper().replace(".", " ").split())
+    return POSITION_ALIASES.get(value)
 
 
-def parse_schedule(payload):
-    league = payload.get("leagueSchedule") or payload.get("LeagueSchedule") or payload
-    games = []
-    for date_group in league.get("gameDates", []) or []:
-        for game in date_group.get("games", []) or []:
-            status = str(game.get("gameStatus") or "")
-            status_text = str(game.get("gameStatusText") or "").lower()
-            if status != "3" and "final" not in status_text:
-                continue
-            game_id = str(game.get("gameId") or "")
-            # DvP is regular-season only; exclude preseason, play-in and playoffs.
-            if not game_id.startswith("002"):
-                continue
-            home = _team(game.get("homeTeam"))
-            away = _team(game.get("awayTeam"))
-            if len(game_id) != 10 or not home or not away:
-                continue
-            date = str(game.get("gameDateEst") or game.get("gameDateTimeUTC") or "")[:10]
-            games.append({
-                "game_id": game_id, "date": date,
-                "home_team_id": home["team_id"], "home_team": home["team"],
-                "home_tricode": home["tricode"],
-                "away_team_id": away["team_id"], "away_team": away["team"],
-                "away_tricode": away["tricode"],
-            })
-    unique = {game["game_id"]: game for game in games}
-    return sorted(unique.values(), key=lambda row: (row["date"], row["game_id"]))
-
-
-def position_bucket(value):
-    """Return only an exact official starter slot; never infer bench positions."""
-    token = str(value or "").strip().upper().replace(" ", "")
-    if not token or any(separator in token for separator in ("-", "/", "&")):
-        return None
-    return POSITION_MAP.get(token)
-
-
-def _number(value):
-    if value is None or str(value).strip() in ("", "--", "-"):
+def parse_number(value):
+    if value is None:
         return None
     try:
-        return float(value)
+        cleaned = str(value).replace(",", "").strip()
+        if cleaned in ("", "-", "--", "—"):
+            return None
+        return float(cleaned)
     except (TypeError, ValueError):
         return None
 
 
-def _played(player):
-    # The official CDN serializes this flag as "1"/"0" in some feeds and
-    # booleans in others. Treat only explicit positive evidence as played.
-    played = player.get("played")
-    if played is False or played == 0 or str(played).strip().lower() in ("0", "false", "no"):
-        return False
-    if played is True or played == 1 or str(played).strip().lower() in ("1", "true", "yes"):
-        return True
-    minutes = _number(player.get("minutes"))
-    return minutes is not None and minutes > 0
+def parse_minutes(value):
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text or text in ("-", "--", "—"):
+        return None
+    try:
+        if ":" in text:
+            minutes, seconds = text.split(":", 1)
+            return float(minutes) + float(seconds) / 60.0
+        return float(text)
+    except (TypeError, ValueError):
+        return None
 
 
-def _normalize_side(team):
-    identity = _team(team)
-    if not identity:
-        raise ValueError("Box score is missing a recognized NBA team identity")
-    grouped = defaultdict(lambda: defaultdict(float))
-    seen = set()
-    player_rows = []
-    for player in team.get("players", []) or []:
-        played = _played(player)
-        position = position_bucket(player.get("position"))
-        starter_value = player.get("starter")
-        starter = starter_value is True or str(starter_value).strip().lower() in ("1", "true", "yes")
-        # In the NBA CDN feed, a non-null PG/SG/SF/PF/C position is itself
-        # the official starting-slot assignment.
-        starter = starter or position is not None
-        player_id = str(player.get("personId") or player.get("playerId") or player.get("player_id") or "")
-        if player_id:
-            player_rows.append({
-                "player_id": player_id,
-                "name": str((" ".join([str(player.get("firstName") or "").strip(), str(player.get("familyName") or "").strip()])).strip() or player.get("name") or player.get("nameI") or ""),
-                "played": played,
-                "starter": bool(starter and position),
-                "position": position if starter else None,
-            })
-        if not played or not starter or not position:
+def stat_key(label):
+    key = " ".join(str(label or "").upper().replace(".", " ").split())
+    return STAT_ALIASES.get(key)
+
+
+def parse_event_date(value):
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00")).date()
+    except ValueError:
+        try:
+            return date.fromisoformat(str(value)[:10])
+        except ValueError:
+            return None
+
+
+def parse_scoreboard(payload, season_start, end_date):
+    games = []
+    for event in payload.get("events", []) or []:
+        event_date = parse_event_date(event.get("date"))
+        if not event_date or event_date < season_start or event_date > end_date:
             continue
-        stats = player.get("statistics") or {}
-        seen.add(position)
-        for stat, source_key in {
-            "points": "points", "rebounds": "reboundsTotal", "assists": "assists",
-            "steals": "steals", "blocks": "blocks", "turnovers": "turnovers",
-        }.items():
-            value = _number(stats.get(source_key))
-            if value is not None:
-                grouped[position][stat] += value
-    positions = {
-        position: {stat: round(values[stat], 2) for stat in STATS if stat in values}
-        for position, values in grouped.items()
-    }
-    if not positions:
-        raise ValueError(f"No played starters with official position slots for {identity['team']}")
-    return {**identity, "positions": positions, "positions_seen": sorted(seen), "players": player_rows}
-
-
-def normalize_boxscore(payload, scheduled_game):
-    game = payload.get("game") or {}
-    game_id = str(game.get("gameId") or "")
-    if game_id != scheduled_game["game_id"]:
-        raise ValueError("NBA CDN box-score game ID does not match schedule")
-    status = str(game.get("gameStatus") or "")
-    status_text = str(game.get("gameStatusText") or "").lower()
-    if status != "3" and "final" not in status_text:
-        raise ValueError("NBA CDN box score is not marked final")
-    home = _normalize_side(game.get("homeTeam") or {})
-    away = _normalize_side(game.get("awayTeam") or {})
-    if home["team_id"] != scheduled_game["home_team_id"] or away["team_id"] != scheduled_game["away_team_id"]:
-        raise ValueError("NBA CDN box-score teams do not match the official schedule")
-    return {
-        "game_id": game_id, "date": scheduled_game["date"],
-        "home": home, "away": away,
-        "source": "NBA official CDN game box score",
-    }
-
-
-def _window_complete(required_ids, record_ids):
-    return bool(required_ids) and set(required_ids).issubset(set(record_ids))
-
-
-def build_player_position_map(game_cache, scheduled_games):
-    """Resolve each player's recent official starting slot from their last five played games."""
-    appearances = defaultdict(list)
-    for schedule in sorted(scheduled_games, key=lambda row: (row["date"], row["game_id"])):
-        record = game_cache.get(schedule["game_id"])
-        if not record:
+        status = ((event.get("status") or {}).get("type") or {})
+        completed = status.get("completed") is True or status.get("name") == "STATUS_FINAL"
+        if not completed:
             continue
-        for side_name in ("home", "away"):
-            side = record.get(side_name) or {}
-            for player in side.get("players", []) or []:
-                player_id = str(player.get("player_id") or "")
-                if not player_id:
+        competitions = event.get("competitions") or []
+        if not competitions:
+            continue
+        competitors = competitions[0].get("competitors") or []
+        if len(competitors) != 2:
+            continue
+        teams = []
+        for competitor in competitors:
+            team = competitor.get("team") or {}
+            team_id = str(competitor.get("id") or team.get("id") or "")
+            team_name = team.get("displayName") or team.get("name") or competitor.get("name") or ""
+            if not team_id or not team_name:
+                teams = []
+                break
+            teams.append({"team_id": team_id, "team": str(team_name)})
+        if len(teams) != 2 or teams[0]["team_id"] == teams[1]["team_id"]:
+            continue
+        game_id = str(event.get("id") or "")
+        if not game_id:
+            continue
+        games.append({
+            "game_id": game_id,
+            "date": event_date.isoformat(),
+            "teams": teams,
+        })
+    return games
+
+
+def month_starts(start_date, end_date):
+    year, month = start_date.year, start_date.month
+    while (year, month) <= (end_date.year, end_date.month):
+        yield date(year, month, 1)
+        month += 1
+        if month == 13:
+            year += 1
+            month = 1
+
+
+def fetch_season_schedule(season_start, end_date):
+    games_by_id = {}
+    errors = []
+    for month_start in month_starts(season_start, end_date):
+        month_key = month_start.strftime("%Y%m")
+        url = f"{BASE}/scoreboard?{urllib.parse.urlencode({'dates': month_key, 'seasontype': 2, 'limit': 1000})}"
+        try:
+            payload = fetch_json(url)
+            month_games = parse_scoreboard(payload, season_start, end_date)
+        except Exception as exc:
+            month_games = []
+            month_error = str(exc)
+        else:
+            month_error = None
+        # ESPN supports month queries; daily fallback prevents a partial month
+        # response from silently becoming a complete schedule.
+        if not month_games:
+            cursor = month_start
+            next_month = date(month_start.year + (month_start.month == 12), 1 if month_start.month == 12 else month_start.month + 1, 1)
+            month_end = min(end_date, next_month - timedelta(days=1))
+            while cursor <= month_end:
+                day_url = f"{BASE}/scoreboard?{urllib.parse.urlencode({'dates': cursor.strftime('%Y%m%d'), 'seasontype': 2, 'limit': 1000})}"
+                try:
+                    day_payload = fetch_json(day_url)
+                    for game in parse_scoreboard(day_payload, season_start, end_date):
+                        games_by_id[game["game_id"]] = game
+                except Exception as exc:
+                    errors.append(f"{cursor.isoformat()}: {exc}")
+                cursor += timedelta(days=1)
+        else:
+            for game in month_games:
+                games_by_id[game["game_id"]] = game
+        if month_error and not month_games:
+            # Daily fallback may have succeeded; only its individual failures
+            # are relevant to schedule completeness.
+            pass
+    games = sorted(games_by_id.values(), key=lambda row: (row["date"], row["game_id"]))
+    return games, errors
+
+
+def normalize_summary(payload, scheduled_game):
+    boxscore = payload.get("boxscore") or {}
+    groups = boxscore.get("players") or []
+    if len(groups) < 2:
+        raise ValueError("ESPN summary has no two-team player box score.")
+    teams = []
+    players = []
+    position_complete = True
+    for group in groups:
+        team = group.get("team") or {}
+        team_id = str(team.get("id") or group.get("teamId") or "")
+        team_name = str(team.get("displayName") or team.get("name") or "")
+        if not team_id or not team_name:
+            raise ValueError("ESPN box-score team identity is incomplete.")
+        teams.append({"team_id": team_id, "team": team_name})
+        statistics_groups = group.get("statistics") or []
+        for stat_group in statistics_groups:
+            labels = stat_group.get("labels") or stat_group.get("names") or stat_group.get("keys") or []
+            for athlete_row in stat_group.get("athletes") or []:
+                athlete = athlete_row.get("athlete") or {}
+                values = athlete_row.get("stats") or []
+                stats = {}
+                for label, raw_value in zip(labels, values):
+                    key = stat_key(label)
+                    if key == "minutes":
+                        stats["minutes"] = parse_minutes(raw_value)
+                    elif key in STATS:
+                        stats[key] = parse_number(raw_value)
+                minutes = stats.get("minutes")
+                if minutes is None:
+                    minutes = parse_minutes(athlete_row.get("minutes"))
+                if minutes is None or minutes <= 0:
                     continue
-                appearances[player_id].append({
-                    "date": schedule["date"],
-                    "team": side.get("team"),
-                    "played": player.get("played") is True,
-                    "starter": player.get("starter") is True,
-                    "position": player.get("position"),
-                    "name": player.get("name") or "",
+                position = normalize_position(athlete.get("position") or athlete_row.get("position"))
+                if position not in POSITIONS:
+                    position_complete = False
+                for stat in STATS:
+                    stats[stat] = float(stats.get(stat) or 0)
+                player_id = str(athlete.get("id") or athlete_row.get("id") or "")
+                players.append({
+                    "player_id": player_id,
+                    "name": str(athlete.get("displayName") or athlete.get("fullName") or athlete.get("shortName") or ""),
+                    "team_id": team_id,
+                    "team": team_name,
+                    "position": position,
+                    "minutes": round(float(minutes), 3),
+                    "starter": athlete_row.get("starter") is True or str(athlete_row.get("starter", "")).lower() in ("1", "true"),
+                    "stats": {stat: round(stats[stat], 2) for stat in STATS},
                 })
+    if not players:
+        position_complete = False
+    return {
+        "game_id": scheduled_game["game_id"],
+        "date": scheduled_game["date"],
+        "teams": teams,
+        "players": players,
+        "position_complete": position_complete,
+        "source": "ESPN per-game summary box score",
+    }
+
+
+def build_player_position_map(game_cache):
+    appearances = defaultdict(list)
+    for game in sorted(game_cache.values(), key=lambda row: (row.get("date", ""), row.get("game_id", ""))):
+        for player in game.get("players", []) or []:
+            if not player.get("player_id") or float(player.get("minutes") or 0) <= 0:
+                continue
+            appearances[str(player["player_id"])].append({
+                "date": game.get("date"),
+                "team_id": str(player.get("team_id") or ""),
+                "team": player.get("team") or "",
+                "name": player.get("name") or "",
+                "position": player.get("position"),
+            })
     resolved = {}
+    today = utc_now().date()
     for player_id, rows in appearances.items():
-        played_games = [row for row in rows if row["played"]]
-        if not played_games:
+        if not rows:
             continue
-        latest_team = played_games[-1]["team"]
-        current_team_games = [row for row in played_games if row["team"] == latest_team]
-        last5 = current_team_games[-5:]
+        latest_team = rows[-1]["team_id"]
+        current_team_rows = [row for row in rows if row["team_id"] == latest_team]
+        last5 = current_team_rows[-5:]
         if len(last5) < 3:
             continue
-        slot_counts = Counter(
-            row["position"] for row in last5
-            if row["starter"] and row["position"] in POSITIONS
-        )
-        if not slot_counts:
+        counts = Counter(row["position"] for row in last5 if row["position"] in POSITIONS)
+        if not counts:
             continue
-        position, starts = slot_counts.most_common(1)[0]
-        if starts < 3:
+        position, position_games = counts.most_common(1)[0]
+        if position_games < 3:
             continue
-        latest = last5[-1]
-        try:
-            days_since_last_game = (datetime.now(timezone.utc).date() - date.fromisoformat(latest["date"])).days
-        except (TypeError, ValueError):
+        last_date = parse_event_date(last5[-1]["date"])
+        if not last_date:
             continue
-        if days_since_last_game < 0 or days_since_last_game > 14:
+        days_since = (today - last_date).days
+        if days_since < 0 or days_since > 14:
             continue
         resolved[player_id] = {
             "position": position,
-            "starts_last5": starts,
+            "position_games_last5": position_games,
             "games_last5": len(last5),
-            "team": latest["team"],
-            "last_game_date": latest["date"],
-            "days_since_last_game": days_since_last_game,
-            "name": latest["name"],
+            "team": last5[-1]["team"],
+            "team_id": latest_team,
+            "last_game_date": last5[-1]["date"],
+            "days_since_last_game": days_since,
+            "name": last5[-1]["name"],
         }
     return resolved
 
 
-def build_position_defense(game_cache, scheduled_games, updated_at=None, fetch_errors=None):
-    """Build opponent production allowed per game, ranked only on complete windows."""
-    scheduled_by_team = defaultdict(list)
+def build_position_defense(game_cache, scheduled_games, schedule_errors=None):
+    schedule_errors = schedule_errors or []
     team_names = {}
+    team_games = defaultdict(list)
     for game in scheduled_games:
-        scheduled_by_team[game["home_team_id"]].append(game["game_id"])
-        scheduled_by_team[game["away_team_id"]].append(game["game_id"])
-        team_names[game["home_team_id"]] = game["home_team"]
-        team_names[game["away_team_id"]] = game["away_team"]
-    for team_id in scheduled_by_team:
-        scheduled_by_team[team_id].sort(key=lambda gid: next(
-            (g["date"] for g in scheduled_games if g["game_id"] == gid), ""
+        for team in game["teams"]:
+            team_names[team["team_id"]] = team["team"]
+            team_games[team["team_id"]].append(game["game_id"])
+    for team_id in team_games:
+        team_games[team_id].sort(key=lambda game_id: next(
+            (row["date"] for row in scheduled_games if row["game_id"] == game_id), ""
         ))
 
-    allowed = defaultdict(list)
-    player_positions = build_player_position_map(game_cache, scheduled_games)
-    cached_game_ids = set(game_cache)
-    for schedule in scheduled_games:
-        record = game_cache.get(schedule["game_id"])
-        if not record:
+    allowed = defaultdict(lambda: defaultdict(dict))
+    valid_game_ids = set()
+    for game in scheduled_games:
+        record = game_cache.get(game["game_id"])
+        if not record or not record.get("position_complete"):
             continue
-        for defense_side, offense_side in (("home", "away"), ("away", "home")):
-            defense = record.get(defense_side) or {}
-            offense = record.get(offense_side) or {}
-            defense_id = str(defense.get("team_id") or "")
-            if defense_id not in scheduled_by_team:
+        game_teams = record.get("teams") or []
+        if len(game_teams) != 2:
+            continue
+        team_ids = [str(team["team_id"]) for team in game_teams]
+        if len(set(team_ids)) != 2:
+            continue
+        game_players = record.get("players") or []
+        if any(player.get("position") not in POSITIONS for player in game_players):
+            continue
+        valid_game_ids.add(game["game_id"])
+        for defense_id in team_ids:
+            offense_id = team_ids[1] if defense_id == team_ids[0] else team_ids[0]
+            offense_players = [player for player in game_players if str(player.get("team_id")) == offense_id]
+            if not offense_players:
                 continue
-            for position, totals in (offense.get("positions") or {}).items():
-                if position not in POSITIONS:
-                    continue
-                allowed[(defense_id, position)].append({
-                    "game_id": schedule["game_id"], "date": schedule["date"],
-                    "opponent": offense.get("team"),
-                    **{stat: totals.get(stat) for stat in STATS},
-                })
+            for position in POSITIONS:
+                group = [player for player in offense_players if player.get("position") == position]
+                totals = {
+                    stat: round(sum(float(player.get("stats", {}).get(stat) or 0) for player in group), 2)
+                    for stat in STATS
+                }
+                allowed[defense_id][position][game["game_id"]] = totals
 
     rows = []
-    for team_id, team_name in team_names.items():
+    team_ids = sorted(team_games.keys(), key=lambda value: team_names.get(value, value))
+    for team_id in team_ids:
+        team_game_ids = team_games[team_id]
+        team_name = team_names[team_id]
         for position in POSITIONS:
-            records = sorted(allowed.get((team_id, position), []), key=lambda r: (r["date"], r["game_id"]), reverse=True)
-            if not records:
-                continue
             row = {
-                "team_id": team_id, "team": team_name, "position": position,
-                "games_sampled": len(records),
+                "team": team_name,
+                "team_id": team_id,
+                "position": position,
+                "games_in_season_schedule": len(team_game_ids),
+                "valid_games": sum(game_id in allowed[team_id][position] for game_id in team_game_ids),
             }
-            record_ids = [record["game_id"] for record in records]
-            # Every displayed window average must represent the actual latest
-            # scheduled games. Missing box scores/position rows suppress values
-            # instead of silently substituting an older game.
-            for window in (5, 10, 20):
-                required = scheduled_by_team[team_id][-window:]
-                complete_window = _window_complete(required, record_ids)
-                row[f"_complete_l{window}"] = complete_window
-                sample = records[:window]
-                row[f"games_l{window}"] = len(sample) if complete_window else 0
+            for window, length in WINDOWS.items():
+                window_ids = team_game_ids[-length:] if length else team_game_ids
+                valid_ids = [game_id for game_id in window_ids if game_id in allowed[team_id][position]]
+                complete = bool(window_ids) and len(valid_ids) == len(window_ids)
                 for stat in STATS:
-                    values = [game[stat] for game in sample if game.get(stat) is not None]
-                    row[f"{stat}_allowed_l{window}"] = (
-                        round(sum(values) / len(values), 2) if values and complete_window else None
-                    )
-                    row[f"{stat}_games_l{window}"] = len(values) if complete_window else 0
-            season_complete = _window_complete(scheduled_by_team[team_id], record_ids)
-            row["_complete_season"] = season_complete
-            for stat in STATS:
-                values = [game[stat] for game in records if game.get(stat) is not None]
-                row[f"{stat}_allowed_season"] = (
-                    round(sum(values) / len(values), 2) if values and season_complete else None
-                )
-                row[f"{stat}_games_season"] = len(values) if season_complete else 0
-            row["recent_games"] = records[:10] if row["_complete_l10"] else []
+                    row[f"{stat}_games_{window}"] = len(valid_ids)
+                    if complete:
+                        total = sum(allowed[team_id][position][game_id][stat] for game_id in window_ids)
+                        row[f"{stat}_allowed_{window}"] = round(total / len(window_ids), 2)
+                    else:
+                        row[f"{stat}_allowed_{window}"] = None
+                row[f"games_{window}"] = len(valid_ids)
+                row[f"complete_{window}"] = complete
             rows.append(row)
 
-    for position in POSITIONS:
+    for window, minimum in MIN_RANK_SAMPLES.items():
         for stat in STATS:
-            for window, (_, minimum) in RANK_WINDOWS.items():
-                allowed_key = f"{stat}_allowed_{window}"
-                sample_key = f"{stat}_games_{window}"
-                rank_key = f"{stat}_allowed_rank_{window}"
-                count_key = f"{stat}_allowed_rank_count_{window}"
-                candidates = [
-                    row for row in rows
-                    if row["position"] == position
-                    and row.get(allowed_key) is not None
-                    and int(row.get(sample_key) or 0) >= minimum
-                    and row.get(f"_complete_{window}") is True
-                ]
-                complete = len(candidates) == 30 and len({row["team_id"] for row in candidates}) == 30
-                for row in rows:
-                    if row["position"] != position:
-                        continue
-                    row[rank_key] = None
-                    row[count_key] = len(candidates)
-                    row[f"{stat}_rank_status_{window}"] = "complete" if complete else "incomplete_or_missing_game_coverage"
-                if complete:
-                    ranked = sorted(candidates, key=lambda row: row[allowed_key])
-                    for row in ranked:
-                        value = row[allowed_key]
-                        row[rank_key] = 1 + sum(other[allowed_key] < value for other in ranked)
-                        row[count_key] = 30
-                        row[f"{stat}_rank_status_{window}"] = "complete"
+            candidates = [
+                row for row in rows
+                if row[f"{stat}_allowed_{window}"] is not None
+                and row[f"{stat}_games_{window}"] >= minimum
+            ]
+            rank_count = len(candidates)
+            ranked = sorted(candidates, key=lambda row: (row[f"{stat}_allowed_{window}"], row["team"]))
+            rank_by_team = {row["team_id"]: index + 1 for index, row in enumerate(ranked)} if rank_count == 30 else {}
+            for row in rows:
+                row[f"{stat}_allowed_rank_{window}"] = rank_by_team.get(row["team_id"])
+                row[f"{stat}_allowed_rank_count_{window}"] = rank_count
 
-    rows.sort(key=lambda row: (row["team"], row["position"]))
-    coverage = {}
-    for position in POSITIONS:
-        coverage[position] = {}
-        for stat in STATS:
-            coverage[position][stat] = {}
-            for window, (_, minimum) in RANK_WINDOWS.items():
-                coverage[position][stat][window] = sum(
-                    1 for row in rows
-                    if row["position"] == position
-                    and row.get(f"{stat}_games_{window}", 0) >= minimum
-                    and row.get(f"_complete_{window}") is True
-                )
-    clean_rows = []
-    for row in rows:
-        clean_rows.append({key: value for key, value in row.items() if not key.startswith("_complete_")})
-    total_scheduled = len(scheduled_games)
-    cached_scheduled = sum(1 for game in scheduled_games if game["game_id"] in cached_game_ids)
-    return {
-        "ok": bool(clean_rows),
-        "source": "NBA official CDN season schedule + per-game box scores",
-        "position_source": "Official box-score starting-lineup slot (PG/SG/SF/PF/C); non-starters have no position slot and are excluded.",
-        "position_granularity": "PG/SG/SF/PF/C starting slots only",
-        "league_team_coverage": 30,
-        "team_identity_policy": "Official NBA team tricodes normalized to the 30 current NBA franchises.",
-        "rank_scale": "Fixed 30-team league ranks: #1–#10 tough, #11–#20 neutral, #21–#30 soft.",
-        "minimum_rank_samples": {"l10": 8, "l20": 15, "season": 20},
-        "rank_policy": "A rank is published only when all 30 teams have complete scheduled-game coverage for that window and meet the stat sample minimum.",
-        "coverage": coverage,
-        "schedule_games_final": total_scheduled,
-        "boxscores_cached": cached_scheduled,
-        "boxscore_coverage_pct": round(100 * cached_scheduled / total_scheduled, 1) if total_scheduled else 0,
-        "fetch_errors": (fetch_errors or [])[:20],
-        "note": "Starter-position DvP: allowed production is the points, rebounds, assists, steals, blocks and turnovers recorded by the opposing starter assigned to each official PG/SG/SF/PF/C lineup slot. The NBA CDN leaves position blank for non-starters, so bench players are excluded and must not inherit a starter DvP grade. These are starting slots, not every on-court matchup. Hybrid/unknown positions are excluded. Missing scheduled games suppress averages and ranks rather than shifting the sample window.",
-        "updated_at": updated_at or datetime.now(timezone.utc).isoformat(),
-        "count": len(clean_rows),
+    player_positions = build_player_position_map(game_cache)
+    schedule_game_count = len(scheduled_games)
+    valid_game_count = len(valid_game_ids)
+    team_coverage = len(team_ids)
+    feed = {
+        "source": "ESPN per-game NBA boxscore summaries",
+        "updated_at": utc_now().isoformat(),
+        "season": f"{season_for_now() - 1}-{str(season_for_now())[-2:]}",
+        "rank_scale": "1=fewest allowed (toughest), 30=most allowed (softest)",
+        "rank_policy": "Ranks publish only when all 30 NBA teams have complete game coverage for the window and meet the stat-specific minimum sample.",
+        "position_source": "ESPN athlete.position in each game's box score; no current-roster position backfill.",
+        "position_granularity": "PG/SG/SF/PF/C per-game listed positions",
+        "note": "Includes every player who logged minutes, including starters and bench players. A game is excluded from position DvP if any played player has a missing or ambiguous position. These are listed-position splits, not live on-court defender assignments.",
+        "coverage": {
+            "league_team_coverage": team_coverage,
+            "scheduled_final_games": schedule_game_count,
+            "valid_position_games": valid_game_count,
+            "boxscore_coverage_pct": round(valid_game_count / schedule_game_count * 100, 1) if schedule_game_count else 0,
+            "schedule_errors": len(schedule_errors),
+        },
         "player_positions": player_positions,
-        "teams": clean_rows,
+        "teams": rows,
     }
+    feed["ok"] = team_coverage == 30 and schedule_game_count > 0 and not schedule_errors
+    return feed
 
 
 def main():
-    CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        cache = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
-    except Exception:
-        cache = {}
-    game_cache = cache.get("games", {}) if isinstance(cache.get("games"), dict) else {}
-    if int(cache.get("collector_version") or 0) < 2:
-        # Re-fetch once so the cache includes official starter flags and player IDs.
+    today = utc_now().date()
+    season_year = season_for_now(today)
+    season_start = date(season_year - 1, 10, 1)
+    snapshot = read_json(DATA_PATH, {})
+    cache = read_json(CACHE_PATH, {})
+    if int(cache.get("collector_version") or 0) < 3:
         game_cache = {}
-    schedule_error = None
-    schedule_url_used = None
-    scheduled_games = []
-    schedule_failures = []
-    attempted_schedule_requests = set()
-    for schedule_url in SCHEDULE_URLS:
-        request_url = resolve_proxy_url(schedule_url)
-        if request_url in attempted_schedule_requests:
-            continue
-        attempted_schedule_requests.add(request_url)
-        try:
-            schedule_payload = fetch_json(schedule_url)
-            league_schedule = schedule_payload.get("leagueSchedule") or {}
-            if not isinstance(league_schedule.get("gameDates"), list) or not league_schedule.get("gameDates"):
-                raise RuntimeError("schedule payload is missing leagueSchedule.gameDates")
-            candidate_games = parse_schedule(schedule_payload)
-            if not candidate_games:
-                raise RuntimeError("schedule payload contained no completed regular-season games")
-            scheduled_games = candidate_games
-            schedule_url_used = schedule_url
-            break
-        except Exception as exc:
-            schedule_failures.append(f"{schedule_url}: {str(exc)[:160]}")
-    if not scheduled_games:
-        schedule_error = " | ".join(schedule_failures) or "No usable NBA schedule was returned"
-        scheduled_games = cache.get("scheduled_games", []) if isinstance(cache.get("scheduled_games"), list) else []
+    else:
+        game_cache = cache.get("games", {}) if isinstance(cache.get("games"), dict) else {}
 
-    errors = []
-    refresh_cutoff = (datetime.now(timezone.utc).date() - timedelta(days=7)).isoformat()
-    # Recheck the latest week daily so official stat corrections are picked up.
+    scheduled_games, schedule_errors = fetch_season_schedule(season_start, today)
+    if not scheduled_games:
+        schedule_errors.append("No completed regular-season ESPN scoreboard events were returned.")
+    refresh_cutoff = (today - timedelta(days=7)).isoformat()
     todo = [
         game for game in scheduled_games
         if game["game_id"] not in game_cache or game["date"] >= refresh_cutoff
     ]
+    fetch_errors = []
     if todo:
-        with ThreadPoolExecutor(max_workers=5) as pool:
+        print(f"ESPN DvP: fetching {len(todo)} of {len(scheduled_games)} completed game summaries.")
+        with ThreadPoolExecutor(max_workers=4) as pool:
             futures = {
-                pool.submit(fetch_json, BOX_URL.format(game_id=game["game_id"])): game
+                pool.submit(fetch_json, f"{BASE}/summary?event={game['game_id']}", 2): game
                 for game in todo
             }
-            for future in as_completed(futures):
+            for index, future in enumerate(as_completed(futures), 1):
                 game = futures[future]
                 try:
                     payload = future.result()
-                    game_cache[game["game_id"]] = normalize_boxscore(payload, game)
+                    game_cache[game["game_id"]] = normalize_summary(payload, game)
                 except Exception as exc:
-                    errors.append({"game_id": game["game_id"], "error": str(exc)[:180]})
+                    fetch_errors.append(f"{game['game_id']}: {str(exc)[:180]}")
+                if index % 25 == 0 or index == len(futures):
+                    print(f"ESPN DvP: processed {index}/{len(futures)} summaries; errors={len(fetch_errors)}")
 
+    # Keep only this season's completed games, so the cache cannot mix seasons.
+    season_game_ids = {game["game_id"] for game in scheduled_games}
+    game_cache = {game_id: row for game_id, row in game_cache.items() if game_id in season_game_ids}
     cache_out = {
-        "source": "NBA official CDN season schedule + per-game box scores",
-        "collector_version": 2,
-        "updated_at": datetime.now(timezone.utc).isoformat(),
-        "scheduled_games": scheduled_games,
-        "schedule_url": schedule_url_used or cache.get("schedule_url"),
+        "collector_version": 3,
+        "season": f"{season_year - 1}-{str(season_year)[-2:]}",
+        "updated_at": utc_now().isoformat(),
         "games": game_cache,
     }
-    CACHE_PATH.write_text(json.dumps(cache_out, separators=(",", ":")), encoding="utf-8")
+    write_json(CACHE_PATH, cache_out)
 
-    updated_at = datetime.now(timezone.utc).isoformat()
-    feed = build_position_defense(game_cache, scheduled_games, updated_at, errors)
-    if schedule_url_used:
-        feed["schedule_url"] = schedule_url_used
-    if schedule_error:
-        feed["schedule_error"] = schedule_error
-        feed.update({"ok": False, "teams": [], "count": 0, "rank_policy": "Unavailable: official schedule refresh failed; no DvP ranks are published."})
-    try:
-        snapshot = json.loads(NBA_PATH.read_text(encoding="utf-8"))
-    except Exception:
-        snapshot = {"feeds": {}}
-    snapshot.setdefault("feeds", {})["position_defense"] = feed
+    feed = build_position_defense(game_cache, scheduled_games, schedule_errors)
+    feed["fetch_errors"] = fetch_errors[-40:]
+    feed["ok"] = feed["ok"] and not fetch_errors
+    snapshot.setdefault("feeds", {})
+    snapshot["feeds"]["position_defense"] = feed
     snapshot["feeds"]["position_defense_source"] = {
-        "ok": feed.get("ok") is True and not schedule_error,
-        "source": feed.get("source"),
-        "updated_at": updated_at,
-        "schedule_games_final": feed.get("schedule_games_final", 0),
-        "boxscores_cached": feed.get("boxscores_cached", 0),
-        "boxscore_coverage_pct": feed.get("boxscore_coverage_pct", 0),
-        "fetch_errors": len(errors),
-        "schedule_error": schedule_error,
-        "schedule_url": schedule_url_used,
+        "ok": feed["ok"],
+        "source": feed["source"],
+        "updated_at": feed["updated_at"],
+        "league_team_coverage": feed["coverage"]["league_team_coverage"],
+        "scheduled_final_games": feed["coverage"]["scheduled_final_games"],
+        "valid_position_games": feed["coverage"]["valid_position_games"],
+        "boxscore_coverage_pct": feed["coverage"]["boxscore_coverage_pct"],
+        "schedule_errors": feed["coverage"]["schedule_errors"],
+        "fetch_errors": len(fetch_errors),
     }
-    NBA_PATH.write_text(json.dumps(snapshot, separators=(",", ":")), encoding="utf-8")
-    print("Official DvP schedule:", schedule_url_used or "UNAVAILABLE", schedule_error or "")
+    write_json(DATA_PATH, snapshot)
     print(
-        "Official DvP refresh:",
-        f"{feed.get('boxscores_cached', 0)}/{feed.get('schedule_games_final', 0)} box scores cached;",
-        f"{len(feed.get('teams', []))} team-position rows;",
-        f"{len(errors)} fetch errors."
+        "ESPN DvP refresh:",
+        f"schedule_games={len(scheduled_games)}",
+        f"cached_boxscores={len(game_cache)}",
+        f"valid_position_games={feed['coverage']['valid_position_games']}",
+        f"teams={feed['coverage']['league_team_coverage']}/30",
+        f"rows={len(feed['teams'])}",
+        f"player_positions={len(feed['player_positions'])}",
+        f"fetch_errors={len(fetch_errors)}",
+        f"schedule_errors={len(schedule_errors)}",
+        f"ok={feed['ok']}",
     )
 
 
