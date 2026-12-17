@@ -1318,3 +1318,65 @@
 .sp-app.light-mode :is(.pm-roster-role strong,.pm-roster-open,.pm-profile-tabs span.active){color:#124b2d!important}
 /* Text over green chart bars remains white only when the bar is dark enough; all other green labels are dark */
 .sp-app.light-mode :is(.pm-prop-bar.over,.pm-bar,.pm-market-bar.has-value) b{color:#fff!important}
+
+
+/* Light mode: team selection / roster screen contrast */
+.sp-app.light-mode .pm-roster-team,
+.sp-app.light-mode .pm-roster-controls{
+  background:#ffffff!important;
+  border-color:#dce3e8!important;
+}
+.sp-app.light-mode .pm-roster-player{
+  background:#f7f9fb!important;
+  border-color:#d5dfe6!important;
+  color:#263442!important;
+  box-shadow:0 2px 8px #2634420a!important;
+}
+.sp-app.light-mode .pm-roster-player:hover{
+  background:#eef6f1!important;
+  border-color:#9acfab!important;
+}
+.sp-app.light-mode .pm-roster-player-top b,
+.sp-app.light-mode .pm-roster-stats b{
+  color:#17212b!important;
+}
+.sp-app.light-mode .pm-roster-player-top span,
+.sp-app.light-mode .pm-roster-role span,
+.sp-app.light-mode .pm-roster-stats small,
+.sp-app.light-mode .pm-roster-group-head span{
+  color:#526273!important;
+}
+.sp-app.light-mode .pm-roster-role strong,
+.sp-app.light-mode .pm-roster-open{
+  color:#17683c!important;
+}
+.sp-app.light-mode .pm-roster-stats>span{
+  background:#ffffff!important;
+  border-color:#dce3e8!important;
+}
+.sp-app.light-mode .pm-roster-group-head b,
+.sp-app.light-mode .pm-roster-team-head h3{
+  color:#17212b!important;
+}
+.sp-app.light-mode .pm-roster-team-head,
+.sp-app.light-mode .pm-roster-group-head.bench{
+  border-color:#dce3e8!important;
+}
+.sp-app.light-mode .pm-roster-player:has(.pm-roster-injury){
+  background:#fff8f6!important;
+  border-color:#e8c8c3!important;
+}
+.sp-app.light-mode .pm-roster-injury{
+  color:#9b3027!important;
+}
+.sp-app.light-mode .pm-roster-page .pm-data-empty{
+  background:#f7f9fb!important;
+  border-color:#d5dfe6!important;
+}
+.sp-app.light-mode .pm-roster-page .pm-data-empty b{
+  color:#17212b!important;
+}
+.sp-app.light-mode .pm-roster-page .pm-data-empty p,
+.sp-app.light-mode .pm-roster-page .court-data-note{
+  color:#526273!important;
+}
