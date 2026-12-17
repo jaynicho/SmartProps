@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build conservative NBA DvP from ESPN per-game box-score positions.
+"""Build conservative NBA DvP from ESPN game summaries and exact player positions.
 
-No current-roster position backfill is used. Only players who logged minutes
-and have an exact PG/SG/SF/PF/C position in that game's box score are counted.
-If a played player has an unknown/hybrid position, that game is withheld from
-position DvP so the position totals are not silently understated.
+Only players who logged minutes and have an exact PG/SG/SF/PF/C position from
+the game summary or ESPN's athlete core profile are counted. Broad G/F labels
+are never guessed into specific positions; games with unresolved players are
+withheld from DvP so position totals are not silently understated.
 """
 from __future__ import annotations
 
@@ -299,11 +299,13 @@ def resolve_cached_game_positions(game_cache, athlete_positions):
         for player in game.get("players", []) or []:
             if float(player.get("minutes") or 0) <= 0:
                 continue
-            position = normalize_position(player.get("position")) or normalize_position(athlete_positions.get(str(player.get("player_id") or "")))
-            if position:
-                player["position"] = position
-                resolved += 1
-            else:
+            position = normalize_position(player.get("position"))
+            if not position:
+                position = normalize_position(athlete_positions.get(str(player.get("player_id") or "")))
+                if position:
+                    player["position"] = position
+                    resolved += 1
+            if not position:
                 complete = False
         game["position_complete"] = complete and bool(game.get("players"))
     return resolved
