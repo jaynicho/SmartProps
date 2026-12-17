@@ -40,7 +40,7 @@ test("joins only available over props to player, opponent defense and game logs"
 test("keeps ungraded defensive matchups visible but does not invent a grade", () => {
   const board = buildDiscoveryBoard({odds,roster,seasonPlayers,positionDefense:[]});
   assert.equal(board[0].defense,null);
-  assert.equal(board[0].weaknessLabel,"DEFENSE DATA MISSING");
+  assert.equal(board[0].weaknessLabel,"DVP RANK UNVERIFIED");
 });
 
 
