@@ -61,7 +61,7 @@ for name, url in {
             def get_game_odds(event):
                 event_id = str(event.get("id") or "")
                 if not event_id:
-                    return event_id, [], "Missing ESPN event id"
+                    return event_id, [], {}, "Missing ESPN event id"
                 try:
                     summary = fetch(f"{BASE}/summary?event={event_id}")
                     picks = summary.get("pickcenter") or summary.get("odds") or []
@@ -85,7 +85,7 @@ for name, url in {
                             confirmed[team_id] = list(found.values())
                     return event_id, picks if isinstance(picks, list) else [], confirmed, None
                 except Exception as exc:
-                    return event_id, [], str(exc)[:180]
+                    return event_id, [], {}, str(exc)[:180]
 
             odds_by_event, confirmed_by_event, odds_errors = {}, {}, []
             if events:
