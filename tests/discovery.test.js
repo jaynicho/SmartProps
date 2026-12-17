@@ -2,6 +2,16 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildDiscoveryBoard, buildBestBets } from "../src/lib/discovery.js";
 
+function makePositionDefense(position, targetTeam, targetRank, sample=10) {
+  return Array.from({length:30},(_,index)=>{
+    const rank=index+1;
+    const team=rank===targetRank?targetTeam:`Defensive Team ${position} ${rank}`;
+    return {team,position,games_sampled:20,
+      points_allowed_l10:20+rank,points_allowed_rank_l10:rank,points_allowed_rank_count_l10:30,points_games_l10:sample,
+      rebounds_allowed_l10:8+rank/10,rebounds_allowed_rank_l10:rank,rebounds_allowed_rank_count_l10:30,rebounds_games_l10:sample,
+      assists_allowed_l10:4+rank/20,assists_allowed_rank_l10:rank,assists_allowed_rank_count_l10:30,assists_games_l10:sample};
+  });
+}
 const roster = [
   { id: "1", name: "Alpha Guard", team: "Team A", position: "G" },
   { id: "2", name: "Beta Forward", team: "Team B", position: "F" },
@@ -17,10 +27,7 @@ const odds = { updated_at:"2026-12-16T00:00:00Z", events:[
     {player:"Alpha Guard",market:"player_points_alternate",line:25.5,odds:120,side:"Under"},
   ]}
 ]};
-const defense = [
-  {team:"Team B",position:"G",points_allowed_rank_l10:28,points_allowed_rank_count_l10:30,points_allowed_l10:27.1,games_sampled:10},
-  {team:"Team A",position:"F",rebounds_allowed_rank_l10:23,rebounds_allowed_rank_count_l10:30,rebounds_allowed_l10:11.2,games_sampled:10},
-];
+const defense = [...makePositionDefense("G","Team B",28),...makePositionDefense("F","Team A",23)];
 
 test("joins only available over props to player, opponent defense and game logs", () => {
   const board = buildDiscoveryBoard({odds,roster,seasonPlayers,positionDefense:defense});
@@ -41,7 +48,7 @@ test("grades a genuine defensive soft spot only when player evidence supports it
   const games = Array.from({length:20},(_,i)=>({date:`2026-12-${String(20-i).padStart(2,"0")}`,points:i<15?28:18}));
   const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:24},points_l5:28,points_l10:28,points_l15:26,points_l20:25}];
   const lines = {updated_at:"2026-12-16T00:00:00Z",events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points_alternate",line:22.5,odds:105,side:"Over"}]}]};
-  const softDefense = [{team:"Team B",position:"G",points_allowed_rank_l10:28,points_allowed_rank_count_l10:30,points_allowed_l10:29,games_sampled:20}];
+  const softDefense = makePositionDefense("G","Team B",28);
   const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:softDefense})[0];
   assert.equal(row.assessment.grade,"A");
   assert.equal(row.assessment.exploitConfirmed,true);
@@ -52,7 +59,7 @@ test("does not qualify a strong player against a tough defense", () => {
   const games = Array.from({length:20},(_,i)=>({date:`2026-12-${String(20-i).padStart(2,"0")}`,points:i<15?28:18}));
   const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:24},points_l5:28,points_l10:28,points_l15:26,points_l20:25}];
   const lines = {events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points_alternate",line:22.5,odds:105,side:"Over"}]}]};
-  const toughDefense = [{team:"Team B",position:"G",points_allowed_rank_l10:3,points_allowed_rank_count_l10:30,points_allowed_l10:20,games_sampled:20}];
+  const toughDefense = makePositionDefense("G","Team B",3);
   const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:toughDefense})[0];
   assert.equal(row.assessment.qualified,false);
   assert.equal(row.assessment.exploitConfirmed,false);
@@ -63,7 +70,7 @@ test("a soft DvP spot alone cannot qualify an OVER when recent production is bel
   const games = Array.from({length:20},(_,i)=>({date:`2026-12-${String(20-i).padStart(2,"0")}`,points:i<10?19:20}));
   const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:20},points_l5:19,points_l10:19.5,points_l15:19.7,points_l20:19.5}];
   const lines = {events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points_alternate",line:22.5,odds:105,side:"Over"}]}]};
-  const softDefense = [{team:"Team B",position:"G",points_allowed_rank_l10:28,points_allowed_rank_count_l10:30,points_allowed_l10:29,games_sampled:20}];
+  const softDefense = makePositionDefense("G","Team B",28);
   const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:softDefense})[0];
   assert.equal(row.assessment.exploitConfirmed,true);
   assert.equal(row.assessment.qualified,false);
