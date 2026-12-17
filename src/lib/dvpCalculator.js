@@ -93,3 +93,26 @@ export function dvpTier(rank, rankCount = null) {
   if (value <= 20) return "neutral";
   return "soft";
 }
+
+/**
+ * Select player-profile matchup signals without ever promoting a tough rank
+ * into a soft/neutral recommendation. Rank 30 is softest; rank 1 is toughest.
+ */
+export function selectDvpMatchupSignals(rows = []) {
+  const ranked = (rows || []).map(row => ({ ...row, tier: dvpTier(row.rank, row.count) }))
+    .filter(row => row.tier !== "unranked");
+  const soft = ranked.filter(row => row.tier === "soft")
+    .sort((a, b) => Number(b.rank) - Number(a.rank))[0] || null;
+  const neutral = ranked.filter(row => row.tier === "neutral")
+    .sort((a, b) => Number(b.rank) - Number(a.rank))[0] || null;
+  const toughRows = ranked.filter(row => row.tier === "tough");
+  const toughest = toughRows.slice().sort((a, b) => Number(a.rank) - Number(b.rank))[0] || null;
+  const leastTough = toughRows.slice().sort((a, b) => Number(b.rank) - Number(a.rank))[0] || null;
+  const bestAvailable = soft || neutral || leastTough;
+  const bestAvailableKind = soft ? "soft" : neutral ? "neutral" : toughRows.length ? "all-tough" : null;
+  return {
+    soft, neutral, toughest, leastTough, bestAvailable, bestAvailableKind,
+    allRankedTough: ranked.length > 0 && toughRows.length === ranked.length,
+    rankedCount: ranked.length
+  };
+}
