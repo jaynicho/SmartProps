@@ -27,10 +27,14 @@ const odds = { updated_at:"2026-12-16T00:00:00Z", events:[
     {player:"Alpha Guard",market:"player_points_alternate",line:25.5,odds:120,side:"Under"},
   ]}
 ]};
-const defense = [...makePositionDefense("G","Team B",28),...makePositionDefense("F","Team A",23)];
+const defense = [...makePositionDefense("PG","Team B",28),...makePositionDefense("PF","Team A",23)];
+const playerPositions = {
+  alpha: {name:"Alpha Guard",team:"Team A",position:"PG",starts_last5:5},
+  beta: {name:"Beta Forward",team:"Team B",position:"PF",starts_last5:4},
+};
 
 test("joins only available over props to player, opponent defense and game logs", () => {
-  const board = buildDiscoveryBoard({odds,roster,seasonPlayers,positionDefense:defense});
+  const board = buildDiscoveryBoard({odds,roster,seasonPlayers,positionDefense:defense,playerPositions});
   assert.equal(board.length,2);
   assert.equal(board[0].player,"Alpha Guard");
   assert.equal(board[0].defense.rank,28);
@@ -48,8 +52,8 @@ test("grades a genuine defensive soft spot only when player evidence supports it
   const games = Array.from({length:20},(_,i)=>({date:`2026-12-${String(20-i).padStart(2,"0")}`,points:i<15?28:18}));
   const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:24},points_l5:28,points_l10:28,points_l15:26,points_l20:25}];
   const lines = {updated_at:"2026-12-16T00:00:00Z",events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points_alternate",line:22.5,odds:105,side:"Over"}]}]};
-  const softDefense = makePositionDefense("G","Team B",28);
-  const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:softDefense})[0];
+  const softDefense = makePositionDefense("PG","Team B",28);
+  const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:softDefense,playerPositions})[0];
   assert.equal(row.assessment.grade,"A");
   assert.equal(row.assessment.exploitConfirmed,true);
   assert.ok(row.assessment.score>=75);
@@ -59,8 +63,8 @@ test("does not qualify a strong player against a tough defense", () => {
   const games = Array.from({length:20},(_,i)=>({date:`2026-12-${String(20-i).padStart(2,"0")}`,points:i<15?28:18}));
   const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:24},points_l5:28,points_l10:28,points_l15:26,points_l20:25}];
   const lines = {events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points_alternate",line:22.5,odds:105,side:"Over"}]}]};
-  const toughDefense = makePositionDefense("G","Team B",3);
-  const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:toughDefense})[0];
+  const toughDefense = makePositionDefense("PG","Team B",3);
+  const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:toughDefense,playerPositions})[0];
   assert.equal(row.assessment.qualified,false);
   assert.equal(row.assessment.exploitConfirmed,false);
   assert.match(row.assessment.label,/No verified defensive soft spot/);
@@ -70,8 +74,8 @@ test("a partial 18-team ranking is never treated as a soft spot", () => {
   const games = Array.from({length:20},(_,i)=>({date:`2026-12-${String(20-i).padStart(2,"0")}`,points:28}));
   const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:28},points_l5:28,points_l10:28,points_l15:28,points_l20:28}];
   const lines = {events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points_alternate",line:22.5,odds:105,side:"Over"}]}]};
-  const partial = [{team:"Team B",position:"G",points_allowed_rank_l10:18,points_allowed_rank_count_l10:18,points_allowed_l10:29,points_games_l10:10,games_sampled:20}];
-  const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:partial})[0];
+  const partial = [{team:"Team B",position:"PG",points_allowed_rank_l10:18,points_allowed_rank_count_l10:18,points_allowed_l10:29,points_games_l10:10,games_sampled:20}];
+  const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:partial,playerPositions})[0];
   assert.equal(row.assessment.exploitConfirmed,false);
   assert.equal(row.assessment.qualified,false);
   assert.equal(row.weaknessLabel,"DVP RANK UNVERIFIED");
@@ -82,7 +86,7 @@ test("a soft DvP spot alone cannot qualify an OVER when recent production is bel
   const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:20},points_l5:19,points_l10:19.5,points_l15:19.7,points_l20:19.5}];
   const lines = {events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points_alternate",line:22.5,odds:105,side:"Over"}]}]};
   const softDefense = makePositionDefense("G","Team B",28);
-  const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:softDefense})[0];
+  const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:softDefense,playerPositions})[0];
   assert.equal(row.assessment.exploitConfirmed,true);
   assert.equal(row.assessment.qualified,false);
   assert.match(row.assessment.label,/production does not clear line/);
@@ -93,7 +97,7 @@ test("a soft DvP spot and strong player production still fail when FanDuel price
   const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:24},points_l5:28,points_l10:28,points_l15:26,points_l20:25}];
   const lines = {events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points_alternate",line:22.5,odds:-250,side:"Over"}]}]};
   const softDefense = makePositionDefense("G","Team B",28);
-  const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:softDefense})[0];
+  const row = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:softDefense,playerPositions})[0];
   assert.equal(row.assessment.exploitConfirmed,true);
   assert.equal(row.assessment.qualified,false);
   assert.match(row.assessment.label,/FanDuel price does not clear/);
