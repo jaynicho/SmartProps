@@ -183,20 +183,20 @@ def fetch_season_schedule(season_start, end_date):
     for month_start in month_starts(season_start, end_date):
         month_key = month_start.strftime("%Y%m")
         url = f"{BASE}/scoreboard?{urllib.parse.urlencode({'dates': month_key, 'seasontype': 2, 'limit': 1000})}"
+        next_month = date(month_start.year + (month_start.month == 12), 1 if month_start.month == 12 else month_start.month + 1, 1)
+        month_end = min(end_date, next_month - timedelta(days=1))
         try:
             payload = fetch_json(url)
             month_games = parse_scoreboard(payload, season_start, end_date)
-        except Exception as exc:
+        except Exception:
             month_games = []
-            month_error = str(exc)
-        else:
-            month_error = None
-        # ESPN supports month queries; daily fallback prevents a partial month
-        # response from silently becoming a complete schedule.
+        # A real full-month NBA schedule contains many games. If ESPN returns
+        # only a handful (for example, a single-day response), fetch the days
+        # individually instead of trusting a partial month payload.
+        if (month_end - month_start).days >= 10 and len(month_games) < 10:
+            month_games = []
         if not month_games:
             cursor = month_start
-            next_month = date(month_start.year + (month_start.month == 12), 1 if month_start.month == 12 else month_start.month + 1, 1)
-            month_end = min(end_date, next_month - timedelta(days=1))
             while cursor <= month_end:
                 day_url = f"{BASE}/scoreboard?{urllib.parse.urlencode({'dates': cursor.strftime('%Y%m%d'), 'seasontype': 2, 'limit': 1000})}"
                 try:
