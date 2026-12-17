@@ -2,6 +2,7 @@ import React,{useMemo,useState} from "react";
 import {MessageCircle,Send,ArrowUpRight,Sparkles,BarChart3} from "lucide-react";
 import {dvpTier,normalizeDvpTeam} from "../lib/dvpCalculator.js";
 const num=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?null:Number(v);
+const normalizePlayerName=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const pct=v=>v===null?"—":Number(v).toFixed(1)+"%";
 const implied=o=>o<0?Math.abs(o)/(Math.abs(o)+100)*100:100/(o+100)*100;
 const fmtOdds=o=>o>0?"+"+o:String(o);
@@ -21,7 +22,7 @@ function summarize(games,field,line,side,count){
 }
 export default function AskAnything({roster=[],season=[],odds,positionDefenseRows=[],teamDefenseRows=[],playerPositions={},games=[],injuries=[],dataUpdatedAt="",onSelectPlayer}){
  const [league,setLeague]=useState("NBA"),[question,setQuestion]=useState(""),[messages,setMessages]=useState([]),[chartRange,setChartRange]=useState("L10"),[analysis,setAnalysis]=useState(null);
- const seasonByName=useMemo(()=>new Map(season.map(p=>[String(p.player||p.name||"").toLowerCase(),p])),[season]);
+ const seasonByName=useMemo(()=>new Map(season.map(p=>[normalizePlayerName(p.player||p.name),p])),[season]);
  const runQuestion=raw=>{
   const q=String(raw||"").trim();if(!q)return;
   const userMessage={role:"user",text:q};
@@ -60,9 +61,11 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    lines.push("Position ranks use the current L10 sample; L20 is shown for trend context. Team-wide sample: "+(overall?.games_sampled??0)+" games. This separates team totals from position-specific DvP.");
    const lead=weak[0]||tough[0]||null;const teamSummary=lead?team+" allows "+(lead.allowed??"—")+" "+lead.stat+" per game to "+lead.position+"s over "+(lead.games??"—")+" games, ranking #"+lead.rank+"/30. "+(tough[0]?"Its toughest area is "+tough[0].position+" vs "+tough[0].stat+" (#"+tough[0].rank+").":""):"The current feed has no complete 30-team positional rank for "+team+".";setMessages(old=>[...old,userMessage,{role:"assistant",text:teamSummary,metrics:[{label:"DEF VS "+(lead?.position||"POS"),value:lead?"#"+lead.rank:"—"},{label:"EDGE",value:"—"},{label:"PROB",value:"—"}]}]);setQuestion("");return;
   }
-  const found=[...roster].sort((a,b)=>String(b.name||"").length-String(a.name||"").length).find(p=>p.name&&normalized.includes(p.name.toLowerCase()));
+  const queryName=normalizePlayerName(q);
+  const rosterMatches=[...roster].filter(p=>{const full=normalizePlayerName(p.name);if(!full)return false;const surname=full.split(" ").at(-1);return queryName.includes(full)||((surname.length>=4)&&queryName.split(" ").includes(surname));}).sort((a,b)=>normalizePlayerName(b.name).length-normalizePlayerName(a.name).length);
+  const found=rosterMatches.length===1?rosterMatches[0]:rosterMatches.find(p=>queryName.includes(normalizePlayerName(p.name)));
   if(!found){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I couldn't match a player name in the current NBA roster. Try a full name, for example: “Should I take Jayson Tatum over 25.5 points?”"}]);setQuestion("");return;}
-  const player=seasonByName.get(String(found.name).toLowerCase());
+  const player=seasonByName.get(normalizePlayerName(found.name));
   if(!player){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I found "+found.name+" on the roster, but there is no matching verified game-log profile in the current feed."}]);setQuestion("");return;}
   const market=markets.find(m=>m.aliases.some(a=>normalized.includes(a)))||markets[0];
   const lineMatch=normalized.match(/\b(?:over|under|o|u)\s*(\d+(?:\.\d+)?)/i)||normalized.match(/\b(\d+\.\d+)\s*(?:points|pts|rebounds|reb|assists|ast|threes|3pm)/i);
