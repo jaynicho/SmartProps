@@ -14,7 +14,11 @@ import time
 import urllib.request
 
 BASE = "https://cdn.nba.com/static/json"
-SCHEDULE_URL = BASE + "/staticData/scheduleLeagueV2_1.json"
+SCHEDULE_URLS = [
+    BASE + "/staticData/scheduleLeagueV2.json",
+    BASE + "/staticData/scheduleLeagueV2_2.json",
+    BASE + "/staticData/scheduleLeagueV2_1.json",
+]
 BOX_URL = BASE + "/liveData/boxscore/boxscore_{game_id}.json"
 CACHE_PATH = Path("data/nba_dvp_games.json")
 NBA_PATH = Path("data/nba.json")
@@ -229,23 +233,30 @@ def build_position_defense(game_cache, scheduled_games, updated_at=None, fetch_e
                 "games_sampled": len(records),
             }
             record_ids = [record["game_id"] for record in records]
+            # Every displayed window average must represent the actual latest
+            # scheduled games. Missing box scores/position rows suppress values
+            # instead of silently substituting an older game.
             for window in (5, 10, 20):
+                required = scheduled_by_team[team_id][-window:]
+                complete_window = _window_complete(required, record_ids)
+                row[f"_complete_l{window}"] = complete_window
                 sample = records[:window]
-                row[f"games_l{window}"] = len(sample)
+                row[f"games_l{window}"] = len(sample) if complete_window else 0
                 for stat in STATS:
                     values = [game[stat] for game in sample if game.get(stat) is not None]
-                    row[f"{stat}_allowed_l{window}"] = round(sum(values) / len(values), 2) if values else None
-                    row[f"{stat}_games_l{window}"] = len(values)
+                    row[f"{stat}_allowed_l{window}"] = (
+                        round(sum(values) / len(values), 2) if values and complete_window else None
+                    )
+                    row[f"{stat}_games_l{window}"] = len(values) if complete_window else 0
+            season_complete = _window_complete(scheduled_by_team[team_id], record_ids)
+            row["_complete_season"] = season_complete
             for stat in STATS:
                 values = [game[stat] for game in records if game.get(stat) is not None]
-                row[f"{stat}_allowed_season"] = round(sum(values) / len(values), 2) if values else None
-                row[f"{stat}_games_season"] = len(values)
-            row["recent_games"] = records[:10]
-            # The latest N scheduled games must all have a usable position row.
-            # This prevents missing box scores from silently pulling older games into L10/L20.
-            for window, (limit, _) in RANK_WINDOWS.items():
-                required = scheduled_by_team[team_id][-limit:] if limit else scheduled_by_team[team_id]
-                row[f"_complete_{window}"] = _window_complete(required, record_ids)
+                row[f"{stat}_allowed_season"] = (
+                    round(sum(values) / len(values), 2) if values and season_complete else None
+                )
+                row[f"{stat}_games_season"] = len(values) if season_complete else 0
+            row["recent_games"] = records[:10] if row["_complete_l10"] else []
             rows.append(row)
 
     for position in POSITIONS:
@@ -325,13 +336,25 @@ def main():
         cache = {}
     game_cache = cache.get("games", {}) if isinstance(cache.get("games"), dict) else {}
     schedule_error = None
-    try:
-        schedule_payload = fetch_json(SCHEDULE_URL)
-        scheduled_games = parse_schedule(schedule_payload)
-        if not scheduled_games:
-            raise RuntimeError("NBA schedule returned no completed regular-season games")
-    except Exception as exc:
-        schedule_error = str(exc)
+    schedule_url_used = None
+    scheduled_games = []
+    schedule_failures = []
+    for schedule_url in SCHEDULE_URLS:
+        try:
+            schedule_payload = fetch_json(schedule_url)
+            league_schedule = schedule_payload.get("leagueSchedule") or {}
+            if not isinstance(league_schedule.get("gameDates"), list) or not league_schedule.get("gameDates"):
+                raise RuntimeError("schedule payload is missing leagueSchedule.gameDates")
+            candidate_games = parse_schedule(schedule_payload)
+            if not candidate_games:
+                raise RuntimeError("schedule payload contained no completed regular-season games")
+            scheduled_games = candidate_games
+            schedule_url_used = schedule_url
+            break
+        except Exception as exc:
+            schedule_failures.append(f"{schedule_url}: {str(exc)[:160]}")
+    if not scheduled_games:
+        schedule_error = " | ".join(schedule_failures) or "No usable NBA schedule was returned"
         scheduled_games = cache.get("scheduled_games", []) if isinstance(cache.get("scheduled_games"), list) else []
 
     errors = []
@@ -355,12 +378,15 @@ def main():
         "collector_version": 1,
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "scheduled_games": scheduled_games,
+        "schedule_url": schedule_url_used or cache.get("schedule_url"),
         "games": game_cache,
     }
     CACHE_PATH.write_text(json.dumps(cache_out, separators=(",", ":")), encoding="utf-8")
 
     updated_at = datetime.now(timezone.utc).isoformat()
     feed = build_position_defense(game_cache, scheduled_games, updated_at, errors)
+    if schedule_url_used:
+        feed["schedule_url"] = schedule_url_used
     if schedule_error:
         feed["schedule_error"] = schedule_error
         feed.update({"ok": False, "teams": [], "count": 0, "rank_policy": "Unavailable: official schedule refresh failed; no DvP ranks are published."})
@@ -378,8 +404,10 @@ def main():
         "boxscore_coverage_pct": feed.get("boxscore_coverage_pct", 0),
         "fetch_errors": len(errors),
         "schedule_error": schedule_error,
+        "schedule_url": schedule_url_used,
     }
     NBA_PATH.write_text(json.dumps(snapshot, separators=(",", ":")), encoding="utf-8")
+    print("Official DvP schedule:", schedule_url_used or "UNAVAILABLE", schedule_error or "")
     print(
         "Official DvP refresh:",
         f"{feed.get('boxscores_cached', 0)}/{feed.get('schedule_games_final', 0)} box scores cached;",
