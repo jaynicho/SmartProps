@@ -21,12 +21,14 @@ export default function AIAnalysis({ player, opponent, market, marketRows = [], 
     const reasons = [
       row.windows?.[10]?.count >= 5 ? `L10: ${row.windows[10].hits}/${row.windows[10].count} decided games (${row.windows[10].pct}%).` : "L10 sample is too small.",
       row.windows?.[20]?.count >= 8 ? `L20: ${row.windows[20].hits}/${row.windows[20].count} decided games (${row.windows[20].pct}%).` : "L20 sample is limited.",
-      row.edge !== null && row.edge !== undefined ? `Recent average is ${row.edge >= 0 ? "+" : ""}${Number(row.edge).toFixed(1)} versus the line.` : "Recent average versus line unavailable.",
+      row.l10Average !== null && row.l10Average !== undefined ? `L10 average is ${Number(row.l10Average).toFixed(1)} versus the ${row.line} FanDuel line.` : "L10 average versus line unavailable.",
+      row.seasonAverage !== null && row.seasonAverage !== undefined ? `Season average is ${Number(row.seasonAverage).toFixed(1)} versus the line.` : "Season average unavailable.",
+      row.odds !== null && row.odds !== undefined ? `Actual FanDuel price ${Number(row.odds)>0?"+"+row.odds:row.odds}; break-even ${row.impliedProbability ?? "—"}%; historical L10 gap ${priceGap===null?"—":(priceGap>0?"+":"")+priceGap+" points"}.` : "FanDuel price unavailable.",
       row.defense ? `Opponent DvP rank #${row.defense.rank} of ${row.defense.rankCount}; ${row.defense.sample} games sampled.` : "Opponent DvP is not verified."
     ];
     return <div className="pm-market-coverage" style={{marginTop:10,textAlign:"left",borderColor:decision==="OVER"?"#16845f":"#475569"}}>
       <b>✦ AI ANALYSIS · {decision==="OVER"?"OVER CANDIDATE":"PASS"}</b>
-      <span>{decision==="OVER" ? "The historical L10 rate clears the FanDuel implied break-even rate by at least 5 percentage points and the matchup/evidence gate is met." : "This prop does not clear every evidence and price gate. SmartProps will not force a recommendation."}</span>
+      <span>{decision==="OVER" ? "The soft DvP matchup, recent and season production, sample sizes, and actual FanDuel price all clear the evidence gates." : "This prop does not clear every matchup, production, sample-size, and FanDuel price gate. SmartProps will not force an OVER."}</span>
       <span>{reasons.join(" ")}</span>
       <small style={{display:"block",marginTop:5,opacity:.75}}>This card has an actual FanDuel OVER quote. The current recommendation record does not establish an UNDER price; no under wager is suggested without its actual quote.</small>
     </div>;
@@ -68,6 +70,6 @@ export default function AIAnalysis({ player, opponent, market, marketRows = [], 
     {best ? <><div className="pm-unified-hitrow" style={{marginTop:10}}><div><small>L10 {best.side.toUpperCase()}</small><b>{pct(best.l10.rate)}</b><span>{best.l10.wins}/{best.l10.count} decided</span></div><div><small>L20 {best.side.toUpperCase()}</small><b>{pct(best.l20.rate)}</b><span>{best.l20.wins}/{best.l20.count} decided</span></div><div><small>FD BREAK-EVEN</small><b>{best.implied.toFixed(1)}%</b><span>Actual posted odds</span></div><div><small>HISTORICAL GAP</small><b>{best.gap===null?"—":(best.gap>0?"+":"")+best.gap+" pts"}</b><span>Not a forecast</span></div></div>
     <ul style={{margin:"12px 0 0",paddingLeft:18}}>{reasons.map((r,i)=><li key={i}>{r}</li>)}<li>{dvpText}{rank===null?"; matchup confidence reduced.":". DvP is contextual, not a projection."}</li>{injury?<li>Injury feed: {injury.status}. {injury.note||""}</li>:<li>No player-specific injury flag was supplied to this analysis.</li>}</ul></> : <p className="court-data-note">No verified line/odds plus sufficient game-log sample is available. {usableQuotes.length===0?"The current FanDuel feed has no usable quote for this market.": "The available history is too thin or does not support either side at its posted price."}</p>}
     {!hasUnder && <p className="court-data-note" style={{marginTop:8}}>The current FanDuel feed does not provide an UNDER quote for this market. SmartProps will not invent an under price or recommend an under wager without one.</p>}
-    <p className="court-data-note" style={{marginTop:8}}>Method: descriptive game-log hit rates with pushes excluded, compared with the actual FanDuel implied break-even rate. Minimum evidence: 5 decided L10 and 8 decided L20 games, at least a 5-point historical gap, and a season-sample average on the selected side. Missing data means PASS. Not a predictive model.</p>
+    <p className="court-data-note" style={{marginTop:8}}>Method: DvP is contextual only. An OVER requires a soft DvP rank (#21–#30), at least 5 decided L10 and 8 decided L20 games, L10 and season averages above the exact line, a historical L10 hit-rate gap of at least 5 percentage points over actual FanDuel break-even, and odds of -200 or better. Pushes are excluded. Missing data means PASS. Historical rates are not forecasts.</p>
   </section>;
 }
