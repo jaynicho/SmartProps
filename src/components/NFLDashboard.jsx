@@ -90,6 +90,7 @@ export default function NFLDashboard() {
   const [data, setData] = useState(null), [propData, setPropData] = useState(null), [injuryData, setInjuryData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
   const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [defensePosition, setDefensePosition] = useState("RB"), [market, setMarket] = useState("rushingYards");
   const [filter, setFilter] = useState("Today");
+  const [selectedProfileTeamId, setSelectedProfileTeamId] = useState(()=>{try{return sessionStorage.getItem("smartprops-nfl-team")||"";}catch{return "";}});
 
   const [weatherByGame, setWeatherByGame] = useState({});
 
@@ -325,7 +326,7 @@ export default function NFLDashboard() {
 
   return <div className="nfl-dashboard">
 
-    <NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} />
+    <NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} selectedTeamId={selectedProfileTeamId} onSelectTeam={setSelectedProfileTeamId} />
 
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">GAMES & MATCHUPS</div><h3>Tonight's schedule</h3></div><span className="nfl-count">{todayGames.length} games today</span></div>
@@ -360,7 +361,7 @@ export default function NFLDashboard() {
         }).filter(Boolean);
         return <article className="nfl-game-card nfl-matchup-card" key={game.id}>
           <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
-          <div className="nfl-matchup-title"><b style={{display:"flex",alignItems:"center",gap:8}}>{teamLogoUrl(away)&&<img src={teamLogoUrl(away)} alt="" style={{width:28,height:28,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{away.abbreviation||away.name||"AWAY"} <span>@</span> {teamLogoUrl(home)&&<img src={teamLogoUrl(home)} alt="" style={{width:28,height:28,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{home.abbreviation||home.name||"HOME"}</b><small>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</small></div>
+          <div className="nfl-matchup-title"><b style={{display:"flex",alignItems:"center",gap:8}}><button type="button" className="nfl-team-open-profile" onClick={()=>{setSelectedProfileTeamId(String(away.id));document.getElementById("nfl-team-profiles")?.scrollIntoView({behavior:"smooth",block:"start"});}}>{teamLogoUrl(away)&&<img src={teamLogoUrl(away)} alt="" style={{width:28,height:28,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{away.abbreviation||away.name||"AWAY"}</button><span>@</span><button type="button" className="nfl-team-open-profile" onClick={()=>{setSelectedProfileTeamId(String(home.id));document.getElementById("nfl-team-profiles")?.scrollIntoView({behavior:"smooth",block:"start"});}}>{teamLogoUrl(home)&&<img src={teamLogoUrl(home)} alt="" style={{width:28,height:28,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{home.abbreviation||home.name||"HOME"}</button></b><small>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</small></div>
           {(() => {
             const stadium = STADIUMS[game.venue];
             const weather = weatherByGame[String(game.id)];
@@ -387,7 +388,7 @@ export default function NFLDashboard() {
             const row=gameLeads.find(item=>item.team===(team.abbreviation||team.name));
             const isAway=index===0;
             return <div className="nfl-team-prop-group" key={team.id||team.abbreviation||team.name}>
-              <div className="nfl-market-team"><div style={{display:"flex",alignItems:"center",gap:9}}><div><b>{team.name|| (isAway?"Away":"Home")}</b><small>{isAway?"AWAY":"HOME"}{(isAway?projection?.awayPoints:projection?.homePoints) != null ? " · PROJ " + (isAway?projection.awayPoints:projection.homePoints) : ""}</small></div></div><strong>{isAway?(markets?.awaySpread??"—"):(markets?.homeSpread??"—")}</strong><strong>{isAway?(markets?.awayMoneyline??"—"):(markets?.homeMoneyline??"—")}</strong><strong>{markets?.total?(isAway?"O ":"U ")+markets.total:"—"}</strong></div>
+              <div className="nfl-market-team"><div style={{display:"flex",alignItems:"center",gap:9}}><div><button type="button" className="nfl-team-open-profile" onClick={()=>{setSelectedProfileTeamId(String(team.id));document.getElementById("nfl-team-profiles")?.scrollIntoView({behavior:"smooth",block:"start"});}}>{team.name|| (isAway?"Away":"Home")}</button><small>{isAway?"AWAY":"HOME"}{(isAway?projection?.awayPoints:projection?.homePoints) != null ? " · PROJ " + (isAway?projection.awayPoints:projection.homePoints) : ""}</small></div></div><strong>{isAway?(markets?.awaySpread??"—"):(markets?.homeSpread??"—")}</strong><strong>{isAway?(markets?.awayMoneyline??"—"):(markets?.homeMoneyline??"—")}</strong><strong>{markets?.total?(isAway?"O ":"U ")+markets.total:"—"}</strong></div>
               <div className="nfl-card-team-slot">
                 <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b>{row?.qualified?<span className="nfl-tier-qualified">QUALIFIED</span>:<span className="nfl-tier-best">BEST AVAILABLE</span>}</div>
                 {row?<div className="nfl-card-lead"><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}</div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible player with a verified FanDuel pregame Over line and odds. No pick will be shown."}</div>}
