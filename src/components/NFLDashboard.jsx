@@ -254,7 +254,7 @@ export default function NFLDashboard() {
           const pool=[...bestByPlayer.values()];
           const qualifiedRows=pool.filter(row=>row.qualified);
           const fallbackRows=pool.filter(row=>row.fallbackEligible);
-          const eligiblePool=qualifiedRows.length?qualifiedRows:fallbackRows;
+          const eligiblePool=qualifiedRows.length?qualifiedRows:(fallbackRows.length?fallbackRows:pool);
           return eligiblePool.slice().sort((a,b)=>b.fallbackScore-a.fallbackScore ||
             (b.touchesPerGame||b.targetsPerGame||0)-(a.touchesPerGame||a.targetsPerGame||0))[0];
         }).filter(Boolean);
