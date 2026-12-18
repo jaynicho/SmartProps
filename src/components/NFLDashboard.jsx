@@ -35,6 +35,8 @@ const hasVerifiedFanDuelLine = line => Boolean(line && String(line.side || "Over
   line.line !== null && line.line !== undefined && Number.isFinite(Number(line.line)) &&
   line.odds !== null && line.odds !== undefined && Number.isFinite(Number(line.odds)));
 
+const teamLogoUrl = team => { const abbr = String(team?.abbreviation || team?.shortDisplayName || "").toLowerCase(); return abbr ? `https://a.espncdn.com/i/teamlogos/nfl/500/${abbr}.png` : ""; };
+
 const STADIUMS = {
   "Lumen Field": { lat:47.5952, lon:-122.3316, roof:"Open-air" },
   "Melbourne Cricket Ground": { lat:-37.8200, lon:144.9834, roof:"Open-air" },
@@ -363,7 +365,7 @@ export default function NFLDashboard() {
         }).filter(Boolean);
         return <article className="nfl-game-card nfl-matchup-card" key={game.id}>
           <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
-          <div className="nfl-matchup-title"><b>{away.abbreviation||away.name||"AWAY"} <span>@</span> {home.abbreviation||home.name||"HOME"}</b><small>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</small></div>
+          <div className="nfl-matchup-title"><b style={{display:"flex",alignItems:"center",gap:8}}>{teamLogoUrl(away)&&<img src={teamLogoUrl(away)} alt="" style={{width:28,height:28,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{away.abbreviation||away.name||"AWAY"} <span>@</span> {teamLogoUrl(home)&&<img src={teamLogoUrl(home)} alt="" style={{width:28,height:28,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{home.abbreviation||home.name||"HOME"}</b><small>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</small></div>
           {(() => {
             const stadium = STADIUMS[game.venue];
             const weather = weatherByGame[String(game.id)];
@@ -390,7 +392,7 @@ export default function NFLDashboard() {
             const row=gameLeads.find(item=>item.team===(team.abbreviation||team.name));
             const isAway=index===0;
             return <div className="nfl-team-prop-group" key={team.id||team.abbreviation||team.name}>
-              <div className="nfl-market-team"><div><b>{team.name|| (isAway?"Away":"Home")}</b><small>{isAway?"AWAY":"HOME"}{(isAway?projection?.awayPoints:projection?.homePoints) != null ? " · PROJ " + (isAway?projection.awayPoints:projection.homePoints) : ""}</small></div><strong>{isAway?(markets?.awaySpread??"—"):(markets?.homeSpread??"—")}</strong><strong>{isAway?(markets?.awayMoneyline??"—"):(markets?.homeMoneyline??"—")}</strong><strong>{markets?.total?(isAway?"O ":"U ")+markets.total:"—"}</strong></div>
+              <div className="nfl-market-team"><div style={{display:"flex",alignItems:"center",gap:9}}>{teamLogoUrl(team)&&<img src={teamLogoUrl(team)} alt="" style={{width:30,height:30,objectFit:"contain",flexShrink:0}} onError={e=>{e.currentTarget.style.display="none";}}/>}<div><b>{team.name|| (isAway?"Away":"Home")}</b><small>{isAway?"AWAY":"HOME"}{(isAway?projection?.awayPoints:projection?.homePoints) != null ? " · PROJ " + (isAway?projection.awayPoints:projection.homePoints) : ""}</small></div><strong>{isAway?(markets?.awaySpread??"—"):(markets?.homeSpread??"—")}</strong><strong>{isAway?(markets?.awayMoneyline??"—"):(markets?.homeMoneyline??"—")}</strong><strong>{markets?.total?(isAway?"O ":"U ")+markets.total:"—"}</strong></div>
               <div className="nfl-card-team-slot">
                 <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b>{row?.qualified?<span className="nfl-tier-qualified">QUALIFIED</span>:matchupFilter==="all"?<span className="nfl-tier-best">BEST AVAILABLE</span>:null}</div>
                 {row&&(matchupFilter==="all"||row.qualified)?<div className="nfl-card-lead"><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}</div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible player with a verified FanDuel pregame Over line and odds. No pick will be shown."}</div>}
