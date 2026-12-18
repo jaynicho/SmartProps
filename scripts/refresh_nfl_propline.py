@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Refresh upcoming NFL FanDuel player props from the existing PropLine key.
 
-Only main Over lines for rushing yards, receiving yards and receptions are
-stored. Missing markets stay missing; no lines or prices are estimated.
+Only main Over/Under lines for passing yards, rushing yards, receiving yards
+and receptions are stored. Missing markets stay missing; no lines or prices
+are estimated.
 """
 import json
 import os
@@ -13,8 +14,9 @@ from pathlib import Path
 
 API_KEY = os.getenv("PROPLINE_API_KEY", "").strip()
 BASE = "https://api.prop-line.com/v1"
-MARKETS = ["player_rush_yds", "player_reception_yds", "player_receptions"]
+MARKETS = ["player_pass_yds", "player_rush_yds", "player_reception_yds", "player_receptions"]
 MARKET_LABELS = {
+    "player_pass_yds": "passingYards",
     "player_rush_yds": "rushingYards",
     "player_reception_yds": "receivingYards",
     "player_receptions": "receptions",
@@ -115,7 +117,8 @@ def main():
             if key not in MARKET_LABELS:
                 continue
             for outcome in market.get("outcomes", []):
-                if str(outcome.get("name", "")).lower() != "over":
+                outcome_side = str(outcome.get("name", "")).strip().title()
+                if outcome_side not in ("Over", "Under"):
                     continue
                 if outcome.get("point") is None or outcome.get("price") is None:
                     continue
@@ -128,7 +131,7 @@ def main():
                     "providerMarket": key,
                     "line": outcome["point"],
                     "odds": outcome["price"],
-                    "side": "Over",
+                    "side": outcome_side,
                     "lineType": outcome.get("line_type", "main"),
                     "updatedAt": outcome.get("last_seen_at") or outcome.get("last_update"),
                 })
@@ -212,7 +215,7 @@ def main():
         "eventsCount": len(collected),
         "propsCount": total,
         "marketsRequested": MARKETS,
-        "limitations": "Main Over lines only. Pregame prices refresh before kickoff and are frozen at kickoff. Games without a verified pregame capture are not assigned live prices. Missing FanDuel markets are not estimated.",
+        "limitations": "Main Over/Under lines for passing yards, rushing yards, receiving yards and receptions. Pregame prices refresh before kickoff and are frozen at kickoff. Games without a verified pregame capture are not assigned live prices. Missing FanDuel markets are not estimated.",
         "failures": failures,
         "events": collected,
     }
