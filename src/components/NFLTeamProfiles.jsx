@@ -17,7 +17,7 @@ const getSeason = (p,key) => p?.season?.[key] ?? null;
 const getWindow = (p,window,key) => p?.windows?.[window]?.[key] ?? null;
 const statLabel = key => ({passingYards:"Passing yards",passingTD:"Passing TDs",interceptions:"Interceptions",completions:"Completions",attempts:"Pass attempts",rushingYards:"Rushing yards",rushingAttempts:"Carries",rushingTD:"Rushing TDs",receivingYards:"Receiving yards",receptions:"Receptions",targets:"Targets",receivingTD:"Receiving TDs"}[key]||key);
 const rankTier = (rank,total) => !rank||!total ? "unranked" : rank<=10 ? "soft" : rank<=20 ? "neutral" : "tough";
-const normalizeId = value => String(value||"").replace(/^espn:/,"").replace(/\\D/g,"");
+const normalizeId = value => String(value||"").replace(/^espn:/,"").replace(/\D/g,"");
 const metricCard = {background:"#eef2f6",border:"1px solid #cbd5e1",borderRadius:10,padding:"12px",minWidth:0,color:"#1e293b"};
 const sectionCard = {background:"#f1f5f9",border:"1px solid #cbd5e1",borderRadius:12,padding:14,color:"#1e293b",marginTop:14};
 
@@ -50,7 +50,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const injuryByName = new Map((injuryData?.players || []).map(item => [normalize(item.player), item]));
   const playerAvailability = p => {
     const report = injuryByName.get(normalize(p?.player));
-    const status = String(report?.status || "").trim().toUpperCase().replace(/[_-]+/g," ").replace(/\\s+/g," ");
+    const status = String(report?.status || "").trim().toUpperCase().replace(/[_-]+/g," ").replace(/\s+/g," ");
     if (!injuryFeedFresh) return { label:"STATUS UNVERIFIED", kind:"unknown", detail:"Injury report is missing or older than 6 hours." };
     if (!report) return { label:"NOT LISTED", kind:"unknown", detail:"No player-specific status was supplied by the current injury report." };
     if (["ACTIVE","HEALTHY","AVAILABLE"].includes(status)) return { label:"ACTIVE", kind:"active", detail:"Listed as " + status + " on the current injury report." };
