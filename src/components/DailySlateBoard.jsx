@@ -8,7 +8,7 @@ export default function DailySlateBoard({onSelectPlayer,onAddLeg}){
  const slate=useMemo(()=>data?buildDailySlate(data,odds,{minOdds:-180,maxOdds:150,minMinutes:22,maxAgeMs:2*60*60*1000}):null,[data,odds]);
  if(error)return <div className="note-box">{error}. Existing NBA pages are unaffected.</div>;
  if(!slate)return <div className="empty">Loading ESPN and FanDuel data…</div>;
- const props=slate.qualifyingProps.filter(p=>(market==="all"||p.metric===market)&&(opponent==="all"||p.opponent===opponent));
+ const props=slate.qualifyingProps.filter(p=>(market==="all"||p.metric===market)&&(opponent==="all"||p.opponent===opponent)&&(rank===30||(p.dvpRank!==null&&p.dvpRank>=31-rank)));
  const teams=[...new Set(slate.qualifyingProps.map(p=>p.opponent))].sort();
  const add=p=>{if(legs.some(x=>x.playerId===p.playerId))return;setLegs(v=>[...v,p]);onAddLeg?.(p)};
  return <div className="pm-home">
