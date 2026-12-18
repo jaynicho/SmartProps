@@ -16,7 +16,7 @@ const latestStatus = game => game.statusState === "in" ? "LIVE" : game.statusSta
 const BLOCKED_INJURY_STATUSES = new Set(["OUT","DOUBTFUL","QUESTIONABLE","IR","INJURED RESERVE","RESERVE/INJURED","PUP","PHYSICALLY UNABLE TO PERFORM","NFI","NON-FOOTBALL INJURY","SUSPENDED","SUSPENSION","INACTIVE","NOT PLAYING","NOT EXPECTED TO PLAY","DNP"]);
 const normalizeInjuryStatus = value => String(value || "").trim().toUpperCase().replace(/[_-]+/g," ").replace(/\s+/g," ");
 const normalizePlayerName = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g,"");
-const normalizeProviderPlayerId = value => String(value || "").replace(/\\D/g,"");
+const normalizeProviderPlayerId = value => String(value || "").replace(/\D/g,"");
 const findFanDuelOutcome = (outcomes, player, marketKey) => {
   const candidates = (outcomes || []).filter(outcome => outcome.market === marketKey);
   const playerId = normalizeProviderPlayerId(player.playerId);
