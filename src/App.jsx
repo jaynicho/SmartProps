@@ -114,8 +114,7 @@ export default function App(){
      const slot=feeds.position_defense?.player_positions?.[String(r.player_id)]||feeds.position_defense?.player_positions?.[String(p.id)]||null;
      const pos=String(slot?.position||"").toUpperCase();
      const positionGames=Number(slot?.position_games_last5||0);
-     if(!pos||positionGames<3)continue;
-     const defenseRow=positionDefenseRows.find(row=>normalizeDvpTeam(row.team)===normalizeDvpTeam(opponent)&&String(row.position||"").toUpperCase()===pos);
+     const defenseRow=pos&&positionGames>=3?positionDefenseRows.find(row=>normalizeDvpTeam(row.team)===normalizeDvpTeam(opponent)&&String(row.position||"").toUpperCase()===pos):null;
      for(const stat of ["points","rebounds","assists"]){
       const rank=Number(defenseRow?.[stat+"_allowed_rank_l10"]);
       const rankCount=Number(defenseRow?.[stat+"_allowed_rank_count_l10"]);
