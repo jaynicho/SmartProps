@@ -143,7 +143,7 @@ def main():
                 player_id, team, opponent = player_identity(player_name, event)
                 rows.append({
                     "player": player_name,
-                    "player_id": str(player.get("playerId") or "") or None,
+                    "player_id": player_id,
                     "team": team,
                     "opponent": opponent,
                     "market": MARKETS[market_key],
