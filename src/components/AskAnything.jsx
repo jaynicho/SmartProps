@@ -83,7 +83,8 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const avg=rows=>rows.length?rows.reduce((s,g)=>s+Number(g[market.key]),0)/rows.length:null;
    const hit=rows=>{const valid=rows.filter(g=>Number(g[market.key])!==actualLine);return {hits:valid.filter(g=>side==="under"?Number(g[market.key])<actualLine:Number(g[market.key])>actualLine).length,total:valid.length};};
    const propEvent=(nflFeeds.props?.events||[]).find(e=>String(e.gameId)===String(game?.id));
-   const outcomes=(propEvent?.outcomes||[]).filter(o=>o.market===market.key&&clean(o.player)===clean(player.player));
+   const playerOutcomes=(propEvent?.outcomes||[]).filter(o=>clean(o.player)===clean(player.player));
+   const outcomes=playerOutcomes.filter(o=>o.market===market.key);
    const quoteCandidates=outcomes.filter(o=>Number.isFinite(Number(o.line))&&Number.isFinite(Number(o.odds)));
    const quote=quoteCandidates.find(o=>(line===null||Number(o.line)===line)&&String(o.side||"Over").toLowerCase()===side)||null;
    const actualLine=line??(quote?Number(quote.line):null),price=quote?Number(quote.odds):null;
@@ -103,8 +104,10 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const defenseText=defense&&rank!==null?oppName+" ranks #"+rank+"/"+ordered.length+" against "+player.position+"s for "+market.label.toLowerCase()+", allowing "+(allowed!==null?allowed.toFixed(1)+" per game":"—")+(defenseL10!==null?"; "+Number(defenseL10).toFixed(1)+" over its last "+(defense.windows?.L10?.gamesPlayed||10)+" games":"")+". ":defense?oppName+" allowed "+(defenseL10!==null?Number(defenseL10).toFixed(1)+" "+market.label.toLowerCase()+" per game over its last "+(defense.windows?.L10?.gamesPlayed||10)+" games":"a rate unavailable")+". Its season sample is "+defenseCoverage.sample+"/"+defenseCoverage.expected+" completed games, so I’m withholding a season rank. ":"The opponent’s verified positional allowance for "+market.label.toLowerCase()+" is unavailable. ";
    const sampleText=l10?.total?(side==="under"?"he stayed under":"he cleared")+" this number in "+l10.hits+" of "+l10.total+" recent games":"the available game log has no complete recent sample";
    const lineStory=actualLine!==null?"At "+actualLine+" "+market.label.toLowerCase()+", "+sampleText+". "+(price===null?"No matching FanDuel price is available, so the price edge cannot be calculated. ":""):market.key==="passingYards"?"FanDuel has not returned a verified passing-yards line for this matchup yet, so a price edge cannot be calculated. ":"No verified FanDuel prop line is available in the current feed, so a hit rate and price edge cannot be calculated. ";
+   const alternateQuotes=playerOutcomes.filter(o=>o.market!==market.key&&Number.isFinite(Number(o.line))&&Number.isFinite(Number(o.odds))).slice(0,3);
+   const alternateText=!quote&&alternateQuotes.length?"Verified FanDuel alternatives for "+player.player+": "+alternateQuotes.map(o=>o.market.replace(/([A-Z])/g," $1").toLowerCase()+" "+String(o.side||"Over").toLowerCase()+" "+o.line+" ("+(Number(o.odds)>0?"+":"")+o.odds+")").join("; ")+". ":"";
    const availability=injury?.status?player.player+" is listed as "+String(injury.status).toLowerCase()+(injury.detail?" ("+injury.detail+")":"")+". ":"";
-   const answer=matchupText+formText+defenseText+lineStory+availability;
+   const answer=matchupText+formText+defenseText+lineStory+alternateText+availability;
    const result={kind:"nfl",player:player.player,team:teamName,position:player.position,opponent:oppName||"Not confirmed",market,line:actualLine,side,price,l5avg,seasonAvg,l10,l5,rank,total:ordered.length,tier,injury:injury?.status||"NO LISTING",answer};
     setAnalysis(result);setMessages(old=>[...old,userMessage,{role:"assistant",text:answer,metrics:[{label:"DEF VS POSITION",value:rank?"#"+rank+"/"+ordered.length+" · "+tier:defenseCoverage?"UNRANKED · "+defenseCoverage.sample+"/"+defenseCoverage.expected:"—"},{label:"EDGE",value:edge===null?"—":(edge>0?"+":"")+edge.toFixed(1)+"%"},{label:"PROB",value:probability===null?"—":probability.toFixed(1)+"%"}]}]);setQuestion("");return;
   }
