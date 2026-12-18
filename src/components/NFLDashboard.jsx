@@ -416,20 +416,6 @@ if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile
         const reason = gameDiagnostics.get(String(game.id))?.reason;
         return reason ? <div className="nfl-empty" key={game.id}><b>{game.awayTeam?.abbreviation || game.awayTeam?.name} @ {game.homeTeam?.abbreviation || game.homeTeam?.name}</b><br/>{reason}</div> : null;
       })}</div>}
-      <div className="nfl-best-pass"><b>INJURY REPORT: {availabilityFeedFresh ? "CURRENT · " + new Date(injuryUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "UNAVAILABLE / STALE"}</b><span>Only current-roster players with an explicit ESPN Active, Healthy or Available status are eligible. Missing or unrecognized status is excluded, along with OUT, doubtful, questionable, injured reserve, PUP, suspended and inactive.</span></div>
-      <div className="nfl-best-pass"><b>VERIFIED FANDUEL LINES: {matchupResearch.filter(row=>hasVerifiedFanDuelLine(row.fanDuelLine)).length}</b><span>Only players with an actual FanDuel main Over line and numeric odds can appear as team picks. Missing markets are excluded, never estimated.</span></div>
-    </section>
-
-    <section className="nfl-section">
-      <div className="nfl-section-head"><div><div className="eyebrow">PLAYER FORM</div><h3>Player database</h3></div><span className="nfl-count">{players.length} players</span></div>
-      <div className="nfl-player-tools">
-        <div className="field"><label>Search player or team</label><div className="nfl-search"><Search size={15}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search RB, WR, TE or FB…"/></div></div>
-        <div className="field"><label>Position</label><select className="select" value={position} onChange={event=>setPosition(event.target.value)}>{["All skill positions","RB","WR","TE","FB"].map(value=><option key={value}>{value}</option>)}</select></div>
-        <div className="field"><label>Market</label><select className="select" value={market} onChange={event=>setMarket(event.target.value)}>{MARKETS.map(item=><option key={item.key} value={item.key}>{item.label}</option>)}</select></div>
-      </div>
-      <div className="table-wrap"><table><thead><tr><th>Player</th><th>Pos</th><th>Team</th><th>GP</th><th>L5</th><th>L10</th><th>Season</th></tr></thead><tbody>
-        {players.slice(0,100).map(player=><tr key={player.playerId}><td className="player-name">{player.player}</td><td>{player.position}</td><td>{player.teamAbbreviation||player.team}</td><td>{player.season?.gamesPlayed||0}</td><td>{fmt(player.windows?.L5?.[market])}</td><td>{fmt(player.windows?.L10?.[market])}</td><td>{fmt(player.season?.[market])}</td></tr>)}
-      </tbody></table>{!players.length&&<div className="empty">No players match this search.</div>}</div>
     </section>
 
     <section className="nfl-section">
