@@ -11,7 +11,7 @@ const NFL_LOGO_ABBR = {
   lasvegas:"lv",raiders:"lv",lachargers:"lac",chargers:"lac",losangeleschargers:"lac",larams:"lar",rams:"lar",losangelesrams:"lar",
   miami:"mia",dolphins:"mia",minnesota:"min",vikings:"min",newengland:"ne",patriots:"ne",neworleans:"no",saints:"no",
   newyorkgiants:"nyg",giants:"nyg",newyorkjets:"nyj",jets:"nyj",philadelphia:"phi",eagles:"phi",pittsburgh:"pit",steelers:"pit",
-  sanfrancisco:"sf",49ers:"sf",seattle:"sea",seahawks:"sea",tampabay:"tb",buccaneers:"tb",tennessee:"ten",titans:"ten",
+  sanfrancisco:"sf","49ers":"sf",seattle:"sea",seahawks:"sea",tampabay:"tb",buccaneers:"tb",tennessee:"ten",titans:"ten",
   washington:"wsh",commanders:"wsh"
 };
 const opponentLogoUrl = (value, teamId) => {
