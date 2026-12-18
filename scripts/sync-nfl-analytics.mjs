@@ -94,7 +94,7 @@ function summarizeGames(games) {
   return result;
 }
 
-export function buildNFLAnalytics(games, meta = {}) {
+export function buildNFLAnalytics(games, meta = {}, slateGames = []) {
   const byPlayer = new Map();
   for (const game of games) {
     const key = String(game.playerId);
@@ -108,7 +108,7 @@ export function buildNFLAnalytics(games, meta = {}) {
     const windows = {};
     for (const n of [5,10,15,20]) windows["L"+n] = summarizeGames(rows.slice(0,n));
     players.push({
-      playerId, player: latest.player, position: latest.position, team: latest.team, teamAbbreviation: latest.teamAbbreviation,
+      playerId, player: latest.player, position: latest.position, team: latest.team, teamId: latest.teamId, teamAbbreviation: latest.teamAbbreviation,
       opponent: latest.opponent, games: rows, season: summarizeGames(rows), windows
     });
   }
@@ -137,7 +137,7 @@ export function buildNFLAnalytics(games, meta = {}) {
     meta: { sport: "NFL", season: YEAR, source: "ESPN public NFL game summaries", generatedAt: new Date().toISOString(),
       completedGames: new Set(games.map(g=>g.gameId)).size, playerGameRows: games.length, playerCount: players.length,
       propsLinesStatus: "unavailable", limitations: "Historical player game logs and opponent-position allowances only. No verified FanDuel player prop lines or live depth-chart feed are included.", ...meta },
-    players, defenses
+    players, defenses, slateGames
   };
 }
 
@@ -180,7 +180,31 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
   });
   const rows = games.flat();
   if (!completed.length || !rows.length) throw new Error("NFL analytics validation failed: ESPN returned no completed games or no parsed player statistics. Existing output was preserved.");
-  const data = buildNFLAnalytics(rows, { season, scheduledGames: events.length });
+  const slateGames = events.map(event => {
+    const competition = event.competitions?.[0] || {};
+    const competitors = competition.competitors || [];
+    const mapTeam = competitor => ({
+      id: String(competitor.team?.id || ""),
+      name: competitor.team?.displayName || competitor.team?.name || "",
+      abbreviation: competitor.team?.abbreviation || "",
+      homeAway: competitor.homeAway || "",
+      score: competitor.score ?? null,
+      record: (competitor.records || []).find(record => record.type === "total")?.summary || competitor.records?.[0]?.summary || ""
+    });
+    const status = event.status?.type || {};
+    return {
+      id: String(event.id), date: event.date || null,
+      name: event.name || event.shortName || "",
+      status: status.detail || status.description || "Scheduled",
+      statusState: status.state || "pre",
+      completed: status.completed === true,
+      homeTeam: mapTeam(competitors.find(team => team.homeAway === "home") || {}),
+      awayTeam: mapTeam(competitors.find(team => team.homeAway === "away") || {}),
+      venue: competition.venue?.fullName || "",
+      broadcast: (competition.broadcasts || []).flatMap(item => item.names || []).filter(Boolean)
+    };
+  });
+  const data = buildNFLAnalytics(rows, { season, scheduledGames: events.length }, slateGames);
   if (data.players.length < 10 || data.meta.completedGames < 5) throw new Error("NFL analytics validation failed: insufficient player/game coverage. Existing output was preserved.");
   await fs.mkdir(path.dirname(output), { recursive: true });
   const temp = output + ".tmp";
