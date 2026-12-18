@@ -2026,3 +2026,34 @@
 .sp-app.light-mode :is(.pm-research-explanation,.pm-market-tabs button.active,.pm-template-tabs button.active,.pm-template-filters button.active,.pm-team-tabs button.active,.pm-profile-crumb .pm-crumb-back,.pm-profile-actions .pm-back-to-props,.sp-theme-toggle){
   color:#334155!important;
 }
+
+
+/* Final no-green theme pass: convert every green UI accent/surface to neutral light grey. */
+.sp-app :is(.side-link.active,.sp-nav-item.active,.pm-team-tabs button.active,.market-tabs button.selected,.pm-market-tabs button.active,.pm-template-tabs button.active,.pm-template-filters button.active,.pm-team-tabs button.active,.pm-zone-game-active,.pm-profile-crumb .pm-crumb-back,.pm-profile-actions .pm-back-to-props,.sp-freshness-summary.all-fresh,.sp-freshness,.sp-freshness-item,.note-box,.pm-research-explanation,.btn.primary,.add-prop-btn,.sp-ask-online,.sp-live-indicator,.good,.live-dot,.source-dot,.dot,.heading-period,.quick-stat .stat-live,.matchup-at,.prop-price,.prop-line small,.team-chip:hover,.btn:hover,.input:focus,.select:focus){
+  background-color:#d9e0e6!important;
+  background-image:none!important;
+  border-color:#b9c4ce!important;
+  box-shadow:none!important;
+  color:#344454!important;
+}
+.sp-app :is(.side-link.active,.sp-nav-item.active,.market-tabs button.selected,.pm-market-tabs button.active,.pm-template-tabs button.active,.pm-template-filters button.active,.pm-team-tabs button.active,.pm-zone-game-active,.pm-profile-crumb .pm-crumb-back,.pm-profile-actions .pm-back-to-props,.btn.primary,.add-prop-btn,.team-chip:hover,.btn:hover){
+  color:#344454!important;
+}
+.sp-app :is(.good,.live-dot,.source-dot,.dot,.sp-ask-online,.sp-live-indicator,.sp-sidebar-foot i,.sp-live-indicator i,.sp-sidebar-foot b i){
+  color:#d9e0e6!important;
+  background-color:#d9e0e6!important;
+  box-shadow:none!important;
+}
+.sp-app :is(.side-link.active,.sp-nav-item.active){background:#d9e0e6!important;border-color:#b9c4ce!important}
+.sp-app .sp-brand-mark{background:#d9e0e6!important;color:#344454!important;box-shadow:none!important}
+.sp-app .btn.primary{background:#d9e0e6!important;border-color:#b9c4ce!important;color:#344454!important}
+.sp-app .note-box{background:#d9e0e6!important;border-color:#b9c4ce!important;color:#344454!important}
+.sp-app .pm-team-tabs button.active{background:#d9e0e6!important;border-color:#b9c4ce!important;color:#344454!important}
+.sp-app tr[style*="87,220,176"],.sp-app [style*="87,220,176"]{background:#d9e0e6!important;border-color:#b9c4ce!important;color:#344454!important}
+.sp-app.light-mode :is(.side-link.active,.sp-nav-item.active,.pm-team-tabs button.active,.market-tabs button.selected,.pm-market-tabs button.active,.pm-template-tabs button.active,.pm-template-filters button.active,.pm-zone-game-active,.pm-profile-crumb .pm-crumb-back,.pm-profile-actions .pm-back-to-props,.sp-freshness-summary.all-fresh,.sp-freshness,.sp-freshness-item,.note-box,.pm-research-explanation,.btn.primary,.add-prop-btn,.sp-ask-online,.sp-live-indicator,.good,.live-dot,.source-dot,.dot,.heading-period,.quick-stat .stat-live,.matchup-at,.prop-price,.prop-line small,.team-chip:hover,.btn:hover,.input:focus,.select:focus){
+  background-color:#e5e9ed!important;
+  background-image:none!important;
+  border-color:#cbd3da!important;
+  box-shadow:none!important;
+  color:#344454!important;
+}
