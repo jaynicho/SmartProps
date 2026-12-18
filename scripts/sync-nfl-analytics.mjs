@@ -34,7 +34,7 @@ async function getJson(url) {
   throw last;
 }
 
-export function parseNFLBoxscore(summary, game) {
+export function parseNFLBoxscore(summary, game, positionByPlayer = new Map()) {
   const rows = [];
   const groups = summary?.boxscore?.players || [];
   const competitors = game?.competitors || [];
@@ -51,7 +51,7 @@ export function parseNFLBoxscore(summary, game) {
         if (Array.isArray(raw)) labels.forEach((label, index) => { values[statKey(label)] = raw[index]; });
         else if (raw && typeof raw === "object") Object.assign(values, Object.fromEntries(Object.entries(raw).map(([k,v]) => [statKey(k),v])));
         const get = (...keys) => num(first(values, keys.map(statKey)));
-        const position = athlete.position?.abbreviation || athlete.position?.name || athlete.position || "";
+        const position = athlete.position?.abbreviation || athlete.position?.name || athlete.position || positionByPlayer.get(String(athlete.id || "")) || "";
         const row = {
           playerId: String(athlete.id || ""), player: athlete.displayName || athlete.fullName || athlete.name || "",
           position: String(position).toUpperCase(), team: team.name, teamId: team.id, teamAbbreviation: team.abbreviation,
@@ -157,20 +157,26 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
   const events = [...new Map(boards.flatMap(x => x.events || []).map(e => [String(e.id), e])).values()];
   console.log("NFL ESPN diagnostic:", JSON.stringify({ season, boardCount: boards.length, eventCounts: boards.map(x => (x.events || []).length), sampleBoardKeys: Object.keys(boards[0] || {}), sampleEvent: events[0] ? { id: events[0].id, date: events[0].date, status: events[0].status, season: events[0].season, week: events[0].week } : null }));
   const completed = events.filter(e => e.status?.type?.completed === true);
-  const firstTeamId = events[0]?.competitions?.[0]?.competitors?.[0]?.team?.id;
-  if (firstTeamId) {
-    const roster = await getJson(SITE + "/teams/" + firstTeamId + "/roster?season=" + season);
-    console.log("NFL ESPN roster diagnostic:", JSON.stringify({ keys: Object.keys(roster || {}), athletes: (roster.athletes || []).slice(0, 3).map(x => ({ id: x.id, fullName: x.fullName, position: x.position, items: x.items?.slice?.(0, 2)?.map(p => ({ id:p.id, fullName:p.fullName, position:p.position })) })) }));
+  const teamIds = [...new Set(completed.flatMap(event => (event.competitions?.[0]?.competitors || []).map(c => String(c.team?.id || "")).filter(Boolean)))];
+  const rosterResults = await mapLimit(teamIds, CONCURRENCY, teamId => getJson(SITE + "/teams/" + teamId + "/roster?season=" + season));
+  const positionByPlayer = new Map();
+  for (const roster of rosterResults) {
+    for (const group of roster.athletes || []) {
+      for (const athlete of group.items || []) {
+        const position = athlete.position?.abbreviation || athlete.position?.name || "";
+        if (athlete.id && position) positionByPlayer.set(String(athlete.id), String(position).toUpperCase());
+      }
+    }
   }
+  console.log("NFL roster positions loaded:", positionByPlayer.size, "players across", teamIds.length, "teams.");
   const games = await mapLimit(completed, CONCURRENCY, async event => {
     const summary = await getJson(SITE + "/summary?event=" + encodeURIComponent(event.id));
-    if (event.id === completed[0]?.id) console.log("NFL ESPN summary diagnostic:", JSON.stringify({ keys: Object.keys(summary || {}), boxscoreKeys: Object.keys(summary?.boxscore || {}), playerGroups: (summary?.boxscore?.players || []).map(g => ({ team: g.team?.displayName, keys: Object.keys(g), statistics: (g.statistics || []).map(c => ({ name: c.name, displayName: c.displayName, labels: c.labels, keys: c.keys, athleteCount: (c.athletes || []).length, sampleAthlete: c.athletes?.[0] })) })) }));
     const competition = event.competitions?.[0];
     const competitors = (competition?.competitors || []).map(c => ({
       team: teamInfo(c.team), opponent: teamInfo((competition?.competitors || []).find(o => o.id !== c.id)?.team)
     }));
     const game = { id: String(event.id), date: event.date, status: event.status?.type?.detail || "", competitors: competitors.map(c => ({team:c.team,opponent:c.opponent})) };
-    return parseNFLBoxscore(summary, game);
+    return parseNFLBoxscore(summary, game, positionByPlayer);
   });
   const rows = games.flat();
   if (!completed.length || !rows.length) throw new Error("NFL analytics validation failed: ESPN returned no completed games or no parsed player statistics. Existing output was preserved.");
