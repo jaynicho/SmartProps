@@ -130,7 +130,30 @@ function assessOpportunity({ defense, windows, l10Average, l20Average, seasonAve
 }
 
 
-export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], positionDefense = [], playerPositions = {}, shotcharts = {}, selectedTeams = null } = {}) {
+function injuryForPlayer(injuries, player) {
+  const name = normalize(player?.player || player?.name);
+  const id = String(player?.player_id || player?.id || "");
+  for (const group of injuries || []) for (const item of group.injuries || []) {
+    const athlete = item.athlete || {};
+    if ((id && String(athlete.id || item.id || "") === id) || (name && normalize(athlete.displayName || athlete.name) === name)) return item;
+  }
+  return null;
+}
+function blockedByInjury(item) {
+  if (!item) return false;
+  const status = String(item.status || "").toLowerCase();
+  const fantasy = String(item.details?.fantasyStatus?.abbreviation || "").toLowerCase();
+  const fantasyDescription = String(item.details?.fantasyStatus?.description || "").toLowerCase();
+  const type = String(item.type?.abbreviation || "").toLowerCase();
+  const typeName = String(item.type?.name || "").toLowerCase();
+  return /out|doubtful|questionable|day.to.day|game.time|suspend|inactive|injured reserve/.test(status) ||
+    ["out","o","d","dd","q","gtd","ofs"].includes(fantasy) ||
+    ["out","o","d","dd","q","gtd","ofs"].includes(fantasyDescription) ||
+    ["o","d","dd","q"].includes(type) ||
+    /injury_status_(out|doubtful|questionable|day_to_day)/.test(typeName);
+}
+
+export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], positionDefense = [], playerPositions = {}, shotcharts = {}, injuries = [], selectedTeams = null } = {}) {
   const selected = selectedTeams?.map(normalize);
   const rows = [];
   for (const event of odds?.events || []) {
@@ -140,8 +163,11 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const market = CORE[outcome.market] || CORE[outcome.provider_market];
       const line = num(outcome.line), price = num(outcome.odds);
       if (!market || line === null || price === null || String(outcome.side || "Over").toLowerCase() !== "over") continue;
+      if (outcome.line_type && String(outcome.line_type).toLowerCase() !== "main") continue;
       const player = findPlayer(outcome.player, roster, seasonPlayers);
       if (!player) continue;
+      const injury = injuryForPlayer(injuries, player);
+      if (blockedByInjury(injury)) continue;
       const team = player.team;
       const opponent = normalize(team) === normalize(home) ? away : normalize(team) === normalize(away) ? home : "";
       if (!opponent) continue;
