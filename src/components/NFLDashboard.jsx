@@ -16,6 +16,17 @@ const latestStatus = game => game.statusState === "in" ? "LIVE" : game.statusSta
 const BLOCKED_INJURY_STATUSES = new Set(["OUT","DOUBTFUL","QUESTIONABLE","IR","INJURED RESERVE","RESERVE/INJURED","PUP","PHYSICALLY UNABLE TO PERFORM","NFI","NON-FOOTBALL INJURY","SUSPENDED","SUSPENSION","INACTIVE","NOT PLAYING","NOT EXPECTED TO PLAY","DNP"]);
 const normalizeInjuryStatus = value => String(value || "").trim().toUpperCase().replace(/[_-]+/g," ").replace(/\s+/g," ");
 const normalizePlayerName = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g,"");
+const normalizeProviderPlayerId = value => String(value || "").replace(/\\D/g,"");
+const findFanDuelOutcome = (outcomes, player, marketKey) => {
+  const candidates = (outcomes || []).filter(outcome => outcome.market === marketKey);
+  const playerId = normalizeProviderPlayerId(player.playerId);
+  if (playerId) {
+    const byId = candidates.find(outcome => normalizeProviderPlayerId(outcome.playerId) === playerId && normalizeProviderPlayerId(outcome.playerId));
+    if (byId) return byId;
+  }
+  const playerName = normalizePlayerName(player.player);
+  return candidates.find(outcome => normalizePlayerName(outcome.player) === playerName) || null;
+};
 const VERIFIED_AVAILABLE_STATUSES = new Set(["ACTIVE","HEALTHY","AVAILABLE"]);
 const isVerifiedAvailable = status => VERIFIED_AVAILABLE_STATUSES.has(status);
 const hasVerifiedFanDuelLine = line => Boolean(line && String(line.side || "Over").toLowerCase() === "over" &&
@@ -190,7 +201,7 @@ export default function NFLDashboard() {
               l10: player.windows?.L10?.[item.key] ?? null, l5Games: games, usageKey, usageAvg: Number.isFinite(Number(usageAvg)) ? Number(usageAvg) : null,
               defenseAllowed: Number(allowance[item.key]), defenseRank: rank, defenseGames: allowance.gamesPlayed || 0, playerId: player.playerId,
               qualified, missReason, fallbackScore, fallbackEligible, targetsPerGame: safeNumber(targetsPerGame), carriesPerGame: safeNumber(carriesPerGame), touchesPerGame,
-              fanDuelLine: (propEvent?.outcomes || []).find(outcome => outcome.market === item.key && String(outcome.player || "").trim().toLowerCase() === String(player.player || "").trim().toLowerCase()) || null
+              fanDuelLine: findFanDuelOutcome(propEvent?.outcomes, player, item.key)
             });
           }
         }
