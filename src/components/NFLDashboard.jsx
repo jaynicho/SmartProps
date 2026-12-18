@@ -139,20 +139,32 @@ export default function NFLDashboard() {
             const usageKey = ["RB","FB"].includes(player.position) && item.key === "rushingYards" ? "rushingAttempts" : "targets";
             const usageAvg = player.windows?.L5?.[usageKey];
             const minimumUsage = item.key === "rushingYards" ? 8 : ["RB","FB"].includes(player.position) ? 2 : 4;
-            if (rank > 10 || games < 3 || !Number.isFinite(Number(l5)) || !Number.isFinite(Number(season)) || Number(l5) <= 0 || Number(l5) < Number(season) * 0.85 || !Number.isFinite(Number(usageAvg)) || Number(usageAvg) < minimumUsage) continue;
+            const hasProduction = Number.isFinite(Number(l5)) && Number(l5) > 0 && Number.isFinite(Number(season));
+            const rolePass = games >= 3 && hasProduction && Number(l5) >= Number(season) * 0.85 &&
+              Number.isFinite(Number(usageAvg)) && Number(usageAvg) >= minimumUsage;
+            const qualified = rank <= 10 && rolePass;
+            const missReason = rank > 10 ? "DvP #" + (33 - rank) + "/32" :
+              games < 3 ? "L5 sample under 3 games" :
+              !hasProduction ? "L5 production unavailable" :
+              Number(l5) < Number(season) * 0.85 ? "L5 production below season avg" :
+              !Number.isFinite(Number(usageAvg)) || Number(usageAvg) < minimumUsage ? "Low recent role volume" : "";
+            const fallbackScore = (11 - Math.min(rank, 11)) * 12 +
+              (Number.isFinite(Number(usageAvg)) ? Number(usageAvg) : 0) * 2 +
+              (hasProduction ? Math.max(0, Number(l5) - Number(season)) : 0);
             rows.push({
               gameId: game.id, gameDate: game.date, player: player.player, position: player.position,
               team: offense.abbreviation || offense.name, opponent: defense.abbreviation || defense.name,
-              market: item.label, marketKey: item.key, l5: Number(l5), season: Number(season),
-              l10: player.windows?.L10?.[item.key] ?? null, l5Games: games, usageKey, usageAvg: Number(usageAvg),
+              market: item.label, marketKey: item.key, l5: hasProduction ? Number(l5) : null, season: Number.isFinite(Number(season)) ? Number(season) : null,
+              l10: player.windows?.L10?.[item.key] ?? null, l5Games: games, usageKey, usageAvg: Number.isFinite(Number(usageAvg)) ? Number(usageAvg) : null,
               defenseAllowed: Number(allowance[item.key]), defenseRank: rank, defenseGames: allowance.gamesPlayed || 0, playerId: player.playerId,
+              qualified, missReason, fallbackScore,
               fanDuelLine: (propEvent?.outcomes || []).find(outcome => outcome.market === item.key && String(outcome.player || "").trim().toLowerCase() === String(player.player || "").trim().toLowerCase()) || null
             });
           }
         }
       }
     }
-    return rows.sort((a,b) => a.defenseRank-b.defenseRank || ((b.l5-(b.season??b.l5))-(a.l5-(a.season??a.l5)))).slice(0,24);
+    return rows.sort((a,b) => Number(b.qualified)-Number(a.qualified) || b.fallbackScore-a.fallbackScore);
   }, [data, visibleGames, propData, availabilityFeedFresh, injuryData, currentRosterPlayerIds]);
 
   const rankedDefenses = useMemo(() => {
@@ -176,7 +188,8 @@ export default function NFLDashboard() {
       </div>
 
       {visibleGames.length ? <div className="nfl-game-grid">{visibleGames.map(game=>{
-        const gameLeads=matchupResearch.filter(row=>String(row.gameId)===String(game.id)).slice(0,2);
+        const gameRows=matchupResearch.filter(row=>String(row.gameId)===String(game.id));
+        const gameLeads=[away,home].map(team=>gameRows.filter(row=>row.team===(team.abbreviation||team.name)).sort((a,b)=>Number(b.qualified)-Number(a.qualified)||b.fallbackScore-a.fallbackScore)[0]).filter(Boolean);
         const away=game.awayTeam||{},home=game.homeTeam||{},markets=game.odds||null,projection=game.projection||null;
         return <article className="nfl-game-card nfl-matchup-card" key={game.id}>
           <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
@@ -185,7 +198,13 @@ export default function NFLDashboard() {
           <div className="nfl-market-team"><div><b>{away.name||"Away"}</b><small>AWAY{projection?.awayPoints != null ? " · PROJ " + projection.awayPoints : ""}</small></div><strong>{markets?.awaySpread??"—"}</strong><strong>{markets?.awayMoneyline??"—"}</strong><strong>{markets?.total?"O "+markets.total:"—"}</strong></div>
           <div className="nfl-market-team"><div><b>{home.name||"Home"}</b><small>HOME{projection?.homePoints != null ? " · PROJ " + projection.homePoints : ""}</small></div><strong>{markets?.homeSpread??"—"}</strong><strong>{markets?.homeMoneyline??"—"}</strong><strong>{markets?.total?"U "+markets.total:"—"}</strong></div>
           <div className="nfl-card-section-label">BEST AVAILABLE PLAYER MATCHUP</div>
-          {gameLeads.length?gameLeads.map(row=><div className="nfl-card-lead" key={row.playerId+"-"+row.marketKey}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{row.defenseRank}/32 soft</span><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {fmt(row.usageAvg)} {row.usageKey==="rushingAttempts"?"carries":"targets"}/game</small></div>):<div className="nfl-card-unavailable">{gameDiagnostics.get(String(game.id))?.reason || "No qualifying player for this game. No substitute was added."}</div>}
+          {[away,home].map(team=>{
+            const row=gameLeads.find(item=>item.team===(team.abbreviation||team.name));
+            return <div className="nfl-card-team-slot" key={team.id||team.abbreviation||team.name}>
+              <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b><span className={row?.qualified?"nfl-tier-qualified":"nfl-tier-best"}>{row?.qualified?"QUALIFIED":"BEST AVAILABLE"}</span></div>
+              {row?<div className="nfl-card-lead"><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {fmt(row.usageAvg)} {row.usageKey==="rushingAttempts"?"carries":"targets"}/game</small>{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}</div>:<div className="nfl-card-unavailable">No current-roster player has a fresh, explicit Active / Healthy / Available status and usable matchup data.</div>}
+            </div>;
+          })}
           <div className="nfl-card-source">Spread / ML / total: {markets?.sportsbook || (data.meta?.gameOddsSource ? "ESPN odds feed connected · no odds returned for this game" : "Odds feed not connected")} · {markets?.updatedAt ? new Date(markets.updatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : data.meta?.gameOddsUpdatedAt ? "Last feed refresh " + new Date(data.meta.gameOddsUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "not available"}</div>
         </article>;
       })}</div> : <div className="nfl-empty">{filter==="Today"?"No NFL game is scheduled today in the current slate feed. Use Upcoming to see the next games.":"No games are available in this schedule snapshot."}</div>}
