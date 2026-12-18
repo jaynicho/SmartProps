@@ -43,7 +43,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   const normalized=q.toLowerCase();
   if(league==="NFL"){
    const feed=nflFeeds.data,players=feed?.players||[];
-   if(!feed){setMessages(old=>[...old,userMessage,{role:"assistant",text:nflFeeds.loading?"NFL research feeds are loading. Please send the question again in a moment.":"NFL data is unavailable right now: "+(nflFeeds.error||"no feed response")+". I won't invent stats, DvP ranks or FanDuel lines."}]);setQuestion("");return;}
+   if(!feed){setMessages(old=>[...old,userMessage,{role:"assistant",text:nflFeeds.loading?"The NFL research feed is still loading. Try that question again in a moment.":"I can’t complete this matchup read because the NFL research feed is unavailable right now."}]);setQuestion("");return;}
    const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
    const mentioned=players.filter(p=>{const n=clean(p.player);return n&&(" "+normalized.replace(/[^a-z0-9]+/g," ")+" ").includes(" "+n+" ");}).sort((a,b)=>clean(b.player).length-clean(a.player).length);
    const player=mentioned[0]||null;
@@ -80,14 +80,18 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const l5avg=avg(last5),seasonAvg=player.season?.[market.key]??null;
    const tier=rank===null?"UNRANKED":rank<=10?"TOUGH":rank<=20?"NEUTRAL":"SOFT";
    const teamName=player.team||"Team unavailable",oppName=opponent?.name||opponent?.displayName||"Opponent not confirmed";
-   const form= l5avg===null?"L5 game-log average unavailable": "L5 "+market.label+" average "+l5avg.toFixed(1);
-   const seasonText=seasonAvg===null?"season average unavailable":"season average "+Number(seasonAvg).toFixed(1);
-   const rankText=rank===null?"No verified position-specific defensive rank for this matchup.":oppName+" ranks #"+rank+"/"+ordered.length+" against "+player.position+"s for "+market.label.toLowerCase()+" ("+tier.toLowerCase()+").";
-   const lineText=actualLine===null?"No verified FanDuel line was found; add a line to calculate a hit rate.":(side.toUpperCase()+" "+actualLine+(l10?" · L10 "+l10.hits+"/"+l10.total+" · L5 "+l5.hits+"/"+l5.total:" · verified game-log sample unavailable"));
-   const injuryText=injury?"Injury feed: "+injury.status+(injury.detail?" · "+injury.detail:"")+".":"No matching player injury entry in the current feed.";
-   const answer=player.player+" ("+teamName+" · "+player.position+") — "+form+"; "+seasonText+". "+rankText+" "+lineText+". "+injuryText+" "+(game?"Matchup: "+teamName+" vs "+oppName+".":"No upcoming matchup found in the current slate feed.")+" Historical results describe past performance, not a projection.";
-   const result={kind:"nfl",player:player.player,team:teamName,position:player.position,opponent:oppName,market,line:actualLine,side,price,l5avg,seasonAvg,l10,l5,rank,total:ordered.length,tier,injury:injury?.status||"NO LISTING",answer};
-   setAnalysis(result);setMessages(old=>[...old,userMessage,{role:"assistant",text:answer,metrics:[{label:"DEF VS "+player.position,value:rank?"#"+rank+"/"+ordered.length:"—"},{label:"L5 AVG",value:l5avg===null?"—":l5avg.toFixed(1)},{label:"L10 HIT RATE",value:l10&&l10.total?Math.round(l10.hits/l10.total*100)+"%":"—"}]}]);setQuestion("");return;
+   const allowed=defense?Number(defense[market.key]):null;
+    const breakEven=price===null?null:implied(price);
+    const probability=l10?.total?l10.hits/l10.total*100:null;
+    const edge=probability!==null&&breakEven!==null?probability-breakEven:null;
+    const sampleText=l10?.total?"he has cleared this number in "+l10.hits+" of "+l10.total+" recent games":"the available game log has no complete recent sample";
+    const formText=l5avg!==null?"He is averaging "+l5avg.toFixed(1)+" "+market.label.toLowerCase()+" over his last five games"+(seasonAvg!==null?", compared with "+Number(seasonAvg).toFixed(1)+" for the season":"")+". ":"";
+    const defenseText=rank!==null?oppName+" ranks #"+rank+"/"+ordered.length+" against "+player.position+"s in "+market.label.toLowerCase()+", allowing "+(allowed!==null?allowed.toFixed(1)+" per game":"a rate not available")+". ":"The opponent’s verified positional rank for "+market.label.toLowerCase()+" is unavailable. ";
+    const lineStory=actualLine!==null?"At "+actualLine+" "+market.label.toLowerCase()+", "+sampleText+". ":"No verified prop line is available yet, so a hit rate and price edge cannot be calculated. ";
+    const availability=injury?.status?player.player+" is listed as "+String(injury.status).toLowerCase()+(injury.detail?" ("+injury.detail+")":"")+". ":"";
+    const answer=player.player+" and "+teamName+" face "+oppName+". "+formText+defenseText+lineStory+availability;
+    const result={kind:"nfl",player:player.player,team:teamName,position:player.position,opponent:oppName,market,line:actualLine,side,price,l5avg,seasonAvg,l10,l5,rank,total:ordered.length,tier,injury:injury?.status||"NO LISTING",answer};
+    setAnalysis(result);setMessages(old=>[...old,userMessage,{role:"assistant",text:answer,metrics:[{label:"DEF VS SG",value:rank?"#"+rank+"/"+ordered.length+" · "+tier:"—"},{label:"EDGE",value:edge===null?"—":(edge>0?"+":"")+edge.toFixed(1)+"%"},{label:"PROB",value:probability===null?"—":probability.toFixed(1)+"%"}]}]);setQuestion("");return;
   }
   if(league!=="NBA"){setMessages(old=>[...old,userMessage,{role:"assistant",text:league+" research is not connected yet. Select NFL or NBA for available player research."}]);setQuestion("");setAnalysis(null);return;}
   const intent=routeAskIntent(q);
@@ -272,6 +276,6 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
     </>}
    </section>
   </div>
-  <p className="sp-ask-footnote">Answers use the selected league’s connected feeds. NBA and NFL research are supported; NHL and MLB are not connected. NFL DvP: #1–#10 tough, #11–#20 neutral, #21–#32 soft.</p>
+  <p className="sp-ask-footnote">Answers use the selected league’s connected feeds. NBA and NFL research are supported; NHL and MLB are not connected. NFL DvP: #1–#10 tough, #11–#20 neutral, #21–#32 soft.</p>}
  </div>;
 }
