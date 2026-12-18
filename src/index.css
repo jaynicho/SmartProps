@@ -2139,3 +2139,60 @@
   fill:#344454!important;
   stroke:#344454!important;
 }
+
+
+/* User-requested final override: neutral light-grey selected controls in dark and light modes. */
+#root .sp-app .sp-topbar .sp-top-actions .sp-refresh,
+#root .sp-app .sp-topbar .sp-top-actions .sp-refresh:hover,
+#root .sp-app .sp-topbar .sp-top-actions .sp-refresh:focus,
+#root .sp-app .sp-topbar .sp-top-actions .sp-refresh:active,
+#root .sp-app .sp-topbar .sp-top-actions .sp-refresh:disabled {
+  background:#e5e9ed!important;
+  background-color:#e5e9ed!important;
+  background-image:none!important;
+  border:1px solid #cbd3da!important;
+  color:#344454!important;
+  box-shadow:none!important;
+}
+#root .sp-app .sp-topbar .sp-top-actions .sp-refresh *,
+#root .sp-app .sp-topbar .sp-top-actions .sp-refresh:hover * {
+  color:#344454!important;
+  fill:#344454!important;
+  stroke:#344454!important;
+}
+#root .sp-app .pm-player-grid .pm-player-card .pm-card-top .pm-team-pill,
+#root .sp-app .pm-player-grid .pm-player-card .pm-card-top .pm-team-pill:first-child,
+#root .sp-app .pm-player-grid .pm-player-card .pm-card-top .pm-team-pill:nth-child(2) {
+  background:#e5e9ed!important;
+  background-color:#e5e9ed!important;
+  background-image:none!important;
+  border:1px solid #cbd3da!important;
+  color:#344454!important;
+  box-shadow:none!important;
+}
+#root .sp-app .pm-player-grid .pm-player-card .pm-card-top .pm-team-pill * {
+  color:#344454!important;
+  fill:#344454!important;
+  stroke:#344454!important;
+}
+@media(max-width:800px){
+  #root .sp-app .sp-bottom-nav button,
+  #root .sp-app .sp-bottom-nav button:hover,
+  #root .sp-app .sp-bottom-nav button:focus,
+  #root .sp-app .sp-bottom-nav button:active,
+  #root .sp-app .sp-bottom-nav button.active {
+    background:#e5e9ed!important;
+    background-color:#e5e9ed!important;
+    background-image:none!important;
+    border:1px solid #cbd3da!important;
+    color:#344454!important;
+    box-shadow:none!important;
+    border-radius:6px!important;
+  }
+  #root .sp-app .sp-bottom-nav button *,
+  #root .sp-app .sp-bottom-nav button.active * {
+    color:#344454!important;
+    fill:#344454!important;
+    stroke:#344454!important;
+  }
+}
