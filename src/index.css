@@ -2320,3 +2320,9 @@
 .sp-app.light-mode .pm-tier-qualified,.sp-app.light-mode .nfl-tier-qualified{background:#dcefe4;border-color:#83b99a;color:#145b35}
 .sp-app.light-mode .pm-tier-best,.sp-app.light-mode .nfl-tier-best{background:#f8edcf;border-color:#d9bd72;color:#75530c}
 @media(max-width:420px){.sp-app .pm-game-player-head,.sp-app .nfl-card-team-heading{align-items:flex-start;flex-wrap:wrap}.sp-app .pm-tier-qualified,.sp-app .pm-tier-best,.sp-app .nfl-tier-qualified,.sp-app .nfl-tier-best{font-size:7px}}
+
+.sp-app .pm-tier-filter,.sp-app .nfl-tier-filter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 11px}
+.sp-app .pm-tier-filter button,.sp-app .nfl-tier-filter button{padding:6px 9px;border:1px solid #405064;border-radius:5px;background:#172330;color:#c4d0dc;font:700 9px "DM Mono",monospace;cursor:pointer}
+.sp-app .pm-tier-filter button.active,.sp-app .nfl-tier-filter button.active{background:#244b38;border-color:#43825d;color:#b8f0cc}
+.sp-app.light-mode .pm-tier-filter button,.sp-app.light-mode .nfl-tier-filter button{background:#eef1f4;border-color:#cbd5dd;color:#465463}
+.sp-app.light-mode .pm-tier-filter button.active,.sp-app.light-mode .nfl-tier-filter button.active{background:#dcefe4;border-color:#83b99a;color:#145b35}
