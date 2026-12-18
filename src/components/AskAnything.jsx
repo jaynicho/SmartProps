@@ -106,7 +106,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const availability=injury?.status?player.player+" is listed as "+String(injury.status).toLowerCase()+(injury.detail?" ("+injury.detail+")":"")+". ":"";
    const answer=matchupText+formText+defenseText+lineStory+availability;
    const result={kind:"nfl",player:player.player,team:teamName,position:player.position,opponent:oppName||"Not confirmed",market,line:actualLine,side,price,l5avg,seasonAvg,l10,l5,rank,total:ordered.length,tier,injury:injury?.status||"NO LISTING",answer};
-    setAnalysis(result);setMessages(old=>[...old,userMessage,{role:"assistant",text:answer,metrics:[{label:"DEF VS SG",value:rank?"#"+rank+"/"+ordered.length+" · "+tier:defenseCoverage?"UNRANKED · "+defenseCoverage.sample+"/"+defenseCoverage.expected:"—"},{label:"EDGE",value:edge===null?"—":(edge>0?"+":"")+edge.toFixed(1)+"%"},{label:"PROB",value:probability===null?"—":probability.toFixed(1)+"%"}]}]);setQuestion("");return;
+    setAnalysis(result);setMessages(old=>[...old,userMessage,{role:"assistant",text:answer,metrics:[{label:"DEF VS POSITION",value:rank?"#"+rank+"/"+ordered.length+" · "+tier:defenseCoverage?"UNRANKED · "+defenseCoverage.sample+"/"+defenseCoverage.expected:"—"},{label:"EDGE",value:edge===null?"—":(edge>0?"+":"")+edge.toFixed(1)+"%"},{label:"PROB",value:probability===null?"—":probability.toFixed(1)+"%"}]}]);setQuestion("");return;
   }
   if(league!=="NBA"){setMessages(old=>[...old,userMessage,{role:"assistant",text:league+" research is not connected yet. Select NFL or NBA for available player research."}]);setQuestion("");setAnalysis(null);return;}
   const intent=routeAskIntent(q);
