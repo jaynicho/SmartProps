@@ -89,7 +89,7 @@ const weatherDescription = code => code == null ? "Conditions unavailable" :
 export default function NFLDashboard() {
   const [data, setData] = useState(null), [propData, setPropData] = useState(null), [injuryData, setInjuryData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
   const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [defensePosition, setDefensePosition] = useState("RB"), [market, setMarket] = useState("rushingYards");
-  const [filter, setFilter] = useState("Today"), [matchupFilter, setMatchupFilter] = useState("all");
+  const [filter, setFilter] = useState("Today");
 
   const [weatherByGame, setWeatherByGame] = useState({});
 
@@ -313,7 +313,7 @@ export default function NFLDashboard() {
     return rows.sort((a,b) => Number(b.qualified)-Number(a.qualified) || b.fallbackScore-a.fallbackScore);
   }, [data, visibleGames, propData, availabilityFeedFresh, injuryData, currentRosterPlayerIds]);
 
-  const visibleMatchupResearch = matchupFilter === "qualified" ? matchupResearch.filter(row => row.qualified) : matchupResearch;
+  const visibleMatchupResearch = matchupResearch;
 
   const rankedDefenses = useMemo(() => {
     const rows = (data?.defenses || []).filter(row => row.position === defensePosition && Number.isFinite(row[market]));
@@ -332,7 +332,6 @@ export default function NFLDashboard() {
       <div className="nfl-filters">
         {["Today","Next"].map(value=><button key={value} className={filter===value?"active":""} onClick={()=>setFilter(value)}>{value==="Today"?"Tonight":"Upcoming"}</button>)}
       </div>
-      <div className="nfl-tier-filter"><button className={matchupFilter==="all"?"active":""} onClick={()=>setMatchupFilter("all")}>All Teams (Best Available)</button><button className={matchupFilter==="qualified"?"active":""} onClick={()=>setMatchupFilter("qualified")}>Qualified Only</button></div>
 
       {visibleGames.length ? <div className="nfl-game-grid">{visibleGames.map(game=>{
         const away=game.awayTeam||{},home=game.homeTeam||{},markets=game.odds||null,projection=game.projection||null;
@@ -390,12 +389,11 @@ export default function NFLDashboard() {
             return <div className="nfl-team-prop-group" key={team.id||team.abbreviation||team.name}>
               <div className="nfl-market-team"><div style={{display:"flex",alignItems:"center",gap:9}}><div><b>{team.name|| (isAway?"Away":"Home")}</b><small>{isAway?"AWAY":"HOME"}{(isAway?projection?.awayPoints:projection?.homePoints) != null ? " · PROJ " + (isAway?projection.awayPoints:projection.homePoints) : ""}</small></div></div><strong>{isAway?(markets?.awaySpread??"—"):(markets?.homeSpread??"—")}</strong><strong>{isAway?(markets?.awayMoneyline??"—"):(markets?.homeMoneyline??"—")}</strong><strong>{markets?.total?(isAway?"O ":"U ")+markets.total:"—"}</strong></div>
               <div className="nfl-card-team-slot">
-                <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b>{row?.qualified?<span className="nfl-tier-qualified">QUALIFIED</span>:matchupFilter==="all"?<span className="nfl-tier-best">BEST AVAILABLE</span>:null}</div>
-                {row&&(matchupFilter==="all"||row.qualified)?<div className="nfl-card-lead"><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}</div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible player with a verified FanDuel pregame Over line and odds. No pick will be shown."}</div>}
+                <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b>{row?.qualified?<span className="nfl-tier-qualified">QUALIFIED</span>:<span className="nfl-tier-best">BEST AVAILABLE</span>}</div>
+                {row?<div className="nfl-card-lead"><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}</div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible player with a verified FanDuel pregame Over line and odds. No pick will be shown."}</div>}
               </div>
             </div>;
           })}
-          <div className="nfl-card-source">Spread / ML / total: {markets?.sportsbook || (data.meta?.gameOddsSource ? "ESPN odds feed connected · no odds returned for this game" : "Odds feed not connected")} · {markets?.updatedAt ? new Date(markets.updatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : data.meta?.gameOddsUpdatedAt ? "Last feed refresh " + new Date(data.meta.gameOddsUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "not available"}</div>
         </article>;
       })}</div> : <div className="nfl-empty">{filter==="Today"?"No NFL game is scheduled today in the current slate feed. Use Upcoming to see the next games.":"No games are available in this schedule snapshot."}</div>}
     </section>
@@ -412,7 +410,7 @@ export default function NFLDashboard() {
           <div><small>FANDUEL LINE / ODDS</small><strong className={row.fanDuelLine ? "" : "nfl-price-pending"}>{row.fanDuelLine ? String(row.fanDuelLine.line) + " · " + (Number(row.fanDuelLine.odds)>0?"+":"") + row.fanDuelLine.odds : "Not verified"}</strong><em>{row.fanDuelLine ? "FanDuel · current main line" : "No matching current FanDuel main line"}</em></div>
         </div>
         <div className="nfl-evidence">Evidence: {row.opponent} ranks #{row.defenseRank} softest against {row.position} for {row.market.toLowerCase()} in this season sample. Compare L5 {fmt(row.l5)} with season {fmt(row.season)}. Recent role volume: {fmt(row.usageAvg)} {row.usageKey === "rushingAttempts" ? "carries" : "targets"} per game over L5. This is a research lead, not a qualified bet without a verified line and price.</div>
-      </article>)}</div> : <div className="nfl-empty">{matchupFilter==="qualified"?"No players currently meet every qualification requirement. Switch to All Teams (Best Available) to see fallbacks.":"No available player matchup has enough verified roster, availability and matchup data."}</div>}
+      </article>)}</div> : <div className="nfl-empty">"No available player matchup has enough verified roster, availability and matchup data."</div>}
       {!matchupResearch.length && <div className="nfl-research-list">{visibleGames.map(game => {
         const reason = gameDiagnostics.get(String(game.id))?.reason;
         return reason ? <div className="nfl-empty" key={game.id}><b>{game.awayTeam?.abbreviation || game.awayTeam?.name} @ {game.homeTeam?.abbreviation || game.homeTeam?.name}</b><br/>{reason}</div> : null;
