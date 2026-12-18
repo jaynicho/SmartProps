@@ -119,14 +119,14 @@ export default function App(){
      for(const stat of ["points","rebounds","assists"]){
       const rank=Number(defenseRow?.[stat+"_allowed_rank_l10"]);
       const rankCount=Number(defenseRow?.[stat+"_allowed_rank_count_l10"]);
-      if(!Number.isInteger(rank)||rankCount!==30)continue;
+      const rankVerified=Number.isInteger(rank)&&rankCount===30;
       const seasonAvg=Number(r.season_averages?.[stat]);
       const l10Avg=Number(r[stat+"_l10"]);
       const l10Rate=Number.isFinite(seasonAvg)?hitRate(r.games||[],stat,seasonAvg,10).pct:null;
-      const qualified=rank>=21&&rank<=30&&minutes>=24;
-      const score=rank*3+minutes+(Number.isFinite(l10Rate)?l10Rate*.1:0);
-      candidates.push({player:r.player||p.name,team,opponent,position:pos,market:stat,rank,minutes,qualified,score,l10Rate,
-       reason:rank<21?"DvP #"+rank+"/30":minutes<24?"L5 Min "+minutes.toFixed(1)+" (<24)":"",
+      const qualified=rankVerified&&rank>=21&&rank<=30&&minutes>=24;
+      const score=(rankVerified?rank*3:0)+minutes+(Number.isFinite(l10Rate)?l10Rate*.1:0);
+      candidates.push({player:r.player||p.name,team,opponent,position:pos,market:stat,rank:rankVerified?rank:null,minutes,qualified,score,l10Rate,
+       reason:!rankVerified?"DvP rank unavailable":rank<21?"DvP #"+rank+"/30":minutes<24?"L5 Min "+minutes.toFixed(1)+" (<24)":"",
        assessment:{grade:qualified?"A":"N/A"},source:"ESPN roster + game logs"});
      }
     }
@@ -147,7 +147,7 @@ export default function App(){
     <div style={{minWidth:0,display:"grid",gap:3}}><div style={{display:"flex",alignItems:"center",gap:7,minWidth:0}}><img src={"https://a.espncdn.com/i/teamlogos/nba/500/"+(({SA:"sas",GS:"gsw",NO:"nop",NY:"nyk",UTAH:"uta",WSH:"wsh"})[roster.find(p=>p.team===team)?.team_abbreviation]||String(roster.find(p=>p.team===team)?.team_abbreviation||"").toLowerCase())+".png"} alt="" aria-hidden="true" style={{width:25,height:25,objectFit:"contain",flex:"0 0 25px"}}/><b style={{fontSize:11,color:"#e8f0e9",lineHeight:1.2}}>{team}</b></div><small style={{fontSize:8,color:"#91a69a"}}>{side} · PROJ {proj??"—"}</small></div>
     <b style={{fontSize:10,color:"#d8e5da"}}>{spread===null?"—":spread>0?"+"+spread:spread}</b><b style={{fontSize:10,color:"#d8e5da"}}>{ml===null?"—":ml>0?"+"+ml:ml}</b><b style={{fontSize:10,color:"#d8e5da"}}>{g.total===null?"—":totalSide+" "+g.total}</b>
    </div>
-   <div className="pm-game-player-slot">{best?<><div className="pm-game-player-head"><b>{best.player}</b><span className={best.qualified?"pm-tier-qualified":"pm-tier-best"}>{best.qualified?"QUALIFIED":"BEST AVAILABLE"}</span></div><small>{best.position} · {best.market.toUpperCase()} · DvP #{best.rank}/30 · L5 {best.minutes.toFixed(1)} MPG</small>{!best.qualified&&<small className="pm-tier-reason">{best.reason||"Did not meet all qualification requirements"}</small>}</>:"No active rotation player with a verified matchup and 18+ L5 minutes."}</div>
+   <div className="pm-game-player-slot">{best?<><div className="pm-game-player-head"><b>{best.player}</b><span className={best.qualified?"pm-tier-qualified":"pm-tier-best"}>{best.qualified?"QUALIFIED":"BEST AVAILABLE"}</span></div><small>{best.position} · {best.market.toUpperCase()} · DvP {best.rank===null?"pending":"#"+best.rank+"/30"} · L5 {best.minutes.toFixed(1)} MPG</small>{!best.qualified&&<small className="pm-tier-reason">{best.reason||"Did not meet all qualification requirements"}</small>}</>:"No active rotation player with a verified matchup and 18+ L5 minutes."}</div>
    <div className="pm-game-lineup"><span className={lineup.status==="Confirmed"?"confirmed":lineup.status==="Expected"?"expected":"pending"}>{lineup.status==="Confirmed"?"CONFIRMED STARTING FIVE":lineup.status==="Expected"?"EXPECTED STARTING FIVE":"STARTERS NOT ANNOUNCED"}</span><small>{(lineup.status==="Confirmed"?lineup.confirmed:lineup.expected||[]).length?((lineup.status==="Confirmed"?lineup.confirmed:lineup.expected).map(p=>p.name+(p.injury_status?" ("+p.injury_status+")":"")).join(" · ")):"Waiting for a verified five. No starters guessed."}</small></div>
   </div>)}
   <div className="pm-game-status" style={{marginTop:2}}><i/> {g.status} · {g.total===null?"Game lines unavailable":"Odds: "+g.provider}</div>
