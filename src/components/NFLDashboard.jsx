@@ -28,7 +28,7 @@ export default function NFLDashboard() {
     try {
       const [response, propsResponse, injuryResponse] = await Promise.all([
         fetch(`${import.meta.env.BASE_URL}data/nfl-analytics.json?t=${Date.now()}`),
-        fetch(`${import.meta.env.BASE_URL}data/nfl-props.json?t=${Date.now()}`).catch(() => null),
+        fetch(`${import.meta.env.BASE_URL}data/nfl-player-props.json?t=${Date.now()}`).catch(() => null),
         fetch(`${import.meta.env.BASE_URL}data/nfl-injuries.json?t=${Date.now()}`).catch(() => null)
       ]);
       if (!response.ok) throw new Error("NFL analytics file is unavailable.");
