@@ -371,17 +371,17 @@ export default function NFLDashboard() {
             const roofText = !stadium ? "Roof: unavailable" :
               stadium.roof === "Retractable" ? "Retractable roof · " + (roofStatus ? String(roofStatus).replace(/^./,c=>c.toUpperCase()) : "status unknown") :
               stadium.roof;
-            return <div style={{margin:"9px 0 11px",padding:"9px 10px",border:"1px solid #26384c",borderRadius:6,background:"#0a1420",display:"flex",flexWrap:"wrap",gap:"6px 14px",alignItems:"center"}}>
-              <span style={{fontSize:9,fontWeight:800,color:"#9eb2c9",letterSpacing:".08em"}}>STADIUM / WEATHER</span>
+            return <div style={{margin:"9px 0 11px",padding:"9px 10px",border:"1px solid #52708e",borderRadius:7,background:"#20364d",display:"flex",flexWrap:"wrap",gap:"6px 14px",alignItems:"center"}}>
+              <span style={{fontSize:9,fontWeight:800,color:"#d2e1f0",letterSpacing:".08em"}}>STADIUM / WEATHER</span>
               <span style={{fontSize:10,color:"#dce7f4"}}>{roofText}</span>
-              {!weather ? <span style={{fontSize:10,color:"#8193a9"}}>{Date.parse(game.date||"") > Date.now()+16*86400000 ? "Forecast not available yet" : "Loading forecast…"}</span> :
+              {!weather ? <span style={{fontSize:10,color:"#c0d0df"}}>{Date.parse(game.date||"") > Date.now()+16*86400000 ? "Forecast not available yet" : "Loading forecast…"}</span> :
                 weather.error ? <span style={{fontSize:10,color:"#8193a9"}}>Weather unavailable</span> :
                 <>
                   <span style={{fontSize:10,color:"#e8f0f8"}}>{weather.temperature == null ? "—" : Math.round(weather.temperature)+"°F"} · {weatherDescription(weather.code)}</span>
-                  <span style={{fontSize:10,color:"#aebdd0"}}>Wind {weather.wind == null ? "—" : Math.round(weather.wind)+" mph"}{weather.gusts == null ? "" : " · Gusts "+Math.round(weather.gusts)}</span>
+                  <span style={{fontSize:10,color:"#d3dfeb"}}>Wind {weather.wind == null ? "—" : Math.round(weather.wind)+" mph"}{weather.gusts == null ? "" : " · Gusts "+Math.round(weather.gusts)}</span>
                   <span style={{fontSize:10,color:"#aebdd0"}}>Rain {weather.precipChance == null ? "—" : Math.round(weather.precipChance)+"%"}{weather.snow > 0 ? " · Snow "+weather.snow.toFixed(2)+" in" : ""}</span>
                 </>}
-              <span style={{fontSize:8,color:"#687d94",width:"100%"}}>Forecast for kickoff · Open-Meteo</span>
+              <span style={{fontSize:8,color:"#aebfd0",width:"100%"}}>Forecast for kickoff · Open-Meteo</span>
             </div>;
           })()}
 
