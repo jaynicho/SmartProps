@@ -201,9 +201,9 @@ export default function NFLDashboard() {
       <div className="nfl-tier-filter"><button className={matchupFilter==="all"?"active":""} onClick={()=>setMatchupFilter("all")}>All Teams (Best Available)</button><button className={matchupFilter==="qualified"?"active":""} onClick={()=>setMatchupFilter("qualified")}>Qualified Only</button></div>
 
       {visibleGames.length ? <div className="nfl-game-grid">{visibleGames.map(game=>{
+        const away=game.awayTeam||{},home=game.homeTeam||{},markets=game.odds||null,projection=game.projection||null;
         const gameRows=matchupResearch.filter(row=>String(row.gameId)===String(game.id));
         const gameLeads=[away,home].map(team=>gameRows.filter(row=>row.team===(team.abbreviation||team.name)).sort((a,b)=>Number(b.qualified)-Number(a.qualified)||b.fallbackScore-a.fallbackScore)[0]).filter(Boolean);
-        const away=game.awayTeam||{},home=game.homeTeam||{},markets=game.odds||null,projection=game.projection||null;
         return <article className="nfl-game-card nfl-matchup-card" key={game.id}>
           <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
           <div className="nfl-matchup-title"><b>{away.abbreviation||away.name||"AWAY"} <span>@</span> {home.abbreviation||home.name||"HOME"}</b><small>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</small></div>
@@ -214,7 +214,7 @@ export default function NFLDashboard() {
           {[away,home].map(team=>{
             const row=gameLeads.find(item=>item.team===(team.abbreviation||team.name));
             return <div className="nfl-card-team-slot" key={team.id||team.abbreviation||team.name}>
-              <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b><span className={row?.qualified?"nfl-tier-qualified":"nfl-tier-best"}>{row?.qualified?"QUALIFIED":"BEST AVAILABLE"}</span></div>
+              <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b>{row?.qualified?<span className="nfl-tier-qualified">QUALIFIED</span>:matchupFilter==="all"?<span className="nfl-tier-best">BEST AVAILABLE</span>:null}</div>
               {row&&(matchupFilter==="all"||row.qualified)?<div className="nfl-card-lead"><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {fmt(row.usageAvg)} {row.usageKey==="rushingAttempts"?"carries":"targets"}/game</small>{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}</div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team. Switch to All Teams (Best Available) to see its fallback.":"No current-roster player has a fresh, explicit Active / Healthy / Available status and usable matchup data."}</div>}
             </div>;
           })}
