@@ -1,0 +1,47 @@
+name: Archive NBA FanDuel snapshots (free PropLine)
+
+on:
+  schedule:
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-nba-fanduel-snapshots
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify PropLine key
+        env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: |
+          if [ -z "$PROPLINE_API_KEY" ]; then
+            echo "::error::PROPLINE_API_KEY is missing."
+            exit 1
+          fi
+      - name: Append verified FanDuel P/R/A snapshot (DunkAPI blocked)
+        env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: python scripts/archive_nba_fanduel.py
+      - name: Commit append-only archive
+        run: |
+          git add data/archive/nba/fanduel/
+          if git diff --cached --quiet; then
+            echo "::error::No new archive snapshot was created."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git commit -m "Archive NBA FanDuel prop snapshots"
+          git pull --rebase -X theirs origin main
+          git push
