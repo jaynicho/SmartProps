@@ -1,5 +1,9 @@
 name: Refresh NFL player analytics
 on:
+  push:
+    paths:
+      - ".github/workflows/refresh-nfl-analytics.yml"
+      - "scripts/sync-nfl-analytics.mjs"
   schedule:
     - cron: "35 10 * * *"
   workflow_dispatch:
