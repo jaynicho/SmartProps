@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const POSITIONS = ["QB","RB","FB","WR","TE"];
 const fmt = v => v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? "—" : Number(v).toFixed(1);
@@ -16,8 +16,9 @@ const getSeason = (p,key) => p?.season?.[key] ?? null;
 const getWindow = (p,window,key) => p?.windows?.[window]?.[key] ?? null;
 
 export default function NFLTeamProfiles({data,propData,injuryData}) {
-  const [teamId,setTeamId] = useState("");
-  const [playerId,setPlayerId] = useState("");
+  const [teamId,setTeamId] = useState(()=>{try{return sessionStorage.getItem("smartprops-nfl-team")||"";}catch{return "";}});
+  const [playerId,setPlayerId] = useState(()=>{try{return sessionStorage.getItem("smartprops-nfl-player")||"";}catch{return "";}});
+  useEffect(()=>{try{sessionStorage.setItem("smartprops-nfl-team",teamId);sessionStorage.setItem("smartprops-nfl-player",playerId);}catch{}},[teamId,playerId]);
   const [market,setMarket] = useState("");
   const today = dateKey(new Date().toISOString());
   const todayGames = useMemo(() => (data?.slateGames||[]).filter(g=>dateKey(g.date)===today),[data,today]);
