@@ -106,7 +106,7 @@ export default function NFLDashboard() {
 
       {visibleGames.length ? <div className="nfl-game-grid">{visibleGames.map(game=>{
         const gameLeads=matchupResearch.filter(row=>String(row.gameId)===String(game.id)).slice(0,2);
-        const away=game.awayTeam||{},home=game.homeTeam||{},markets=game.odds||null,projection=game.projection||null,starters=game.expectedStarters||null;
+        const away=game.awayTeam||{},home=game.homeTeam||{},markets=game.odds||null,projection=game.projection||null;
         return <article className="nfl-game-card nfl-matchup-card" key={game.id}>
           <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
           <div className="nfl-matchup-title"><b>{away.abbreviation||away.name||"AWAY"} <span>@</span> {home.abbreviation||home.name||"HOME"}</b><small>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</small></div>
@@ -115,8 +115,6 @@ export default function NFLDashboard() {
           <div className="nfl-market-team"><div><b>{home.name||"Home"}</b><small>HOME · PROJ {projection?.homePoints??"Not verified"}</small></div><strong>{markets?.homeSpread??"—"}</strong><strong>{markets?.homeMoneyline??"—"}</strong><strong>{markets?.total?"U "+markets.total:"—"}</strong></div>
           <div className="nfl-card-section-label">BEST AVAILABLE PLAYER MATCHUP</div>
           {gameLeads.length?gameLeads.map(row=><div className="nfl-card-lead" key={row.playerId+"-"+row.marketKey}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{row.defenseRank}/32 soft</span><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {fmt(row.usageAvg)} {row.usageKey==="rushingAttempts"?"carries":"targets"}/game</small></div>):<div className="nfl-card-unavailable">No player currently clears the defensive-soft-spot and recent-role evidence checks.</div>}
-          <div className="nfl-card-section-label">EXPECTED OFFENSIVE STARTERS</div>
-          <div className="nfl-starter-grid">{[[away,starters?.away],[home,starters?.home]].map(([team,list])=><div key={team.id}><b>{team.abbreviation||team.name}</b><span>{list?.length?list.map(p=>(p.label||p.position||"") + " · " + (p.name||p)).join("  /  "):"ESPN depth chart not returned for this team in the latest refresh."}</span></div>)}</div><div className="nfl-card-source">PROJECTED · ESPN public team depth chart · Not an official game-day starter confirmation.</div>
           <div className="nfl-card-source">Spread / ML / total: {markets?.sportsbook || (data.meta?.gameOddsSource ? "ESPN odds feed connected · no odds returned for this game" : "Odds feed not connected")} · {markets?.updatedAt ? new Date(markets.updatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : data.meta?.gameOddsUpdatedAt ? "Last feed refresh " + new Date(data.meta.gameOddsUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "not available"}</div>
         </article>;
       })}</div> : <div className="nfl-empty">{filter==="Today"?"No NFL game is scheduled today in the current slate feed. Use Upcoming to see the next games.":"No games are available in this schedule snapshot."}</div>}
