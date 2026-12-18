@@ -56,8 +56,8 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
     {key:"receptions",label:"Receptions",aliases:["receptions","catches","rec"]}
    ];
    const market=nflMarkets.find(m=>m.aliases.some(a=>normalized.includes(a)))||(qb?nflMarkets[0]:rb?nflMarkets[1]:nflMarkets[2]);
-   const lineMatch=normalized.match(/\\b(?:over|under|o|u)\\s*(\\d+(?:\\.\\d+)?)/i)||normalized.match(/\\b(\\d+(?:\\.\\d+)?)\\s*(?:yards|yds|receptions|catches)/i);
-   const line=lineMatch?Number(lineMatch[1]):null,side=/\\bunder\\b|\\bu\\s*\\d/i.test(normalized)?"under":"over";
+   const lineMatch=normalized.match(/\b(?:over|under|o|u)\s*(\d+(?:\.\d+)?)/i)||normalized.match(/\b(\d+(?:\.\d+)?)\s*(?:yards|yds|receptions|catches)/i);
+   const line=lineMatch?Number(lineMatch[1]):null,side=/\bunder\b|\bu\s*\d/i.test(normalized)?"under":"over";
    const teamId=String(player.teamId||player.games?.[0]?.teamId||"");
    const game=(feed.slateGames||[]).find(g=>String(g.homeTeam?.id)===teamId||String(g.awayTeam?.id)===teamId);
    const home=String(game?.homeTeam?.id)===teamId,opponent=game?(home?game.awayTeam:game.homeTeam):null;
