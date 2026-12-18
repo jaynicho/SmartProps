@@ -78,9 +78,16 @@ def main():
         for team_info in teams:
             abbr = team_info.get("abbreviation")
             if abbr:
-                team_abbr_by_name[norm(team_info.get("displayName"))] = abbr
-                team_abbr_by_name[norm(team_info.get("name"))] = abbr
-                team_abbr_by_name[norm(abbr)] = abbr
+                for team_label in (
+                    team_info.get("displayName"),
+                    team_info.get("name"),
+                    team_info.get("location"),
+                    team_info.get("nickname"),
+                    team_info.get("shortDisplayName"),
+                    abbr,
+                ):
+                    if team_label:
+                        team_abbr_by_name[norm(team_label)] = abbr
         for p in roster_players:
             name_key = norm(p.get("name"))
             if name_key:
@@ -107,6 +114,24 @@ def main():
         away_name = event.get("away_team")
         home_abbr = event_team_abbr(home_name)
         away_abbr = event_team_abbr(away_name)
+        # Provider team labels vary (e.g. "Los Angeles Clippers" vs ESPN
+        # "LA Clippers"). Add only deterministic, well-known aliases.
+        aliases = {
+            "losangelesclippers": "LAC",
+            "goldenstate": "GS",
+            "goldenstatewarriors": "GS",
+            "newyork": "NY",
+            "newyorkknicks": "NY",
+            "neworleans": "NO",
+            "neworleanspelicans": "NO",
+            "sanantonio": "SA",
+            "sanantoniospurs": "SA",
+            "utah": "UTAH",
+            "washington": "WSH",
+            "washingtonwizards": "WSH",
+        }
+        home_abbr = home_abbr or aliases.get(norm(home_name))
+        away_abbr = away_abbr or aliases.get(norm(away_name))
         # Only attach matchup labels when the player's ESPN team is one of
         # the two teams in this exact PropLine event.
         if player_team == home_abbr and away_abbr:
