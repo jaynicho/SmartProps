@@ -15,6 +15,8 @@ test("parses ESPN passing, rushing and receiving categories", () => {
   assert.equal(rows.find(x=>x.position==="RB").rushingYards,80);
   assert.equal(rows.find(x=>x.position==="WR").receptions,6);
   assert.equal(rows.find(x=>x.position==="WR").targets,9);
+  assert.equal(rows.find(x=>x.position==="WR").opponent,"Other");
+  assert.equal(rows.find(x=>x.position==="WR").opponentId,"2");
 });
 
 test("builds separate L5/L10/L15/L20 and season summaries", () => {
