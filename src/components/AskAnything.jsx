@@ -27,9 +27,10 @@ function summarize(games,field,line,side,count){
  const decided=sample.filter(v=>v!==line),hits=decided.filter(v=>side==="under"?v<line:v>line).length;
  return {hits,total:decided.length,pct:decided.length?hits/decided.length*100:null,avg:sample.length?sample.reduce((a,b)=>a+b,0)/sample.length:null};
 }
-export default function AskAnything({roster=[],season=[],odds,positionDefenseRows=[],teamDefenseRows=[],playerPositions={},games=[],injuries=[],dataUpdatedAt="",onSelectPlayer,contextPlayer=null,compact=false}){
- const [league,setLeague]=useState("NBA"),[question,setQuestion]=useState(""),[messages,setMessages]=useState([]),[chartRange,setChartRange]=useState("L10"),[analysis,setAnalysis]=useState(null);
- const [nflFeeds,setNflFeeds]=useState({data:null,props:null,injuries:null,loading:false,error:""});
+export default function AskAnything({roster=[],season=[],odds,positionDefenseRows=[],teamDefenseRows=[],playerPositions={},games=[],injuries=[],dataUpdatedAt="",onSelectPlayer,contextPlayer=null,compact=false,initialLeague="NBA",nflData=null,nflPropData=null,nflInjuryData=null}){
+ const [league,setLeague]=useState(initialLeague),[question,setQuestion]=useState(""),[messages,setMessages]=useState([]),[chartRange,setChartRange]=useState("L10"),[analysis,setAnalysis]=useState(null);
+ const [nflFeeds,setNflFeeds]=useState({data:nflData,props:nflPropData,injuries:nflInjuryData,loading:false,error:""});
+ useEffect(()=>{if(nflData||nflPropData||nflInjuryData)setNflFeeds(v=>({...v,data:nflData||v.data,props:nflPropData||v.props,injuries:nflInjuryData||v.injuries}));},[nflData,nflPropData,nflInjuryData]);
  useEffect(()=>{if(league!=="NFL"||nflFeeds.data||nflFeeds.loading)return;let live=true;setNflFeeds(v=>({...v,loading:true,error:""}));Promise.all([
  fetch(`${import.meta.env.BASE_URL}data/nfl-analytics.json`).then(r=>{if(!r.ok)throw new Error("NFL analytics unavailable");return r.json();}),
  fetch(`${import.meta.env.BASE_URL}data/nfl-player-props.json`).then(r=>r.ok?r.json():null).catch(()=>null),
