@@ -152,7 +152,7 @@ async function mapLimit(items, limit, worker) {
 
 export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
   const boards = await Promise.all(Array.from({length: WEEKS}, (_, i) =>
-    getJson(SITE + "/scoreboard?seasontype=2&week=" + (i + 1) + "&limit=100&dates=" + season)
+    getJson(SITE + "/scoreboard?seasontype=2&week=" + (i + 1) + "&limit=100&season=" + season)
   ));
   const events = [...new Map(boards.flatMap(x => x.events || []).map(e => [String(e.id), e])).values()];
   const completed = events.filter(e => e.status?.type?.completed === true);
