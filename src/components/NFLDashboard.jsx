@@ -90,6 +90,32 @@ export default function NFLDashboard() {
   const [filter, setFilter] = useState("Today"), [matchupFilter, setMatchupFilter] = useState("all");
 
   const [weatherByGame, setWeatherByGame] = useState({});
+
+  async function load() {
+    setLoading(true);
+    try {
+      const [response, propsResponse, injuryResponse] = await Promise.all([
+        fetch(`${import.meta.env.BASE_URL}data/nfl-analytics.json?t=${Date.now()}`),
+        fetch(`${import.meta.env.BASE_URL}data/nfl-player-props.json?t=${Date.now()}`).catch(() => null),
+        fetch(`${import.meta.env.BASE_URL}data/nfl-injuries.json?t=${Date.now()}`).catch(() => null)
+      ]);
+      if (!response.ok) throw new Error("NFL analytics file is unavailable.");
+      setData(await response.json());
+      if (propsResponse?.ok) setPropData(await propsResponse.json());
+      else setPropData(null);
+      if (injuryResponse?.ok) setInjuryData(await injuryResponse.json());
+      else setInjuryData(null);
+      setError("");
+    } catch (e) { setError(e.message || "NFL data could not be loaded."); }
+    finally { setLoading(false); }
+  }
+  useEffect(() => { load(); }, []);
+
+  const allGames = data?.slateGames || [];
+  const today = dateKey(new Date().toISOString());
+  const todayGames = allGames.filter(game => dateKey(game.date) === today);
+  const nextGames = allGames.filter(game => game.date && new Date(game.date).getTime() >= Date.now() && !game.completed).sort((a,b) => new Date(a.date)-new Date(b.date)).slice(0,16);
+  const visibleGames = filter === "Today" ? todayGames : filter === "Next" ? nextGames : allGames.slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
   const weatherGameKey = visibleGames.map(game => String(game.id)+":"+String(game.date)+":"+String(game.venue)).join("|");
   useEffect(() => {
     let cancelled = false;
@@ -137,31 +163,6 @@ export default function NFLDashboard() {
     return () => { cancelled = true; };
   }, [weatherGameKey]);
 
-  async function load() {
-    setLoading(true);
-    try {
-      const [response, propsResponse, injuryResponse] = await Promise.all([
-        fetch(`${import.meta.env.BASE_URL}data/nfl-analytics.json?t=${Date.now()}`),
-        fetch(`${import.meta.env.BASE_URL}data/nfl-player-props.json?t=${Date.now()}`).catch(() => null),
-        fetch(`${import.meta.env.BASE_URL}data/nfl-injuries.json?t=${Date.now()}`).catch(() => null)
-      ]);
-      if (!response.ok) throw new Error("NFL analytics file is unavailable.");
-      setData(await response.json());
-      if (propsResponse?.ok) setPropData(await propsResponse.json());
-      else setPropData(null);
-      if (injuryResponse?.ok) setInjuryData(await injuryResponse.json());
-      else setInjuryData(null);
-      setError("");
-    } catch (e) { setError(e.message || "NFL data could not be loaded."); }
-    finally { setLoading(false); }
-  }
-  useEffect(() => { load(); }, []);
-
-  const allGames = data?.slateGames || [];
-  const today = dateKey(new Date().toISOString());
-  const todayGames = allGames.filter(game => dateKey(game.date) === today);
-  const nextGames = allGames.filter(game => game.date && new Date(game.date).getTime() >= Date.now() && !game.completed).sort((a,b) => new Date(a.date)-new Date(b.date)).slice(0,16);
-  const visibleGames = filter === "Today" ? todayGames : filter === "Next" ? nextGames : allGames.slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
   const players = useMemo(() => (data?.players || []).filter(player =>
     SKILL.includes(player.position) &&
     (position === "All skill positions" || player.position === position) &&
