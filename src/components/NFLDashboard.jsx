@@ -133,7 +133,7 @@ export default function NFLDashboard() {
         const params = new URLSearchParams({
           latitude:String(stadium.lat), longitude:String(stadium.lon),
           hourly:"temperature_2m,apparent_temperature,precipitation_probability,rain,snowfall,weather_code,wind_speed_10m,wind_gusts_10m",
-          temperature_unit:"fahrenheit", wind_speed_unit:"mph", precipitation_unit:"inch",
+          temperature_unit:"celsius", wind_speed_unit:"kmh", precipitation_unit:"mm",
           timezone:"auto", forecast_days:"16"
         });
         const response = await fetch("https://api.open-meteo.com/v1/forecast?"+params.toString());
@@ -377,9 +377,9 @@ export default function NFLDashboard() {
               {!weather ? <span style={{fontSize:13,color:"#475569"}}>{Date.parse(game.date||"") > Date.now()+16*86400000 ? "Forecast not available yet" : "Loading forecast…"}</span> :
                 weather.error ? <span style={{fontSize:13,color:"#64748b"}}>Weather unavailable</span> :
                 <>
-                  <span style={{fontSize:13,color:"#111827"}}>{weather.temperature == null ? "—" : Math.round(weather.temperature)+"°"} · {weatherDescription(weather.code)}</span>
-                  <span style={{fontSize:13,color:"#334155"}}>Wind {weather.wind == null ? "—" : Math.round(weather.wind)+" mph"}{weather.gusts == null ? "" : " · Gusts "+Math.round(weather.gusts)}</span>
-                  <span style={{fontSize:13,color:"#475569"}}>Rain {weather.precipChance == null ? "—" : Math.round(weather.precipChance)+"%"}{weather.snow > 0 ? " · Snow "+weather.snow.toFixed(2)+" in" : ""}</span>
+                  <span style={{fontSize:13,color:"#111827"}}>{weather.temperature == null ? "—" : Math.round(weather.temperature)+"°C"} · {weatherDescription(weather.code)}</span>
+                  <span style={{fontSize:13,color:"#334155"}}>Wind {weather.wind == null ? "—" : Math.round(weather.wind)+" km/h"}{weather.gusts == null ? "" : " · Gusts "+Math.round(weather.gusts)+" km/h"}</span>
+                  <span style={{fontSize:13,color:"#475569"}}>Rain {weather.precipChance == null ? "—" : Math.round(weather.precipChance)+"%"}{weather.snow > 0 ? " · Snow "+weather.snow.toFixed(1)+" mm" : ""}</span>
                 </>}
               <span style={{fontSize:13,color:"#64748b",width:"100%"}}>Forecast for kickoff · Open-Meteo</span>
             </div>;
