@@ -60,7 +60,7 @@ export default function NFLDashboard() {
   const injuryStatusByPlayerId = new Map((injuryData?.players || []).map(item => [String(item.playerId), normalizeInjuryStatus(item.status)]));
 
   const matchupResearch = useMemo(() => {
-    if (!data) return [];
+    if (!data || !availabilityFeedFresh) return [];
     const rows = [];
     for (const game of visibleGames) {
       const propEvent = (propData?.events || []).find(event => String(event.gameId) === String(game.id));
@@ -68,6 +68,9 @@ export default function NFLDashboard() {
         if (!offense?.id || !defense?.id) continue;
         const offensePlayers = (data.players || []).filter(player => teamId(player) === String(offense.id) && SKILL.includes(player.position));
         for (const player of offensePlayers) {
+          if (!currentRosterPlayerIds.has(String(player.playerId))) continue;
+          const injuryStatus = injuryStatusByPlayerId.get(String(player.playerId));
+          if (injuryStatus && BLOCKED_INJURY_STATUSES.has(injuryStatus)) continue;
           const markets = player.position === "RB" || player.position === "FB" ? MARKETS : MARKETS.filter(item => item.key !== "rushingYards");
           for (const item of markets) {
             const defenseRows = (data.defenses || []).filter(row => row.position === player.position && Number.isFinite(Number(row[item.key])));
@@ -135,7 +138,7 @@ export default function NFLDashboard() {
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">DVP + PLAYER FORM</div><h3>Best DvP value on today's slate</h3></div><span className="nfl-count">Softest 10 defenses only</span></div>
       <p className="nfl-intro">Unavailable, injured, doubtful and questionable players are excluded before matchup ranking. If the injury feed is missing or older than 6 hours, or the current roster snapshot is older than 48 hours, player recommendations are paused. A matchup is not promoted as a bet unless a current FanDuel line and price are verified.</p>
-      {!injuryFeedFresh ? <div className="nfl-empty">Player recommendations are paused because the ESPN injury report or current-roster snapshot is missing or stale. No players are being recommended until availability can be verified.</div> : matchupResearch.length ? <div className="nfl-research-list">{matchupResearch.map((row,index)=><article className="nfl-research-card" key={row.gameId+"-"+row.playerId+"-"+row.marketKey}>
+      {!availabilityFeedFresh ? <div className="nfl-empty">Player recommendations are paused because the ESPN injury report or current-roster snapshot is missing or stale. No players are being recommended until availability can be verified.</div> : matchupResearch.length ? <div className="nfl-research-list">{matchupResearch.map((row,index)=><article className="nfl-research-card" key={row.gameId+"-"+row.playerId+"-"+row.marketKey}>
         <div className="nfl-research-top"><b>#{index+1} · {row.player}</b><span>{row.position} · {row.team} vs {row.opponent}</span></div>
         <div className="nfl-metrics">
           <div><small>DvP SOFT RANK</small><strong>#{row.defenseRank}/32</strong><em>{fmt(row.defenseAllowed)} allowed / game</em></div>
