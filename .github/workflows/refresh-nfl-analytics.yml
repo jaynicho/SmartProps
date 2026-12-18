@@ -1,0 +1,32 @@
+name: Refresh NFL player analytics
+on:
+  schedule:
+    - cron: "35 10 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nfl-analytics-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Collect and validate ESPN NFL game logs
+        run: node scripts/sync-nfl-analytics.mjs
+      - name: Commit NFL analytics only when changed
+        run: |
+          git add public/data/nfl-analytics.json
+          if git diff --cached --quiet; then echo "No NFL analytics changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): refresh NFL player analytics"
+          git pull --rebase origin main
+          git push
