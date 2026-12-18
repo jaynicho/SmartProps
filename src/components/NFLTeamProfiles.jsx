@@ -24,7 +24,13 @@ export default function NFLTeamProfiles({data,propData,injuryData}) {
   const activeMarket = options.some(x=>x[0]===market)?market:(options[0]?.[0]||"");
   const injury = (injuryData?.players||[]).find(x=>normalize(x.player)===normalize(player?.player));
   const injuryStatus = injury?.status || "Not listed";
-  const event = (propData?.events||[]).find(e=>String(e.gameId)===String((data?.slateGames||[]).find(g=>g.awayTeam?.id===player?.teamId||g.homeTeam?.id===player?.teamId)?.id));
+  const upcomingGame = (data?.slateGames||[]).find(g=>!g.completed&&((String(g.awayTeam?.id)===String(player?.teamId))||(String(g.homeTeam?.id)===String(player?.teamId))));
+  const opponentTeam = upcomingGame ? (String(upcomingGame.awayTeam?.id)===String(player?.teamId)?upcomingGame.homeTeam:upcomingGame.awayTeam) : null;
+  const defenseRows = (data?.defenses||[]).filter(r=>r.position===player?.position&&Number.isFinite(Number(r[activeMarket])));
+  const rankedDefense = defenseRows.slice().sort((a,b)=>Number(b[activeMarket])-Number(a[activeMarket]));
+  const opponentDefense = rankedDefense.find(r=>String(r.teamId)===String(opponentTeam?.id));
+  const defenseRank = opponentDefense ? rankedDefense.findIndex(r=>r.teamId===opponentDefense.teamId)+1 : null;
+  const event = (propData?.events||[]).find(e=>String(e.gameId)===String(upcomingGame?.id));
   const fdLine = (event?.outcomes||[]).find(o=>o.market===activeMarket&&(String(o.playerId||"")===String(player?.playerId)||normalize(o.player)===normalize(player?.player)));
   const games = (player?.games||[]).slice().sort((a,b)=>new Date(b.gameDate)-new Date(a.gameDate));
   const hitRate = (n) => {
@@ -55,9 +61,9 @@ export default function NFLTeamProfiles({data,propData,injuryData}) {
       <div className="nfl-profile-stat-grid">
         {[["L5 AVG",getWindow(player,"L5",activeMarket)],["L10 AVG",getWindow(player,"L10",activeMarket)],["L15 AVG",getWindow(player,"L15",activeMarket)],["L20 AVG",getWindow(player,"L20",activeMarket)],["SEASON AVG",getSeason(player,activeMarket)],["GAMES",player.season?.gamesPlayed]].map(([label,value])=><div key={label}><small>{label}</small><b>{fmt(value)}</b></div>)}
       </div>
-      <div className="nfl-profile-line"><div><small>FANDUEL MAIN OVER</small><b>{fdLine?String(fdLine.line)+" · "+(Number(fdLine.odds)>0?"+":"")+fdLine.odds:"Not verified"}</b></div><div><small>L5 / L10 / L20 OVER HIT RATE</small><b>{hitRate(5)??"—"}% / {hitRate(10)??"—"}% / {hitRate(20)??"—"}%</b></div></div>
+      <div className="nfl-profile-line"><div><small>UPCOMING OPPONENT · DvP</small><b>{opponentTeam?.name||"No upcoming opponent"}{defenseRank?" · #"+defenseRank+"/32 soft":""}</b></div><div><small>FANDUEL MAIN OVER</small><b>{fdLine?String(fdLine.line)+" · "+(Number(fdLine.odds)>0?"+":"")+fdLine.odds:"Not verified"}</b></div><div><small>L5 / L10 / L20 OVER HIT RATE</small><b>{hitRate(5)??"—"}% / {hitRate(10)??"—"}% / {hitRate(20)??"—"}%</b></div></div>
       <div className="nfl-profile-game-log"><div className="nfl-profile-log-head"><b>RECENT GAME LOG</b><span>{options.find(x=>x[0]===activeMarket)?.[1]}</span></div>
-        <div className="table-wrap"><table><thead><tr><th>Date</th><th>OPP</th><th>GP</th><th>{options.find(x=>x[0]===activeMarket)?.[1]||"Stat"}</th><th>ROLE</th></tr></thead><tbody>{games.slice(0,10).map(g=><tr key={g.gameId}><td>{g.gameDate?new Date(g.gameDate).toLocaleDateString("en-CA",{month:"numeric",day:"numeric",timeZone:"America/Toronto"}):"—"}</td><td>{g.opponent||"—"}</td><td>{g.gameStatus||"—"}</td><td>{fmt(g[activeMarket])}</td><td>{fmt(g.targets??g.rushingAttempts)}</td></tr>)}</tbody></table>{!games.length&&<div className="nfl-empty">No verified game logs for this player.</div>}</div>
+        <div className="table-wrap"><table><thead><tr><th>Date</th><th>OPP</th><th>STATUS</th><th>{options.find(x=>x[0]===activeMarket)?.[1]||"Stat"}</th><th>ROLE</th></tr></thead><tbody>{games.slice(0,10).map(g=><tr key={g.gameId}><td>{g.gameDate?new Date(g.gameDate).toLocaleDateString("en-CA",{month:"numeric",day:"numeric",timeZone:"America/Toronto"}):"—"}</td><td>{g.opponent||"—"}</td><td>{g.gameStatus||"—"}</td><td>{fmt(g[activeMarket])}</td><td>{fmt(g.targets??g.rushingAttempts)}</td></tr>)}</tbody></table>{!games.length&&<div className="nfl-empty">No verified game logs for this player.</div>}</div>
       </div>
       <div className="nfl-profile-note">FanDuel lines, hit rates and role statistics are shown only when the matching source data is available. A missing value is not estimated.</div>
     </div>}
