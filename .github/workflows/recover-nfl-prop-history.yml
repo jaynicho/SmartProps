@@ -1,0 +1,48 @@
+name: Recover archived NFL FanDuel player props
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/recover_nfl_prop_history.py"
+      - ".github/workflows/recover-nfl-prop-history.yml"
+  workflow_dispatch:
+    inputs:
+      game_id:
+        description: "EndzoneAPI game ID, e.g. 2026_15_SF_LAC"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nfl-prop-history-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ENDZONEAPI_API_KEY: ${{ secrets.ENDZONEAPI_API_KEY }}
+      ENDZONE_GAME_ID: ${{ inputs.game_id || '2026_15_SF_LAC' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify archive key
+        run: |
+          if [ -z "$ENDZONEAPI_API_KEY" ]; then
+            echo "::error::Add ENDZONEAPI_API_KEY in GitHub Actions secrets."
+            exit 1
+          fi
+      - name: Recover FanDuel closing props
+        run: python scripts/recover_nfl_prop_history.py
+      - name: Commit archived props
+        run: |
+          git add public/data/nfl-player-props.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git commit -m "Recover archived NFL FanDuel closing props"
+          git pull --rebase -X theirs origin main
+          git push
