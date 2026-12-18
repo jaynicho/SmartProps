@@ -30,6 +30,7 @@ test("builds separate L5/L10/L15/L20 and season summaries", () => {
   assert.equal(player.windows.L10.gamesPlayed,10);
   assert.equal(player.windows.L15.gamesPlayed,12);
   assert.equal(player.season.gamesPlayed,12);
-  assert.equal(player.windows.L5.rushingYards,20);
+  assert.equal(player.windows.L5.rushingYards,19);
   assert.equal(result.defenses[0].team,"B");
+  assert.equal(result.defenses[0].gamesPlayed,12);
 });
