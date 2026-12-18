@@ -2057,3 +2057,61 @@
   box-shadow:none!important;
   color:#344454!important;
 }
+
+
+/* Specific green boxes reported: Refresh, confirmed lineup, and grade / position chips. */
+.sp-app .sp-refresh{
+  background:#d9e0e6!important;
+  background-image:none!important;
+  border:1px solid #b9c4ce!important;
+  color:#344454!important;
+  box-shadow:none!important;
+}
+.sp-app .pm-game-lineup{
+  background:#d9e0e6!important;
+  border-left-color:#b9c4ce!important;
+  border:1px solid #b9c4ce!important;
+  border-radius:5px!important;
+  color:#344454!important;
+}
+.sp-app .pm-game-lineup>span,
+.sp-app .pm-game-lineup>span.confirmed,
+.sp-app .pm-game-lineup>span.expected,
+.sp-app .pm-game-lineup>span.pending,
+.sp-app .pm-game-lineup small{
+  color:#344454!important;
+}
+.sp-app .pm-team-pill{
+  background:#d9e0e6!important;
+  background-image:none!important;
+  border-color:#b9c4ce!important;
+  color:#344454!important;
+  box-shadow:none!important;
+}
+.sp-app .pm-player-card .pm-team-pill,
+.sp-app .pm-card-top .pm-team-pill{
+  background:#d9e0e6!important;
+  border-color:#b9c4ce!important;
+  color:#344454!important;
+}
+.sp-app .pm-game-card,
+.sp-app .pm-game-card:hover{
+  border-color:#b9c4ce!important;
+}
+.sp-app.light-mode .sp-refresh,
+.sp-app.light-mode .pm-game-lineup,
+.sp-app.light-mode .pm-team-pill,
+.sp-app.light-mode .pm-player-card .pm-team-pill,
+.sp-app.light-mode .pm-card-top .pm-team-pill{
+  background:#e5e9ed!important;
+  border-color:#cbd3da!important;
+  color:#344454!important;
+  box-shadow:none!important;
+}
+.sp-app.light-mode .pm-game-lineup>span,
+.sp-app.light-mode .pm-game-lineup>span.confirmed,
+.sp-app.light-mode .pm-game-lineup>span.expected,
+.sp-app.light-mode .pm-game-lineup>span.pending,
+.sp-app.light-mode .pm-game-lineup small{
+  color:#344454!important;
+}
