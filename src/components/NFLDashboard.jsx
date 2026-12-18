@@ -95,12 +95,23 @@ export default function NFLDashboard() {
       <div className="nfl-filters">
         {["Today","Next","All"].map(value=><button key={value} className={filter===value?"active":""} onClick={()=>setFilter(value)}>{value==="Today"?"Tonight":value==="Next"?"Upcoming":"All games"}</button>)}
       </div>
-      {visibleGames.length ? <div className="nfl-game-grid">{visibleGames.map(game=><article className="nfl-game-card" key={game.id}>
-        <div className="nfl-game-meta"><span>{dateFmt(game.date)} · {timeFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
-        <div className="nfl-team-row"><div><b>{game.awayTeam?.abbreviation || game.awayTeam?.name || "Away"}</b><span>{game.awayTeam?.name}</span></div><strong>{game.awayTeam?.score ?? "—"}</strong></div>
-        <div className="nfl-team-row"><div><b>{game.homeTeam?.abbreviation || game.homeTeam?.name || "Home"}</b><span>{game.homeTeam?.name}</span></div><strong>{game.homeTeam?.score ?? "—"}</strong></div>
-        <div className="nfl-game-foot">{game.venue || "Venue unavailable"}{game.broadcast?.length ? " · " + game.broadcast.join(", ") : ""}</div>
-      </article>)}</div> : <div className="nfl-empty">{filter==="Today"?"No NFL game is scheduled today in the current slate feed. Use Upcoming to see the next games.":"No games are available in this schedule snapshot."}</div>}
+
+      {visibleGames.length ? <div className="nfl-game-grid">{visibleGames.map(game=>{
+        const gameLeads=matchupResearch.filter(row=>String(row.gameId)===String(game.id)).slice(0,2);
+        const away=game.awayTeam||{},home=game.homeTeam||{},markets=game.odds||null,projection=game.projection||null,starters=game.expectedStarters||null;
+        return <article className="nfl-game-card nfl-matchup-card" key={game.id}>
+          <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
+          <div className="nfl-matchup-title"><b>{away.abbreviation||away.name||"AWAY"} <span>@</span> {home.abbreviation||home.name||"HOME"}</b><small>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</small></div>
+          <div className="nfl-market-head"><span>TEAM / PROJ</span><span>SPREAD</span><span>ML</span><span>TOTAL</span></div>
+          <div className="nfl-market-team"><div><b>{away.name||"Away"}</b><small>AWAY · PROJ {projection?.awayPoints??"Not verified"}</small></div><strong>{markets?.awaySpread??"—"}</strong><strong>{markets?.awayMoneyline??"—"}</strong><strong>{markets?.total?"O "+markets.total:"—"}</strong></div>
+          <div className="nfl-market-team"><div><b>{home.name||"Home"}</b><small>HOME · PROJ {projection?.homePoints??"Not verified"}</small></div><strong>{markets?.homeSpread??"—"}</strong><strong>{markets?.homeMoneyline??"—"}</strong><strong>{markets?.total?"U "+markets.total:"—"}</strong></div>
+          <div className="nfl-card-section-label">BEST AVAILABLE PLAYER MATCHUP</div>
+          {gameLeads.length?gameLeads.map(row=><div className="nfl-card-lead" key={row.playerId+"-"+row.marketKey}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{row.defenseRank}/32 soft</span><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {fmt(row.usageAvg)} {row.usageKey==="rushingAttempts"?"carries":"targets"}/game</small></div>):<div className="nfl-card-unavailable">No player currently clears the defensive-soft-spot and recent-role evidence checks.</div>}
+          <div className="nfl-card-section-label">EXPECTED OFFENSIVE STARTERS</div>
+          {starters?.away?.length||starters?.home?.length?<div className="nfl-starter-grid">{[[away,starters?.away],[home,starters?.home]].map(([team,list])=><div key={team.id}><b>{team.abbreviation||team.name}</b><span>{(list||[]).map(p=>p.name||p).join(" · ")||"Not confirmed"}</span></div>)}</div>:<div className="nfl-card-unavailable">Verified NFL starting-skill-player feed is not connected. SmartProps will not label a roster or past starter as tonight's confirmed lineup.</div>}
+          <div className="nfl-card-source">Spread / ML / total: {markets?.sportsbook||"No verified odds feed"} · {markets?.updatedAt?new Date(markets.updatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}):"not available"}</div>
+        </article>;
+      })}</div> : <div className="nfl-empty">{filter==="Today"?"No NFL game is scheduled today in the current slate feed. Use Upcoming to see the next games.":"No games are available in this schedule snapshot."}</div>}
     </section>
 
     <section className="nfl-section">
