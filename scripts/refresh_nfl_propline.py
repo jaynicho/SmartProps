@@ -53,7 +53,18 @@ def main():
     if not SLATE.exists():
         raise SystemExit("NFL analytics snapshot is missing; existing props snapshot preserved.")
     slate = json.loads(SLATE.read_text(encoding="utf-8"))
+    previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    previous_events = {str(event.get("gameId")): event for event in previous.get("events", [])}
     now = datetime.now(timezone.utc)
+
+    def parse_time(value):
+        if not value:
+            return None
+        try:
+            parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+            return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc)
+        except (TypeError, ValueError):
+            return None
     slate_games = [
         game for game in slate.get("slateGames", [])
         if game.get("date") and not game.get("completed")
@@ -115,6 +126,31 @@ def main():
                     "lineType": outcome.get("line_type", "main"),
                     "updatedAt": outcome.get("last_seen_at") or outcome.get("last_update"),
                 })
+        kickoff = parse_time(commence)
+        previous_event = previous_events.get(str(match.get("id")))
+        if kickoff and now >= kickoff:
+            # Never accept a live/post-kickoff quote as a pregame prop.
+            prior_capture = parse_time(previous_event.get("capturedAt")) if previous_event else None
+            if previous_event and prior_capture and prior_capture < kickoff:
+                locked_event = dict(previous_event)
+                locked_event["lineStatus"] = "LOCKED_PREGAME"
+                locked_event["lockedAt"] = now.isoformat()
+                collected.append(locked_event)
+            else:
+                collected.append({
+                    "gameId": str(match.get("id")),
+                    "eventId": event_id,
+                    "homeTeam": match.get("homeTeam", {}).get("name"),
+                    "awayTeam": match.get("awayTeam", {}).get("name"),
+                    "commenceTime": commence,
+                    "bookmaker": None,
+                    "capturedAt": None,
+                    "lineStatus": "NO_VERIFIED_PREGAME_CAPTURE",
+                    "lockedAt": now.isoformat(),
+                    "outcomes": [],
+                })
+            continue
+
         collected.append({
             "gameId": str(match.get("id")),
             "eventId": event_id,
@@ -122,8 +158,25 @@ def main():
             "awayTeam": match.get("awayTeam", {}).get("name"),
             "commenceTime": commence,
             "bookmaker": "FanDuel" if fanduel else None,
+            "capturedAt": now.isoformat(),
+            "lineStatus": "PREGAME_TRACKING",
             "outcomes": outcomes,
         })
+
+    # Keep already-started games in the snapshot so their pregame prices remain auditable.
+    collected_ids = {str(event.get("gameId")) for event in collected}
+    for game_id, previous_event in previous_events.items():
+        if game_id in collected_ids:
+            continue
+        kickoff = parse_time(previous_event.get("commenceTime"))
+        if not kickoff or now < kickoff:
+            continue
+        prior_capture = parse_time(previous_event.get("capturedAt"))
+        if prior_capture and prior_capture < kickoff:
+            locked_event = dict(previous_event)
+            locked_event["lineStatus"] = "LOCKED_PREGAME"
+            locked_event["lockedAt"] = now.isoformat()
+            collected.append(locked_event)
 
     total = sum(len(game["outcomes"]) for game in collected)
     if not collected:
@@ -135,7 +188,7 @@ def main():
         "eventsCount": len(collected),
         "propsCount": total,
         "marketsRequested": MARKETS,
-        "limitations": "Main Over lines only. Missing FanDuel markets are not estimated.",
+        "limitations": "Main Over lines only. Pregame prices refresh before kickoff and are frozen at kickoff. Games without a verified pregame capture are not assigned live prices. Missing FanDuel markets are not estimated.",
         "failures": failures,
         "events": collected,
     }
