@@ -227,7 +227,25 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
  const isPlayerAnalysis=analysis?.kind!=="team"&&analysis?.kind!=="nfl"&&!!analysis?.market;
  const chartRows=isPlayerAnalysis?(analysis.logs||[]).slice(0,chartRange==="L3"?3:chartRange==="L5"?5:10).slice().reverse():[];
  const chartMax=isPlayerAnalysis?Math.max(1,analysis.line||0,...chartRows.map(g=>num(g[analysis.market.field])||0)):1;
- const quickPrompts=contextPlayer?[`Analyze ${contextPlayer.name||contextPlayer.player} points prop`,`What defensive weaknesses can ${contextPlayer.name||contextPlayer.player} exploit?`,`How do injuries affect ${contextPlayer.name||contextPlayer.player}’s role?`]:roster.slice(0,3).map(p=>"Analyze "+p.name+" points prop");
+ const contextPosition=String(contextPlayer?.position||"").toUpperCase();
+ const contextName=contextPlayer?.name||contextPlayer?.player||"this player";
+ const quickPrompts=contextPlayer?(league==="NFL"?(contextPosition==="QB"?[
+  `Analyze ${contextName} passing yards prop`,
+  `What does the opponent allow to quarterbacks in passing yards?`,
+  `How could ${contextName} exploit the defense through the air?`
+ ]:["RB","FB"].includes(contextPosition)?[
+  `Analyze ${contextName} rushing yards prop`,
+  `What rushing weaknesses can ${contextName} exploit?`,
+  `How do teammate injuries affect ${contextName}’s workload?`
+ ]:[
+  `Analyze ${contextName} receiving yards prop`,
+  `What does the defense allow to ${contextPosition||"receivers"} in receiving yards?`,
+  `How do teammate injuries affect ${contextName}’s targets?`
+ ]):[
+  `Analyze ${contextName} points prop`,
+  `What defensive weaknesses can ${contextName} exploit?`,
+  `How do injuries affect ${contextName}’s role?`
+ ]):roster.slice(0,3).map(p=>"Analyze "+p.name+" prop");
  return <div className={"sp-ask-page "+(compact?"sp-ask-embedded":"")}>
   <div className="sp-ask-title"><div><span className="eyebrow">PLAYER RESEARCH AI</span><h2>Ask Anything</h2><p>{contextPlayer?.name||contextPlayer?.player?`Ask anything about ${contextPlayer.name||contextPlayer.player} — matchup, role, injuries, strengths or prop lines.`:"Ask about team strengths, defensive weaknesses, positional matchups, players and prop lines."}</p></div><span className="sp-ask-status"><i/> LIVE {league} DATA</span></div>
   {!compact&&<div className="sp-league-switch">{["NFL","NBA","NHL","MLB"].map(x=><button key={x} className={league===x?"active":""} onClick={()=>{setLeague(x);setAnalysis(null);}}>{x}</button>)}</div> }
