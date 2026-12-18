@@ -63,7 +63,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const playerId=String(player.playerId||"");
    const teamId=String(player.teamId||"");
    const isListedFor=(g,side)=>((g.expectedStarters?.[side]||[]).some(x=>String(x.id)===playerId));
-   const teamGames=(feed.slateGames||[]).filter(g=>String(g.homeTeam?.id)===teamId||String(g.awayTeam?.id)===teamId||(!teamId&&(isListedFor(g,"home")||isListedFor(g,"away"))));
+   const teamGames=(feed.slateGames||[]).filter(g=>String(g.homeTeam?.id)===teamId||String(g.awayTeam?.id)===teamId||isListedFor(g,"home")||isListedFor(g,"away"));
    const upcomingGames=teamGames.filter(g=>!g.completed&&g.statusState!=="post"&&g.date&&(g.statusState==="in"||new Date(g.date).getTime()>=Date.now())).sort((a,b)=>new Date(a.date)-new Date(b.date));
    const game=upcomingGames.find(g=>isListedFor(g,"home")||isListedFor(g,"away"))||upcomingGames[0]||null;
    const listedSide=game&&isListedFor(game,"home")?"home":game&&isListedFor(game,"away")?"away":null;
@@ -106,7 +106,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const availability=injury?.status?player.player+" is listed as "+String(injury.status).toLowerCase()+(injury.detail?" ("+injury.detail+")":"")+". ":"";
    const answer=matchupText+formText+defenseText+lineStory+availability;
    const result={kind:"nfl",player:player.player,team:teamName,position:player.position,opponent:oppName||"Not confirmed",market,line:actualLine,side,price,l5avg,seasonAvg,l10,l5,rank,total:ordered.length,tier,injury:injury?.status||"NO LISTING",answer};
-    setAnalysis(result);setMessages(old=>[...old,userMessage,{role:"assistant",text:answer,metrics:[{label:"DEF VS SG",value:rank?"#"+rank+"/"+ordered.length+" · "+tier:"—"},{label:"EDGE",value:edge===null?"—":(edge>0?"+":"")+edge.toFixed(1)+"%"},{label:"PROB",value:probability===null?"—":probability.toFixed(1)+"%"}]}]);setQuestion("");return;
+    setAnalysis(result);setMessages(old=>[...old,userMessage,{role:"assistant",text:answer,metrics:[{label:"DEF VS SG",value:rank?"#"+rank+"/"+ordered.length+" · "+tier:defenseCoverage?"UNRANKED · "+defenseCoverage.sample+"/"+defenseCoverage.expected:"—"},{label:"EDGE",value:edge===null?"—":(edge>0?"+":"")+edge.toFixed(1)+"%"},{label:"PROB",value:probability===null?"—":probability.toFixed(1)+"%"}]}]);setQuestion("");return;
   }
   if(league!=="NBA"){setMessages(old=>[...old,userMessage,{role:"assistant",text:league+" research is not connected yet. Select NFL or NBA for available player research."}]);setQuestion("");setAnalysis(null);return;}
   const intent=routeAskIntent(q);
