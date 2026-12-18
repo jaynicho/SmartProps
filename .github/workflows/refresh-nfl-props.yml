@@ -37,7 +37,7 @@ jobs:
         run: python scripts/refresh_nfl_propline.py
       - name: Commit NFL props snapshot
         run: |
-          git add public/data/nfl-props.json
+          git add public/data/nfl-player-props.json
           if git diff --cached --quiet; then
             echo "No NFL props snapshot changes."
             exit 0
