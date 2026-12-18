@@ -157,6 +157,11 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
   const events = [...new Map(boards.flatMap(x => x.events || []).map(e => [String(e.id), e])).values()];
   console.log("NFL ESPN diagnostic:", JSON.stringify({ season, boardCount: boards.length, eventCounts: boards.map(x => (x.events || []).length), sampleBoardKeys: Object.keys(boards[0] || {}), sampleEvent: events[0] ? { id: events[0].id, date: events[0].date, status: events[0].status, season: events[0].season, week: events[0].week } : null }));
   const completed = events.filter(e => e.status?.type?.completed === true);
+  const firstTeamId = events[0]?.competitions?.[0]?.competitors?.[0]?.team?.id;
+  if (firstTeamId) {
+    const roster = await getJson(SITE + "/teams/" + firstTeamId + "/roster?season=" + season);
+    console.log("NFL ESPN roster diagnostic:", JSON.stringify({ keys: Object.keys(roster || {}), athletes: (roster.athletes || []).slice(0, 3).map(x => ({ id: x.id, fullName: x.fullName, position: x.position, items: x.items?.slice?.(0, 2)?.map(p => ({ id:p.id, fullName:p.fullName, position:p.position })) })) }));
+  }
   const games = await mapLimit(completed, CONCURRENCY, async event => {
     const summary = await getJson(SITE + "/summary?event=" + encodeURIComponent(event.id));
     if (event.id === completed[0]?.id) console.log("NFL ESPN summary diagnostic:", JSON.stringify({ keys: Object.keys(summary || {}), boxscoreKeys: Object.keys(summary?.boxscore || {}), playerGroups: (summary?.boxscore?.players || []).map(g => ({ team: g.team?.displayName, keys: Object.keys(g), statistics: (g.statistics || []).map(c => ({ name: c.name, displayName: c.displayName, labels: c.labels, keys: c.keys, athleteCount: (c.athletes || []).length, sampleAthlete: c.athletes?.[0] })) })) }));
