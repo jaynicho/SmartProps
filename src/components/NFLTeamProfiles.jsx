@@ -56,7 +56,7 @@ export default function NFLTeamProfiles({data,propData,injuryData}) {
     {teams.length ? <div className="nfl-team-profile-grid">{teams.map(team=>{
       const count=(data?.players||[]).filter(p=>String(p.teamId||p.games?.[0]?.teamId||"")===String(team.id)&&POSITIONS.includes(p.position)).length;
       return <button type="button" key={team.id} className={"nfl-team-profile-tile"+(teamId===String(team.id)?" active":"")} onClick={()=>{setTeamId(String(team.id));setPlayerId("");setMarket("");}}>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:9}}>{teamLogoUrl(team)&&<img src={teamLogoUrl(team)} alt="" style={{width:38,height:38,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}<b>{team.abbreviation||team.shortDisplayName||team.name}</b></div><span>{team.name}</span><small>{count} tracked players</small>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-start",gap:9,textAlign:"left"}}>{teamLogoUrl(team)&&<img src={teamLogoUrl(team)} alt="" style={{width:40,height:40,objectFit:"contain",flexShrink:0}} onError={e=>{e.currentTarget.style.display="none";}}/>}<div style={{display:"flex",flexDirection:"column",gap:3,minWidth:0}}><b style={{fontSize:13,lineHeight:1.2}}>{team.name||team.abbreviation}</b><small style={{fontSize:10,fontWeight:800,color:"#aebdcb"}}>{todayGames.some(g=>String(g.homeTeam?.id)===String(team.id))?"HOME":"AWAY"}</small></div></div><small>{count} tracked players</small>
       </button>;
     })}</div> : <div className="nfl-empty">No NFL teams are scheduled today.</div>}
     {teamName&&<div className="nfl-team-roster">
