@@ -19,7 +19,7 @@ MARKET_LABELS = {
     "player_reception_yds": "receivingYards",
     "player_receptions": "receptions",
 }
-OUT = Path("public/data/nfl-props.json")
+OUT = Path("public/data/nfl-player-props.json")
 SLATE = Path("public/data/nfl-analytics.json")
 
 
