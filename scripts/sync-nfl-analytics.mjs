@@ -55,7 +55,7 @@ export function parseNFLBoxscore(summary, game, positionByPlayer = new Map()) {
         const row = {
           playerId: String(athlete.id || ""), player: athlete.displayName || athlete.fullName || athlete.name || "",
           position: String(position).toUpperCase(), team: team.name, teamId: team.id, teamAbbreviation: team.abbreviation,
-          opponent: competitor?.opponent?.displayName || "", opponentId: String(competitor?.opponent?.id || ""),
+          opponent: competitor?.opponent?.name || competitor?.opponent?.displayName || "", opponentId: String(competitor?.opponent?.id || ""),
           gameId: String(game.id), gameDate: game.date || null, gameStatus: game.status || "",
           passingYards: null, passingTD: null, interceptions: null, completions: null, attempts: null,
           rushingYards: null, rushingAttempts: null, rushingTD: null,
