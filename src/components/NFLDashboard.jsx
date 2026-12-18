@@ -58,13 +58,16 @@ export default function NFLDashboard() {
             const rank = ordered.findIndex(row => String(row.teamId) === String(defense.id)) + 1;
             const l5 = player.windows?.L5?.[item.key], season = player.season?.[item.key];
             const games = player.windows?.L5?.gamesPlayed || 0;
-            if (rank > 10 || games < 3 || !Number.isFinite(Number(l5))) continue;
+            const usageKey = ["RB","FB"].includes(player.position) && item.key === "rushingYards" ? "rushingAttempts" : "targets";
+            const usageAvg = player.windows?.L5?.[usageKey];
+            const minimumUsage = item.key === "rushingYards" ? 8 : ["RB","FB"].includes(player.position) ? 2 : 4;
+            if (rank > 10 || games < 3 || !Number.isFinite(Number(l5)) || !Number.isFinite(Number(season)) || Number(l5) <= 0 || Number(l5) < Number(season) * 0.85 || !Number.isFinite(Number(usageAvg)) || Number(usageAvg) < minimumUsage) continue;
             rows.push({
               gameId: game.id, gameDate: game.date, player: player.player, position: player.position,
               team: offense.abbreviation || offense.name, opponent: defense.abbreviation || defense.name,
-              market: item.label, marketKey: item.key, l5: Number(l5), season: Number.isFinite(Number(season)) ? Number(season) : null,
-              l10: player.windows?.L10?.[item.key] ?? null, l5Games: games, defenseAllowed: Number(allowance[item.key]),
-              defenseRank: rank, defenseGames: allowance.gamesPlayed || 0, playerId: player.playerId
+              market: item.label, marketKey: item.key, l5: Number(l5), season: Number(season),
+              l10: player.windows?.L10?.[item.key] ?? null, l5Games: games, usageKey, usageAvg: Number(usageAvg),
+              defenseAllowed: Number(allowance[item.key]), defenseRank: rank, defenseGames: allowance.gamesPlayed || 0, playerId: player.playerId
             });
           }
         }
@@ -111,7 +114,7 @@ export default function NFLDashboard() {
           <div><small>SEASON AVG</small><strong>{fmt(row.season)}</strong><em>L10 {fmt(row.l10)}</em></div>
           <div><small>FANDUEL LINE / ODDS</small><strong className="nfl-price-pending">Not verified</strong><em>No live NFL FanDuel feed connected</em></div>
         </div>
-        <div className="nfl-evidence">Evidence: {row.opponent} ranks #{row.defenseRank} softest against {row.position} for {row.market.toLowerCase()} in this season sample. Compare L5 {fmt(row.l5)} with season {fmt(row.season)}. This is a research lead, not a qualified bet without a verified line and price.</div>
+        <div className="nfl-evidence">Evidence: {row.opponent} ranks #{row.defenseRank} softest against {row.position} for {row.market.toLowerCase()} in this season sample. Compare L5 {fmt(row.l5)} with season {fmt(row.season)}. Recent role volume: {fmt(row.usageAvg)} {row.usageKey === "rushingAttempts" ? "carries" : "targets"} per game over L5. This is a research lead, not a qualified bet without a verified line and price.</div>
       </article>)}</div> : <div className="nfl-empty">No verified top-10 defensive soft spots with enough recent player-game evidence were found for the selected slate. No picks are forced.</div>}
       <div className="nfl-best-pass"><b>QUALIFIED FANDUEL PICKS: 0</b><span>FanDuel player lines and prices are not currently connected to SmartProps, so no prop can pass the final value check.</span></div>
     </section>
