@@ -58,19 +58,6 @@ export default function NFLDashboard() {
   const rosterFeedFresh = currentRosterPlayerIds.size > 100 && Number.isFinite(Date.parse(rosterUpdatedAt || "")) && Date.now() - Date.parse(rosterUpdatedAt) <= 48 * 60 * 60 * 1000;
   const availabilityFeedFresh = injuryFeedFresh && rosterFeedFresh;
   const injuryStatusByPlayerId = new Map((injuryData?.players || []).map(item => [String(item.playerId), normalizeInjuryStatus(item.status)]));
-  const latestCompletedTeamGameByTeam = useMemo(() => {
-    const latest = new Map();
-    for (const game of data?.slateGames || []) {
-      if (!game.completed) continue;
-      for (const team of [game.homeTeam, game.awayTeam]) {
-        if (!team?.id) continue;
-        const previous = latest.get(String(team.id));
-        if (!previous || new Date(game.date) > new Date(previous.date)) latest.set(String(team.id), game);
-      }
-    }
-    return latest;
-  }, [data]);
-
   const matchupResearch = useMemo(() => {
     if (!data || !availabilityFeedFresh) return [];
     const rows = [];
@@ -81,8 +68,6 @@ export default function NFLDashboard() {
         const offensePlayers = (data.players || []).filter(player => teamId(player) === String(offense.id) && SKILL.includes(player.position));
         for (const player of offensePlayers) {
           if (!currentRosterPlayerIds.has(String(player.playerId))) continue;
-          const latestTeamGame = latestCompletedTeamGameByTeam.get(String(offense.id));
-          if (latestTeamGame && String(player.games?.[0]?.gameId || "") !== String(latestTeamGame.id)) continue;
           const injuryStatus = injuryStatusByPlayerId.get(String(player.playerId));
           if (injuryStatus && BLOCKED_INJURY_STATUSES.has(injuryStatus)) continue;
           const markets = player.position === "RB" || player.position === "FB" ? MARKETS : MARKETS.filter(item => item.key !== "rushingYards");
@@ -111,7 +96,7 @@ export default function NFLDashboard() {
       }
     }
     return rows.sort((a,b) => a.defenseRank-b.defenseRank || ((b.l5-(b.season??b.l5))-(a.l5-(a.season??a.l5)))).slice(0,24);
-  }, [data, visibleGames, propData, availabilityFeedFresh, injuryData, currentRosterPlayerIds, latestCompletedTeamGameByTeam]);
+  }, [data, visibleGames, propData, availabilityFeedFresh, injuryData, currentRosterPlayerIds]);
 
   const rankedDefenses = useMemo(() => {
     const rows = (data?.defenses || []).filter(row => row.position === (position === "All skill positions" ? "RB" : position) && Number.isFinite(row[market]));
@@ -151,7 +136,7 @@ export default function NFLDashboard() {
 
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">DVP + PLAYER FORM</div><h3>Best DvP value on today's slate</h3></div><span className="nfl-count">Softest 10 defenses only</span></div>
-      <p className="nfl-intro">Only current-roster players who appeared in their team’s latest completed game are eligible. Injured, doubtful and questionable players are excluded. If either availability feed is stale, recommendations are paused. A matchup is not promoted as a bet unless a current FanDuel line and price are verified.</p>
+      <p className="nfl-intro">Only current-roster players with verified recent game and role evidence are eligible. OUT, doubtful, questionable, injured-reserve, PUP, suspended and inactive players are excluded. If either availability feed is stale, recommendations are paused. A matchup is not promoted as a bet unless a current FanDuel line and price are verified.</p>
       {!availabilityFeedFresh ? <div className="nfl-empty">Player recommendations are paused because the ESPN injury report or current-roster snapshot is missing or stale. No players are being recommended until availability can be verified.</div> : matchupResearch.length ? <div className="nfl-research-list">{matchupResearch.map((row,index)=><article className="nfl-research-card" key={row.gameId+"-"+row.playerId+"-"+row.marketKey}>
         <div className="nfl-research-top"><b>#{index+1} · {row.player}</b><span>{row.position} · {row.team} vs {row.opponent}</span></div>
         <div className="nfl-metrics">
