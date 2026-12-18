@@ -120,7 +120,16 @@ export function buildNFLAnalytics(games, meta = {}) {
     defenseMap.get(key).games.push(game);
   }
   const defenses = [...defenseMap.values()].map(group => {
-    const aggregate = summarizeGames(group.games);
+    const byGame = new Map();
+    for (const row of group.games) {
+      if (!byGame.has(row.gameId)) byGame.set(row.gameId, { gameId: row.gameId, gameDate: row.gameDate, passingYards: null, rushingYards: null, rushingAttempts: null, receivingYards: null, receptions: null, targets: null, passingTD: null, rushingTD: null, receivingTD: null });
+      const game = byGame.get(row.gameId);
+      for (const key of ["passingYards","rushingYards","rushingAttempts","receivingYards","receptions","targets","passingTD","rushingTD","receivingTD"]) {
+        if (row[key] !== null && row[key] !== undefined) game[key] = (game[key] ?? 0) + row[key];
+      }
+    }
+    const gameRows = [...byGame.values()];
+    const aggregate = summarizeGames(gameRows);
     return { team: group.team, teamId: group.teamId, position: group.position, playerGames: group.games.length, ...aggregate };
   });
   return {
