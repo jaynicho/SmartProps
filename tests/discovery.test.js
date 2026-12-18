@@ -131,3 +131,25 @@ test("best bets excludes non-qualified research candidates", () => {
   assert.equal(result.mismatches.length,0);
   assert.equal(result.qualifiedCount,0);
 });
+
+
+test("excludes players with OUT, doubtful, or questionable injury statuses", () => {
+  const games = Array.from({length:20},(_,i)=>({date:`2026-12-${String(20-i).padStart(2,"0")}`,points:i<15?28:18}));
+  const season = [{player_id:"1",player:"Alpha Guard",team:"Team A",games,season_averages:{points:24},points_l5:28,points_l10:28,points_l15:26,points_l20:25}];
+  const lines = {events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[{player:"Alpha Guard",market:"player_points",line:22.5,odds:105,side:"Over"}]}]};
+  for (const status of ["Out","Doubtful","Questionable","Day-To-Day"]) {
+    const injuries = [{injuries:[{athlete:{id:"1",displayName:"Alpha Guard"},status}]}];
+    const board = buildDiscoveryBoard({odds:lines,roster,seasonPlayers:season,positionDefense:makePositionDefense("PG","Team B",28),playerPositions,injuries});
+    assert.equal(board.length,0,status+" player must be excluded");
+  }
+});
+
+test("ignores alternate lines when a main market line is supplied", () => {
+  const lines = {events:[{id:"g",home_team:"Team B",away_team:"Team A",outcomes:[
+    {player:"Alpha Guard",market:"player_points",line:21.5,odds:-110,side:"Over",line_type:"main"},
+    {player:"Alpha Guard",market:"player_points_alternate",line:25.5,odds:120,side:"Over",line_type:"alternate"}
+  ]}]};
+  const board = buildDiscoveryBoard({odds:lines,roster,seasonPlayers,positionDefense:defense,playerPositions});
+  assert.equal(board.length,1);
+  assert.equal(board[0].line,21.5);
+});
