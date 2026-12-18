@@ -1,0 +1,36 @@
+name: Refresh NFL injury report
+on:
+  push:
+    paths:
+      - ".github/workflows/refresh-nfl-injuries.yml"
+      - "scripts/refresh_nfl_injuries.mjs"
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nfl-injury-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Collect current ESPN NFL injury statuses
+        run: node scripts/refresh_nfl_injuries.mjs
+      - name: Commit injury snapshot only when changed
+        run: |
+          git add public/data/nfl-injuries.json
+          if git diff --cached --quiet; then echo "NFL injury report unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): refresh NFL injury report"
+          git pull --rebase origin main
+          git push
