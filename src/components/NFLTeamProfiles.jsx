@@ -16,7 +16,7 @@ const marketSets = {
 const getSeason = (p,key) => p?.season?.[key] ?? null;
 const getWindow = (p,window,key) => p?.windows?.[window]?.[key] ?? null;
 const statLabel = key => ({passingYards:"Passing yards",passingTD:"Passing TDs",interceptions:"Interceptions",completions:"Completions",attempts:"Pass attempts",rushingYards:"Rushing yards",rushingAttempts:"Carries",rushingTD:"Rushing TDs",receivingYards:"Receiving yards",receptions:"Receptions",targets:"Targets",receivingTD:"Receiving TDs"}[key]||key);
-const rankTier = (rank,total) => !rank||!total ? "unranked" : rank<=10 ? "soft" : rank<=20 ? "neutral" : "tough";
+const rankTier = (rank,total) => !rank||!total ? "unranked" : rank<=10 ? "tough" : rank<=20 ? "neutral" : "soft";
 const normalizeId = value => String(value||"").replace(/^espn:/,"").replace(/\D/g,"");
 const metricCard = {background:"#eef2f6",border:"1px solid #cbd5e1",borderRadius:10,padding:"12px",minWidth:0,color:"#1e293b"};
 const sectionCard = {background:"#f1f5f9",border:"1px solid #cbd5e1",borderRadius:12,padding:14,color:"#1e293b",marginTop:14};
@@ -123,7 +123,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
 
       <div style={sectionCard}>
         <div style={{fontWeight:900,color:"#075985",letterSpacing:".06em",fontSize:13}}>FIRST LOOK · DEFENSE VS POSITION</div>
-        <div style={{color:"#475569",fontSize:12,margin:"4px 0 10px"}}>{opponentTeam?.name||"Upcoming opponent"} vs {player.position} · #1–#10 softest allowance · #11–#20 middle · #21–#32 toughest</div>
+        <div style={{color:"#475569",fontSize:12,margin:"4px 0 10px"}}>{opponentTeam?.name||"Upcoming opponent"} vs {player.position} · #1–#10 tough · #11–#20 neutral · #21–#30 soft</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(145px,1fr))",gap:9}}>
           {profileMarkets.map(item=>{const rows=(data?.defenses||[]).filter(r=>r.position===player.position&&r[item.key]!==null&&r[item.key]!==undefined&&Number.isFinite(Number(r[item.key]))).sort((a,b)=>Number(b[item.key])-Number(a[item.key]));const row=rows.find(r=>String(r.teamId)===String(opponentTeam?.id));const rank=row?rows.findIndex(r=>String(r.teamId)===String(row.teamId))+1:null;const t=rankTier(rank,rows.length);return <div key={item.key} style={metricCard}><small style={{fontWeight:900,color:"#475569"}}>{item.label.toUpperCase()} ALLOWED / GAME</small><div style={{fontSize:23,fontWeight:950,color:"#0f172a",margin:"4px 0"}}>{fmt(row?.[item.key])}</div><b style={{fontSize:12,color:t==="soft"?"#15803d":t==="tough"?"#b91c1c":"#a16207"}}>{rank?"#"+rank+"/"+rows.length+" · "+t.toUpperCase():"RANK PENDING"}</b><div style={{fontSize:11,color:"#64748b",marginTop:4}}>{row?.gamesPlayed||"—"} defensive games sampled</div></div>;})}
         </div>
