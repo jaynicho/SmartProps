@@ -175,6 +175,54 @@ async function mapLimit(items, limit, worker) {
   return output;
 }
 
+async function getNFLGameOdds(eventId, homeTeam, awayTeam) {
+  const url = "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/" +
+    encodeURIComponent(eventId) + "/competitions/" + encodeURIComponent(eventId) + "/odds?limit=100";
+  try {
+    const payload = await getJson(url);
+    const providers = (payload.items || []).filter(item =>
+      item?.provider?.name &&
+      Number(item.provider.priority || 0) > 0 &&
+      Number.isFinite(Number(item.overUnder)) &&
+      item.awayTeamOdds && item.homeTeamOdds
+    );
+    const sportsbookNames = /fanduel|draftkings|caesars|betmgm|espn bet|bet365|pointsbet|wynnbet|fanatics|hard rock|betrivers/i;
+    const ranked = providers.sort((a, b) => {
+      const af = /fanduel/i.test(a.provider.name) ? 0 : sportsbookNames.test(a.provider.name) ? 1 : 2;
+      const bf = /fanduel/i.test(b.provider.name) ? 0 : sportsbookNames.test(b.provider.name) ? 1 : 2;
+      return af - bf || Number(a.provider.priority || 999) - Number(b.provider.priority || 999);
+    });
+    const selected = ranked.find(item => sportsbookNames.test(item.provider.name)) || ranked[0];
+    if (!selected) return null;
+    const details = String(selected.details || "");
+    const spreadMatch = details.match(/([A-Z]{2,4})\\s+([+-]\\d+(?:\\.\\d+)?)/);
+    const spreadTeam = spreadMatch?.[1] || "";
+    const spreadValue = spreadMatch ? Number(spreadMatch[2]) : null;
+    const homeAbbr = String(homeTeam?.abbreviation || "").toUpperCase();
+    const awayAbbr = String(awayTeam?.abbreviation || "").toUpperCase();
+    let homeSpread = null, awaySpread = null;
+    if (spreadValue !== null && spreadTeam === homeAbbr) {
+      homeSpread = spreadValue; awaySpread = -spreadValue;
+    } else if (spreadValue !== null && spreadTeam === awayAbbr) {
+      awaySpread = spreadValue; homeSpread = -spreadValue;
+    }
+    const asNumber = value => value === null || value === undefined || value === "" ? null : Number.isFinite(Number(value)) ? Number(value) : null;
+    return {
+      homeSpread, awaySpread,
+      homeMoneyline: asNumber(selected.homeTeamOdds.moneyLine),
+      awayMoneyline: asNumber(selected.awayTeamOdds.moneyLine),
+      total: asNumber(selected.overUnder),
+      sportsbook: selected.provider.name,
+      source: "ESPN public odds feed",
+      updatedAt: selected.lastUpdated || selected.provider?.lastUpdated || new Date().toISOString(),
+      details: details || null
+    };
+  } catch (error) {
+    console.warn("NFL game odds unavailable for event", eventId, error.message);
+    return null;
+  }
+}
+
 export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
   const boards = await Promise.all(Array.from({length: WEEKS}, (_, i) =>
     getJson(SITE + "/scoreboard?seasontype=2&week=" + (i + 1) + "&limit=100&season=" + season)
@@ -240,7 +288,20 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
       depthChartUpdatedAt: new Date().toISOString()
     };
   });
-  const data = buildNFLAnalytics(rows, { season, scheduledGames: events.length }, slateGames);
+  const oddsResults = await mapLimit(slateGames, CONCURRENCY, async game =>
+    [String(game.id), await getNFLGameOdds(game.id, game.homeTeam, game.awayTeam)]
+  );
+  const oddsByGame = new Map(oddsResults);
+  for (const game of slateGames) game.odds = oddsByGame.get(String(game.id)) || null;
+  const oddsCoverage = slateGames.filter(game => game.odds).length;
+  console.log("NFL game odds:", oddsCoverage, "of", slateGames.length, "games have verified sportsbook markets.");
+
+  const data = buildNFLAnalytics(rows, {
+    season, scheduledGames: events.length,
+    gameOddsSource: "ESPN public odds feed",
+    gameOddsCoverage: oddsCoverage,
+    gameOddsUpdatedAt: new Date().toISOString()
+  }, slateGames);
   if (data.players.length < 10 || data.meta.completedGames < 5) throw new Error("NFL analytics validation failed: insufficient player/game coverage. Existing output was preserved.");
   await fs.mkdir(path.dirname(output), { recursive: true });
   const temp = output + ".tmp";
