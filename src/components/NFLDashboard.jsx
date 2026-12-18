@@ -15,15 +15,21 @@ const teamId = player => String(player.teamId || player.games?.[0]?.teamId || ""
 const latestStatus = game => game.statusState === "in" ? "LIVE" : game.statusState === "post" || game.completed ? "FINAL" : game.status || "SCHEDULED";
 
 export default function NFLDashboard() {
-  const [data, setData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
+  const [data, setData] = useState(null), [propData, setPropData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
   const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [market, setMarket] = useState("rushingYards");
   const [filter, setFilter] = useState("Today");
   async function load() {
     setLoading(true);
     try {
-      const response = await fetch(`${import.meta.env.BASE_URL}data/nfl-analytics.json?t=${Date.now()}`);
+      const [response, propsResponse] = await Promise.all([
+        fetch(`${import.meta.env.BASE_URL}data/nfl-analytics.json?t=${Date.now()}`),
+        fetch(`${import.meta.env.BASE_URL}data/nfl-props.json?t=${Date.now()}`).catch(() => null)
+      ]);
       if (!response.ok) throw new Error("NFL analytics file is unavailable.");
-      setData(await response.json()); setError("");
+      setData(await response.json());
+      if (propsResponse?.ok) setPropData(await propsResponse.json());
+      else setPropData(null);
+      setError("");
     } catch (e) { setError(e.message || "NFL data could not be loaded."); }
     finally { setLoading(false); }
   }
@@ -45,6 +51,7 @@ export default function NFLDashboard() {
     if (!data) return [];
     const rows = [];
     for (const game of visibleGames) {
+      const propEvent = (propData?.events || []).find(event => String(event.gameId) === String(game.id));
       for (const [offense, defense] of [[game.awayTeam, game.homeTeam], [game.homeTeam, game.awayTeam]]) {
         if (!offense?.id || !defense?.id) continue;
         const offensePlayers = (data.players || []).filter(player => teamId(player) === String(offense.id) && SKILL.includes(player.position));
@@ -67,14 +74,15 @@ export default function NFLDashboard() {
               team: offense.abbreviation || offense.name, opponent: defense.abbreviation || defense.name,
               market: item.label, marketKey: item.key, l5: Number(l5), season: Number(season),
               l10: player.windows?.L10?.[item.key] ?? null, l5Games: games, usageKey, usageAvg: Number(usageAvg),
-              defenseAllowed: Number(allowance[item.key]), defenseRank: rank, defenseGames: allowance.gamesPlayed || 0, playerId: player.playerId
+              defenseAllowed: Number(allowance[item.key]), defenseRank: rank, defenseGames: allowance.gamesPlayed || 0, playerId: player.playerId,
+              fanDuelLine: (propEvent?.outcomes || []).find(outcome => outcome.market === item.key && String(outcome.player || "").trim().toLowerCase() === String(player.player || "").trim().toLowerCase()) || null
             });
           }
         }
       }
     }
     return rows.sort((a,b) => a.defenseRank-b.defenseRank || ((b.l5-(b.season??b.l5))-(a.l5-(a.season??a.l5)))).slice(0,24);
-  }, [data, visibleGames]);
+  }, [data, visibleGames, propData]);
 
   const rankedDefenses = useMemo(() => {
     const rows = (data?.defenses || []).filter(row => row.position === (position === "All skill positions" ? "RB" : position) && Number.isFinite(row[market]));
@@ -123,11 +131,11 @@ export default function NFLDashboard() {
           <div><small>DvP SOFT RANK</small><strong>#{row.defenseRank}/32</strong><em>{fmt(row.defenseAllowed)} allowed / game</em></div>
           <div><small>L5 {row.market.toUpperCase()}</small><strong>{fmt(row.l5)}</strong><em>{row.l5Games} games</em></div>
           <div><small>SEASON AVG</small><strong>{fmt(row.season)}</strong><em>L10 {fmt(row.l10)}</em></div>
-          <div><small>FANDUEL LINE / ODDS</small><strong className="nfl-price-pending">Not verified</strong><em>No live NFL FanDuel feed connected</em></div>
+          <div><small>FANDUEL LINE / ODDS</small><strong className={row.fanDuelLine ? "" : "nfl-price-pending"}>{row.fanDuelLine ? String(row.fanDuelLine.line) + " · " + (Number(row.fanDuelLine.odds)>0?"+":"") + row.fanDuelLine.odds : "Not verified"}</strong><em>{row.fanDuelLine ? "FanDuel · current main line" : "No matching current FanDuel main line"}</em></div>
         </div>
         <div className="nfl-evidence">Evidence: {row.opponent} ranks #{row.defenseRank} softest against {row.position} for {row.market.toLowerCase()} in this season sample. Compare L5 {fmt(row.l5)} with season {fmt(row.season)}. Recent role volume: {fmt(row.usageAvg)} {row.usageKey === "rushingAttempts" ? "carries" : "targets"} per game over L5. This is a research lead, not a qualified bet without a verified line and price.</div>
       </article>)}</div> : <div className="nfl-empty">No verified top-10 defensive soft spots with enough recent player-game evidence were found for the selected slate. No picks are forced.</div>}
-      <div className="nfl-best-pass"><b>QUALIFIED FANDUEL PICKS: 0</b><span>FanDuel player lines and prices are not currently connected to SmartProps, so no prop can pass the final value check.</span></div>
+      <div className="nfl-best-pass"><b>VERIFIED FANDUEL LINES: {matchupResearch.filter(row=>row.fanDuelLine).length}</b><span>Only current FanDuel main Over lines are displayed. Missing lines remain unverified; no estimates or automatic bets are generated.</span></div>
     </section>
 
     <section className="nfl-section">
@@ -147,6 +155,6 @@ export default function NFLDashboard() {
       <div className="nfl-player-tools"><div className="field"><label>Market</label><select className="select" value={market} onChange={event=>setMarket(event.target.value)}>{MARKETS.map(item=><option key={item.key} value={item.key}>{item.label}</option>)}</select></div></div>
       <div className="table-wrap"><table><thead><tr><th>Defense</th><th>Position</th><th>Games</th><th>{marketInfo.label} allowed / game</th><th>DvP rank</th></tr></thead><tbody>{rankedDefenses.map(row=><tr key={row.teamId+"-"+row.position}><td className="player-name">{row.team}</td><td>{row.position}</td><td>{row.gamesPlayed}</td><td>{fmt(row[market])}</td><td><span className="nfl-rank-pill">#{row.softRank}/{row.total} soft</span></td></tr>)}</tbody></table>{!rankedDefenses.length&&<div className="nfl-empty">No verified defensive allowance sample is available for this position and market.</div>}</div>
     </section>
-    <div className="nfl-data-foot"><Activity size={13}/> ESPN public player game logs · Updated {data.meta.generatedAt ? new Date(data.meta.generatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "unknown"} · FanDuel player odds: not connected · {data.meta.limitations}</div>
+    <div className="nfl-data-foot"><Activity size={13}/> ESPN public player game logs · Updated {data.meta.generatedAt ? new Date(data.meta.generatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "unknown"} · FanDuel player props: {propData?.updatedAt ? new Date(propData.updatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "not yet verified"} · {data.meta.limitations}</div>
   </div>;
 }
