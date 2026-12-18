@@ -35,9 +35,9 @@ function statusText(entry) {
 
 function athleteId(entry, athlete) {
   const direct = athlete?.id || entry?.athleteId || entry?.playerId || entry?.id;
-  if (direct && /^\\d+$/.test(String(direct))) return String(direct);
+  if (direct && /^\d+$/.test(String(direct))) return String(direct);
   const ref = athlete?.$ref || entry?.athlete?.$ref || "";
-  return String(ref).match(/athletes\\/(\\d+)/)?.[1] || "";
+  return String(ref).match(/athletes\/(\d+)/)?.[1] || "";
 }
 
 function collectInjuries(value, output, seen = new Set()) {
@@ -66,7 +66,7 @@ function collectInjuries(value, output, seen = new Set()) {
       }
     }
   }
-  for ( (const child of Object.values(value)) ) collectInjuries(child, output, seen);
+  for (const child of Object.values(value)) collectInjuries(child, output, seen);
 }
 
 export async function refreshNFLInjuries() {
@@ -88,7 +88,7 @@ export async function refreshNFLInjuries() {
   };
   await fs.mkdir(path.dirname(OUTPUT), { recursive: true });
   const temp = OUTPUT + ".tmp";
-  await fs.writeFile(temp, JSON.stringify(data, null, 2) + "\\n");
+  await fs.writeFile(temp, JSON.stringify(data, null, 2) + "\n");
   await fs.rename(temp, OUTPUT);
   console.log("NFL injury report saved:", players.length, "player statuses.");
   return data;
