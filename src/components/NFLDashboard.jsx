@@ -135,6 +135,7 @@ export default function NFLDashboard() {
             if (!allowance) continue;
             const rank = ordered.findIndex(row => String(row.teamId) === String(defense.id)) + 1;
             const l5 = player.windows?.L5?.[item.key], season = player.season?.[item.key];
+            const hasProduction = l5 !== null && l5 !== undefined && season !== null && season !== undefined && Number.isFinite(Number(l5)) && Number.isFinite(Number(season));
             const games = player.windows?.L5?.gamesPlayed || 0;
             const usageKey = ["RB","FB"].includes(player.position) && item.key === "rushingYards" ? "rushingAttempts" : "targets";
             const usageAvg = player.windows?.L5?.[usageKey];
