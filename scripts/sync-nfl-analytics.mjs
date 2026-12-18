@@ -159,6 +159,7 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
   const completed = events.filter(e => e.status?.type?.completed === true);
   const games = await mapLimit(completed, CONCURRENCY, async event => {
     const summary = await getJson(SITE + "/summary?event=" + encodeURIComponent(event.id));
+    if (event.id === completed[0]?.id) console.log("NFL ESPN summary diagnostic:", JSON.stringify({ keys: Object.keys(summary || {}), boxscoreKeys: Object.keys(summary?.boxscore || {}), playerGroups: (summary?.boxscore?.players || []).map(g => ({ team: g.team?.displayName, keys: Object.keys(g), statistics: (g.statistics || []).map(c => ({ name: c.name, displayName: c.displayName, labels: c.labels, keys: c.keys, athleteCount: (c.athletes || []).length, sampleAthlete: c.athletes?.[0] })) })) }));
     const competition = event.competitions?.[0];
     const competitors = (competition?.competitors || []).map(c => ({
       team: teamInfo(c.team), opponent: teamInfo((competition?.competitors || []).find(o => o.id !== c.id)?.team)
