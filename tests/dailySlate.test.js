@@ -14,7 +14,7 @@ function fixture({price=-110,injury=null,minutes=28,updated="2026-12-18T14:30:00
    scoreboard:{events:[{date:"2026-12-18T23:00:00Z",status:{type:{name:"STATUS_SCHEDULED"}},competitions:[{competitors:[{team:{displayName:"Alpha Team"}},{team:{displayName:"Beta Team"}}]}]}]},
    position_defense:{teams:[{team:"Beta Team",position:"G",points_allowed_rank_l10:25,points_games_l10:10,points_allowed_l10:27}]}
   }
- },{ok:true,updated_at:updated,events:[{home_team:"Beta Team",away_team:"Alpha Team",commence_time:"2026-12-18T23:00:00Z",outcomes:[{player:"Test Player",provider_market:"player_points",line,odds:price,side:"Over",line_type:"main",last_update:updated}]}]};
+ };\n const odds={ok:true,updated_at:updated,events:[{home_team:"Beta Team",away_team:"Alpha Team",commence_time:"2026-12-18T23:00:00Z",outcomes:[{player:"Test Player",provider_market:"player_points",line,odds:price,side:"Over",line_type:"main",last_update:updated}]}]};
 }
 test("strict eligibility maps current FanDuel line to ESPN player logs and ranks the prop",()=>{
  const[nba,odds]=fixture();const slate=buildDailySlate(nba,odds,{now:NOW,minOdds:-180,maxOdds:150});
