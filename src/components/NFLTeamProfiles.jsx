@@ -28,7 +28,11 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     (data?.slateGames||[]).forEach(game => [game.awayTeam,game.homeTeam].forEach(team => {
       if(team?.id && !found.has(String(team.id))) found.set(String(team.id),team);
     }));
-    return [...found.values()];
+    (data?.players||[]).forEach(player => {
+      const id=String(player.teamId||player.games?.[0]?.teamId||"");
+      if(id&&!found.has(id)) found.set(id,{id,name:player.team||player.teamName||player.teamAbbreviation||id,abbreviation:player.teamAbbreviation||""});
+    });
+    return [...found.values()].sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
   },[data]);
   const selectedTeam = teams.find(t=>String(t.id)===String(teamId)) || null;
   const teamName = selectedTeam?.name || "";
