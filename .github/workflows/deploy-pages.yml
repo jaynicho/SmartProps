@@ -24,6 +24,7 @@ on:
       - "data/player_zone_profiles.json"
       - "public/data/nba-props.json"
       - "public/data/nba-player-props-history.json"
+      - "data/archive/nba/fanduel/**"
   workflow_dispatch:
   # Refresh workflows commit data with GITHUB_TOKEN, which does not start
   # another push-triggered Pages build. Deploy after each successful collector.
@@ -37,7 +38,7 @@ on:
       - "Refresh NFL player analytics"
       - "Refresh NFL FanDuel player props"
       - "Recover archived NFL FanDuel player props"
-      - "Recover archived NBA FanDuel player props"
+      - "Archive NBA FanDuel snapshots (free PropLine)"
       - "Refresh NFL injury report"
     types: [completed]
     branches: [main]
