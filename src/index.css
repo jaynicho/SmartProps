@@ -2007,3 +2007,22 @@
 /* SmartProps brand mark: match the sky-blue NBA / NFL typography, not green */
 .sp-app .sp-brand-mark{background:linear-gradient(145deg,#38bdf8,#168acb)!important;color:#061522!important;box-shadow:0 0 22px #38bdf825!important}
 .sp-app.light-mode .sp-brand-mark{background:linear-gradient(145deg,#38bdf8,#168acb)!important;color:#061522!important}
+
+
+/* Neutral grey surfaces replace green-tinted rectangular UI boxes; blue remains the brand accent. */
+.sp-app :is(.sp-freshness,.sp-freshness-item,.sp-freshness-summary.all-fresh,.pm-research-explanation,.pm-market-tabs button.active,.pm-template-tabs button.active,.pm-template-filters button.active,.pm-team-tabs button.active,.pm-zone-game-active,.pm-profile-crumb .pm-crumb-back,.pm-profile-actions .pm-back-to-props,.pm-injury,.note-box,.sp-theme-toggle){
+  background:#202a35!important;
+  border-color:#465463!important;
+  box-shadow:none!important;
+}
+.sp-app :is(.pm-research-explanation,.pm-market-tabs button.active,.pm-template-tabs button.active,.pm-template-filters button.active,.pm-team-tabs button.active,.pm-profile-crumb .pm-crumb-back,.pm-profile-actions .pm-back-to-props,.sp-theme-toggle){
+  color:#dce6ef!important;
+}
+.sp-app.light-mode :is(.sp-freshness,.sp-freshness-item,.sp-freshness-summary.all-fresh,.pm-research-explanation,.pm-market-tabs button.active,.pm-template-tabs button.active,.pm-template-filters button.active,.pm-team-tabs button.active,.pm-zone-game-active,.pm-profile-crumb .pm-crumb-back,.pm-profile-actions .pm-back-to-props,.pm-injury,.note-box,.sp-theme-toggle){
+  background:#eef1f4!important;
+  border-color:#d3dbe2!important;
+  box-shadow:none!important;
+}
+.sp-app.light-mode :is(.pm-research-explanation,.pm-market-tabs button.active,.pm-template-tabs button.active,.pm-template-filters button.active,.pm-team-tabs button.active,.pm-profile-crumb .pm-crumb-back,.pm-profile-actions .pm-back-to-props,.sp-theme-toggle){
+  color:#334155!important;
+}
