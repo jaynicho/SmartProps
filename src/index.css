@@ -2115,3 +2115,27 @@
 .sp-app.light-mode .pm-game-lineup small{
   color:#344454!important;
 }
+
+
+/* Final correction requested: grade chips and Refresh must be light grey in every theme. */
+.sp-app .pm-player-grid .pm-player-card .pm-card-top .pm-team-pill,
+.sp-app .pm-player-grid .pm-player-card .pm-card-top .pm-team-pill:first-child,
+.sp-app .pm-player-grid .pm-player-card .pm-card-top .pm-team-pill:nth-child(2),
+.sp-app .sp-topbar .sp-top-actions button.sp-refresh,
+.sp-app .sp-topbar .sp-top-actions button.sp-refresh:hover,
+.sp-app .sp-topbar .sp-top-actions button.sp-refresh:focus,
+.sp-app .sp-topbar .sp-top-actions button.sp-refresh:active {
+  background:#e5e9ed!important;
+  background-color:#e5e9ed!important;
+  background-image:none!important;
+  border:1px solid #cbd3da!important;
+  color:#344454!important;
+  box-shadow:none!important;
+}
+.sp-app .pm-player-grid .pm-player-card .pm-card-top .pm-team-pill *,
+.sp-app .sp-topbar .sp-top-actions button.sp-refresh *,
+.sp-app .sp-topbar .sp-top-actions button.sp-refresh:hover * {
+  color:#344454!important;
+  fill:#344454!important;
+  stroke:#344454!important;
+}
