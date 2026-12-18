@@ -233,10 +233,12 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
   const teamIds = [...new Set(completed.flatMap(event => (event.competitions?.[0]?.competitors || []).map(c => String(c.team?.id || "")).filter(Boolean)))];
   const rosterResults = await mapLimit(teamIds, CONCURRENCY, teamId => getJson(SITE + "/teams/" + teamId + "/roster?season=" + season));
   const positionByPlayer = new Map();
+  const currentRosterPlayerIds = new Set();
   for (const roster of rosterResults) {
     for (const group of roster.athletes || []) {
       for (const athlete of group.items || []) {
         const position = athlete.position?.abbreviation || athlete.position?.name || "";
+        if (athlete.id) currentRosterPlayerIds.add(String(athlete.id));
         if (athlete.id && position) positionByPlayer.set(String(athlete.id), String(position).toUpperCase());
       }
     }
@@ -304,7 +306,9 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
     season, scheduledGames: events.length,
     gameOddsSource: "ESPN public odds feed",
     gameOddsCoverage: oddsCoverage,
-    gameOddsUpdatedAt: new Date().toISOString()
+    gameOddsUpdatedAt: new Date().toISOString(),
+    currentRosterPlayerIds: [...currentRosterPlayerIds],
+    currentRosterUpdatedAt: new Date().toISOString()
   }, slateGames);
   if (data.players.length < 10 || data.meta.completedGames < 5) throw new Error("NFL analytics validation failed: insufficient player/game coverage. Existing output was preserved.");
   await fs.mkdir(path.dirname(output), { recursive: true });
