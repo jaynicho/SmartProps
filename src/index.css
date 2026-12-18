@@ -1995,3 +1995,10 @@
   .sp-sport-switch button{padding:7px 11px!important;}
   .sp-top-actions{gap:6px!important;}
 }
+
+/* Unified SmartProps typography: sky blue matching the NBA / NFL selector */
+.sp-app{color:#38bdf8}
+.sp-app :is(h1,h2,h3,h4,p,span,b,strong,label,small,td,th,a,li,summary,.subtle,.eyebrow,.muted,.tag,.player-name,.field label,.sp-footer,.sp-side-label,.sp-nav-item){color:#38bdf8!important}
+.sp-app .good,.sp-app .warn-text,.sp-app .live-dot,.sp-app .sp-live-indicator i,.sp-app .sp-sidebar-foot i{color:inherit}
+.sp-app .sp-nav-item.active{color:#38bdf8!important}
+.sp-app.light-mode :is(h1,h2,h3,h4,p,span,b,strong,label,small,td,th,a,li,summary,.subtle,.eyebrow,.muted,.tag,.player-name,.field label,.sp-footer,.sp-side-label,.sp-nav-item){color:#168acb!important}
