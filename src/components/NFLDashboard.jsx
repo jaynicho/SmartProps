@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, Search, Shield, Clock3, Radio, RefreshCw } from "lucide-react";
 
 const MARKETS = [
+  { key: "passingYards", label: "Passing yards", short: "PASS YDS" },
   { key: "rushingYards", label: "Rushing yards", short: "RUSH YDS" },
   { key: "receivingYards", label: "Receiving yards", short: "REC YDS" },
   { key: "receptions", label: "Receptions", short: "REC" }
@@ -35,7 +36,7 @@ const hasVerifiedFanDuelLine = line => Boolean(line && String(line.side || "Over
 
 export default function NFLDashboard() {
   const [data, setData] = useState(null), [propData, setPropData] = useState(null), [injuryData, setInjuryData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
-  const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [market, setMarket] = useState("rushingYards");
+  const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [defensePosition, setDefensePosition] = useState("RB"), [market, setMarket] = useState("rushingYards");
   const [filter, setFilter] = useState("Today"), [matchupFilter, setMatchupFilter] = useState("all");
   async function load() {
     setLoading(true);
@@ -213,9 +214,9 @@ export default function NFLDashboard() {
   const visibleMatchupResearch = matchupFilter === "qualified" ? matchupResearch.filter(row => row.qualified) : matchupResearch;
 
   const rankedDefenses = useMemo(() => {
-    const rows = (data?.defenses || []).filter(row => row.position === (position === "All skill positions" ? "RB" : position) && Number.isFinite(row[market]));
+    const rows = (data?.defenses || []).filter(row => row.position === defensePosition && Number.isFinite(row[market]));
     return rows.slice().sort((a,b) => b[market]-a[market]).map((row,index)=>({...row,softRank:index+1,total:rows.length}));
-  }, [data, position, market]);
+  }, [data, defensePosition, market]);
 
   if (loading && !data) return <div className="empty">Loading NFL schedule and player analytics…</div>;
   if (!data) return <section className="panel"><div className="eyebrow">NFL DATA</div><h2>NFL dashboard</h2><div className="note-box">{error || "NFL analytics are not available."}</div><button className="btn" onClick={load}><RefreshCw size={14}/> Retry</button></section>;
@@ -312,7 +313,7 @@ export default function NFLDashboard() {
 
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">DEFENSIVE ALLOWANCES</div><h3>Position matchup rankings</h3></div><Shield size={18}/></div>
-      <div className="nfl-player-tools"><div className="field"><label>Market</label><select className="select" value={market} onChange={event=>setMarket(event.target.value)}>{MARKETS.map(item=><option key={item.key} value={item.key}>{item.label}</option>)}</select></div></div>
+      <div className="nfl-player-tools"><div className="field"><label>Position</label><select className="select" value={defensePosition} onChange={event=>setDefensePosition(event.target.value)}>{["QB","RB","WR","TE"].map(value=><option key={value} value={value}>{value}</option>)}</select></div><div className="field"><label>Market</label><select className="select" value={market} onChange={event=>setMarket(event.target.value)}>{MARKETS.map(item=><option key={item.key} value={item.key}>{item.label}</option>)}</select></div></div>
       <div className="table-wrap nfl-defensive-allowances"><table><thead><tr><th>Defense</th><th>Position</th><th>GP</th><th>{marketInfo.label} allowed / G</th><th>DvP rank</th></tr></thead><tbody>{rankedDefenses.map(row=><tr key={row.teamId+"-"+row.position}><td className="player-name">{row.team}</td><td>{row.position}</td><td>{row.gamesPlayed}</td><td>{fmt(row[market])}</td><td><span className="nfl-rank-pill">#{row.softRank}/{row.total} soft</span></td></tr>)}</tbody></table>{!rankedDefenses.length&&<div className="nfl-empty">No verified defensive allowance sample is available for this position and market.</div>}</div>
     </section>
     <div className="nfl-data-foot"><Activity size={13}/> ESPN public player game logs · Updated {data.meta.generatedAt ? new Date(data.meta.generatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "unknown"} · FanDuel player props: {propData?.updatedAt ? new Date(propData.updatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "not yet verified"} · {data.meta.limitations}</div>
