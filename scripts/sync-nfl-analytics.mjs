@@ -1,0 +1,173 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+
+const SITE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl";
+const OUT = path.join(process.cwd(), "public", "data", "nfl-analytics.json");
+const YEAR = Number(process.env.NFL_SEASON || (new Date().getUTCMonth() >= 7 ? new Date().getUTCFullYear() : new Date().getUTCFullYear() - 1));
+const WEEKS = 18;
+const CONCURRENCY = 5;
+
+const num = value => {
+  if (value === undefined || value === null || value === "" || value === "--") return null;
+  const parsed = Number(String(value).replace(/,/g, ""));
+  return Number.isFinite(parsed) ? parsed : null;
+};
+const first = (object, keys) => {
+  for (const key of keys) if (object[key] !== undefined && object[key] !== null) return object[key];
+  return null;
+};
+const statKey = label => String(label || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const teamInfo = t => ({ id: String(t?.id || ""), name: t?.displayName || t?.name || "", abbreviation: t?.abbreviation || "" });
+
+async function getJson(url) {
+  let last;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch(url, { headers: { accept: "application/json", "user-agent": "SmartProps-free-NFL-data/1.0" } });
+      if (!response.ok) throw new Error("ESPN NFL request failed: HTTP " + response.status + " (" + url + ")");
+      return await response.json();
+    } catch (error) {
+      last = error;
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 400 * (attempt + 1)));
+    }
+  }
+  throw last;
+}
+
+export function parseNFLBoxscore(summary, game) {
+  const rows = [];
+  const groups = summary?.boxscore?.players || [];
+  const competitors = game?.competitors || [];
+  for (const group of groups) {
+    const team = teamInfo(group.team);
+    const competitor = competitors.find(c => String(c.team?.id || "") === team.id);
+    for (const category of group.statistics || []) {
+      const categoryName = String(category.name || category.displayName || "").toLowerCase();
+      const labels = category.labels || category.keys || [];
+      for (const entry of category.athletes || []) {
+        const athlete = entry.athlete || {};
+        const raw = entry.stats || [];
+        const values = {};
+        if (Array.isArray(raw)) labels.forEach((label, index) => { values[statKey(label)] = raw[index]; });
+        else if (raw && typeof raw === "object") Object.assign(values, Object.fromEntries(Object.entries(raw).map(([k,v]) => [statKey(k),v])));
+        const get = (...keys) => num(first(values, keys.map(statKey)));
+        const position = athlete.position?.abbreviation || athlete.position?.name || athlete.position || "";
+        const row = {
+          playerId: String(athlete.id || ""), player: athlete.displayName || athlete.fullName || athlete.name || "",
+          position: String(position).toUpperCase(), team: team.name, teamId: team.id, teamAbbreviation: team.abbreviation,
+          opponent: competitor?.opponent?.displayName || "", opponentId: String(competitor?.opponent?.id || ""),
+          gameId: String(game.id), gameDate: game.date || null, gameStatus: game.status || "",
+          passingYards: null, passingTD: null, interceptions: null, completions: null, attempts: null,
+          rushingYards: null, rushingAttempts: null, rushingTD: null,
+          receivingYards: null, receptions: null, targets: null, receivingTD: null
+        };
+        if (categoryName.includes("pass")) Object.assign(row, {
+          passingYards: get("YDS","YDS"), passingTD: get("TD"), interceptions: get("INT"),
+          completions: get("CMP","COMP"), attempts: get("ATT","C/ATT")
+        });
+        if (categoryName.includes("rush")) Object.assign(row, {
+          rushingYards: get("YDS"), rushingAttempts: get("CAR","ATT"), rushingTD: get("TD")
+        });
+        if (categoryName.includes("receiv")) Object.assign(row, {
+          receivingYards: get("YDS"), receptions: get("REC"), targets: get("TGTS","TGT"), receivingTD: get("TD")
+        });
+        if (row.playerId && row.player && ["QB","RB","FB","WR","TE"].includes(row.position)) {
+          const existing = rows.find(x => x.playerId === row.playerId && x.gameId === row.gameId);
+          if (existing) {
+            for (const key of ["passingYards","passingTD","interceptions","completions","attempts","rushingYards","rushingAttempts","rushingTD","receivingYards","receptions","targets","receivingTD"]) if (row[key] !== null) existing[key] = row[key];
+          } else rows.push(row);
+        }
+      }
+    }
+  }
+  return rows;
+}
+
+function summarizeGames(games) {
+  const keys = ["passingYards","rushingYards","rushingAttempts","receivingYards","receptions","targets","passingTD","rushingTD","receivingTD"];
+  const result = {};
+  for (const key of keys) {
+    const values = games.map(g => g[key]).filter(Number.isFinite);
+    result[key] = values.length ? Number((values.reduce((a,b)=>a+b,0)/values.length).toFixed(2)) : null;
+  }
+  result.gamesPlayed = games.length;
+  return result;
+}
+
+export function buildNFLAnalytics(games, meta = {}) {
+  const byPlayer = new Map();
+  for (const game of games) {
+    const key = String(game.playerId);
+    if (!byPlayer.has(key)) byPlayer.set(key, []);
+    byPlayer.get(key).push(game);
+  }
+  const players = [];
+  for (const [playerId, rows] of byPlayer) {
+    rows.sort((a,b) => String(b.gameDate).localeCompare(String(a.gameDate)));
+    const latest = rows[0];
+    const windows = {};
+    for (const n of [5,10,15,20]) windows["L"+n] = summarizeGames(rows.slice(0,n));
+    players.push({
+      playerId, player: latest.player, position: latest.position, team: latest.team, teamAbbreviation: latest.teamAbbreviation,
+      opponent: latest.opponent, games: rows, season: summarizeGames(rows), windows
+    });
+  }
+  players.sort((a,b) => a.player.localeCompare(b.player));
+  const defenseMap = new Map();
+  for (const game of games) {
+    const key = game.opponentId + "|" + game.position;
+    if (!defenseMap.has(key)) defenseMap.set(key, { team: game.opponent, teamId: game.opponentId, position: game.position, games: [] });
+    defenseMap.get(key).games.push(game);
+  }
+  const defenses = [...defenseMap.values()].map(group => {
+    const aggregate = summarizeGames(group.games);
+    return { team: group.team, teamId: group.teamId, position: group.position, playerGames: group.games.length, ...aggregate };
+  });
+  return {
+    schemaVersion: 1,
+    meta: { sport: "NFL", season: YEAR, source: "ESPN public NFL game summaries", generatedAt: new Date().toISOString(),
+      completedGames: new Set(games.map(g=>g.gameId)).size, playerGameRows: games.length, playerCount: players.length,
+      propsLinesStatus: "unavailable", limitations: "Historical player game logs and opponent-position allowances only. No verified FanDuel player prop lines or live depth-chart feed are included.", ...meta },
+    players, defenses
+  };
+}
+
+async function mapLimit(items, limit, worker) {
+  const output = new Array(items.length);
+  let cursor = 0;
+  await Promise.all(Array.from({length: Math.min(limit, items.length)}, async () => {
+    while (cursor < items.length) { const index = cursor++; output[index] = await worker(items[index], index); }
+  }));
+  return output;
+}
+
+export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
+  const boards = await Promise.all(Array.from({length: WEEKS}, (_, i) =>
+    getJson(SITE + "/scoreboard?seasontype=2&week=" + (i + 1) + "&limit=100&dates=" + season)
+  ));
+  const events = [...new Map(boards.flatMap(x => x.events || []).map(e => [String(e.id), e])).values()];
+  const completed = events.filter(e => e.status?.type?.completed === true);
+  const games = await mapLimit(completed, CONCURRENCY, async event => {
+    const summary = await getJson(SITE + "/summary?event=" + encodeURIComponent(event.id));
+    const competition = event.competitions?.[0];
+    const competitors = (competition?.competitors || []).map(c => ({
+      team: teamInfo(c.team), opponent: teamInfo((competition?.competitors || []).find(o => o.id !== c.id)?.team)
+    }));
+    const game = { id: String(event.id), date: event.date, status: event.status?.type?.detail || "", competitors: competitors.map(c => ({team:c.team,opponent:c.opponent})) };
+    return parseNFLBoxscore(summary, game);
+  });
+  const rows = games.flat();
+  if (!completed.length || !rows.length) throw new Error("NFL analytics validation failed: ESPN returned no completed games or no parsed player statistics. Existing output was preserved.");
+  const data = buildNFLAnalytics(rows, { season, scheduledGames: events.length });
+  if (data.players.length < 10 || data.meta.completedGames < 5) throw new Error("NFL analytics validation failed: insufficient player/game coverage. Existing output was preserved.");
+  await fs.mkdir(path.dirname(output), { recursive: true });
+  const temp = output + ".tmp";
+  await fs.writeFile(temp, JSON.stringify(data, null, 2) + "\n");
+  await fs.rename(temp, output);
+  console.log("NFL analytics saved: " + data.meta.playerCount + " players, " + data.meta.completedGames + " games, " + data.meta.playerGameRows + " player-game rows.");
+  return data;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+  syncNFLAnalytics().catch(error => { console.error(error); process.exitCode = 1; });
+}
