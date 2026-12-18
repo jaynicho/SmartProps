@@ -3,78 +3,15 @@
   "meta": {
     "sport": "NFL",
     "source": "ESPN public scoreboard",
-    "syncedAt": "2026-12-17T21:53:09.769Z",
+    "syncedAt": "2026-12-18T01:19:16.350Z",
     "daysRequested": 7,
     "gameCount": 16,
-    "teamCount": 32,
+    "teamCount": 30,
     "propLinesStatus": "unavailable",
     "note": "Schedule/opponent data only. No verified NFL player prop or sportsbook odds feed is connected; no lines are generated.",
-    "contentHash": "f46ed02da6060ef9dcf34f010923f02a60ee843d320f85aae673ab8036d719be"
+    "contentHash": "195f5799fe7c60ccc38cb96fc34331a18a461abea8e19aeabe54e7045f1711d8"
   },
   "games": [
-    {
-      "id": "401873124",
-      "name": "San Francisco 49ers at Los Angeles Chargers",
-      "date": "2026-12-18T01:15Z",
-      "status": "Thu, December 17th at 8:15 PM EST",
-      "completed": false,
-      "competitors": [
-        {
-          "team": {
-            "id": "24",
-            "name": "Los Angeles Chargers",
-            "abbreviation": "LAC"
-          },
-          "homeAway": "home",
-          "score": "0",
-          "records": [
-            {
-              "name": "overall",
-              "abbreviation": "Any",
-              "type": "total",
-              "summary": "2-11"
-            },
-            {
-              "name": "Home",
-              "type": "home",
-              "summary": "0-6"
-            },
-            {
-              "name": "Road",
-              "type": "road",
-              "summary": "2-5"
-            }
-          ]
-        },
-        {
-          "team": {
-            "id": "25",
-            "name": "San Francisco 49ers",
-            "abbreviation": "SF"
-          },
-          "homeAway": "away",
-          "score": "0",
-          "records": [
-            {
-              "name": "overall",
-              "abbreviation": "Any",
-              "type": "total",
-              "summary": "12-1"
-            },
-            {
-              "name": "Home",
-              "type": "home",
-              "summary": "8-0"
-            },
-            {
-              "name": "Road",
-              "type": "road",
-              "summary": "4-1"
-            }
-          ]
-        }
-      ]
-    },
     {
       "id": "401873125",
       "name": "Seattle Seahawks at Philadelphia Eagles",
@@ -1019,41 +956,72 @@
           ]
         }
       ]
+    },
+    {
+      "id": "401873140",
+      "name": "Houston Texans at Philadelphia Eagles",
+      "date": "2026-12-25T01:15Z",
+      "status": "Thu, December 24th at 8:15 PM EST",
+      "completed": false,
+      "competitors": [
+        {
+          "team": {
+            "id": "21",
+            "name": "Philadelphia Eagles",
+            "abbreviation": "PHI"
+          },
+          "homeAway": "home",
+          "score": "0",
+          "records": [
+            {
+              "name": "overall",
+              "abbreviation": "Any",
+              "type": "total",
+              "summary": "4-9"
+            },
+            {
+              "name": "Home",
+              "type": "home",
+              "summary": "2-5"
+            },
+            {
+              "name": "Road",
+              "type": "road",
+              "summary": "2-4"
+            }
+          ]
+        },
+        {
+          "team": {
+            "id": "34",
+            "name": "Houston Texans",
+            "abbreviation": "HOU"
+          },
+          "homeAway": "away",
+          "score": "0",
+          "records": [
+            {
+              "name": "overall",
+              "abbreviation": "Any",
+              "type": "total",
+              "summary": "5-8"
+            },
+            {
+              "name": "Home",
+              "type": "home",
+              "summary": "2-4"
+            },
+            {
+              "name": "Road",
+              "type": "road",
+              "summary": "3-4"
+            }
+          ]
+        }
+      ]
     }
   ],
   "teams": [
-    {
-      "team": {
-        "id": "24",
-        "name": "Los Angeles Chargers",
-        "abbreviation": "LAC"
-      },
-      "opponent": {
-        "id": "25",
-        "name": "San Francisco 49ers",
-        "abbreviation": "SF"
-      },
-      "gameId": "401873124",
-      "gameDate": "2026-12-18T01:15Z",
-      "homeAway": "home",
-      "status": "Thu, December 17th at 8:15 PM EST"
-    },
-    {
-      "team": {
-        "id": "25",
-        "name": "San Francisco 49ers",
-        "abbreviation": "SF"
-      },
-      "opponent": {
-        "id": "24",
-        "name": "Los Angeles Chargers",
-        "abbreviation": "LAC"
-      },
-      "gameId": "401873124",
-      "gameDate": "2026-12-18T01:15Z",
-      "homeAway": "away",
-      "status": "Thu, December 17th at 8:15 PM EST"
-    },
     {
       "team": {
         "id": "21",
@@ -1061,14 +1029,14 @@
         "abbreviation": "PHI"
       },
       "opponent": {
-        "id": "26",
-        "name": "Seattle Seahawks",
-        "abbreviation": "SEA"
+        "id": "34",
+        "name": "Houston Texans",
+        "abbreviation": "HOU"
       },
-      "gameId": "401873125",
-      "gameDate": "2026-12-19T22:00Z",
+      "gameId": "401873140",
+      "gameDate": "2026-12-25T01:15Z",
       "homeAway": "home",
-      "status": "Sat, December 19th at 5:00 PM EST"
+      "status": "Thu, December 24th at 8:15 PM EST"
     },
     {
       "team": {
@@ -1349,14 +1317,14 @@
         "abbreviation": "HOU"
       },
       "opponent": {
-        "id": "30",
-        "name": "Jacksonville Jaguars",
-        "abbreviation": "JAX"
+        "id": "21",
+        "name": "Philadelphia Eagles",
+        "abbreviation": "PHI"
       },
-      "gameId": "401873132",
-      "gameDate": "2026-12-20T18:00Z",
-      "homeAway": "home",
-      "status": "Sun, December 20th at 1:00 PM EST"
+      "gameId": "401873140",
+      "gameDate": "2026-12-25T01:15Z",
+      "homeAway": "away",
+      "status": "Thu, December 24th at 8:15 PM EST"
     },
     {
       "team": {
