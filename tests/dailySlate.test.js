@@ -1,33 +1,39 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildDailySlate } from "../src/lib/dailySlate.js";
-
-const games=Array.from({length:20},(_,i)=>({stats:{points:i<10?25:20,rebounds:8,assists:5}}));
-const nba={meta:{propLinesStatus:"unavailable"},dvp:{G:{DEF:{gamesSampled:10,metrics:{points:{rank:30,allowedPerGame:28,sampleGames:10},rebounds:{rank:18,allowedPerGame:10,sampleGames:10}}}}},players:[{playerId:"p1",name:"Test Player",team:"OFF",position:"G",nextGame:{opponentName:"DEF",gameDate:"2026-12-17T00:00:00Z"},matchup:{opponent:"DEF",dvp:{metrics:{points:{rank:30,allowedPerGame:28,sampleGames:10}}}},games}]};
-
-test("buildDailySlate ranks soft spots and maps the player advantage from nested game stats",()=>{
- const slate=buildDailySlate(nba,{maxSoftRank:10,minGames:5});
- assert.equal(slate.softSpots.length,1);
- assert.equal(slate.softSpots[0].rank,30);
- assert.equal(slate.playerAdvantages.length,1);
- assert.equal(slate.playerAdvantages[0].opponent,"DEF");
- assert.equal(slate.playerAdvantages[0].advantages[0].l10,25);
- assert.equal(slate.playerAdvantages[0].advantages[0].l20,22.5);
+import {buildDailySlate} from "../src/lib/dailySlate.js";
+const NOW=Date.parse("2026-12-18T15:00:00Z");
+function fixture({price=-110,injury=null,minutes=28,updated="2026-12-18T14:30:00Z",line=19.5}={}){
+ const games=Array.from({length:12},(_,i)=>({date:new Date(NOW-i*86400000).toISOString(),points:i<5?25:22,rebounds:7,assists:5,minutes:i===4?minutes:28}));
+ const injuryItems=injury?[{injuries:[{athlete:{displayName:"Test Player"},status:injury}]}]:[];
+ return {
+  feeds:{
+   teams:{teams:[{abbreviation:"AAA",displayName:"Alpha Team"},{abbreviation:"BBB",displayName:"Beta Team"}]},
+   rosters:{players:[{id:"101",name:"Test Player",team:"Alpha Team",team_abbreviation:"AAA",position:"G"}]},
+   season_gamelogs:{players:[{player_id:"101",player:"Test Player",games_played:12,games,season_averages:{points:23}}]},
+   injuries:{items:injuryItems},
+   scoreboard:{events:[{date:"2026-12-18T23:00:00Z",status:{type:{name:"STATUS_SCHEDULED"}},competitions:[{competitors:[{team:{displayName:"Alpha Team"}},{team:{displayName:"Beta Team"}}]}]}]},
+   position_defense:{teams:[{team:"Beta Team",position:"G",points_allowed_rank_l10:25,points_games_l10:10,points_allowed_l10:27}]}
+  }
+ },{ok:true,updated_at:updated,events:[{home_team:"Beta Team",away_team:"Alpha Team",commence_time:"2026-12-18T23:00:00Z",outcomes:[{player:"Test Player",provider_market:"player_points",line,odds:price,side:"Over",line_type:"main",last_update:updated}]}]};
+}
+test("strict eligibility maps current FanDuel line to ESPN player logs and ranks the prop",()=>{
+ const[nba,odds]=fixture();const slate=buildDailySlate(nba,odds,{now:NOW,minOdds:-180,maxOdds:150});
+ assert.equal(slate.qualifyingProps.length,1);const p=slate.qualifyingProps[0];
+ assert.equal(p.playerName,"Test Player");assert.equal(p.metric,"points");assert.equal(p.opponent,"BBB");assert.equal(p.l10HitRate,100);assert.equal(p.minutesL5,28);assert.equal(p.dvpRank,25);assert.equal(p.score>0,true);
 });
-
-test("buildDailySlate never invents props when no verified lines exist",()=>{
- const slate=buildDailySlate(nba);
+test("no verified live price means no qualifying prop",()=>{
+ const[nba,odds]=fixture({updated:"2026-12-18T10:00:00Z"});const slate=buildDailySlate(nba,odds,{now:NOW});
+ assert.deepEqual(slate.qualifyingProps,[]);assert.equal(slate.status,"live_lines_stale_or_unavailable");
+});
+test("injury flags block otherwise eligible players",()=>{
+ const[nba,odds]=fixture({injury:"Questionable"});const slate=buildDailySlate(nba,odds,{now:NOW});
  assert.deepEqual(slate.qualifyingProps,[]);
- assert.equal(slate.status,"matchups_only_no_qualifying_verified_lines");
 });
-
-test("verified prop filter excludes unders, 3PM and prices shorter than -200",()=>{
- const data={...nba,props:[
-  {id:"ok",playerId:"p1",metric:"points",line:19.5,odds:-110,side:"over"},
-  {id:"under",playerId:"p1",metric:"points",line:19.5,odds:+100,side:"under"},
-  {id:"three",playerId:"p1",metric:"3pm",line:1.5,odds:+100,side:"over"},
-  {id:"short",playerId:"p1",metric:"points",line:19.5,odds:-250,side:"over"}
- ]};
- const slate=buildDailySlate(data,{minHitRateL10:60,minOdds:-200});
- assert.deepEqual(slate.qualifyingProps.map(p=>p.id),["ok"]);
+test("low recent minutes block otherwise eligible players",()=>{
+ const[nba,odds]=fixture({minutes:12});const slate=buildDailySlate(nba,odds,{now:NOW});
+ assert.deepEqual(slate.qualifyingProps,[]);
+});
+test("price outside configured bounds is excluded",()=>{
+ const[nba,odds]=fixture({price:-220});const slate=buildDailySlate(nba,odds,{now:NOW,minOdds:-180,maxOdds:150});
+ assert.deepEqual(slate.qualifyingProps,[]);
 });
