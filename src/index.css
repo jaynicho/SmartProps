@@ -2433,5 +2433,5 @@
 #root .sp-app .nfl-position-tabs button span {color:#0369a1!important;opacity:1!important;}
 
 
-/* Keep NFL performance chart bar values white in both app themes. */
-#root .sp-app .nfl-performance-chart text { fill: #ffffff !important; color: #ffffff !important; stroke: none !important; }
+/* Only the numeric values printed inside NFL performance bars are white. */
+#root .sp-app .nfl-performance-chart text.nfl-bar-value { fill: #ffffff !important; }
