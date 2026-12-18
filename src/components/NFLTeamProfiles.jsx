@@ -201,7 +201,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           <div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:11,color:"#475569"}}><span>● Game result</span><span style={{color:"#6d28d9"}}>┄ FanDuel / custom line</span><span>Opponent logos shown under each game</span></div>
         </div>
         <div style={{marginTop:14}}>
-          <AskAnything key={"nfl-"+player.playerId} initialLeague="NFL" nflData={data} nflPropData={propData} nflInjuryData={injuryData} contextPlayer={{name:player.player,team:teamName,id:player.playerId}} compact />
+          <AskAnything key={"nfl-"+player.playerId} initialLeague="NFL" nflData={data} nflPropData={propData} nflInjuryData={injuryData} contextPlayer={{name:player.player,team:teamName,id:player.playerId,position:player.position}} compact />
         </div>
       </div>
     </div>}
