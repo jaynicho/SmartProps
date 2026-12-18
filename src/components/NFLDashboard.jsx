@@ -377,7 +377,7 @@ export default function NFLDashboard() {
               {!weather ? <span style={{fontSize:13,color:"#475569"}}>{Date.parse(game.date||"") > Date.now()+16*86400000 ? "Forecast not available yet" : "Loading forecast…"}</span> :
                 weather.error ? <span style={{fontSize:13,color:"#64748b"}}>Weather unavailable</span> :
                 <>
-                  <span style={{fontSize:13,color:"#111827"}}>{weather.temperature == null ? "—" : Math.round(weather.temperature)+"°F"} · {weatherDescription(weather.code)}</span>
+                  <span style={{fontSize:13,color:"#111827"}}>{weather.temperature == null ? "—" : Math.round(weather.temperature)+"°"} · {weatherDescription(weather.code)}</span>
                   <span style={{fontSize:13,color:"#334155"}}>Wind {weather.wind == null ? "—" : Math.round(weather.wind)+" mph"}{weather.gusts == null ? "" : " · Gusts "+Math.round(weather.gusts)}</span>
                   <span style={{fontSize:13,color:"#475569"}}>Rain {weather.precipChance == null ? "—" : Math.round(weather.precipChance)+"%"}{weather.snow > 0 ? " · Snow "+weather.snow.toFixed(2)+" in" : ""}</span>
                 </>}
