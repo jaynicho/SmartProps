@@ -153,9 +153,10 @@ export function buildNFLAnalytics(games, meta = {}, slateGames = []) {
         if (row[key] !== null && row[key] !== undefined) game[key] = (game[key] ?? 0) + row[key];
       }
     }
-    const gameRows = [...byGame.values()];
+    const gameRows = [...byGame.values()].sort((a,b) => String(b.gameDate||"").localeCompare(String(a.gameDate||"")));
     const aggregate = summarizeGames(gameRows);
-    return { team: group.team, teamId: group.teamId, position: group.position, playerGames: group.games.length, ...aggregate };
+    const windows = { L10: summarizeGames(gameRows.slice(0,10)), L20: summarizeGames(gameRows.slice(0,20)), Season: aggregate };
+    return { team: group.team, teamId: group.teamId, position: group.position, playerGames: group.games.length, ...aggregate, windows };
   });
   return {
     schemaVersion: 1,
