@@ -288,12 +288,16 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
       depthChartUpdatedAt: new Date().toISOString()
     };
   });
-  const oddsResults = await mapLimit(slateGames, CONCURRENCY, async game =>
+  const oddsTargets = slateGames
+    .filter(game => !game.completed && game.statusState !== "post" && game.date && new Date(game.date).getTime() >= Date.now())
+    .sort((a, b) => new Date(a.date) - new Date(b.date))
+    .slice(0, 20);
+  const oddsResults = await mapLimit(oddsTargets, CONCURRENCY, async game =>
     [String(game.id), await getNFLGameOdds(game.id, game.homeTeam, game.awayTeam)]
   );
   const oddsByGame = new Map(oddsResults);
   for (const game of slateGames) game.odds = oddsByGame.get(String(game.id)) || null;
-  const oddsCoverage = slateGames.filter(game => game.odds).length;
+  const oddsCoverage = oddsTargets.filter(game => oddsByGame.get(String(game.id))).length;
   console.log("NFL game odds:", oddsCoverage, "of", slateGames.length, "games have verified sportsbook markets.");
 
   const data = buildNFLAnalytics(rows, {
