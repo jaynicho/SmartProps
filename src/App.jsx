@@ -103,10 +103,38 @@ export default function App(){
    const projectionSpread=homeSpread??(awaySpread==null?null:-awaySpread);
    const homeProj=validTotal&&projectionSpread!==null?((total-projectionSpread)/2).toFixed(1):null;
    const awayProj=validTotal&&projectionSpread!==null?((total+projectionSpread)/2).toFixed(1):null;
-   const bestFor=team=>valueBoard.filter(r=>r.team===team&&r.assessment?.qualified&&["points","rebounds","assists"].includes(r.market)).sort((x,y)=>y.assessment.score-x.assessment.score)[0]||null;
+   const bestFor=(team,opponent)=>{
+    const candidates=[];
+    for(const p of roster.filter(player=>player.team===team)){
+     if(injuryMap.has(String(p.name||"").toLowerCase()))continue;
+     const r=seasonMap.get(String(p.id));
+     if(!r)continue;
+     const minutes=Number(r.minutes_l5);
+     if(!Number.isFinite(minutes)||minutes<18)continue;
+     const slot=feeds.position_defense?.player_positions?.[String(r.player_id)]||feeds.position_defense?.player_positions?.[String(p.id)]||null;
+     const pos=String(slot?.position||"").toUpperCase();
+     const positionGames=Number(slot?.position_games_last5||0);
+     if(!pos||positionGames<3)continue;
+     const defenseRow=positionDefenseRows.find(row=>normalizeDvpTeam(row.team)===normalizeDvpTeam(opponent)&&String(row.position||"").toUpperCase()===pos);
+     for(const stat of ["points","rebounds","assists"]){
+      const rank=Number(defenseRow?.[stat+"_allowed_rank_l10"]);
+      const rankCount=Number(defenseRow?.[stat+"_allowed_rank_count_l10"]);
+      if(!Number.isInteger(rank)||rankCount!==30)continue;
+      const seasonAvg=Number(r.season_averages?.[stat]);
+      const l10Avg=Number(r[stat+"_l10"]);
+      const l10Rate=Number.isFinite(seasonAvg)?hitRate(r.games||[],stat,seasonAvg,10).pct:null;
+      const qualified=rank>=21&&rank<=30&&minutes>=24;
+      const score=rank*3+minutes+(Number.isFinite(l10Rate)?l10Rate*.1:0);
+      candidates.push({player:r.player||p.name,team,opponent,position:pos,market:stat,rank,minutes,qualified,score,l10Rate,
+       reason:rank<21?"DvP #"+rank+"/30":minutes<24?"L5 Min "+minutes.toFixed(1)+" (<24)":"",
+       assessment:{grade:qualified?"A":"N/A"},source:"ESPN roster + game logs"});
+     }
+    }
+    return candidates.sort((a,b)=>Number(b.qualified)-Number(a.qualified)||b.score-a.score)[0]||null;
+   };
    const teamLineup=team=>{const teamId=roster.find(p=>p.team===team)?.team_id;return (e.competitions?.[0]?.lineups||[]).find(x=>(teamId&&String(x.team_id)===String(teamId))||x.team===team)||{status:"Not announced",confirmed:[],expected:[]};};
    const provider=go.provider?.name||go.provider_name||"ESPN odds";
-   return{id:e.id,away,home,provider,time:e.date?new Date(e.date).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}):"Time TBA",status:e.status||"Scheduled",total:validTotal?total:null,awaySpread,homeSpread,awayML:ao.moneyLine??ao.moneyline??go.away_team_odds_money_line??go.away_moneyline??null,homeML:ho.moneyLine??ho.moneyline??go.home_team_odds_money_line??go.home_moneyline??null,awayProj,homeProj,awayBest:bestFor(away),homeBest:bestFor(home),awayLineup:teamLineup(away),homeLineup:teamLineup(home)};
+   return{id:e.id,away,home,provider,time:e.date?new Date(e.date).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}):"Time TBA",status:e.status||"Scheduled",total:validTotal?total:null,awaySpread,homeSpread,awayML:ao.moneyLine??ao.moneyline??go.away_team_odds_money_line??go.away_moneyline??null,homeML:ho.moneyLine??ho.moneyline??go.home_team_odds_money_line??go.home_moneyline??null,awayProj,homeProj,awayBest:bestFor(away,home),homeBest:bestFor(home,away),awayLineup:teamLineup(away),homeLineup:teamLineup(home)};
   });
   const qualified=valueBoard.filter(row=>row.assessment.qualified).slice(0,8);
   const qualifiedCount=valueBoard.filter(row=>row.assessment.qualified).length;
@@ -119,7 +147,7 @@ export default function App(){
     <div style={{minWidth:0,display:"grid",gap:3}}><div style={{display:"flex",alignItems:"center",gap:7,minWidth:0}}><img src={"https://a.espncdn.com/i/teamlogos/nba/500/"+(({SA:"sas",GS:"gsw",NO:"nop",NY:"nyk",UTAH:"uta",WSH:"wsh"})[roster.find(p=>p.team===team)?.team_abbreviation]||String(roster.find(p=>p.team===team)?.team_abbreviation||"").toLowerCase())+".png"} alt="" aria-hidden="true" style={{width:25,height:25,objectFit:"contain",flex:"0 0 25px"}}/><b style={{fontSize:11,color:"#e8f0e9",lineHeight:1.2}}>{team}</b></div><small style={{fontSize:8,color:"#91a69a"}}>{side} · PROJ {proj??"—"}</small></div>
     <b style={{fontSize:10,color:"#d8e5da"}}>{spread===null?"—":spread>0?"+"+spread:spread}</b><b style={{fontSize:10,color:"#d8e5da"}}>{ml===null?"—":ml>0?"+"+ml:ml}</b><b style={{fontSize:10,color:"#d8e5da"}}>{g.total===null?"—":totalSide+" "+g.total}</b>
    </div>
-   <div style={{padding:"3px 0 5px",fontSize:9,color:best?"#78dfa5":"#718276",textAlign:"left"}}>{best?<><b style={{color:"#a5edbd"}}>{best.player}</b> <span style={{color:"#77d99c"}}>{best.assessment.grade}</span> · {best.market.toUpperCase()} <span style={{color:"#81958a"}}>· DvP edge</span></>:"No qualified DvP player identified"}</div>
+   <div className="pm-game-player-slot">{best?<><div className="pm-game-player-head"><b>{best.player}</b><span className={best.qualified?"pm-tier-qualified":"pm-tier-best"}>{best.qualified?"QUALIFIED":"BEST AVAILABLE"}</span></div><small>{best.position} · {best.market.toUpperCase()} · DvP #{best.rank}/30 · L5 {best.minutes.toFixed(1)} MPG</small>{!best.qualified&&<small className="pm-tier-reason">{best.reason||"Did not meet all qualification requirements"}</small>}</>:"No active rotation player with a verified matchup and 18+ L5 minutes."}</div>
    <div className="pm-game-lineup"><span className={lineup.status==="Confirmed"?"confirmed":lineup.status==="Expected"?"expected":"pending"}>{lineup.status==="Confirmed"?"CONFIRMED STARTING FIVE":lineup.status==="Expected"?"EXPECTED STARTING FIVE":"STARTERS NOT ANNOUNCED"}</span><small>{(lineup.status==="Confirmed"?lineup.confirmed:lineup.expected||[]).length?((lineup.status==="Confirmed"?lineup.confirmed:lineup.expected).map(p=>p.name+(p.injury_status?" ("+p.injury_status+")":"")).join(" · ")):"Waiting for a verified five. No starters guessed."}</small></div>
   </div>)}
   <div className="pm-game-status" style={{marginTop:2}}><i/> {g.status} · {g.total===null?"Game lines unavailable":"Odds: "+g.provider}</div>
