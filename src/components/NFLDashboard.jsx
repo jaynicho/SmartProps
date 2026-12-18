@@ -13,7 +13,7 @@ const dateFmt = value => value ? new Date(value).toLocaleDateString("en-CA", { t
 const timeFmt = value => value ? new Date(value).toLocaleTimeString("en-CA", { timeZone: "America/Toronto", hour: "numeric", minute: "2-digit" }) + " ET" : "Time TBA";
 const teamId = player => String(player.teamId || player.games?.[0]?.teamId || "");
 const latestStatus = game => game.statusState === "in" ? "LIVE" : game.statusState === "post" || game.completed ? "FINAL" : game.status || "SCHEDULED";
-const BLOCKED_INJURY_STATUSES = new Set(["OUT","DOUBTFUL","QUESTIONABLE","IR","INJURED RESERVE","RESERVE/INJURED","PUP","PHYSICALLY UNABLE TO PERFORM","NFI","NON-FOOTBALL INJURY","SUSPENDED","INACTIVE","NOT PLAYING","NOT EXPECTED TO PLAY","DNP"]);
+const BLOCKED_INJURY_STATUSES = new Set(["OUT","DOUBTFUL","QUESTIONABLE","IR","INJURED RESERVE","RESERVE/INJURED","PUP","PHYSICALLY UNABLE TO PERFORM","NFI","NON-FOOTBALL INJURY","SUSPENDED","SUSPENSION","INACTIVE","NOT PLAYING","NOT EXPECTED TO PLAY","DNP"]);
 const normalizeInjuryStatus = value => String(value || "").trim().toUpperCase().replace(/[_-]+/g," ").replace(/\\s+/g," ");
 
 export default function NFLDashboard() {
