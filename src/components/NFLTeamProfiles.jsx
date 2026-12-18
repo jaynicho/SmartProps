@@ -1,0 +1,65 @@
+import { useMemo, useState } from "react";
+
+const POSITIONS = ["QB","RB","FB","WR","TE"];
+const fmt = v => v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? "—" : Number(v).toFixed(1);
+const normalize = v => String(v || "").toLowerCase().replace(/[^a-z0-9]/g,"");
+const marketSets = {
+  QB: [["passingYards","Passing yards"],["passingTD","Passing TDs"],["completions","Completions"],["attempts","Pass attempts"],["rushingYards","Rushing yards"]],
+  RB: [["rushingYards","Rushing yards"],["rushingAttempts","Carries"],["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"]],
+  FB: [["rushingYards","Rushing yards"],["rushingAttempts","Carries"],["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"]],
+  WR: [["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingYards","Rushing yards"]],
+  TE: [["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingYards","Rushing yards"]]
+};
+const getSeason = (p,key) => p?.season?.[key] ?? null;
+const getWindow = (p,window,key) => p?.windows?.[window]?.[key] ?? null;
+
+export default function NFLTeamProfiles({data,propData,injuryData}) {
+  const [teamName,setTeamName] = useState("");
+  const [playerId,setPlayerId] = useState("");
+  const [market,setMarket] = useState("");
+  const teams = useMemo(() => [...new Set((data?.players||[]).filter(p=>POSITIONS.includes(p.position)).map(p=>p.team).filter(Boolean))].sort(),[data]);
+  const roster = useMemo(() => (data?.players||[]).filter(p=>p.team===teamName&&POSITIONS.includes(p.position)).sort((a,b)=>POSITIONS.indexOf(a.position)-POSITIONS.indexOf(b.position)||a.player.localeCompare(b.player)),[data,teamName]);
+  const player = roster.find(p=>String(p.playerId)===String(playerId)) || null;
+  const options = marketSets[player?.position] || [];
+  const activeMarket = options.some(x=>x[0]===market)?market:(options[0]?.[0]||"");
+  const injury = (injuryData?.players||[]).find(x=>normalize(x.player)===normalize(player?.player));
+  const injuryStatus = injury?.status || "Not listed";
+  const event = (propData?.events||[]).find(e=>String(e.gameId)===String((data?.slateGames||[]).find(g=>g.awayTeam?.id===player?.teamId||g.homeTeam?.id===player?.teamId)?.id));
+  const fdLine = (event?.outcomes||[]).find(o=>o.market===activeMarket&&(String(o.playerId||"")===String(player?.playerId)||normalize(o.player)===normalize(player?.player)));
+  const games = (player?.games||[]).slice().sort((a,b)=>new Date(b.gameDate)-new Date(a.gameDate));
+  const hitRate = (n) => {
+    if(!fdLine||!Number.isFinite(Number(fdLine.line))) return null;
+    const vals=games.slice(0,n).map(g=>g[activeMarket]).filter(v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))&&Number(v)!==Number(fdLine.line));
+    return vals.length?Math.round(vals.filter(v=>Number(v)>Number(fdLine.line)).length/vals.length*100):null;
+  };
+  return <section className="nfl-section nfl-team-profiles">
+    <div className="nfl-section-head"><div><div className="eyebrow">NFL TEAM & PLAYER PROFILES</div><h3>All 32 team rosters</h3></div><span className="nfl-count">{teams.length}/32 teams</span></div>
+    <p className="nfl-intro">Choose any NFL team, then open a player for position-specific season and recent-game research. Only statistics present in the current ESPN feed are displayed.</p>
+    <div className="nfl-team-profile-grid">{teams.map(team=>{
+      const count=(data?.players||[]).filter(p=>p.team===team&&POSITIONS.includes(p.position)).length;
+      const abbr=(data?.players||[]).find(p=>p.team===team)?.teamAbbreviation||"";
+      return <button type="button" key={team} className={"nfl-team-profile-tile"+(teamName===team?" active":"")} onClick={()=>{setTeamName(team);setPlayerId("");setMarket("");}}>
+        <b>{abbr||team}</b><span>{team}</span><small>{count} tracked players</small>
+      </button>;
+    })}</div>
+    {teamName&&<div className="nfl-team-roster">
+      <div className="nfl-team-profile-title"><div><small>TEAM PROFILE</small><h4>{teamName}</h4><span>{roster.length} tracked offensive players</span></div><button type="button" className="nfl-profile-back" onClick={()=>{setTeamName("");setPlayerId("");}}>All teams</button></div>
+      <div className="nfl-roster-player-grid">{roster.map(p=><button type="button" key={p.playerId} className={"nfl-roster-player"+(String(playerId)===String(p.playerId)?" active":"")} onClick={()=>{setPlayerId(String(p.playerId));setMarket("");}}>
+        <span>{p.position}</span><b>{p.player}</b><small>{p.season?.gamesPlayed||0} GP · L5 {fmt(p.windows?.L5?.[p.position==="QB"?"passingYards":p.position==="RB"||p.position==="FB"?"rushingYards":"receivingYards"])}</small>
+      </button>)}</div>
+      {!roster.length&&<div className="nfl-empty">No player records are currently available for this team.</div>}
+    </div>}
+    {player&&<div className="nfl-player-profile">
+      <div className="nfl-team-profile-title"><div><small>{player.position} · {player.teamAbbreviation||teamName}</small><h4>{player.player}</h4><span>Roster / injury feed: {injuryStatus}</span></div><span className="nfl-profile-status">{injuryStatus.toUpperCase()}</span></div>
+      <div className="nfl-player-tools"><div className="field"><label>Stat category</label><select className="select" value={activeMarket} onChange={e=>setMarket(e.target.value)}>{options.map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></div></div>
+      <div className="nfl-profile-stat-grid">
+        {[["L5 AVG",getWindow(player,"L5",activeMarket)],["L10 AVG",getWindow(player,"L10",activeMarket)],["L15 AVG",getWindow(player,"L15",activeMarket)],["L20 AVG",getWindow(player,"L20",activeMarket)],["SEASON AVG",getSeason(player,activeMarket)],["GAMES",player.season?.gamesPlayed]].map(([label,value])=><div key={label}><small>{label}</small><b>{fmt(value)}</b></div>)}
+      </div>
+      <div className="nfl-profile-line"><div><small>FANDUEL MAIN OVER</small><b>{fdLine?String(fdLine.line)+" · "+(Number(fdLine.odds)>0?"+":"")+fdLine.odds:"Not verified"}</b></div><div><small>L5 / L10 / L20 OVER HIT RATE</small><b>{hitRate(5)??"—"}% / {hitRate(10)??"—"}% / {hitRate(20)??"—"}%</b></div></div>
+      <div className="nfl-profile-game-log"><div className="nfl-profile-log-head"><b>RECENT GAME LOG</b><span>{options.find(x=>x[0]===activeMarket)?.[1]}</span></div>
+        <div className="table-wrap"><table><thead><tr><th>Date</th><th>OPP</th><th>GP</th><th>{options.find(x=>x[0]===activeMarket)?.[1]||"Stat"}</th><th>ROLE</th></tr></thead><tbody>{games.slice(0,10).map(g=><tr key={g.gameId}><td>{g.gameDate?new Date(g.gameDate).toLocaleDateString("en-CA",{month:"numeric",day:"numeric",timeZone:"America/Toronto"}):"—"}</td><td>{g.opponent||"—"}</td><td>{g.gameStatus||"—"}</td><td>{fmt(g[activeMarket])}</td><td>{fmt(g.targets??g.rushingAttempts)}</td></tr>)}</tbody></table>{!games.length&&<div className="nfl-empty">No verified game logs for this player.</div>}</div>
+      </div>
+      <div className="nfl-profile-note">FanDuel lines, hit rates and role statistics are shown only when the matching source data is available. A missing value is not estimated.</div>
+    </div>}
+  </section>;
+}
