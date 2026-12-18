@@ -83,6 +83,31 @@ export function parseNFLBoxscore(summary, game, positionByPlayer = new Map()) {
   return rows;
 }
 
+function parseNFLDepthChart(payload) {
+  const units = payload?.depthCharts || payload?.depthchart || payload?.depthChart || [];
+  const unitList = Array.isArray(units) ? units : Object.values(units || {});
+  const byPosition = new Map();
+  for (const unit of unitList) {
+    const positions = unit?.positions || {};
+    for (const [key, value] of Object.entries(positions)) {
+      const position = String(value?.position?.abbreviation || value?.position?.name || key).toUpperCase();
+      const athletes = value?.athletes || value?.items || [];
+      const ranked = athletes.map((entry, index) => {
+        const athlete = entry?.athlete || entry?.player || entry || {};
+        return { id: String(athlete.id || ""), name: athlete.displayName || athlete.fullName || athlete.name || "", rank: Number(entry?.rank ?? entry?.depth ?? index + 1), position };
+      }).filter(player => player.name).sort((a,b) => a.rank-b.rank);
+      if (ranked.length) byPosition.set(position, ranked);
+    }
+  }
+  const get = (...keys) => keys.map(key => byPosition.get(key)).find(list => list?.length) || [];
+  const qb = get("QB","QUARTERBACK").slice(0,1);
+  const rb = get("RB","HB","RUNNING BACK").slice(0,1);
+  const te = get("TE","TIGHT END").slice(0,1);
+  const wr = get("WR","WIDE RECEIVER").slice(0,2);
+  const fb = get("FB","FULLBACK").slice(0,1);
+  return [...qb,...rb,...wr,...te,...fb].map(player => ({ ...player, label: player.position + (player.position === "WR" ? String(player.rank) : "1") }));
+}
+
 function summarizeGames(games) {
   const keys = ["passingYards","rushingYards","rushingAttempts","receivingYards","receptions","targets","passingTD","rushingTD","receivingTD"];
   const result = {};
@@ -136,7 +161,7 @@ export function buildNFLAnalytics(games, meta = {}, slateGames = []) {
     schemaVersion: 1,
     meta: { sport: "NFL", season: YEAR, source: "ESPN public NFL game summaries", generatedAt: new Date().toISOString(),
       completedGames: new Set(games.map(g=>g.gameId)).size, playerGameRows: games.length, playerCount: players.length,
-      propsLinesStatus: "unavailable", limitations: "Historical player game logs and opponent-position allowances only. No verified FanDuel player prop lines or live depth-chart feed are included.", ...meta },
+      propsLinesStatus: "unavailable", depthChartsStatus: "ESPN public team depth charts", limitations: "Historical player game logs and opponent-position allowances; projected starters are based on ESPN team depth-chart rank and are not official game-day confirmations. No verified FanDuel player prop lines are included.", ...meta },
     players, defenses, slateGames
   };
 }
@@ -169,6 +194,11 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
     }
   }
   console.log("NFL roster positions loaded:", positionByPlayer.size, "players across", teamIds.length, "teams.");
+  const depthChartResults = await mapLimit(teamIds, CONCURRENCY, async id => {
+    try { return [id, parseNFLDepthChart(await getJson(SITE + "/teams/" + id + "/depthcharts"))]; }
+    catch (error) { console.warn("NFL depth chart unavailable for team", id, error.message); return [id, []]; }
+  });
+  const depthChartsByTeam = new Map(depthChartResults);
   const games = await mapLimit(completed, CONCURRENCY, async event => {
     const summary = await getJson(SITE + "/summary?event=" + encodeURIComponent(event.id));
     const competition = event.competitions?.[0];
@@ -201,7 +231,13 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
       homeTeam: mapTeam(competitors.find(team => team.homeAway === "home") || {}),
       awayTeam: mapTeam(competitors.find(team => team.homeAway === "away") || {}),
       venue: competition.venue?.fullName || "",
-      broadcast: (competition.broadcasts || []).flatMap(item => item.names || []).filter(Boolean)
+      broadcast: (competition.broadcasts || []).flatMap(item => item.names || []).filter(Boolean),
+      expectedStarters: {
+        away: depthChartsByTeam.get(String(competitors.find(team => team.homeAway === "away")?.team?.id || "")) || [],
+        home: depthChartsByTeam.get(String(competitors.find(team => team.homeAway === "home")?.team?.id || "")) || []
+      },
+      depthChartSource: "ESPN team depth charts",
+      depthChartUpdatedAt: new Date().toISOString()
     };
   });
   const data = buildNFLAnalytics(rows, { season, scheduledGames: events.length }, slateGames);
