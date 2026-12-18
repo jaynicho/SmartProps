@@ -23,7 +23,7 @@ const opponentLogoUrl = (value, teamId) => {
 const chartOpponentLogoUrl = (opponentId, opponent) => {
   const current2026 = {
     "25":"https://logo-index.com/wp-content/uploads/2026/06/49ers.svg",
-    "13":"https://content.sportslogos.net/logos/7/6708/full/8521_las_vegas_raiders-primary-20201.png",
+    "13":"https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
     "19":"https://logo-index.com/wp-content/uploads/2026/06/new-york-giants.svg"
   };
   return current2026[String(opponentId||"")] || opponentLogoUrl(opponent, opponentId);
