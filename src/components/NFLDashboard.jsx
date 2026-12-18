@@ -117,7 +117,7 @@ export default function NFLDashboard() {
   const today = dateKey(new Date().toISOString());
   const todayGames = allGames.filter(game => dateKey(game.date) === today);
   const nextGames = allGames.filter(game => game.date && new Date(game.date).getTime() >= Date.now() && !game.completed).sort((a,b) => new Date(a.date)-new Date(b.date)).slice(0,16);
-  const visibleGames = filter === "Today" ? todayGames : filter === "Next" ? nextGames : allGames.slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const visibleGames = filter === "Next" ? nextGames : todayGames;
   const weatherGameKey = visibleGames.map(game => String(game.id)+":"+String(game.date)+":"+String(game.venue)).join("|");
   useEffect(() => {
     let cancelled = false;
@@ -330,7 +330,7 @@ export default function NFLDashboard() {
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">GAMES & MATCHUPS</div><h3>Tonight's schedule</h3></div><span className="nfl-count">{todayGames.length} games today</span></div>
       <div className="nfl-filters">
-        {["Today","Next","All"].map(value=><button key={value} className={filter===value?"active":""} onClick={()=>setFilter(value)}>{value==="Today"?"Tonight":value==="Next"?"Upcoming":"All games"}</button>)}
+        {["Today","Next"].map(value=><button key={value} className={filter===value?"active":""} onClick={()=>setFilter(value)}>{value==="Today"?"Tonight":"Upcoming"}</button>)}
       </div>
       <div className="nfl-tier-filter"><button className={matchupFilter==="all"?"active":""} onClick={()=>setMatchupFilter("all")}>All Teams (Best Available)</button><button className={matchupFilter==="qualified"?"active":""} onClick={()=>setMatchupFilter("qualified")}>Qualified Only</button></div>
 
