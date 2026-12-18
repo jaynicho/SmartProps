@@ -2002,3 +2002,8 @@
 .sp-app .good,.sp-app .warn-text,.sp-app .live-dot,.sp-app .sp-live-indicator i,.sp-app .sp-sidebar-foot i{color:inherit}
 .sp-app .sp-nav-item.active{color:#38bdf8!important}
 .sp-app.light-mode :is(h1,h2,h3,h4,p,span,b,strong,label,small,td,th,a,li,summary,.subtle,.eyebrow,.muted,.tag,.player-name,.field label,.sp-footer,.sp-side-label,.sp-nav-item){color:#168acb!important}
+
+
+/* SmartProps brand mark: match the sky-blue NBA / NFL typography, not green */
+.sp-app .sp-brand-mark{background:linear-gradient(145deg,#38bdf8,#168acb)!important;color:#061522!important;box-shadow:0 0 22px #38bdf825!important}
+.sp-app.light-mode .sp-brand-mark{background:linear-gradient(145deg,#38bdf8,#168acb)!important;color:#061522!important}
