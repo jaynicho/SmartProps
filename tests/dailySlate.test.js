@@ -5,16 +5,16 @@ const NOW=Date.parse("2026-12-18T15:00:00Z");
 function fixture({price=-110,injury=null,minutes=28,updated="2026-12-18T14:30:00Z",line=19.5}={}){
  const games=Array.from({length:12},(_,i)=>({date:new Date(NOW-i*86400000).toISOString(),points:i<5?25:22,rebounds:7,assists:5,minutes:i===4?minutes:28}));
  const injuryItems=injury?[{injuries:[{athlete:{displayName:"Test Player"},status:injury}]}]:[];
- return {
-  feeds:{
-   teams:{teams:[{abbreviation:"AAA",displayName:"Alpha Team"},{abbreviation:"BBB",displayName:"Beta Team"}]},
-   rosters:{players:[{id:"101",name:"Test Player",team:"Alpha Team",team_abbreviation:"AAA",position:"G"}]},
-   season_gamelogs:{players:[{player_id:"101",player:"Test Player",games_played:12,games,season_averages:{points:23}}]},
-   injuries:{items:injuryItems},
-   scoreboard:{events:[{date:"2026-12-18T23:00:00Z",status:{type:{name:"STATUS_SCHEDULED"}},competitions:[{competitors:[{team:{displayName:"Alpha Team"}},{team:{displayName:"Beta Team"}}]}]}]},
-   position_defense:{teams:[{team:"Beta Team",position:"G",points_allowed_rank_l10:25,points_games_l10:10,points_allowed_l10:27}]}
-  }
- };\n const odds={ok:true,updated_at:updated,events:[{home_team:"Beta Team",away_team:"Alpha Team",commence_time:"2026-12-18T23:00:00Z",outcomes:[{player:"Test Player",provider_market:"player_points",line,odds:price,side:"Over",line_type:"main",last_update:updated}]}]};
+ const nba={feeds:{
+  teams:{teams:[{abbreviation:"AAA",displayName:"Alpha Team"},{abbreviation:"BBB",displayName:"Beta Team"}]},
+  rosters:{players:[{id:"101",name:"Test Player",team:"Alpha Team",team_abbreviation:"AAA",position:"G"}]},
+  season_gamelogs:{players:[{player_id:"101",player:"Test Player",games_played:12,games,season_averages:{points:23}}]},
+  injuries:{items:injuryItems},
+  scoreboard:{events:[{date:"2026-12-18T23:00:00Z",status:{type:{name:"STATUS_SCHEDULED"}},competitions:[{competitors:[{team:{displayName:"Alpha Team"}},{team:{displayName:"Beta Team"}}]}]}]},
+  position_defense:{teams:[{team:"Beta Team",position:"G",points_allowed_rank_l10:25,points_games_l10:10,points_allowed_l10:27}]}
+ }};
+ const odds={ok:true,updated_at:updated,events:[{home_team:"Beta Team",away_team:"Alpha Team",commence_time:"2026-12-18T23:00:00Z",outcomes:[{player:"Test Player",provider_market:"player_points",line,odds:price,side:"Over",line_type:"main",last_update:updated}]}]};
+ return [nba,odds];
 }
 test("strict eligibility maps current FanDuel line to ESPN player logs and ranks the prop",()=>{
  const[nba,odds]=fixture();const slate=buildDailySlate(nba,odds,{now:NOW,minOdds:-180,maxOdds:150});
