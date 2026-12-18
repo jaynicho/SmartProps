@@ -63,6 +63,55 @@ export default function NFLDashboard() {
   // ESPN injury report player IDs do not match the IDs in the player-game analytics feed.
   // Join by normalized player name so verified injury statuses are applied to the correct player.
   const injuryStatusByPlayerName = new Map((injuryData?.players || []).map(item => [normalizePlayerName(item.player), normalizeInjuryStatus(item.status)]));
+  const gameDiagnostics = useMemo(() => {
+    const diagnostics = new Map();
+    for (const game of visibleGames) {
+      let rosterCandidates = 0, explicitlyAvailable = 0, softMatchups = 0, roleQualified = 0;
+      for (const [offense, defense] of [[game.awayTeam, game.homeTeam], [game.homeTeam, game.awayTeam]]) {
+        if (!offense?.id || !defense?.id) continue;
+        const offensePlayers = (data?.players || []).filter(player =>
+          teamId(player) === String(offense.id) && SKILL.includes(player.position)
+        );
+        for (const player of offensePlayers) {
+          if (!currentRosterPlayerIds.has(String(player.playerId))) continue;
+          rosterCandidates++;
+          const status = injuryStatusByPlayerName.get(normalizePlayerName(player.player));
+          if (availabilityFeedFresh && isVerifiedAvailable(status)) explicitlyAvailable++;
+          const markets = player.position === "RB" || player.position === "FB"
+            ? MARKETS : MARKETS.filter(item => item.key !== "rushingYards");
+          for (const item of markets) {
+            const defenseRows = (data?.defenses || []).filter(row =>
+              row.position === player.position && Number.isFinite(Number(row[item.key]))
+            );
+            const ordered = defenseRows.slice().sort((a,b) => Number(b[item.key])-Number(a[item.key]));
+            const rank = ordered.findIndex(row => String(row.teamId) === String(defense.id)) + 1;
+            if (!rank || rank > 10) continue;
+            softMatchups++;
+            const l5 = player.windows?.L5?.[item.key], season = player.season?.[item.key];
+            const games = player.windows?.L5?.gamesPlayed || 0;
+            const usageKey = ["RB","FB"].includes(player.position) && item.key === "rushingYards" ? "rushingAttempts" : "targets";
+            const usageAvg = player.windows?.L5?.[usageKey];
+            const minimumUsage = item.key === "rushingYards" ? 8 : ["RB","FB"].includes(player.position) ? 2 : 4;
+            const roleOk = games >= 3 && Number.isFinite(Number(l5)) && Number.isFinite(Number(season)) &&
+              Number(l5) > 0 && Number(l5) >= Number(season) * 0.85 &&
+              Number.isFinite(Number(usageAvg)) && Number(usageAvg) >= minimumUsage;
+            if (roleOk) roleQualified++;
+          }
+        }
+      }
+      let reason = "";
+      if (!availabilityFeedFresh || !rosterFeedFresh || explicitlyAvailable === 0) {
+        reason = "Unverified injury status: no current-roster player has a fresh, explicit Active / Healthy / Available confirmation.";
+      } else if (softMatchups === 0) {
+        reason = "No soft defensive matchup: no verified-available player faces a top-10 soft defense for an eligible market.";
+      } else if (roleQualified === 0) {
+        reason = "Insufficient recent usage: soft defensive matchups exist, but no player meets the L5 game-sample, production and role-volume requirements.";
+      }
+      diagnostics.set(String(game.id), { rosterCandidates, explicitlyAvailable, softMatchups, roleQualified, reason });
+    }
+    return diagnostics;
+  }, [visibleGames, data, availabilityFeedFresh, rosterFeedFresh, currentRosterPlayerIds, injuryStatusByPlayerName]);
+
   const matchupResearch = useMemo(() => {
     if (!data || !availabilityFeedFresh) return [];
     const rows = [];
@@ -135,7 +184,7 @@ export default function NFLDashboard() {
           <div className="nfl-market-team"><div><b>{away.name||"Away"}</b><small>AWAY · PROJ {projection?.awayPoints??"Not verified"}</small></div><strong>{markets?.awaySpread??"—"}</strong><strong>{markets?.awayMoneyline??"—"}</strong><strong>{markets?.total?"O "+markets.total:"—"}</strong></div>
           <div className="nfl-market-team"><div><b>{home.name||"Home"}</b><small>HOME · PROJ {projection?.homePoints??"Not verified"}</small></div><strong>{markets?.homeSpread??"—"}</strong><strong>{markets?.homeMoneyline??"—"}</strong><strong>{markets?.total?"U "+markets.total:"—"}</strong></div>
           <div className="nfl-card-section-label">BEST AVAILABLE PLAYER MATCHUP</div>
-          {!availabilityFeedFresh?<div className="nfl-card-unavailable">Player recommendations paused: the injury report is missing or older than 6 hours, or the current roster is older than 48 hours.</div>:gameLeads.length?gameLeads.map(row=><div className="nfl-card-lead" key={row.playerId+"-"+row.marketKey}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{row.defenseRank}/32 soft</span><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {fmt(row.usageAvg)} {row.usageKey==="rushingAttempts"?"carries":"targets"}/game</small></div>):<div className="nfl-card-unavailable">No available player currently clears the defensive-soft-spot and recent-role evidence checks.</div>}
+          {gameLeads.length?gameLeads.map(row=><div className="nfl-card-lead" key={row.playerId+"-"+row.marketKey}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{row.defenseRank}/32 soft</span><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {fmt(row.usageAvg)} {row.usageKey==="rushingAttempts"?"carries":"targets"}/game</small></div>):<div className="nfl-card-unavailable">{gameDiagnostics.get(String(game.id))?.reason || "No qualifying player for this game. No substitute was added."}</div>}
           <div className="nfl-card-source">Spread / ML / total: {markets?.sportsbook || (data.meta?.gameOddsSource ? "ESPN odds feed connected · no odds returned for this game" : "Odds feed not connected")} · {markets?.updatedAt ? new Date(markets.updatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : data.meta?.gameOddsUpdatedAt ? "Last feed refresh " + new Date(data.meta.gameOddsUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "not available"}</div>
         </article>;
       })}</div> : <div className="nfl-empty">{filter==="Today"?"No NFL game is scheduled today in the current slate feed. Use Upcoming to see the next games.":"No games are available in this schedule snapshot."}</div>}
@@ -144,7 +193,7 @@ export default function NFLDashboard() {
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">DVP + PLAYER FORM</div><h3>Best DvP value on today's slate</h3></div><span className="nfl-count">Softest 10 defenses only</span></div>
       <p className="nfl-intro">Only current-roster players with recent game and role evidence plus an explicit ESPN Active, Healthy or Available status are eligible. Missing or unrecognized availability is treated as unverified and excluded. OUT, doubtful, questionable, injured-reserve, PUP, suspended and inactive players are excluded. A matchup is not promoted as a bet unless a current FanDuel line and price are verified.</p>
-      {!availabilityFeedFresh ? <div className="nfl-empty">Player recommendations are paused because the ESPN injury report or current-roster snapshot is missing or stale. No players are being recommended until availability can be verified.</div> : matchupResearch.length ? <div className="nfl-research-list">{matchupResearch.map((row,index)=><article className="nfl-research-card" key={row.gameId+"-"+row.playerId+"-"+row.marketKey}>
+      {matchupResearch.length ? <div className="nfl-research-list">{matchupResearch.map((row,index)=><article className="nfl-research-card" key={row.gameId+"-"+row.playerId+"-"+row.marketKey}>
         <div className="nfl-research-top"><b>#{index+1} · {row.player}</b><span>{row.position} · {row.team} vs {row.opponent}</span></div>
         <div className="nfl-metrics">
           <div><small>DvP SOFT RANK</small><strong>#{row.defenseRank}/32</strong><em>{fmt(row.defenseAllowed)} allowed / game</em></div>
@@ -153,7 +202,11 @@ export default function NFLDashboard() {
           <div><small>FANDUEL LINE / ODDS</small><strong className={row.fanDuelLine ? "" : "nfl-price-pending"}>{row.fanDuelLine ? String(row.fanDuelLine.line) + " · " + (Number(row.fanDuelLine.odds)>0?"+":"") + row.fanDuelLine.odds : "Not verified"}</strong><em>{row.fanDuelLine ? "FanDuel · current main line" : "No matching current FanDuel main line"}</em></div>
         </div>
         <div className="nfl-evidence">Evidence: {row.opponent} ranks #{row.defenseRank} softest against {row.position} for {row.market.toLowerCase()} in this season sample. Compare L5 {fmt(row.l5)} with season {fmt(row.season)}. Recent role volume: {fmt(row.usageAvg)} {row.usageKey === "rushingAttempts" ? "carries" : "targets"} per game over L5. This is a research lead, not a qualified bet without a verified line and price.</div>
-      </article>)}</div> : <div className="nfl-empty">No verified top-10 defensive soft spots with enough recent player-game evidence were found for the selected slate. No picks are forced.</div>}
+      </article>)}</div> : <div className="nfl-empty">No qualifying player props on this slate. No players were added to fill the list.</div>}
+      {!matchupResearch.length && <div className="nfl-research-list">{visibleGames.map(game => {
+        const reason = gameDiagnostics.get(String(game.id))?.reason;
+        return reason ? <div className="nfl-empty" key={game.id}><b>{game.awayTeam?.abbreviation || game.awayTeam?.name} @ {game.homeTeam?.abbreviation || game.homeTeam?.name}</b><br/>{reason}</div> : null;
+      })}</div>}
       <div className="nfl-best-pass"><b>INJURY REPORT: {availabilityFeedFresh ? "CURRENT · " + new Date(injuryUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "UNAVAILABLE / STALE"}</b><span>Only current-roster players with an explicit ESPN Active, Healthy or Available status are eligible. Missing or unrecognized status is excluded, along with OUT, doubtful, questionable, injured reserve, PUP, suspended and inactive.</span></div>
       <div className="nfl-best-pass"><b>VERIFIED FANDUEL LINES: {matchupResearch.filter(row=>row.fanDuelLine).length}</b><span>Only current FanDuel main Over lines are displayed. Missing lines remain unverified; no estimates or automatic bets are generated.</span></div>
     </section>
