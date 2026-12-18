@@ -15,6 +15,7 @@ const teamId = player => String(player.teamId || player.games?.[0]?.teamId || ""
 const latestStatus = game => game.statusState === "in" ? "LIVE" : game.statusState === "post" || game.completed ? "FINAL" : game.status || "SCHEDULED";
 const BLOCKED_INJURY_STATUSES = new Set(["OUT","DOUBTFUL","QUESTIONABLE","IR","INJURED RESERVE","RESERVE/INJURED","PUP","PHYSICALLY UNABLE TO PERFORM","NFI","NON-FOOTBALL INJURY","SUSPENDED","SUSPENSION","INACTIVE","NOT PLAYING","NOT EXPECTED TO PLAY","DNP"]);
 const normalizeInjuryStatus = value => String(value || "").trim().toUpperCase().replace(/[_-]+/g," ").replace(/\s+/g," ");
+const normalizePlayerName = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g,"");
 const VERIFIED_AVAILABLE_STATUSES = new Set(["ACTIVE","HEALTHY","AVAILABLE"]);
 const isVerifiedAvailable = status => VERIFIED_AVAILABLE_STATUSES.has(status);
 
@@ -59,7 +60,9 @@ export default function NFLDashboard() {
   const currentRosterPlayerIds = new Set(data?.meta?.currentRosterPlayerIds || []);
   const rosterFeedFresh = currentRosterPlayerIds.size > 100 && Number.isFinite(Date.parse(rosterUpdatedAt || "")) && Date.now() - Date.parse(rosterUpdatedAt) <= 48 * 60 * 60 * 1000;
   const availabilityFeedFresh = injuryFeedFresh && rosterFeedFresh;
-  const injuryStatusByPlayerId = new Map((injuryData?.players || []).map(item => [String(item.playerId), normalizeInjuryStatus(item.status)]));
+  // ESPN injury report player IDs do not match the IDs in the player-game analytics feed.
+  // Join by normalized player name so verified injury statuses are applied to the correct player.
+  const injuryStatusByPlayerName = new Map((injuryData?.players || []).map(item => [normalizePlayerName(item.player), normalizeInjuryStatus(item.status)]));
   const matchupResearch = useMemo(() => {
     if (!data || !availabilityFeedFresh) return [];
     const rows = [];
@@ -70,7 +73,7 @@ export default function NFLDashboard() {
         const offensePlayers = (data.players || []).filter(player => teamId(player) === String(offense.id) && SKILL.includes(player.position));
         for (const player of offensePlayers) {
           if (!currentRosterPlayerIds.has(String(player.playerId))) continue;
-          const injuryStatus = injuryStatusByPlayerId.get(String(player.playerId));
+          const injuryStatus = injuryStatusByPlayerName.get(normalizePlayerName(player.player));
           // A missing or unfamiliar injury status is not proof that a player is healthy.
           // Only an explicit ESPN Active/Healthy/Available status may enter matchup recommendations.
           if (!injuryStatus || BLOCKED_INJURY_STATUSES.has(injuryStatus) || !isVerifiedAvailable(injuryStatus)) continue;
