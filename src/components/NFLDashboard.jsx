@@ -324,10 +324,6 @@ export default function NFLDashboard() {
   if (!data) return <section className="panel"><div className="eyebrow">NFL DATA</div><h2>NFL dashboard</h2><div className="note-box">{error || "NFL analytics are not available."}</div><button className="btn" onClick={load}><RefreshCw size={14}/> Retry</button></section>;
 
   return <div className="nfl-dashboard">
-    <div className="nfl-hero">
-      <div><div className="eyebrow">NFL · MATCHUP & PROP RESEARCH</div><h2>NFL dashboard</h2><p>Tonight's schedule · defensive weaknesses · recent player form · FanDuel price verification.</p></div>
-      <button className="nfl-refresh" onClick={load} disabled={loading}><RefreshCw size={14}/>{loading ? "Refreshing" : "Refresh"}</button>
-    </div>
 
     <NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} />
 
