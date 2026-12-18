@@ -35,10 +35,108 @@ const hasVerifiedFanDuelLine = line => Boolean(line && String(line.side || "Over
   line.line !== null && line.line !== undefined && Number.isFinite(Number(line.line)) &&
   line.odds !== null && line.odds !== undefined && Number.isFinite(Number(line.odds)));
 
+const STADIUMS = {
+  "Lumen Field": { lat:47.5952, lon:-122.3316, roof:"Open-air" },
+  "Melbourne Cricket Ground": { lat:-37.8200, lon:144.9834, roof:"Open-air" },
+  "Paycor Stadium": { lat:39.0954, lon:-84.5160, roof:"Open-air" },
+  "Ford Field": { lat:42.3400, lon:-83.0456, roof:"Closed dome" },
+  "Nissan Stadium": { lat:36.1665, lon:-86.7713, roof:"Open-air" },
+  "Lucas Oil Stadium": { lat:39.7601, lon:-86.1639, roof:"Retractable" },
+  "Acrisure Stadium": { lat:40.4468, lon:-80.0158, roof:"Open-air" },
+  "Bank of America Stadium": { lat:35.2258, lon:-80.8528, roof:"Open-air" },
+  "EverBank Stadium": { lat:30.3239, lon:-81.6373, roof:"Open-air" },
+  "Reliant Stadium": { lat:29.6847, lon:-95.4107, roof:"Retractable" },
+  "Allegiant Stadium": { lat:36.0909, lon:-115.1833, roof:"Closed dome" },
+  "U.S. Bank Stadium": { lat:44.9738, lon:-93.2581, roof:"Closed dome" },
+  "Lincoln Financial Field": { lat:39.9008, lon:-75.1675, roof:"Open-air" },
+  "SoFi Stadium": { lat:33.9535, lon:-118.3392, roof:"Covered · open sides" },
+  "MetLife Stadium": { lat:40.8135, lon:-74.0745, roof:"Open-air" },
+  "Arrowhead Stadium": { lat:39.0489, lon:-94.4839, roof:"Open-air" },
+  "Highmark Stadium": { lat:42.7738, lon:-78.7870, roof:"Open-air" },
+  "Mercedes-Benz Stadium": { lat:33.7554, lon:-84.4008, roof:"Retractable" },
+  "Soldier Field": { lat:41.8623, lon:-87.6167, roof:"Open-air" },
+  "Gillette Stadium": { lat:42.0909, lon:-71.2643, roof:"Open-air" },
+  "Raymond James Stadium": { lat:27.9759, lon:-82.5033, roof:"Open-air" },
+  "M&T Bank Stadium": { lat:39.2780, lon:-76.6227, roof:"Open-air" },
+  "Empower Field at Mile High": { lat:39.7439, lon:-105.0201, roof:"Open-air" },
+  "AT&T Stadium": { lat:32.7473, lon:-97.0945, roof:"Retractable" },
+  "State Farm Stadium": { lat:33.5276, lon:-112.2626, roof:"Retractable" },
+  "Levi's Stadium": { lat:37.4030, lon:-121.9700, roof:"Open-air" },
+  "Lambeau Field": { lat:44.5013, lon:-88.0622, roof:"Open-air" },
+  "Huntington Bank Field": { lat:41.5061, lon:-81.6995, roof:"Open-air" },
+  "Hard Rock Stadium": { lat:25.9580, lon:-80.2389, roof:"Open-air · covered canopy" },
+  "Northwest Stadium": { lat:38.9077, lon:-76.8645, roof:"Open-air" },
+  "Maracanã Stadium": { lat:-22.9121, lon:-43.2302, roof:"Open-air" },
+  "Caesars Superdome": { lat:29.9511, lon:-90.0812, roof:"Closed dome" },
+  "Tottenham Hotspur Stadium": { lat:51.6043, lon:-0.0665, roof:"Open-air · covered canopy" },
+  "Wembley Stadium": { lat:51.5560, lon:-0.2796, roof:"Open-air · covered canopy" },
+  "Stade de France": { lat:48.9244, lon:2.3601, roof:"Open-air · covered canopy" },
+  "Santiago Bernabéu": { lat:40.4531, lon:-3.6883, roof:"Retractable" },
+  "FC Bayern Munich Stadium": { lat:48.2188, lon:11.6247, roof:"Open-air · covered canopy" },
+  "Estadio Banorte": { lat:19.3029, lon:-99.1505, roof:"Open-air" }
+};
+const weatherDescription = code => code == null ? "Conditions unavailable" :
+  code === 0 ? "Clear" : [1,2].includes(code) ? "Mainly clear / partly cloudy" :
+  code === 3 ? "Overcast" : [45,48].includes(code) ? "Fog" :
+  [51,53,55,56,57].includes(code) ? "Drizzle" :
+  [61,63,65,66,67,80,81,82].includes(code) ? "Rain" :
+  [71,73,75,77,85,86].includes(code) ? "Snow" :
+  [95,96,99].includes(code) ? "Thunderstorms" : "Variable";
+
+
 export default function NFLDashboard() {
   const [data, setData] = useState(null), [propData, setPropData] = useState(null), [injuryData, setInjuryData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
   const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [defensePosition, setDefensePosition] = useState("RB"), [market, setMarket] = useState("rushingYards");
   const [filter, setFilter] = useState("Today"), [matchupFilter, setMatchupFilter] = useState("all");
+
+  const [weatherByGame, setWeatherByGame] = useState({});
+  const weatherGameKey = visibleGames.map(game => String(game.id)+":"+String(game.date)+":"+String(game.venue)).join("|");
+  useEffect(() => {
+    let cancelled = false;
+    const now = Date.now();
+    const eligible = visibleGames.filter(game => {
+      const kickoff = Date.parse(game.date || "");
+      return Number.isFinite(kickoff) && kickoff >= now - 3 * 60 * 60 * 1000 &&
+        kickoff <= now + 16 * 24 * 60 * 60 * 1000 && STADIUMS[game.venue];
+    });
+    if (!eligible.length) { setWeatherByGame({}); return () => { cancelled = true; }; }
+    setWeatherByGame({});
+    Promise.all(eligible.map(async game => {
+      const stadium = STADIUMS[game.venue];
+      try {
+        const params = new URLSearchParams({
+          latitude:String(stadium.lat), longitude:String(stadium.lon),
+          hourly:"temperature_2m,apparent_temperature,precipitation_probability,rain,snowfall,weather_code,wind_speed_10m,wind_gusts_10m",
+          temperature_unit:"fahrenheit", wind_speed_unit:"mph", precipitation_unit:"inch",
+          timezone:"auto", forecast_days:"16"
+        });
+        const response = await fetch("https://api.open-meteo.com/v1/forecast?"+params.toString());
+        if (!response.ok) throw new Error("Weather service unavailable");
+        const json = await response.json();
+        const times = json.hourly?.time || [];
+        const kickoff = Date.parse(game.date);
+        let index = -1, closest = Infinity;
+        times.forEach((time,i) => {
+          const distance = Math.abs(Date.parse(time) - kickoff);
+          if (distance < closest) { closest = distance; index = i; }
+        });
+        if (index < 0 || closest > 90 * 60 * 1000) throw new Error("Forecast time unavailable");
+        const h = json.hourly;
+        return [String(game.id), {
+          temperature:h.temperature_2m?.[index], feelsLike:h.apparent_temperature?.[index],
+          precipChance:h.precipitation_probability?.[index], rain:h.rain?.[index],
+          snow:h.snowfall?.[index], wind:h.wind_speed_10m?.[index],
+          gusts:h.wind_gusts_10m?.[index], code:h.weather_code?.[index],
+          updatedAt:json.current?.time || json.hourly?.time?.[0], timezone:json.timezone,
+          roof:game.roofStatus || game.venueRoofStatus || null, stadium
+        }];
+      } catch (error) {
+        return [String(game.id), { error:error.message, stadium }];
+      }
+    })).then(entries => { if (!cancelled) setWeatherByGame(Object.fromEntries(entries)); });
+    return () => { cancelled = true; };
+  }, [weatherGameKey]);
+
   async function load() {
     setLoading(true);
     try {
@@ -265,6 +363,27 @@ export default function NFLDashboard() {
         return <article className="nfl-game-card nfl-matchup-card" key={game.id}>
           <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
           <div className="nfl-matchup-title"><b>{away.abbreviation||away.name||"AWAY"} <span>@</span> {home.abbreviation||home.name||"HOME"}</b><small>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</small></div>
+          {(() => {
+            const stadium = STADIUMS[game.venue];
+            const weather = weatherByGame[String(game.id)];
+            const roofStatus = weather?.roof || game.roofStatus || game.venueRoofStatus;
+            const roofText = !stadium ? "Roof: unavailable" :
+              stadium.roof === "Retractable" ? "Retractable roof · " + (roofStatus ? String(roofStatus).replace(/^./,c=>c.toUpperCase()) : "status unknown") :
+              stadium.roof;
+            return <div style={{margin:"9px 0 11px",padding:"9px 10px",border:"1px solid #26384c",borderRadius:6,background:"#0a1420",display:"flex",flexWrap:"wrap",gap:"6px 14px",alignItems:"center"}}>
+              <span style={{fontSize:9,fontWeight:800,color:"#9eb2c9",letterSpacing:".08em"}}>STADIUM / WEATHER</span>
+              <span style={{fontSize:10,color:"#dce7f4"}}>{roofText}</span>
+              {!weather ? <span style={{fontSize:10,color:"#8193a9"}}>{Date.parse(game.date||"") > Date.now()+16*86400000 ? "Forecast not available yet" : "Loading forecast…"}</span> :
+                weather.error ? <span style={{fontSize:10,color:"#8193a9"}}>Weather unavailable</span> :
+                <>
+                  <span style={{fontSize:10,color:"#e8f0f8"}}>{weather.temperature == null ? "—" : Math.round(weather.temperature)+"°F"} · {weatherDescription(weather.code)}</span>
+                  <span style={{fontSize:10,color:"#aebdd0"}}>Wind {weather.wind == null ? "—" : Math.round(weather.wind)+" mph"}{weather.gusts == null ? "" : " · Gusts "+Math.round(weather.gusts)}</span>
+                  <span style={{fontSize:10,color:"#aebdd0"}}>Rain {weather.precipChance == null ? "—" : Math.round(weather.precipChance)+"%"}{weather.snow > 0 ? " · Snow "+weather.snow.toFixed(2)+" in" : ""}</span>
+                </>}
+              <span style={{fontSize:8,color:"#687d94",width:"100%"}}>Forecast for kickoff · Open-Meteo</span>
+            </div>;
+          })()}
+
           <div className="nfl-market-head"><span>TEAM / PROJ</span><span>SPREAD</span><span>ML</span><span>TOTAL</span></div>
           {[away,home].map((team,index)=>{
             const row=gameLeads.find(item=>item.team===(team.abbreviation||team.name));
