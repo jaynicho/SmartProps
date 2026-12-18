@@ -152,10 +152,12 @@ export default function NFLDashboard() {
             const rolePass = isBack
               ? snapShare >= 55 || touches >= 12 || derivedTouches >= 12
               : targetShare >= 18 || routeParticipation >= 70;
-            const qualified = rank <= 10 && roleMetricAvailable && rolePass;
+            const environmentPass = isBack || (game.startingQbVerified === true && game.weatherVerified === true && game.weatherRisk !== true);
+            const qualified = rank <= 10 && roleMetricAvailable && rolePass && environmentPass;
             const missReason = rank > 10 ? "DvP #" + (33 - rank) + "/32" :
               !roleMetricAvailable ? "L3 snap / touch / target / route-share data unavailable" :
-              !rolePass ? "Below required L3 role threshold" : "";
+              !rolePass ? "Below required L3 role threshold" :
+              !environmentPass ? "Starting QB / weather risk not verified" : "";
             const fallbackScore = (33 - rank) * 3 +
               (Number.isFinite(Number(usageAvg)) ? Number(usageAvg) : 0) * 2 +
               (hasProduction ? Math.max(0, Number(l5) - Number(season)) : 0);
