@@ -147,6 +147,10 @@ export default function NFLDashboard() {
             const targetShare = Number(l3.targetShare ?? player.targetShareL3 ?? player.targetShare);
             const routeParticipation = Number(l3.routeParticipation ?? player.routeParticipationL3 ?? player.routeParticipation);
             const isBack = ["RB","FB"].includes(player.position);
+            const targetsPerGame = Number(player.windows?.L5?.targets ?? player.season?.targets ?? player.windows?.L5?.targetsPerGame ?? 0);
+            const carriesPerGame = Number(player.windows?.L5?.rushingAttempts ?? player.season?.rushingAttempts ?? player.windows?.L5?.carriesPerGame ?? 0);
+            const safeNumber = value => Number.isFinite(value) ? value : 0;
+            const touchesPerGame = safeNumber(carriesPerGame) + safeNumber(targetsPerGame);
             const roleMetricAvailable = isBack
               ? Number.isFinite(snapShare) || Number.isFinite(touches) || Number.isFinite(derivedTouches)
               : Number.isFinite(targetShare) || Number.isFinite(routeParticipation);
@@ -156,19 +160,31 @@ export default function NFLDashboard() {
             const environmentPass = isBack || (game.startingQbVerified === true && game.weatherVerified === true && game.weatherRisk !== true);
             const qualified = rank <= 10 && roleMetricAvailable && rolePass && environmentPass;
             const missReason = rank > 10 ? "DvP #" + (33 - rank) + "/32" :
-              !roleMetricAvailable ? "L3 snap / touch / target / route-share data unavailable" :
-              !rolePass ? "Below required L3 role threshold" :
+              !roleMetricAvailable ? "L3 share N/A" :
+              !rolePass ? "Low L3 role share" :
               !environmentPass ? "Starting QB / weather risk not verified" : "";
-            const fallbackScore = (33 - rank) * 3 +
-              (Number.isFinite(Number(usageAvg)) ? Number(usageAvg) : 0) * 2 +
-              (hasProduction ? Math.max(0, Number(l5) - Number(season)) : 0);
+            const hasL3Data = Number.isFinite(snapShare) || Number.isFinite(targetShare) || Number.isFinite(routeParticipation);
+            const volumeScore = isBack ? Math.max(0, Math.min(1, touchesPerGame / 18)) : Math.max(0, Math.min(1, safeNumber(targetsPerGame) / 8));
+            const dvpPct = Math.max(0, Math.min(1, (32 - rank) / 31));
+            const l5Form = player.windows?.L5?.[item.key + "HitRate"] != null
+              ? Math.max(0, Math.min(1, Number(player.windows.L5[item.key + "HitRate"])))
+              : Math.max(0, Math.min(1, (Number(l5) || 0) / 70));
+            const shareScore = isBack
+              ? Math.max(0, Math.min(1, safeNumber(snapShare) / (safeNumber(snapShare) > 1 ? 100 : 1)))
+              : Math.max(0, Math.min(1, Math.max(safeNumber(targetShare) / (safeNumber(targetShare) > 1 ? 100 : 1), safeNumber(routeParticipation) / (safeNumber(routeParticipation) > 1 ? 100 : 1) * 0.35)));
+            const fallbackScore = hasL3Data
+              ? 0.40 * dvpPct + 0.40 * shareScore + 0.20 * l5Form
+              : 0.35 * dvpPct + 0.45 * volumeScore + 0.20 * l5Form;
+            const fallbackEligible = isBack
+              ? safeNumber(carriesPerGame) >= 10 || touchesPerGame >= 12
+              : safeNumber(targetsPerGame) >= 4;
             rows.push({
               gameId: game.id, gameDate: game.date, player: player.player, position: player.position,
               team: offense.abbreviation || offense.name, opponent: defense.abbreviation || defense.name,
               market: item.label, marketKey: item.key, l5: hasProduction ? Number(l5) : null, season: Number.isFinite(Number(season)) ? Number(season) : null,
               l10: player.windows?.L10?.[item.key] ?? null, l5Games: games, usageKey, usageAvg: Number.isFinite(Number(usageAvg)) ? Number(usageAvg) : null,
               defenseAllowed: Number(allowance[item.key]), defenseRank: rank, defenseGames: allowance.gamesPlayed || 0, playerId: player.playerId,
-              qualified, missReason, fallbackScore,
+              qualified, missReason, fallbackScore, fallbackEligible, targetsPerGame: safeNumber(targetsPerGame), carriesPerGame: safeNumber(carriesPerGame), touchesPerGame,
               fanDuelLine: (propEvent?.outcomes || []).find(outcome => outcome.market === item.key && String(outcome.player || "").trim().toLowerCase() === String(player.player || "").trim().toLowerCase()) || null
             });
           }
@@ -204,7 +220,13 @@ export default function NFLDashboard() {
       {visibleGames.length ? <div className="nfl-game-grid">{visibleGames.map(game=>{
         const away=game.awayTeam||{},home=game.homeTeam||{},markets=game.odds||null,projection=game.projection||null;
         const gameRows=matchupResearch.filter(row=>String(row.gameId)===String(game.id));
-        const gameLeads=[away,home].map(team=>gameRows.filter(row=>row.team===(team.abbreviation||team.name)).sort((a,b)=>Number(b.qualified)-Number(a.qualified)||b.fallbackScore-a.fallbackScore)[0]).filter(Boolean);
+        const gameLeads=[away,home].map(team=>{
+          const teamRows=gameRows.filter(row=>row.team===(team.abbreviation||team.name));
+          const qualifiedRows=teamRows.filter(row=>row.qualified);
+          const fallbackRows=teamRows.filter(row=>row.fallbackEligible);
+          const pool=qualifiedRows.length?qualifiedRows:(fallbackRows.length?fallbackRows:teamRows);
+          return pool.slice().sort((a,b)=>b.fallbackScore-a.fallbackScore || (b.touchesPerGame||b.targetsPerGame||0)-(a.touchesPerGame||a.targetsPerGame||0))[0];
+        }).filter(Boolean);
         return <article className="nfl-game-card nfl-matchup-card" key={game.id}>
           <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
           <div className="nfl-matchup-title"><b>{away.abbreviation||away.name||"AWAY"} <span>@</span> {home.abbreviation||home.name||"HOME"}</b><small>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</small></div>
@@ -216,7 +238,7 @@ export default function NFLDashboard() {
             const row=gameLeads.find(item=>item.team===(team.abbreviation||team.name));
             return <div className="nfl-card-team-slot" key={team.id||team.abbreviation||team.name}>
               <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b>{row?.qualified?<span className="nfl-tier-qualified">QUALIFIED</span>:matchupFilter==="all"?<span className="nfl-tier-best">BEST AVAILABLE</span>:null}</div>
-              {row&&(matchupFilter==="all"||row.qualified)?<div className="nfl-card-lead"><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {fmt(row.usageAvg)} {row.usageKey==="rushingAttempts"?"carries":"targets"}/game</small>{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}</div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team. Switch to All Teams (Best Available) to see its fallback.":"No current-roster player has a fresh, explicit Active / Healthy / Available status and usable matchup data."}</div>}
+              {row&&(matchupFilter==="all"||row.qualified)?<div className="nfl-card-lead"><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}</div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team. Switch to All Teams (Best Available) to see its fallback.":"No current-roster player has a fresh, explicit Active / Healthy / Available status and usable matchup data."}</div>}
             </div>;
           })}
           <div className="nfl-card-source">Spread / ML / total: {markets?.sportsbook || (data.meta?.gameOddsSource ? "ESPN odds feed connected · no odds returned for this game" : "Odds feed not connected")} · {markets?.updatedAt ? new Date(markets.updatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : data.meta?.gameOddsUpdatedAt ? "Last feed refresh " + new Date(data.meta.gameOddsUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "not available"}</div>
