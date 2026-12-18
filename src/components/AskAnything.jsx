@@ -52,6 +52,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const rb=["RB","FB"].includes(String(player.position||"").toUpperCase());
    const nflMarkets=[
     {key:"passingYards",label:"Passing yards",aliases:["passing yards","pass yards","pass yds","passing","pass yds"]},
+    {key:"passingTD",label:"Passing touchdowns",aliases:["passing touchdowns","passing touchdown","pass touchdowns","pass td","passing td"]},
     {key:"rushingYards",label:"Rushing yards",aliases:["rushing yards","rush yards","rush yds","rushing"]},
     {key:"receivingYards",label:"Receiving yards",aliases:["receiving yards","receiving","rec yards","rec yds"]},
     {key:"receptions",label:"Receptions",aliases:["receptions","catches","rec"]}
@@ -231,8 +232,8 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
  const contextName=contextPlayer?.name||contextPlayer?.player||"this player";
  const quickPrompts=contextPlayer?(league==="NFL"?(contextPosition==="QB"?[
   `Analyze ${contextName} passing yards prop`,
-  `What does the opponent allow to quarterbacks in passing yards?`,
-  `How could ${contextName} exploit the defense through the air?`
+  `Analyze ${contextName} passing touchdowns prop`,
+  `What does the opponent allow to quarterbacks in passing yards?`
  ]:["RB","FB"].includes(contextPosition)?[
   `Analyze ${contextName} rushing yards prop`,
   `What rushing weaknesses can ${contextName} exploit?`,
