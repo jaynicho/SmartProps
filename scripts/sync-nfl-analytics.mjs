@@ -155,6 +155,7 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
     getJson(SITE + "/scoreboard?seasontype=2&week=" + (i + 1) + "&limit=100&season=" + season)
   ));
   const events = [...new Map(boards.flatMap(x => x.events || []).map(e => [String(e.id), e])).values()];
+  console.log("NFL ESPN diagnostic:", JSON.stringify({ season, boardCount: boards.length, eventCounts: boards.map(x => (x.events || []).length), sampleBoardKeys: Object.keys(boards[0] || {}), sampleEvent: events[0] ? { id: events[0].id, date: events[0].date, status: events[0].status, season: events[0].season, week: events[0].week } : null }));
   const completed = events.filter(e => e.status?.type?.completed === true);
   const games = await mapLimit(completed, CONCURRENCY, async event => {
     const summary = await getJson(SITE + "/summary?event=" + encodeURIComponent(event.id));
