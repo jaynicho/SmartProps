@@ -15,7 +15,7 @@ const marketSets = {
 const getSeason = (p,key) => p?.season?.[key] ?? null;
 const getWindow = (p,window,key) => p?.windows?.[window]?.[key] ?? null;
 
-export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId,onSelectTeam}) {
+export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId,onSelectTeam,onBackToMatchups,standalone=false}) {
   const teamId = selectedTeamId || "";
   const setTeamId = onSelectTeam || (()=>{});
   const [playerId,setPlayerId] = useState(()=>{try{return sessionStorage.getItem("smartprops-nfl-player")||"";}catch{return "";}});
@@ -53,17 +53,17 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     const vals=games.slice(0,n).map(g=>g[activeMarket]).filter(v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))&&Number(v)!==Number(fdLine.line));
     return vals.length?Math.round(vals.filter(v=>Number(v)>Number(fdLine.line)).length/vals.length*100):null;
   };
-  return <section id="nfl-team-profiles" className="nfl-section nfl-team-profiles">
-    <div className="nfl-section-head"><div><div className="eyebrow">TONIGHT'S TEAMS</div><h3>Open a team profile</h3></div><span className="nfl-count">{teams.length} teams playing</span></div>
+  return <section id="nfl-team-profiles" className="nfl-section nfl-team-profiles" style={standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:undefined}>
+    <div className="nfl-section-head"><div><div className="eyebrow">{standalone&&selectedTeam?"NFL TEAM PROFILE":"TONIGHT'S TEAMS"}</div><h3>{standalone&&selectedTeam?teamName:"Open a team profile"}</h3></div>{standalone&&selectedTeam?<button type="button" className="nfl-profile-back" onClick={onBackToMatchups}>Back to matchups</button>:<span className="nfl-count">{teams.length} teams playing</span>}</div>
     <p className="nfl-intro">Only teams playing tonight are listed. Select a team to open its roster, then choose a player to view season averages, recent form, game logs and available FanDuel lines.</p>
-    {teams.length ? <div className="nfl-team-profile-grid">{teams.map(team=>{
+    {!standalone&&teams.length ? <div className="nfl-team-profile-grid">{teams.map(team=>{
       const count=(data?.players||[]).filter(p=>String(p.teamId||p.games?.[0]?.teamId||"")===String(team.id)&&POSITIONS.includes(p.position)).length;
       return <button type="button" key={team.id} className={"nfl-team-profile-tile"+(teamId===String(team.id)?" active":"")} onClick={()=>{setTeamId(String(team.id));setPlayerId("");setMarket("");}}>
         <div style={{display:"flex",alignItems:"center",gap:9,width:"100%",textAlign:"left"}}>{teamLogoUrl(team)&&<img src={teamLogoUrl(team)} alt="" style={{display:"block",width:40,height:40,objectFit:"contain",flex:"0 0 40px"}} onError={e=>{e.currentTarget.style.display="none";}}/>}<div style={{display:"flex",flexDirection:"column",alignItems:"flex-start",justifyContent:"center",gap:4,minWidth:0,flex:"1 1 auto"}}><div style={{display:"block",width:"100%",fontSize:13,fontWeight:900,lineHeight:1.2,color:"#7dd3fc",textAlign:"left",overflowWrap:"anywhere"}}>{team.name||team.abbreviation}</div><div style={{display:"block",width:"100%",fontSize:10,fontWeight:800,lineHeight:1.2,color:"#aebdcb",textAlign:"left"}}>{todayGames.some(g=>String(g.homeTeam?.id)===String(team.id))?"HOME":todayGames.some(g=>String(g.awayTeam?.id)===String(team.id))?"AWAY":"TEAM"}</div></div></div><small>{count} tracked players</small>
       </button>;
     })}</div> : <div className="nfl-empty">No teams are available in the current NFL schedule feed.</div>}
-    {teamName&&<div className="nfl-team-roster">
-      <div className="nfl-team-profile-title"><div><small>TEAM PROFILE</small><h4 style={{display:"flex",alignItems:"center",gap:10}}>{teamLogoUrl(selectedTeam)&&<img src={teamLogoUrl(selectedTeam)} alt="" style={{width:38,height:38,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{teamName}</h4><span>{roster.length} tracked offensive players</span></div><button type="button" className="nfl-profile-back" onClick={()=>{setTeamId("");setPlayerId("");}}>Back to tonight's teams</button></div>
+    {teamName&&<div className="nfl-team-roster" style={standalone?{border:"2px solid #38bdf8",boxShadow:"0 0 0 3px rgba(56,189,248,.16)",borderRadius:12,padding:16,background:"rgba(14,36,55,.35)"}:undefined}>
+      <div className="nfl-team-profile-title"><div><small style={standalone?{color:"#38bdf8",fontWeight:900,letterSpacing:".12em"}:undefined}>SELECTED TEAM · TEAM PROFILE</small><h4 style={{display:"flex",alignItems:"center",gap:10}}>{teamLogoUrl(selectedTeam)&&<img src={teamLogoUrl(selectedTeam)} alt="" style={{width:38,height:38,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{teamName}</h4><span>{roster.length} tracked offensive players</span></div><button type="button" className="nfl-profile-back" onClick={()=>{setTeamId("");setPlayerId("");}}>Back to tonight's teams</button></div>
       <div className="nfl-roster-player-grid">{roster.map(p=><button type="button" key={p.playerId} className={"nfl-roster-player"+(String(playerId)===String(p.playerId)?" active":"")} onClick={()=>{setPlayerId(String(p.playerId));setMarket("");}}>
         <span>{p.position}</span><b>{p.player}</b><small>{p.season?.gamesPlayed||0} GP · L5 {fmt(p.windows?.L5?.[p.position==="QB"?"passingYards":p.position==="RB"||p.position==="FB"?"rushingYards":"receivingYards"])}</small>
       </button>)}</div>
