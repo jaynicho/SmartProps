@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Activity, Search, Shield, Clock3, Radio, RefreshCw } from "lucide-react";
+import NFLTeamProfiles from "./NFLTeamProfiles.jsx";
 
 const MARKETS = [
   { key: "passingYards", label: "Passing yards", short: "PASS YDS" },
@@ -226,6 +227,8 @@ export default function NFLDashboard() {
       <div><div className="eyebrow">NFL · MATCHUP & PROP RESEARCH</div><h2>NFL dashboard</h2><p>Tonight's schedule · defensive weaknesses · recent player form · FanDuel price verification.</p></div>
       <button className="nfl-refresh" onClick={load} disabled={loading}><RefreshCw size={14}/>{loading ? "Refreshing" : "Refresh"}</button>
     </div>
+
+    <NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} />
 
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">GAMES & MATCHUPS</div><h3>Tonight's schedule</h3></div><span className="nfl-count">{todayGames.length} games today</span></div>
