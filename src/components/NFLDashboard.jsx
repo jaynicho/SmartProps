@@ -51,9 +51,9 @@ export default function NFLDashboard() {
         for (const player of offensePlayers) {
           const markets = player.position === "RB" || player.position === "FB" ? MARKETS : MARKETS.filter(item => item.key !== "rushingYards");
           for (const item of markets) {
-            const defenseRows = (data.defenses || []).filter(row => String(row.teamId) === String(defense.id) && row.position === player.position && Number.isFinite(Number(row[item.key])));
+            const defenseRows = (data.defenses || []).filter(row => row.position === player.position && Number.isFinite(Number(row[item.key])));
             const ordered = defenseRows.slice().sort((a,b) => Number(b[item.key])-Number(a[item.key]));
-            const allowance = ordered[0];
+            const allowance = ordered.find(row => String(row.teamId) === String(defense.id));
             if (!allowance) continue;
             const rank = ordered.findIndex(row => String(row.teamId) === String(defense.id)) + 1;
             const l5 = player.windows?.L5?.[item.key], season = player.season?.[item.key];
