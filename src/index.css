@@ -1875,3 +1875,95 @@
 .sp-app.light-mode .sp-ask-page .sp-ask-empty span{
   color:#526273!important;
 }
+
+
+/* SmartProps global readability + true phone-fit pass */
+.sp-app{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  font-size:16px;
+  line-height:1.5;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+.sp-app :is(p,li,td,th,label,input,select,textarea,button){line-height:1.45}
+.sp-app :is(p,li){font-size:14px}
+.sp-app :is(small,.muted,.subtle,.note,.eyebrow,.tag,.sp-side-label,.sp-sidebar-foot small){font-size:12px}
+.sp-app :is(.sp-main,.pm-home,.pm-profile,.pm-page-head,.pm-section-head,.pm-board-head){min-width:0;max-width:100%}
+.sp-app :is(.pm-panel,.pm-games-section,.pm-court-module,.panel,.pm-player-card,.pm-game-card,.sp-ask-chat,.sp-ask-result){min-width:0;max-width:100%}
+.sp-app :is(input,select,textarea){font-size:16px!important;min-height:42px}
+.sp-app :is(button,.btn,.sp-nav-item,.sp-bottom-nav button){min-height:40px}
+.sp-app .sp-topbar{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.sp-app .sp-main{padding-left:clamp(12px,2.5vw,34px);padding-right:clamp(12px,2.5vw,34px)}
+.sp-app .table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sp-app table{max-width:100%}
+@media(max-width:800px){
+  .sp-app{font-size:16px}
+  .sp-app .sp-main{padding:16px 14px calc(94px + env(safe-area-inset-bottom))}
+  .sp-app .sp-topbar{min-height:64px;height:auto;gap:8px}
+  .sp-app .sp-brand{gap:9px}
+  .sp-app .sp-brand b{font-size:15px}
+  .sp-app .sp-brand small{font-size:9px;letter-spacing:.1em}
+  .sp-app .sp-brand-mark{width:36px;height:36px;flex:0 0 36px}
+  .sp-app .sp-top-actions{gap:8px}
+  .sp-app .sp-theme-toggle,.sp-app .sp-refresh{min-height:42px;padding:9px 11px;font-size:11px}
+  .sp-app .sp-refresh span{display:inline}
+  .sp-app .sp-datebar{padding:14px}
+  .sp-app .sp-datebar>div:first-child>b{font-size:19px}
+  .sp-app .sp-game-ticker{padding:9px 12px}
+  .sp-app .sp-game-ticker button{min-width:145px;padding:10px}
+  .sp-app .sp-game-ticker button b{font-size:12px}
+  .sp-app .sp-bottom-nav{padding:8px 4px max(9px,env(safe-area-inset-bottom))}
+  .sp-app .sp-bottom-nav button{min-width:0;min-height:48px;gap:4px}
+  .sp-app .sp-bottom-nav button span{font-size:19px}
+  .sp-app .sp-bottom-nav button small{font-size:10px;white-space:nowrap}
+  .sp-app .pm-page-head h2,.sp-app .pm-player-identity h2{font-size:clamp(23px,6vw,30px)}
+  .sp-app .pm-section-head h3,.sp-app .pm-panel-head h3,.sp-app .pm-panel h3{font-size:16px}
+  .sp-app .pm-page-head p,.sp-app .pm-panel p{font-size:14px;line-height:1.55}
+  .sp-app .pm-panel,.sp-app .pm-games-section,.sp-app .pm-court-module,.sp-app .panel{padding:14px}
+  .sp-app .pm-player-card,.sp-app .pm-game-card{padding:13px}
+  .sp-app :is(.pm-player-name,.pm-player-card b,.pm-game-card b){font-size:15px}
+  .sp-app :is(.pm-research-stat b,.pm-research-hit b,.pm-profile-stat-grid b,.pm-market-summary b){font-size:20px}
+  .sp-app :is(.pm-research-stat small,.pm-research-hit small,.pm-player-role,.pm-game-card small,.pm-data-state){font-size:12px}
+  .sp-app :is(.pm-template-tabs button,.pm-template-filters button,.pm-market-tabs button,.pm-profile-tabs button){font-size:12px;padding:10px 12px}
+  .sp-app .sp-chat-message,.sp-app .sp-chat-message p,.sp-app .sp-ask-welcome p{font-size:14px;line-height:1.6}
+  .sp-app .sp-chat-label,.sp-app .sp-ask-chat-head small,.sp-app .sp-ask-footnote{font-size:12px}
+  .sp-app .sp-prop-metrics small,.sp-app .sp-prop-details span,.sp-app .sp-prop-opponent{font-size:12px}
+  .sp-app .sp-prop-metrics b,.sp-app .sp-prop-details b{font-size:17px}
+  .sp-app .pm-dvp-first-look .matchup-zone-row>span,.sp-app .pm-court-zone-card>small{font-size:12px!important}
+  .sp-app .pm-dvp-first-look .matchup-zone-row>em{font-size:12px!important}
+  .sp-app .pm-court-summary small{font-size:12px}
+  .sp-app .pm-court-summary b,.sp-app .pm-court-zone-card strong{font-size:16px}
+  .sp-app .trend-grid{grid-template-columns:repeat(5,minmax(76px,1fr));overflow-x:auto}
+  .sp-app .trend{min-width:76px;padding:11px 8px}
+  .sp-app .trend span{font-size:10px}
+  .sp-app .trend strong{font-size:19px}
+  .sp-app .table-wrap{margin-left:0;margin-right:0}
+  .sp-app table{min-width:640px}
+}
+@media(max-width:480px){
+  .sp-app .sp-main{padding-left:11px;padding-right:11px}
+  .sp-app .sp-topbar{padding-left:11px;padding-right:11px}
+  .sp-app .sp-brand b{font-size:14px}
+  .sp-app .sp-brand small{font-size:8px}
+  .sp-app .sp-theme-toggle{padding:8px 9px;font-size:10px}
+  .sp-app .sp-refresh{padding:8px 9px}
+  .sp-app .sp-refresh span{display:inline;font-size:10px}
+  .sp-app .pm-panel,.sp-app .pm-games-section,.sp-app .pm-court-module,.sp-app .panel{padding:12px}
+  .sp-app :is(.pm-profile-stat-grid,.pm-market-summary,.pm-court-summary,.pm-research-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sp-app :is(.pm-page-head,.pm-section-head,.pm-panel-head,.pm-board-head){gap:10px;flex-wrap:wrap}
+  .sp-app .sp-ask-layout{grid-template-columns:minmax(0,1fr)!important}
+  .sp-app .sp-ask-chat,.sp-app .sp-ask-result{width:100%;min-width:0}
+  .sp-app .sp-ask-input{gap:7px}
+  .sp-app .sp-ask-input input{min-width:0;font-size:16px!important}
+  .sp-app .pm-template-player-line{flex-wrap:wrap;gap:10px}
+  .sp-app .pm-template-prop{margin-left:0;text-align:left}
+}
+@media(max-width:360px){
+  .sp-app .sp-brand small{letter-spacing:.04em}
+  .sp-app .sp-top-actions{gap:5px}
+  .sp-app .sp-theme-toggle{font-size:9px;padding:7px}
+  .sp-app .sp-refresh{font-size:9px;padding:7px}
+  .sp-app .pm-profile-stat-grid{grid-template-columns:1fr 1fr}
+}
