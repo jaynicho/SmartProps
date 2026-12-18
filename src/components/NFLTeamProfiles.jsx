@@ -87,9 +87,10 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const player = roster.find(p=>String(p.playerId)===String(playerId)) || null;
   useEffect(()=>{if(!playerId||!player)return;requestAnimationFrame(()=>document.getElementById("nfl-player-profile")?.scrollIntoView({behavior:"smooth",block:"start"}));},[playerId,player]);
   const positionTabs = ["QB","RB","WR","TE","STATUS"];
-  const unavailableRoster = roster.filter(p=>["out","unknown"].includes(playerAvailability(p).kind));
-  const positionCount = position => position==="STATUS" ? unavailableRoster.length : roster.filter(p=>position==="RB"?(p.position==="RB"||p.position==="FB"):p.position===position).length;
-  const visibleRoster = activePosition==="STATUS" ? unavailableRoster : roster.filter(p=>activePosition==="RB"?(p.position==="RB"||p.position==="FB"):p.position===activePosition);
+  const unavailableRoster = roster.filter(p=>["out","unknown","warning"].includes(playerAvailability(p).kind));
+  const confirmedActiveRoster = roster.filter(p=>playerAvailability(p).kind==="active");
+  const positionCount = position => position==="STATUS" ? unavailableRoster.length : confirmedActiveRoster.filter(p=>position==="RB"?(p.position==="RB"||p.position==="FB"):p.position===position).length;
+  const visibleRoster = activePosition==="STATUS" ? unavailableRoster : confirmedActiveRoster.filter(p=>activePosition==="RB"?(p.position==="RB"||p.position==="FB"):p.position===activePosition);
   const options = marketSets[player?.position] || [];
   const activeMarket = options.some(x=>x[0]===market)?market:(options[0]?.[0]||"");
   const playerStatus = player ? playerAvailability(player) : null;
