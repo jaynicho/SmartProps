@@ -30,7 +30,8 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     }));
     return [...found.values()].sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
   },[todayGames]);
-  const selectedTeam = teams.find(t=>String(t.id)===String(teamId)) || null;
+  const allSlateGames = data?.slateGames || [];
+  const selectedTeam = allSlateGames.flatMap(g=>[g.awayTeam,g.homeTeam]).find(t=>String(t?.id)===String(teamId)) || teams.find(t=>String(t.id)===String(teamId)) || null;
   const teamName = selectedTeam?.name || "";
   const roster = useMemo(() => (data?.players||[]).filter(p=>String(p.teamId||p.games?.[0]?.teamId||"")===String(teamId)&&POSITIONS.includes(p.position)).sort((a,b)=>POSITIONS.indexOf(a.position)-POSITIONS.indexOf(b.position)||a.player.localeCompare(b.player)),[data,teamId]);
   const player = roster.find(p=>String(p.playerId)===String(playerId)) || null;
@@ -38,7 +39,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const activeMarket = options.some(x=>x[0]===market)?market:(options[0]?.[0]||"");
   const injury = (injuryData?.players||[]).find(x=>normalize(x.player)===normalize(player?.player));
   const injuryStatus = injury?.status || "Not listed";
-  const upcomingGame = todayGames.find(g=>(String(g.awayTeam?.id)===String(player?.teamId))||(String(g.homeTeam?.id)===String(player?.teamId)));
+  const upcomingGame = allSlateGames.filter(g=>!g.completed).find(g=>(String(g.awayTeam?.id)===String(player?.teamId))||(String(g.homeTeam?.id)===String(player?.teamId))) || allSlateGames.find(g=>(String(g.awayTeam?.id)===String(player?.teamId))||(String(g.homeTeam?.id)===String(player?.teamId)));
   const opponentTeam = upcomingGame ? (String(upcomingGame.awayTeam?.id)===String(player?.teamId)?upcomingGame.homeTeam:upcomingGame.awayTeam) : null;
   const defenseRows = (data?.defenses||[]).filter(r=>r.position===player?.position&&Number.isFinite(Number(r[activeMarket])));
   const rankedDefense = defenseRows.slice().sort((a,b)=>Number(b[activeMarket])-Number(a[activeMarket]));
