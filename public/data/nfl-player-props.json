@@ -1,7 +1,7 @@
 {
   "ok": true,
   "source": "PropLine / FanDuel",
-  "updatedAt": "2026-12-18T04:22:08.694014+00:00",
+  "updatedAt": "2026-12-18T04:56:39.443374+00:00",
   "eventsCount": 20,
   "propsCount": 443,
   "marketsRequested": [
@@ -4754,7 +4754,7 @@
       "commenceTime": "2026-12-18T01:15Z",
       "bookmaker": "FanDuel",
       "capturedAt": "2026-12-18T00:05:48.502Z",
-      "lineStatus": "ARCHIVE_CLOSING",
+      "lineStatus": "LOCKED_PREGAME",
       "archiveSource": "EndzoneAPI",
       "snapshotType": "closing",
       "outcomes": [
@@ -5187,13 +5187,8 @@
           "source": "EndzoneAPI archive",
           "sourceBookmaker": "fanduel"
         }
-      ]
+      ],
+      "lockedAt": "2026-12-18T04:56:39.443374+00:00"
     }
-  ],
-  "archiveRecovery": {
-    "provider": "EndzoneAPI",
-    "gameId": "2026_15_SF_LAC",
-    "bookmaker": "FanDuel",
-    "snapshotType": "closing"
-  }
+  ]
 }
