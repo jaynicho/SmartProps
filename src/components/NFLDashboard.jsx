@@ -139,15 +139,23 @@ export default function NFLDashboard() {
             const usageKey = ["RB","FB"].includes(player.position) && item.key === "rushingYards" ? "rushingAttempts" : "targets";
             const usageAvg = player.windows?.L5?.[usageKey];
             const minimumUsage = item.key === "rushingYards" ? 8 : ["RB","FB"].includes(player.position) ? 2 : 4;
-            const hasProduction = Number.isFinite(Number(l5)) && Number(l5) > 0 && Number.isFinite(Number(season));
-            const rolePass = games >= 3 && hasProduction && Number(l5) >= Number(season) * 0.85 &&
-              Number.isFinite(Number(usageAvg)) && Number(usageAvg) >= minimumUsage;
-            const qualified = rank <= 10 && rolePass;
+            const l3 = player.windows?.L3 || player.last3 || {};
+            const snapShare = Number(l3.snapShare ?? player.snapShareL3 ?? player.snapShare);
+            const touches = Number(l3.touches ?? player.touchesL3);
+            const derivedTouches = Number(l3.rushingAttempts) + Number(l3.receptions);
+            const targetShare = Number(l3.targetShare ?? player.targetShareL3 ?? player.targetShare);
+            const routeParticipation = Number(l3.routeParticipation ?? player.routeParticipationL3 ?? player.routeParticipation);
+            const isBack = ["RB","FB"].includes(player.position);
+            const roleMetricAvailable = isBack
+              ? Number.isFinite(snapShare) || Number.isFinite(touches) || Number.isFinite(derivedTouches)
+              : Number.isFinite(targetShare) || Number.isFinite(routeParticipation);
+            const rolePass = isBack
+              ? snapShare >= 55 || touches >= 12 || derivedTouches >= 12
+              : targetShare >= 18 || routeParticipation >= 70;
+            const qualified = rank <= 10 && roleMetricAvailable && rolePass;
             const missReason = rank > 10 ? "DvP #" + (33 - rank) + "/32" :
-              games < 3 ? "L5 sample under 3 games" :
-              !hasProduction ? "L5 production unavailable" :
-              Number(l5) < Number(season) * 0.85 ? "L5 production below season avg" :
-              !Number.isFinite(Number(usageAvg)) || Number(usageAvg) < minimumUsage ? "Low recent role volume" : "";
+              !roleMetricAvailable ? "L3 snap / touch / target / route-share data unavailable" :
+              !rolePass ? "Below required L3 role threshold" : "";
             const fallbackScore = (33 - rank) * 3 +
               (Number.isFinite(Number(usageAvg)) ? Number(usageAvg) : 0) * 2 +
               (hasProduction ? Math.max(0, Number(l5) - Number(season)) : 0);
@@ -213,7 +221,7 @@ export default function NFLDashboard() {
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">DVP + PLAYER FORM</div><h3>Best DvP value on today's slate</h3></div><span className="nfl-count">Softest 10 defenses only</span></div>
       <p className="nfl-intro">Only current-roster players with recent game and role evidence plus an explicit ESPN Active, Healthy or Available status are eligible. Missing or unrecognized availability is treated as unverified and excluded. OUT, doubtful, questionable, injured-reserve, PUP, suspended and inactive players are excluded. A matchup is not promoted as a bet unless a current FanDuel line and price are verified.</p>
-      {matchupResearch.length ? <div className="nfl-research-list">{matchupResearch.map((row,index)=><article className="nfl-research-card" key={row.gameId+"-"+row.playerId+"-"+row.marketKey}>
+      {matchupResearch.length ? <div className="nfl-research-list">{matchupResearch.slice(0,24).map((row,index)=><article className="nfl-research-card" key={row.gameId+"-"+row.playerId+"-"+row.marketKey}>
         <div className="nfl-research-top"><b>#{index+1} · {row.player}</b><span>{row.position} · {row.team} vs {row.opponent}</span></div>
         <div className="nfl-metrics">
           <div><small>DvP SOFT RANK</small><strong>#{row.defenseRank}/32</strong><em>{fmt(row.defenseAllowed)} allowed / game</em></div>
