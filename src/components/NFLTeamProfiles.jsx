@@ -88,7 +88,9 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   useEffect(()=>{if(!playerId||!player)return;requestAnimationFrame(()=>document.getElementById("nfl-player-profile")?.scrollIntoView({behavior:"smooth",block:"start"}));},[playerId,player]);
   const positionTabs = ["QB","RB","WR","TE","STATUS"];
   const unavailableRoster = roster.filter(p=>["out","unknown","warning"].includes(playerAvailability(p).kind));
-  const confirmedActiveRoster = roster.filter(p=>playerAvailability(p).kind==="active");
+  // Only a fresh roster + fresh injury feed with an explicit Active/Healthy/Available
+  // report may appear in the active position tabs. NOT LISTED and inactive players stay out.
+  const confirmedActiveRoster = roster.filter(p=>rosterFeedFresh&&injuryFeedFresh&&currentRosterIds.has(String(p.playerId))&&playerAvailability(p).kind==="active");
   const positionCount = position => position==="STATUS" ? unavailableRoster.length : confirmedActiveRoster.filter(p=>position==="RB"?(p.position==="RB"||p.position==="FB"):p.position===position).length;
   const visibleRoster = activePosition==="STATUS" ? unavailableRoster : confirmedActiveRoster.filter(p=>activePosition==="RB"?(p.position==="RB"||p.position==="FB"):p.position===activePosition);
   const options = marketSets[player?.position] || [];
@@ -150,7 +152,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
 
       <div style={sectionCard}>
         <div style={{fontWeight:900,color:"#075985",letterSpacing:".06em",fontSize:13}}>FIRST LOOK · DEFENSE VS POSITION</div>
-        <div style={{color:"#475569",fontSize:12,margin:"4px 0 10px"}}>{opponentTeam?.name||"Upcoming opponent"} vs {player.position} · #1–#10 tough · #11–#20 neutral · #21–#30 soft</div>
+        <div style={{color:"#475569",fontSize:12,margin:"4px 0 10px"}}>{opponentTeam?.name||"Upcoming opponent"} vs {player.position} · #1–#10 tough · #11–#20 neutral · #21–#32 soft</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(145px,1fr))",gap:9}}>
           {profileMarkets.map(item=>{const rows=(data?.defenses||[]).filter(r=>r.position===player.position&&r[item.key]!==null&&r[item.key]!==undefined&&Number.isFinite(Number(r[item.key]))).sort((a,b)=>Number(a[item.key])-Number(b[item.key]));const row=rows.find(r=>String(r.teamId)===String(opponentTeam?.id));const rank=row?rows.findIndex(r=>String(r.teamId)===String(row.teamId))+1:null;const t=rankTier(rank,rows.length);return <div key={item.key} style={metricCard}><small style={{fontWeight:900,color:"#475569"}}>{item.label.toUpperCase()} ALLOWED / GAME</small><div style={{fontSize:23,fontWeight:950,color:"#0f172a",margin:"4px 0"}}>{fmt(row?.[item.key])}</div><b style={{fontSize:12,color:t==="soft"?"#15803d":t==="tough"?"#b91c1c":"#a16207"}}>{rank?"#"+rank+"/"+rows.length+" · "+t.toUpperCase():"RANK PENDING"}</b><div style={{fontSize:11,color:"#64748b",marginTop:4}}>{row?.gamesPlayed||"—"} defensive games sampled</div></div>;})}
         </div>
