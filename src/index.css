@@ -2401,3 +2401,33 @@
 .sp-app.light-mode .nfl-team-roster{background:#eaf5fc!important;border:2px solid #2588bd!important;box-shadow:0 0 0 3px rgba(37,136,189,.14)!important}
 .sp-app.light-mode .nfl-roster-player.active,.sp-app.light-mode .nfl-team-profile-tile.active{background:#d7efff!important;border:2px solid #1678ad!important;color:#123b54!important;box-shadow:0 0 0 3px rgba(37,136,189,.14)!important}
 .sp-app.light-mode .nfl-profile-back{background:#e1f2fc!important;border-color:#8bbbd4!important;color:#17445d!important}
+
+
+/* NFL profile navigation tabs: light grey surfaces and readable blue labels. */
+#root .sp-app .nfl-position-tabs button,
+#root .sp-app .nfl-position-tabs button:hover,
+#root .sp-app .nfl-position-tabs button:focus,
+#root .sp-app .nfl-position-tabs button:active,
+#root .sp-app .nfl-opponent-tabs button,
+#root .sp-app .nfl-opponent-tabs button:hover,
+#root .sp-app .nfl-opponent-tabs button:focus {
+  background:#eef2f6!important;
+  background-color:#eef2f6!important;
+  background-image:none!important;
+  color:#075985!important;
+  border:1px solid #b8c9d8!important;
+  box-shadow:none!important;
+}
+#root .sp-app .nfl-position-tabs button[aria-selected="true"],
+#root .sp-app .nfl-position-tabs button[aria-selected="true"]:hover,
+#root .sp-app .nfl-position-tabs button[aria-selected="true"]:focus,
+#root .sp-app .nfl-opponent-tabs button[aria-selected="true"],
+#root .sp-app .nfl-opponent-tabs button[aria-selected="true"]:hover,
+#root .sp-app .nfl-opponent-tabs button[aria-selected="true"]:focus {
+  background:#dbeafe!important;
+  background-color:#dbeafe!important;
+  color:#075985!important;
+  border:2px solid #0284c7!important;
+  box-shadow:0 0 0 2px rgba(2,132,199,.14)!important;
+}
+#root .sp-app .nfl-position-tabs button span {color:#0369a1!important;opacity:1!important;}
