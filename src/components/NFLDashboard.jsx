@@ -151,27 +151,29 @@ export default function NFLDashboard() {
             const carriesPerGame = Number(player.windows?.L5?.rushingAttempts ?? player.season?.rushingAttempts ?? player.windows?.L5?.carriesPerGame ?? 0);
             const safeNumber = value => Number.isFinite(value) ? value : 0;
             const touchesPerGame = safeNumber(carriesPerGame) + safeNumber(targetsPerGame);
+            const asPercent = value => Number.isFinite(value) ? (Math.abs(value) <= 1 ? value * 100 : value) : NaN;
+            const snapSharePct = asPercent(snapShare), targetSharePct = asPercent(targetShare), routeParticipationPct = asPercent(routeParticipation);
             const roleMetricAvailable = isBack
-              ? Number.isFinite(snapShare) || Number.isFinite(touches) || Number.isFinite(derivedTouches)
-              : Number.isFinite(targetShare) || Number.isFinite(routeParticipation);
+              ? Number.isFinite(snapSharePct) || Number.isFinite(touches) || Number.isFinite(derivedTouches)
+              : Number.isFinite(targetSharePct) || Number.isFinite(routeParticipationPct);
             const rolePass = isBack
-              ? snapShare >= 55 || touches >= 12 || derivedTouches >= 12
-              : targetShare >= 18 || routeParticipation >= 70;
+              ? snapSharePct >= 55 || touches >= 12 || derivedTouches >= 12
+              : targetSharePct >= 18 || routeParticipationPct >= 70;
             const environmentPass = isBack || (game.startingQbVerified === true && game.weatherVerified === true && game.weatherRisk !== true);
             const qualified = rank <= 10 && roleMetricAvailable && rolePass && environmentPass;
             const missReason = rank > 10 ? "DvP #" + (33 - rank) + "/32" :
               !roleMetricAvailable ? "L3 share N/A" :
               !rolePass ? "Low L3 role share" :
               !environmentPass ? "Starting QB / weather risk not verified" : "";
-            const hasL3Data = Number.isFinite(snapShare) || Number.isFinite(targetShare) || Number.isFinite(routeParticipation);
+            const hasL3Data = Number.isFinite(snapSharePct) || Number.isFinite(targetSharePct) || Number.isFinite(routeParticipationPct);
             const volumeScore = isBack ? Math.max(0, Math.min(1, touchesPerGame / 18)) : Math.max(0, Math.min(1, safeNumber(targetsPerGame) / 8));
             const dvpPct = Math.max(0, Math.min(1, (32 - rank) / 31));
             const l5Form = player.windows?.L5?.[item.key + "HitRate"] != null
               ? Math.max(0, Math.min(1, Number(player.windows.L5[item.key + "HitRate"])))
               : Math.max(0, Math.min(1, (Number(l5) || 0) / 70));
             const shareScore = isBack
-              ? Math.max(0, Math.min(1, safeNumber(snapShare) / (safeNumber(snapShare) > 1 ? 100 : 1)))
-              : Math.max(0, Math.min(1, Math.max(safeNumber(targetShare) / (safeNumber(targetShare) > 1 ? 100 : 1), safeNumber(routeParticipation) / (safeNumber(routeParticipation) > 1 ? 100 : 1) * 0.35)));
+              ? Math.max(0, Math.min(1, safeNumber(snapSharePct) / 100))
+              : Math.max(0, Math.min(1, Math.max(safeNumber(targetSharePct) / 100, safeNumber(routeParticipationPct) / 100 * 0.35)));
             const fallbackScore = hasL3Data
               ? 0.40 * dvpPct + 0.40 * shareScore + 0.20 * l5Form
               : 0.35 * dvpPct + 0.45 * volumeScore + 0.20 * l5Form;
