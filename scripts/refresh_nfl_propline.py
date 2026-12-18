@@ -80,6 +80,9 @@ def main():
 
     collected = []
     failures = []
+    # Poll every 15 minutes for games starting within six hours; poll the wider slate hourly.
+    # Manual workflow dispatches always refresh the full upcoming slate.
+    force_full_refresh = os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
     for event in provider_events:
         home = norm(event.get("home_team"))
         away = norm(event.get("away_team"))
@@ -90,6 +93,9 @@ def main():
             if norm(game.get("homeTeam", {}).get("name")) == home
             and norm(game.get("awayTeam", {}).get("name")) == away), None)
         if not match:
+            continue
+        kickoff = parse_time(commence)
+        if kickoff and kickoff - now > timedelta(hours=6) and now.minute != 2 and not force_full_refresh:
             continue
         event_id = str(event.get("id") or "")
         if not event_id:
@@ -126,7 +132,6 @@ def main():
                     "lineType": outcome.get("line_type", "main"),
                     "updatedAt": outcome.get("last_seen_at") or outcome.get("last_update"),
                 })
-        kickoff = parse_time(commence)
         previous_event = previous_events.get(str(match.get("id")))
         if kickoff and now >= kickoff:
             # Never accept a live/post-kickoff quote as a pregame prop.
@@ -151,6 +156,15 @@ def main():
                 })
             continue
 
+        if not outcomes and previous_event and previous_event.get("outcomes"):
+            previous_capture = parse_time(previous_event.get("capturedAt"))
+            if previous_capture and kickoff and previous_capture < kickoff:
+                preserved = dict(previous_event)
+                preserved["lastCheckedAt"] = now.isoformat()
+                preserved["lastFetchEmpty"] = True
+                collected.append(preserved)
+                continue
+
         collected.append({
             "gameId": str(match.get("id")),
             "eventId": event_id,
@@ -163,20 +177,30 @@ def main():
             "outcomes": outcomes,
         })
 
-    # Keep already-started games in the snapshot so their pregame prices remain auditable.
+    # Preserve snapshots for games not polled on this 15-minute cycle, and lock games at kickoff.
     collected_ids = {str(event.get("gameId")) for event in collected}
     for game_id, previous_event in previous_events.items():
         if game_id in collected_ids:
             continue
         kickoff = parse_time(previous_event.get("commenceTime"))
-        if not kickoff or now < kickoff:
+        if not kickoff:
             continue
         prior_capture = parse_time(previous_event.get("capturedAt"))
-        if prior_capture and prior_capture < kickoff:
+        if now < kickoff:
+            # A game outside the current polling window must not disappear from the snapshot.
+            collected.append(previous_event)
+        elif prior_capture and prior_capture < kickoff and previous_event.get("outcomes"):
             locked_event = dict(previous_event)
             locked_event["lineStatus"] = "LOCKED_PREGAME"
             locked_event["lockedAt"] = now.isoformat()
             collected.append(locked_event)
+        else:
+            no_capture_event = dict(previous_event)
+            no_capture_event["bookmaker"] = None
+            no_capture_event["outcomes"] = []
+            no_capture_event["lineStatus"] = "NO_VERIFIED_PREGAME_CAPTURE"
+            no_capture_event["lockedAt"] = now.isoformat()
+            collected.append(no_capture_event)
 
     total = sum(len(game["outcomes"]) for game in collected)
     if not collected:
