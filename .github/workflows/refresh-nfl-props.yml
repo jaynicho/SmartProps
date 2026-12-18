@@ -1,0 +1,49 @@
+name: Refresh NFL FanDuel player props
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/refresh_nfl_propline.py"
+      - ".github/workflows/refresh-nfl-props.yml"
+  schedule:
+    - cron: "12 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-nfl-fanduel-props
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify PropLine API key is configured
+        env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: |
+          if [ -z "$PROPLINE_API_KEY" ]; then
+            echo "::error::Add PROPLINE_API_KEY in GitHub Actions secrets."
+            exit 1
+          fi
+      - name: Collect NFL FanDuel main Over props
+        env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: python scripts/refresh_nfl_propline.py
+      - name: Commit NFL props snapshot
+        run: |
+          git add public/data/nfl-props.json
+          if git diff --cached --quiet; then
+            echo "No NFL props snapshot changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git commit -m "Refresh NFL FanDuel player props"
+          git pull --rebase -X theirs origin main
+          git push
