@@ -13,22 +13,27 @@ const dateFmt = value => value ? new Date(value).toLocaleDateString("en-CA", { t
 const timeFmt = value => value ? new Date(value).toLocaleTimeString("en-CA", { timeZone: "America/Toronto", hour: "numeric", minute: "2-digit" }) + " ET" : "Time TBA";
 const teamId = player => String(player.teamId || player.games?.[0]?.teamId || "");
 const latestStatus = game => game.statusState === "in" ? "LIVE" : game.statusState === "post" || game.completed ? "FINAL" : game.status || "SCHEDULED";
+const BLOCKED_INJURY_STATUSES = new Set(["OUT","DOUBTFUL","QUESTIONABLE","IR","INJURED RESERVE","RESERVE/INJURED","PUP","PHYSICALLY UNABLE TO PERFORM","NFI","NON-FOOTBALL INJURY","SUSPENDED","INACTIVE","NOT PLAYING","NOT EXPECTED TO PLAY","DNP"]);
+const normalizeInjuryStatus = value => String(value || "").trim().toUpperCase().replace(/[_-]+/g," ").replace(/\\s+/g," ");
 
 export default function NFLDashboard() {
-  const [data, setData] = useState(null), [propData, setPropData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
+  const [data, setData] = useState(null), [propData, setPropData] = useState(null), [injuryData, setInjuryData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
   const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [market, setMarket] = useState("rushingYards");
   const [filter, setFilter] = useState("Today");
   async function load() {
     setLoading(true);
     try {
-      const [response, propsResponse] = await Promise.all([
+      const [response, propsResponse, injuryResponse] = await Promise.all([
         fetch(`${import.meta.env.BASE_URL}data/nfl-analytics.json?t=${Date.now()}`),
-        fetch(`${import.meta.env.BASE_URL}data/nfl-props.json?t=${Date.now()}`).catch(() => null)
+        fetch(`${import.meta.env.BASE_URL}data/nfl-props.json?t=${Date.now()}`).catch(() => null),
+        fetch(`${import.meta.env.BASE_URL}data/nfl-injuries.json?t=${Date.now()}`).catch(() => null)
       ]);
       if (!response.ok) throw new Error("NFL analytics file is unavailable.");
       setData(await response.json());
       if (propsResponse?.ok) setPropData(await propsResponse.json());
       else setPropData(null);
+      if (injuryResponse?.ok) setInjuryData(await injuryResponse.json());
+      else setInjuryData(null);
       setError("");
     } catch (e) { setError(e.message || "NFL data could not be loaded."); }
     finally { setLoading(false); }
@@ -46,6 +51,9 @@ export default function NFLDashboard() {
     (!query || (player.player + " " + player.team).toLowerCase().includes(query.toLowerCase()))
   ).sort((a,b) => a.player.localeCompare(b.player)), [data, position, query]);
   const marketInfo = MARKETS.find(item => item.key === market) || MARKETS[0];
+  const injuryUpdatedAt = injuryData?.meta?.updatedAt;
+  const injuryFeedFresh = Boolean(injuryUpdatedAt && Number.isFinite(Date.parse(injuryUpdatedAt)) && Date.now() - Date.parse(injuryUpdatedAt) <= 6 * 60 * 60 * 1000);
+  const injuryStatusByPlayerId = new Map((injuryData?.players || []).map(item => [String(item.playerId), normalizeInjuryStatus(item.status)]));
 
   const matchupResearch = useMemo(() => {
     if (!data) return [];
@@ -82,7 +90,7 @@ export default function NFLDashboard() {
       }
     }
     return rows.sort((a,b) => a.defenseRank-b.defenseRank || ((b.l5-(b.season??b.l5))-(a.l5-(a.season??a.l5)))).slice(0,24);
-  }, [data, visibleGames, propData]);
+  }, [data, visibleGames, propData, injuryFeedFresh, injuryData]);
 
   const rankedDefenses = useMemo(() => {
     const rows = (data?.defenses || []).filter(row => row.position === (position === "All skill positions" ? "RB" : position) && Number.isFinite(row[market]));
@@ -114,7 +122,7 @@ export default function NFLDashboard() {
           <div className="nfl-market-team"><div><b>{away.name||"Away"}</b><small>AWAY · PROJ {projection?.awayPoints??"Not verified"}</small></div><strong>{markets?.awaySpread??"—"}</strong><strong>{markets?.awayMoneyline??"—"}</strong><strong>{markets?.total?"O "+markets.total:"—"}</strong></div>
           <div className="nfl-market-team"><div><b>{home.name||"Home"}</b><small>HOME · PROJ {projection?.homePoints??"Not verified"}</small></div><strong>{markets?.homeSpread??"—"}</strong><strong>{markets?.homeMoneyline??"—"}</strong><strong>{markets?.total?"U "+markets.total:"—"}</strong></div>
           <div className="nfl-card-section-label">BEST AVAILABLE PLAYER MATCHUP</div>
-          {gameLeads.length?gameLeads.map(row=><div className="nfl-card-lead" key={row.playerId+"-"+row.marketKey}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{row.defenseRank}/32 soft</span><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {fmt(row.usageAvg)} {row.usageKey==="rushingAttempts"?"carries":"targets"}/game</small></div>):<div className="nfl-card-unavailable">No player currently clears the defensive-soft-spot and recent-role evidence checks.</div>}
+          {!injuryFeedFresh?<div className="nfl-card-unavailable">Player recommendations paused: the current NFL injury report is missing or older than 6 hours.</div>:gameLeads.length?gameLeads.map(row=><div className="nfl-card-lead" key={row.playerId+"-"+row.marketKey}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{row.defenseRank}/32 soft</span><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {fmt(row.usageAvg)} {row.usageKey==="rushingAttempts"?"carries":"targets"}/game</small></div>):<div className="nfl-card-unavailable">No available player currently clears the defensive-soft-spot and recent-role evidence checks.</div>}
           <div className="nfl-card-source">Spread / ML / total: {markets?.sportsbook || (data.meta?.gameOddsSource ? "ESPN odds feed connected · no odds returned for this game" : "Odds feed not connected")} · {markets?.updatedAt ? new Date(markets.updatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : data.meta?.gameOddsUpdatedAt ? "Last feed refresh " + new Date(data.meta.gameOddsUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "not available"}</div>
         </article>;
       })}</div> : <div className="nfl-empty">{filter==="Today"?"No NFL game is scheduled today in the current slate feed. Use Upcoming to see the next games.":"No games are available in this schedule snapshot."}</div>}
@@ -122,8 +130,8 @@ export default function NFLDashboard() {
 
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">DVP + PLAYER FORM</div><h3>Best DvP value on today's slate</h3></div><span className="nfl-count">Softest 10 defenses only</span></div>
-      <p className="nfl-intro">A defensive soft spot is ranked against the same position group. Player evidence uses recent game logs. A matchup is not promoted as a bet unless a current FanDuel line and price are verified.</p>
-      {matchupResearch.length ? <div className="nfl-research-list">{matchupResearch.map((row,index)=><article className="nfl-research-card" key={row.gameId+"-"+row.playerId+"-"+row.marketKey}>
+      <p className="nfl-intro">Unavailable, injured, doubtful and questionable players are excluded before matchup ranking. If the injury feed is missing or older than 6 hours, player recommendations are paused. A matchup is not promoted as a bet unless a current FanDuel line and price are verified.</p>
+      {!injuryFeedFresh ? <div className="nfl-empty">Player recommendations are paused because the current ESPN NFL injury report is missing or stale. No players are being recommended until availability can be verified.</div> : matchupResearch.length ? <div className="nfl-research-list">{matchupResearch.map((row,index)=><article className="nfl-research-card" key={row.gameId+"-"+row.playerId+"-"+row.marketKey}>
         <div className="nfl-research-top"><b>#{index+1} · {row.player}</b><span>{row.position} · {row.team} vs {row.opponent}</span></div>
         <div className="nfl-metrics">
           <div><small>DvP SOFT RANK</small><strong>#{row.defenseRank}/32</strong><em>{fmt(row.defenseAllowed)} allowed / game</em></div>
@@ -133,6 +141,7 @@ export default function NFLDashboard() {
         </div>
         <div className="nfl-evidence">Evidence: {row.opponent} ranks #{row.defenseRank} softest against {row.position} for {row.market.toLowerCase()} in this season sample. Compare L5 {fmt(row.l5)} with season {fmt(row.season)}. Recent role volume: {fmt(row.usageAvg)} {row.usageKey === "rushingAttempts" ? "carries" : "targets"} per game over L5. This is a research lead, not a qualified bet without a verified line and price.</div>
       </article>)}</div> : <div className="nfl-empty">No verified top-10 defensive soft spots with enough recent player-game evidence were found for the selected slate. No picks are forced.</div>}
+      <div className="nfl-best-pass"><b>INJURY REPORT: {injuryFeedFresh ? "CURRENT · " + new Date(injuryUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "UNAVAILABLE / STALE"}</b><span>Players listed OUT, doubtful, questionable, injured reserve, PUP, suspended or inactive are excluded from matchup recommendations.</span></div>
       <div className="nfl-best-pass"><b>VERIFIED FANDUEL LINES: {matchupResearch.filter(row=>row.fanDuelLine).length}</b><span>Only current FanDuel main Over lines are displayed. Missing lines remain unverified; no estimates or automatic bets are generated.</span></div>
     </section>
 
