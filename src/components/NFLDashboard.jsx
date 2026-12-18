@@ -77,6 +77,7 @@ export default function NFLDashboard() {
           rosterCandidates++;
           const status = injuryStatusByPlayerName.get(normalizePlayerName(player.player));
           if (availabilityFeedFresh && isVerifiedAvailable(status)) explicitlyAvailable++;
+          if (!availabilityFeedFresh || !isVerifiedAvailable(status)) continue;
           const markets = player.position === "RB" || player.position === "FB"
             ? MARKETS : MARKETS.filter(item => item.key !== "rushingYards");
           for (const item of markets) {
