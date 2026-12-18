@@ -1,70 +1,138 @@
 import { useEffect, useMemo, useState } from "react";
-import { Activity, Search, Shield } from "lucide-react";
+import { Activity, Search, Shield, Clock3, Radio, RefreshCw } from "lucide-react";
 
 const MARKETS = [
   { key: "rushingYards", label: "Rushing yards", short: "RUSH YDS" },
   { key: "receivingYards", label: "Receiving yards", short: "REC YDS" },
   { key: "receptions", label: "Receptions", short: "REC" }
 ];
-const fmt = v => v === null || v === undefined ? "—" : Number(v).toFixed(1);
-const dateFmt = v => v ? new Date(v).toLocaleDateString("en-CA", { month: "short", day: "numeric" }) : "—";
+const SKILL = ["RB", "FB", "WR", "TE"];
+const fmt = value => value === null || value === undefined || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1);
+const dateKey = value => value ? new Date(value).toLocaleDateString("en-CA", { timeZone: "America/Toronto" }) : "";
+const dateFmt = value => value ? new Date(value).toLocaleDateString("en-CA", { timeZone: "America/Toronto", weekday: "short", month: "short", day: "numeric" }) : "—";
+const timeFmt = value => value ? new Date(value).toLocaleTimeString("en-CA", { timeZone: "America/Toronto", hour: "numeric", minute: "2-digit" }) + " ET" : "Time TBA";
+const teamId = player => String(player.teamId || player.games?.[0]?.teamId || "");
+const latestStatus = game => game.statusState === "in" ? "LIVE" : game.statusState === "post" || game.completed ? "FINAL" : game.status || "SCHEDULED";
 
 export default function NFLDashboard() {
   const [data, setData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
-  const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [selectedId, setSelectedId] = useState(""), [market, setMarket] = useState("rushingYards");
-  useEffect(() => {
-    let active = true;
-    fetch(`${import.meta.env.BASE_URL}data/nfl-analytics.json?t=${Date.now()}`)
-      .then(r => { if (!r.ok) throw new Error("NFL analytics file is unavailable."); return r.json(); })
-      .then(json => { if (active) { setData(json); setError(""); } })
-      .catch(e => { if (active) setError(e.message || "NFL data could not be loaded."); })
-      .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
-  }, []);
-  const players = useMemo(() => (data?.players || []).filter(p =>
-    ["RB","FB","WR","TE"].includes(p.position) &&
-    (position === "All skill positions" || p.position === position) &&
-    (!query || (p.player + " " + p.team).toLowerCase().includes(query.toLowerCase()))
-  ).sort((a,b) => a.player.localeCompare(b.player)), [data, position, query]);
-  const selected = players.find(p => String(p.playerId) === String(selectedId)) || players[0] || null;
-  const marketInfo = MARKETS.find(m => m.key === market) || MARKETS[0];
-  const defenses = useMemo(() => (data?.defenses || []).filter(d => d.team && d.position === selected?.position && Number.isFinite(d[market])), [data, selected, market]);
-  const ranked = [...defenses].sort((a,b) => a[market] - b[market]);
-  useEffect(() => { if (selected && String(selectedId) !== String(selected.playerId)) setSelectedId(String(selected.playerId)); }, [selected, selectedId]);
+  const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [market, setMarket] = useState("rushingYards");
+  const [filter, setFilter] = useState("Today");
+  async function load() {
+    setLoading(true);
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}data/nfl-analytics.json?t=${Date.now()}`);
+      if (!response.ok) throw new Error("NFL analytics file is unavailable.");
+      setData(await response.json()); setError("");
+    } catch (e) { setError(e.message || "NFL data could not be loaded."); }
+    finally { setLoading(false); }
+  }
+  useEffect(() => { load(); }, []);
 
-  if (loading) return <div className="empty">Loading NFL analytics…</div>;
-  if (!data) return <section className="panel"><div className="eyebrow">NFL DATA</div><h2>NFL dashboard</h2><div className="note-box">{error || "NFL analytics are not available."}</div></section>;
+  const allGames = data?.slateGames || [];
+  const today = dateKey(new Date().toISOString());
+  const todayGames = allGames.filter(game => dateKey(game.date) === today);
+  const nextGames = allGames.filter(game => game.date && new Date(game.date).getTime() >= Date.now() && !game.completed).sort((a,b) => new Date(a.date)-new Date(b.date)).slice(0,16);
+  const visibleGames = filter === "Today" ? todayGames : filter === "Next" ? nextGames : allGames.slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const players = useMemo(() => (data?.players || []).filter(player =>
+    SKILL.includes(player.position) &&
+    (position === "All skill positions" || player.position === position) &&
+    (!query || (player.player + " " + player.team).toLowerCase().includes(query.toLowerCase()))
+  ).sort((a,b) => a.player.localeCompare(b.player)), [data, position, query]);
+  const marketInfo = MARKETS.find(item => item.key === market) || MARKETS[0];
+
+  const matchupResearch = useMemo(() => {
+    if (!data) return [];
+    const rows = [];
+    for (const game of visibleGames) {
+      for (const [offense, defense] of [[game.awayTeam, game.homeTeam], [game.homeTeam, game.awayTeam]]) {
+        if (!offense?.id || !defense?.id) continue;
+        const offensePlayers = (data.players || []).filter(player => teamId(player) === String(offense.id) && SKILL.includes(player.position));
+        for (const player of offensePlayers) {
+          const markets = player.position === "RB" || player.position === "FB" ? MARKETS : MARKETS.filter(item => item.key !== "rushingYards");
+          for (const item of markets) {
+            const defenseRows = (data.defenses || []).filter(row => String(row.teamId) === String(defense.id) && row.position === player.position && Number.isFinite(Number(row[item.key])));
+            const ordered = defenseRows.slice().sort((a,b) => Number(b[item.key])-Number(a[item.key]));
+            const allowance = ordered[0];
+            if (!allowance) continue;
+            const rank = ordered.findIndex(row => String(row.teamId) === String(defense.id)) + 1;
+            const l5 = player.windows?.L5?.[item.key], season = player.season?.[item.key];
+            const games = player.windows?.L5?.gamesPlayed || 0;
+            if (rank > 10 || games < 3 || !Number.isFinite(Number(l5))) continue;
+            rows.push({
+              gameId: game.id, gameDate: game.date, player: player.player, position: player.position,
+              team: offense.abbreviation || offense.name, opponent: defense.abbreviation || defense.name,
+              market: item.label, marketKey: item.key, l5: Number(l5), season: Number.isFinite(Number(season)) ? Number(season) : null,
+              l10: player.windows?.L10?.[item.key] ?? null, l5Games: games, defenseAllowed: Number(allowance[item.key]),
+              defenseRank: rank, defenseGames: allowance.gamesPlayed || 0, playerId: player.playerId
+            });
+          }
+        }
+      }
+    }
+    return rows.sort((a,b) => a.defenseRank-b.defenseRank || ((b.l5-(b.season??b.l5))-(a.l5-(a.season??a.l5)))).slice(0,24);
+  }, [data, visibleGames]);
+
+  const rankedDefenses = useMemo(() => {
+    const rows = (data?.defenses || []).filter(row => row.position === (position === "All skill positions" ? "RB" : position) && Number.isFinite(row[market]));
+    return rows.slice().sort((a,b) => b[market]-a[market]).map((row,index)=>({...row,softRank:index+1,total:rows.length}));
+  }, [data, position, market]);
+
+  if (loading && !data) return <div className="empty">Loading NFL schedule and player analytics…</div>;
+  if (!data) return <section className="panel"><div className="eyebrow">NFL DATA</div><h2>NFL dashboard</h2><div className="note-box">{error || "NFL analytics are not available."}</div><button className="btn" onClick={load}><RefreshCw size={14}/> Retry</button></section>;
 
   return <div className="nfl-dashboard">
-    <div className="hero"><div><div className="eyebrow">NFL · PLAYER PROP RESEARCH</div><h2>NFL dashboard</h2><div className="subtle">Skill-position research · rushing yards, receiving yards and receptions.</div></div><span className="tag">2026 SEASON</span></div>
-    <div className="grid stats-grid" style={{marginTop:12}}>
-      <div className="metric"><div className="label">PLAYERS TRACKED</div><div className="value">{data.meta.playerCount}</div><div className="note">ESPN player records</div></div>
-      <div className="metric"><div className="label">COMPLETED GAMES</div><div className="value">{data.meta.completedGames}</div><div className="note">Season game summaries</div></div>
-      <div className="metric"><div className="label">PLAYER GAME LOGS</div><div className="value">{Number(data.meta.playerGameRows).toLocaleString()}</div><div className="note">Individual player-game rows</div></div>
+    <div className="nfl-hero">
+      <div><div className="eyebrow">NFL · MATCHUP & PROP RESEARCH</div><h2>NFL dashboard</h2><p>Tonight's schedule · defensive weaknesses · recent player form · FanDuel price verification.</p></div>
+      <button className="nfl-refresh" onClick={load} disabled={loading}><RefreshCw size={14}/>{loading ? "Refreshing" : "Refresh"}</button>
     </div>
-    <section className="panel" style={{marginTop:14}}>
-      <div className="panel-title"><div><div className="eyebrow">PLAYER DATABASE</div><h3>Find a player</h3></div><span className="tag">{players.length} PLAYERS</span></div>
-      <div className="grid" style={{gridTemplateColumns:"minmax(0,1fr) 190px",gap:10}}>
-        <div className="field"><label>Search player or team</label><div style={{position:"relative"}}><Search size={15} style={{position:"absolute",left:12,top:13,opacity:.65}}/><input className="input" style={{paddingLeft:36}} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search NFL players…"/></div></div>
-        <div className="field"><label>Position</label><select className="select" value={position} onChange={e=>setPosition(e.target.value)}>{["All skill positions","RB","WR","TE","FB"].map(p=><option key={p}>{p}</option>)}</select></div>
+
+    <section className="nfl-section">
+      <div className="nfl-section-head"><div><div className="eyebrow">GAMES & MATCHUPS</div><h3>Tonight's schedule</h3></div><span className="nfl-count">{todayGames.length} games today</span></div>
+      <div className="nfl-filters">
+        {["Today","Next","All"].map(value=><button key={value} className={filter===value?"active":""} onClick={()=>setFilter(value)}>{value==="Today"?"Tonight":value==="Next"?"Upcoming":"All games"}</button>)}
       </div>
-      <div className="table-wrap" style={{marginTop:12,maxHeight:300,overflow:"auto"}}><table><thead><tr><th>Player</th><th>Pos</th><th>Team</th><th>GP</th><th>Season {marketInfo.short}</th></tr></thead><tbody>
-        {players.slice(0,100).map(p=><tr key={p.playerId} onClick={()=>setSelectedId(String(p.playerId))} style={{cursor:"pointer",background:String(selected?.playerId)===String(p.playerId)?"rgba(87,220,176,.09)":undefined}}><td className="player-name">{p.player}</td><td>{p.position}</td><td>{p.teamAbbreviation||p.team}</td><td>{p.season.gamesPlayed}</td><td>{fmt(p.season[market])}</td></tr>)}
+      {visibleGames.length ? <div className="nfl-game-grid">{visibleGames.map(game=><article className="nfl-game-card" key={game.id}>
+        <div className="nfl-game-meta"><span>{dateFmt(game.date)} · {timeFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
+        <div className="nfl-team-row"><div><b>{game.awayTeam?.abbreviation || game.awayTeam?.name || "Away"}</b><span>{game.awayTeam?.name}</span></div><strong>{game.awayTeam?.score ?? "—"}</strong></div>
+        <div className="nfl-team-row"><div><b>{game.homeTeam?.abbreviation || game.homeTeam?.name || "Home"}</b><span>{game.homeTeam?.name}</span></div><strong>{game.homeTeam?.score ?? "—"}</strong></div>
+        <div className="nfl-game-foot">{game.venue || "Venue unavailable"}{game.broadcast?.length ? " · " + game.broadcast.join(", ") : ""}</div>
+      </article>)}</div> : <div className="nfl-empty">{filter==="Today"?"No NFL game is scheduled today in the current slate feed. Use Upcoming to see the next games.":"No games are available in this schedule snapshot."}</div>}
+    </section>
+
+    <section className="nfl-section">
+      <div className="nfl-section-head"><div><div className="eyebrow">DVP + PLAYER FORM</div><h3>Best DvP value on today's slate</h3></div><span className="nfl-count">Softest 10 defenses only</span></div>
+      <p className="nfl-intro">A defensive soft spot is ranked against the same position group. Player evidence uses recent game logs. A matchup is not promoted as a bet unless a current FanDuel line and price are verified.</p>
+      {matchupResearch.length ? <div className="nfl-research-list">{matchupResearch.map((row,index)=><article className="nfl-research-card" key={row.gameId+"-"+row.playerId+"-"+row.marketKey}>
+        <div className="nfl-research-top"><b>#{index+1} · {row.player}</b><span>{row.position} · {row.team} vs {row.opponent}</span></div>
+        <div className="nfl-metrics">
+          <div><small>DvP SOFT RANK</small><strong>#{row.defenseRank}/32</strong><em>{fmt(row.defenseAllowed)} allowed / game</em></div>
+          <div><small>L5 {row.market.toUpperCase()}</small><strong>{fmt(row.l5)}</strong><em>{row.l5Games} games</em></div>
+          <div><small>SEASON AVG</small><strong>{fmt(row.season)}</strong><em>L10 {fmt(row.l10)}</em></div>
+          <div><small>FANDUEL LINE / ODDS</small><strong className="nfl-price-pending">Not verified</strong><em>No live NFL FanDuel feed connected</em></div>
+        </div>
+        <div className="nfl-evidence">Evidence: {row.opponent} ranks #{row.defenseRank} softest against {row.position} for {row.market.toLowerCase()} in this season sample. Compare L5 {fmt(row.l5)} with season {fmt(row.season)}. This is a research lead, not a qualified bet without a verified line and price.</div>
+      </article>)}</div> : <div className="nfl-empty">No verified top-10 defensive soft spots with enough recent player-game evidence were found for the selected slate. No picks are forced.</div>}
+      <div className="nfl-best-pass"><b>QUALIFIED FANDUEL PICKS: 0</b><span>FanDuel player lines and prices are not currently connected to SmartProps, so no prop can pass the final value check.</span></div>
+    </section>
+
+    <section className="nfl-section">
+      <div className="nfl-section-head"><div><div className="eyebrow">PLAYER FORM</div><h3>Player database</h3></div><span className="nfl-count">{players.length} players</span></div>
+      <div className="nfl-player-tools">
+        <div className="field"><label>Search player or team</label><div className="nfl-search"><Search size={15}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search RB, WR, TE or FB…"/></div></div>
+        <div className="field"><label>Position</label><select className="select" value={position} onChange={event=>setPosition(event.target.value)}>{["All skill positions","RB","WR","TE","FB"].map(value=><option key={value}>{value}</option>)}</select></div>
+        <div className="field"><label>Market</label><select className="select" value={market} onChange={event=>setMarket(event.target.value)}>{MARKETS.map(item=><option key={item.key} value={item.key}>{item.label}</option>)}</select></div>
+      </div>
+      <div className="table-wrap"><table><thead><tr><th>Player</th><th>Pos</th><th>Team</th><th>GP</th><th>L5</th><th>L10</th><th>Season</th></tr></thead><tbody>
+        {players.slice(0,100).map(player=><tr key={player.playerId}><td className="player-name">{player.player}</td><td>{player.position}</td><td>{player.teamAbbreviation||player.team}</td><td>{player.season?.gamesPlayed||0}</td><td>{fmt(player.windows?.L5?.[market])}</td><td>{fmt(player.windows?.L10?.[market])}</td><td>{fmt(player.season?.[market])}</td></tr>)}
       </tbody></table>{!players.length&&<div className="empty">No players match this search.</div>}</div>
-      {players.length>100&&<div className="subtle" style={{marginTop:8}}>Showing first 100 results. Narrow the search to find a player.</div>}
     </section>
-    {selected&&<section className="panel" style={{marginTop:14}}>
-      <div className="panel-title"><div><div className="eyebrow">PLAYER RESEARCH</div><h3>{selected.player} <span className="muted">· {selected.team}</span></h3></div><span className="tag">{selected.position}</span></div>
-      <div className="field" style={{maxWidth:260,marginBottom:12}}><label>Research market</label><select className="select" value={market} onChange={e=>setMarket(e.target.value)}>{MARKETS.map(m=><option key={m.key} value={m.key}>{m.label}</option>)}</select></div>
-      <div className="trend-grid">{["L5","L10","L15","L20"].map(w=><div className="trend" key={w}><span>{w} AVG</span><strong>{fmt(selected.windows?.[w]?.[market])}</strong><span>{selected.windows?.[w]?.gamesPlayed||0} games</span></div>)}<div className="trend"><span>SEASON AVG</span><strong>{fmt(selected.season?.[market])}</strong><span>{selected.season?.gamesPlayed||0} games</span></div></div>
-      <div className="panel-title" style={{marginTop:18}}><h3>Recent game log</h3><span className="tag">{marketInfo.short}</span></div>
-      <div className="table-wrap"><table><thead><tr><th>Date</th><th>Opponent</th><th>Status</th><th>{marketInfo.label}</th><th>Usage</th></tr></thead><tbody>{(selected.games||[]).slice(0,20).map(g=><tr key={g.gameId}><td>{dateFmt(g.gameDate)}</td><td>{g.opponent||"—"}</td><td>{g.gameStatus||"Final"}</td><td className="player-name">{fmt(g[market])}</td><td>{market==="rushingYards"?fmt(g.rushingAttempts)+" carries":fmt(g.targets)+" targets"}</td></tr>)}</tbody></table></div>
-      <div className="note-box" style={{marginTop:12}}>Historical results only. No verified FanDuel player lines or odds are connected; no sportsbook prices are invented.</div>
-    </section>}
-    <section className="panel" style={{marginTop:14}}>
-      <div className="panel-title"><div><div className="eyebrow">DEFENSIVE MATCHUPS</div><h3>Position allowances</h3></div><Shield size={18}/></div>
-      {ranked.length?<div className="table-wrap"><table><thead><tr><th>Defense</th><th>Pos</th><th>Games</th><th>{marketInfo.label} allowed / game</th><th>Rank</th></tr></thead><tbody>{ranked.map((d,i)=><tr key={d.teamId+"-"+d.position}><td className="player-name">{d.team}</td><td>{d.position}</td><td>{d.gamesPlayed}</td><td>{fmt(d[market])}</td><td>#{i+1}/{ranked.length}</td></tr>)}</tbody></table></div>:<div className="empty">No verified position allowance sample is available yet.</div>}
+
+    <section className="nfl-section">
+      <div className="nfl-section-head"><div><div className="eyebrow">DEFENSIVE ALLOWANCES</div><h3>Position matchup rankings</h3></div><Shield size={18}/></div>
+      <div className="nfl-player-tools"><div className="field"><label>Market</label><select className="select" value={market} onChange={event=>setMarket(event.target.value)}>{MARKETS.map(item=><option key={item.key} value={item.key}>{item.label}</option>)}</select></div></div>
+      <div className="table-wrap"><table><thead><tr><th>Defense</th><th>Position</th><th>Games</th><th>{marketInfo.label} allowed / game</th><th>DvP rank</th></tr></thead><tbody>{rankedDefenses.map(row=><tr key={row.teamId+"-"+row.position}><td className="player-name">{row.team}</td><td>{row.position}</td><td>{row.gamesPlayed}</td><td>{fmt(row[market])}</td><td><span className="nfl-rank-pill">#{row.softRank}/{row.total} soft</span></td></tr>)}</tbody></table>{!rankedDefenses.length&&<div className="nfl-empty">No verified defensive allowance sample is available for this position and market.</div>}</div>
     </section>
-    <div className="note-box" style={{marginTop:14}}><Activity size={13} style={{display:"inline",marginRight:7}}/>ESPN public data · Updated {new Date(data.meta.generatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"})} · {data.meta.limitations}</div>
+    <div className="nfl-data-foot"><Activity size={13}/> ESPN public player game logs · Updated {data.meta.generatedAt ? new Date(data.meta.generatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "unknown"} · FanDuel player odds: not connected · {data.meta.limitations}</div>
   </div>;
 }
