@@ -47,7 +47,20 @@ def request_json(url):
 
 
 def norm(value):
-    return "".join(ch for ch in str(value or "").lower() if ch.isalnum())
+    import unicodedata
+    value = unicodedata.normalize("NFKD", str(value or ""))
+    return "".join(
+        ch for ch in value.lower()
+        if ch.isalnum() and not unicodedata.combining(ch)
+    )
+
+
+def player_name_key(value):
+    # PropLine may omit generational suffixes (e.g. "Jabari Smith").
+    parts = norm(value).split()
+    if parts and parts[-1] in {"jr", "sr", "ii", "iii", "iv"}:
+        parts = parts[:-1]
+    return "".join(parts)
 
 
 def main():
@@ -89,11 +102,11 @@ def main():
                     if team_label:
                         team_abbr_by_name[norm(team_label)] = abbr
         for p in roster_players:
-            name_key = norm(p.get("name"))
+            name_key = player_name_key(p.get("name"))
             if name_key:
                 roster_by_name[name_key] = p
         for p in season_players:
-            name_key = norm(p.get("player"))
+            name_key = player_name_key(p.get("player"))
             if name_key:
                 logs_by_name[name_key] = p
 
@@ -101,7 +114,7 @@ def main():
         return team_abbr_by_name.get(norm(team_name))
 
     def player_identity(player_name, event):
-        key = norm(player_name)
+        key = player_name_key(player_name)
         roster_player = roster_by_name.get(key, {})
         log_player = logs_by_name.get(key, {})
         player_id = roster_player.get("id") or log_player.get("player_id")
