@@ -2302,3 +2302,21 @@
 .sp-app.light-mode .nfl-card-lead span,.sp-app.light-mode .nfl-card-lead small,.sp-app.light-mode .nfl-starter-grid span{color:#465463}
 .sp-app.light-mode .nfl-card-unavailable{color:#526273;border-color:#b9c4ce}
 @media(max-width:420px){.sp-app .nfl-market-head,.sp-app .nfl-market-team{grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(42px,.65fr));gap:3px}.sp-app .nfl-market-head{font-size:8px}.sp-app .nfl-market-team>div b{font-size:11px}.sp-app .nfl-market-team>strong{font-size:10px}.sp-app .nfl-starter-grid{grid-template-columns:1fr}}
+
+
+/* Per-team matchup tiers: green qualified, amber best available */
+.sp-app .pm-game-player-slot{display:flex;flex-direction:column;gap:4px;padding:7px 8px;margin:5px 0 7px;border:1px solid #354657;border-radius:7px;background:#172330;text-align:left}
+.sp-app .pm-game-player-head,.sp-app .nfl-card-team-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.sp-app .pm-game-player-head>b,.sp-app .nfl-card-team-heading>b{font-size:11px;color:#e8f0f7;overflow-wrap:anywhere}
+.sp-app .pm-tier-qualified,.sp-app .nfl-tier-qualified{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:3px 6px;border-radius:4px;background:#174a32;border:1px solid #2c8054;color:#a6edc2;font:800 8px "DM Mono",monospace;letter-spacing:.06em}
+.sp-app .pm-tier-best,.sp-app .nfl-tier-best{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:3px 6px;border-radius:4px;background:#49391d;border:1px solid #92743a;color:#f2d38a;font:800 8px "DM Mono",monospace;letter-spacing:.06em}
+.sp-app .pm-game-player-slot>small,.sp-app .nfl-tier-reason{font-size:9px;line-height:1.4;color:#b7c5d2}
+.sp-app .pm-game-player-slot>.pm-tier-reason,.sp-app .nfl-tier-reason{color:#f0ce82;font-weight:700}
+.sp-app .nfl-card-team-slot{display:flex;flex-direction:column;gap:4px;margin:7px 0;padding:7px 8px;border:1px solid #354657;border-radius:7px;background:#172330}
+.sp-app .nfl-card-team-slot .nfl-card-lead{margin:0}
+.sp-app.light-mode .pm-game-player-slot,.sp-app.light-mode .nfl-card-team-slot{background:#f1f4f6;border-color:#cbd5dd}
+.sp-app.light-mode .pm-game-player-head>b,.sp-app.light-mode .nfl-card-team-heading>b{color:#263442}
+.sp-app.light-mode .pm-game-player-slot>small,.sp-app.light-mode .nfl-tier-reason{color:#465463}
+.sp-app.light-mode .pm-tier-qualified,.sp-app.light-mode .nfl-tier-qualified{background:#dcefe4;border-color:#83b99a;color:#145b35}
+.sp-app.light-mode .pm-tier-best,.sp-app.light-mode .nfl-tier-best{background:#f8edcf;border-color:#d9bd72;color:#75530c}
+@media(max-width:420px){.sp-app .pm-game-player-head,.sp-app .nfl-card-team-heading{align-items:flex-start;flex-wrap:wrap}.sp-app .pm-tier-qualified,.sp-app .pm-tier-best,.sp-app .nfl-tier-qualified,.sp-app .nfl-tier-best{font-size:7px}}
