@@ -60,6 +60,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   };
   const roster = useMemo(() => (data?.players||[]).filter(p=>String(p.teamId||p.games?.[0]?.teamId||"")===String(teamId)&&POSITIONS.includes(p.position)&&(!rosterFeedFresh||currentRosterIds.has(String(p.playerId)))).sort((a,b)=>POSITIONS.indexOf(a.position)-POSITIONS.indexOf(b.position)||a.player.localeCompare(b.player)),[data,teamId,rosterFeedFresh]);
   const player = roster.find(p=>String(p.playerId)===String(playerId)) || null;
+  useEffect(()=>{if(!playerId||!player)return;requestAnimationFrame(()=>document.getElementById("nfl-player-profile")?.scrollIntoView({behavior:"smooth",block:"start"}));},[playerId,player]);
   const positionTabs = ["QB","RB","WR","TE"];
   const positionCount = position => roster.filter(p=>position==="RB"?(p.position==="RB"||p.position==="FB"):p.position===position).length;
   const visibleRoster = roster.filter(p=>activePosition==="RB"?(p.position==="RB"||p.position==="FB"):p.position===activePosition);
@@ -112,7 +113,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       {!roster.length&&<div className="nfl-empty">No player records are currently available for this team.</div>}
       {!!roster.length&&!visibleRoster.length&&<div className="nfl-empty">No tracked {activePosition} players are available for this team.</div>}
     </div>}
-    {player&&<div className="nfl-player-profile" style={{...sectionCard,background:"#f8fafc",padding:16}}>
+    {player&&<div id="nfl-player-profile" className="nfl-player-profile" style={{...sectionCard,background:"#f8fafc",padding:16,scrollMarginTop:18}}>
       <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap",paddingBottom:14,borderBottom:"1px solid #cbd5e1"}}>
         <img src={playerPhotoUrl(player)} alt="" onError={e=>{e.currentTarget.style.display="none";}} style={{width:76,height:76,objectFit:"contain",borderRadius:12,background:"#e2e8f0"}}/>
         <div style={{flex:"1 1 220px",minWidth:0}}><small style={{fontWeight:900,color:"#0369a1",letterSpacing:".1em"}}>PLAYER PROFILE / NFL {data?.meta?.season||""}</small><h2 style={{margin:"3px 0",fontSize:23,color:"#0f172a"}}>{player.player}</h2><div style={{display:"flex",alignItems:"center",gap:8,color:"#334155",fontWeight:700,flexWrap:"wrap"}}>{teamLogoUrl(selectedTeam)&&<img src={teamLogoUrl(selectedTeam)} alt="" style={{width:25,height:25,objectFit:"contain"}}/>}{teamName} · {player.position} · #{player.playerId}</div><div style={{fontSize:12,color:"#475569",marginTop:3}}>{isHome?"HOME":"AWAY"} · vs {opponentTeam?.name||"Opponent unavailable"} · {player.season?.gamesPlayed||0} games logged</div></div>
