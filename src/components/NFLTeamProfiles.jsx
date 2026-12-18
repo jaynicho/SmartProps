@@ -21,6 +21,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const [playerId,setPlayerId] = useState(()=>{try{return sessionStorage.getItem("smartprops-nfl-player")||"";}catch{return "";}});
   useEffect(()=>{try{sessionStorage.setItem("smartprops-nfl-team",teamId);sessionStorage.setItem("smartprops-nfl-player",playerId);}catch{}},[teamId,playerId]);
   const [market,setMarket] = useState("");
+  const [activePosition,setActivePosition] = useState("QB");
   const today = dateKey(new Date().toISOString());
   const todayGames = useMemo(() => (data?.slateGames||[]).filter(g=>dateKey(g.date)===today),[data,today]);
   const teams = useMemo(() => {
@@ -35,6 +36,9 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const teamName = selectedTeam?.name || "";
   const roster = useMemo(() => (data?.players||[]).filter(p=>String(p.teamId||p.games?.[0]?.teamId||"")===String(teamId)&&POSITIONS.includes(p.position)).sort((a,b)=>POSITIONS.indexOf(a.position)-POSITIONS.indexOf(b.position)||a.player.localeCompare(b.player)),[data,teamId]);
   const player = roster.find(p=>String(p.playerId)===String(playerId)) || null;
+  const positionTabs = ["QB","RB","WR","TE"];
+  const positionCount = position => roster.filter(p=>position==="RB"?(p.position==="RB"||p.position==="FB"):p.position===position).length;
+  const visibleRoster = roster.filter(p=>activePosition==="RB"?(p.position==="RB"||p.position==="FB"):p.position===activePosition);
   const options = marketSets[player?.position] || [];
   const activeMarket = options.some(x=>x[0]===market)?market:(options[0]?.[0]||"");
   const injury = (injuryData?.players||[]).find(x=>normalize(x.player)===normalize(player?.player));
@@ -58,16 +62,18 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     <p className="nfl-intro">Only teams playing tonight are listed. Select a team to open its roster, then choose a player to view season averages, recent form, game logs and available FanDuel lines.</p>
     {!standalone&&teams.length ? <div className="nfl-team-profile-grid">{teams.map(team=>{
       const count=(data?.players||[]).filter(p=>String(p.teamId||p.games?.[0]?.teamId||"")===String(team.id)&&POSITIONS.includes(p.position)).length;
-      return <button type="button" key={team.id} className={"nfl-team-profile-tile"+(teamId===String(team.id)?" active":"")} onClick={()=>{setTeamId(String(team.id));setPlayerId("");setMarket("");}}>
+      return <button type="button" key={team.id} className={"nfl-team-profile-tile"+(teamId===String(team.id)?" active":"")} onClick={()=>{setTeamId(String(team.id));setPlayerId("");setMarket("");setActivePosition("QB");}}>
         <div style={{display:"flex",alignItems:"center",gap:9,width:"100%",textAlign:"left"}}>{teamLogoUrl(team)&&<img src={teamLogoUrl(team)} alt="" style={{display:"block",width:40,height:40,objectFit:"contain",flex:"0 0 40px"}} onError={e=>{e.currentTarget.style.display="none";}}/>}<div style={{display:"flex",flexDirection:"column",alignItems:"flex-start",justifyContent:"center",gap:4,minWidth:0,flex:"1 1 auto"}}><div style={{display:"block",width:"100%",fontSize:13,fontWeight:900,lineHeight:1.2,color:"#7dd3fc",textAlign:"left",overflowWrap:"anywhere"}}>{team.name||team.abbreviation}</div><div style={{display:"block",width:"100%",fontSize:10,fontWeight:800,lineHeight:1.2,color:"#aebdcb",textAlign:"left"}}>{todayGames.some(g=>String(g.homeTeam?.id)===String(team.id))?"HOME":todayGames.some(g=>String(g.awayTeam?.id)===String(team.id))?"AWAY":"TEAM"}</div></div></div><small>{count} tracked players</small>
       </button>;
     })}</div> : <div className="nfl-empty">No teams are available in the current NFL schedule feed.</div>}
     {teamName&&<div className="nfl-team-roster" style={standalone?{border:"2px solid #38bdf8",boxShadow:"0 0 0 3px rgba(56,189,248,.16)",borderRadius:12,padding:16,background:"rgba(56,189,248,.13)"}:undefined}>
       <div className="nfl-team-profile-title"><div><small style={standalone?{color:"#38bdf8",fontWeight:900,letterSpacing:".12em"}:undefined}>SELECTED TEAM · TEAM PROFILE</small><h4 style={{display:"flex",alignItems:"center",gap:10}}>{teamLogoUrl(selectedTeam)&&<img src={teamLogoUrl(selectedTeam)} alt="" style={{width:38,height:38,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{teamName}</h4><span>{roster.length} tracked offensive players</span></div><button type="button" className="nfl-profile-back" onClick={()=>{setTeamId("");setPlayerId("");}}>Back to tonight's teams</button></div>
-      <div className="nfl-roster-player-grid">{roster.map(p=><button type="button" key={p.playerId} className={"nfl-roster-player"+(String(playerId)===String(p.playerId)?" active":"")} onClick={()=>{setPlayerId(String(p.playerId));setMarket("");}}>
+      <div className="nfl-position-tabs" role="tablist" aria-label="Filter players by position" style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:8,margin:"16px 0 12px"}}>{positionTabs.map(position=><button type="button" role="tab" aria-selected={activePosition===position} key={position} onClick={()=>{setActivePosition(position);setPlayerId("");setMarket("");}} style={{minWidth:0,padding:"11px 6px",borderRadius:10,border:activePosition===position?"2px solid #7dd3fc":"1px solid #526a80",background:activePosition===position?"#18577a":"#20394f",color:"#f7fbff",fontWeight:900,fontSize:13,boxShadow:activePosition===position?"0 0 0 2px rgba(56,189,248,.2)":"none"}}>{position}<span style={{display:"block",fontSize:11,opacity:.9,marginTop:3}}>{positionCount(position)} players</span></button>)}</div>
+      <div className="nfl-roster-player-grid">{visibleRoster.map(p=><button type="button" key={p.playerId} className={"nfl-roster-player"+(String(playerId)===String(p.playerId)?" active":"")} onClick={()=>{setPlayerId(String(p.playerId));setMarket("");}}>
         <span>{p.position}</span><b>{p.player}</b><small>{p.season?.gamesPlayed||0} GP · L5 {fmt(p.windows?.L5?.[p.position==="QB"?"passingYards":p.position==="RB"||p.position==="FB"?"rushingYards":"receivingYards"])}</small>
       </button>)}</div>
       {!roster.length&&<div className="nfl-empty">No player records are currently available for this team.</div>}
+      {!!roster.length&&!visibleRoster.length&&<div className="nfl-empty">No tracked {activePosition} players are available for this team.</div>}
     </div>}
     {player&&<div className="nfl-player-profile">
       <div className="nfl-team-profile-title"><div><small>{player.position} · {player.teamAbbreviation||teamName}</small><h4>{player.player}</h4><span>Roster / injury feed: {injuryStatus}</span></div><span className="nfl-profile-status">{injuryStatus.toUpperCase()}</span></div>
