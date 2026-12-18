@@ -63,12 +63,57 @@ def main():
     if isinstance(events, dict):
         events = events.get("events", [])
 
-    # Use the already-collected ESPN roster/game-log snapshot only for team labels.
+    # Join PropLine player names to the existing free ESPN roster and season logs.
+    # The roster schema lives at feeds.rosters.players (not a top-level players array).
     nba_path = Path("data/nba.json")
-    players_by_name = {}
+    roster_by_name = {}
+    logs_by_name = {}
+    team_abbr_by_name = {}
     if nba_path.exists():
         nba = json.loads(nba_path.read_text(encoding="utf-8"))
-        players_by_name = {norm(p.get("name")): p for p in nba.get("players", [])}
+        feeds = nba.get("feeds", {})
+        roster_players = feeds.get("rosters", {}).get("players", [])
+        season_players = feeds.get("season_gamelogs", {}).get("players", [])
+        teams = feeds.get("teams", {}).get("teams", [])
+        for team_info in teams:
+            abbr = team_info.get("abbreviation")
+            if abbr:
+                team_abbr_by_name[norm(team_info.get("displayName"))] = abbr
+                team_abbr_by_name[norm(team_info.get("name"))] = abbr
+                team_abbr_by_name[norm(abbr)] = abbr
+        for p in roster_players:
+            name_key = norm(p.get("name"))
+            if name_key:
+                roster_by_name[name_key] = p
+        for p in season_players:
+            name_key = norm(p.get("player"))
+            if name_key:
+                logs_by_name[name_key] = p
+
+    def event_team_abbr(team_name):
+        return team_abbr_by_name.get(norm(team_name))
+
+    def player_identity(player_name, event):
+        key = norm(player_name)
+        roster_player = roster_by_name.get(key, {})
+        log_player = logs_by_name.get(key, {})
+        player_id = roster_player.get("id") or log_player.get("player_id")
+        player_team = (
+            roster_player.get("team_abbreviation")
+            or team_abbr_by_name.get(norm(roster_player.get("team")))
+            or team_abbr_by_name.get(norm(log_player.get("team")))
+        )
+        home_name = event.get("home_team")
+        away_name = event.get("away_team")
+        home_abbr = event_team_abbr(home_name)
+        away_abbr = event_team_abbr(away_name)
+        # Only attach matchup labels when the player's ESPN team is one of
+        # the two teams in this exact PropLine event.
+        if player_team == home_abbr and away_abbr:
+            return str(player_id or "") or None, player_team, away_abbr
+        if player_team == away_abbr and home_abbr:
+            return str(player_id or "") or None, player_team, home_abbr
+        return str(player_id or "") or None, None, None
 
     captured = datetime.now(timezone.utc)
     rows = []
@@ -95,18 +140,7 @@ def main():
                 if outcome.get("point") is None or outcome.get("price") is None:
                     continue
                 player_name = outcome.get("description") or outcome.get("player_name") or ""
-                player = players_by_name.get(norm(player_name), {})
-                team = player.get("teamAbbreviation") or player.get("team") or None
-                opponent = None
-                if team:
-                    home = event.get("home_team")
-                    away = event.get("away_team")
-                    team_norm = norm(team)
-                    if team_norm in (norm(home), norm(away)):
-                        opponent = away if team_norm == norm(home) else home
-                    else:
-                        # ESPN team abbreviations can differ from provider full names.
-                        opponent = None
+                player_id, team, opponent = player_identity(player_name, event)
                 rows.append({
                     "player": player_name,
                     "player_id": str(player.get("playerId") or "") or None,
