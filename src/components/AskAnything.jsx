@@ -61,7 +61,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const lineMatch=normalized.match(/\b(?:over|under|o|u)\s*(\d+(?:\.\d+)?)/i)||normalized.match(/\b(\d+(?:\.\d+)?)\s*(?:yards|yds|receptions|catches)/i);
    const line=lineMatch?Number(lineMatch[1]):null,side=/\bunder\b|\bu\s*\d/i.test(normalized)?"under":"over";
    const teamId=String(player.teamId||player.games?.[0]?.teamId||"");
-   const game=(feed.slateGames||[]).find(g=>String(g.homeTeam?.id)===teamId||String(g.awayTeam?.id)===teamId);
+   const teamGames=(feed.slateGames||[]).filter(g=>String(g.homeTeam?.id)===teamId||String(g.awayTeam?.id)===teamId);const game=teamGames.filter(g=>!g.completed&&(g.statusState==="in"||new Date(g.date).getTime()>=Date.now())).sort((a,b)=>new Date(a.date)-new Date(b.date))[0]||null;
    const home=String(game?.homeTeam?.id)===teamId,opponent=game?(home?game.awayTeam:game.homeTeam):null;
    const defenseRows=(feed.defenses||[]).filter(d=>String(d.position||"").toUpperCase()===String(player.position||"").toUpperCase()&&Number.isFinite(Number(d[market.key])));
    const ordered=defenseRows.slice().sort((a,b)=>Number(a[market.key])-Number(b[market.key]));
