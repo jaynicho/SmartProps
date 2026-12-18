@@ -318,8 +318,14 @@ export default function NFLDashboard() {
   const visibleMatchupResearch = matchupResearch;
 
   const rankedDefenses = useMemo(() => {
-    const rows = (data?.defenses || []).filter(row => row.position === defensePosition && Number.isFinite(row[market]));
-    return rows.slice().sort((a,b) => b[market]-a[market]).map((row,index)=>({...row,softRank:index+1,total:rows.length}));
+    // Standard DvP convention: #1 allows the fewest (toughest); the highest rank allows the most (softest).
+    const rows = (data?.defenses || []).filter(row => row.position === defensePosition && row[market] !== null && row[market] !== undefined && Number.isFinite(Number(row[market])));
+    return rows.slice().sort((a,b) => Number(a[market])-Number(b[market])).map((row,index)=>({
+      ...row,
+      defenseRank:index+1,
+      total:rows.length,
+      tier:index<10?"TOUGH":index>=rows.length-10?"SOFT":"NEUTRAL"
+    }));
   }, [data, defensePosition, market]);
 
   if (loading && !data) return <div className="empty">Loading NFL schedule and player analytics…</div>;
@@ -422,7 +428,7 @@ if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">DEFENSIVE ALLOWANCES</div><h3>Position matchup rankings</h3></div><Shield size={18}/></div>
       <div className="nfl-defence-controls" style={{display:"grid",gap:12,margin:"12px 0 14px"}}><div><div style={{fontSize:11,fontWeight:900,letterSpacing:".08em",color:"#64748b",marginBottom:7}}>POSITION</div><div role="tablist" aria-label="Defensive allowance position" style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:7}}>{["QB","RB","WR","TE"].map(value=><button type="button" role="tab" aria-selected={defensePosition===value} key={value} onClick={()=>{setDefensePosition(value);setMarket(value==="QB"?"passingYards":value==="RB"?"rushingYards":"receivingYards");}} style={{minWidth:0,padding:"10px 6px",borderRadius:9,border:defensePosition===value?"2px solid #0284c7":"1px solid #cbd5e1",background:defensePosition===value?"#dbeafe":"#f1f5f9",color:"#075985",fontWeight:900,fontSize:13}}>{value}</button>)}</div></div><div><div style={{fontSize:11,fontWeight:900,letterSpacing:".08em",color:"#64748b",marginBottom:7}}>PROP</div><div role="tablist" aria-label="Defensive allowance prop" style={{display:"flex",flexWrap:"wrap",gap:7}}>{defenseMarkets.map(item=><button type="button" role="tab" aria-selected={market===item.key} key={item.key} onClick={()=>setMarket(item.key)} style={{padding:"9px 12px",borderRadius:9,border:market===item.key?"2px solid #0284c7":"1px solid #cbd5e1",background:market===item.key?"#dbeafe":"#f1f5f9",color:"#075985",fontWeight:850,fontSize:12}}>{item.label}</button>)}</div></div></div>
-      <div className="table-wrap nfl-defensive-allowances"><table><thead><tr><th>Defense</th><th>Position</th><th>GP</th><th>{marketInfo.label} allowed / G</th><th>DvP rank</th></tr></thead><tbody>{rankedDefenses.map(row=><tr key={row.teamId+"-"+row.position}><td className="player-name">{row.team}</td><td>{row.position}</td><td>{row.gamesPlayed}</td><td>{fmt(row[market])}</td><td><span className="nfl-rank-pill">#{row.softRank}/{row.total} soft</span></td></tr>)}</tbody></table>{!rankedDefenses.length&&<div className="nfl-empty">No verified defensive allowance sample is available for this position and market.</div>}</div>
+      <div className="nfl-evidence" style={{margin:"0 0 10px"}}>DvP rank: #1 allows the fewest (toughest); the highest rank allows the most (softest).</div><div className="table-wrap nfl-defensive-allowances"><table><thead><tr><th>Defense</th><th>Position</th><th>GP</th><th>{marketInfo.label} allowed / G</th><th>DvP rank</th></tr></thead><tbody>{rankedDefenses.map(row=><tr key={row.teamId+"-"+row.position}><td className="player-name">{row.team}</td><td>{row.position}</td><td>{row.gamesPlayed}</td><td>{fmt(row[market])}</td><td><span className="nfl-rank-pill">#{row.defenseRank}/{row.total} · {row.tier}</span></td></tr>)}</tbody></table>{!rankedDefenses.length&&<div className="nfl-empty">No verified defensive allowance sample is available for this position and market.</div>}</div>
     </section>
     <div className="nfl-data-foot"><Activity size={13}/> ESPN public player game logs · Updated {data.meta.generatedAt ? new Date(data.meta.generatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "unknown"} · FanDuel player props: {propData?.updatedAt ? new Date(propData.updatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "not yet verified"} · {data.meta.limitations}</div>
   </div>;
