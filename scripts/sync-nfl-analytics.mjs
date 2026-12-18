@@ -195,7 +195,7 @@ async function getNFLGameOdds(eventId, homeTeam, awayTeam) {
     const selected = ranked.find(item => sportsbookNames.test(item.provider.name)) || ranked[0];
     if (!selected) return null;
     const details = String(selected.details || "");
-    const spreadMatch = details.match(/([A-Z]{2,4})\\s+([+-]\\d+(?:\\.\\d+)?)/);
+    const spreadMatch = details.match(/([A-Z]{2,4})\s+([+-]\d+(?:\.\d+)?)/);
     const spreadTeam = spreadMatch?.[1] || "";
     const spreadValue = spreadMatch ? Number(spreadMatch[2]) : null;
     const homeAbbr = String(homeTeam?.abbreviation || "").toUpperCase();
