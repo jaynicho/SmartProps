@@ -2326,3 +2326,20 @@
 .sp-app .pm-tier-filter button.active,.sp-app .nfl-tier-filter button.active{background:#244b38;border-color:#43825d;color:#b8f0cc}
 .sp-app.light-mode .pm-tier-filter button,.sp-app.light-mode .nfl-tier-filter button{background:#eef1f4;border-color:#cbd5dd;color:#465463}
 .sp-app.light-mode .pm-tier-filter button.active,.sp-app.light-mode .nfl-tier-filter button.active{background:#dcefe4;border-color:#83b99a;color:#145b35}
+
+
+/* NFL defensive allowances: fit the complete position rankings table on mobile */
+.sp-app .nfl-defensive-allowances{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+.sp-app .nfl-defensive-allowances table{width:100%;max-width:100%;min-width:0;table-layout:fixed}
+.sp-app .nfl-defensive-allowances th,.sp-app .nfl-defensive-allowances td{min-width:0;overflow-wrap:anywhere;white-space:normal}
+@media(max-width:600px){
+ .sp-app .nfl-defensive-allowances table{width:100%;min-width:0!important;table-layout:fixed}
+ .sp-app .nfl-defensive-allowances th,.sp-app .nfl-defensive-allowances td{padding:7px 4px;font-size:10px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+ .sp-app .nfl-defensive-allowances th{font-size:8px;letter-spacing:0;}
+ .sp-app .nfl-defensive-allowances th:nth-child(1),.sp-app .nfl-defensive-allowances td:nth-child(1){width:34%}
+ .sp-app .nfl-defensive-allowances th:nth-child(2),.sp-app .nfl-defensive-allowances td:nth-child(2){width:12%}
+ .sp-app .nfl-defensive-allowances th:nth-child(3),.sp-app .nfl-defensive-allowances td:nth-child(3){width:11%}
+ .sp-app .nfl-defensive-allowances th:nth-child(4),.sp-app .nfl-defensive-allowances td:nth-child(4){width:23%}
+ .sp-app .nfl-defensive-allowances th:nth-child(5),.sp-app .nfl-defensive-allowances td:nth-child(5){width:20%}
+ .sp-app .nfl-defensive-allowances .nfl-rank-pill{display:inline-block;max-width:100%;padding:3px 4px;font-size:9px;line-height:1.2;white-space:normal}
+}
