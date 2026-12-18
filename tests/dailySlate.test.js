@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {buildDailySlate} from "../src/lib/dailySlate.js";
 const NOW=Date.parse("2026-12-18T15:00:00Z");
 function fixture({price=-110,injury=null,minutes=28,updated="2026-12-18T14:30:00Z",line=19.5}={}){
- const games=Array.from({length:12},(_,i)=>({date:new Date(NOW-i*86400000).toISOString(),points:i<5?25:22,rebounds:7,assists:5,minutes:i===4?minutes:28}));
+ const games=Array.from({length:12},(_,i)=>({date:new Date(NOW-i*86400000).toISOString(),points:i<5?25:22,rebounds:7,assists:5,minutes:i<2?28:minutes}));
  const injuryItems=injury?[{injuries:[{athlete:{displayName:"Test Player"},status:injury}]}]:[];
  const nba={feeds:{
   teams:{teams:[{abbreviation:"AAA",displayName:"Alpha Team"},{abbreviation:"BBB",displayName:"Beta Team"}]},
