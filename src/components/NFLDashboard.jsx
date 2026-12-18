@@ -18,6 +18,9 @@ const normalizeInjuryStatus = value => String(value || "").trim().toUpperCase().
 const normalizePlayerName = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g,"");
 const VERIFIED_AVAILABLE_STATUSES = new Set(["ACTIVE","HEALTHY","AVAILABLE"]);
 const isVerifiedAvailable = status => VERIFIED_AVAILABLE_STATUSES.has(status);
+const hasVerifiedFanDuelLine = line => Boolean(line && String(line.side || "Over").toLowerCase() === "over" &&
+  line.line !== null && line.line !== undefined && Number.isFinite(Number(line.line)) &&
+  line.odds !== null && line.odds !== undefined && Number.isFinite(Number(line.odds)));
 
 export default function NFLDashboard() {
   const [data, setData] = useState(null), [propData, setPropData] = useState(null), [injuryData, setInjuryData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
@@ -224,10 +227,25 @@ export default function NFLDashboard() {
         const gameRows=matchupResearch.filter(row=>String(row.gameId)===String(game.id));
         const gameLeads=[away,home].map(team=>{
           const teamRows=gameRows.filter(row=>row.team===(team.abbreviation||team.name));
-          const qualifiedRows=teamRows.filter(row=>row.qualified);
-          const fallbackRows=teamRows.filter(row=>row.fallbackEligible);
-          const pool=qualifiedRows.length?qualifiedRows:(fallbackRows.length?fallbackRows:teamRows);
-          return pool.slice().sort((a,b)=>b.fallbackScore-a.fallbackScore || (b.touchesPerGame||b.targetsPerGame||0)-(a.touchesPerGame||a.targetsPerGame||0))[0];
+          // A matchup is not a betting pick unless an actual FanDuel Over line AND odds exist.
+          // Group market rows by player so one player cannot occupy multiple slots.
+          const verifiedRows=teamRows.filter(row=>hasVerifiedFanDuelLine(row.fanDuelLine));
+          const bestByPlayer=new Map();
+          for (const candidate of verifiedRows) {
+            const key=String(candidate.playerId || candidate.player);
+            const current=bestByPlayer.get(key);
+            const score=Number(candidate.qualified)*1000 + candidate.fallbackScore*100 +
+              (candidate.fallbackEligible?10:0);
+            const currentScore=current ? Number(current.qualified)*1000 + current.fallbackScore*100 +
+              (current.fallbackEligible?10:0) : -Infinity;
+            if (!current || score>currentScore) bestByPlayer.set(key,candidate);
+          }
+          const pool=[...bestByPlayer.values()];
+          const qualifiedRows=pool.filter(row=>row.qualified);
+          const fallbackRows=pool.filter(row=>row.fallbackEligible);
+          const eligiblePool=qualifiedRows.length?qualifiedRows:fallbackRows;
+          return eligiblePool.slice().sort((a,b)=>b.fallbackScore-a.fallbackScore ||
+            (b.touchesPerGame||b.targetsPerGame||0)-(a.touchesPerGame||a.targetsPerGame||0))[0];
         }).filter(Boolean);
         return <article className="nfl-game-card nfl-matchup-card" key={game.id}>
           <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
@@ -235,12 +253,12 @@ export default function NFLDashboard() {
           <div className="nfl-market-head"><span>TEAM / PROJ</span><span>SPREAD</span><span>ML</span><span>TOTAL</span></div>
           <div className="nfl-market-team"><div><b>{away.name||"Away"}</b><small>AWAY{projection?.awayPoints != null ? " · PROJ " + projection.awayPoints : ""}</small></div><strong>{markets?.awaySpread??"—"}</strong><strong>{markets?.awayMoneyline??"—"}</strong><strong>{markets?.total?"O "+markets.total:"—"}</strong></div>
           <div className="nfl-market-team"><div><b>{home.name||"Home"}</b><small>HOME{projection?.homePoints != null ? " · PROJ " + projection.homePoints : ""}</small></div><strong>{markets?.homeSpread??"—"}</strong><strong>{markets?.homeMoneyline??"—"}</strong><strong>{markets?.total?"U "+markets.total:"—"}</strong></div>
-          <div className="nfl-card-section-label">BEST AVAILABLE PLAYER MATCHUP</div>
+          <div className="nfl-card-section-label">BEST AVAILABLE VERIFIED FANDUEL OVER PROP</div>
           {[away,home].map(team=>{
             const row=gameLeads.find(item=>item.team===(team.abbreviation||team.name));
             return <div className="nfl-card-team-slot" key={team.id||team.abbreviation||team.name}>
               <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b>{row?.qualified?<span className="nfl-tier-qualified">QUALIFIED</span>:matchupFilter==="all"?<span className="nfl-tier-best">BEST AVAILABLE</span>:null}</div>
-              {row&&(matchupFilter==="all"||row.qualified)?<div className="nfl-card-lead"><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}</div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team. Switch to All Teams (Best Available) to see its fallback.":"No current-roster player has a fresh, explicit Active / Healthy / Available status and usable matchup data."}</div>}
+              {row&&(matchupFilter==="all"||row.qualified)?<div className="nfl-card-lead"><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}</div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible player with a verified FanDuel pregame Over line and odds. No pick will be shown."}</div>}
             </div>;
           })}
           <div className="nfl-card-source">Spread / ML / total: {markets?.sportsbook || (data.meta?.gameOddsSource ? "ESPN odds feed connected · no odds returned for this game" : "Odds feed not connected")} · {markets?.updatedAt ? new Date(markets.updatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : data.meta?.gameOddsUpdatedAt ? "Last feed refresh " + new Date(data.meta.gameOddsUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "not available"}</div>
@@ -266,7 +284,7 @@ export default function NFLDashboard() {
         return reason ? <div className="nfl-empty" key={game.id}><b>{game.awayTeam?.abbreviation || game.awayTeam?.name} @ {game.homeTeam?.abbreviation || game.homeTeam?.name}</b><br/>{reason}</div> : null;
       })}</div>}
       <div className="nfl-best-pass"><b>INJURY REPORT: {availabilityFeedFresh ? "CURRENT · " + new Date(injuryUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "UNAVAILABLE / STALE"}</b><span>Only current-roster players with an explicit ESPN Active, Healthy or Available status are eligible. Missing or unrecognized status is excluded, along with OUT, doubtful, questionable, injured reserve, PUP, suspended and inactive.</span></div>
-      <div className="nfl-best-pass"><b>VERIFIED FANDUEL LINES: {matchupResearch.filter(row=>row.fanDuelLine).length}</b><span>Only current FanDuel main Over lines are displayed. Missing lines remain unverified; no estimates or automatic bets are generated.</span></div>
+      <div className="nfl-best-pass"><b>VERIFIED FANDUEL LINES: {matchupResearch.filter(row=>hasVerifiedFanDuelLine(row.fanDuelLine)).length}</b><span>Only players with an actual FanDuel main Over line and numeric odds can appear as team picks. Missing markets are excluded, never estimated.</span></div>
     </section>
 
     <section className="nfl-section">
