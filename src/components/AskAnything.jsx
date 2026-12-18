@@ -85,7 +85,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const propEvent=(nflFeeds.props?.events||[]).find(e=>String(e.gameId)===String(game?.id));
    const outcomes=(propEvent?.outcomes||[]).filter(o=>o.market===market.key&&clean(o.player)===clean(player.player));
    const quoteCandidates=outcomes.filter(o=>Number.isFinite(Number(o.line))&&Number.isFinite(Number(o.odds)));
-   const quote=quoteCandidates.find(o=>line===null||Number(o.line)===line)||null;
+   const quote=quoteCandidates.find(o=>(line===null||Number(o.line)===line)&&String(o.side||"Over").toLowerCase()===side)||null;
    const actualLine=line??(quote?Number(quote.line):null),price=quote?Number(quote.odds):null;
    const l10=actualLine===null?null:hit(recent),l5=actualLine===null?null:hit(last5);
    const injury=(nflFeeds.injuries?.players||[]).find(x=>clean(x.player)===clean(player.player));
