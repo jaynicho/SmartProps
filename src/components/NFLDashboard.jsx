@@ -148,7 +148,7 @@ export default function NFLDashboard() {
               !hasProduction ? "L5 production unavailable" :
               Number(l5) < Number(season) * 0.85 ? "L5 production below season avg" :
               !Number.isFinite(Number(usageAvg)) || Number(usageAvg) < minimumUsage ? "Low recent role volume" : "";
-            const fallbackScore = (11 - Math.min(rank, 11)) * 12 +
+            const fallbackScore = (33 - rank) * 3 +
               (Number.isFinite(Number(usageAvg)) ? Number(usageAvg) : 0) * 2 +
               (hasProduction ? Math.max(0, Number(l5) - Number(season)) : 0);
             rows.push({
