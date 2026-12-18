@@ -1967,3 +1967,31 @@
   .sp-app .sp-refresh{font-size:9px;padding:7px}
   .sp-app .pm-profile-stat-grid{grid-template-columns:1fr 1fr}
 }
+
+
+/* Keep the NBA / NFL selector in the header without colliding with page titles */
+@media(max-width:760px){
+  .sp-topbar{
+    height:auto!important;
+    min-height:0!important;
+    flex-wrap:wrap!important;
+    justify-content:space-between!important;
+    align-items:center!important;
+    gap:9px 12px!important;
+    padding:12px 14px!important;
+  }
+  .sp-brand{min-width:0!important;flex:1 1 auto!important;}
+  .sp-sport-switch{flex:0 0 auto!important;}
+  .sp-top-center{order:3!important;flex:1 1 100%!important;min-width:0!important;}
+  .sp-top-actions{order:4!important;flex:1 1 100%!important;justify-content:flex-end!important;gap:8px!important;}
+  .sp-mode-pill{display:none!important;}
+  .sp-main,.sp-workspace,.sp-content{min-width:0;}
+}
+@media(max-width:420px){
+  .sp-topbar{padding:10px 11px!important;gap:8px!important;}
+  .sp-brand small{font-size:7px!important;letter-spacing:.08em!important;}
+  .sp-brand b{font-size:12px!important;letter-spacing:.12em!important;}
+  .sp-brand-mark{width:32px!important;height:32px!important;}
+  .sp-sport-switch button{padding:7px 11px!important;}
+  .sp-top-actions{gap:6px!important;}
+}
