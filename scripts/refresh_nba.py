@@ -630,6 +630,17 @@ if page_path.exists():
     scheduled_names = set()
     scoreboard = snapshot.get("feeds", {}).get("scoreboard", {})
     for event in scoreboard.get("events", []):
+        # ESPN timestamps are UTC. Keep only games that are still upcoming on
+        # the current Toronto calendar date; otherwise a late-night UTC date
+        # rollover can make yesterday's completed games appear as tonight's slate.
+        raw_date = event.get("date") or ""
+        try:
+            event_date = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+            event_local = event_date.astimezone(ZoneInfo("America/Toronto"))
+        except (TypeError, ValueError):
+            continue
+        if event_local.date() != LOCAL_NOW.date() or event_local <= LOCAL_NOW:
+            continue
         for competition in event.get("competitions", []):
             for competitor in competition.get("competitors", []):
                 if competitor.get("team"):
@@ -680,6 +691,6 @@ if page_path.exists():
     page = page.replace("<!--ROSTER_TEAM_GRID-->", "".join(team_cards) or '<p class="muted">No NBA games scheduled for this date.</p>')
     page = page.replace("<!--ROSTER_TEAM_OPTIONS-->", "".join(team_options))
     page = page.replace("<!--ROSTER_RESULTS-->", "".join(player_rows) or '<p class="muted">No NBA games scheduled for this date.</p>')
-    page = page.replace("<!--ROSTER_SLATE_DATE-->", escape(NOW.strftime("%A, %B %-d")))
+    page = page.replace("<!--ROSTER_SLATE_DATE-->", escape(LOCAL_NOW.strftime("%A, %B %-d")))
     page_path.write_text(page, encoding="utf-8")
     print(f"Rendered {len(teams)} scheduled teams and {len(player_rows_source)} scheduled-team players into index.html")
