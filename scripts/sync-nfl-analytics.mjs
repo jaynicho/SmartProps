@@ -289,7 +289,7 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
     };
   });
   const oddsTargets = slateGames
-    .filter(game => !game.completed && game.statusState !== "post" && game.date && new Date(game.date).getTime() >= Date.now())
+    .filter(game => !game.completed && game.statusState !== "post" && game.date && (game.statusState === "in" || new Date(game.date).getTime() >= Date.now()))
     .sort((a, b) => new Date(a.date) - new Date(b.date))
     .slice(0, 20);
   const oddsResults = await mapLimit(oddsTargets, CONCURRENCY, async game =>
