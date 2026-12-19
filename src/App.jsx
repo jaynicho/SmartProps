@@ -305,12 +305,12 @@ export default function App(){
   const opacity=x=>x.attempts?Math.max(.32,Math.min(.88,.32+.56*(x.attempts/volumeMax))):.12;
   const r=22,circ=2*Math.PI*r;
   const calloutLayout={
-   restricted_area:{cx:365,cy:112,bx:205,by:76,w:150,side:"left"},
-   paint:{cx:475,cy:105,bx:495,by:76,w:165,side:"right"},
-   corner_left:{cx:220,cy:142,bx:58,by:120,w:145,side:"left"},
-   corner_right:{cx:580,cy:142,bx:625,by:120,w:145,side:"right"},
-   midrange:{cx:330,cy:250,bx:155,by:232,w:155,side:"left"},
-   above_break_3:{cx:505,cy:260,bx:520,by:232,w:165,side:"right"}
+   restricted_area:{cx:400,cy:88,bx:205,by:76,w:150,side:"left"},
+   paint:{cx:455,cy:145,bx:495,by:76,w:165,side:"right"},
+   corner_left:{cx:145,cy:135,bx:58,by:120,w:145,side:"left"},
+   corner_right:{cx:655,cy:135,bx:625,by:120,w:145,side:"right"},
+   midrange:{cx:350,cy:205,bx:155,by:232,w:155,side:"left"},
+   above_break_3:{cx:505,cy:290,bx:520,by:232,w:165,side:"right"}
   };
   const badge=x=>{
    const p=calloutLayout[x.key],short=x.key==="restricted_area"?"RA":x.key==="paint"?"Paint":x.key==="midrange"?"Mid":x.key==="corner_left"?"LC3":x.key==="corner_right"?"RC3":"AB3";
@@ -338,12 +338,12 @@ export default function App(){
      <defs><linearGradient id="szWoodShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a3425" stopOpacity=".08"/><stop offset="100%" stopColor="#251b15" stopOpacity=".2"/></linearGradient></defs>
      <polygon className="sz-floor-base" points="150,70 650,70 760,330 40,330" fill="#172635"/>
      {rows.map(x=><g key={x.key} className="sz-zone-shape" style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .18 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : .96} stroke={x.color} strokeWidth="3.6" strokeOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : 1}>
-      {x.key==="above_break_3"?<path d="M195 180 C260 260 540 260 605 180 L690 180 L760 330 L40 330 L110 180 Z"/>:null}
-      {x.key==="corner_left"?<polygon points="150,70 210,70 160,180 110,180"/>:null}
-      {x.key==="corner_right"?<polygon points="590,70 650,70 690,180 640,180"/>:null}
-      {x.key==="midrange"?<path d="M210 70 L325 70 L305 175 L495 175 L475 70 L590 70 L640 180 C560 255 240 255 160 180 Z"/>:null}
-      {x.key==="paint"?<polygon points="325,70 475,70 495,175 305,175"/>:null}
-      {x.key==="restricted_area"?<path d="M355 70 C355 125 445 125 445 70 Z"/>:null}
+      {x.key==="above_break_3"?<path style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} d="M195 180 C260 260 540 260 605 180 L690 180 L760 330 L40 330 L110 180 Z"/>:null}
+      {x.key==="corner_left"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="150,70 210,70 160,180 110,180"/>:null}
+      {x.key==="corner_right"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="590,70 650,70 690,180 640,180"/>:null}
+      {x.key==="midrange"?<path style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} d="M210 70 L325 70 L305 175 L495 175 L475 70 L590 70 L640 180 C560 255 240 255 160 180 Z"/>:null}
+      {x.key==="paint"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="325,70 475,70 495,175 305,175"/>:null}
+      {x.key==="restricted_area"?<path style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} d="M355 70 C355 125 445 125 445 70 Z"/>:null}
      </g>)}
      <g fill="none" stroke="#8da5b8" strokeWidth="2.2" strokeOpacity=".72"><polygon points="150,70 650,70 760,330 40,330"/><polygon points="325,70 475,70 495,175 305,175"/><ellipse cx="400" cy="175" rx="95" ry="26"/><path d="M210 70 L160 180 C240 255 560 255 640 180 L590 70"/><path d="M355 70 C355 125 445 125 445 70"/></g>
      <g fill="none" stroke="#a9bdcc" strokeWidth="2" strokeOpacity=".8"><rect x="372" y="18" width="56" height="36" rx="2" fill="#28323a" stroke="#d8d0c5"/><rect x="389" y="34" width="22" height="15"/><circle cx="400" cy="56" r="8" stroke="#b85d43"/></g>
