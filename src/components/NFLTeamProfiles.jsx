@@ -59,6 +59,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const [shareWindow,setShareWindow] = useState("Season");
   const [sharePosition,setSharePosition] = useState("All");
   const [similarWindow,setSimilarWindow] = useState("Season");
+  const [similarVisibleCount,setSimilarVisibleCount] = useState(12);
   const [similarSourceData,setSimilarSourceData] = useState(null);
   useEffect(() => {
     let active = true;
@@ -176,6 +177,8 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     const diff = result - baseline;
     return { ...row, baseline, diff, diff_pct: diff / baseline * 100 };
   }).filter(Boolean);
+  useEffect(()=>{setSimilarVisibleCount(12);},[similarOpponent,similarPosition,similarStat,similarWindow]);
+  const visibleSimilarRows = similarRows.slice(0,similarVisibleCount);
   const similarAvgDiff = similarRows.length ? similarRows.reduce((sum,row) => sum + row.diff, 0) / similarRows.length : null;
   const similarAvgDiffPct = similarRows.length ? similarRows.reduce((sum,row) => sum + row.diff_pct, 0) / similarRows.length : null;
   const similarHits = similarRows.filter(row => row.result > row.baseline).length;
@@ -321,7 +324,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
             <thead><tr style={{fontSize:9,color:"#64748b",borderBottom:"1px solid #2b3242"}}>
               {["DATE","TEAM","PLAYER","AVG","RESULT","DIFF %"].map((label,i)=><th key={label} style={{padding:"8px 5px",textAlign:i<3?"left":"right",whiteSpace:"nowrap",fontWeight:700}}>{label}</th>)}
             </tr></thead>
-            <tbody>{similarRows.map(row=><tr key={row.week+"-"+row.player+"-"+row.team} style={{borderBottom:"1px solid #cbd5e1"}}>
+            <tbody>{visibleSimilarRows.map(row=><tr key={row.week+"-"+row.player+"-"+row.team} style={{borderBottom:"1px solid #cbd5e1"}}>
               <td style={{padding:"9px 5px",textAlign:"left",whiteSpace:"nowrap",color:"#475569"}}>{dateFmt(row.date)}</td>
               <td style={{padding:"9px 5px",textAlign:"left",whiteSpace:"nowrap",color:"#475569"}}>{row.team}</td>
               <td style={{padding:"9px 5px",textAlign:"left",fontWeight:750,whiteSpace:"nowrap"}}>{row.player}</td>
@@ -330,6 +333,10 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
               <td style={{padding:"9px 5px"}}><span className="nfl-similar-diff-value" style={{display:"inline-block",minWidth:48,textAlign:"center",padding:"3px 6px",borderRadius:6,fontSize:10,fontWeight:800,color:"#fff",background:row.diff>=0?"#15803d":"#b91c1c"}}>{row.diff_pct>0?"+":""}{Math.round(row.diff_pct)}%</span></td>
             </tr>)}</tbody>
           </table>
+          {similarRows.length>visibleSimilarRows.length&&<div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:10,flexWrap:"wrap",paddingTop:12}}>
+            <span style={{fontSize:11,color:"#64748b"}}>Showing {visibleSimilarRows.length} of {similarRows.length} performances</span>
+            <button type="button" onClick={()=>setSimilarVisibleCount(count=>Math.min(count+12,similarRows.length))} style={{border:"1px solid #94a3b8",borderRadius:8,background:"#f8fafc",color:"#111827",fontSize:12,fontWeight:850,padding:"8px 14px"}}>Load more</button>
+          </div>}
         </div> : <div style={{textAlign:"center",color:"#64748b",padding:"18px 8px",fontSize:12,borderTop:"1px solid #cbd5e1"}}>
           {!opponentTeam ? "Opponent is not available for the selected player." : !similarStat ? "This market is not included in the similar-player dataset." : similarSourceData ? "No qualifying prior performances for this matchup and market." : "Similar-player data is loading."}
         </div>}
