@@ -207,6 +207,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       .nfl-team-profile-compact .nfl-similar-table { display:block!important; width:100%!important; max-width:100%!important; min-width:0!important; overflow:hidden!important; box-sizing:border-box!important; }
       .nfl-team-profile-compact .nfl-similar-table table { display:table!important; width:100%!important; max-width:100%!important; min-width:0!important; table-layout:fixed!important; border-spacing:0!important; box-sizing:border-box!important; font-size:8px!important; }
       .nfl-team-profile-compact .nfl-similar-table th, .nfl-team-profile-compact .nfl-similar-table td { box-sizing:border-box!important; padding:6px 1px!important; overflow:hidden!important; text-overflow:clip!important; }
+      .nfl-team-profile-compact .nfl-similar-table .nfl-similar-diff-value { color:#ffffff!important; -webkit-text-fill-color:#ffffff!important; }
       .nfl-team-profile-compact .nfl-similar-table th:nth-child(1), .nfl-team-profile-compact .nfl-similar-table td:nth-child(1) { width:13%; }
       .nfl-team-profile-compact .nfl-similar-table th:nth-child(2), .nfl-team-profile-compact .nfl-similar-table td:nth-child(2) { width:8%; }
       .nfl-team-profile-compact .nfl-similar-table th:nth-child(3), .nfl-team-profile-compact .nfl-similar-table td:nth-child(3) { width:25%; white-space:normal!important; overflow-wrap:anywhere!important; }
@@ -326,7 +327,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
               <td style={{padding:"9px 5px",textAlign:"left",fontWeight:750,whiteSpace:"nowrap"}}>{row.player}</td>
               <td style={{padding:"9px 5px",color:"#475569"}}>{row.baseline.toFixed(1)}</td>
               <td style={{padding:"9px 5px",fontWeight:800}}>{Number(row.result).toFixed(1)}</td>
-              <td style={{padding:"9px 5px"}}><span style={{display:"inline-block",minWidth:48,textAlign:"center",padding:"3px 6px",borderRadius:6,fontSize:10,fontWeight:800,color:"#fff",background:row.diff>=0?"#15803d":"#b91c1c"}}>{row.diff_pct>0?"+":""}{Math.round(row.diff_pct)}%</span></td>
+              <td style={{padding:"9px 5px"}}><span className="nfl-similar-diff-value" style={{display:"inline-block",minWidth:48,textAlign:"center",padding:"3px 6px",borderRadius:6,fontSize:10,fontWeight:800,color:"#fff",background:row.diff>=0?"#15803d":"#b91c1c"}}>{row.diff_pct>0?"+":""}{Math.round(row.diff_pct)}%</span></td>
             </tr>)}</tbody>
           </table>
         </div> : <div style={{textAlign:"center",color:"#64748b",padding:"18px 8px",fontSize:12,borderTop:"1px solid #cbd5e1"}}>
