@@ -264,19 +264,19 @@ export default function NFLDashboard() {
             const touches = Number(l3.touches ?? player.touchesL3);
             const derivedTouches = Number(l3.rushingAttempts) + Number(l3.receptions);
             const targetShare = Number(l3.targetShare ?? player.targetShareL3 ?? player.targetShare);
-            const routeParticipation = Number(l3.routeParticipation ?? player.routeParticipationL3 ?? player.routeParticipation);
+            const routeParticipation = Number(l3.routeParticipation ?? player.routeParticipationL3 ?? player.routeParticipation);\n            const touchShare = Number(l3.touchShare ?? player.touchShareL3 ?? player.touchShare);
             const isBack = ["RB","FB"].includes(player.position);
             const targetsPerGame = Number(player.windows?.L5?.targets ?? player.season?.targets ?? player.windows?.L5?.targetsPerGame ?? 0);
             const carriesPerGame = Number(player.windows?.L5?.rushingAttempts ?? player.season?.rushingAttempts ?? player.windows?.L5?.carriesPerGame ?? 0);
             const safeNumber = value => Number.isFinite(value) ? value : 0;
             const touchesPerGame = safeNumber(carriesPerGame) + safeNumber(targetsPerGame);
             const asPercent = value => Number.isFinite(value) ? (Math.abs(value) <= 1 ? value * 100 : value) : NaN;
-            const snapSharePct = asPercent(snapShare), targetSharePct = asPercent(targetShare), routeParticipationPct = asPercent(routeParticipation);
+            const snapSharePct = asPercent(snapShare), targetSharePct = asPercent(targetShare), routeParticipationPct = asPercent(routeParticipation), touchSharePct = asPercent(touchShare);
             const roleMetricAvailable = isBack
-              ? Number.isFinite(snapSharePct) || Number.isFinite(touches) || Number.isFinite(derivedTouches)
+              ? Number.isFinite(snapSharePct) || Number.isFinite(touchSharePct) || Number.isFinite(touches) || Number.isFinite(derivedTouches)
               : Number.isFinite(targetSharePct) || Number.isFinite(routeParticipationPct);
             const rolePass = isBack
-              ? snapSharePct >= 55 || touches >= 12 || derivedTouches >= 12
+              ? snapSharePct >= 55 || touchSharePct >= 20 || touches >= 12 || derivedTouches >= 12
               : targetSharePct >= 18 || routeParticipationPct >= 70;
             const environmentPass = isBack || (game.startingQbVerified === true && game.weatherVerified === true && game.weatherRisk !== true);
             const qualified = rank <= 10 && roleMetricAvailable && rolePass && environmentPass;
@@ -284,14 +284,14 @@ export default function NFLDashboard() {
               !roleMetricAvailable ? "L3 share N/A" :
               !rolePass ? "Low L3 role share" :
               !environmentPass ? "Starting QB / weather risk not verified" : "";
-            const hasL3Data = Number.isFinite(snapSharePct) || Number.isFinite(targetSharePct) || Number.isFinite(routeParticipationPct);
+            const hasL3Data = Number.isFinite(snapSharePct) || Number.isFinite(targetSharePct) || Number.isFinite(routeParticipationPct) || Number.isFinite(touchSharePct);
             const volumeScore = isBack ? Math.max(0, Math.min(1, touchesPerGame / 18)) : Math.max(0, Math.min(1, safeNumber(targetsPerGame) / 8));
             const dvpPct = Math.max(0, Math.min(1, (32 - rank) / 31));
             const l5Form = player.windows?.L5?.[item.key + "HitRate"] != null
               ? Math.max(0, Math.min(1, Number(player.windows.L5[item.key + "HitRate"])))
               : Math.max(0, Math.min(1, (Number(l5) || 0) / 70));
             const shareScore = isBack
-              ? Math.max(0, Math.min(1, safeNumber(snapSharePct) / 100))
+              ? Math.max(0, Math.min(1, Math.max(safeNumber(snapSharePct), safeNumber(touchSharePct)) / 100))
               : Math.max(0, Math.min(1, Math.max(safeNumber(targetSharePct) / 100, safeNumber(routeParticipationPct) / 100 * 0.35)));
             const fallbackScore = hasL3Data
               ? 0.40 * dvpPct + 0.40 * shareScore + 0.20 * l5Form
@@ -305,7 +305,7 @@ export default function NFLDashboard() {
               market: item.label, marketKey: item.key, l5: hasProduction ? Number(l5) : null, season: Number.isFinite(Number(season)) ? Number(season) : null,
               l10: player.windows?.L10?.[item.key] ?? null, l5Games: games, usageKey, usageAvg: Number.isFinite(Number(usageAvg)) ? Number(usageAvg) : null,
               defenseAllowed: Number(allowance[item.key]), defenseRank: rank, defenseGames: allowance.gamesPlayed || 0, playerId: player.playerId,
-              qualified, missReason, fallbackScore, fallbackEligible, targetsPerGame: safeNumber(targetsPerGame), carriesPerGame: safeNumber(carriesPerGame), touchesPerGame,
+              qualified, missReason, fallbackScore, fallbackEligible, l3Share: isBack ? (Number.isFinite(touchSharePct) ? touchSharePct : null) : (Number.isFinite(targetSharePct) ? targetSharePct : null), l3ShareLabel: isBack ? "L3 touch share" : "L3 target share", targetsPerGame: safeNumber(targetsPerGame), carriesPerGame: safeNumber(carriesPerGame), touchesPerGame,
               fanDuelLine: findFanDuelOutcome(propEvent?.outcomes, player, item.key)
             });
           }
@@ -378,7 +378,7 @@ if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile
               <div className="nfl-market-team"><div style={{display:"flex",alignItems:"center",gap:9}}><div><button type="button" className="nfl-team-open-profile" style={{textDecoration:"underline",textDecorationThickness:"1px",textUnderlineOffset:"3px"}} onClick={()=>{setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}>{team.name|| (isAway?"Away":"Home")}</button><small>{isAway?"AWAY":"HOME"}{(isAway?projection?.awayPoints:projection?.homePoints) != null ? " · PROJ " + (isAway?projection.awayPoints:projection.homePoints) : ""}</small></div></div><strong>{isAway?(markets?.awaySpread??"—"):(markets?.homeSpread??"—")}</strong><strong>{isAway?(markets?.awayMoneyline??"—"):(markets?.homeMoneyline??"—")}</strong><strong>{markets?.total?(isAway?"O ":"U ")+markets.total:"—"}</strong></div>
               <div className="nfl-card-team-slot">
                 <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b>{row?.qualified?<span className="nfl-tier-qualified">QUALIFIED</span>:<span className="nfl-tier-best">BEST AVAILABLE</span>}</div>
-                {row?<div className="nfl-card-lead" role="button" tabIndex={0} aria-label={`Analyze ${row.player} ${row.market} over`} onClick={()=>{try{sessionStorage.setItem("smartprops-nfl-player",String(row.playerId));sessionStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();try{sessionStorage.setItem("smartprops-nfl-player",String(row.playerId));sessionStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}} style={{cursor:"pointer"}}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}<small style={{fontWeight:800,color:"#0369a1",marginTop:4}}>TAP TO ANALYZE THIS PLAY →</small></div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible player with a verified FanDuel pregame Over line and odds. No pick will be shown."}</div>}
+                {row?<div className="nfl-card-lead" role="button" tabIndex={0} aria-label={`Analyze ${row.player} ${row.market} over`} onClick={()=>{try{sessionStorage.setItem("smartprops-nfl-player",String(row.playerId));sessionStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();try{sessionStorage.setItem("smartprops-nfl-player",String(row.playerId));sessionStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}} style={{cursor:"pointer"}}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{row.l3Share!==null&&<small>{row.l3ShareLabel} {row.l3Share.toFixed(1)}%</small>}{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}<small style={{fontWeight:800,color:"#0369a1",marginTop:4}}>TAP TO ANALYZE THIS PLAY →</small></div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible player with a verified FanDuel pregame Over line and odds. No pick will be shown."}</div>}
               </div>
             </div>;
           })}
