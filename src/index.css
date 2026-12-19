@@ -3025,3 +3025,17 @@
     min-width:0!important;max-width:100%!important;aspect-ratio:3 / 2!important;
   }
 }
+
+
+/* Final court palette sync: zone fills, rings, legend and rank markers share one source palette. */
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="toughest"],
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="toughest"] > :is(path,polygon) {fill:#F0645A!important;stroke:#F0645A!important}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="tough"],
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="tough"] > :is(path,polygon) {fill:#F28A55!important;stroke:#F28A55!important}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="middle"],
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="middle"] > :is(path,polygon) {fill:#F0C653!important;stroke:#F0C653!important}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="soft"],
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="soft"] > :is(path,polygon) {fill:#42D39A!important;stroke:#42D39A!important}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="unranked"],
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="unranked"] > :is(path,polygon) {fill:#48A9E8!important;stroke:#48A9E8!important}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape > :is(path,polygon) {fill-opacity:.92!important;stroke-width:2!important}
