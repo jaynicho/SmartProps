@@ -3,8 +3,8 @@
   "meta": {
     "sport": "NBA",
     "source": "ESPN public Web API v3 + ESPN position-defense aggregation",
-    "sourceUpdatedAt": "2026-12-19T05:48:34.985Z",
-    "sourceAgeHours": 1.15,
+    "sourceUpdatedAt": "2026-12-19T07:02:50.369Z",
+    "sourceAgeHours": 0.84,
     "season": 2027,
     "playerCount": 530,
     "gameLogCount": 8624,
@@ -20,7 +20,7 @@
       ],
       "minimumAmericanOdds": -200
     },
-    "contentHash": "ff0db652472c7d4f503b40272e5c1b8c249dc4f6d933c4ea0a2895ba426e3e83"
+    "contentHash": "dc5ab856f4d42fc593dd64a5bfac712d36c85fb7a71a2d03c7079400796b3301"
   },
   "schedule": [
     {
@@ -243,20 +243,10 @@
                     "bets"
                   ],
                   "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217236",
-                  "text": "See More Odds",
+                  "text": "Game",
                   "shortText": "Game",
                   "isExternal": true,
-                  "isPremium": false,
-                  "tracking": {
-                    "campaign": "betting-integrations",
-                    "tags": {
-                      "league": "nba",
-                      "sport": "basketball",
-                      "gameId": 401910145,
-                      "betSide": "none",
-                      "betType": "straight"
-                    }
-                  }
+                  "isPremium": false
                 }
               ],
               "moneyline": {
@@ -474,25 +464,15 @@
               "link": {
                 "language": "en-US",
                 "rel": [
-                  "game",
+                  "odds",
                   "desktop",
-                  "bets"
+                  "event"
                 ],
-                "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217236",
-                "text": "See More Odds",
-                "shortText": "Game",
-                "isExternal": true,
-                "isPremium": false,
-                "tracking": {
-                  "campaign": "betting-integrations",
-                  "tags": {
-                    "league": "nba",
-                    "sport": "basketball",
-                    "gameId": 401910145,
-                    "betSide": "none",
-                    "betType": "straight"
-                  }
-                }
+                "href": "https://www.espn.com/nba/odds/_/gameId/401910145",
+                "text": "See More Odds and Props",
+                "shortText": "Odds",
+                "isExternal": false,
+                "isPremium": false
               },
               "header": {
                 "logo": {
@@ -1768,7 +1748,7 @@
               "awayTeamOdds": {
                 "favorite": false,
                 "underdog": true,
-                "moneyLine": 142,
+                "moneyLine": 149,
                 "spreadOdds": -112,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/13?lang=en&region=us"
@@ -1779,7 +1759,7 @@
               "homeTeamOdds": {
                 "favorite": true,
                 "underdog": false,
-                "moneyLine": -169,
+                "moneyLine": -178,
                 "spreadOdds": -108,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/7?lang=en&region=us"
@@ -1951,7 +1931,7 @@
                 "shortDisplayName": "ML",
                 "home": {
                   "close": {
-                    "odds": "-169",
+                    "odds": "-178",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1983,7 +1963,7 @@
                 },
                 "away": {
                   "close": {
-                    "odds": "+142",
+                    "odds": "+149",
                     "link": {
                       "language": "en-US",
                       "rel": [
