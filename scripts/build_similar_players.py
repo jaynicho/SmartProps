@@ -8,7 +8,7 @@ import polars as pl
 
 # Use the current NFL season (the season begins in September).
 now = datetime.now(timezone.utc)
-SEASON = int(os.getenv("NFL_SEASON", now.year if now.month >= 9 else now.year - 1))
+SEASON = int(os.getenv("NFL_SEASON") or (now.year if now.month >= 9 else now.year - 1))
 OUT_PATH = Path("public/data/similar_players_nfl.json")
 
 STATS_MAP = {
