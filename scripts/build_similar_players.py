@@ -6,7 +6,7 @@ from pathlib import Path
 import nflreadpy as nfl
 import polars as pl
 
-# Use the current NFL season (the season begins in September).
+# Use the current NFL season (the season begins in September); rerun this builder after logic updates.
 now = datetime.now(timezone.utc)
 SEASON = int(os.getenv("NFL_SEASON") or (now.year if now.month >= 9 else now.year - 1))
 OUT_PATH = Path("public/data/similar_players_nfl.json")
