@@ -59,6 +59,18 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const [shareWindow,setShareWindow] = useState("Season");
   const [sharePosition,setSharePosition] = useState("All");
   const [similarWindow,setSimilarWindow] = useState("Season");
+  const [similarSourceData,setSimilarSourceData] = useState(null);
+  const [similarOpponentFilter,setSimilarOpponentFilter] = useState("");
+  const [similarPositionFilter,setSimilarPositionFilter] = useState("");
+  const [similarStatFilter,setSimilarStatFilter] = useState("");
+  useEffect(() => {
+    let active = true;
+    fetch(`${import.meta.env.BASE_URL}data/similar_players_nfl.json`)
+      .then(response => { if (!response.ok) throw new Error("Similar-player data unavailable"); return response.json(); })
+      .then(json => { if (active) setSimilarSourceData(json); })
+      .catch(() => { if (active) setSimilarSourceData(null); });
+    return () => { active = false; };
+  }, []);
   const today = dateKey(new Date().toISOString());
   const todayGames = useMemo(() => (data?.slateGames||[]).filter(g=>dateKey(g.date)===today),[data,today]);
   const teams = useMemo(() => {
@@ -146,39 +158,29 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     });
     return {total,missing,gameCount:selected.size,rows:[...totals.values()].map(r=>({...r,gp:r.games.size,avg:r.games.size?r.total/r.games.size:null,share:total>0?100*r.total/total:null})).sort((a,b)=>b.total-a.total||a.p.player.localeCompare(b.p.player))};
   },[data,teamId,shareMetric,shareWindow]);
-  const similarPerformanceData = useMemo(() => {
-    if (!player || !opponentTeam?.id || !activeMarket) return { rows: [] };
-    const positionMatches = candidate => player.position === "RB"
-      ? candidate.position === "RB" || candidate.position === "FB"
-      : candidate.position === player.position;
-    const rows = [];
-    (data?.players || []).forEach(candidate => {
-      if (String(candidate.playerId) === String(player.playerId) || !positionMatches(candidate)) return;
-      const candidateGames = (candidate.games || []).filter(g => g[activeMarket] !== null && g[activeMarket] !== undefined && Number.isFinite(Number(g[activeMarket])));
-      (candidate.games || []).forEach(game => {
-        if (String(game.opponentId) !== String(opponentTeam.id) || !game.gameId || !game.gameDate) return;
-        const rawResult = game[activeMarket];
-        if (rawResult === null || rawResult === undefined || !Number.isFinite(Number(rawResult))) return;
-        // Use each comparable player's own game-log average, excluding the matchup shown.
-        const baselineGames = candidateGames.filter(g => String(g.gameId) !== String(game.gameId));
-        if (!baselineGames.length) return;
-        const baseline = baselineGames.reduce((sum,g) => sum + Number(g[activeMarket]), 0) / baselineGames.length;
-        const result = Number(rawResult);
-        const diff = result - baseline;
-        rows.push({ gameId: String(game.gameId), gameDate: game.gameDate, team: game.team || candidate.team, teamAbbreviation: game.teamAbbreviation || candidate.teamAbbreviation || "", player: candidate.player, playerId: candidate.playerId, line: baseline, result, diff, diffPct: baseline !== 0 ? diff / baseline * 100 : null, hit: diff > 0 });
-      });
-    });
-    rows.sort((a,b) => String(b.gameDate).localeCompare(String(a.gameDate)));
-    return { rows };
-  }, [data, player, opponentTeam?.id, activeMarket]);
-  const similarRows = similarWindow === "Season" ? similarPerformanceData.rows : similarPerformanceData.rows.slice(0, Number(similarWindow.slice(1)));
-  const gradedSimilarRows = similarRows;
-  const similarAvgDiff = gradedSimilarRows.length ? gradedSimilarRows.reduce((sum,row) => sum + row.diff, 0) / gradedSimilarRows.length : null;
-  const similarPctRows = gradedSimilarRows.filter(row => row.diffPct !== null);
-  const similarAvgDiffPct = similarPctRows.length ? similarPctRows.reduce((sum,row) => sum + row.diffPct, 0) / similarPctRows.length : null;
-  const similarDecisions = gradedSimilarRows;
-  const similarHits = similarDecisions.filter(row => row.hit).length;
-  const similarHitRate = similarDecisions.length ? similarHits / similarDecisions.length * 100 : null;
+  const nflOpponentCode = value => {
+    const code = String(value || "").toUpperCase();
+    return ({ LAR: "LA", JAX: "JAC", WSH: "WAS" })[code] || code;
+  };
+  const similarMatchups = similarSourceData?.matchups || {};
+  const similarOpponentOptions = Object.keys(similarMatchups).sort();
+  const defaultSimilarOpponent = nflOpponentCode(opponentTeam?.abbreviation || opponentTeam?.shortDisplayName || "");
+  const similarOpponent = similarOpponentFilter || defaultSimilarOpponent;
+  const similarPosition = similarPositionFilter || (player?.position === "FB" ? "RB" : player?.position || "QB");
+  const marketToSimilarStat = { passingYards: "pass_yds", rushingYards: "rush_yds", receivingYards: "rec_yds", receptions: "receptions" };
+  const similarStat = similarStatFilter || marketToSimilarStat[activeMarket] || (similarPosition === "QB" ? "pass_yds" : similarPosition === "RB" ? "rush_yds" : "rec_yds");
+  const similarStatOptions = similarPosition === "QB"
+    ? [["pass_yds", "Passing yards"], ["rush_yds", "Rushing yards"]]
+    : similarPosition === "RB"
+      ? [["rush_yds", "Rushing yards"], ["rec_yds", "Receiving yards"], ["receptions", "Receptions"]]
+      : [["rec_yds", "Receiving yards"], ["receptions", "Receptions"], ["rush_yds", "Rushing yards"]];
+  const similarAllRows = similarMatchups?.[similarOpponent]?.[similarPosition]?.[similarStat] || [];
+  const similarRows = similarWindow === "Season" ? similarAllRows : similarAllRows.slice(0, Number(similarWindow.slice(1)));
+  const similarAvgDiff = similarRows.length ? similarRows.reduce((sum,row) => sum + Number(row.diff || 0), 0) / similarRows.length : null;
+  const similarPctRows = similarRows.filter(row => row.diff_pct !== null && row.diff_pct !== undefined && Number.isFinite(Number(row.diff_pct)));
+  const similarAvgDiffPct = similarPctRows.length ? similarPctRows.reduce((sum,row) => sum + Number(row.diff_pct), 0) / similarPctRows.length : null;
+  const similarHits = similarRows.filter(row => Number(row.result) > Number(row.baseline)).length;
+  const similarHitRate = similarRows.length ? similarHits / similarRows.length * 100 : null;
   const dateFmt = value => value ? new Date(value).toLocaleDateString("en-CA",{month:"short",day:"numeric",timeZone:"America/Toronto"}) : "—";
   return <><style>{`
     .nfl-team-profile-compact .nfl-share-mobile-list { display:none; }
@@ -300,7 +302,18 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       </div>
       <div className="nfl-similar-players" style={{...sectionCard,padding:12,minWidth:0,boxSizing:"border-box"}}>
         <div style={{fontWeight:950,color:"#075985",fontSize:18}}>Similar Players</div>
-        <div style={{fontSize:12,color:"#475569",margin:"4px 0 10px"}}>Similar {player.position} production vs {opponentTeam?.name || "opponent"} · {statLabel(activeMarket)}</div>
+        <div style={{fontSize:12,color:"#475569",margin:"4px 0 10px"}}>Same-position performances vs opponent defense · nflverse {similarSourceData?.meta?.season || "season"} data</div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:6,marginBottom:10}}>
+          <select aria-label="Opponent defense" value={similarOpponent} onChange={e=>setSimilarOpponentFilter(e.target.value)} style={{minWidth:0,width:"100%",background:"#e2e8f0",color:"#0f172a",border:"1px solid #cbd5e1",borderRadius:7,padding:"8px 5px",fontSize:11,fontWeight:800}}>
+            {similarOpponentOptions.map(code=><option key={code} value={code}>{code}</option>)}
+          </select>
+          <select aria-label="Player position" value={similarPosition} onChange={e=>{setSimilarPositionFilter(e.target.value);setSimilarStatFilter("");}} style={{minWidth:0,width:"100%",background:"#e2e8f0",color:"#0f172a",border:"1px solid #cbd5e1",borderRadius:7,padding:"8px 5px",fontSize:11,fontWeight:800}}>
+            {["QB","RB","WR","TE"].map(pos=><option key={pos} value={pos}>{pos}</option>)}
+          </select>
+          <select aria-label="Stat category" value={similarStat} onChange={e=>setSimilarStatFilter(e.target.value)} style={{minWidth:0,width:"100%",background:"#e2e8f0",color:"#0f172a",border:"1px solid #cbd5e1",borderRadius:7,padding:"8px 5px",fontSize:11,fontWeight:800}}>
+            {similarStatOptions.map(([key,label])=><option key={key} value={key}>{label}</option>)}
+          </select>
+        </div>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,flexWrap:"wrap",padding:"10px",background:"#e2e8f0",borderRadius:9,marginBottom:10}}>
           <div style={{minWidth:0}}>
             <div style={{fontWeight:900,color:"#0f172a",fontSize:14}}>{player.player}</div>
@@ -318,21 +331,21 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           </div>
         </div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:6,marginBottom:10}}>
-          {[["AVG DIFF",similarAvgDiff===null?"—":(similarAvgDiff>0?"+":"")+similarAvgDiff.toFixed(1)],["AVG DIFF %",similarAvgDiffPct===null?"—":(similarAvgDiffPct>0?"+":"")+Math.round(similarAvgDiffPct)+"%"],["HIT RATE",similarHitRate===null?"—":Math.round(similarHitRate)+"% ("+similarHits+"/"+similarDecisions.length+")"]].map(([label,value])=><div key={label} style={{background:"#f8fafc",border:"1px solid #cbd5e1",borderRadius:8,padding:"9px 6px",minWidth:0,textAlign:"center"}}>
+          {[["AVG DIFF",similarAvgDiff===null?"—":(similarAvgDiff>0?"+":"")+similarAvgDiff.toFixed(1)],["AVG DIFF %",similarAvgDiffPct===null?"—":(similarAvgDiffPct>0?"+":"")+Math.round(similarAvgDiffPct)+"%"],["OVER RATE",similarHitRate===null?"—":Math.round(similarHitRate)+"% ("+similarHits+"/"+similarRows.length+")"]].map(([label,value])=><div key={label} style={{background:"#f8fafc",border:"1px solid #cbd5e1",borderRadius:8,padding:"9px 6px",minWidth:0,textAlign:"center"}}>
             <div style={{fontSize:9,fontWeight:900,color:"#64748b",letterSpacing:".04em"}}>{label}</div><div style={{fontSize:16,fontWeight:950,color:"#0f172a",marginTop:4,overflowWrap:"anywhere"}}>{value}</div>
           </div>)}
         </div>
         {similarRows.length ? <>
-          <div style={{fontSize:11,color:"#64748b",marginBottom:7}}>PLAYER AVG is that comparable player's own game-log average, excluding the matchup shown. DIFF % and HIT RATE show whether they performed above or below their normal production.</div>
+          <div style={{fontSize:11,color:"#64748b",marginBottom:7}}>PLAYER AVG is calculated from games played before that matchup only. No future games are included in the baseline.</div>
           <div className="nfl-similar-table" style={{width:"100%",overflowX:"auto"}}>
             <table style={{width:"100%",borderCollapse:"collapse",fontSize:11,color:"#1e293b",textAlign:"right"}}>
               <thead><tr style={{fontSize:9,color:"#64748b",borderBottom:"1px solid #cbd5e1"}}>{["DATE","TEAM","PLAYER","PLAYER AVG","RESULT","DIFF %"].map((label,i)=><th key={label} style={{padding:"7px 4px",textAlign:i<3?"left":"right",whiteSpace:"nowrap"}}>{label}</th>)}</tr></thead>
               <tbody>{similarRows.map(row=><tr key={row.gameId+"-"+row.playerId} style={{borderBottom:"1px solid #e2e8f0"}}>
-                <td style={{padding:"8px 4px",textAlign:"left",whiteSpace:"nowrap"}}>{dateFmt(row.gameDate)}</td>
-                <td style={{padding:"8px 4px",textAlign:"left",whiteSpace:"nowrap"}}>{row.teamAbbreviation || row.team}</td>
+                <td style={{padding:"8px 4px",textAlign:"left",whiteSpace:"nowrap"}}>{dateFmt(row.date)}</td>
+                <td style={{padding:"8px 4px",textAlign:"left",whiteSpace:"nowrap"}}>{row.team}</td>
                 <td style={{padding:"8px 4px",textAlign:"left",fontWeight:800,whiteSpace:"nowrap"}}>{row.player}</td>
-                <td style={{padding:"8px 4px"}}>{row.line===null?"—":row.line.toFixed(1)}</td><td style={{padding:"8px 4px",fontWeight:850}}>{row.result}</td>
-                <td style={{padding:"8px 4px",fontWeight:900,color:row.diffPct>=0?"#15803d":"#b91c1c"}}>{row.diffPct===null?"—":(row.diffPct>0?"+":"")+Math.round(row.diffPct)+"%"}</td>
+                <td style={{padding:"8px 4px"}}>{Number(row.baseline).toFixed(1)}</td><td style={{padding:"8px 4px",fontWeight:850}}>{Number(row.result).toFixed(1)}</td>
+                <td style={{padding:"8px 4px",fontWeight:900,color:row.diffPct>=0?"#15803d":"#b91c1c"}}>{row.diff_pct===null||row.diff_pct===undefined?"—":(Number(row.diff_pct)>0?"+":"")+Math.round(Number(row.diff_pct))+"%"}</td>
               </tr>)}</tbody>
             </table>
           </div>
