@@ -299,37 +299,37 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           <AskAnything key={"nfl-"+player.playerId} initialLeague="NFL" nflData={data} nflPropData={propData} nflInjuryData={injuryData} contextPlayer={{name:player.player,team:teamName,id:player.playerId,position:player.position}} compact />
         </div>
       </div>
-      <div className="nfl-similar-players" style={{background:"#12151c",border:"1px solid #222733",borderRadius:14,padding:14,minWidth:0,boxSizing:"border-box",color:"#f3f4f6",marginTop:14}}>
+      <div className="nfl-similar-players" style={{background:"#e5e7eb",border:"1px solid #cbd5e1",borderRadius:14,padding:14,minWidth:0,boxSizing:"border-box",color:"#111827",marginTop:14}}>
         <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:10,marginBottom:13}}>
           <div style={{minWidth:0}}>
-            <div style={{fontWeight:900,color:"#f3f4f6",fontSize:16}}>Similar {similarPosition || "Player"} performances vs {opponentTeam?.name || "opponent"}</div>
-            <div title="Each player's baseline uses only games played before the matchup being measured." style={{fontSize:11,color:"#8b95a5",marginTop:4}}>{similarSourceData?.meta?.season || "2026"} Season · Pre-game avg baseline · {similarStatLabel}</div>
+            <div style={{fontWeight:900,color:"#111827",fontSize:16}}>Similar {similarPosition || "Player"} performances vs {opponentTeam?.name || "opponent"}</div>
+            <div title="Each player's baseline uses only games played before the matchup being measured." style={{fontSize:11,color:"#64748b",marginTop:4}}>{similarSourceData?.meta?.season || "2026"} Season · Pre-game avg baseline · {similarStatLabel}</div>
           </div>
-          <div style={{display:"inline-flex",flexShrink:0,background:"#1b202b",border:"1px solid #2b3242",borderRadius:8,padding:2,gap:1}}>
-            {["Season","L10","L5"].map(value=><button key={value} type="button" onClick={()=>setSimilarWindow(value)} aria-pressed={similarWindow===value} style={{border:0,borderRadius:6,padding:"6px 8px",fontSize:11,fontWeight:800,background:similarWindow===value?"#16a34a":"transparent",color:similarWindow===value?"#fff":"#8b95a5"}}>{value}</button>)}
+          <div style={{display:"inline-flex",flexShrink:0,background:"#d1d5db",border:"1px solid #bfc7d2",borderRadius:8,padding:2,gap:1}}>
+            {["Season","L10","L5"].map(value=><button key={value} type="button" onClick={()=>setSimilarWindow(value)} aria-pressed={similarWindow===value} style={{border:0,borderRadius:6,padding:"6px 8px",fontSize:11,fontWeight:800,background:similarWindow===value?"#16a34a":"transparent",color:similarWindow===value?"#fff":"#475569"}}>{value}</button>)}
           </div>
         </div>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8,borderTop:"1px solid #222733",borderBottom:"1px solid #222733",padding:"12px 0",marginBottom:8,textAlign:"center"}}>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8,borderTop:"1px solid #cbd5e1",borderBottom:"1px solid #cbd5e1",padding:"12px 0",marginBottom:8,textAlign:"center"}}>
           {[["AVG DIFF",similarAvgDiff===null?"—":(similarAvgDiff>0?"+":"")+similarAvgDiff.toFixed(1),similarAvgDiff],["AVG DIFF %",similarAvgDiffPct===null?"—":(similarAvgDiffPct>0?"+":"")+Math.round(similarAvgDiffPct)+"%",similarAvgDiffPct],["OVER RATE",similarHitRate===null?"—":Math.round(similarHitRate)+"% ("+similarHits+"/"+similarRows.length+")",similarHitRate===null?null:similarHitRate-50]].map(([label,value,score])=><div key={label} style={{minWidth:0}}>
-            <div style={{fontSize:9,fontWeight:800,color:"#8b95a5",letterSpacing:".06em"}}>{label}</div>
-            <div style={{fontSize:17,fontWeight:900,color:score===null?"#f3f4f6":score>=0?"#4ade80":"#f87171",marginTop:4,overflowWrap:"anywhere"}}>{value}</div>
+            <div style={{fontSize:9,fontWeight:800,color:"#64748b",letterSpacing:".06em"}}>{label}</div>
+            <div style={{fontSize:17,fontWeight:900,color:score===null?"#111827":score>=0?"#15803d":"#b91c1c",marginTop:4,overflowWrap:"anywhere"}}>{value}</div>
           </div>)}
         </div>
         {similarRows.length ? <div className="nfl-similar-table" style={{width:"100%",overflowX:"auto"}}>
-          <table style={{width:"100%",minWidth:0,borderCollapse:"collapse",fontSize:11,color:"#f3f4f6",textAlign:"right",fontVariantNumeric:"tabular-nums"}}>
-            <thead><tr style={{fontSize:9,color:"#8b95a5",borderBottom:"1px solid #2b3242"}}>
+          <table style={{width:"100%",minWidth:0,borderCollapse:"collapse",fontSize:11,color:"#111827",textAlign:"right",fontVariantNumeric:"tabular-nums"}}>
+            <thead><tr style={{fontSize:9,color:"#64748b",borderBottom:"1px solid #2b3242"}}>
               {["DATE","TEAM","PLAYER","AVG","RESULT","DIFF %"].map((label,i)=><th key={label} style={{padding:"8px 5px",textAlign:i<3?"left":"right",whiteSpace:"nowrap",fontWeight:700}}>{label}</th>)}
             </tr></thead>
-            <tbody>{similarRows.map(row=><tr key={row.week+"-"+row.player+"-"+row.team} style={{borderBottom:"1px solid #222733"}}>
-              <td style={{padding:"9px 5px",textAlign:"left",whiteSpace:"nowrap",color:"#cbd5e1"}}>{dateFmt(row.date)}</td>
-              <td style={{padding:"9px 5px",textAlign:"left",whiteSpace:"nowrap",color:"#cbd5e1"}}>{row.team}</td>
+            <tbody>{similarRows.map(row=><tr key={row.week+"-"+row.player+"-"+row.team} style={{borderBottom:"1px solid #cbd5e1"}}>
+              <td style={{padding:"9px 5px",textAlign:"left",whiteSpace:"nowrap",color:"#475569"}}>{dateFmt(row.date)}</td>
+              <td style={{padding:"9px 5px",textAlign:"left",whiteSpace:"nowrap",color:"#475569"}}>{row.team}</td>
               <td style={{padding:"9px 5px",textAlign:"left",fontWeight:750,whiteSpace:"nowrap"}}>{row.player}</td>
-              <td style={{padding:"9px 5px",color:"#cbd5e1"}}>{row.baseline.toFixed(1)}</td>
+              <td style={{padding:"9px 5px",color:"#475569"}}>{row.baseline.toFixed(1)}</td>
               <td style={{padding:"9px 5px",fontWeight:800}}>{Number(row.result).toFixed(1)}</td>
               <td style={{padding:"9px 5px"}}><span style={{display:"inline-block",minWidth:48,textAlign:"center",padding:"3px 6px",borderRadius:6,fontSize:10,fontWeight:800,color:"#fff",background:row.diff>=0?"#15803d":"#b91c1c"}}>{row.diff_pct>0?"+":""}{Math.round(row.diff_pct)}%</span></td>
             </tr>)}</tbody>
           </table>
-        </div> : <div style={{textAlign:"center",color:"#8b95a5",padding:"18px 8px",fontSize:12,borderTop:"1px solid #222733"}}>
+        </div> : <div style={{textAlign:"center",color:"#64748b",padding:"18px 8px",fontSize:12,borderTop:"1px solid #cbd5e1"}}>
           {!opponentTeam ? "Opponent is not available for the selected player." : !similarStat ? "This market is not included in the similar-player dataset." : similarSourceData ? "No qualifying prior performances for this matchup and market." : "Similar-player data is loading."}
         </div>}
       </div>
