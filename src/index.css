@@ -2937,3 +2937,30 @@
  #root .sp-app .sz-matte-module .sz-court-svg .sz-desktop-callout {display:none!important}
  #root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-zone="restricted_area"] {opacity:1!important}
 }
+
+
+/* Mobile court refinement: give the half-court more vertical room without horizontal scrolling. */
+@media(max-width:640px){
+  #root .sp-app .sz-matte-module .sz-court-stage{
+    overflow:hidden!important;
+    padding:8px 2px 10px!important;
+    border:1px solid rgba(148,170,190,.22);
+    border-radius:12px;
+  }
+  #root .sp-app .sz-matte-module .sz-court-svg{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:clamp(205px,56vw,235px)!important;
+    aspect-ratio:auto!important;
+    preserveAspectRatio:none;
+  }
+  #root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape{
+    stroke-linejoin:round!important;
+    stroke-width:2.2px!important;
+  }
+  #root .sp-app .sz-matte-module .sz-court-svg > g[fill="none"]{
+    pointer-events:none;
+  }
+}
