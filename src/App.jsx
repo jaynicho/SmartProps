@@ -340,10 +340,10 @@ export default function App(){
      <polygon className="sz-floor-base" points="150,70 650,70 760,330 40,330" fill="#172635"/>
      {[...rows].sort((a,b)=>{const order=k=>k==="restricted_area"?2:k==="paint"?1:0;return order(a.key)-order(b.key)}).map(x=><g key={x.key} className="sz-zone-shape" data-zone={x.key} data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .18 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : .96} stroke={x.color} strokeWidth="3.6" strokeOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : 1}>
       {x.key==="above_break_3"?<path style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} d="M195 180 C260 260 540 260 605 180 L640 180 L760 330 L40 330 L160 180 Z"/>:null}
-      {x.key==="corner_left"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="150,70 210,70 160,180 110,180"/>:null}
-      {x.key==="corner_right"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="590,70 650,70 690,180 640,180"/>:null}
-      {x.key==="midrange"?<path style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} d="M210 70 L325 70 L305 175 L495 175 L475 70 L590 70 L605 180 C540 260 260 260 195 180 Z"/>:null}
-      {x.key==="paint"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="325,70 475,70 495,175 305,175"/>:null}
+      {x.key==="corner_left"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="150,70 210,70 160,180 40,330"/>:null}
+      {x.key==="corner_right"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="590,70 650,70 760,330 640,180"/>:null}
+      {x.key==="midrange"?<path style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} d="M210 70 L325 70 L305 175 L195 180 L160 180 Z M475 70 L590 70 L640 180 L605 180 L495 175 Z"/>:null}
+      {x.key==="paint"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="323,83 477,83 495,175 305,175"/>:null}
       {x.key==="restricted_area"?<path className="sz-restricted-area-fill" data-rank={x.rank??"unranked"} style={{fill:x.color,stroke:x.color,fillOpacity:1}} d="M355 70 L445 70 L445 83 A45 45 0 0 1 355 83 Z"/>:null}
      </g>)}
      <g fill="none" stroke="#8da5b8" strokeWidth="2.2" strokeOpacity=".72"><polygon points="150,70 650,70 760,330 40,330"/><polygon points="325,70 475,70 495,175 305,175"/><ellipse cx="400" cy="175" rx="95" ry="26"/><path d="M210 70 L160 180 C240 255 560 255 640 180 L590 70"/><path d="M355 70 C355 125 445 125 445 70"/></g>
