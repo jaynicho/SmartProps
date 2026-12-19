@@ -319,7 +319,7 @@ export default function App(){
    const lineX=p.side==="left"?boxX+boxW:boxX;
    const lineY=boxY+boxH/2;
    const pct=x.pct===null?"—":x.pct.toFixed(1)+"%";
-   return <g key={x.key} transform={`translate(${p.cx} ${p.cy}) scale(1 .64935) translate(${-p.cx} ${-p.cy})`}>
+   return <g key={x.key}>
     <g className="sz-desktop-callout"><line x1={lineX} y1={lineY} x2={p.cx} y2={p.cy} stroke={x.color} strokeWidth="2" strokeOpacity=".95"/>
     </g><circle className="sz-zone-marker" data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} cx={p.cx} cy={p.cy} r="23" fill={x.color} style={{fill:x.color,stroke:"#ffffff"}} fillOpacity="1" stroke="#ffffff" strokeWidth="2.5"/>
     <circle cx={p.cx} cy={p.cy} r="18" fill="none" stroke="#ffffff" strokeWidth="1.5" strokeOpacity=".85"/>
@@ -334,9 +334,9 @@ export default function App(){
    <div className="pm-court-summary"><div><small>PLAYER FGA</small><b>{total.toLocaleString()}</b></div><div><small>PLAYER FG%</small><b>{fmt(fg)}</b></div><div><small>PTS / SHOT</small><b>{pps===null?"—":pps.toFixed(2)}</b></div><div><small>TRACKED GAMES</small><b>{viewProfile?.game_count||0}</b></div></div>
    <div className="sz-filter-row"><div className="sz-segmented">{["season","last20"].map(v=><button key={v} className={"sz-btn "+(profileWindow===v?"active":"")} onClick={()=>setProfileWindow(v)}>{v==="season"?"Full Season":"Last 20"}</button>)}</div><div className="sz-segmented">{["All shots","2PT","3PT"].map(v=><button key={v} className={"sz-btn "+(shotFilter===v?"active":"")} onClick={()=>setShotFilter(v)}>{v}</button>)}</div></div>
    <div className="sz-court-card"><div className="sz-card-top"><div><b>SHOT ZONE EFFICIENCY</b><small>Half-court shot chart · Based on {total.toLocaleString()} total field goal attempts</small></div><span>{total.toLocaleString()} FGA</span></div>
-    <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label={"Shot zone efficiency for "+(viewProfile?.name||"player")}>
+    <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 900 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label={"Shot zone efficiency for "+(viewProfile?.name||"player")}>
      <defs><linearGradient id="szWoodShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a3425" stopOpacity=".08"/><stop offset="100%" stopColor="#251b15" stopOpacity=".2"/></linearGradient></defs>
-     <g transform="translate(22 18) scale(1.07 1.54)">
+     <g transform="translate(22 10) scale(1.07 1.15)">
      <polygon className="sz-floor-base" points="150,70 650,70 760,330 40,330" fill="#172635"/>
      {[...rows].sort((a,b)=>{const order={above_break_3:0,corner_left:1,corner_right:1,midrange:2,paint:3,restricted_area:4};return order[a.key]-order[b.key]}).map(x=><g key={x.key} className="sz-zone-shape" data-zone={x.key} data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .18 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : .96}>
       {x.key==="above_break_3"?<path style={{fill:x.color,fillOpacity:0.92}} d="M195 180 C260 260 540 260 605 180 L640 180 L760 330 L40 330 L160 180 Z"/>:null}
