@@ -2856,3 +2856,11 @@
 #root .sp-app.light-mode .sz-court-svg text{fill:#fff!important}
 
 /* Court visibility refresh: final zone fill opacity and badge contrast. */
+
+
+/* Make court annotations colour-coded, not black-on-black */
+#root .sp-app .sz-court-svg text{opacity:1!important;paint-order:stroke;stroke:rgba(255,255,255,.12);stroke-width:.25px}
+#root .sp-app .sz-court-svg rect{filter:drop-shadow(0 2px 4px rgba(0,0,0,.32))}
+#root .sp-app .sz-court-svg circle{filter:drop-shadow(0 2px 5px rgba(0,0,0,.4))}
+#root .sp-app.light-mode .sz-court-svg text{fill:#101923!important}
+#root .sp-app.light-mode .sz-court-svg circle+circle{stroke:#fff!important}
