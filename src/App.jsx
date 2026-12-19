@@ -267,66 +267,67 @@ export default function App(){
   </section>;
  }
 
+
  function ESPNMatchupCourt({profile, defense, opponentCode, opponentName}){
   const [shotFilter,setShotFilter]=useState("All shots");
   const [profileWindow,setProfileWindow]=useState("season");
   const viewProfile=profile?.windows?.[profileWindow]||profile;
   const zones=[
-   ["Restricted Area","Restricted area","restricted_area","2PT"],
-   ["In The Paint (Non-RA)","Paint","paint","2PT"],
-   ["Mid-Range","Mid-range","midrange","2PT"],
-   ["Left Corner 3","Left corner 3","corner_left","3PT"],
-   ["Right Corner 3","Right corner 3","corner_right","3PT"],
-   ["Above the Break 3","Above the break","above_break_3","3PT"]
+   ["Restricted Area","Restricted area","restricted_area","2PT",{x:400,y:82}],
+   ["In The Paint (Non-RA)","Paint","paint","2PT",{x:400,y:143}],
+   ["Mid-Range","Mid-range","midrange","2PT",{x:400,y:250}],
+   ["Left Corner 3","Left corner","corner_left","3PT",{x:100,y:135}],
+   ["Right Corner 3","Right corner","corner_right","3PT",{x:700,y:135}],
+   ["Above the Break 3","Above the break","above_break_3","3PT",{x:400,y:300}]
   ];
   const defenseCode=({SAS:"SA",GSW:"GS",NOP:"NO",NYK:"NY",UTA:"UTAH",WAS:"WSH"})[opponentCode]||opponentCode;
   const team=defense?.teams?.[defenseCode]||null;
-  const rows=zones.map(([source,label,key,type])=>{
+  const rows=zones.map(([source,label,key,type,point])=>{
    const p=viewProfile?.zones?.[source]||null,d=team?.[source]||null;
-   const attempts=Number(p?.fga)||0,fgm=Number(p?.fgm)||0;
-   const pct=attempts?fgm/attempts*100:null;
+   const attempts=Number(p?.fga)||0,fgm=Number(p?.fgm)||0,pct=attempts?fgm/attempts*100:null;
    const allowed=Number(d?.fga_allowed)||0,allowedPct=Number.isFinite(Number(d?.fg_pct_allowed))?Number(d.fg_pct_allowed):null;
    const rank=d?.sample_status==="qualified"&&Number.isFinite(Number(d?.defensive_rank))?Number(d.defensive_rank):null;
-   const diff=rank!==null&&Number.isFinite(Number(d?.diff_vs_league_pct))?Number(d.diff_vs_league_pct):null;
    const status=rank===null?"UNRANKED":rank<=5?"TOUGHEST":rank<=10?"TOUGH":rank<=20?"MIDDLE":"SOFT";
-   const color=rank===null?"#536174":rank<=5?"#c83d48":rank<=10?"#e98532":rank<=20?"#d5bd32":"#15965b";
-   const share=Number(p?.shot_share_pct)||0;
-   return {source,label,key,type,p,d,attempts,pct,allowed,allowedPct,rank,diff,status,color,share,pps:Number.isFinite(Number(p?.points_per_shot))?Number(p.points_per_shot):null};
+   const color=rank===null?"#59636d":rank<=5?"#a8423f":rank<=10?"#b85d43":rank<=20?"#c49a45":"#4e8c72";
+   return {source,label,key,type,point,p,d,attempts,pct,allowed,allowedPct,rank,status,color,share:Number(p?.shot_share_pct)||0,pps:Number.isFinite(Number(p?.points_per_shot))?Number(p.points_per_shot):null};
   });
-  const visible=rows.filter(x=>shotFilter==="All shots"||x.type===shotFilter);
-  const total=visible.reduce((n,x)=>n+x.attempts,0);
-  const volumeMax=Math.max(1,...rows.map(x=>x.attempts));
-  const eligible=visible.filter(x=>x.rank!==null);
-  const best=eligible.filter(x=>x.rank>=21).sort((a,b)=>b.attempts-a.attempts)[0]||null;
-  const playerStrong=visible.filter(x=>x.attempts>=5&&x.pct!==null).sort((a,b)=>b.pct-a.pct)[0]||null;
+  const visible=rows.filter(x=>shotFilter==="All shots"||x.type===shotFilter),total=visible.reduce((n,x)=>n+x.attempts,0),made=visible.reduce((n,x)=>n+(Number(x.p?.fgm)||0),0);
+  const fg=total?made/total*100:null,pps=total?visible.reduce((n,x)=>n+(Number(x.pps)||0)*x.attempts,0)/total:null;
+  const volumeMax=Math.max(1,...rows.map(x=>x.attempts)),topZones=[...visible].filter(x=>x.attempts>0).sort((a,b)=>b.attempts-a.attempts).slice(0,3);
   const fmt=v=>v===null||v===undefined||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1)+"%";
-  const badge=(x,px,py)=><g key={x.key} transform={"translate("+px+" "+py+")"}><rect x="-43" y="-20" width="86" height="40" rx="5" fill="#07111c" fillOpacity=".96" stroke={x.color} strokeWidth="2"/><text x="0" y="-5" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="900">{x.attempts} FGA · {fmt(x.pct)}</text><text x="0" y="9" textAnchor="middle" fill="#dce7f2" fontSize="8" fontWeight="800">{x.rank===null?"RANK —":"RANK #"+x.rank}</text></g>;
-  const byKey=Object.fromEntries(rows.map(x=>[x.key,x]));
-  const opacity=x=>Math.max(.22,Math.min(.92,.22+.7*(x.attempts/volumeMax)));
-  const zoneFill=key=>{const x=byKey[key];return x?x.color:"#263445";};
-  return <section className="pm-court-module">
-   <div className="pm-court-head"><div><span className="eyebrow">ESPN SHOT DATA · ZONE MATCHUP</span><h3>{viewProfile?.name||"Player"} vs. {opponentName||"opponent"}</h3><p>Color = opponent defensive rank. Callout size/opacity = player's shot volume. Read both before judging the matchup.</p></div><span className="pm-panel-meta">{viewProfile?.date_range?.start||defense?.date_range?.start||"—"} to {viewProfile?.date_range?.end||defense?.date_range?.end||"—"}</span></div>
-   <div className="pm-court-summary"><div><small>PLAYER FGA</small><b>{viewProfile?.fga??"—"}</b></div><div><small>PLAYER FG%</small><b>{viewProfile?.fga?fmt(rows.reduce((n,x)=>n+(x.attempts*x.pct/100||0),0)/viewProfile.fga*100):"—"}</b></div><div><small>OPPONENT</small><b>{opponentCode||"—"}</b></div><div><small>TRACKED GAMES</small><b>{viewProfile?.game_count||0}</b></div></div>
-   <div className="pm-template-tabs" style={{margin:"12px 0"}}>{["season","last20"].map(v=><button key={v} className={profileWindow===v?"active":""} onClick={()=>setProfileWindow(v)}>{v==="season"?"Full season":"Last 20 tracked games"}</button>)}</div>
-   <div className="pm-template-tabs" style={{margin:"0 0 12px"}}>{["All shots","2PT","3PT"].map(v=><button key={v} className={shotFilter===v?"active":""} onClick={()=>setShotFilter(v)}>{v}</button>)}</div>
-   <div className="pm-court-stage"><svg className="pm-pro-court" viewBox="0 0 500 460" role="img" aria-label={"Shot volume and defensive rank by zone for "+(viewProfile?.name||"player")}>
-    <defs><clipPath id="espn-matchup-court-clip"><rect x="42" y="18" width="416" height="420" rx="2"/></clipPath></defs>
-    <g clipPath="url(#espn-matchup-court-clip)"><rect x="42" y="18" width="416" height="420" fill="#101b28"/>
-     <path d="M42 18H458V250H420V438H80V250H42Z" fill={zoneFill("above_break_3")} fillOpacity={shotFilter==="2PT" ? 0.12 :opacity(byKey.above_break_3)}/>
-     <path d="M42 250H80V438H42Z" fill={zoneFill("corner_left")} fillOpacity={shotFilter==="2PT" ? 0.12 :opacity(byKey.corner_left)}/><path d="M420 250H458V438H420Z" fill={zoneFill("corner_right")} fillOpacity={shotFilter==="2PT" ? 0.12 :opacity(byKey.corner_right)}/>
-     <path d="M80 250 Q250 18 420 250 L420 438H80Z" fill={zoneFill("midrange")} fillOpacity={shotFilter==="3PT" ? 0.12 :opacity(byKey.midrange)}/>
-     <rect x="170" y="270" width="160" height="168" fill={zoneFill("paint")} fillOpacity={shotFilter==="3PT" ? 0.12 :opacity(byKey.paint)}/>
-     <path d="M208 390 A42 42 0 0 1 292 390 L292 438H208Z" fill={zoneFill("restricted_area")} fillOpacity={shotFilter==="3PT" ? 0.12 :opacity(byKey.restricted_area)}/>
-    </g>
-    <g fill="none" stroke="#e7edf5" strokeWidth="2.5"><rect x="42" y="18" width="416" height="420"/><path d="M80 438V250 Q250 18 420 250V438"/><rect x="170" y="270" width="160" height="168"/><path d="M170 270H330"/><circle cx="250" cy="270" r="58"/><path d="M208 390A42 42 0 0 1 292 390"/><path d="M225 414H275" strokeWidth="5"/></g>
-    <g fontFamily="Arial,sans-serif" fontWeight="900" textAnchor="middle" fill="#fff" fontSize="10"><text x="250" y="82">ABOVE THE BREAK</text><text x="250" y="245">MID-RANGE</text><text x="250" y="330">PAINT</text><text x="250" y="380">RESTRICTED AREA</text><text x="60" y="340" transform="rotate(-90 60 340)">LEFT CORNER</text><text x="440" y="340" transform="rotate(90 440 340)">RIGHT CORNER</text></g>
-    {shotFilter!=="2PT"&&badge(byKey.above_break_3,250,110)}{shotFilter!=="2PT"&&badge(byKey.corner_left,61,284)}{shotFilter!=="2PT"&&badge(byKey.corner_right,439,284)}{shotFilter!=="3PT"&&badge(byKey.midrange,250,225)}{shotFilter!=="3PT"&&badge(byKey.paint,250,344)}{shotFilter!=="3PT"&&badge(byKey.restricted_area,250,405)}
-   </svg></div>
-   <div className="pm-court-legend"><span><i style={{background:"#c83d48"}}/>Toughest · rank 1–5</span><span><i style={{background:"#e98532"}}/>Tough · rank 6–10</span><span><i style={{background:"#d5bd32"}}/>Middle · rank 11–20</span><span><i style={{background:"#15965b"}}/>Soft · rank 21–30</span><span><i style={{background:"#536174"}}/>Unranked / low sample</span><span>Opacity = player FGA volume</span></div>
-   <div className="pm-court-zone-grid">{visible.map(x=><div className="pm-court-zone-card" key={x.key} style={{"--zone-color":x.color,borderLeft:"3px solid "+x.color,opacity:x.attempts?1:.68}}><div><b>{x.label}</b><strong>{x.attempts} FGA</strong></div><span className="pm-court-zone-status">{x.share.toFixed(1)}% of player shots · {x.status}{x.rank!==null?" #"+x.rank+"/30":""}</span><small>Player {x.attempts} FGA · {fmt(x.pct)} FG · {x.pps===null?"—":x.pps.toFixed(2)+" pts/shot"}</small><small>Opponent {x.allowed} FGA · {fmt(x.allowedPct)} allowed · {x.diff===null?"rank unavailable":(x.diff>0?"+":"")+x.diff.toFixed(1)+" pts vs league"}</small></div>)}</div>
-   <div className="matchup-signal-grid"><div className="matchup-signal advantage"><small>BEST VOLUME + SOFT-SPOT OVERLAP</small><b>{best?.label||"Not established"}</b><p>{best?"Player takes "+best.attempts+" shots here ("+best.share.toFixed(1)+"% share) and shoots "+fmt(best.pct)+". "+opponentName+" allows "+fmt(best.allowedPct)+" on "+best.allowed+" attempts (rank #"+best.rank+").":"No qualified opponent zone rank overlaps this player's shot profile yet."}</p></div><div className="matchup-signal disadvantage"><small>PLAYER'S MOST USED QUALIFIED ZONE</small><b>{playerStrong?.label||"Not enough attempts"}</b><p>{playerStrong?"Player: "+playerStrong.attempts+" FGA · "+fmt(playerStrong.pct)+" FG · "+playerStrong.share.toFixed(1)+"% shot share. Opponent allows "+fmt(playerStrong.allowedPct)+" (rank "+(playerStrong.rank===null?"unranked":"#"+playerStrong.rank)+").":"No zone has at least five tracked attempts."}</p></div></div>
+  const opacity=x=>x.attempts?Math.max(.32,Math.min(.88,.32+.56*(x.attempts/volumeMax))):.12;
+  const r=22,circ=2*Math.PI*r;
+  const badge=x=><g key={x.key} transform={"translate("+x.point.x+" "+x.point.y+")"}><rect x="-53" y="-18" width="106" height="36" rx="6" fill="#202a32" fillOpacity=".96" stroke="#e9dfd3" strokeOpacity=".75"/><text x="0" y="-3" textAnchor="middle" fill="#f4f1eb" fontSize="12" fontWeight="800">{x.attempts} FGA · {fmt(x.pct)}</text><text x="0" y="11" textAnchor="middle" fill="#d6c7b5" fontSize="8" fontWeight="700">{x.rank===null?"RANK —":"DEF #"+x.rank+"/30"} · {x.label.toUpperCase()}</text></g>;
+  return <section className="pm-court-module sz-matte-module">
+   <div className="pm-court-head"><div><span className="eyebrow">ESPN SHOT DATA · ZONE MATCHUP</span><h3>{viewProfile?.name||"Player"} vs. {opponentName||"opponent"}</h3><p>Player shot volume and efficiency compared with the opponent's verified zone defense.</p></div><span className="pm-panel-meta">{viewProfile?.date_range?.start||"—"} to {viewProfile?.date_range?.end||"—"}</span></div>
+   <div className="pm-court-summary"><div><small>PLAYER FGA</small><b>{total.toLocaleString()}</b></div><div><small>PLAYER FG%</small><b>{fmt(fg)}</b></div><div><small>PTS / SHOT</small><b>{pps===null?"—":pps.toFixed(2)}</b></div><div><small>TRACKED GAMES</small><b>{viewProfile?.game_count||0}</b></div></div>
+   <div className="sz-filter-row"><div className="sz-segmented">{["season","last20"].map(v=><button key={v} className={"sz-btn "+(profileWindow===v?"active":"")} onClick={()=>setProfileWindow(v)}>{v==="season"?"Full Season":"Last 20"}</button>)}</div><div className="sz-segmented">{["All shots","2PT","3PT"].map(v=><button key={v} className={"sz-btn "+(shotFilter===v?"active":"")} onClick={()=>setShotFilter(v)}>{v}</button>)}</div></div>
+   <div className="sz-court-card"><div className="sz-card-top"><b>SHOT ZONE EFFICIENCY</b><span>{total.toLocaleString()} field-goal attempts</span></div>
+    <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 800 350" role="img" aria-label={"Shot zone efficiency for "+(viewProfile?.name||"player")}>
+     <defs><linearGradient id="szWoodShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a3425" stopOpacity=".08"/><stop offset="100%" stopColor="#251b15" stopOpacity=".2"/></linearGradient></defs>
+     <polygon points="150,70 650,70 760,330 40,330" fill="#b98e63"/><polygon points="150,70 650,70 760,330 40,330" fill="url(#szWoodShade)"/>
+     {rows.map(x=><g key={x.key} opacity={shotFilter!=="All shots"&&shotFilter!==x.type?.toUpperCase()?.replace("PT","PT")?.replace("3PT","3PT") ? .12 : opacity(x)} fill={x.color}>
+      {x.key==="above_break_3"?<path d="M195 180 C260 260 540 260 605 180 L690 180 L760 330 L40 330 L110 180 Z"/>:null}
+      {x.key==="corner_left"?<polygon points="150,70 210,70 160,180 110,180"/>:null}
+      {x.key==="corner_right"?<polygon points="590,70 650,70 690,180 640,180"/>:null}
+      {x.key==="midrange"?<path d="M210 70 L325 70 L305 175 L495 175 L475 70 L590 70 L640 180 C560 255 240 255 160 180 Z"/>:null}
+      {x.key==="paint"?<polygon points="325,70 475,70 495,175 305,175"/>:null}
+      {x.key==="restricted_area"?<path d="M355 70 C355 125 445 125 445 70 Z"/>:null}
+     </g>)}
+     <g fill="none" stroke="#eadfd1" strokeWidth="2.2" strokeOpacity=".9"><polygon points="150,70 650,70 760,330 40,330"/><polygon points="325,70 475,70 495,175 305,175"/><ellipse cx="400" cy="175" rx="95" ry="26"/><path d="M210 70 L160 180 C240 255 560 255 640 180 L590 70"/><path d="M355 70 C355 125 445 125 445 70"/></g>
+     <g fill="none" stroke="#eadfd1" strokeWidth="2"><rect x="372" y="18" width="56" height="36" rx="2" fill="#28323a" stroke="#d8d0c5"/><rect x="389" y="34" width="22" height="15"/><circle cx="400" cy="56" r="8" stroke="#b85d43"/></g>
+     {visible.map(badge)}
+    </svg></div>
+    <div className="sz-legend"><span><i style={{background:"#a8423f"}}/>Toughest · 1–5</span><span><i style={{background:"#b85d43"}}/>Tough · 6–10</span><span><i style={{background:"#c49a45"}}/>Middle · 11–20</span><span><i style={{background:"#4e8c72"}}/>Soft · 21–30</span><span><i style={{background:"#59636d"}}/>Unranked</span></div>
+   </div>
+   <div className="sz-lower-card"><div className="sz-card-top"><b>TOP SCORING ZONES · VOLUME & EFFICIENCY</b><span>Ranked by player FGA</span></div>
+    <div className="sz-top-grid">{topZones.map(x=>{const offset=x.pct===null?circ:circ-(x.pct/100)*circ;return <div className="sz-top-zone" key={x.key}><div><span>{x.label}</span><b>{x.attempts} FGA</b><small>{x.rank===null?"Defense rank unavailable":"DEF #"+x.rank+"/30 · "+x.status}</small></div><div className="sz-donut"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r={r} fill="none" stroke="#d8d2ca" strokeWidth="5"/><circle cx="28" cy="28" r={r} fill="none" stroke={x.color} strokeWidth="5" strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={offset}/></svg><strong>{fmt(x.pct)}</strong></div></div>})}</div>
+    <div className="sz-table-scroll"><table className="sz-table"><thead><tr><th>ZONE</th><th>DEF RANK</th><th>PLAYER FGA</th><th>FG%</th><th>PTS/SHOT</th><th>OPP FG%</th></tr></thead><tbody>{visible.map(x=><tr key={x.key}><td><b>{x.label}</b><small>{x.share.toFixed(1)}% shot share</small></td><td><span className="sz-rank" style={{color:x.color}}>{x.rank===null?"—":"#"+x.rank+" "+x.status}</span></td><td>{x.attempts}</td><td>{fmt(x.pct)}</td><td>{x.pps===null?"—":x.pps.toFixed(2)}</td><td>{fmt(x.allowedPct)}</td></tr>)}</tbody></table></div>
+   </div>
+   <div className="sz-source-note">Source: ESPN public shot-location data and verified opponent zone-defense snapshot. Only qualified defensive samples receive a rank. Corner threes use the source's left/right corner splits.</div>
   </section>;
  }
+
  function ZonesDashboard(){
   const selected=zonesSelectedProfile;
   const profileDate=playerZoneProfiles?.generated_at?new Date(playerZoneProfiles.generated_at).toLocaleString("en-CA",{timeZone:"America/Toronto",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"update unavailable";
