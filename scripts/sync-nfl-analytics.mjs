@@ -51,6 +51,10 @@ export function parseNFLBoxscore(summary, game, positionByPlayer = new Map()) {
         if (Array.isArray(raw)) labels.forEach((label, index) => { values[statKey(label)] = raw[index]; });
         else if (raw && typeof raw === "object") Object.assign(values, Object.fromEntries(Object.entries(raw).map(([k,v]) => [statKey(k),v])));
         const get = (...keys) => num(first(values, keys.map(statKey)));
+        const completionAttempt = first(values, ["catt", "cmpatt", "completionsattempts"]);
+        const completionAttemptMatch = typeof completionAttempt === "string" ? completionAttempt.match(/(\d+)\s*\/\s*(\d+)/) : null;
+        const passAttempts = get("ATT") ?? (completionAttemptMatch ? Number(completionAttemptMatch[2]) : null);
+        const passCompletions = get("CMP", "COMP") ?? (completionAttemptMatch ? Number(completionAttemptMatch[1]) : null);
         const position = athlete.position?.abbreviation || athlete.position?.name || athlete.position || positionByPlayer.get(String(athlete.id || "")) || "";
         const row = {
           playerId: String(athlete.id || ""), player: athlete.displayName || athlete.fullName || athlete.name || "",
@@ -63,7 +67,7 @@ export function parseNFLBoxscore(summary, game, positionByPlayer = new Map()) {
         };
         if (categoryName.includes("pass")) Object.assign(row, {
           passingYards: get("YDS","YDS"), passingTD: get("TD"), interceptions: get("INT"),
-          completions: get("CMP","COMP"), attempts: get("ATT","C/ATT")
+          completions: passCompletions, attempts: passAttempts
         });
         if (categoryName.includes("rush")) Object.assign(row, {
           rushingYards: get("YDS"), rushingAttempts: get("CAR","ATT"), rushingTD: get("TD")
