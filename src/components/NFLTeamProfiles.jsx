@@ -162,11 +162,11 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart { width:100%!important; min-width:0!important; max-width:100%!important; height:auto!important; }
       .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart-wrap { width:100%!important; max-width:100%!important; min-width:0!important; margin-left:0!important; overflow:hidden!important; }
       .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart-card { padding:4px 0!important; }
-      .nfl-team-profile-compact #nfl-player-profile .nfl-opportunity-share { display:block!important; width:100%!important; max-width:100%!important; min-width:0!important; box-sizing:border-box!important; overflow:hidden!important; }
-      .nfl-team-profile-compact #nfl-player-profile .nfl-opportunity-share > div { min-width:0!important; max-width:100%!important; box-sizing:border-box!important; }
-      .nfl-team-profile-compact #nfl-player-profile .nfl-opportunity-share table { display:table!important; width:100%!important; min-width:0!important; max-width:100%!important; table-layout:fixed!important; }
-      .nfl-team-profile-compact #nfl-player-profile .nfl-opportunity-share th,
-      .nfl-team-profile-compact #nfl-player-profile .nfl-opportunity-share td { min-width:0!important; padding-left:2px!important; padding-right:2px!important; white-space:normal!important; overflow-wrap:anywhere!important; word-break:break-word!important; }
+      .nfl-team-profile-compact .nfl-opportunity-share { display:block!important; width:100%!important; max-width:100%!important; min-width:0!important; box-sizing:border-box!important; overflow:hidden!important; }
+      .nfl-team-profile-compact .nfl-opportunity-share > div { width:100%!important; min-width:0!important; max-width:100%!important; box-sizing:border-box!important; overflow-x:hidden!important; }
+      .nfl-team-profile-compact .nfl-opportunity-share table { display:table!important; width:100%!important; min-width:0!important; max-width:100%!important; table-layout:fixed!important; }
+      .nfl-team-profile-compact .nfl-opportunity-share th,
+      .nfl-team-profile-compact .nfl-opportunity-share td { min-width:0!important; padding-left:2px!important; padding-right:2px!important; white-space:normal!important; overflow-wrap:anywhere!important; word-break:break-word!important; }
     }
   `}</style><section id="nfl-team-profiles" className="nfl-section nfl-team-profiles nfl-team-profile-compact" style={standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:undefined}>
     <div className="nfl-section-head"><div><div className="eyebrow">{standalone&&selectedTeam?"NFL TEAM PROFILE":"TONIGHT'S TEAMS"}</div><h3>{standalone&&selectedTeam?teamName:"Open a team profile"}</h3></div>{standalone&&selectedTeam?<button type="button" className="nfl-profile-back" onClick={onBackToMatchups}>Back to matchups</button>:<span className="nfl-count">{teams.length} teams playing</span>}</div>
