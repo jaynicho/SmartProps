@@ -337,7 +337,7 @@ export default function App(){
     <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 800 350" role="img" aria-label={"Shot zone efficiency for "+(viewProfile?.name||"player")}>
      <defs><linearGradient id="szWoodShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a3425" stopOpacity=".08"/><stop offset="100%" stopColor="#251b15" stopOpacity=".2"/></linearGradient></defs>
      <polygon className="sz-floor-base" points="150,70 650,70 760,330 40,330" fill="#172635"/>
-     {rows.map(x=><g key={x.key} className="sz-zone-shape" opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .18 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : .96} stroke={x.color} strokeWidth="3.6" strokeOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : 1}>
+     {rows.map(x=><g key={x.key} className="sz-zone-shape" style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .18 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : .96} stroke={x.color} strokeWidth="3.6" strokeOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : 1}>
       {x.key==="above_break_3"?<path d="M195 180 C260 260 540 260 605 180 L690 180 L760 330 L40 330 L110 180 Z"/>:null}
       {x.key==="corner_left"?<polygon points="150,70 210,70 160,180 110,180"/>:null}
       {x.key==="corner_right"?<polygon points="590,70 650,70 690,180 640,180"/>:null}
@@ -349,7 +349,7 @@ export default function App(){
      <g fill="none" stroke="#a9bdcc" strokeWidth="2" strokeOpacity=".8"><rect x="372" y="18" width="56" height="36" rx="2" fill="#28323a" stroke="#d8d0c5"/><rect x="389" y="34" width="22" height="15"/><circle cx="400" cy="56" r="8" stroke="#b85d43"/></g>
      {visible.map(badge)}
     </svg></div>
-    <div className="sz-mobile-zones">{visible.map(x=><div key={x.key} className="sz-mobile-zone" style={{borderLeftColor:x.color}}><b>{x.label}</b><span>{fmt(x.pct)} FG · {x.attempts} FGA</span><small>{x.rank===null?"Defense unranked":"DEF #"+x.rank+"/30 · "+x.status}</small></div>)}</div>
+    <div className="sz-mobile-zones">{visible.map(x=><div key={x.key} className="sz-mobile-zone" style={{borderLeftColor:x.color,"--zone-color":x.color}}><b>{x.label}</b><span>{fmt(x.pct)} FG · {x.attempts} FGA</span><small style={{color:x.rank===null?"#526477":x.rank<=5?"#a51d22":x.rank<=10?"#a34617":x.rank<=20?"#775600":"#116a45"}}>{x.rank===null?"Defense unranked":"DEF #"+x.rank+"/30 · "+x.status}</small></div>)}</div>
     <div className="sz-legend"><span><i style={{background:"#a8423f"}}/>Toughest · 1–5</span><span><i style={{background:"#b85d43"}}/>Tough · 6–10</span><span><i style={{background:"#c49a45"}}/>Middle · 11–20</span><span><i style={{background:"#4e8c72"}}/>Soft · 21–30</span><span><i style={{background:"#59636d"}}/>Unranked</span></div>
    </div>
    <div className="sz-lower-card"><div className="sz-card-top"><b>TOP SCORING ZONES · Volume & Efficiency</b><span>Ranked by player FGA</span></div>
