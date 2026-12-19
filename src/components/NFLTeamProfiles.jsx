@@ -147,8 +147,10 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     return {total,missing,gameCount:selected.size,rows:[...totals.values()].map(r=>({...r,gp:r.games.size,avg:r.games.size?r.total/r.games.size:null,share:total>0?100*r.total/total:null})).sort((a,b)=>b.total-a.total||a.p.player.localeCompare(b.p.player))};
   },[data,teamId,shareMetric,shareWindow]);
   const similarPerformanceData = useMemo(() => {
-    if (!player || !opponentTeam?.id || !activeMarket) return { rows: [], missingLines: true };
-    const archivedEvents = new Map((propData?.events || []).map(event => [String(event.gameId), event]));
+    const benchmarkLine = Number(fdLine?.line);
+    if (!player || !opponentTeam?.id || !activeMarket || !Number.isFinite(benchmarkLine)) {
+      return { rows: [], missingLine: !Number.isFinite(benchmarkLine) };
+    }
     const positionMatches = candidate => player.position === "RB"
       ? candidate.position === "RB" || candidate.position === "FB"
       : candidate.position === player.position;
@@ -159,27 +161,20 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         if (String(game.opponentId) !== String(opponentTeam.id) || !game.gameId || !game.gameDate) return;
         const result = game[activeMarket];
         if (result === null || result === undefined || !Number.isFinite(Number(result))) return;
-        const archived = archivedEvents.get(String(game.gameId));
-        if (!archived || !["LOCKED_PREGAME","ARCHIVE_CLOSING"].includes(archived.lineStatus) || String(archived.bookmaker || "").toLowerCase() !== "fanduel") return;
-        const outcomes = (archived.outcomes || []).filter(outcome => outcome.market === activeMarket && String(outcome.side || "Over").toLowerCase() === "over");
-        const candidateId = normalizeId(candidate.playerId);
-        const line = outcomes.find(outcome => candidateId && normalizeId(outcome.playerId) === candidateId)
-          || outcomes.find(outcome => normalize(outcome.player) === normalize(candidate.player));
-        if (!line || line.line === null || line.line === undefined || !Number.isFinite(Number(line.line))) return;
-        const diff = Number(result) - Number(line.line);
+        const diff = Number(result) - benchmarkLine;
         rows.push({
           gameId: String(game.gameId), gameDate: game.gameDate, team: game.team || candidate.team,
           teamAbbreviation: game.teamAbbreviation || candidate.teamAbbreviation || "",
-          player: candidate.player, playerId: candidate.playerId, line: Number(line.line),
-          odds: line.odds ?? null, result: Number(result), diff,
-          diffPct: Number(line.line) !== 0 ? diff / Number(line.line) * 100 : null,
+          player: candidate.player, playerId: candidate.playerId, line: benchmarkLine,
+          result: Number(result), diff,
+          diffPct: benchmarkLine !== 0 ? diff / benchmarkLine * 100 : null,
           hit: diff > 0
         });
       });
     });
     rows.sort((a,b) => String(b.gameDate).localeCompare(String(a.gameDate)));
-    return { rows, missingLines: rows.length === 0 };
-  }, [data, propData, player, opponentTeam?.id, activeMarket]);
+    return { rows, missingLine: false };
+  }, [data, player, opponentTeam?.id, activeMarket, fdLine?.line]);
   const similarRows = similarWindow === "Season" ? similarPerformanceData.rows
     : similarPerformanceData.rows.slice(0, Number(similarWindow.slice(1)));
   const similarAvgDiff = similarRows.length ? similarRows.reduce((sum,row)=>sum+row.diff,0)/similarRows.length : null;
@@ -336,9 +331,9 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
             </table>
           </div>
         </> : <div style={{background:"#f8fafc",border:"1px solid #cbd5e1",borderRadius:8,padding:11,fontSize:12,color:"#475569",lineHeight:1.5}}>
-          {similarPerformanceData.missingLines
-            ? "No comparable FanDuel closing lines are archived for this opponent and market yet. Similar-player results will appear as verified pregame lines are saved at kickoff."
-            : "No comparable performances are available for this filter."}
+          {similarPerformanceData.missingLine
+            ? "A current FanDuel line is needed to grade similar players' performances against this defense."
+            : "No similar-position game results against this defense are available for this filter."}
         </div>}
       </div>
       <div className="nfl-opportunity-share" style={{...sectionCard,padding:10,minWidth:0,boxSizing:"border-box"}}>
