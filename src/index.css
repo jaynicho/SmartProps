@@ -2501,3 +2501,24 @@
   .sp-ask-page .sp-chat-metrics b{font-size:12px;white-space:normal}
 }
 
+
+/* Structured NFL Ask AI breakdown: readable, responsive RotoBot-style sections */
+.sp-ask-page .sp-chat-structured{display:flex;flex-direction:column;gap:11px;min-width:0;color:#d7e4ef;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.sp-ask-page .sp-chat-verdict{color:#f4f9ff;font-size:15px;font-weight:900;line-height:1.35}
+.sp-ask-page .sp-chat-subhead{color:#9fc4df;font-size:11px;font-weight:800;letter-spacing:.025em}
+.sp-ask-page .sp-chat-analysis-points{display:flex;flex-direction:column;gap:11px;min-width:0}
+.sp-ask-page .sp-chat-analysis-point{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sp-ask-page .sp-chat-analysis-point>b{color:#f0f6fc;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.045em}
+.sp-ask-page .sp-chat-analysis-point>span{color:#c7d6e3;font-size:12px;line-height:1.55}
+.sp-ask-page .sp-chat-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
+.sp-ask-page .sp-chat-pills>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:9px 8px;border:1px solid #405a70;border-radius:7px;background:#132435;box-sizing:border-box}
+.sp-ask-page .sp-chat-pills small{color:#9eb6c9;font-size:9px;font-weight:900;letter-spacing:.05em}
+.sp-ask-page .sp-chat-pills b{color:#f4f8fc;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:480px){
+ .sp-ask-page .sp-chat-structured{gap:10px}
+ .sp-ask-page .sp-chat-verdict{font-size:14px}
+ .sp-ask-page .sp-chat-analysis-points{gap:10px}
+ .sp-ask-page .sp-chat-pills{grid-template-columns:minmax(0,1fr)}
+ .sp-ask-page .sp-chat-pills>div{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px}
+ .sp-ask-page .sp-chat-pills b{text-align:right}
+}
