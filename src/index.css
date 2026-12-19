@@ -2657,3 +2657,11 @@
     width:124px!important;height:124px!important;min-width:124px!important;max-width:124px!important;flex:0 0 124px!important;
   }
 }
+
+
+/* Keep matchup header team marks large and prevent flex shrinking. */
+#root .sp-app .nfl-matchup-title .nfl-team-open-profile img{
+  width:64px!important;height:64px!important;min-width:64px!important;max-width:64px!important;flex:0 0 64px!important;object-fit:contain!important;
+}
+#root .sp-app .nfl-matchup-title>b{align-items:center!important;gap:14px!important;}
+#root .sp-app .nfl-matchup-title .nfl-team-open-profile{display:inline-flex!important;align-items:center!important;gap:9px!important;font-size:21px!important;}
