@@ -225,30 +225,6 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       </div>
 
       <div style={sectionCard}>
-        <div style={{fontWeight:950,color:"#075985",fontSize:18}}>Opportunity Share</div>
-        <div style={{fontSize:12,color:"#475569",margin:"4px 0 10px"}}>{teamName} · Team usage</div>
-        <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:8}}>
-          {[["L3","L3"],["L6","L6"],["L10","L10"],["Season","SZN"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareWindow===v} onClick={()=>setShareWindow(v)} style={{padding:"7px 12px",border:0,borderRadius:7,background:shareWindow===v?"#0369a1":"#e2e8f0",color:shareWindow===v?"white":"#334155",fontWeight:800}}>{l}</button>)}
-        </div>
-        <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:8}}>
-          {[["targets","Targets"],["rushingAttempts","Rushing"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareMetric===v} onClick={()=>setShareMetric(v)} style={{padding:"7px 12px",border:0,borderRadius:7,background:shareMetric===v?"#0369a1":"#e2e8f0",color:shareMetric===v?"white":"#334155",fontWeight:800}}>{l}</button>)}
-        </div>
-        <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:10}}>
-          {["All","WR","RB","TE","QB"].map(v=><button key={v} type="button" aria-pressed={sharePosition===v} onClick={()=>setSharePosition(v)} style={{padding:"6px 10px",border:0,borderRadius:7,background:sharePosition===v?"#cbd5e1":"#e2e8f0",color:"#1e293b",fontWeight:800}}>{v}</button>)}
-        </div>
-        <div style={{fontSize:13,color:"#334155",marginBottom:8}}>{shareWindow==="Season"?"Season":shareWindow} · {shareData.gameCount} team games · {shareData.total} recorded {shareMetric==="targets"?"targets":"carries"}</div>
-        {shareData.missing>0&&<div style={{fontSize:12,color:"#92400e",marginBottom:8}}>Some player-game values are missing. Shares use recorded opportunities only.</div>}
-        {shareData.total>0?<div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",fontSize:13,textAlign:"left",color:"#1e293b"}}>
-          <thead><tr style={{color:"#475569",fontSize:11}}>{["#","NAME","GP","AVG","TOTAL","SHARE"].map(h=><th key={h} style={{padding:"8px 4px",textAlign:h==="NAME"?"left":"right"}}>{h}</th>)}</tr></thead>
-          <tbody>{shareData.rows.map((r,i)=>({...r,rank:i+1})).filter(r=>sharePosition==="All"||r.p.position===sharePosition||(sharePosition==="RB"&&r.p.position==="FB")).map(r=><tr key={r.p.playerId} style={{background:String(r.p.playerId)===String(playerId)?"#dbeafe":"transparent",borderTop:"1px solid #dbe3ec"}}>
-            <td style={{padding:"9px 4px",textAlign:"right"}}>{r.rank}</td><td style={{padding:"9px 4px"}}><b>{r.p.player}</b><small style={{display:"block",color:"#64748b"}}>{r.p.position}</small></td>
-            <td style={{textAlign:"right",padding:"9px 4px"}}>{r.gp}</td><td style={{textAlign:"right",padding:"9px 4px"}}>{fmt(r.avg)}</td><td style={{textAlign:"right",padding:"9px 4px"}}>{r.total}</td><td style={{textAlign:"right",padding:"9px 4px",fontWeight:900,color:"#0369a1"}}>{fmt(r.share)}%</td>
-          </tr>)}</tbody>
-        </table></div>:<div style={{fontSize:13,color:"#64748b"}}>No recorded team opportunities available for this selection.</div>}
-        <div style={{fontSize:11,color:"#64748b",marginTop:8}}>Share = player opportunities ÷ recorded team opportunities. Position filters do not change the team denominator. AVG is per game with recorded player data.</div>
-      </div>
-
-      <div style={sectionCard}>
         <div><div style={{fontWeight:900,color:"#075985",letterSpacing:".06em",fontSize:13}}>UNIFIED PLAYER RESEARCH</div><div style={{fontSize:12,color:"#475569"}}>{player.player} · game log, matchup & FanDuel reference</div></div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:8,marginTop:12}}>
           {[[ "SEASON AVG",getSeason(player,activeMarket) ],["L5 AVG",average(windows.L5,activeMarket)],["L10 AVG",average(windows.L10,activeMarket)],["L15 AVG",average(windows.L15,activeMarket)],["L20 AVG",average(windows.L20,activeMarket)],["GAMES",player.season?.gamesPlayed]].map(([label,value])=><div key={label} style={metricCard}><small style={{fontSize:10,fontWeight:900,color:"#475569"}}>{label}</small><div style={{fontSize:21,fontWeight:950,color:"#0f172a",marginTop:4}}>{fmt(value)}</div></div>)}
@@ -269,6 +245,30 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           <AskAnything key={"nfl-"+player.playerId} initialLeague="NFL" nflData={data} nflPropData={propData} nflInjuryData={injuryData} contextPlayer={{name:player.player,team:teamName,id:player.playerId,position:player.position}} compact />
         </div>
       </div>
+      <div className="nfl-opportunity-share" style={{...sectionCard,padding:10,minWidth:0,boxSizing:"border-box"}}>
+        <div style={{fontWeight:950,color:"#075985",fontSize:18}}>Opportunity Share</div>
+        <div style={{fontSize:12,color:"#475569",margin:"4px 0 10px"}}>{teamName} · Team usage</div>
+        <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:8}}>
+          {[["L3","L3"],["L6","L6"],["L10","L10"],["Season","SZN"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareWindow===v} onClick={()=>setShareWindow(v)} style={{padding:"7px 12px",border:0,borderRadius:7,background:shareWindow===v?"#0369a1":"#e2e8f0",color:shareWindow===v?"white":"#334155",fontWeight:800}}>{l}</button>)}
+        </div>
+        <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:8}}>
+          {[["targets","Targets"],["rushingAttempts","Rushing"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareMetric===v} onClick={()=>setShareMetric(v)} style={{padding:"7px 12px",border:0,borderRadius:7,background:shareMetric===v?"#0369a1":"#e2e8f0",color:shareMetric===v?"white":"#334155",fontWeight:800}}>{l}</button>)}
+        </div>
+        <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:10}}>
+          {["All","WR","RB","TE","QB"].map(v=><button key={v} type="button" aria-pressed={sharePosition===v} onClick={()=>setSharePosition(v)} style={{padding:"6px 10px",border:0,borderRadius:7,background:sharePosition===v?"#cbd5e1":"#e2e8f0",color:"#1e293b",fontWeight:800}}>{v}</button>)}
+        </div>
+        <div style={{fontSize:13,color:"#334155",marginBottom:8}}>{shareWindow==="Season"?"Season":shareWindow} · {shareData.gameCount} team games · {shareData.total} recorded {shareMetric==="targets"?"targets":"carries"}</div>
+        {shareData.missing>0&&<div style={{fontSize:12,color:"#92400e",marginBottom:8}}>Some player-game values are missing. Shares use recorded opportunities only.</div>}
+        {shareData.total>0?<div style={{width:"100%",minWidth:0}}><table style={{width:"100%",tableLayout:"fixed",borderCollapse:"collapse",fontSize:12,textAlign:"left",color:"#1e293b"}}>
+          <thead><tr style={{color:"#475569",fontSize:11}}>{["#","NAME","GP","AVG","TOTAL","SHARE"].map(h=><th key={h} style={{padding:"6px 2px",width:h==="#"?"6%":h==="NAME"?"34%":h==="SHARE"?"18%":"14%",textAlign:h==="NAME"?"left":"right"}}>{h}</th>)}</tr></thead>
+          <tbody>{shareData.rows.map((r,i)=>({...r,rank:i+1})).filter(r=>sharePosition==="All"||r.p.position===sharePosition||(sharePosition==="RB"&&r.p.position==="FB")).map(r=><tr key={r.p.playerId} style={{background:String(r.p.playerId)===String(playerId)?"#dbeafe":"transparent",borderTop:"1px solid #dbe3ec"}}>
+            <td style={{padding:"6px 2px",textAlign:"right"}}>{r.rank}</td><td style={{padding:"6px 2px"}}><b style={{overflowWrap:"anywhere",lineHeight:1.15}}>{r.p.player}</b><small style={{display:"block",color:"#64748b"}}>{r.p.position}</small></td>
+            <td style={{textAlign:"right",padding:"6px 2px"}}>{r.gp}</td><td style={{textAlign:"right",padding:"6px 2px"}}>{fmt(r.avg)}</td><td style={{textAlign:"right",padding:"6px 2px"}}>{r.total}</td><td style={{textAlign:"right",padding:"6px 2px",fontWeight:900,color:"#0369a1"}}>{fmt(r.share)}%</td>
+          </tr>)}</tbody>
+        </table></div>:<div style={{fontSize:13,color:"#64748b"}}>No recorded team opportunities available for this selection.</div>}
+        <div style={{fontSize:11,color:"#64748b",marginTop:8}}>Share = player opportunities ÷ recorded team opportunities. Position filters do not change the team denominator. AVG is per game with recorded player data.</div>
+      </div>
+
     </div>}
   </section></>;
 }
