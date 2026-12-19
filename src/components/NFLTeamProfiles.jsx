@@ -153,14 +153,14 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     .nfl-team-profile-compact #nfl-player-profile [style*="border:1px solid"]:not(button):not(input):not(select) { border-color:transparent!important; }
     .nfl-team-profile-compact #nfl-player-profile > div[style*="background"] { margin-top:10px!important; }
       .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart { display:block; width:100%!important; min-width:0!important; max-width:100%!important; height:auto!important; }
-      .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart-wrap { display:block; width:calc(100% + 10px); max-width:none; min-width:0; margin-left:-10px; overflow:hidden!important; padding-bottom:0; }
+      .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart-wrap { display:block; width:calc(100% + 20px); max-width:none; min-width:0; margin-left:-20px; overflow:hidden!important; padding-bottom:0; }
     .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart-card { border:0!important; box-shadow:none!important; padding:4px 0!important; background:transparent!important; border-radius:0!important; }
     .nfl-team-profile-compact #nfl-player-profile [style*="fontSize: 12px"] { font-size:13px!important; }
     .nfl-team-profile-compact #nfl-player-profile [style*="fontSize: 13px"] { font-size:14px!important; }
     @media (max-width:600px) {
       .nfl-team-profile-compact #nfl-player-profile { padding:8px!important; }
         .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart { width:100%!important; min-width:0!important; max-width:100%!important; height:auto!important; }
-        .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart-wrap { width:calc(100% + 6px); max-width:none; margin-left:-6px; overflow:hidden!important; }
+        .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart-wrap { width:calc(100% + 12px); max-width:none; margin-left:-12px; overflow:hidden!important; }
       .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart-card { padding:4px 0!important; }
     }
   `}</style><section id="nfl-team-profiles" className="nfl-section nfl-team-profiles nfl-team-profile-compact" style={standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:undefined}>
