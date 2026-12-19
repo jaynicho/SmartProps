@@ -271,7 +271,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         </div>
         <div style={{display:"flex",alignItems:"center",gap:18,flexWrap:"nowrap",overflowX:"auto",overflowY:"hidden",whiteSpace:"nowrap",width:"100%",maxWidth:"100%",paddingBottom:3,marginBottom:8,WebkitOverflowScrolling:"touch"}}>
           <div style={{display:"flex",alignItems:"center",gap:3,flex:"0 0 auto"}}>
-            {["All","WR","RB","TE"].map(v=><button key={v} type="button" aria-pressed={sharePosition===v} onClick={()=>setSharePosition(v)} style={{flex:"0 0 auto",minWidth:42,minHeight:38,padding:"9px 11px",border:0,borderRadius:8,background:sharePosition===v?"#cbd5e1":"#e2e8f0",color:"#1e293b",fontWeight:850,fontSize:14,lineHeight:1.2,touchAction:"manipulation"}}>{v}</button>)}
+            {["All","WR","RB","TE"].map(v=><button key={v} type="button" aria-pressed={sharePosition===v} onClick={()=>setSharePosition(v)} style={{flex:"0 0 auto",minWidth:42,minHeight:38,padding:"9px 11px",border:0,borderRadius:8,background:sharePosition===v?"#cbd5e1":"#e2e8f0",color:"#1e293b",fontWeight:850,fontSize:12,lineHeight:1.2,touchAction:"manipulation"}}>{v}</button>)}
           </div>
           <div style={{display:"flex",alignItems:"center",gap:3,flex:"0 0 auto"}}>
             {[["L3","L3"],["L6","L6"],["L10","L10"],["Season","SZN"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareWindow===v} onClick={()=>setShareWindow(v)} style={{flex:"0 0 auto",padding:"5px 6px",border:0,borderRadius:7,background:shareWindow===v?"#0369a1":"#e2e8f0",color:shareWindow===v?"white":"#334155",fontWeight:800,fontSize:10,lineHeight:1.2}}>{l}</button>)}
