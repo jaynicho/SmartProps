@@ -100,6 +100,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   };
   const roster = useMemo(() => (data?.players||[]).filter(p=>String(p.teamId||p.games?.[0]?.teamId||"")===String(teamId)&&POSITIONS.includes(p.position)&&(!rosterFeedFresh||currentRosterIds.has(String(p.playerId)))).sort((a,b)=>POSITIONS.indexOf(a.position)-POSITIONS.indexOf(b.position)||a.player.localeCompare(b.player)),[data,teamId,rosterFeedFresh]);
   const player = roster.find(p=>String(p.playerId)===String(playerId)) || null;
+  useEffect(()=>{if(!player)return;setShareMetric(player.position==="WR"||player.position==="TE"?"targets":"rushingAttempts");setSharePosition(["WR","RB","TE"].includes(player.position)?player.position:"All");},[playerId,player?.position]);
   useEffect(()=>{if(!playerId||!player)return;requestAnimationFrame(()=>document.getElementById("nfl-player-profile")?.scrollIntoView({behavior:"smooth",block:"start"}));},[playerId,player]);
   const positionTabs = ["QB","RB","WR","TE","STATUS"];
   const unavailableRoster = roster.filter(p=>["out","unknown","warning"].includes(playerAvailability(p).kind));
