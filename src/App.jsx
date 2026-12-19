@@ -321,7 +321,7 @@ export default function App(){
    const pct=x.pct===null?"—":x.pct.toFixed(1)+"%";
    return <g key={x.key}>
     <g className="sz-desktop-callout"><line x1={lineX} y1={lineY} x2={p.cx} y2={p.cy} stroke={x.color} strokeWidth="2" strokeOpacity=".95"/>
-    </g><circle className="sz-zone-marker" data-def-rank={x.rank??"unranked"} cx={p.cx} cy={p.cy} r="23" fill={x.color} style={{fill:x.color,stroke:"#ffffff"}} fillOpacity="1" stroke="#ffffff" strokeWidth="2.5"/>
+    </g><circle className="sz-zone-marker" data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} cx={p.cx} cy={p.cy} r="23" fill={x.color} style={{fill:x.color,stroke:"#ffffff"}} fillOpacity="1" stroke="#ffffff" strokeWidth="2.5"/>
     <circle cx={p.cx} cy={p.cy} r="18" fill="none" stroke="#ffffff" strokeWidth="1.5" strokeOpacity=".85"/>
     <text className="sz-ring-label" x={p.cx} y={p.cy+4} textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="900">{pct}</text>
     <g className="sz-desktop-callout"><rect x={boxX} y={boxY} width={boxW} height={boxH} rx="7" fill={x.color} fillOpacity="1" stroke="#ffffff" strokeWidth="1.8"/>
@@ -337,7 +337,7 @@ export default function App(){
     <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 800 350" role="img" aria-label={"Shot zone efficiency for "+(viewProfile?.name||"player")}>
      <defs><linearGradient id="szWoodShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a3425" stopOpacity=".08"/><stop offset="100%" stopColor="#251b15" stopOpacity=".2"/></linearGradient></defs>
      <polygon className="sz-floor-base" points="150,70 650,70 760,330 40,330" fill="#172635"/>
-     {rows.map(x=><g key={x.key} className="sz-zone-shape" data-zone={x.key} data-def-rank={x.rank??"unranked"} style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .18 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : .96} stroke={x.color} strokeWidth="3.6" strokeOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : 1}>
+     {rows.map(x=><g key={x.key} className="sz-zone-shape" data-zone={x.key} data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .18 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : .96} stroke={x.color} strokeWidth="3.6" strokeOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : 1}>
       {x.key==="above_break_3"?<path style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} d="M195 180 C260 260 540 260 605 180 L690 180 L760 330 L40 330 L110 180 Z"/>:null}
       {x.key==="corner_left"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="150,70 210,70 160,180 110,180"/>:null}
       {x.key==="corner_right"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="590,70 650,70 690,180 640,180"/>:null}
