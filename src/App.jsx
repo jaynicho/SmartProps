@@ -288,7 +288,7 @@ export default function App(){
    const allowed=Number(d?.fga_allowed)||0,allowedPct=Number.isFinite(Number(d?.fg_pct_allowed))?Number(d.fg_pct_allowed):null;
    const rank=d?.sample_status==="qualified"&&Number.isFinite(Number(d?.defensive_rank))?Number(d.defensive_rank):null;
    const status=rank===null?"UNRANKED":rank<=5?"TOUGHEST":rank<=10?"TOUGH":rank<=20?"MIDDLE":"SOFT";
-   const color=rank===null?"#59636d":rank<=5?"#a8423f":rank<=10?"#b85d43":rank<=20?"#c49a45":"#4e8c72";
+   const color=rank===null?"#48A9E8":rank<=5?"#F0645A":rank<=10?"#F28A55":rank<=20?"#F0C653":"#42D39A";
    return {source,label,key,type,point,p,d,attempts,pct,allowed,allowedPct,rank,status,color,share:Number(p?.shot_share_pct)||0,pps:Number.isFinite(Number(p?.points_per_shot))?Number(p.points_per_shot):null};
   });
   const visible=rows.filter(x=>shotFilter==="All shots"||x.type===shotFilter),total=visible.reduce((n,x)=>n+x.attempts,0),made=visible.reduce((n,x)=>n+(Number(x.p?.fgm)||0),0);
@@ -321,12 +321,12 @@ export default function App(){
    const pct=x.pct===null?"—":x.pct.toFixed(1)+"%";
    return <g key={x.key}>
     <line x1={lineX} y1={lineY} x2={p.cx} y2={p.cy} stroke={x.color} strokeWidth="2" strokeOpacity=".95"/>
-    <circle cx={p.cx} cy={p.cy} r="23" fill="#101923" fillOpacity=".96" stroke={x.color} strokeWidth="3"/>
-    <circle cx={p.cx} cy={p.cy} r="18" fill="none" stroke={x.color} strokeWidth="1" strokeOpacity=".45"/>
+    <circle cx={p.cx} cy={p.cy} r="23" fill={x.color} fillOpacity=".94" stroke="#ffffff" strokeWidth="2.5"/>
+    <circle cx={p.cx} cy={p.cy} r="18" fill="none" stroke="#ffffff" strokeWidth="1.5" strokeOpacity=".85"/>
     <text x={p.cx} y={p.cy+4} textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="900">{pct}</text>
-    <rect x={boxX} y={boxY} width={boxW} height={boxH} rx="7" fill="#101923" fillOpacity=".98" stroke={x.color} strokeWidth="1.5"/>
-    <text x={boxX+9} y={boxY+14} fill="#f5f8fc" fontSize="10" fontWeight="850">{short} · {label}</text>
-    <text x={boxX+9} y={boxY+27} fill="#c4d0dc" fontSize="9" fontWeight="650">{x.attempts} FGA</text>
+    <rect x={boxX} y={boxY} width={boxW} height={boxH} rx="7" fill="#24384b" fillOpacity=".99" stroke={x.color} strokeWidth="2"/>
+    <text x={boxX+9} y={boxY+14} fill="#ffffff" fontSize="10" fontWeight="900">{short} · {label}</text>
+    <text x={boxX+9} y={boxY+27} fill="#f1f6fb" fontSize="9" fontWeight="750">{x.attempts} FGA</text>
    </g>;
   };
   return <section className="pm-court-module sz-matte-module">
