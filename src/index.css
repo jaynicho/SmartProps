@@ -2912,3 +2912,15 @@
 }
 #root .sp-app .sz-matte-module .sz-mobile-zone b,
 #root .sp-app .sz-matte-module .sz-mobile-zone span { color:#172635!important; }
+
+/* Defensive zone map: tier is the sole color source for shapes and markers. */
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="toughest"] { --zone-color:#c83d48!important; }
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="tough"] { --zone-color:#e98532!important; }
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="middle"] { --zone-color:#d5bd32!important; }
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="soft"] { --zone-color:#15965b!important; }
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="unranked"] { --zone-color:#60758a!important; }
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape > :is(path,polygon) { fill:var(--zone-color)!important; stroke:var(--zone-color)!important; fill-opacity:1!important; }
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="toughest"] { fill:#c83d48!important; }
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="tough"] { fill:#e98532!important; }
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="middle"] { fill:#d5bd32!important; }
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="soft"] { fill:#15965b!important; }
