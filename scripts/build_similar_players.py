@@ -64,6 +64,19 @@ def main():
     )
 
     output = {}
+    # Keep only the two highest-volume players from each team in each game,
+    # within the same position/stat group. Rank on the entering season average.
+    candidates = {}
+    minimum_entering_avg = {
+        ("WR", "rec_yds"): 25.0,
+        ("RB", "rush_yds"): 20.0,
+        ("WR", "receptions"): 2.5,
+        ("RB", "receptions"): 2.5,
+        ("TE", "rec_yds"): 15.0,
+        ("TE", "receptions"): 2.5,
+        ("QB", "pass_yds"): 100.0,
+    }
+
     for stat_key, column in STATS_MAP.items():
         # A player's baseline for a game uses only their earlier weekly results.
         # Null stat values for a recorded game count as zero; absent games do not.
@@ -91,17 +104,35 @@ def main():
         )
 
         for row in prepared.iter_rows(named=True):
+            opponent = str(row["opponent_team"]).upper()
+            position = str(row["position"]).upper()
+            team = str(row["team"]).upper()
+            floor = minimum_entering_avg.get((position, stat_key), 0.0)
+            baseline = float(row["entering_avg"])
+            if baseline < floor:
+                continue
+
+            # One game/team/position/stat bucket; depth players beyond the top two
+            # cannot inflate the defense's comparison sample.
+            group_key = (opponent, position, stat_key, team, int(row["week"]))
+            candidates.setdefault(group_key, []).append(row)
+
+    for (opponent, position, stat_key, team, week), group_rows in candidates.items():
+        top_rows = sorted(
+            group_rows,
+            key=lambda row: (float(row["entering_avg"]), str(row["player_name"])),
+            reverse=True,
+        )[:2]
+        for row in top_rows:
             baseline = float(row["entering_avg"])
             result = float(row["value"])
             diff = result - baseline
-            opponent = str(row["opponent_team"]).upper()
-            position = str(row["position"]).upper()
             diff_pct = (diff / baseline) * 100 if baseline else None
 
             output.setdefault(opponent, {}).setdefault(position, {}).setdefault(stat_key, []).append({
                 "date": str(row["gameday"]),
-                "week": int(row["week"]),
-                "team": str(row["team"]),
+                "week": week,
+                "team": team,
                 "player": str(row["player_name"]),
                 "baseline": round(baseline, 1),
                 "avg_season": round(float(row["avg_season"]), 1) if row["avg_season"] is not None else None,
