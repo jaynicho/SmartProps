@@ -158,7 +158,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     .nfl-team-profile-compact #nfl-player-profile [style*="fontSize: 13px"] { font-size:14px!important; }
     @media (max-width:600px) {
       .nfl-team-profile-compact #nfl-player-profile { padding:8px!important; }
-      .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart { min-width:900px!important; max-height:none!important; }
+      .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart { width:100%!important; min-width:0!important; height:430px!important; max-height:none!important; }
     }
   `}</style><section id="nfl-team-profiles" className="nfl-section nfl-team-profiles nfl-team-profile-compact" style={standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:undefined}>
     <div className="nfl-section-head"><div><div className="eyebrow">{standalone&&selectedTeam?"NFL TEAM PROFILE":"TONIGHT'S TEAMS"}</div><h3>{standalone&&selectedTeam?teamName:"Open a team profile"}</h3></div>{standalone&&selectedTeam?<button type="button" className="nfl-profile-back" onClick={onBackToMatchups}>Back to matchups</button>:<span className="nfl-count">{teams.length} teams playing</span>}</div>
