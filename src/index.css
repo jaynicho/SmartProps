@@ -2579,3 +2579,21 @@
     max-width:none!important;
   }
 }
+
+
+/* Make the selected NFL team logo prominent in the profile heading. */
+#root .sp-app .nfl-team-profile-title h4 img{
+  width:58px!important;
+  height:58px!important;
+  min-width:58px!important;
+  flex:0 0 58px!important;
+  object-fit:contain!important;
+}
+@media(max-width:600px){
+  #root .sp-app .nfl-team-profile-title h4 img{
+    width:68px!important;
+    height:68px!important;
+    min-width:68px!important;
+    flex:0 0 68px!important;
+  }
+}
