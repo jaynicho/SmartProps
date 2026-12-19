@@ -55,7 +55,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const [market,setMarket] = useState("");
   const [activePosition,setActivePosition] = useState("QB");
   const [manualLine,setManualLine] = useState("");
-  const [shareMetric,setShareMetric] = useState("targets");
+  const [shareMetric,setShareMetric] = useState("rushingAttempts");
   const [shareWindow,setShareWindow] = useState("Season");
   const [sharePosition,setSharePosition] = useState("All");
   const today = dateKey(new Date().toISOString());
@@ -259,11 +259,11 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         <div style={{fontSize:12,color:"#475569",margin:"4px 0 8px"}}>{teamName} · Team usage</div>
         <div style={{background:"#dbeafe",border:"2px solid #60a5fa",borderRadius:10,padding:"12px",marginBottom:12,color:"#1e3a5f",fontSize:13,lineHeight:1.55}}>
           <div style={{fontWeight:950,color:"#075985",fontSize:14,letterSpacing:".04em",marginBottom:5}}>HOW TO READ OPPORTUNITY SHARE</div>
-          This shows who gets the team's workload. Choose <b>Targets</b> to see who is being thrown the ball, or <b>Rushing</b> to see who is getting carries. The higher a player's share, the bigger their piece of that workload.
+          This shows who gets the team's rushing workload. The higher a player's share, the bigger their piece of the team's carries.
           <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:"7px 12px",marginTop:10,paddingTop:9,borderTop:"1px solid #93c5fd"}}>
             <div><b>SHARE %</b><br/>How much of the team's total belongs to this player.</div>
             <div><b>AVG</b><br/>Player's average per game.</div>
-            <div><b>TOTAL</b><br/>Player's combined targets or carries.</div>
+            <div><b>TOTAL</b><br/>Player's combined carries.</div>
             <div><b>GP</b><br/>Games with recorded data.</div>
           </div>
           <div style={{marginTop:10,background:"#eff6ff",borderRadius:7,padding:"8px 9px",color:"#1e40af"}}><b>Example:</b> 25% share = this player accounts for about 1 out of every 4 recorded team opportunities in the selected period.</div>
@@ -272,9 +272,8 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         <div style={{display:"flex",alignItems:"center",gap:3,flexWrap:"nowrap",overflowX:"auto",overflowY:"hidden",whiteSpace:"nowrap",width:"100%",maxWidth:"100%",paddingBottom:2,marginBottom:8,WebkitOverflowScrolling:"touch"}}>
           {["All","WR","RB","TE"].map(v=><button key={v} type="button" aria-pressed={sharePosition===v} onClick={()=>setSharePosition(v)} style={{flex:"0 0 auto",padding:"5px 6px",border:0,borderRadius:7,background:sharePosition===v?"#cbd5e1":"#e2e8f0",color:"#1e293b",fontWeight:800,fontSize:10,lineHeight:1.2}}>{v}</button>)}
           {[["L3","L3"],["L6","L6"],["L10","L10"],["Season","SZN"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareWindow===v} onClick={()=>setShareWindow(v)} style={{flex:"0 0 auto",padding:"7px 10px",border:0,borderRadius:7,background:shareWindow===v?"#0369a1":"#e2e8f0",color:shareWindow===v?"white":"#334155",fontWeight:800}}>{l}</button>)}
-          {[["targets","Targets"],["rushingAttempts","Rushing"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareMetric===v} onClick={()=>setShareMetric(v)} style={{flex:"0 0 auto",padding:"7px 10px",border:0,borderRadius:7,background:shareMetric===v?"#0369a1":"#e2e8f0",color:shareMetric===v?"white":"#334155",fontWeight:800}}>{l}</button>)}
         </div>
-        <div style={{fontSize:13,color:"#334155",marginBottom:8}}>{shareWindow==="Season"?"Season":shareWindow} · {shareData.gameCount} team games · {shareData.total} recorded {shareMetric==="targets"?"targets":"carries"}</div>
+        <div style={{fontSize:13,color:"#334155",marginBottom:8}}>{shareWindow==="Season"?"Season":shareWindow} · {shareData.gameCount} team games · {shareData.total} recorded carries</div>
         {shareData.missing>0&&<div style={{fontSize:12,color:"#92400e",marginBottom:8}}>Some player-game values are missing. Shares use recorded opportunities only.</div>}
         {shareData.total>0?<>
           <div className="nfl-share-table-wrap" style={{display:"block",width:"100%",maxWidth:"100%",minWidth:0,overflowX:"auto",overflowY:"hidden"}}>
