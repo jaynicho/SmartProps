@@ -2864,3 +2864,19 @@
 #root .sp-app .sz-court-svg circle{filter:drop-shadow(0 2px 5px rgba(0,0,0,.4))}
 #root .sp-app.light-mode .sz-court-svg text{fill:#101923!important}
 #root .sp-app.light-mode .sz-court-svg circle+circle{stroke:#fff!important}
+
+/* ESPN matchup court: override legacy global SVG text rules for readable callouts. */
+#root .sp-app .sz-matte-module .sz-court-svg .sz-callout-title,
+#root .sp-app .sz-matte-module .sz-court-svg .sz-callout-meta{fill:#101923!important;opacity:1!important;stroke:none!important;paint-order:normal!important;text-shadow:none!important;font-family:Inter,system-ui,sans-serif!important}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-callout-title{font-size:10px!important;font-weight:950!important}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-callout-meta{font-size:9px!important;font-weight:900!important}
+#root .sp-app .sz-matte-module .sz-court-svg circle{opacity:1!important}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape{opacity:1!important}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape path,
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape polygon{fill-opacity:.96!important;stroke-opacity:1!important}
+#root .sp-app.light-mode .sz-matte-module .sz-court-svg .sz-callout-title,
+#root .sp-app.light-mode .sz-matte-module .sz-court-svg .sz-callout-meta{fill:#101923!important}
+@media(max-width:600px){
+  #root .sp-app .sz-matte-module .sz-court-stage{overflow-x:auto!important;overflow-y:hidden!important}
+  #root .sp-app .sz-matte-module .sz-court-svg{min-width:640px!important;width:640px!important;max-width:none!important;height:auto!important}
+}
