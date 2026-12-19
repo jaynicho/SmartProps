@@ -325,8 +325,8 @@ export default function App(){
     <circle cx={p.cx} cy={p.cy} r="18" fill="none" stroke="#ffffff" strokeWidth="1.5" strokeOpacity=".85"/>
     <text x={p.cx} y={p.cy+4} textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="900">{pct}</text>
     <rect x={boxX} y={boxY} width={boxW} height={boxH} rx="7" fill={x.color} fillOpacity="1" stroke="#ffffff" strokeWidth="1.8"/>
-    <text x={boxX+9} y={boxY+14} fill="#101923" fontSize="10" fontWeight="950">{short} · {label}</text>
-    <text x={boxX+9} y={boxY+27} fill="#101923" fontSize="9" fontWeight="900">{x.attempts} FGA</text>
+    <text className="sz-callout-title" x={boxX+9} y={boxY+14} fill="#101923" fontSize="10" fontWeight="950">{short} · {label}</text>
+    <text className="sz-callout-meta" x={boxX+9} y={boxY+27} fill="#101923" fontSize="9" fontWeight="900">{x.attempts} FGA</text>
    </g>;
   };
   return <section className="pm-court-module sz-matte-module">
@@ -337,7 +337,7 @@ export default function App(){
     <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 800 350" role="img" aria-label={"Shot zone efficiency for "+(viewProfile?.name||"player")}>
      <defs><linearGradient id="szWoodShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a3425" stopOpacity=".08"/><stop offset="100%" stopColor="#251b15" stopOpacity=".2"/></linearGradient></defs>
      <polygon points="150,70 650,70 760,330 40,330" fill="#172635"/><polygon points="150,70 650,70 760,330 40,330" fill="url(#szWoodShade)"/>
-     {rows.map(x=><g key={x.key} opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .08 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .04 : .88} stroke={x.color} strokeWidth="3.2" strokeOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : 1}>
+     {rows.map(x=><g key={x.key} className="sz-zone-shape" opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .18 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : .96} stroke={x.color} strokeWidth="3.6" strokeOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : 1}>
       {x.key==="above_break_3"?<path d="M195 180 C260 260 540 260 605 180 L690 180 L760 330 L40 330 L110 180 Z"/>:null}
       {x.key==="corner_left"?<polygon points="150,70 210,70 160,180 110,180"/>:null}
       {x.key==="corner_right"?<polygon points="590,70 650,70 690,180 640,180"/>:null}
