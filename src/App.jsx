@@ -305,12 +305,12 @@ export default function App(){
   const opacity=x=>x.attempts?Math.max(.32,Math.min(.88,.32+.56*(x.attempts/volumeMax))):.12;
   const r=22,circ=2*Math.PI*r;
   const calloutLayout={
-   restricted_area:{cx:450,cy:130,bx:255,by:48,w:170,side:"left"},
-   paint:{cx:535,cy:135,bx:550,by:65,w:165,side:"right"},
-   corner_left:{cx:220,cy:150,bx:55,by:105,w:145,side:"left"},
-   corner_right:{cx:680,cy:150,bx:700,by:105,w:145,side:"right"},
-   midrange:{cx:350,cy:285,bx:255,by:285,w:155,side:"left"},
-   above_break_3:{cx:550,cy:285,bx:575,by:285,w:165,side:"right"}
+   restricted_area:{cx:450,cy:132,bx:360,by:28,w:180,side:"left"},
+   paint:{cx:450,cy:205,bx:555,by:178,w:165,side:"right"},
+   corner_left:{cx:142,cy:175,bx:12,by:120,w:170,side:"left"},
+   corner_right:{cx:758,cy:175,bx:718,by:120,w:170,side:"right"},
+   midrange:{cx:310,cy:285,bx:115,by:300,w:170,side:"left"},
+   above_break_3:{cx:590,cy:375,bx:615,by:395,w:170,side:"right"}
   };
   const badge=x=>{
    const p=calloutLayout[x.key],short=x.key==="restricted_area"?"RA":x.key==="paint"?"Paint":x.key==="midrange"?"Mid":x.key==="corner_left"?"LC3":x.key==="corner_right"?"RC3":"AB3";
@@ -334,34 +334,34 @@ export default function App(){
    <div className="pm-court-summary"><div><small>PLAYER FGA</small><b>{total.toLocaleString()}</b></div><div><small>PLAYER FG%</small><b>{fmt(fg)}</b></div><div><small>PTS / SHOT</small><b>{pps===null?"—":pps.toFixed(2)}</b></div><div><small>TRACKED GAMES</small><b>{viewProfile?.game_count||0}</b></div></div>
    <div className="sz-filter-row"><div className="sz-segmented">{["season","last20"].map(v=><button key={v} className={"sz-btn "+(profileWindow===v?"active":"")} onClick={()=>setProfileWindow(v)}>{v==="season"?"Full Season":"Last 20"}</button>)}</div><div className="sz-segmented">{["All shots","2PT","3PT"].map(v=><button key={v} className={"sz-btn "+(shotFilter===v?"active":"")} onClick={()=>setShotFilter(v)}>{v}</button>)}</div></div>
    <div className="sz-court-card"><div className="sz-card-top"><div><b>SHOT ZONE EFFICIENCY</b><small>Half-court shot chart · Based on {total.toLocaleString()} total field goal attempts</small></div><span>{total.toLocaleString()} FGA</span></div>
-    <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 900 390" preserveAspectRatio="xMidYMid meet" role="img" aria-label={"Shot zone efficiency for "+(viewProfile?.name||"player")}>
+    <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label={"Elevated half-court shot-zone map for "+(viewProfile?.name||"player")}>
      <defs>
       <linearGradient id="szFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#263b4c"/><stop offset="100%" stopColor="#142434"/></linearGradient>
-      <pattern id="szGrid" width="32" height="24" patternUnits="userSpaceOnUse"><path d="M32 0H0V24" fill="none" stroke="#b5c8d5" strokeOpacity=".10" strokeWidth="1"/></pattern>
+      <pattern id="szGrid" width="28" height="24" patternUnits="userSpaceOnUse"><path d="M28 0H0V24" fill="none" stroke="#b5c8d5" strokeOpacity=".10" strokeWidth="1"/></pattern>
      </defs>
-     <polygon points="160,82 740,82 865,360 35,360" fill="url(#szFloor)" stroke="#6e879a" strokeOpacity=".55" strokeWidth="2"/>
-     <polygon points="160,82 740,82 865,360 35,360" fill="url(#szGrid)"/>
+     <polygon points="112,48 788,48 850,475 50,475" fill="url(#szFloor)" stroke="#a8bac8" strokeWidth="3"/>
+     <polygon points="112,48 788,48 850,475 50,475" fill="url(#szGrid)"/>
      {[...rows].sort((a,b)=>{const order={above_break_3:0,corner_left:1,corner_right:1,midrange:2,paint:3,restricted_area:4};return order[a.key]-order[b.key]}).map(x=><g key={x.key} className="sz-zone-shape" data-zone={x.key} data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type?.18:1}>
-      {x.key==="above_break_3"?<path d="M270 142 L630 142 L790 325 L110 325 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
-      {x.key==="corner_left"?<path d="M160 82 L260 82 L220 190 L70 300 L35 360 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
-      {x.key==="corner_right"?<path d="M640 82 L740 82 L865 360 L865 360 L680 190 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
-      {x.key==="midrange"?<path d="M260 82 L355 82 L335 215 L270 260 L220 190 Z M545 82 L640 82 L680 190 L630 260 L565 215 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
-      {x.key==="paint"?<path d="M355 82 L545 82 L565 215 L335 215 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
-      {x.key==="restricted_area"?<path d="M390 82 L510 82 L510 116 Q450 180 390 116 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
+      {x.key==="above_break_3"?<path d="M190 250 Q450 455 710 250 L825 475 L75 475 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
+      {x.key==="corner_left"?<path d="M112 48 L205 48 L190 250 L75 285 L50 48 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
+      {x.key==="corner_right"?<path d="M695 48 L788 48 L850 48 L825 285 L710 250 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
+      {x.key==="midrange"?<path d="M205 48 L355 48 L350 230 L190 250 Z M545 48 L695 48 L710 250 L550 230 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
+      {x.key==="paint"?<path d="M355 48 L545 48 L550 230 L350 230 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
+      {x.key==="restricted_area"?<path d="M395 48 L505 48 L505 105 Q450 165 395 105 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
      </g>)}
-     <g fill="none" stroke="#b5c8d5" strokeWidth="2" strokeOpacity=".62">
-      <path d="M160 82 L740 82 L865 360 L35 360 Z"/>
-      <path d="M260 82 L220 190 Q450 340 680 190 L640 82"/>
-      <path d="M355 82 L335 215 L565 215 L545 82"/>
-      <path d="M390 82 L390 116 Q450 180 510 116 L510 82"/>
-      <path d="M335 215 Q450 285 565 215"/>
-      <path d="M210 280 Q450 390 690 280"/>
-      <path d="M365 360 A85 85 0 0 1 535 360"/>
+     <g fill="none" stroke="#d6e0e7" strokeWidth="2.5" strokeOpacity=".9">
+      <path d="M112 48 L788 48 L850 475 L50 475 Z"/>
+      <path d="M205 48 L190 250 Q450 455 710 250 L695 48"/>
+      <path d="M355 48 L350 230 L550 230 L545 48"/>
+      <path d="M395 48 L395 105 Q450 165 505 105 L505 48"/>
+      <path d="M350 230 Q450 305 550 230"/>
+      <path d="M365 475 A85 85 0 0 1 535 475"/>
+      <path d="M190 250 L75 285 M710 250 L825 285"/>
      </g>
-     <g fill="none" stroke="#d6e0e7" strokeWidth="2">
-      <rect x="421" y="22" width="58" height="32" fill="#34495a" strokeOpacity=".8"/>
-      <path d="M435 54 H465 M450 54 V68" strokeOpacity=".8"/>
-      <circle cx="450" cy="78" r="9" stroke="#f08a62"/>
+     <g fill="none" stroke="#f3f7fa" strokeWidth="3">
+      <rect x="414" y="14" width="72" height="34" rx="2" fill="#34495a"/>
+      <path d="M430 48 H470 M450 48 V62" strokeWidth="3"/>
+      <circle cx="450" cy="75" r="11" stroke="#f08a62"/>
      </g>
      <g className="sz-bubbles">{visible.map(badge)}</g>
     </svg></div>
