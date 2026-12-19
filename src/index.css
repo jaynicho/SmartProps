@@ -2665,3 +2665,18 @@
 }
 #root .sp-app .nfl-matchup-title>b{align-items:center!important;gap:14px!important;}
 #root .sp-app .nfl-matchup-title .nfl-team-open-profile{display:inline-flex!important;align-items:center!important;gap:9px!important;font-size:21px!important;}
+
+
+/* NBA Shot Zone Analytics — muted hardwood / slate replacement */
+.sz-matte-module{display:grid;gap:13px}.sz-filter-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0}
+.sz-segmented{display:inline-flex;gap:3px;padding:3px;border:1px solid #34414b;border-radius:999px;background:#202a32;max-width:100%}
+.sz-btn{border:0;border-radius:999px;background:transparent;color:#b8c0c6;padding:7px 12px;font-size:11px;font-weight:750;white-space:nowrap}.sz-btn.active{background:#4e8c72;color:#fff}
+.sz-court-card,.sz-lower-card{padding:14px 15px;border:1px solid #39434a;border-radius:12px;background:#202a32;box-shadow:inset 0 1px #ffffff08}
+.sz-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.sz-card-top b{font-size:11px;letter-spacing:.07em;color:#e8e6e1}.sz-card-top span{font-size:10px;color:#aeb7bd}
+.sz-court-stage{width:100%;max-width:780px;margin:0 auto}.sz-court-svg{display:block;width:100%;height:auto;overflow:visible}
+.sz-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 15px;padding-top:11px;border-top:1px solid #3a454c;color:#c2c9cd;font-size:10px}.sz-legend span{display:inline-flex;align-items:center;gap:6px}.sz-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.sz-top-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 13px}.sz-top-zone{display:flex;justify-content:space-between;align-items:center;gap:7px;min-width:0;padding:10px;border:1px solid #39434a;border-radius:9px;background:#182129}.sz-top-zone>div:first-child{display:grid;gap:5px;min-width:0}.sz-top-zone span{font-size:10px;color:#bac2c7;line-height:1.25}.sz-top-zone b{font-size:16px;color:#f1f0eb}.sz-top-zone small{font-size:9px;color:#a5b0b6;line-height:1.3}
+.sz-donut{position:relative;width:48px;height:48px;flex:0 0 48px}.sz-donut svg{width:48px;height:48px;transform:rotate(-90deg)}.sz-donut strong{position:absolute;inset:0;display:grid;place-items:center;font-size:9px;color:#f3f1ec}
+.sz-table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.sz-table{width:100%;border-collapse:collapse;font-size:10px;min-width:520px}.sz-table th,.sz-table td{padding:9px 8px;text-align:left;border-top:1px solid #39434a;white-space:nowrap}.sz-table th{font-size:9px;color:#aeb8be;letter-spacing:.05em}.sz-table td{color:#e5e7e4}.sz-table td:first-child{white-space:normal}.sz-table td small{display:block;margin-top:3px;color:#aab3b8;font-size:9px}.sz-rank{font-size:9px;font-weight:800}
+.sz-source-note{padding:9px 11px;border-left:2px solid #8b9b8e;background:#1a242c;color:#aeb8be;font-size:9px;line-height:1.55}
+@media(max-width:600px){.sz-filter-row{align-items:flex-start;flex-direction:column}.sz-segmented{width:100%;justify-content:space-between}.sz-btn{padding:7px 9px;font-size:10px}.sz-court-card,.sz-lower-card{padding:11px}.sz-top-grid{grid-template-columns:1fr}.sz-top-zone{padding:9px 11px}.sz-donut{width:46px;height:46px;flex-basis:46px}.sz-donut svg{width:46px;height:46px}}
