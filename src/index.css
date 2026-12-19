@@ -2964,3 +2964,19 @@
     pointer-events:none;
   }
 }
+
+
+/* Undo the stretched court sizing: preserve the SVG's natural proportions on phones. */
+@media(max-width:640px){
+  #root .sp-app .sz-matte-module .sz-court-stage{
+    padding:5px 2px!important;
+    overflow:hidden!important;
+  }
+  #root .sp-app .sz-matte-module .sz-court-svg{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:auto!important;
+    aspect-ratio:800 / 350!important;
+  }
+}
