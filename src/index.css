@@ -3010,3 +3010,18 @@
     aspect-ratio:900 / 600!important;
   }
 }
+
+
+/* 3:2 court frame: preserve geometry and scale the drawing group, not the SVG itself. */
+@media(max-width:640px){
+  #root .sp-app .sz-matte-module .sz-court-card{padding:9px 0 8px!important}
+  #root .sp-app .sz-matte-module .sz-court-stage{
+    width:100%!important;max-width:100%!important;aspect-ratio:3 / 2!important;
+    height:auto!important;min-height:0!important;margin:0!important;padding:0!important;
+    overflow:hidden!important;border:0!important;border-radius:12px!important;
+  }
+  #root .sp-app .sz-matte-module .sz-court-svg{
+    display:block!important;width:100%!important;height:100%!important;
+    min-width:0!important;max-width:100%!important;aspect-ratio:3 / 2!important;
+  }
+}
