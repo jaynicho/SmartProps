@@ -3073,3 +3073,35 @@
   stroke: none !important;
   stroke-width: 0 !important;
 }
+
+
+/* Shot-zone court: reference proportions, full-width stage, readable mobile breakdown. */
+#root .sp-app .sz-matte-module .sz-court-stage{
+  width:100%!important;max-width:none!important;margin:0 auto!important;
+  overflow:hidden!important;border:1px solid #344b5d;
+  background:radial-gradient(ellipse at 50% 55%,#1d3548 0%,#142536 72%,#101b28 100%);
+}
+#root .sp-app .sz-matte-module .sz-court-svg{
+  display:block!important;width:100%!important;max-width:none!important;
+  min-width:0!important;height:auto!important;overflow:hidden!important;
+}
+#root .sp-app .sz-matte-module .sz-court-card,
+#root .sp-app .sz-matte-module .sz-lower-card{padding:12px!important}
+#root .sp-app .sz-matte-module .sz-mobile-zones{display:none}
+@media(max-width:640px){
+  #root .sp-app .sz-matte-module .sz-mobile-zones{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;margin:10px 0 2px!important;
+  }
+  #root .sp-app .sz-matte-module .sz-mobile-zone{
+    min-height:66px;padding:9px!important;border:1px solid #40566a!important;
+    border-left:5px solid var(--zone-color)!important;border-radius:9px!important;
+    background:#eaf1f7!important;color:#142536!important;
+  }
+  #root .sp-app .sz-matte-module .sz-mobile-zone b{font-size:12px!important;color:#142536!important}
+  #root .sp-app .sz-matte-module .sz-mobile-zone span{font-size:12px!important;font-weight:800;color:#142536!important}
+  #root .sp-app .sz-matte-module .sz-mobile-zone small{font-size:10px!important;font-weight:750}
+  #root .sp-app .sz-matte-module .sz-top-grid{grid-template-columns:1fr!important;gap:7px!important}
+  #root .sp-app .sz-matte-module .sz-top-zone{min-height:64px;padding:10px 12px!important}
+  #root .sp-app .sz-matte-module .sz-card-top b{font-size:12px!important}
+}
