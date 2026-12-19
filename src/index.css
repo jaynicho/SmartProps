@@ -3052,3 +3052,24 @@
 #root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape > :is(path,polygon) {
   fill-opacity: 1 !important;
 }
+
+
+/* Highest-specificity override: older tier rules below/above this component
+   were reintroducing coloured strokes on each SVG zone. */
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="toughest"] > :is(path,polygon),
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="tough"] > :is(path,polygon),
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="middle"] > :is(path,polygon),
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="soft"] > :is(path,polygon),
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="unranked"] > :is(path,polygon) {
+  stroke: none !important;
+  stroke-width: 0 !important;
+  stroke-opacity: 0 !important;
+}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="toughest"] .sz-restricted-area-fill,
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="tough"] .sz-restricted-area-fill,
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="middle"] .sz-restricted-area-fill,
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="soft"] .sz-restricted-area-fill,
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="unranked"] .sz-restricted-area-fill {
+  stroke: none !important;
+  stroke-width: 0 !important;
+}
