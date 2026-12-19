@@ -135,6 +135,38 @@ def main():
                     "lineType": outcome.get("line_type", "main"),
                     "updatedAt": outcome.get("last_seen_at") or outcome.get("last_update"),
                 })
+        # Some provider responses omit passing yards when several prop markets are
+        # requested together. Retry that market by itself before declaring it missing.
+        if not any(outcome.get("market") == "passingYards" for outcome in outcomes):
+            pass_params = urllib.parse.urlencode({"markets": "player_pass_yds"})
+            pass_url = BASE + "/sports/football_nfl/events/" + urllib.parse.quote(event_id, safe="") + "/odds?" + pass_params
+            try:
+                pass_payload = request_json(pass_url)
+                pass_books = pass_payload.get("bookmakers", []) if isinstance(pass_payload, dict) else []
+                pass_fd = next((book for book in pass_books if str(book.get("key", "")).lower() == "fanduel"), None)
+                for market in (pass_fd or {}).get("markets", []):
+                    if market.get("key") != "player_pass_yds":
+                        continue
+                    for outcome in market.get("outcomes", []):
+                        outcome_side = str(outcome.get("name", "")).strip().title()
+                        if outcome_side not in ("Over", "Under") or outcome.get("point") is None or outcome.get("price") is None:
+                            continue
+                        if outcome.get("line_type", "main") not in ("main", "standard", None):
+                            continue
+                        outcomes.append({
+                            "player": outcome.get("description") or outcome.get("player_name") or "",
+                            "playerId": str(outcome.get("player_id") or ""),
+                            "market": "passingYards",
+                            "providerMarket": "player_pass_yds",
+                            "line": outcome["point"],
+                            "odds": outcome["price"],
+                            "side": outcome_side,
+                            "lineType": outcome.get("line_type", "main"),
+                            "updatedAt": outcome.get("last_seen_at") or outcome.get("last_update"),
+                        })
+            except Exception as exc:
+                failures.append({"event": event_id, "market": "player_pass_yds_retry", "error": str(exc)})
+
         previous_event = previous_events.get(str(match.get("id")))
         if kickoff and now >= kickoff:
             # Never accept a live/post-kickoff quote as a pregame prop.
