@@ -2980,3 +2980,33 @@
     aspect-ratio:800 / 350!important;
   }
 }
+
+
+/* Final mobile court fit: use the full bordered card width, with no inner gutters. */
+@media(max-width:640px){
+  #root .sp-app .sz-matte-module .sz-court-card{
+    padding:9px 0 8px!important;
+    overflow:hidden!important;
+  }
+  #root .sp-app .sz-matte-module .sz-court-card .sz-card-top{
+    padding:0 10px!important;
+  }
+  #root .sp-app .sz-matte-module .sz-court-stage{
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    overflow:hidden!important;
+    background:transparent!important;
+  }
+  #root .sp-app .sz-matte-module .sz-court-svg{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:auto!important;
+    aspect-ratio:800 / 350!important;
+  }
+}
