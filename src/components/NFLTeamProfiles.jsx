@@ -167,7 +167,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const similarStatLabel = { pass_yds: "Passing yards", rush_yds: "Rushing yards", rec_yds: "Receiving yards", receptions: "Receptions" }[similarStat] || statLabel(activeMarket);
   const similarAllRows = similarMatchups?.[similarOpponent]?.[similarPosition]?.[similarStat] || [];
   const similarWindowKey = similarWindow === "L5" ? "avg_l5" : similarWindow === "L10" ? "avg_l10" : "avg_season";
-  const similarMinBaseline = similarStat === "pass_yds" ? 100 : similarStat === "receptions" ? 1.5 : 15;
+  const similarMinBaseline = similarStat === "pass_yds" ? 100 : similarStat === "receptions" ? 2.5 : similarPosition === "RB" && similarStat === "rush_yds" ? 20 : similarPosition === "WR" && similarStat === "rec_yds" ? 25 : similarPosition === "TE" && similarStat === "rec_yds" ? 15 : 0;
   const similarRows = similarAllRows.map(row => {
     const baselineValue = row[similarWindowKey] ?? row.baseline;
     const baseline = Number(baselineValue);
