@@ -269,9 +269,13 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           <div style={{marginTop:10,background:"#eff6ff",borderRadius:7,padding:"8px 9px",color:"#1e40af"}}><b>Example:</b> 25% share = this player accounts for about 1 out of every 4 recorded team opportunities in the selected period.</div>
           <div style={{marginTop:8,fontSize:11,color:"#475569"}}>This measures workload and involvement. It does not predict yards, touchdowns, or guarantee a prop will hit.</div>
         </div>
-        <div style={{display:"flex",alignItems:"center",gap:3,flexWrap:"nowrap",overflowX:"auto",overflowY:"hidden",whiteSpace:"nowrap",width:"100%",maxWidth:"100%",paddingBottom:2,marginBottom:8,WebkitOverflowScrolling:"touch"}}>
-          {["All","WR","RB","TE"].map(v=><button key={v} type="button" aria-pressed={sharePosition===v} onClick={()=>setSharePosition(v)} style={{flex:"0 0 auto",padding:"5px 6px",border:0,borderRadius:7,background:sharePosition===v?"#cbd5e1":"#e2e8f0",color:"#1e293b",fontWeight:800,fontSize:10,lineHeight:1.2}}>{v}</button>)}
-          {[["L3","L3"],["L6","L6"],["L10","L10"],["Season","SZN"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareWindow===v} onClick={()=>setShareWindow(v)} style={{flex:"0 0 auto",padding:"7px 10px",border:0,borderRadius:7,background:shareWindow===v?"#0369a1":"#e2e8f0",color:shareWindow===v?"white":"#334155",fontWeight:800}}>{l}</button>)}
+        <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"nowrap",overflow:"hidden",whiteSpace:"nowrap",width:"100%",maxWidth:"100%",paddingBottom:2,marginBottom:8}}>
+          <div style={{display:"flex",alignItems:"center",gap:3,flex:"0 0 auto"}}>
+            {["All","WR","RB","TE"].map(v=><button key={v} type="button" aria-pressed={sharePosition===v} onClick={()=>setSharePosition(v)} style={{flex:"0 0 auto",padding:"5px 6px",border:0,borderRadius:7,background:sharePosition===v?"#cbd5e1":"#e2e8f0",color:"#1e293b",fontWeight:800,fontSize:10,lineHeight:1.2}}>{v}</button>)}
+          </div>
+          <div style={{display:"flex",alignItems:"center",gap:3,flex:"0 0 auto"}}>
+            {[["L3","L3"],["L6","L6"],["L10","L10"],["Season","SZN"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareWindow===v} onClick={()=>setShareWindow(v)} style={{flex:"0 0 auto",padding:"5px 6px",border:0,borderRadius:7,background:shareWindow===v?"#0369a1":"#e2e8f0",color:shareWindow===v?"white":"#334155",fontWeight:800,fontSize:10,lineHeight:1.2}}>{l}</button>)}
+          </div>
         </div>
         <div style={{fontSize:13,color:"#334155",marginBottom:8}}>{shareWindow==="Season"?"Season":shareWindow} · {shareData.gameCount} team games · {shareData.total} recorded carries</div>
         {shareData.missing>0&&<div style={{fontSize:12,color:"#92400e",marginBottom:8}}>Some player-game values are missing. Shares use recorded opportunities only.</div>}
