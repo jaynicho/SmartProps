@@ -58,6 +58,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const [shareMetric,setShareMetric] = useState("rushingAttempts");
   const [shareWindow,setShareWindow] = useState("Season");
   const [sharePosition,setSharePosition] = useState("All");
+  const [shareVisibleCount,setShareVisibleCount] = useState(5);
   const [similarWindow,setSimilarWindow] = useState("Season");
   const [similarVisibleCount,setSimilarVisibleCount] = useState(12);
   const [similarSourceData,setSimilarSourceData] = useState(null);
@@ -157,6 +158,8 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     });
     return {total,missing,gameCount:selected.size,rows:[...totals.values()].map(r=>({...r,gp:r.games.size,avg:r.games.size?r.total/r.games.size:null,share:total>0?100*r.total/total:null})).sort((a,b)=>b.total-a.total||a.p.player.localeCompare(b.p.player))};
   },[data,teamId,shareMetric,shareWindow]);
+  const filteredShareRows = useMemo(()=>shareData.rows.filter(r=>sharePosition==="All"||r.p.position===sharePosition||(sharePosition==="RB"&&r.p.position==="FB")),[shareData.rows,sharePosition]);
+  useEffect(()=>{setShareVisibleCount(5);},[shareMetric,shareWindow,sharePosition,playerId]);
   const nflOpponentCode = value => {
     const code = String(value || "").toUpperCase();
     return ({ LA: "LAR", JAC: "JAX", WAS: "WSH" })[code] || code;
@@ -375,14 +378,14 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           <div className="nfl-share-table-wrap" style={{display:"block",width:"100%",maxWidth:"100%",minWidth:0,overflowX:"auto",overflowY:"hidden"}}>
             <table style={{width:"100%",borderCollapse:"collapse",fontSize:10,textAlign:"left",color:"#1e293b"}}>
               <thead><tr style={{color:"#475569",fontSize:9}}>{["#","NAME","GP","AVG","TOTAL","SHARE"].map(h=><th key={h} style={{padding:"5px 3px",textAlign:h==="NAME"?"left":"right"}}>{h}</th>)}</tr></thead>
-              <tbody>{shareData.rows.map((r,i)=>({...r,rank:i+1})).filter(r=>sharePosition==="All"||r.p.position===sharePosition||(sharePosition==="RB"&&r.p.position==="FB")).map(r=><tr key={r.p.playerId} style={{background:String(r.p.playerId)===String(playerId)?"#dbeafe":"transparent",borderTop:"1px solid #dbe3ec"}}>
+              <tbody>{filteredShareRows.slice(0,shareVisibleCount).map((r,i)=>({...r,rank:i+1})).map(r=><tr key={r.p.playerId} style={{background:String(r.p.playerId)===String(playerId)?"#dbeafe":"transparent",borderTop:"1px solid #dbe3ec"}}>
                 <td style={{padding:"7px 3px",textAlign:"right"}}>{r.rank}</td><td style={{padding:"7px 3px"}}><b>{r.p.player}</b><small style={{display:"block",color:"#64748b"}}>{r.p.position}</small></td>
                 <td style={{textAlign:"right",padding:"7px 3px"}}>{r.gp}</td><td style={{textAlign:"right",padding:"7px 3px"}}>{fmt(r.avg)}</td><td style={{textAlign:"right",padding:"7px 3px"}}>{r.total}</td><td style={{textAlign:"right",padding:"7px 3px",fontWeight:900,color:"#0369a1"}}>{fmt(r.share)}%</td>
               </tr>)}</tbody>
             </table>
           </div>
           <div className="nfl-share-mobile-list">
-            {shareData.rows.map((r,i)=>({...r,rank:i+1})).filter(r=>sharePosition==="All"||r.p.position===sharePosition||(sharePosition==="RB"&&r.p.position==="FB")).map(r=><div key={r.p.playerId} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto",gap:"3px 10px",padding:"9px 8px",borderTop:"1px solid #dbe3ec",background:String(r.p.playerId)===String(playerId)?"#dbeafe":"transparent",minWidth:0}}>
+            {filteredShareRows.slice(0,shareVisibleCount).map((r,i)=>({...r,rank:i+1})).map(r=><div key={r.p.playerId} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto",gap:"3px 10px",padding:"9px 8px",borderTop:"1px solid #dbe3ec",background:String(r.p.playerId)===String(playerId)?"#dbeafe":"transparent",minWidth:0}}>
               <div style={{minWidth:0,overflowWrap:"anywhere"}}><b style={{fontSize:13,color:"#0f172a"}}>{r.rank}. {r.p.player}</b><small style={{display:"block",fontSize:10,color:"#64748b"}}>{r.p.position}</small></div>
               <div style={{textAlign:"right",fontSize:12,fontWeight:900,color:"#0369a1",alignSelf:"center"}}>{fmt(r.share)}%</div>
               <div style={{gridColumn:"1 / -1",display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:4,fontSize:10,color:"#475569"}}>
@@ -390,6 +393,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
               </div>
             </div>)}
           </div>
+          {filteredShareRows.length>shareVisibleCount&&<button type="button" onClick={()=>setShareVisibleCount(n=>Math.min(n+5,filteredShareRows.length))} style={{width:"100%",marginTop:9,padding:"9px 12px",border:0,borderRadius:8,background:"#dbeafe",color:"#075985",fontWeight:850,fontSize:12}}>Load 5 more players ({filteredShareRows.length-shareVisibleCount} remaining)</button>}
         </>:<div style={{fontSize:13,color:"#64748b"}}>No recorded team opportunities available for this selection.</div>}
       </div>
 
