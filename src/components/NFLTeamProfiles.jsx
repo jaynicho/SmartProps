@@ -273,8 +273,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
             <div style={{fontSize:13,color:"#334155",lineHeight:1.55,marginTop:5}}>Ranking (#{entry.l10.rank}/{entry.l10.total}): {opponentTeam.name} {entry.l10.rank>=21?"allow":"allow"} the {entry.l10.rank<=16 ? (entry.l10.rank + (entry.l10.rank%10===1&&entry.l10.rank!==11?"st":entry.l10.rank%10===2&&entry.l10.rank!==12?"nd":entry.l10.rank%10===3&&entry.l10.rank!==13?"rd":"th") + "-fewest") : ((entry.l10.total+1-entry.l10.rank) + ((33-entry.l10.rank)%10===1&&(33-entry.l10.rank)!==11?"st":(33-entry.l10.rank)%10===2&&(33-entry.l10.rank)!==12?"nd":(33-entry.l10.rank)%10===3&&(33-entry.l10.rank)!==13?"rd":"th") + "-most")} {entry.item.label.toLowerCase()} to {player.position} players over their last 10 games.</div>
             <div style={{fontSize:12,color:"#334155",lineHeight:1.6,marginTop:5}}>{fmt(entry.l10.value)} allowed per game · League avg: {fmt(entry.l10.avg)} · {entry.l10.avg!==null&&entry.l10.value!==null?Math.abs(Number(entry.l10.value)-Number(entry.l10.avg)).toFixed(1)+" "+(Number(entry.l10.value)>Number(entry.l10.avg)?"above":"below")+" league average": "League comparison unavailable"}.</div>
             <div style={{fontSize:12,color:"#475569",lineHeight:1.6}}>L10: #{entry.l10.rank}/{entry.l10.total} {rankTier(entry.l10.rank,entry.l10.total)} · L20: {entry.l20.rank?"#"+entry.l20.rank+"/"+entry.l20.total+" "+rankTier(entry.l20.rank,entry.l20.total):"pending"} · Season: {entry.season.rank?"#"+entry.season.rank+"/"+entry.season.total+" "+rankTier(entry.season.rank,entry.season.total):"pending"}.</div>
-            <div style={{fontSize:12,color:"#64748b",marginTop:5,borderTop:"1px solid #cbd5e1",paddingTop:5}}>Player's season average: {fmt(entry.playerAvg)} per game (individual average; not directly comparable to the combined position-group total).</div>
-          </div> : <div style={{...metricCard,fontSize:13,color:"#64748b"}}>{label.startsWith("SOFT")?"No verified soft DvP opening (L10 rank #21–#32) is available for this position.":"No verified tough DvP area (L10 rank #1–#10) is available for this position."}</div>;
+          </div> : label.startsWith("SOFT") ? <div style={{...metricCard,fontSize:13,color:"#64748b"}}>No verified soft DvP opening (L10 rank #21–#32) is available for this position.</div> : null;
           return <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:10}}>
             {renderSummary(soft,"SOFT DvP SPOT · POTENTIAL OPENING")}
             {renderSummary(tough,"TOUGHEST DvP AREA")}
@@ -344,18 +343,21 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       <div className="nfl-opportunity-share" style={{...sectionCard,padding:10,minWidth:0,boxSizing:"border-box"}}>
         <div style={{fontWeight:950,color:"#075985",fontSize:18}}>Opportunity Share</div>
         <div style={{fontSize:12,color:"#475569",margin:"4px 0 8px"}}>{teamName} · Team usage</div>
-        <div style={{background:"#dbeafe",border:"2px solid #60a5fa",borderRadius:10,padding:"12px",marginBottom:12,color:"#1e3a5f",fontSize:13,lineHeight:1.55}}>
-          <div style={{fontWeight:950,color:"#075985",fontSize:14,letterSpacing:".04em",marginBottom:5}}>HOW TO READ OPPORTUNITY SHARE</div>
-          This shows who gets the team's share of {shareMetric==="targets"?"targets":"rushing attempts"}. The higher a player's share, the bigger their piece of the team's workload.
-          <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:"7px 12px",marginTop:10,paddingTop:9,borderTop:"1px solid #93c5fd"}}>
-            <div><b>SHARE %</b><br/>How much of the team's total belongs to this player.</div>
-            <div><b>AVG</b><br/>Player's average per game.</div>
-            <div><b>TOTAL</b><br/>Player's combined {shareMetric==="targets"?"targets":"rushing attempts"}.</div>
-            <div><b>GP</b><br/>Games with recorded data.</div>
+        <details style={{margin:"2px 0 8px",fontSize:12,color:"#475569"}}>
+          <summary style={{display:"inline-flex",alignItems:"center",gap:5,cursor:"pointer",fontWeight:800,color:"#075985",padding:"5px 0",listStyle:"none"}}>How to read <span aria-hidden="true">⌄</span></summary>
+          <div style={{background:"#eef2f6",borderRadius:8,padding:"10px 11px",marginTop:5,lineHeight:1.5}}>
+            <div style={{fontWeight:900,color:"#075985",fontSize:12,marginBottom:4}}>HOW TO READ OPPORTUNITY SHARE</div>
+            This shows who gets the team's share of {shareMetric==="targets"?"targets":"rushing attempts"}. The higher a player's share, the bigger their piece of the team's workload.
+            <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:"7px 12px",marginTop:8,paddingTop:8,borderTop:"1px solid #cbd5e1"}}>
+              <div><b>SHARE %</b><br/>How much of the team's total belongs to this player.</div>
+              <div><b>AVG</b><br/>Player's average per game.</div>
+              <div><b>TOTAL</b><br/>Player's combined {shareMetric==="targets"?"targets":"rushing attempts"}.</div>
+              <div><b>GP</b><br/>Games with recorded data.</div>
+            </div>
+            <div style={{marginTop:8,background:"#fff",borderRadius:7,padding:"7px 8px",color:"#1e40af"}}><b>Example:</b> 25% share = this player accounts for about 1 out of every 4 recorded team {shareMetric==="targets"?"targets":"rushing attempts"} in the selected period.</div>
+            <div style={{marginTop:7,fontSize:11,color:"#475569"}}>This measures workload and involvement. It does not predict yards, touchdowns, or guarantee a prop will hit.</div>
           </div>
-          <div style={{marginTop:10,background:"#eff6ff",borderRadius:7,padding:"8px 9px",color:"#1e40af"}}><b>Example:</b> 25% share = this player accounts for about 1 out of every 4 recorded team {shareMetric==="targets"?"targets":"rushing attempts"} in the selected period.</div>
-          <div style={{marginTop:8,fontSize:11,color:"#475569"}}>This measures workload and involvement. It does not predict yards, touchdowns, or guarantee a prop will hit.</div>
-        </div>
+        </details>
         <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) minmax(0,1.08fr) minmax(0,1.25fr)",alignItems:"center",columnGap:5,width:"100%",maxWidth:"100%",minWidth:0,boxSizing:"border-box",paddingBottom:3,marginBottom:8,overflow:"visible"}}>
           <div style={{display:"flex",alignItems:"center",gap:2,width:"100%",minWidth:0}}>
             {["All","WR","RB","TE"].map(v=><button key={v} type="button" aria-pressed={sharePosition===v} onClick={()=>setSharePosition(v)} style={{flex:"1 1 0",minWidth:0,minHeight:38,padding:"5px 2px",border:0,borderRadius:7,background:sharePosition===v?"#cbd5e1":"#e2e8f0",color:"#1e293b",fontWeight:850,fontSize:11,lineHeight:1.2,touchAction:"manipulation"}}>{v}</button>)}
@@ -389,7 +391,6 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
             </div>)}
           </div>
         </>:<div style={{fontSize:13,color:"#64748b"}}>No recorded team opportunities available for this selection.</div>}
-        <div style={{fontSize:11,color:"#64748b",marginTop:8}}>Share = player opportunities ÷ recorded team opportunities. Position filters do not change the team denominator. AVG is per game with recorded player data.</div>
       </div>
 
     </div>}
