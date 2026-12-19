@@ -2762,7 +2762,7 @@
   background:radial-gradient(ellipse at 50% 62%,#1d3142 0%,#142333 62%,#101b28 100%);
 }
 #root .sp-app .sz-court-svg{filter:drop-shadow(0 8px 12px rgba(0,0,0,.22))}
-#root .sp-app .sz-court-svg polygon:first-of-type{fill:#172635!important}
+#root .sp-app .sz-court-svg .sz-floor-base{fill:#172635!important}
 #root .sp-app .sz-legend{
   justify-content:center;gap:8px 13px;padding:9px 8px 2px;
   border-top:1px solid #26394b;color:#aebdca;font-size:9px;
@@ -2824,7 +2824,7 @@
 #root .sp-app.light-mode .sz-card-top small,
 #root .sp-app.light-mode .sz-card-top span{color:#617589}
 #root .sp-app.light-mode .sz-court-stage{background:radial-gradient(ellipse at 50% 60%,#e2ebf2 0%,#d7e2eb 65%,#cbd9e4 100%)}
-#root .sp-app.light-mode .sz-court-svg polygon:first-of-type{fill:#dbe6ee!important}
+#root .sp-app.light-mode .sz-court-svg .sz-floor-base{fill:#dbe6ee!important}
 #root .sp-app.light-mode .sz-court-svg g[transform^="translate"] rect{fill:#f8fbfe!important;fill-opacity:.98!important}
 #root .sp-app.light-mode .sz-court-svg g[transform^="translate"] text{fill:#17283a!important}
 #root .sp-app.light-mode .sz-court-svg g[fill="none"]{stroke:#60798d!important}
@@ -2879,4 +2879,21 @@
 @media(max-width:600px){
   #root .sp-app .sz-matte-module .sz-court-stage{overflow-x:auto!important;overflow-y:hidden!important}
   #root .sp-app .sz-matte-module .sz-court-svg{min-width:640px!important;width:640px!important;max-width:none!important;height:auto!important}
+}
+
+/* Court: scope floor styling to the floor, never the first polygon in each zone. */
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape{filter:none!important}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape path,
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape polygon{stroke-opacity:1!important;fill-opacity:.92!important}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-callout-title,
+#root .sp-app .sz-matte-module .sz-court-svg .sz-callout-meta{fill:#101923!important;stroke:none!important}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-ring-label{fill:#fff!important;stroke:#172635!important;stroke-width:2px!important;paint-order:stroke!important}
+.sz-mobile-zones{display:none}
+@media(max-width:640px){
+ #root .sp-app .sz-matte-module .sz-court-svg{width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important}
+ #root .sp-app .sz-matte-module .sz-court-stage{overflow:hidden!important}
+ .sz-matte-module .sz-desktop-callout{display:none!important}
+ .sz-matte-module .sz-mobile-zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+ .sz-matte-module .sz-mobile-zone{display:flex;flex-direction:column;gap:3px;min-width:0;padding:8px;border:1px solid #64748b;border-left:5px solid;border-radius:7px;background:#edf3f8;color:#172635;font-size:12px;line-height:1.3}
+ .sz-matte-module .sz-mobile-zone small{font-size:11px;color:#34465a}
 }
