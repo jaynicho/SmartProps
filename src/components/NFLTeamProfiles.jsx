@@ -172,19 +172,16 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           (normalizeId(outcome.playerId) === normalizeId(candidate.playerId) ||
             normalize(outcome.player) === normalize(candidate.player))
         );
-        if (!historicalOver) {
-          missingArchiveCount++;
-          return;
-        }
-        const historicalLine = Number(historicalOver.line);
-        const diff = Number(result) - historicalLine;
+        const historicalLine = historicalOver ? Number(historicalOver.line) : null;
+        if (historicalLine === null) missingArchiveCount++;
+        const diff = historicalLine === null ? null : Number(result) - historicalLine;
         rows.push({
           gameId: String(game.gameId), gameDate: game.gameDate, team: game.team || candidate.team,
           teamAbbreviation: game.teamAbbreviation || candidate.teamAbbreviation || "",
           player: candidate.player, playerId: candidate.playerId, line: historicalLine,
           result: Number(result), diff,
-          diffPct: historicalLine !== 0 ? diff / historicalLine * 100 : null,
-          hit: diff > 0
+          diffPct: historicalLine !== null && historicalLine !== 0 ? diff / historicalLine * 100 : null,
+          hit: diff === null ? null : diff > 0
         });
       });
     });
@@ -193,10 +190,11 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   }, [data, propData?.events, player, opponentTeam?.id, activeMarket]);
   const similarRows = similarWindow === "Season" ? similarPerformanceData.rows
     : similarPerformanceData.rows.slice(0, Number(similarWindow.slice(1)));
-  const similarAvgDiff = similarRows.length ? similarRows.reduce((sum,row)=>sum+row.diff,0)/similarRows.length : null;
-  const similarAvgDiffPct = similarRows.filter(row=>row.diffPct!==null).length
-    ? similarRows.filter(row=>row.diffPct!==null).reduce((sum,row)=>sum+row.diffPct,0)/similarRows.filter(row=>row.diffPct!==null).length : null;
-  const similarDecisions = similarRows.filter(row=>row.diff!==0);
+  const gradedSimilarRows = similarRows.filter(row=>row.diff!==null);
+  const similarAvgDiff = gradedSimilarRows.length ? gradedSimilarRows.reduce((sum,row)=>sum+row.diff,0)/gradedSimilarRows.length : null;
+  const similarPctRows = gradedSimilarRows.filter(row=>row.diffPct!==null);
+  const similarAvgDiffPct = similarPctRows.length ? similarPctRows.reduce((sum,row)=>sum+row.diffPct,0)/similarPctRows.length : null;
+  const similarDecisions = gradedSimilarRows.filter(row=>row.diff!==0);
   const similarHits = similarDecisions.filter(row=>row.hit).length;
   const similarHitRate = similarDecisions.length ? similarHits / similarDecisions.length * 100 : null;
   const dateFmt = value => value ? new Date(value).toLocaleDateString("en-CA",{month:"short",day:"numeric",timeZone:"America/Toronto"}) : "—";
@@ -343,7 +341,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           </div>)}
         </div>
         {similarRows.length ? <>
-          <div style={{fontSize:11,color:"#64748b",marginBottom:7}}>Each row uses that player’s archived FanDuel pregame Over line for that exact game. Difference = result minus historical line; hit rate grades the Over.</div>
+          <div style={{fontSize:11,color:"#64748b",marginBottom:7}}>LINE shows that player's own archived FanDuel pregame line for that game. DIFF and HIT RATE are graded only when that historical line is verified.</div>
           <div className="nfl-similar-table" style={{width:"100%",overflowX:"auto"}}>
             <table style={{width:"100%",borderCollapse:"collapse",fontSize:11,color:"#1e293b",textAlign:"right"}}>
               <thead><tr style={{fontSize:9,color:"#64748b",borderBottom:"1px solid #cbd5e1"}}>{["DATE","TEAM","PLAYER","LINE","RESULT","DIFF %"].map((label,i)=><th key={label} style={{padding:"7px 4px",textAlign:i<3?"left":"right",whiteSpace:"nowrap"}}>{label}</th>)}</tr></thead>
@@ -351,15 +349,15 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
                 <td style={{padding:"8px 4px",textAlign:"left",whiteSpace:"nowrap"}}>{dateFmt(row.gameDate)}</td>
                 <td style={{padding:"8px 4px",textAlign:"left",whiteSpace:"nowrap"}}>{row.teamAbbreviation || row.team}</td>
                 <td style={{padding:"8px 4px",textAlign:"left",fontWeight:800,whiteSpace:"nowrap"}}>{row.player}</td>
-                <td style={{padding:"8px 4px"}}>{row.line.toFixed(1)}</td><td style={{padding:"8px 4px",fontWeight:850}}>{row.result}</td>
+                <td style={{padding:"8px 4px"}}>{row.line===null?"—":row.line.toFixed(1)}</td><td style={{padding:"8px 4px",fontWeight:850}}>{row.result}</td>
                 <td style={{padding:"8px 4px",fontWeight:900,color:row.diffPct>=0?"#15803d":"#b91c1c"}}>{row.diffPct===null?"—":(row.diffPct>0?"+":"")+Math.round(row.diffPct)+"%"}</td>
               </tr>)}</tbody>
             </table>
           </div>
         </> : <div style={{background:"#f8fafc",border:"1px solid #cbd5e1",borderRadius:8,padding:11,fontSize:12,color:"#475569",lineHeight:1.5}}>
           {similarPerformanceData.missingLine
-            ? "A current FanDuel line is not used here. Historical rows appear only when that player’s FanDuel pregame line for the exact game is archived."
-            : "No verified historical FanDuel lines are available for similar-player games in this filter. SmartProps will not substitute today’s line or estimate a past line."}
+            ? "Historical FanDuel lines are not available for these games."
+            : "No similar-position game results against this defense are available for this filter."}
         </div>}
       </div>
       <div className="nfl-opportunity-share" style={{...sectionCard,padding:10,minWidth:0,boxSizing:"border-box"}}>
