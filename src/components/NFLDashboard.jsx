@@ -260,11 +260,23 @@ export default function NFLDashboard() {
             const usageAvg = player.windows?.L5?.[usageKey];
             const minimumUsage = item.key === "rushingYards" ? 8 : ["RB","FB"].includes(player.position) ? 2 : 4;
             const l3 = player.windows?.L3 || player.last3 || {};
-            const snapShare = Number(l3.snapShare ?? player.snapShareL3 ?? player.snapShare);
-            const touches = Number(l3.touches ?? player.touchesL3);
-            const derivedTouches = Number(l3.rushingAttempts) + Number(l3.receptions);
-            const targetShare = Number(l3.targetShare ?? player.targetShareL3 ?? player.targetShare);
-            const routeParticipation = Number(l3.routeParticipation ?? player.routeParticipationL3 ?? player.routeParticipation);\n            const touchShare = Number(l3.touchShare ?? player.touchShareL3 ?? player.touchShare);
+            const recentGames = (player.games || []).slice().sort((a,b)=>String(b.gameDate||"").localeCompare(String(a.gameDate||""))).slice(0,3);
+            const recentAverage = key => {
+              const values = recentGames.map(g=>g?.[key]).filter(v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))).map(Number);
+              return values.length ? values.reduce((sum,v)=>sum+v,0)/values.length : undefined;
+            };
+            const readMetric = (...values) => {
+              const value = values.find(v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v)));
+              return value===undefined ? NaN : Number(value);
+            };
+            const snapShare = readMetric(l3.snapShare,player.snapShareL3,player.snapShare);
+            const touches = readMetric(l3.touches,player.touchesL3);
+            const derivedCarries = readMetric(l3.rushingAttempts,recentAverage("rushingAttempts"));
+            const derivedReceptions = readMetric(l3.receptions,recentAverage("receptions"));
+            const derivedTouches = Number.isFinite(derivedCarries)||Number.isFinite(derivedReceptions) ? (Number.isFinite(derivedCarries)?derivedCarries:0)+(Number.isFinite(derivedReceptions)?derivedReceptions:0) : NaN;
+            const targetShare = readMetric(l3.targetShare,player.targetShareL3,player.targetShare,recentAverage("targetShare"));
+            const routeParticipation = readMetric(l3.routeParticipation,player.routeParticipationL3,player.routeParticipation);
+            const touchShare = readMetric(l3.touchShare,player.touchShareL3,player.touchShare,recentAverage("touchShare"));
             const isBack = ["RB","FB"].includes(player.position);
             const targetsPerGame = Number(player.windows?.L5?.targets ?? player.season?.targets ?? player.windows?.L5?.targetsPerGame ?? 0);
             const carriesPerGame = Number(player.windows?.L5?.rushingAttempts ?? player.season?.rushingAttempts ?? player.windows?.L5?.carriesPerGame ?? 0);
