@@ -122,7 +122,21 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const statusColor = playerStatus?.kind==="active"?"#166534":playerStatus?.kind==="out"?"#991b1b":playerStatus?.kind==="warning"?"#92400e":"#475569";
   const profileMarkets = options.map(([key,label])=>({key,label}));
   const dateFmt = value => value ? new Date(value).toLocaleDateString("en-CA",{month:"short",day:"numeric",timeZone:"America/Toronto"}) : "—";
-  return <section id="nfl-team-profiles" className="nfl-section nfl-team-profiles" style={standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:undefined}>
+  return <><style>{`
+    .nfl-team-profile-compact .nfl-team-roster { border:0!important; box-shadow:none!important; padding:10px!important; background:#f8fafc!important; }
+    .nfl-team-profile-compact #nfl-player-profile { border:0!important; box-shadow:none!important; padding:12px!important; }
+    .nfl-team-profile-compact #nfl-player-profile [style*="border: 1px solid"]:not(button):not(input):not(select) { border-color:transparent!important; }
+    .nfl-team-profile-compact #nfl-player-profile [style*="border:1px solid"]:not(button):not(input):not(select) { border-color:transparent!important; }
+    .nfl-team-profile-compact #nfl-player-profile > div[style*="background"] { margin-top:10px!important; }
+    .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart { max-height:460px!important; }
+    .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart text { font-size:17px; }
+    .nfl-team-profile-compact #nfl-player-profile [style*="fontSize: 12px"] { font-size:13px!important; }
+    .nfl-team-profile-compact #nfl-player-profile [style*="fontSize: 13px"] { font-size:14px!important; }
+    @media (max-width:600px) {
+      .nfl-team-profile-compact #nfl-player-profile { padding:8px!important; }
+      .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart { max-height:430px!important; }
+    }
+  `}</style><section id="nfl-team-profiles" className="nfl-section nfl-team-profiles nfl-team-profile-compact" style={standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:undefined}>
     <div className="nfl-section-head"><div><div className="eyebrow">{standalone&&selectedTeam?"NFL TEAM PROFILE":"TONIGHT'S TEAMS"}</div><h3>{standalone&&selectedTeam?teamName:"Open a team profile"}</h3></div>{standalone&&selectedTeam?<button type="button" className="nfl-profile-back" onClick={onBackToMatchups}>Back to matchups</button>:<span className="nfl-count">{teams.length} teams playing</span>}</div>
     <p className="nfl-intro">Only teams playing tonight are listed. Select a team to open its roster, then choose a player to view the full research profile.</p>
     {!standalone&&teams.length ? <div className="nfl-team-profile-grid">{teams.map(team=>{
@@ -208,5 +222,5 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         </div>
       </div>
     </div>}
-  </section>;
+  </section></>;
 }
