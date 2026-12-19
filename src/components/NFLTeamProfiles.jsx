@@ -181,7 +181,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const similarAvgDiffPct = similarPctRows.length ? similarPctRows.reduce((sum,row) => sum + Number(row.diff_pct), 0) / similarPctRows.length : null;
   const similarHits = similarRows.filter(row => Number(row.result) > Number(row.baseline)).length;
   const similarHitRate = similarRows.length ? similarHits / similarRows.length * 100 : null;
-  const dateFmt = value => value ? new Date(value).toLocaleDateString("en-CA",{month:"short",day:"numeric",timeZone:"America/Toronto"}) : "—";
+  const dateFmt = value => value ? new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(value)) ? String(value)+"T12:00:00" : value).toLocaleDateString("en-CA",{month:"short",day:"numeric",timeZone:"America/Toronto"}) : "—";
   return <><style>{`
     .nfl-team-profile-compact .nfl-share-mobile-list { display:none; }
     .nfl-team-profile-compact .nfl-team-roster { border:0!important; box-shadow:none!important; padding:10px!important; background:#f8fafc!important; }
@@ -313,16 +313,6 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           <select aria-label="Stat category" value={similarStat} onChange={e=>setSimilarStatFilter(e.target.value)} style={{minWidth:0,width:"100%",background:"#e2e8f0",color:"#0f172a",border:"1px solid #cbd5e1",borderRadius:7,padding:"8px 5px",fontSize:11,fontWeight:800}}>
             {similarStatOptions.map(([key,label])=><option key={key} value={key}>{label}</option>)}
           </select>
-        </div>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,flexWrap:"wrap",padding:"10px",background:"#e2e8f0",borderRadius:9,marginBottom:10}}>
-          <div style={{minWidth:0}}>
-            <div style={{fontWeight:900,color:"#0f172a",fontSize:14}}>{player.player}</div>
-            <div style={{fontSize:11,color:"#475569"}}>{teamName} · {player.position} · FanDuel</div>
-          </div>
-          <div style={{textAlign:"right"}}>
-            <div style={{fontWeight:950,color:"#0f172a",fontSize:18}}>{fdLine?.line != null ? fdLine.line : "—"}</div>
-            <div style={{fontSize:11,color:"#475569"}}>{statLabel(activeMarket)} · O {fdLine?.odds != null ? (Number(fdLine.odds)>0?"+":"")+fdLine.odds : "—"}</div>
-          </div>
         </div>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,flexWrap:"wrap",marginBottom:10}}>
           <div style={{fontWeight:850,color:"#334155",fontSize:12}}>Similar {similarPosition} · {similarStatOptions.find(([key])=>key===similarStat)?.[1] || "Stat"} vs {similarOpponent}</div>
