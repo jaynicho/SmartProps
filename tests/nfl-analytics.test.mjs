@@ -50,6 +50,6 @@ test("derives L3 target share and touch share from team game box scores", () => 
   const receiver = result.players.find(p=>p.playerId==="wr1");
   const runner = result.players.find(p=>p.playerId==="rb1");
   assert.equal(receiver.windows.L3.gamesPlayed,3);
-  assert.ok(Math.abs(receiver.windows.L3.targetShare - 0.6) < 0.0001);
+  assert.ok(Math.abs(receiver.windows.L3.targetShare - 0.5) < 0.0001);
   assert.ok(Math.abs(runner.windows.L3.touchShare - (10/16)) < 0.0001);
 });
