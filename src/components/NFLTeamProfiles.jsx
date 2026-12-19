@@ -274,10 +274,10 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
             {["All","WR","RB","TE"].map(v=><button key={v} type="button" aria-pressed={sharePosition===v} onClick={()=>setSharePosition(v)} style={{flex:"0 0 auto",minWidth:42,minHeight:38,padding:"9px 11px",border:0,borderRadius:8,background:sharePosition===v?"#cbd5e1":"#e2e8f0",color:"#1e293b",fontWeight:850,fontSize:12,lineHeight:1.2,touchAction:"manipulation"}}>{v}</button>)}
           </div>
           <div style={{display:"flex",alignItems:"center",gap:3,flex:"0 0 auto"}}>
-            {[["L3","L3"],["L6","L6"],["L10","L10"],["Season","SZN"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareWindow===v} onClick={()=>setShareWindow(v)} style={{flex:"0 0 auto",padding:"5px 6px",border:0,borderRadius:7,background:shareWindow===v?"#0369a1":"#e2e8f0",color:shareWindow===v?"white":"#334155",fontWeight:800,fontSize:10,lineHeight:1.2}}>{l}</button>)}
+            {[["L3","L3"],["L6","L6"],["L10","L10"],["Season","SZN"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareWindow===v} onClick={()=>setShareWindow(v)} style={{flex:"0 0 auto",padding:"5px 6px",border:0,borderRadius:7,background:shareWindow===v?"#0369a1":"#e2e8f0",color:shareWindow===v?"white":"#334155",fontWeight:800,fontSize:12,lineHeight:1.2,minHeight:38,touchAction:"manipulation"}}>{l}</button>)}
           </div>
           <div style={{display:"flex",alignItems:"center",gap:3,flex:"0 0 auto"}}>
-            {[["rushingAttempts","Rushing"],["targets","Targets"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareMetric===v} onClick={()=>setShareMetric(v)} style={{flex:"0 0 auto",padding:"5px 6px",border:0,borderRadius:7,background:shareMetric===v?"#0369a1":"#e2e8f0",color:shareMetric===v?"white":"#334155",fontWeight:800,fontSize:10,lineHeight:1.2}}>{l}</button>)}
+            {[["rushingAttempts","Rushing"],["targets","Targets"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareMetric===v} onClick={()=>setShareMetric(v)} style={{flex:"0 0 auto",padding:"5px 6px",border:0,borderRadius:7,background:shareMetric===v?"#0369a1":"#e2e8f0",color:shareMetric===v?"white":"#334155",fontWeight:800,fontSize:12,lineHeight:1.2,minHeight:38,touchAction:"manipulation"}}>{l}</button>)}
           </div>
         </div>
         <div style={{fontSize:13,color:"#334155",marginBottom:8}}>{shareWindow==="Season"?"Season":shareWindow} · {shareData.gameCount} team games · {shareData.total} recorded {shareMetric==="targets"?"targets":"rushing attempts"}</div>
