@@ -2436,3 +2436,68 @@
 
 /* Only the numeric values printed inside NFL performance bars are white. */
 #root .sp-app .nfl-performance-chart text.nfl-bar-value { fill: #ffffff !important; }
+
+/* Ask Anything AI message layout: distinct copy blocks and mobile-safe metric tiles */
+.sp-ask-page .sp-chat-message{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  padding:14px;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+.sp-ask-page .sp-chat-copy{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-width:0;
+  color:#d0deec;
+  font-size:13px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.sp-ask-page .sp-chat-copy-line{
+  min-width:0;
+  white-space:normal;
+}
+.sp-ask-page .sp-chat-user-copy{
+  margin:0;
+  color:#d0deec;
+  font-size:13px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+.sp-ask-page .sp-chat-metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  width:100%;
+  min-width:0;
+}
+.sp-ask-page .sp-chat-metrics>div{
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+.sp-ask-page .sp-chat-metrics small{
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.sp-ask-page .sp-chat-metrics b{
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.35;
+}
+@media(max-width:480px){
+  .sp-ask-page .sp-chat-message{padding:12px}
+  .sp-ask-page .sp-chat-copy{gap:9px;font-size:13px;line-height:1.6}
+  .sp-ask-page .sp-chat-metrics{grid-template-columns:minmax(0,1fr);gap:7px}
+  .sp-ask-page .sp-chat-metrics>div{padding:9px 10px}
+  .sp-ask-page .sp-chat-metrics small{font-size:9px}
+  .sp-ask-page .sp-chat-metrics b{font-size:12px;white-space:normal}
+}
+
