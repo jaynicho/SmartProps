@@ -2680,3 +2680,29 @@
 .sz-table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.sz-table{width:100%;border-collapse:collapse;font-size:10px;min-width:520px}.sz-table th,.sz-table td{padding:9px 8px;text-align:left;border-top:1px solid #39434a;white-space:nowrap}.sz-table th{font-size:9px;color:#aeb8be;letter-spacing:.05em}.sz-table td{color:#e5e7e4}.sz-table td:first-child{white-space:normal}.sz-table td small{display:block;margin-top:3px;color:#aab3b8;font-size:9px}.sz-rank{font-size:9px;font-weight:800}
 .sz-source-note{padding:9px 11px;border-left:2px solid #8b9b8e;background:#1a242c;color:#aeb8be;font-size:9px;line-height:1.55}
 @media(max-width:600px){.sz-filter-row{align-items:flex-start;flex-direction:column}.sz-segmented{width:100%;justify-content:space-between}.sz-btn{padding:7px 9px;font-size:10px}.sz-court-card,.sz-lower-card{padding:11px}.sz-top-grid{grid-template-columns:1fr}.sz-top-zone{padding:9px 11px}.sz-donut{width:46px;height:46px;flex-basis:46px}.sz-donut svg{width:46px;height:46px}}
+
+
+/* Hard mobile containment for NBA shot-zone layout */
+.sp-app .sz-matte-module,
+.sp-app .sz-matte-module *{box-sizing:border-box}
+.sp-app .sz-matte-module{width:100%;max-width:100%;min-width:0;overflow:hidden}
+.sp-app .sz-court-card,.sp-app .sz-lower-card,.sp-app .sz-filter-row,.sp-app .sz-top-grid,.sp-app .sz-top-zone,.sp-app .sz-court-stage{width:100%;max-width:100%;min-width:0}
+.sp-app .sz-court-stage{overflow:hidden;padding:7px 4px}
+.sp-app .sz-court-svg{width:100%!important;max-width:100%!important;height:auto!important;min-width:0;display:block}
+.sp-app .sz-filter-row{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.sp-app .sz-segmented{width:100%;min-width:0;display:flex;justify-content:space-between}
+.sp-app .sz-btn{min-width:0;flex:1;padding-left:5px;padding-right:5px;font-size:10px}
+.sp-app .sz-top-grid{grid-template-columns:minmax(0,1fr)}
+.sp-app .sz-top-zone{overflow:hidden}
+.sp-app .sz-table-scroll{width:100%;max-width:100%;min-width:0;overflow-x:auto}
+.sp-app .sz-table{min-width:500px}
+@media(max-width:430px){
+ .sp-app .sz-matte-module{padding:9px!important;gap:10px}
+ .sp-app .sz-court-card,.sp-app .sz-lower-card{padding:9px}
+ .sp-app .sz-card-top{align-items:flex-start;gap:4px}
+ .sp-app .sz-card-top b{font-size:10px}
+ .sp-app .sz-card-top span{font-size:9px}
+ .sp-app .sz-court-stage{padding:3px 0}
+ .sp-app .sz-legend{justify-content:flex-start;gap:7px 10px;font-size:9px}
+ .sp-app .sz-top-zone{padding:9px}
+}
