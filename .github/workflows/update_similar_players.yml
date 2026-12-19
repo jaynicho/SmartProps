@@ -1,6 +1,10 @@
 name: Update Similar Players Data
 
 on:
+  push:
+    paths:
+      - "scripts/build_similar_players.py"
+      - ".github/workflows/update_similar_players.yml"
   schedule:
     - cron: "0 11 * * 2"
   workflow_dispatch:
