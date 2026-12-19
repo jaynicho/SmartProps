@@ -304,7 +304,31 @@ export default function App(){
   const fmt=v=>v===null||v===undefined||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1)+"%";
   const opacity=x=>x.attempts?Math.max(.32,Math.min(.88,.32+.56*(x.attempts/volumeMax))):.12;
   const r=22,circ=2*Math.PI*r;
-  const badge=x=><g key={x.key} transform={"translate("+x.point.x+" "+x.point.y+")"}><rect x="-63" y="-18" width="126" height="36" rx="7" fill="#101b27" fillOpacity=".98" stroke={x.color} strokeOpacity="1" strokeWidth="1.5"/><text x="0" y="-3" textAnchor="middle" fill="#f4f7fb" fontSize="10" fontWeight="800">{x.key==="restricted_area"?"RA":x.key==="paint"?"PAINT":x.key==="midrange"?"MID":x.key==="corner_left"?"LC3":x.key==="corner_right"?"RC3":"AB3"} · {x.rank===null?"RANK —":"RANK #"+x.rank} · {x.status}</text><text x="0" y="11" textAnchor="middle" fill="#b9c7d4" fontSize="8" fontWeight="700">{x.attempts} FGA</text></g>;
+  const calloutLayout={
+   restricted_area:{cx:365,cy:112,bx:205,by:76,w:150,side:"left"},
+   paint:{cx:475,cy:105,bx:495,by:76,w:165,side:"right"},
+   corner_left:{cx:220,cy:142,bx:58,by:120,w:145,side:"left"},
+   corner_right:{cx:580,cy:142,bx:625,by:120,w:145,side:"right"},
+   midrange:{cx:330,cy:250,bx:155,by:232,w:155,side:"left"},
+   above_break_3:{cx:505,cy:260,bx:520,by:232,w:165,side:"right"}
+  };
+  const badge=x=>{
+   const p=calloutLayout[x.key],short=x.key==="restricted_area"?"RA":x.key==="paint"?"Paint":x.key==="midrange"?"Mid":x.key==="corner_left"?"LC3":x.key==="corner_right"?"RC3":"AB3";
+   const label=x.rank===null?"Rank —": "Rank #"+x.rank+" · "+x.status[0]+x.status.slice(1).toLowerCase();
+   const boxX=p.side==="left"?p.bx:p.bx,boxY=p.by,boxW=p.w,boxH=36;
+   const lineX=p.side==="left"?boxX+boxW:boxX;
+   const lineY=boxY+boxH/2;
+   const pct=x.pct===null?"—":x.pct.toFixed(1)+"%";
+   return <g key={x.key}>
+    <line x1={lineX} y1={lineY} x2={p.cx} y2={p.cy} stroke={x.color} strokeWidth="2" strokeOpacity=".95"/>
+    <circle cx={p.cx} cy={p.cy} r="23" fill="#101923" fillOpacity=".96" stroke={x.color} strokeWidth="3"/>
+    <circle cx={p.cx} cy={p.cy} r="18" fill="none" stroke={x.color} strokeWidth="1" strokeOpacity=".45"/>
+    <text x={p.cx} y={p.cy+4} textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="900">{pct}</text>
+    <rect x={boxX} y={boxY} width={boxW} height={boxH} rx="7" fill="#101923" fillOpacity=".98" stroke={x.color} strokeWidth="1.5"/>
+    <text x={boxX+9} y={boxY+14} fill="#f5f8fc" fontSize="10" fontWeight="850">{short} · {label}</text>
+    <text x={boxX+9} y={boxY+27} fill="#c4d0dc" fontSize="9" fontWeight="650">{x.attempts} FGA</text>
+   </g>;
+  };
   return <section className="pm-court-module sz-matte-module">
    <div className="pm-court-head"><div><span className="eyebrow">ESPN SHOT DATA · ZONE MATCHUP</span><h3>{viewProfile?.name||"Player"} vs. {opponentName||"opponent"}</h3><p>Player shot volume and efficiency compared with the opponent's verified zone defense.</p></div><span className="pm-panel-meta">{viewProfile?.date_range?.start||"—"} to {viewProfile?.date_range?.end||"—"}</span></div>
    <div className="pm-court-summary"><div><small>PLAYER FGA</small><b>{total.toLocaleString()}</b></div><div><small>PLAYER FG%</small><b>{fmt(fg)}</b></div><div><small>PTS / SHOT</small><b>{pps===null?"—":pps.toFixed(2)}</b></div><div><small>TRACKED GAMES</small><b>{viewProfile?.game_count||0}</b></div></div>
@@ -313,7 +337,7 @@ export default function App(){
     <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 800 350" role="img" aria-label={"Shot zone efficiency for "+(viewProfile?.name||"player")}>
      <defs><linearGradient id="szWoodShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a3425" stopOpacity=".08"/><stop offset="100%" stopColor="#251b15" stopOpacity=".2"/></linearGradient></defs>
      <polygon points="150,70 650,70 760,330 40,330" fill="#172635"/><polygon points="150,70 650,70 760,330 40,330" fill="url(#szWoodShade)"/>
-     {rows.map(x=><g key={x.key} opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .10 : Math.max(.22,opacity(x))} fill={x.color} stroke={x.color} strokeWidth="3" strokeOpacity=".95">
+     {rows.map(x=><g key={x.key} opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .08 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .04 : .42} stroke={x.color} strokeWidth="3.2" strokeOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : 1}>
       {x.key==="above_break_3"?<path d="M195 180 C260 260 540 260 605 180 L690 180 L760 330 L40 330 L110 180 Z"/>:null}
       {x.key==="corner_left"?<polygon points="150,70 210,70 160,180 110,180"/>:null}
       {x.key==="corner_right"?<polygon points="590,70 650,70 690,180 640,180"/>:null}
