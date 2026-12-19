@@ -325,7 +325,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           </div>
         </div>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,flexWrap:"wrap",marginBottom:10}}>
-          <div style={{fontWeight:850,color:"#334155",fontSize:12}}>Similar {statLabel(activeMarket)} vs {opponentTeam?.name || "opponent"}</div>
+          <div style={{fontWeight:850,color:"#334155",fontSize:12}}>Similar {similarPosition} · {similarStatOptions.find(([key])=>key===similarStat)?.[1] || "Stat"} vs {similarOpponent}</div>
           <div style={{display:"flex",gap:4}}>
             {["Season","L10","L5"].map(value=><button key={value} type="button" onClick={()=>setSimilarWindow(value)} aria-pressed={similarWindow===value} style={{border:0,borderRadius:7,padding:"7px 10px",fontSize:11,fontWeight:850,background:similarWindow===value?"#0369a1":"#cbd5e1",color:similarWindow===value?"#fff":"#334155"}}>{value}</button>)}
           </div>
@@ -340,19 +340,17 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           <div className="nfl-similar-table" style={{width:"100%",overflowX:"auto"}}>
             <table style={{width:"100%",borderCollapse:"collapse",fontSize:11,color:"#1e293b",textAlign:"right"}}>
               <thead><tr style={{fontSize:9,color:"#64748b",borderBottom:"1px solid #cbd5e1"}}>{["DATE","TEAM","PLAYER","PLAYER AVG","RESULT","DIFF %"].map((label,i)=><th key={label} style={{padding:"7px 4px",textAlign:i<3?"left":"right",whiteSpace:"nowrap"}}>{label}</th>)}</tr></thead>
-              <tbody>{similarRows.map(row=><tr key={row.gameId+"-"+row.playerId} style={{borderBottom:"1px solid #e2e8f0"}}>
+              <tbody>{similarRows.map(row=><tr key={row.week+"-"+row.player+"-"+row.team} style={{borderBottom:"1px solid #e2e8f0"}}>
                 <td style={{padding:"8px 4px",textAlign:"left",whiteSpace:"nowrap"}}>{dateFmt(row.date)}</td>
                 <td style={{padding:"8px 4px",textAlign:"left",whiteSpace:"nowrap"}}>{row.team}</td>
                 <td style={{padding:"8px 4px",textAlign:"left",fontWeight:800,whiteSpace:"nowrap"}}>{row.player}</td>
                 <td style={{padding:"8px 4px"}}>{Number(row.baseline).toFixed(1)}</td><td style={{padding:"8px 4px",fontWeight:850}}>{Number(row.result).toFixed(1)}</td>
-                <td style={{padding:"8px 4px",fontWeight:900,color:row.diffPct>=0?"#15803d":"#b91c1c"}}>{row.diff_pct===null||row.diff_pct===undefined?"—":(Number(row.diff_pct)>0?"+":"")+Math.round(Number(row.diff_pct))+"%"}</td>
+                <td style={{padding:"8px 4px",fontWeight:900,color:Number(row.diff_pct)>=0?"#15803d":"#b91c1c"}}>{row.diff_pct===null||row.diff_pct===undefined?"—":(Number(row.diff_pct)>0?"+":"")+Math.round(Number(row.diff_pct))+"%"}</td>
               </tr>)}</tbody>
             </table>
           </div>
         </> : <div style={{background:"#f8fafc",border:"1px solid #cbd5e1",borderRadius:8,padding:11,fontSize:12,color:"#475569",lineHeight:1.5}}>
-          {similarPerformanceData.missingLine
-            ? "There are no same-position game results against this defense in the selected sample."
-            : "No similar-position game results against this defense are available for this filter."}
+          {similarSourceData ? "No qualifying performances are available for this opponent, position and stat." : "Similar-player data has not loaded yet. Run the nflverse refresh workflow to generate it."}
         </div>}
       </div>
       <div className="nfl-opportunity-share" style={{...sectionCard,padding:10,minWidth:0,boxSizing:"border-box"}}>
