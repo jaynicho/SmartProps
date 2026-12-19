@@ -137,7 +137,11 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const matchupSentence=defense&&rank!==null?oppName+" is a "+(favorable?"soft":tough?"tough":"middle-tier")+" "+player.position+" matchup, ranked #"+rank+"/"+ordered.length+" and allowing "+(allowed!==null?allowed.toFixed(1)+" "+statName+" per game":"an unverified rate")+".":"The opponent's verified positional allowance is unavailable.";
    const volatility=spread!==null&&mean!==null?(spread/Math.max(1,Math.abs(mean))>=0.35?"High":spread/Math.max(1,Math.abs(mean))<=0.18?"Low":"Moderate"):"Unverified";
    const volatilitySentence=spread!==null?" Game-log volatility is "+volatility.toLowerCase()+" (SD "+spread.toFixed(1)+" across "+values.length+" games).":"";
-   const thesis=matchupSentence+outlierSentence+trendSentence+(volume===null&&qb&&market.key==="passingYards"?" Pass attempts are not yet in the feed, so expected volume and game-script exposure remain unverified.":volume!==null?" His recent opportunity averages "+volume.toFixed(1)+" "+(opportunityField==="attempts"?"pass attempts":opportunityField==="rushingAttempts"?"rush attempts":"targets")+" per game.":"")+volatilitySentence;
+   const trendDetail=l5avg!==null&&num(seasonAvg)!==null?"L5 is "+l5avg.toFixed(1)+" vs "+Number(seasonAvg).toFixed(1)+" for the season":"recent trend sample is incomplete";
+   const volumeDetail=volume===null?"pass-attempt volume is unverified":volume.toFixed(1)+" "+(opportunityField==="attempts"?"pass attempts":opportunityField==="rushingAttempts"?"rush attempts":"targets")+" per game";
+   const outlierDetail=outlierExists?"The "+outlier+"-yard low vs "+minGame.opponent+" pulls the season average to "+Number(seasonAvg).toFixed(1)+"; the other "+(values.length-1)+" games average "+withoutLow.toFixed(1)+". ":"";
+   const thesis=matchupSentence+" "+outlierDetail+trendDetail+"; "+volumeDetail+(spread!==null?"; "+volatility.toLowerCase()+" volatility (SD "+spread.toFixed(1)+")":"")+".";
+
    const lineLean=actualLine!==null&&projection!==null?(projection>actualLine*1.03?"OVER":projection<actualLine*0.97?"UNDER":"WATCH"):"WATCH";
    const verdict=actualLine!==null?"Lean: "+lineLean+(lineLean==="WATCH"?"":" "+actualLine+" "+statName)+(price!==null?" ("+fmtOdds(price)+")":""):"Lean: "+(projection!==null&&baseline!==null&&projection>baseline*1.01?"Slight Over / Watch":"Watch")+" — Fair Line: ~"+(projection===null?"—":projection.toFixed(1))+" "+statName;
    const altText=outlierExists?" · "+withoutLow.toFixed(1)+" ex-"+(minGame.opponent||"low game"):"";
