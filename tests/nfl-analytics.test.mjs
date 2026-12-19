@@ -36,3 +36,20 @@ test("builds separate L5/L10/L15/L20 and season summaries", () => {
   assert.equal(result.defenses[0].team,"B");
   assert.equal(result.defenses[0].gamesPlayed,12);
 });
+
+
+test("derives L3 target share and touch share from team game box scores", () => {
+  const rows = [];
+  for (let i = 0; i < 3; i++) {
+    const date = new Date(Date.UTC(2026, 0, i + 1)).toISOString();
+    rows.push({ playerId:"wr1",player:"Receiver One",position:"WR",team:"A",teamId:"1",opponent:"B",opponentId:"2",gameId:"g"+i,gameDate:date,targets:6,receptions:4,receivingYards:50,rushingAttempts:null });
+    rows.push({ playerId:"wr2",player:"Receiver Two",position:"WR",team:"A",teamId:"1",opponent:"B",opponentId:"2",gameId:"g"+i,gameDate:date,targets:4,receptions:2,receivingYards:20,rushingAttempts:null });
+    rows.push({ playerId:"rb1",player:"Runner",position:"RB",team:"A",teamId:"1",opponent:"B",opponentId:"2",gameId:"g"+i,targets:2,receptions:2,rushingAttempts:8,rushingYards:40,receivingYards:10 });
+  }
+  const result = buildNFLAnalytics(rows,{season:2026});
+  const receiver = result.players.find(p=>p.playerId==="wr1");
+  const runner = result.players.find(p=>p.playerId==="rb1");
+  assert.equal(receiver.windows.L3.gamesPlayed,3);
+  assert.ok(Math.abs(receiver.windows.L3.targetShare - 0.6) < 0.0001);
+  assert.ok(Math.abs(runner.windows.L3.touchShare - (10/16)) < 0.0001);
+});
