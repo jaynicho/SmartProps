@@ -273,7 +273,7 @@ export default function App(){
   const [profileWindow,setProfileWindow]=useState("season");
   const viewProfile=profile?.windows?.[profileWindow]||profile;
   const zones=[
-   ["Restricted Area","Restricted area","restricted_area","2PT",{x:400,y:82}],
+   ["Restricted Area","Restricted area","restricted_area","2PT",{x:400,y:100}],
    ["In The Paint (Non-RA)","Paint","paint","2PT",{x:400,y:143}],
    ["Mid-Range","Mid-range","midrange","2PT",{x:400,y:250}],
    ["Left Corner 3","Left corner","corner_left","3PT",{x:100,y:135}],
@@ -305,7 +305,7 @@ export default function App(){
   const opacity=x=>x.attempts?Math.max(.32,Math.min(.88,.32+.56*(x.attempts/volumeMax))):.12;
   const r=22,circ=2*Math.PI*r;
   const calloutLayout={
-   restricted_area:{cx:400,cy:88,bx:205,by:76,w:150,side:"left"},
+   restricted_area:{cx:400,cy:100,bx:185,by:82,w:170,side:"left"},
    paint:{cx:455,cy:145,bx:495,by:76,w:165,side:"right"},
    corner_left:{cx:145,cy:135,bx:58,by:120,w:145,side:"left"},
    corner_right:{cx:655,cy:135,bx:625,by:120,w:145,side:"right"},
@@ -343,7 +343,7 @@ export default function App(){
       {x.key==="corner_right"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="590,70 650,70 690,180 640,180"/>:null}
       {x.key==="midrange"?<path style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} d="M210 70 L325 70 L305 175 L495 175 L475 70 L590 70 L640 180 C560 255 240 255 160 180 Z"/>:null}
       {x.key==="paint"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="325,70 475,70 495,175 305,175"/>:null}
-      {x.key==="restricted_area"?<path style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} d="M355 70 C355 125 445 125 445 70 Z"/>:null}
+      {x.key==="restricted_area"?<path className="sz-restricted-area-fill" data-rank={x.rank??"unranked"} style={{fill:x.color,stroke:x.color,fillOpacity:1}} d="M355 70 L445 70 L445 83 A45 45 0 0 1 355 83 Z"/>:null}
      </g>)}
      <g fill="none" stroke="#8da5b8" strokeWidth="2.2" strokeOpacity=".72"><polygon points="150,70 650,70 760,330 40,330"/><polygon points="325,70 475,70 495,175 305,175"/><ellipse cx="400" cy="175" rx="95" ry="26"/><path d="M210 70 L160 180 C240 255 560 255 640 180 L590 70"/><path d="M355 70 C355 125 445 125 445 70"/></g>
      <g fill="none" stroke="#a9bdcc" strokeWidth="2" strokeOpacity=".8"><rect x="372" y="18" width="56" height="36" rx="2" fill="#28323a" stroke="#d8d0c5"/><rect x="389" y="34" width="22" height="15"/><circle cx="400" cy="56" r="8" stroke="#b85d43"/></g>
