@@ -2532,3 +2532,50 @@
  .sp-ask-page .sp-chat-pills b{text-align:left}
  .sp-ask-page .sp-chat-pills>div>span{font-size:11px}
 }
+
+
+/* NFL team profile: remove nested frames and reclaim the mobile screen width. */
+@media(max-width:650px){
+  #root .sp-app .nfl-team-profile-page{
+    width:calc(100% + 20px)!important;
+    max-width:none!important;
+    margin-left:-10px!important;
+    margin-right:-10px!important;
+  }
+  #root .sp-app .nfl-team-profile-page .nfl-dashboard,
+  #root .sp-app .nfl-team-profile-page .nfl-section,
+  #root .sp-app .nfl-team-profile-page .nfl-team-roster,
+  #root .sp-app .nfl-team-profile-page #nfl-player-profile{
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+  #root .sp-app .nfl-team-profile-page .nfl-section,
+  #root .sp-app .nfl-team-profile-page .nfl-team-roster,
+  #root .sp-app .nfl-team-profile-page #nfl-player-profile{
+    padding-left:4px!important;
+    padding-right:4px!important;
+  }
+  #root .sp-app .nfl-team-profile-page .nfl-performance-chart-card{
+    width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  #root .sp-app .nfl-team-profile-page .nfl-performance-chart-wrap{
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    overflow:visible!important;
+  }
+  #root .sp-app .nfl-team-profile-page .nfl-performance-chart{
+    width:100%!important;
+    max-width:none!important;
+  }
+}
