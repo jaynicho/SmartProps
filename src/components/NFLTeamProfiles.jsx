@@ -281,7 +281,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       </div>
 
       <div style={sectionCard}>
-        <div><div style={{fontWeight:900,color:"#075985",letterSpacing:".06em",fontSize:13}}>UNIFIED PLAYER RESEARCH</div><div style={{fontSize:12,color:"#475569"}}>{player.player} · game log, matchup & FanDuel reference</div></div>
+        <div><div style={{fontWeight:900,color:"#075985",letterSpacing:".06em",fontSize:13}}>PLAYER RESEARCH</div><div style={{fontSize:12,color:"#475569"}}>{player.player} · game log, matchup & FanDuel reference</div></div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:8,marginTop:12}}>
           {[[ "SEASON AVG",getSeason(player,activeMarket) ],["L5 AVG",average(windows.L5,activeMarket)],["L10 AVG",average(windows.L10,activeMarket)],["L15 AVG",average(windows.L15,activeMarket)],["L20 AVG",average(windows.L20,activeMarket)],["GAMES",player.season?.gamesPlayed]].map(([label,value])=><div key={label} style={metricCard}><small style={{fontSize:10,fontWeight:900,color:"#475569"}}>{label}</small><div style={{fontSize:21,fontWeight:950,color:"#0f172a",marginTop:4}}>{fmt(value)}</div></div>)}
         </div>
