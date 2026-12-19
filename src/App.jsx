@@ -334,23 +334,36 @@ export default function App(){
    <div className="pm-court-summary"><div><small>PLAYER FGA</small><b>{total.toLocaleString()}</b></div><div><small>PLAYER FG%</small><b>{fmt(fg)}</b></div><div><small>PTS / SHOT</small><b>{pps===null?"—":pps.toFixed(2)}</b></div><div><small>TRACKED GAMES</small><b>{viewProfile?.game_count||0}</b></div></div>
    <div className="sz-filter-row"><div className="sz-segmented">{["season","last20"].map(v=><button key={v} className={"sz-btn "+(profileWindow===v?"active":"")} onClick={()=>setProfileWindow(v)}>{v==="season"?"Full Season":"Last 20"}</button>)}</div><div className="sz-segmented">{["All shots","2PT","3PT"].map(v=><button key={v} className={"sz-btn "+(shotFilter===v?"active":"")} onClick={()=>setShotFilter(v)}>{v}</button>)}</div></div>
    <div className="sz-court-card"><div className="sz-card-top"><div><b>SHOT ZONE EFFICIENCY</b><small>Half-court shot chart · Based on {total.toLocaleString()} total field goal attempts</small></div><span>{total.toLocaleString()} FGA</span></div>
-    <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 900 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label={"Shot zone efficiency for "+(viewProfile?.name||"player")}>
-     <defs><linearGradient id="szWoodShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a3425" stopOpacity=".08"/><stop offset="100%" stopColor="#251b15" stopOpacity=".2"/></linearGradient></defs>
-     <g transform="translate(22 10) scale(1.07 1.15)">
-     <polygon className="sz-floor-base" points="150,70 650,70 760,330 40,330" fill="#172635"/>
-     {[...rows].sort((a,b)=>{const order={above_break_3:0,corner_left:1,corner_right:1,midrange:2,paint:3,restricted_area:4};return order[a.key]-order[b.key]}).map(x=><g key={x.key} className="sz-zone-shape" data-zone={x.key} data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .18 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : .96}>
-      {x.key==="above_break_3"?<path style={{fill:x.color,fillOpacity:0.92}} d="M195 180 C260 260 540 260 605 180 L640 180 L760 330 L40 330 L160 180 Z"/>:null}
-      {x.key==="corner_left"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="150,70 210,70 160,180 40,330"/>:null}
-      {x.key==="corner_right"?<polygon style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} points="590,70 650,70 760,330 640,180"/>:null}
-      {x.key==="midrange"?<path style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} d="M210 70 L325 70 L305 175 L195 180 L160 180 Z M475 70 L590 70 L640 180 L605 180 L495 175 Z"/>:null}
-      {x.key==="paint"?<path style={{fill:x.color,stroke:x.color,fillOpacity:0.92}} d="M325 70 L355 70 L355 83 A45 45 0 0 0 445 83 L445 70 L475 70 L495 175 L305 175 Z"/>:null}
-      {x.key==="restricted_area"?<path className="sz-restricted-area-fill" data-rank={x.rank??"unranked"} style={{fill:x.color,fillOpacity:1}} d="M355 70 L445 70 L445 83 A45 45 0 0 1 355 83 Z"/>:null}
+    <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 900 390" preserveAspectRatio="xMidYMid meet" role="img" aria-label={"Shot zone efficiency for "+(viewProfile?.name||"player")}>
+     <defs>
+      <linearGradient id="szFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#263b4c"/><stop offset="100%" stopColor="#142434"/></linearGradient>
+      <pattern id="szGrid" width="32" height="24" patternUnits="userSpaceOnUse"><path d="M32 0H0V24" fill="none" stroke="#b5c8d5" strokeOpacity=".10" strokeWidth="1"/></pattern>
+     </defs>
+     <polygon points="160,82 740,82 865,360 35,360" fill="url(#szFloor)" stroke="#6e879a" strokeOpacity=".55" strokeWidth="2"/>
+     <polygon points="160,82 740,82 865,360 35,360" fill="url(#szGrid)"/>
+     {[...rows].map(x=><g key={x.key} className="sz-zone-shape" data-zone={x.key} data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type?.18:1}>
+      {x.key==="above_break_3"?<path d="M270 142 L630 142 L790 325 L110 325 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
+      {x.key==="corner_left"?<path d="M160 82 L260 82 L220 190 L70 300 L35 360 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
+      {x.key==="corner_right"?<path d="M640 82 L740 82 L865 360 L865 360 L680 190 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
+      {x.key==="midrange"?<path d="M260 82 L355 82 L335 215 L270 260 L220 190 Z M545 82 L640 82 L680 190 L630 260 L565 215 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
+      {x.key==="paint"?<path d="M355 82 L545 82 L565 215 L335 215 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
+      {x.key==="restricted_area"?<path d="M390 82 L510 82 L510 116 Q450 180 390 116 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
      </g>)}
-     <g fill="none" stroke="#8da5b8" strokeWidth="2.2" strokeOpacity=".72"><polygon points="150,70 650,70 760,330 40,330"/><polygon points="325,70 475,70 495,175 305,175"/><ellipse cx="400" cy="175" rx="95" ry="26"/><path d="M210 70 L160 180 C240 255 560 255 640 180 L590 70"/><path d="M355 70 C355 125 445 125 445 70"/></g>
-     <g fill="none" stroke="#a9bdcc" strokeWidth="2" strokeOpacity=".8"><rect x="372" y="18" width="56" height="36" rx="2" fill="#28323a" stroke="#d8d0c5"/><rect x="389" y="34" width="22" height="15"/><circle cx="400" cy="56" r="8" stroke="#b85d43"/></g>
-     <g className="sz-bubbles">{visible.map(badge)}</g>
-
+     <g fill="none" stroke="#b5c8d5" strokeWidth="2" strokeOpacity=".62">
+      <path d="M160 82 L740 82 L865 360 L35 360 Z"/>
+      <path d="M260 82 L220 190 Q450 340 680 190 L640 82"/>
+      <path d="M355 82 L335 215 L565 215 L545 82"/>
+      <path d="M390 82 L390 116 Q450 180 510 116 L510 82"/>
+      <path d="M335 215 Q450 285 565 215"/>
+      <path d="M210 280 Q450 390 690 280"/>
+      <path d="M365 360 A85 85 0 0 1 535 360"/>
      </g>
+     <g fill="none" stroke="#d6e0e7" strokeWidth="2">
+      <rect x="421" y="22" width="58" height="32" fill="#34495a" strokeOpacity=".8"/>
+      <path d="M435 54 H465 M450 54 V68" strokeOpacity=".8"/>
+      <circle cx="450" cy="78" r="9" stroke="#f08a62"/>
+     </g>
+     <g className="sz-bubbles">{visible.map(badge)}</g>
     </svg></div>
     <div className="sz-mobile-zones">{visible.map(x=><div key={x.key} className="sz-mobile-zone" data-def-rank={x.rank??"unranked"} style={{borderLeftColor:x.color,"--zone-color":x.color}}><b>{x.label}</b><span>{fmt(x.pct)} FG · {x.attempts} FGA</span><small style={{color:x.rank===null?"#526477":x.rank<=5?"#a51d22":x.rank<=10?"#a34617":x.rank<=20?"#775600":"#116a45"}}>{x.rank===null?"Defense unranked":"DEF #"+x.rank+"/30 · "+x.status}</small></div>)}</div>
     <div className="sz-legend"><span><i style={{background:"#F0645A"}}/>Toughest · 1–5</span><span><i style={{background:"#F28A55"}}/>Tough · 6–10</span><span><i style={{background:"#F0C653"}}/>Middle · 11–20</span><span><i style={{background:"#42D39A"}}/>Soft · 21–30</span><span><i style={{background:"#48A9E8"}}/>Unranked</span></div>
