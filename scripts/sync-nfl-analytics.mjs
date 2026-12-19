@@ -113,7 +113,7 @@ function parseNFLDepthChart(payload) {
 }
 
 function summarizeGames(games) {
-  const keys = ["passingYards","rushingYards","rushingAttempts","receivingYards","receptions","targets","passingTD","rushingTD","receivingTD"];
+  const keys = ["passingYards","rushingYards","rushingAttempts","receivingYards","receptions","targets","passingTD","rushingTD","receivingTD","targetShare","touchShare"];
   const result = {};
   for (const key of keys) {
     const values = games.map(g => g[key]).filter(Number.isFinite);
@@ -124,8 +124,28 @@ function summarizeGames(games) {
 }
 
 export function buildNFLAnalytics(games, meta = {}, slateGames = []) {
-  const byPlayer = new Map();
+  // Derive per-game opportunity shares from ESPN box-score counts, then average the last three games.
+  // WR/TE: player targets divided by all recorded team targets. RB/FB: player carries + receptions divided by team carries + receptions.
+  const teamGameTotals = new Map();
   for (const game of games) {
+    const key = String(game.teamId) + "|" + String(game.gameId);
+    if (!teamGameTotals.has(key)) teamGameTotals.set(key, { targets: 0, targetRows: 0, touches: 0, touchRows: 0 });
+    const totals = teamGameTotals.get(key);
+    if (Number.isFinite(game.targets)) { totals.targets += game.targets; totals.targetRows++; }
+    const hasRush = Number.isFinite(game.rushingAttempts), hasRec = Number.isFinite(game.receptions);
+    if (hasRush || hasRec) { totals.touches += (hasRush ? game.rushingAttempts : 0) + (hasRec ? game.receptions : 0); totals.touchRows++; }
+  }
+  const enrichedGames = games.map(game => {
+    const totals = teamGameTotals.get(String(game.teamId) + "|" + String(game.gameId)) || {};
+    const next = { ...game };
+    if (Number.isFinite(game.targets) && totals.targets > 0) next.targetShare = game.targets / totals.targets;
+    if ((Number.isFinite(game.rushingAttempts) || Number.isFinite(game.receptions)) && totals.touches > 0) {
+      next.touchShare = ((Number.isFinite(game.rushingAttempts) ? game.rushingAttempts : 0) + (Number.isFinite(game.receptions) ? game.receptions : 0)) / totals.touches;
+    }
+    return next;
+  });
+  const byPlayer = new Map();
+  for (const game of enrichedGames) {
     const key = String(game.playerId);
     if (!byPlayer.has(key)) byPlayer.set(key, []);
     byPlayer.get(key).push(game);
@@ -135,7 +155,7 @@ export function buildNFLAnalytics(games, meta = {}, slateGames = []) {
     rows.sort((a,b) => String(b.gameDate).localeCompare(String(a.gameDate)));
     const latest = rows[0];
     const windows = {};
-    for (const n of [5,10,15,20]) windows["L"+n] = summarizeGames(rows.slice(0,n));
+    for (const n of [3,5,10,15,20]) windows["L"+n] = summarizeGames(rows.slice(0,n));
     players.push({
       playerId, player: latest.player, position: latest.position, team: latest.team, teamId: latest.teamId, teamAbbreviation: latest.teamAbbreviation,
       opponent: latest.opponent, games: rows, season: summarizeGames(rows), windows
