@@ -82,8 +82,11 @@ def main():
                 pl.when(pl.col("prior_games") > 0)
                 .then(pl.col("prior_sum") / pl.col("prior_games"))
                 .otherwise(None)
-                .alias("entering_avg")
+                .alias("avg_season"),
+                pl.col("prior_value").rolling_mean(window_size=10, min_samples=1).over("player_id").alias("avg_l10"),
+                pl.col("prior_value").rolling_mean(window_size=5, min_samples=1).over("player_id").alias("avg_l5"),
             )
+            .with_columns(pl.col("avg_season").alias("entering_avg"))
             .filter((pl.col("prior_games") >= 1) & (pl.col("entering_avg") > 0))
         )
 
@@ -101,6 +104,9 @@ def main():
                 "team": str(row["team"]),
                 "player": str(row["player_name"]),
                 "baseline": round(baseline, 1),
+                "avg_season": round(float(row["avg_season"]), 1) if row["avg_season"] is not None else None,
+                "avg_l10": round(float(row["avg_l10"]), 1) if row["avg_l10"] is not None else None,
+                "avg_l5": round(float(row["avg_l5"]), 1) if row["avg_l5"] is not None else None,
                 "result": round(result, 1),
                 "diff": round(diff, 2),
                 "diff_pct": round(diff_pct, 1) if diff_pct is not None else None,
