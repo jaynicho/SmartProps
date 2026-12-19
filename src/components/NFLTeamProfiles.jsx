@@ -207,15 +207,15 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       .nfl-team-profile-compact .nfl-share-mobile-list { display:block!important; width:100%!important; max-width:100%!important; min-width:0!important; overflow:hidden!important; }
       .nfl-team-profile-compact .nfl-share-mobile-list * { min-width:0!important; box-sizing:border-box!important; }
       .nfl-team-profile-compact .nfl-similar-players { width:100%!important; max-width:100%!important; min-width:0!important; overflow:hidden!important; }
-      .nfl-team-profile-compact .nfl-similar-table { width:100%!important; max-width:100%!important; min-width:0!important; overflow:hidden!important; }
-      .nfl-team-profile-compact .nfl-similar-table table { width:100%!important; max-width:100%!important; min-width:0!important; table-layout:fixed!important; font-size:9px!important; }
-      .nfl-team-profile-compact .nfl-similar-table th, .nfl-team-profile-compact .nfl-similar-table td { padding:6px 2px!important; overflow:hidden!important; text-overflow:ellipsis!important; }
-      .nfl-team-profile-compact .nfl-similar-table th:nth-child(1), .nfl-team-profile-compact .nfl-similar-table td:nth-child(1) { width:14%; }
-      .nfl-team-profile-compact .nfl-similar-table th:nth-child(2), .nfl-team-profile-compact .nfl-similar-table td:nth-child(2) { width:9%; }
-      .nfl-team-profile-compact .nfl-similar-table th:nth-child(3), .nfl-team-profile-compact .nfl-similar-table td:nth-child(3) { width:26%; white-space:normal!important; overflow-wrap:anywhere!important; }
-      .nfl-team-profile-compact .nfl-similar-table th:nth-child(4), .nfl-team-profile-compact .nfl-similar-table td:nth-child(4) { width:12%; }
+      .nfl-team-profile-compact .nfl-similar-table { display:block!important; width:100%!important; max-width:100%!important; min-width:0!important; overflow:hidden!important; box-sizing:border-box!important; }
+      .nfl-team-profile-compact .nfl-similar-table table { display:table!important; width:100%!important; max-width:100%!important; min-width:0!important; table-layout:fixed!important; border-spacing:0!important; box-sizing:border-box!important; font-size:8px!important; }
+      .nfl-team-profile-compact .nfl-similar-table th, .nfl-team-profile-compact .nfl-similar-table td { box-sizing:border-box!important; padding:6px 1px!important; overflow:hidden!important; text-overflow:clip!important; }
+      .nfl-team-profile-compact .nfl-similar-table th:nth-child(1), .nfl-team-profile-compact .nfl-similar-table td:nth-child(1) { width:13%; }
+      .nfl-team-profile-compact .nfl-similar-table th:nth-child(2), .nfl-team-profile-compact .nfl-similar-table td:nth-child(2) { width:8%; }
+      .nfl-team-profile-compact .nfl-similar-table th:nth-child(3), .nfl-team-profile-compact .nfl-similar-table td:nth-child(3) { width:25%; white-space:normal!important; overflow-wrap:anywhere!important; }
+      .nfl-team-profile-compact .nfl-similar-table th:nth-child(4), .nfl-team-profile-compact .nfl-similar-table td:nth-child(4) { width:11%; }
       .nfl-team-profile-compact .nfl-similar-table th:nth-child(5), .nfl-team-profile-compact .nfl-similar-table td:nth-child(5) { width:13%; }
-      .nfl-team-profile-compact .nfl-similar-table th:nth-child(6), .nfl-team-profile-compact .nfl-similar-table td:nth-child(6) { width:26%; white-space:normal!important; overflow-wrap:anywhere!important; }
+      .nfl-team-profile-compact .nfl-similar-table th:nth-child(6), .nfl-team-profile-compact .nfl-similar-table td:nth-child(6) { width:30%; white-space:nowrap!important; padding-right:7px!important; text-align:right!important; }
     }
   `}</style><section id="nfl-team-profiles" className="nfl-section nfl-team-profiles nfl-team-profile-compact" style={standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:undefined}>
     <div className="nfl-section-head"><div><div className="eyebrow">{standalone&&selectedTeam?"NFL TEAM PROFILE":"TONIGHT'S TEAMS"}</div><h3>{standalone&&selectedTeam?teamName:"Open a team profile"}</h3></div>{standalone&&selectedTeam?<button type="button" className="nfl-profile-back" onClick={onBackToMatchups}>Back to matchups</button>:<span className="nfl-count">{teams.length} teams playing</span>}</div>
