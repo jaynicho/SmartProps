@@ -46,5 +46,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/similar_players_nfl.json
-          git diff --cached --quiet || git commit -m "chore: refresh NFL similar players data"
-          git push
+          if git diff --cached --quiet; then
+            echo "Similar-player data is already up to date."
+            exit 0
+          fi
+          git commit -m "chore: refresh NFL similar players data"
+          # Rebase over any SmartProps commits pushed while the data was building.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "Could not push generated data after five attempts."
+          exit 1
