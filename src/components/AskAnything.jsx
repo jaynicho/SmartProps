@@ -104,7 +104,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const formText=l5avg!==null?player.player+" averages "+l5avg.toFixed(1)+" "+market.label.toLowerCase()+" over his last five"+(l10avg!==null?", "+l10avg.toFixed(1)+" over his last ten":"")+(seasonAvg!==null?", and "+Number(seasonAvg).toFixed(1)+" for the season ("+(player.season?.gamesPlayed||games.length)+" games)":"")+". ":"";
    const defenseText=defense&&rank!==null?oppName+" ranks #"+rank+"/"+ordered.length+" against "+player.position+"s for "+market.label.toLowerCase()+", allowing "+(allowed!==null?allowed.toFixed(1)+" per game":"—")+(defenseL10!==null?"; "+Number(defenseL10).toFixed(1)+" over its last "+(defense.windows?.L10?.gamesPlayed||10)+" games":"")+(partialCoverage?" (partial season sample: "+defenseCoverage.sample+"/"+defenseCoverage.expected+" games). ":". "):defense?oppName+" allowed "+(defenseL10!==null?Number(defenseL10).toFixed(1)+" "+market.label.toLowerCase()+" per game over its last "+(defense.windows?.L10?.gamesPlayed||10)+" games":"a rate unavailable")+". Season rank unavailable. ":"The opponent’s verified positional allowance for "+market.label.toLowerCase()+" is unavailable. ";
    const sampleText=l10?.total?(side==="under"?"he stayed under":"he cleared")+" this number in "+l10.hits+" of "+l10.total+" recent games":"the available game log has no complete recent sample";
-   // Transparent, opponent-adjusted baseline. This is not a calibrated probability.
+   // Evidence-led baseline and concise bettor-style read.
    const values=games.map(g=>num(g[market.key])).filter(v=>v!==null);
    const median=arr=>{if(!arr.length)return null;const sorted=[...arr].sort((a,b)=>a-b),mid=Math.floor(sorted.length/2);return sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;};
    const l5Values=last5.map(g=>num(g[market.key])).filter(v=>v!==null),l10Values=recent.map(g=>num(g[market.key])).filter(v=>v!==null);
@@ -120,26 +120,32 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const projection=baseline!==null?baseline*opponentFactor:null;
    const mean=values.length?values.reduce((a,b)=>a+b,0)/values.length:null;
    const spread=values.length>1?Math.sqrt(values.reduce((sum,v)=>sum+Math.pow(v-mean,2),0)/(values.length-1)):null;
-   const anchors=projection!==null?[Math.floor(projection/25)*25-0.5,Math.floor(projection/25)*25+24.5,Math.floor(projection/25)*25+49.5].filter(v=>v>0).map(n=>({line:n,hits:values.filter(v=>v>n).length,total:values.length})):[];
-   const outlierText=minGame&&withoutLow!==null&&num(seasonAvg)!==null&&outlier<Number(seasonAvg)*0.5?"The low of "+outlier+" vs "+minGame.opponent+" pulls down the raw average; the other "+(values.length-1)+" games average "+withoutLow.toFixed(1)+". Keep the outlier in the sample; this is sensitivity context only.":"";
-   const statName=market.label.toLowerCase(),favorable=rank!==null&&ordered.length>=20&&rank>20,tough=rank!==null&&ordered.length>=20&&rank<=10;
-   const matchupGrade=rank===null?"Unrated":favorable?"Favorable":tough?"Tough":"Neutral";
-   const angles=[];
-   if(defense&&rank!==null)angles.push("Opponent: "+oppName+" ranks #"+rank+"/"+ordered.length+" vs "+player.position+" for "+statName+" allowed ("+(allowed!==null?allowed.toFixed(1)+" per game":"rate unavailable")+(leagueAverage!==null?"; league average "+leagueAverage.toFixed(1):"")+"). "+(favorable?"Softer-than-average allowance.":tough?"Tougher-than-average allowance.":"Middle-tier allowance.")+(partialCoverage?" Rank uses partial season coverage.":""));
-   if(l5avg!==null&&l10avg!==null&&num(seasonAvg)!==null)angles.push("Form: L5 "+l5avg.toFixed(1)+" · L10 "+l10avg.toFixed(1)+" · season "+Number(seasonAvg).toFixed(1)+". "+(l5avg>Number(seasonAvg)*1.08?"Recent form is above season level.":l5avg<Number(seasonAvg)*0.92?"Recent form is below season level.":"Recent form is close to season level."));
-   if(median(values)!==null&&spread!==null)angles.push("Consistency: median "+median(values).toFixed(1)+"; standard deviation "+spread.toFixed(1)+" across "+values.length+" games.");
-   if(outlierText)angles.push("Outlier check: "+outlierText);
-   if(volume!==null)angles.push("Opportunity: "+volume.toFixed(1)+" "+(opportunityField==="attempts"?"pass attempts":opportunityField==="rushingAttempts"?"rush attempts":"targets")+" per game across "+attempts.length+" logged games.");
-   else if(qb&&market.key==="passingYards")angles.push("Opportunity gap: pass attempts are missing, so passing volume and game-script impact cannot be verified; no volume adjustment applied.");
-   else if(market.key==="receivingYards"||market.key==="receptions")angles.push("Opportunity gap: target data is missing, so receiving volume cannot be verified.");
-   if(actualLine!==null){const l5Hits=l5Values.filter(v=>side==="under"?v<actualLine:v>actualLine).length,l10Hits=l10Values.filter(v=>side==="under"?v<actualLine:v>actualLine).length,seasonHits=values.filter(v=>side==="under"?v<actualLine:v>actualLine).length;angles.push("Line check: "+side.toUpperCase()+" "+actualLine+" — L5 "+l5Hits+"/"+l5Values.length+"; L10 "+l10Hits+"/"+l10Values.length+"; season "+seasonHits+"/"+values.length+" (historical results, not a forward probability)."+(price===null?" No verified matching FanDuel price.":" FanDuel price "+fmtOdds(price)+"."));
-   }
-   const confidence=partialCoverage||!defense||values.length<10||(qb&&market.key==="passingYards"&&attempts.length===0)?"Limited":"Moderate";
-   const projectionText=projection!==null?"\nProjection: "+projection.toFixed(1)+" "+statName+" (baseline "+baseline.toFixed(1)+(defenseRatio!==null?"; opponent adjustment "+(opponentFactor>=1?"+":"")+((opponentFactor-1)*100).toFixed(1)+"%":"; no opponent adjustment") +").":"\nProjection unavailable: insufficient player sample.";
-   const lineText=actualLine===null?"\nNo sportsbook line found; value cannot be graded.":(price===null?"\nNo verified FanDuel price; no edge claim.":"\nPrice: "+fmtOdds(price)+" (break-even "+implied(price).toFixed(1)+"%).")+"\nHistorical hit rates are descriptive only, not model win probability.";
-   const answer=player.player+" — "+market.label+"\n"+matchupText+"\nMATCHUP: "+matchupGrade+"\n"+angles.map(x=>"• "+x).join("\n")+projectionText+lineText+"\nConfidence: "+confidence+"."+(injury?.status?"\nAvailability: "+injury.status+".":"\nAvailability: no matching injury listing found in the current feed.");
+   const statName=market.label.toLowerCase();
+   const favorable=rank!==null&&ordered.length>=20&&rank>20,tough=rank!==null&&ordered.length>=20&&rank<=10;
+   const matchupGrade=rank===null?"Unverified":favorable?"Favorable":tough?"Tough":"Neutral";
+   const trendGrade=l5avg===null||num(seasonAvg)===null?"Unverified":l5avg>Number(seasonAvg)*1.08?"Hot":l5avg<Number(seasonAvg)*0.92?"Cold":"Neutral";
+   const gameOdds=game?.odds||null;
+   const spreadValue=num(gameOdds?.spread??gameOdds?.details?.spread);
+   const totalValue=num(gameOdds?.overUnder??gameOdds?.total??gameOdds?.details?.overUnder);
+   const gameScript=spreadValue!==null||totalValue!==null?(spreadValue!==null?"Spread "+spreadValue:"Spread unavailable")+(totalValue!==null?" · Total "+totalValue:""):"Unverified · game odds unavailable";
+   const role=listedSide?(listedSide==="home"?"Listed starter":"Listed starter"):"Role unverified";
+   const volumeText=volume!==null?role+" · "+volume.toFixed(1)+" "+(opportunityField==="attempts"?"att/g":opportunityField==="rushingAttempts"?"rush att/g":"targets/g"):role+" · volume unverified";
+   const matchupText=oppName?(teamName+(home?" vs ":" at ")+oppName+(gameDate?" · "+gameDate:"")):(teamName+" · opponent not confirmed");
+   const outlierExists=minGame&&withoutLow!==null&&num(seasonAvg)!==null&&outlier<Number(seasonAvg)*0.5;
+   const outlierSentence=outlierExists?" His "+outlier+"-yard low vs "+minGame.opponent+" pulls the season average down to "+Number(seasonAvg).toFixed(1)+"; the other "+(values.length-1)+" games average "+withoutLow.toFixed(1)+".":"";
+   const trendSentence=l5avg!==null&&num(seasonAvg)!==null?" Recent form is "+(trendGrade==="Hot"?"running ahead of":trendGrade==="Cold"?"below":"tracking close to")+" his season level (L5 "+l5avg.toFixed(1)+" vs "+Number(seasonAvg).toFixed(1)+").":"";
+   const matchupSentence=defense&&rank!==null?oppName+" is a "+(favorable?"soft":tough?"tough":"middle-tier")+" "+player.position+" matchup, ranked #"+rank+"/"+ordered.length and allowing "+(allowed!==null?allowed.toFixed(1)+" "+statName+" per game":"an unverified rate")+".":"The opponent's verified positional allowance is unavailable.";
+   const volatility=spread!==null&&mean!==null?(spread/Math.max(1,Math.abs(mean))>=0.35?"High":spread/Math.max(1,Math.abs(mean))<=0.18?"Low":"Moderate"):"Unverified";
+   const volatilitySentence=spread!==null?" Game-log volatility is "+volatility.toLowerCase()+" (SD "+spread.toFixed(1)+" across "+values.length+" games).":"";
+   const thesis=matchupSentence+outlierSentence+trendSentence+(volume===null&&qb&&market.key==="passingYards"?" Pass attempts are not yet in the feed, so expected volume and game-script exposure remain unverified.":volume!==null?" His recent opportunity averages "+volume.toFixed(1)+" "+(opportunityField==="attempts"?"pass attempts":opportunityField==="rushingAttempts"?"rush attempts":"targets")+" per game.":"")+volatilitySentence;
+   const lineLean=actualLine!==null&&projection!==null?(projection>actualLine*1.03?"OVER":projection<actualLine*0.97?"UNDER":"WATCH"):"WATCH";
+   const verdict=actualLine!==null?"Lean: "+lineLean+(lineLean==="WATCH"?"":" "+actualLine+" "+statName)+(price!==null?" ("+fmtOdds(price)+")":""):"Lean: "+(projection!==null&&baseline!==null&&projection>baseline*1.01?"Slight Over / Watch":"Watch")+" — Fair Line: ~"+(projection===null?"—":projection.toFixed(1))+" "+statName;
+   const altText=outlierExists?" · "+withoutLow.toFixed(1)+" ex-"+(minGame.opponent||"low game"):"";
+   const contextBar=matchupText+" · Proj: "+(projection===null?"—":projection.toFixed(1))+" "+statName+altText;
+   const lineHistory=actualLine!==null?"Historical L10: "+(l10?.hits??0)+"/"+(l10?.total??0)+" · L5: "+(l5?.hits??0)+"/"+(l5?.total??0)+" (not a model probability).":"";
+   const answer=verdict+"\n"+contextBar+"\n"+thesis+(lineHistory?"\n"+lineHistory:"")+(actualLine===null?"\nDrop a FanDuel line to run the exact historical hit rate and compare it with the projection.":"");
    const result={kind:"nfl",player:player.player,team:teamName,position:player.position,opponent:oppName||"Not confirmed",market,line:actualLine,side,price,l5avg,seasonAvg,l10,l5,rank,total:ordered.length,tier,partialCoverage,defenseCoverage,projection,volume,anchors,injury:injury?.status||"NO LISTING",answer};
-    setAnalysis(result);setMessages(old=>[...old,userMessage,{role:"assistant",text:answer,metrics:[{label:"DEF VS POSITION",value:rank?"#"+rank+"/"+ordered.length+" · "+tier+(partialCoverage?" · PARTIAL":""):defenseCoverage?"UNRANKED · "+defenseCoverage.sample+"/"+defenseCoverage.expected:"—"},{label:actualLine===null?"PROJ":"L10 HIT",value:actualLine===null?(projection===null?"—":projection.toFixed(1)):(probability===null?"—":probability.toFixed(1)+"%")},{label:actualLine===null?"VOL":"L10 HIT",value:actualLine===null?(volume===null?"N/A":volume.toFixed(1)+" ATT/G"):(probability===null?"—":probability.toFixed(1)+"%")}]}]);setQuestion("");return;
+    setAnalysis(result);setMessages(old=>[...old,userMessage,{role:"assistant",text:answer,metrics:[{label:"MATCHUP",value:matchupGrade+(rank!==null?" · #"+rank+"/"+ordered.length:"")},{label:"TRENDS",value:trendGrade+(l5avg!==null&&num(seasonAvg)!==null?" · "+l5avg.toFixed(1)+" / "+Number(seasonAvg).toFixed(1):"")},{label:"GAME SCRIPT",value:gameScript},{label:"ROLE",value:volumeText}]}]);setQuestion("");return;
   }
   if(league!=="NBA"){setMessages(old=>[...old,userMessage,{role:"assistant",text:league+" research is not connected yet. Select NFL or NBA for available player research."}]);setQuestion("");setAnalysis(null);return;}
   const intent=routeAskIntent(q);
