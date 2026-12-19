@@ -305,12 +305,12 @@ export default function App(){
   const opacity=x=>x.attempts?Math.max(.32,Math.min(.88,.32+.56*(x.attempts/volumeMax))):.12;
   const r=22,circ=2*Math.PI*r;
   const calloutLayout={
-   restricted_area:{cx:400,cy:82,bx:185,by:82,w:170,side:"left"},
-   paint:{cx:400,cy:145,bx:495,by:76,w:165,side:"right"},
-   corner_left:{cx:160,cy:130,bx:58,by:120,w:145,side:"left"},
-   corner_right:{cx:640,cy:130,bx:625,by:120,w:145,side:"right"},
-   midrange:{cx:400,cy:218,bx:155,by:232,w:155,side:"left"},
-   above_break_3:{cx:400,cy:285,bx:520,by:232,w:165,side:"right"}
+   restricted_area:{cx:450,cy:130,bx:255,by:48,w:170,side:"left"},
+   paint:{cx:535,cy:135,bx:550,by:65,w:165,side:"right"},
+   corner_left:{cx:220,cy:150,bx:55,by:105,w:145,side:"left"},
+   corner_right:{cx:680,cy:150,bx:700,by:105,w:145,side:"right"},
+   midrange:{cx:350,cy:285,bx:255,by:285,w:155,side:"left"},
+   above_break_3:{cx:550,cy:285,bx:575,by:285,w:165,side:"right"}
   };
   const badge=x=>{
    const p=calloutLayout[x.key],short=x.key==="restricted_area"?"RA":x.key==="paint"?"Paint":x.key==="midrange"?"Mid":x.key==="corner_left"?"LC3":x.key==="corner_right"?"RC3":"AB3";
@@ -341,7 +341,7 @@ export default function App(){
      </defs>
      <polygon points="160,82 740,82 865,360 35,360" fill="url(#szFloor)" stroke="#6e879a" strokeOpacity=".55" strokeWidth="2"/>
      <polygon points="160,82 740,82 865,360 35,360" fill="url(#szGrid)"/>
-     {[...rows].map(x=><g key={x.key} className="sz-zone-shape" data-zone={x.key} data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type?.18:1}>
+     {[...rows].sort((a,b)=>{const order={above_break_3:0,corner_left:1,corner_right:1,midrange:2,paint:3,restricted_area:4};return order[a.key]-order[b.key]}).map(x=><g key={x.key} className="sz-zone-shape" data-zone={x.key} data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type?.18:1}>
       {x.key==="above_break_3"?<path d="M270 142 L630 142 L790 325 L110 325 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
       {x.key==="corner_left"?<path d="M160 82 L260 82 L220 190 L70 300 L35 360 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
       {x.key==="corner_right"?<path d="M640 82 L740 82 L865 360 L865 360 L680 190 Z" fill={x.color} fillOpacity={opacity(x)} stroke={x.color} strokeWidth="2"/>:null}
