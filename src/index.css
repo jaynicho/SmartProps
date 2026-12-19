@@ -3039,3 +3039,16 @@
 #root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="unranked"],
 #root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-def-tier="unranked"] > :is(path,polygon) {fill:#48A9E8!important;stroke:#48A9E8!important}
 #root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape > :is(path,polygon) {fill-opacity:.92!important;stroke-width:2!important}
+
+
+/* Final court-zone rendering fix: fills meet edge-to-edge; only the neutral
+   court markings draw boundaries. Colored zone strokes caused the bleed. */
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape,
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape > :is(path,polygon) {
+  stroke: none !important;
+  stroke-width: 0 !important;
+  stroke-opacity: 0 !important;
+}
+#root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape > :is(path,polygon) {
+  fill-opacity: 1 !important;
+}
