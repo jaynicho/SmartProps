@@ -2924,3 +2924,16 @@
 #root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="tough"] { fill:#e98532!important; }
 #root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="middle"] { fill:#d5bd32!important; }
 #root .sp-app .sz-matte-module .sz-court-svg .sz-zone-marker[data-def-tier="soft"] { fill:#15965b!important; }
+
+/* Restricted area beneath the basket: use the actual defensive rank. */
+#root .sp-app .sz-matte-module .sz-court-svg .sz-restricted-area-fill[data-rank="1"],
+#root .sp-app .sz-matte-module .sz-court-svg .sz-restricted-area-fill[data-rank="2"],
+#root .sp-app .sz-matte-module .sz-court-svg .sz-restricted-area-fill[data-rank="3"],
+#root .sp-app .sz-matte-module .sz-court-svg .sz-restricted-area-fill[data-rank="4"],
+#root .sp-app .sz-matte-module .sz-court-svg .sz-restricted-area-fill[data-rank="5"] {
+ fill:#c83d48!important;stroke:#c83d48!important;fill-opacity:1!important;
+}
+@media(max-width:640px){
+ #root .sp-app .sz-matte-module .sz-court-svg .sz-desktop-callout {display:none!important}
+ #root .sp-app .sz-matte-module .sz-court-svg .sz-zone-shape[data-zone="restricted_area"] {opacity:1!important}
+}
