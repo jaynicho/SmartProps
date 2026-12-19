@@ -147,6 +147,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   },[data,teamId,shareMetric,shareWindow]);
   const dateFmt = value => value ? new Date(value).toLocaleDateString("en-CA",{month:"short",day:"numeric",timeZone:"America/Toronto"}) : "—";
   return <><style>{`
+    .nfl-team-profile-compact .nfl-share-mobile-list { display:none; }
     .nfl-team-profile-compact .nfl-team-roster { border:0!important; box-shadow:none!important; padding:10px!important; background:#f8fafc!important; }
     .nfl-team-profile-compact #nfl-player-profile { border:0!important; box-shadow:none!important; padding:12px!important; }
     .nfl-team-profile-compact #nfl-player-profile [style*="border: 1px solid"]:not(button):not(input):not(select) { border-color:transparent!important; }
@@ -164,9 +165,9 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       .nfl-team-profile-compact #nfl-player-profile .nfl-performance-chart-card { padding:4px 0!important; }
       .nfl-team-profile-compact .nfl-opportunity-share { display:block!important; width:100%!important; max-width:100%!important; min-width:0!important; box-sizing:border-box!important; overflow:hidden!important; }
       .nfl-team-profile-compact .nfl-opportunity-share > div { width:100%!important; min-width:0!important; max-width:100%!important; box-sizing:border-box!important; overflow-x:hidden!important; }
-      .nfl-team-profile-compact .nfl-opportunity-share table { display:table!important; width:100%!important; min-width:0!important; max-width:100%!important; table-layout:fixed!important; }
-      .nfl-team-profile-compact .nfl-opportunity-share th,
-      .nfl-team-profile-compact .nfl-opportunity-share td { min-width:0!important; padding-left:2px!important; padding-right:2px!important; white-space:normal!important; overflow-wrap:anywhere!important; word-break:break-word!important; }
+      .nfl-team-profile-compact .nfl-share-table-wrap { display:none!important; }
+      .nfl-team-profile-compact .nfl-share-mobile-list { display:block!important; width:100%!important; max-width:100%!important; min-width:0!important; overflow:hidden!important; }
+      .nfl-team-profile-compact .nfl-share-mobile-list * { min-width:0!important; box-sizing:border-box!important; }
     }
   `}</style><section id="nfl-team-profiles" className="nfl-section nfl-team-profiles nfl-team-profile-compact" style={standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:undefined}>
     <div className="nfl-section-head"><div><div className="eyebrow">{standalone&&selectedTeam?"NFL TEAM PROFILE":"TONIGHT'S TEAMS"}</div><h3>{standalone&&selectedTeam?teamName:"Open a team profile"}</h3></div>{standalone&&selectedTeam?<button type="button" className="nfl-profile-back" onClick={onBackToMatchups}>Back to matchups</button>:<span className="nfl-count">{teams.length} teams playing</span>}</div>
@@ -267,13 +268,26 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         </div>
         <div style={{fontSize:13,color:"#334155",marginBottom:8}}>{shareWindow==="Season"?"Season":shareWindow} · {shareData.gameCount} team games · {shareData.total} recorded {shareMetric==="targets"?"targets":"carries"}</div>
         {shareData.missing>0&&<div style={{fontSize:12,color:"#92400e",marginBottom:8}}>Some player-game values are missing. Shares use recorded opportunities only.</div>}
-        {shareData.total>0?<div style={{display:"block",width:"100%",maxWidth:"100%",minWidth:0,overflowX:"auto",overflowY:"hidden",WebkitOverflowScrolling:"touch"}}><table style={{width:"100%",minWidth:0,maxWidth:"100%",tableLayout:"fixed",borderCollapse:"collapse",fontSize:10,textAlign:"left",color:"#1e293b"}}>
-          <thead><tr style={{color:"#475569",fontSize:9}}>{["#","NAME","GP","AVG","TOTAL","SHARE"].map(h=><th key={h} style={{padding:"5px 1px",width:h==="#"?"6%":h==="NAME"?"30%":h==="SHARE"?"17%":"11.75%",textAlign:h==="NAME"?"left":"right"}}>{h}</th>)}</tr></thead>
-          <tbody>{shareData.rows.map((r,i)=>({...r,rank:i+1})).filter(r=>sharePosition==="All"||r.p.position===sharePosition||(sharePosition==="RB"&&r.p.position==="FB")).map(r=><tr key={r.p.playerId} style={{background:String(r.p.playerId)===String(playerId)?"#dbeafe":"transparent",borderTop:"1px solid #dbe3ec"}}>
-            <td style={{padding:"6px 2px",textAlign:"right"}}>{r.rank}</td><td style={{padding:"6px 2px"}}><b style={{overflowWrap:"anywhere",lineHeight:1.15}}>{r.p.player}</b><small style={{display:"block",color:"#64748b"}}>{r.p.position}</small></td>
-            <td style={{textAlign:"right",padding:"6px 2px"}}>{r.gp}</td><td style={{textAlign:"right",padding:"6px 2px"}}>{fmt(r.avg)}</td><td style={{textAlign:"right",padding:"6px 2px"}}>{r.total}</td><td style={{textAlign:"right",padding:"6px 2px",fontWeight:900,color:"#0369a1"}}>{fmt(r.share)}%</td>
-          </tr>)}</tbody>
-        </table></div>:<div style={{fontSize:13,color:"#64748b"}}>No recorded team opportunities available for this selection.</div>}
+        {shareData.total>0?<>
+          <div className="nfl-share-table-wrap" style={{display:"block",width:"100%",maxWidth:"100%",minWidth:0,overflowX:"auto",overflowY:"hidden"}}>
+            <table style={{width:"100%",borderCollapse:"collapse",fontSize:10,textAlign:"left",color:"#1e293b"}}>
+              <thead><tr style={{color:"#475569",fontSize:9}}>{["#","NAME","GP","AVG","TOTAL","SHARE"].map(h=><th key={h} style={{padding:"5px 3px",textAlign:h==="NAME"?"left":"right"}}>{h}</th>)}</tr></thead>
+              <tbody>{shareData.rows.map((r,i)=>({...r,rank:i+1})).filter(r=>sharePosition==="All"||r.p.position===sharePosition||(sharePosition==="RB"&&r.p.position==="FB")).map(r=><tr key={r.p.playerId} style={{background:String(r.p.playerId)===String(playerId)?"#dbeafe":"transparent",borderTop:"1px solid #dbe3ec"}}>
+                <td style={{padding:"7px 3px",textAlign:"right"}}>{r.rank}</td><td style={{padding:"7px 3px"}}><b>{r.p.player}</b><small style={{display:"block",color:"#64748b"}}>{r.p.position}</small></td>
+                <td style={{textAlign:"right",padding:"7px 3px"}}>{r.gp}</td><td style={{textAlign:"right",padding:"7px 3px"}}>{fmt(r.avg)}</td><td style={{textAlign:"right",padding:"7px 3px"}}>{r.total}</td><td style={{textAlign:"right",padding:"7px 3px",fontWeight:900,color:"#0369a1"}}>{fmt(r.share)}%</td>
+              </tr>)}</tbody>
+            </table>
+          </div>
+          <div className="nfl-share-mobile-list">
+            {shareData.rows.map((r,i)=>({...r,rank:i+1})).filter(r=>sharePosition==="All"||r.p.position===sharePosition||(sharePosition==="RB"&&r.p.position==="FB")).map(r=><div key={r.p.playerId} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto",gap:"3px 10px",padding:"9px 8px",borderTop:"1px solid #dbe3ec",background:String(r.p.playerId)===String(playerId)?"#dbeafe":"transparent",minWidth:0}}>
+              <div style={{minWidth:0,overflowWrap:"anywhere"}}><b style={{fontSize:13,color:"#0f172a"}}>{r.rank}. {r.p.player}</b><small style={{display:"block",fontSize:10,color:"#64748b"}}>{r.p.position}</small></div>
+              <div style={{textAlign:"right",fontSize:12,fontWeight:900,color:"#0369a1",alignSelf:"center"}}>{fmt(r.share)}%</div>
+              <div style={{gridColumn:"1 / -1",display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:4,fontSize:10,color:"#475569"}}>
+                <span>GP <b>{r.gp}</b></span><span>AVG <b>{fmt(r.avg)}</b></span><span>TOTAL <b>{r.total}</b></span>
+              </div>
+            </div>)}
+          </div>
+        </>:<div style={{fontSize:13,color:"#64748b"}}>No recorded team opportunities available for this selection.</div>}
         <div style={{fontSize:11,color:"#64748b",marginTop:8}}>Share = player opportunities ÷ recorded team opportunities. Position filters do not change the team denominator. AVG is per game with recorded player data.</div>
       </div>
 
