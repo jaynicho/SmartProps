@@ -305,12 +305,12 @@ export default function App(){
   const opacity=x=>x.attempts?Math.max(.32,Math.min(.88,.32+.56*(x.attempts/volumeMax))):.12;
   const r=22,circ=2*Math.PI*r;
   const calloutLayout={
-   restricted_area:{cx:400,cy:100,bx:185,by:82,w:170,side:"left"},
-   paint:{cx:455,cy:145,bx:495,by:76,w:165,side:"right"},
-   corner_left:{cx:145,cy:135,bx:58,by:120,w:145,side:"left"},
-   corner_right:{cx:655,cy:135,bx:625,by:120,w:145,side:"right"},
-   midrange:{cx:350,cy:205,bx:155,by:232,w:155,side:"left"},
-   above_break_3:{cx:505,cy:290,bx:520,by:232,w:165,side:"right"}
+   restricted_area:{cx:400,cy:82,bx:185,by:82,w:170,side:"left"},
+   paint:{cx:400,cy:145,bx:495,by:76,w:165,side:"right"},
+   corner_left:{cx:160,cy:130,bx:58,by:120,w:145,side:"left"},
+   corner_right:{cx:640,cy:130,bx:625,by:120,w:145,side:"right"},
+   midrange:{cx:400,cy:218,bx:155,by:232,w:155,side:"left"},
+   above_break_3:{cx:400,cy:285,bx:520,by:232,w:165,side:"right"}
   };
   const badge=x=>{
    const p=calloutLayout[x.key],short=x.key==="restricted_area"?"RA":x.key==="paint"?"Paint":x.key==="midrange"?"Mid":x.key==="corner_left"?"LC3":x.key==="corner_right"?"RC3":"AB3";
@@ -319,7 +319,7 @@ export default function App(){
    const lineX=p.side==="left"?boxX+boxW:boxX;
    const lineY=boxY+boxH/2;
    const pct=x.pct===null?"—":x.pct.toFixed(1)+"%";
-   return <g key={x.key}>
+   return <g key={x.key} transform={`translate(${p.cx} ${p.cy}) scale(1 .64935) translate(${-p.cx} ${-p.cy})`}>
     <g className="sz-desktop-callout"><line x1={lineX} y1={lineY} x2={p.cx} y2={p.cy} stroke={x.color} strokeWidth="2" strokeOpacity=".95"/>
     </g><circle className="sz-zone-marker" data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} cx={p.cx} cy={p.cy} r="23" fill={x.color} style={{fill:x.color,stroke:"#ffffff"}} fillOpacity="1" stroke="#ffffff" strokeWidth="2.5"/>
     <circle cx={p.cx} cy={p.cy} r="18" fill="none" stroke="#ffffff" strokeWidth="1.5" strokeOpacity=".85"/>
