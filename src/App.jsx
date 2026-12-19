@@ -337,7 +337,7 @@ export default function App(){
     <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 800 350" role="img" aria-label={"Shot zone efficiency for "+(viewProfile?.name||"player")}>
      <defs><linearGradient id="szWoodShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a3425" stopOpacity=".08"/><stop offset="100%" stopColor="#251b15" stopOpacity=".2"/></linearGradient></defs>
      <polygon points="150,70 650,70 760,330 40,330" fill="#172635"/><polygon points="150,70 650,70 760,330 40,330" fill="url(#szWoodShade)"/>
-     {rows.map(x=><g key={x.key} opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .08 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .04 : .42} stroke={x.color} strokeWidth="3.2" strokeOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : 1}>
+     {rows.map(x=><g key={x.key} opacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .08 : 1} fill={x.color} fillOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .04 : .72} stroke={x.color} strokeWidth="3.2" strokeOpacity={shotFilter!=="All shots"&&shotFilter!==x.type ? .12 : 1}>
       {x.key==="above_break_3"?<path d="M195 180 C260 260 540 260 605 180 L690 180 L760 330 L40 330 L110 180 Z"/>:null}
       {x.key==="corner_left"?<polygon points="150,70 210,70 160,180 110,180"/>:null}
       {x.key==="corner_right"?<polygon points="590,70 650,70 690,180 640,180"/>:null}
