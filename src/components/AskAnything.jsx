@@ -47,7 +47,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
    const mentioned=players.filter(p=>{const n=clean(p.player);return n&&(" "+normalized.replace(/[^a-z0-9]+/g," ")+" ").includes(" "+n+" ");}).sort((a,b)=>clean(b.player).length-clean(a.player).length);
    const player=mentioned[0]||null;
-   if(!player){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I couldn't match a player name to the current NFL analytics roster. Include the player's full name and I’ll check his role, recent production, opponent defense, injury status and available FanDuel line."}]);setQuestion("");return;}
+   if(!player){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I couldn't match a player name to the current NFL analytics roster. Include the player's full name and I’ll check his role, recent production, opponent defense and injury status."}]);setQuestion("");return;}
    const qb=String(player.position||"").toUpperCase()==="QB";
    const rb=["RB","FB"].includes(String(player.position||"").toUpperCase());
    const nflMarkets=[
