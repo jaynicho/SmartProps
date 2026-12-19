@@ -97,8 +97,8 @@ def main():
         if not match:
             continue
         kickoff = parse_time(commence)
-        if kickoff and kickoff - now > timedelta(hours=6) and now.minute != 2 and not force_full_refresh:
-            continue
+        # Refresh every upcoming event each cycle. The old six-hour gate skipped
+        # the full-slate capture, leaving stale snapshots in place until near kickoff.
         event_id = str(event.get("id") or "")
         if not event_id:
             continue
@@ -253,7 +253,8 @@ def main():
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved {total} FanDuel NFL main Over lines across {len(collected)} upcoming games; {len(failures)} event fetch failures.")
+    market_counts = {label: sum(1 for game in collected for outcome in game.get("outcomes", []) if outcome.get("market") == label) for label in MARKET_LABELS.values()}
+    print(f"Saved {total} FanDuel NFL main Over lines across {len(collected)} upcoming games; markets={market_counts}; {len(failures)} fetch failures.")
 
 
 if __name__ == "__main__":
