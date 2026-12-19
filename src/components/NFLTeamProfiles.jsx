@@ -257,16 +257,17 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       <div className="nfl-opportunity-share" style={{...sectionCard,padding:10,minWidth:0,boxSizing:"border-box"}}>
         <div style={{fontWeight:950,color:"#075985",fontSize:18}}>Opportunity Share</div>
         <div style={{fontSize:12,color:"#475569",margin:"4px 0 8px"}}>{teamName} · Team usage</div>
-        <div style={{background:"#e8eef5",border:"1px solid #cbd5e1",borderRadius:9,padding:"10px 11px",marginBottom:10,color:"#334155",fontSize:12,lineHeight:1.5}}>
-          <div style={{fontWeight:900,color:"#0f172a",marginBottom:3}}>What this tells you</div>
-          Shows how the team's recorded {shareMetric==="targets"?"targets":"rushing attempts"} are distributed among its players. Use it to see who handles the largest share of the workload—not to predict a player's stats or guarantee a prop hit.
-          <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:"5px 10px",marginTop:8}}>
-            <div><b>GP</b> · Games with recorded data</div>
-            <div><b>AVG</b> · Opportunities per game</div>
-            <div><b>TOTAL</b> · Opportunities in this sample</div>
-            <div><b>SHARE</b> · Player's % of team total</div>
+        <div style={{background:"#dbeafe",border:"2px solid #60a5fa",borderRadius:10,padding:"12px",marginBottom:12,color:"#1e3a5f",fontSize:13,lineHeight:1.55}}>
+          <div style={{fontWeight:950,color:"#075985",fontSize:14,letterSpacing:".04em",marginBottom:5}}>HOW TO READ OPPORTUNITY SHARE</div>
+          This shows who gets the team's workload. Choose <b>Targets</b> to see who is being thrown the ball, or <b>Rushing</b> to see who is getting carries. The higher a player's share, the bigger their piece of that workload.
+          <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:"7px 12px",marginTop:10,paddingTop:9,borderTop:"1px solid #93c5fd"}}>
+            <div><b>SHARE %</b><br/>How much of the team's total belongs to this player.</div>
+            <div><b>AVG</b><br/>Player's average per game.</div>
+            <div><b>TOTAL</b><br/>Player's combined targets or carries.</div>
+            <div><b>GP</b><br/>Games with recorded data.</div>
           </div>
-          <div style={{marginTop:7,paddingTop:7,borderTop:"1px solid #cbd5e1"}}><b>Example:</b> A 25% share means the player accounted for about one-quarter of the team's recorded opportunities in the selected period.</div>
+          <div style={{marginTop:10,background:"#eff6ff",borderRadius:7,padding:"8px 9px",color:"#1e40af"}}><b>Example:</b> 25% share = this player accounts for about 1 out of every 4 recorded team opportunities in the selected period.</div>
+          <div style={{marginTop:8,fontSize:11,color:"#475569"}}>This measures workload and involvement. It does not predict yards, touchdowns, or guarantee a prop will hit.</div>
         </div>
         <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:8}}>
           {[["L3","L3"],["L6","L6"],["L10","L10"],["Season","SZN"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareWindow===v} onClick={()=>setShareWindow(v)} style={{padding:"7px 12px",border:0,borderRadius:7,background:shareWindow===v?"#0369a1":"#e2e8f0",color:shareWindow===v?"white":"#334155",fontWeight:800}}>{l}</button>)}
