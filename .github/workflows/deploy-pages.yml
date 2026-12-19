@@ -23,6 +23,7 @@ on:
       - "data/zone_defense.json"
       - "data/player_zone_profiles.json"
       - "public/data/nba-props.json"
+      - "public/data/nfl-player-props.json"
       - "public/data/nba-player-props-history.json"
       - "data/archive/nba/fanduel/**"
   workflow_dispatch:
@@ -50,7 +51,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
