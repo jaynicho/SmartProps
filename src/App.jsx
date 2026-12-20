@@ -352,7 +352,7 @@ export default function App(){
      </g>
      <g>{visible.map(badge)}</g>
     </svg></div>
-)}</div>
+
     <div className="sz-legend"><span><i style={{background:"#F0645A"}}/>Toughest · 1–5</span><span><i style={{background:"#F28A55"}}/>Tough · 6–10</span><span><i style={{background:"#F0C653"}}/>Middle · 11–20</span><span><i style={{background:"#42D39A"}}/>Soft · 21–30</span><span><i style={{background:"#48A9E8"}}/>Unranked</span></div>
    </div>
    <div className="sz-source-note">Source: ESPN public shot-location data and verified opponent zone-defense snapshot. Only qualified defensive samples receive a rank. Corner threes use the source's left/right corner splits.</div>
