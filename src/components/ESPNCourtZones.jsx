@@ -2,12 +2,12 @@ import React, { useMemo, useState } from "react";
 import "./ESPNCourtZones.css";
 
 const ZONES = [
-  { source: "Restricted Area", key: "restricted_area", label: "Restricted Area", short: "RA", x: 379, y: 93, box: [258, 72, 136, 34], line: [394, 89] },
-  { source: "In The Paint (Non-RA)", key: "paint", label: "Paint", short: "PAINT", x: 517, y: 96, box: [495, 73, 155, 42], line: [517, 115] },
-  { source: "Left Corner 3", key: "corner_left", label: "Left Corner 3", short: "LC3", x: 227, y: 128, box: [95, 111, 150, 39], line: [245, 130] },
-  { source: "Right Corner 3", key: "corner_right", label: "Right Corner 3", short: "RC3", x: 668, y: 128, box: [648, 111, 145, 39], line: [648, 130] },
-  { source: "Mid-Range", key: "midrange", label: "Mid-range", short: "MID", x: 335, y: 173, box: [323, 236, 108, 39], line: [362, 236] },
-  { source: "Above the Break 3", key: "above_break_3", label: "Above the Break 3", short: "AB3", x: 550, y: 253, box: [473, 236, 205, 39], line: [550, 236] }
+  { source: "Restricted Area", key: "restricted_area", label: "Restricted Area", short: "RA", x: 379, y: 93, box: [258, 10, 136, 42], line: [326, 52] },
+  { source: "In The Paint (Non-RA)", key: "paint", label: "Paint", short: "PAINT", x: 517, y: 96, box: [495, 10, 155, 42], line: [572, 52] },
+  { source: "Left Corner 3", key: "corner_left", label: "Left Corner 3", short: "LC3", x: 227, y: 128, box: [18, 166, 150, 42], line: [168, 187] },
+  { source: "Right Corner 3", key: "corner_right", label: "Right Corner 3", short: "RC3", x: 668, y: 128, box: [728, 166, 150, 42], line: [728, 187] },
+  { source: "Mid-Range", key: "midrange", label: "Mid-range", short: "MID", x: 335, y: 173, box: [252, 286, 150, 42], line: [327, 286] },
+  { source: "Above the Break 3", key: "above_break_3", label: "AB3", short: "AB3", x: 550, y: 253, box: [475, 286, 205, 42], line: [578, 286] }
 ];
 const COLORS = { toughest: "#ef625e", tough: "#ed9458", middle: "#e9c65d", soft: "#45c995", unranked: "#49a9e8" };
 const rankTier = rank => rank == null ? "unranked" : rank <= 5 ? "toughest" : rank <= 10 ? "tough" : rank <= 20 ? "middle" : "soft";
@@ -52,20 +52,21 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
             {rows.map(x => <g key={x.key}>
               <path d={`M${x.line[0]} ${x.line[1]} L${x.x} ${x.y}`} stroke={x.color} strokeWidth="1.8" fill="none" opacity=".95"/>
               <rect x={x.box[0]} y={x.box[1]} width={x.box[2]} height={x.box[3]} rx="7" fill="#edf1f4" stroke={x.color} strokeWidth="1.4"/>
-              <text x={x.box[0]+10} y={x.box[1]+16} fill="#243444" fontSize="10" fontWeight="800">{x.short} · {mode === "player" ? "PLAYER" : (x.rank == null ? "UNRANKED" : `DEF #${x.rank} · ${tierLabel(x.rank)}`)}</text>
-              <text x={x.box[0]+10} y={x.box[1]+32} fill="#425466" fontSize="10">{fmt(x.playerPct)} FG · {x.p?.fga ?? "—"} FGA</text>
-              <circle cx={x.x} cy={x.y} r="19" fill="#edf1f4" stroke={x.color} strokeWidth="3"/>
-              <text x={x.x} y={x.y+4} textAnchor="middle" fill="#243444" fontSize="10" fontWeight="900">{fmt(x.playerPct)}</text>
-              <circle cx={x.x} cy={x.y} r="23" fill="transparent" stroke="#fff" strokeOpacity=".4" strokeWidth="1"/>
+              <text x={x.box[0]+8} y={x.box[1]+16} fill="#243444" fontSize="9" fontWeight="800" textLength={x.box[2]-16} lengthAdjust="spacingAndGlyphs">{x.short} · {mode === "player" ? "PLAYER" : (x.rank == null ? "UNRANKED" : `DEF #${x.rank} · ${tierLabel(x.rank)}`)}</text>
+              <text x={x.box[0]+8} y={x.box[1]+33} fill="#425466" fontSize="9" textLength={x.box[2]-16} lengthAdjust="spacingAndGlyphs">{fmt(x.playerPct)} FG · {x.p?.fga ?? "—"} FGA</text>
+              <circle cx={x.x} cy={x.y} r="15" fill="#f8fafb" stroke={x.color} strokeWidth="2.5"/>
+              <text x={x.x} y={x.y+3} textAnchor="middle" fill="#243444" fontSize="8" fontWeight="900">{fmt(x.playerPct)}</text>
+              <circle cx={x.x} cy={x.y} r="18" fill="transparent" stroke="#fff" strokeOpacity=".65" strokeWidth="1"/>
               <rect x={x.box[0]-2} y={x.box[1]-2} width={x.box[2]+4} height={x.box[3]+4} rx="8" fill="transparent" stroke={selected === x.key ? "#fff" : "transparent"} strokeWidth="2" onClick={() => setSelected(x.key)} style={{cursor:"pointer"}}/>
             </g>)}
-            <rect x="119" y="310" width="658" height="26" rx="7" fill="#edf1f4" stroke="#c5cfd8"/>
-            <circle cx="135" cy="323" r="4" fill={COLORS.toughest}/><text x="145" y="327" fill="#425466" fontSize="9">Toughest 1–5</text>
-            <circle cx="235" cy="323" r="4" fill={COLORS.tough}/><text x="245" y="327" fill="#d7e1eb" fontSize="9">Tough 6–10</text>
-            <circle cx="330" cy="323" r="4" fill={COLORS.middle}/><text x="340" y="327" fill="#d7e1eb" fontSize="9">Middle 11–20</text>
-            <circle cx="440" cy="323" r="4" fill={COLORS.soft}/><text x="450" y="327" fill="#d7e1eb" fontSize="9">Soft 21–30</text>
-            <circle cx="535" cy="323" r="4" fill={COLORS.unranked}/><text x="545" y="327" fill="#d7e1eb" fontSize="9">Unranked / low sample</text>
           </svg>
+        </div>
+        <div className="szps-legend">
+          <span><i style={{background:COLORS.toughest}}/>Toughest 1–5</span>
+          <span><i style={{background:COLORS.tough}}/>Tough 6–10</span>
+          <span><i style={{background:COLORS.middle}}/>Middle 11–20</span>
+          <span><i style={{background:COLORS.soft}}/>Soft 21–30</span>
+          <span><i style={{background:COLORS.unranked}}/>Unranked / low sample</span>
         </div>
         <p className="szps-note">Defense rank: #1 allows the lowest opponent FG% (toughest); #30 allows the highest (softest). Displayed player values come from the selected ESPN sample; missing data stays blank.</p>
       </div>
