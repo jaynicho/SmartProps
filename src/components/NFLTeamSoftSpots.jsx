@@ -62,7 +62,7 @@ export default function NFLTeamSoftSpots({ team, opponent, data, injuryData }) {
     <div className="nfl-softspot-heading"><span>KEY DvP & INJURY SOFT SPOTS</span><small>{team?.abbreviation || team?.name || "TEAM"} DEFENSE</small></div>
     {shown.length ? <div className="nfl-softspot-copy">
       {shown.map(item => <p key={item.position}>
-        <b>{item.position} vs {team?.abbreviation || team?.name}:</b> {item.rank <= 10 ? `one of the ${item.rank} softest matchups in the league` : `ranked ${item.rank} of ${item.total} in points allowed`} — approximately <b>{fmt(item.ppr)} PPR points allowed per game</b> ({item.sample ?? "—"} game sample). {opponent?.abbreviation || opponent?.name || "Opposing"} {item.position}s are the position group to investigate.
+        <b>{item.position} vs {team?.abbreviation || team?.name}:</b> {item.rank <= 10 ? `ranked #${item.rank} softest of ${item.total} defenses` : `ranked ${item.rank} of ${item.total} in points allowed`} — approximately <b>{fmt(item.ppr)} PPR points allowed per game</b> ({item.sample ?? "—"} game sample). {opponent?.abbreviation || opponent?.name || "Opposing"} {item.position}s are the position group to investigate.
       </p>)}
     </div> : <p className="nfl-softspot-muted">Position-based defensive data is not available for this team yet.</p>}
     <div className="nfl-softspot-injuries">
