@@ -17,8 +17,10 @@ export default function UnifiedPlayerResearch({player,opponent,market,markets,on
  const activeLine=manualLine.trim()===""?(num(line)??autoReferenceLine):num(manualLine);
  const lineSource=manualLine.trim()!==""?"CUSTOM LINE":num(line)!==null?"FANDUEL LINE":"L10 AVG REFERENCE";
  const teamAliases={"atl":"atlanta hawks","atlanta":"atlanta hawks","bos":"boston celtics","bkn":"brooklyn nets","bk":"brooklyn nets","cha":"charlotte hornets","chi":"chicago bulls","cle":"cleveland cavaliers","dal":"dallas mavericks","den":"denver nuggets","det":"detroit pistons","gs":"golden state warriors","gsw":"golden state warriors","hou":"houston rockets","ind":"indiana pacers","lac":"los angeles clippers","lal":"los angeles lakers","mem":"memphis grizzlies","mia":"miami heat","mil":"milwaukee bucks","min":"minnesota timberwolves","no":"new orleans pelicans","nop":"new orleans pelicans","ny":"new york knicks","nyk":"new york knicks","okc":"oklahoma city thunder","orl":"orlando magic","phi":"philadelphia 76ers","phx":"phoenix suns","por":"portland trail blazers","sac":"sacramento kings","sa":"san antonio spurs","sas":"san antonio spurs","tor":"toronto raptors","utah":"utah jazz","uta":"utah jazz","wsh":"washington wizards","was":"washington wizards"};
- const canonicalTeam=value=>{const key=normalize(value).replace(/[^a-z]/g,"");return teamAliases[key]||key;};
- const h2hGames=allGames.filter(g=>canonicalTeam(g.opponent||g.opponent_abbreviation||g.opponent_team)===canonicalTeam(opponent));
+ const opponentValue=g=>{const raw=g.opponent??g.opponent_name??g.opponent_team_name??g.opponent_abbreviation??g.opponent_team_abbreviation??g.opponent_abbr??g.opponent_team??g.opponentTeam??g.opponent_data; if(raw&&typeof raw==="object")return raw.displayName||raw.display_name||raw.name||raw.abbreviation||raw.abbr||raw.team?.displayName||raw.team?.name||raw.team?.abbreviation||"";return raw??"";};
+ const canonicalTeam=value=>{const raw=typeof value==="string"?value:value&&typeof value==="object"?(value.displayName||value.display_name||value.name||value.abbreviation||value.abbr||""):"";const key=normalize(raw).replace(/^(vs\\.?|at|@)\\s*/i,"").replace(/[^a-z]/g,"");return teamAliases[key]||key;};
+ const targetOpponent=canonicalTeam(opponent);
+ const h2hGames=allGames.filter(g=>targetOpponent&&canonicalTeam(opponentValue(g))===targetOpponent);
  const games=chartRange==="H2H"?h2hGames:allGames;
  const rangeGames=chartRange==="L5"?games.slice(0,5):chartRange==="L10"?games.slice(0,10):games;
  useEffect(()=>setSelectedGame(null),[market,chartRange]);
