@@ -94,7 +94,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     const report = injuryByName.get(normalize(p?.player));
     const status = String(report?.status || "").trim().toUpperCase().replace(/[_-]+/g," ").replace(/\s+/g," ");
     if (!injuryFeedFresh) return { label:"STATUS UNVERIFIED", kind:"unknown", detail:"Injury report is missing or older than 6 hours." };
-    if (!report) return { label:"NOT LISTED", kind:"unknown", detail:"No player-specific status was supplied by the current injury report." };
+    if (!report) return { label:"UNVERIFIED", kind:"unknown", detail:"Player is on the tracked roster, but the current injury report does not provide a player-specific availability status. This does not mean the player is inactive." };
     if (["ACTIVE","HEALTHY","AVAILABLE"].includes(status)) return { label:"ACTIVE", kind:"active", detail:"Listed as " + status + " on the current injury report." };
     if (["OUT","IR","INJURED RESERVE","RESERVE/INJURED","PUP","PHYSICALLY UNABLE TO PERFORM","NFI","NON FOOTBALL INJURY","SUSPENDED","SUSPENSION","INACTIVE","NOT PLAYING","NOT EXPECTED TO PLAY","DNP"].includes(status)) return { label:status, kind:"out", detail:report.description || report.injury || "Listed unavailable on the current injury report." };
     if (["QUESTIONABLE","DOUBTFUL","LIMITED","DAY TO DAY"].includes(status)) return { label:status, kind:"warning", detail:report.description || report.injury || "Availability is not confirmed." };
