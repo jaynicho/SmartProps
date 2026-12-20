@@ -428,25 +428,23 @@ export default function App(){
   const rank=x=>"#"+x.rank+"/30";
   const rankMeaning=x=>Number(x.rank)<=10?ordinal(x.rank)+"-fewest allowed":ordinal(31-Number(x.rank))+"-most allowed";
   const leagueContext=x=>x.gap===null?"League comparison unavailable":Math.abs(x.gap)<0.05?"About league average":fmt(Math.abs(x.gap))+" "+(x.gap<0?"below":"above")+" league average.";
+  const trendSummary=x=>x.tier==="soft"?(x.tierL20==="soft"&&x.tierSeason==="soft"?"This has been a consistent weakness across recent and season-long results.":x.tierL20==="soft"||x.tierSeason==="soft"?"The recent weakness is also supported by part of the longer-term trend.":"The latest sample points to a recent weakness; the longer-term trend is less clear."):x.tier==="tough"?(x.tierL20==="tough"&&x.tierSeason==="tough"?"This has been a consistent strength across recent and season-long results.":x.tierL20==="tough"||x.tierSeason==="tough"?"The recent resistance is also supported by part of the longer-term trend.":"The latest sample points to a difficult matchup; the longer-term trend is less clear."):"The matchup has been relatively balanced, without a clear defensive edge.";
   const rankSentence=x=>{
-   if(!x||x.tier==="unranked")return "A full 30-team ranking is not available for this category.";
-   if(x.tier==="soft")return "Ranking ("+rank(x)+"): "+opponent+" allow the "+rankMeaning(x)+" "+x.label.toLowerCase()+" to "+("players listed at "+positionLabel).toLowerCase()+" over their last "+x.sample+" games.";
-   if(x.tier==="tough")return "Ranking ("+rank(x)+"): "+opponent+" allow the "+rankMeaning(x)+" "+x.label.toLowerCase()+" to "+("players listed at "+positionLabel).toLowerCase()+" over their last "+x.sample+" games.";
-   return "Ranking ("+rank(x)+"): "+opponent+" are in the neutral range for "+x.label.toLowerCase()+" allowed to "+("players listed at "+positionLabel).toLowerCase()+".";
+   if(!x||x.tier==="unranked")return "There is not enough verified league-wide data to summarize this category confidently.";
+   if(x.tier==="soft")return opponent+" have been vulnerable to "+x.label.toLowerCase()+" production from "+positionLabel+" players. "+trendSummary(x);
+   if(x.tier==="tough")return opponent+" have generally limited "+x.label.toLowerCase()+" production from "+positionLabel+" players. "+trendSummary(x);
+   return opponent+" have been around the league middle against "+positionLabel+" players for "+x.label.toLowerCase()+". "+trendSummary(x);
   };
-  const rankLabel=(rank,count,tier)=>tier==="unranked"?"pending":"#"+rank+"/30 "+tier;
-  const supportCopy=x=>fmt(x.allowed)+" allowed per game · League avg: "+fmt(x.leagueAvg)+" · "+leagueContext(x)+" · L10: "+rankLabel(x.rank,x.count,x.tier)+" · L20: "+rankLabel(x.rankL20,x.countL20,x.tierL20)+" · Season: "+rankLabel(x.rankSeason,x.countSeason,x.tierSeason)+".";
-  const playerReference=x=>valid(x.playerAvg)?"Player's season average: "+fmt(x.playerAvg)+" per game (individual average; not directly comparable to the combined position-group total).":"Player season average unavailable.";
-  const Signal=({item,kind})=>item?<div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"||kind==="all-tough"?"disadvantage":"neutral")}><small>{kind==="soft"?"SOFT DvP SPOT · POTENTIAL OPENING":kind==="tough"?"TOUGHEST DvP AREA":kind==="all-tough"?"ALL AVAILABLE MATCHUPS ARE TOUGH":"BEST AVAILABLE MATCHUP · NEUTRAL"}</small><b>{item.label}</b><p>{rankSentence(item)}</p><p className="dvp-support-copy">{supportCopy(item)}</p><small className="dvp-player-reference">{playerReference(item)}</small></div>:null;
+  const Signal=({item,kind})=>item?<div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"||kind==="all-tough"?"disadvantage":"neutral")}><small>{kind==="soft"?"BEST MATCHUP ADVANTAGE":kind==="tough"?"BIGGEST MATCHUP CHALLENGE":kind==="all-tough"?"NO CLEAR DEFENSIVE OPENING":"MOST NEUTRAL MATCHUP"}</small><b>{item.label}</b><p>{rankSentence(item)}</p></div>:null;
   const coverageText=stats.map(x=>x.label+": "+x.coverage+"/30 teams; opponent sample "+x.sample+"/10").join(" · ");
   return <section className="pm-panel matchup-read pm-dvp-first-look">
    <div className="pm-panel-head"><div><span className="eyebrow">FIRST LOOK · DEFENSE VS POSITION</span><h3>{opponent?opponent+" vs "+positionLabel:"Opponent DvP overview"}</h3></div></div>
-   <div className="dvp-rank-explainer">#1–#10 = Tough · #11–#20 = Neutral · #21–#30 = Soft</div>
+   <div className="dvp-rank-explainer">Matchup summary based on recent defensive results and longer-term trends.</div>
    {soft||tough||bestAvailable?<div className="matchup-signal-grid">
     {soft?<Signal item={soft} kind="soft"/>:<Signal item={bestAvailable} kind={bestAvailableKind==="all-tough"?"all-tough":"neutral"}/>}
-     {tough&&(soft||signals.neutral)?<Signal item={tough} kind="tough"/>:null}
-    </div>:<div className="pm-data-empty compact"><b>{hasPositionEvidence?"No verified per-game position DvP rank yet":"No stable per-game position evidence for this player"}</b><p>{!hasPositionEvidence?"A verified DvP position is not available for this player yet.":"A complete DvP ranking is not available yet."} No estimated rank is shown.</p></div>}
-   <div className="matchup-zone-list">{stats.map(x=><div className="matchup-zone-row" key={x.stat}><b>{x.label}</b><span>Allowed {fmt(x.allowed)} / game</span><span>League avg {fmt(x.leagueAvg)}</span><span>{leagueContext(x)}</span><em className={x.tier==="soft"?"advantage-text":x.tier==="tough"?"disadvantage-text":"mixed-text"}>{x.tier==="unranked"?"RANK PENDING · "+x.coverage+"/30":rank(x)+" · "+x.tier.toUpperCase()}</em></div>)}</div>
+    {tough&&(soft||signals.neutral)?<Signal item={tough} kind="tough"/>:null}
+   </div>:<div className="pm-data-empty compact"><b>No clear matchup read yet</b><p>SmartProps is waiting for a reliable defensive sample before making a summary.</p></div>}
+   <div className="matchup-zone-list">{stats.map(x=><div className="matchup-zone-row" key={x.stat}><b>{x.label}</b><span>{rankSentence(x)}</span></div>)}</div>
    
   </section>;
  }
