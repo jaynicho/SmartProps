@@ -3302,15 +3302,3 @@
  #root .pm-unified-research .pm-chart-sample-card small{font-size:8px}
 }
 
-
-/* Collapsing brand header: keep the refresh action available while scrolling. */
-.sp-app .sp-topbar{transition:height .2s ease,min-height .2s ease,padding .2s ease,box-shadow .2s ease;}
-.sp-app .sp-brand-mark,.sp-app .sp-brand b,.sp-app .sp-brand small,.sp-app .sp-top-center,.sp-app .sp-mode-pill,.sp-app .sp-refresh{transition:all .2s ease;}
-.sp-app .sp-topbar.is-compact{height:48px;min-height:48px;padding-top:0;padding-bottom:0;box-shadow:0 5px 18px #0002;}
-.sp-app .sp-topbar.is-compact .sp-brand{gap:8px;}
-.sp-app .sp-topbar.is-compact .sp-brand-mark{width:28px;height:28px;flex-basis:28px;font-size:17px;border-radius:7px;}
-.sp-app .sp-topbar.is-compact .sp-brand b{font-size:12px;letter-spacing:.12em;}
-.sp-app .sp-topbar.is-compact .sp-brand small,.sp-app .sp-topbar.is-compact .sp-top-center,.sp-app .sp-topbar.is-compact .sp-mode-pill{display:none;}
-.sp-app .sp-topbar.is-compact .sp-top-actions{gap:7px;}
-.sp-app .sp-topbar.is-compact .sp-refresh{padding:7px 9px;}
-@media(max-width:800px){.sp-app .sp-topbar.is-compact{height:46px;min-height:46px;padding-top:0;padding-bottom:0;}.sp-app .sp-topbar.is-compact .sp-brand b{font-size:12px;}.sp-app .sp-topbar.is-compact .sp-refresh{min-height:34px;padding:6px 9px;}.sp-app .sp-topbar.is-compact .sp-refresh span{display:inline;}}
