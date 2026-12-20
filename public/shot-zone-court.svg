@@ -11,24 +11,16 @@
 <polygon points="142,57 754,57 872,340 24,340" fill="url(#floor)" stroke="#76583b" stroke-width="5"/>
 <g clip-path="url(#court)">
  <rect x="0" y="55" width="896" height="290" fill="url(#shine)"/>
- <!-- maple floor boards -->
- <g stroke="#9c744d" stroke-opacity=".28" stroke-width="1.4">
-  <path d="M0 85H896 M0 111H896 M0 137H896 M0 163H896 M0 189H896 M0 215H896 M0 241H896 M0 267H896 M0 293H896 M0 319H896"/>
-  <path d="M170 50L90 350 M230 50L170 350 M290 50L255 350 M350 50L345 350 M410 50L430 350 M470 50L515 350 M530 50L600 350 M590 50L685 350 M650 50L770 350 M710 50L855 350"/>
+ <!-- subtle hardwood grain only; no extra court markings -->
+ <g stroke="#9c744d" stroke-opacity=".18" stroke-width="1">
+  <path d="M0 111H896 M0 163H896 M0 215H896 M0 267H896 M0 319H896"/>
  </g>
- <!-- regulation half-court markings -->
+ <!-- only requested court markings: paint, foul line, restricted area and three-point arc -->
  <g fill="none" stroke="#fffaf0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M142 57H754 M24 340H872 M142 57L24 340 M754 57L872 340"/>
   <path d="M357 57V184H539V57"/>
   <path d="M357 184H539"/>
-  <path d="M357 184A91 91 0 0 0 539 184"/>
-  <path d="M357 184A91 91 0 0 1 539 184" stroke-dasharray="5 5" opacity=".7"/>
-  <path d="M405 57V112H491V57"/>
-  <path d="M405 112A43 43 0 0 0 491 112"/>
-  <path d="M405 112A43 43 0 0 1 491 112" stroke-dasharray="4 4" opacity=".7"/>
+  <path d="M408 57A40 40 0 0 0 488 57"/>
   <path d="M244 57C244 194 326 266 448 266C570 266 652 194 652 57"/>
-  <path d="M244 57C207 151 172 247 143 340 M652 57C689 151 724 247 753 340"/>
-  <path d="M281 57C281 165 347 222 448 222C549 222 615 165 615 57" opacity=".55"/>
  </g>
  <!-- backboard, rim and net -->
  <g stroke="#fdfbf5" stroke-linecap="round" stroke-linejoin="round">
