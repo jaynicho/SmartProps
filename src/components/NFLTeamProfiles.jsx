@@ -50,11 +50,12 @@ const sectionCard = {background:"#f1f5f9",border:"1px solid #cbd5e1",borderRadiu
 export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId,onSelectTeam,onBackToMatchups,standalone=false}) {
   const teamId = selectedTeamId || "";
   const setTeamId = onSelectTeam || (()=>{});
-  const [playerId,setPlayerId] = useState(()=>{try{return sessionStorage.getItem("smartprops-nfl-player")||"";}catch{return "";}});
-  useEffect(()=>{try{sessionStorage.setItem("smartprops-nfl-team",teamId);sessionStorage.setItem("smartprops-nfl-player",playerId);}catch{}},[teamId,playerId]);
-  const [market,setMarket] = useState("");
-  const [chartWindow,setChartWindow] = useState("L10");
-  const [activePosition,setActivePosition] = useState("QB");
+  const [playerId,setPlayerId] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-player")||"";}catch{return "";}});
+  useEffect(()=>{try{localStorage.setItem("smartprops-nfl-team",teamId);localStorage.setItem("smartprops-nfl-player",playerId);}catch{}},[teamId,playerId]);
+  const [market,setMarket] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-market")||"";}catch{return "";}});
+  const [chartWindow,setChartWindow] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-chart-window")||"L10";}catch{return "L10";}});
+  const [activePosition,setActivePosition] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-position")||"QB";}catch{return "QB";}});
+  useEffect(()=>{try{localStorage.setItem("smartprops-nfl-market",market);localStorage.setItem("smartprops-nfl-chart-window",chartWindow);localStorage.setItem("smartprops-nfl-position",activePosition);}catch{}},[market,chartWindow,activePosition]);
   const [manualLine,setManualLine] = useState("");
   const [shareMetric,setShareMetric] = useState("rushingAttempts");
   const [shareWindow,setShareWindow] = useState("Season");
