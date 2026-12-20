@@ -3251,5 +3251,5 @@
 @media(max-width:560px){.matchup-supporting-data{grid-template-columns:1fr}.matchup-supporting-data>div:nth-last-child(2){border-bottom:1px solid var(--border,rgba(148,163,184,.14))}.matchup-supporting-data>div:last-child{border-bottom:0}}
 
 /* Keep the defensive evidence title compact, left-aligned, and on one line. */
-.matchup-supporting-data-heading{display:flex;justify-content:flex-start;align-items:center;width:100%;min-width:0;margin:0;padding:5px 0 9px;text-align:left;white-space:nowrap;}
+.matchup-supporting-data-heading{grid-column:1/-1;display:flex;justify-content:flex-start;align-items:center;width:100%;min-width:0;margin:0;padding:5px 0 9px;text-align:left;white-space:nowrap;}
 .matchup-supporting-data-heading b{display:block;text-align:left;font-size:11px;line-height:1.2;letter-spacing:.055em;white-space:nowrap;}
