@@ -124,7 +124,25 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const event = (propData?.events||[]).find(e=>String(e.gameId)===String(upcomingGame?.id));
   const fdLine = (event?.outcomes||[]).find(o=>o.market===activeMarket&&(normalizeId(o.playerId)===normalizeId(player?.playerId)||normalize(o.player)===normalize(player?.player))&&String(o.side||"Over").toLowerCase()==="over") || null;
   const games = (player?.games||[]).slice().sort((a,b)=>new Date(b.gameDate)-new Date(a.gameDate));
-  const h2hGames = games.filter(g=>String(g.opponentId||"")===String(opponentTeam?.id||"") && g[activeMarket]!==null && g[activeMarket]!==undefined && Number.isFinite(Number(g[activeMarket])));
+  // NFL logs are not consistent about opponent fields: some feeds use ESPN IDs,
+  // others store abbreviations or display names. Match against every available
+  // opponent identifier so H2H does not silently return an empty chart.
+  const opponentAliases = new Set([
+    opponentTeam?.id, opponentTeam?.abbreviation, opponentTeam?.shortDisplayName,
+    opponentTeam?.displayName, opponentTeam?.name
+  ].filter(v=>v!==null&&v!==undefined&&String(v).trim()!=="").map(v=>normalize(v)));
+  const opponentIdAliases = new Set([String(opponentTeam?.id||""),normalizeId(opponentTeam?.id)].filter(Boolean));
+  const h2hGames = opponentTeam ? games.filter(g=>{
+    const rawOpponent = g.opponent ?? g.opponentName ?? g.opponentAbbreviation ??
+      g.opponentTeam?.abbreviation ?? g.opponentTeam?.shortDisplayName ??
+      g.opponentTeam?.displayName ?? g.opponentTeam?.name ?? "";
+    const rawId = g.opponentId ?? g.opponentTeamId ?? g.opponentTeam?.id ?? "";
+    const idMatch = rawId!=="" && (opponentIdAliases.has(String(rawId)) || opponentIdAliases.has(normalizeId(rawId)));
+    const nameMatch = [rawOpponent, g.opponentAbbreviation, g.opponentName]
+      .filter(Boolean).some(v=>opponentAliases.has(normalize(v)));
+    const value = g[activeMarket];
+    return (idMatch||nameMatch) && value!==null && value!==undefined && value!=="" && Number.isFinite(Number(value));
+  }).sort((a,b)=>new Date(b.gameDate)-new Date(a.gameDate)) : [];
   const chartGames = chartWindow==="H2H" ? h2hGames : games;
   const gradedGames = games.filter(g=>g[activeMarket]!==null&&g[activeMarket]!==undefined&&Number.isFinite(Number(g[activeMarket])));
   const l10Reference = gradedGames.length ? Math.round((gradedGames.slice(0,10).reduce((sum,g)=>sum+Number(g[activeMarket]),0)/Math.min(10,gradedGames.length))*2)/2 : null;
