@@ -33,6 +33,7 @@ function injuriesByName(feed){const map=new Map();for(const t of feed?.items||[]
 
 export default function App(){
  const {snapshot,odds,shotcharts,zoneDefense,playerZoneProfiles,loading,error,refresh,bdlStatus,getBdlStats,getPlayerShotChart,getTeamDefenseChart,getLeagueDefenseZones,shotchartApiConfigured}=useLiveProps();
+ // SmartProps uses the light-grey theme by default.
  const [lightMode,setLightMode]=useState(true);
  useEffect(()=>{try{localStorage.setItem("smartprops-theme",lightMode?"light":"dark");}catch{}},[lightMode]);
  const [matchupFilter,setMatchupFilter]=useState("all");
