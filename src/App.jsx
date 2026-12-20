@@ -305,12 +305,12 @@ export default function App(){
   const opacity=x=>x.attempts?Math.max(.32,Math.min(.88,.32+.56*(x.attempts/volumeMax))):.12;
   const r=22,circ=2*Math.PI*r;
   const calloutLayout={
-   restricted_area:{cx:450,cy:132,bx:360,by:28,w:180,side:"left"},
-   paint:{cx:450,cy:205,bx:555,by:178,w:165,side:"right"},
-   corner_left:{cx:142,cy:175,bx:12,by:120,w:170,side:"left"},
-   corner_right:{cx:758,cy:175,bx:718,by:120,w:170,side:"right"},
-   midrange:{cx:310,cy:285,bx:115,by:300,w:170,side:"left"},
-   above_break_3:{cx:590,cy:375,bx:615,by:395,w:170,side:"right"}
+   restricted_area:{cx:450,cy:170,bx:350,by:115,w:200,side:"left"},
+   paint:{cx:450,cy:285,bx:565,by:245,w:185,side:"right"},
+   corner_left:{cx:150,cy:155,bx:12,by:285,w:180,side:"left"},
+   corner_right:{cx:750,cy:155,bx:708,by:285,w:180,side:"right"},
+   midrange:{cx:285,cy:390,bx:12,by:455,w:190,side:"left"},
+   above_break_3:{cx:450,cy:555,bx:698,by:455,w:190,side:"right"}
   };
   const badge=x=>{
    const p=calloutLayout[x.key],short=x.key==="restricted_area"?"RA":x.key==="paint"?"Paint":x.key==="midrange"?"Mid":x.key==="corner_left"?"LC3":x.key==="corner_right"?"RC3":"AB3";
@@ -334,34 +334,46 @@ export default function App(){
    <div className="pm-court-summary"><div><small>PLAYER FGA</small><b>{total.toLocaleString()}</b></div><div><small>PLAYER FG%</small><b>{fmt(fg)}</b></div><div><small>PTS / SHOT</small><b>{pps===null?"—":pps.toFixed(2)}</b></div><div><small>TRACKED GAMES</small><b>{viewProfile?.game_count||0}</b></div></div>
    <div className="sz-filter-row"><div className="sz-segmented">{["season","last20"].map(v=><button key={v} className={"sz-btn "+(profileWindow===v?"active":"")} onClick={()=>setProfileWindow(v)}>{v==="season"?"Full Season":"Last 20"}</button>)}</div><div className="sz-segmented">{["All shots","2PT","3PT"].map(v=><button key={v} className={"sz-btn "+(shotFilter===v?"active":"")} onClick={()=>setShotFilter(v)}>{v}</button>)}</div></div>
    <div className="sz-court-card"><div className="sz-card-top"><div><b>SHOT ZONE EFFICIENCY</b><small>Half-court shot chart · Based on {total.toLocaleString()} total field goal attempts</small></div><span>{total.toLocaleString()} FGA</span></div>
-    <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label={"Elevated half-court shot-zone map for "+(viewProfile?.name||"player")}>
+    <div className="sz-court-stage"><svg className="sz-court-svg" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label={"Elevated half-court shot-zone map for "+(viewProfile?.name||"player")}>
      <defs>
-      <linearGradient id="szFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#263b4c"/><stop offset="100%" stopColor="#142434"/></linearGradient>
-      <pattern id="szGrid" width="28" height="24" patternUnits="userSpaceOnUse"><path d="M28 0H0V24" fill="none" stroke="#b5c8d5" strokeOpacity=".10" strokeWidth="1"/></pattern>
+      <linearGradient id="szFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#30495c"/><stop offset="100%" stopColor="#172b3d"/></linearGradient>
+      <pattern id="szGrain" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#d7e3ec" strokeOpacity=".055" strokeWidth="1"/></pattern>
      </defs>
-     <polygon points="112,48 788,48 850,475 50,475" fill="url(#szFloor)" stroke="#a8bac8" strokeWidth="3"/>
-     <polygon points="112,48 788,48 850,475 50,475" fill="url(#szGrid)"/>
-     {[...rows].sort((a,b)=>{const order={above_break_3:0,corner_left:1,corner_right:1,midrange:2,paint:3,restricted_area:4};return order[a.key]-order[b.key]}).map(x=><g key={x.key} className="sz-zone-shape" data-zone={x.key} data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type?.18:1}>
-      {x.key==="above_break_3"?<path d="M190 250 Q450 455 710 250 L825 475 L75 475 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
-      {x.key==="corner_left"?<path d="M112 48 L205 48 L190 250 L75 285 L50 48 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
-      {x.key==="corner_right"?<path d="M695 48 L788 48 L850 48 L825 285 L710 250 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
-      {x.key==="midrange"?<path d="M205 48 L355 48 L350 230 L190 250 Z M545 48 L695 48 L710 250 L550 230 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
-      {x.key==="paint"?<path d="M355 48 L545 48 L550 230 L350 230 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
-      {x.key==="restricted_area"?<path d="M395 48 L505 48 L505 105 Q450 165 395 105 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
+     <rect x="65" y="20" width="770" height="660" rx="24" fill="#0d1925"/>
+     <rect x="105" y="48" width="690" height="610" rx="3" fill="url(#szFloor)" stroke="#d8e2e9" strokeWidth="4"/>
+     <rect x="105" y="48" width="690" height="610" fill="url(#szGrain)"/>
+     {rows.map(x=><g key={x.key} className="sz-zone-shape" data-zone={x.key} data-def-rank={x.rank??"unranked"} data-def-tier={x.rank===null?"unranked":x.rank<=5?"toughest":x.rank<=10?"tough":x.rank<=20?"middle":"soft"} style={{"--zone-color":x.color}} opacity={shotFilter!=="All shots"&&shotFilter!==x.type?.18:1}>
+      {x.key==="corner_left"?<path d="M109 52 H205 V258 H109 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
+      {x.key==="corner_right"?<path d="M695 52 H791 V258 H695 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
+      {x.key==="midrange"?<><path d="M205 52 H350 V285 Q300 370 205 390 Z" fill={x.color} fillOpacity={opacity(x)}/><path d="M550 52 H695 V390 Q600 370 550 285 Z" fill={x.color} fillOpacity={opacity(x)}/></>:null}
+      {x.key==="paint"?<path d="M350 52 H550 V285 H350 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
+      {x.key==="restricted_area"?<path d="M382 52 H518 V150 Q450 225 382 150 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
+      {x.key==="above_break_3"?<path d="M205 390 Q450 655 695 390 L695 654 H205 Z" fill={x.color} fillOpacity={opacity(x)}/>:null}
      </g>)}
-     <g fill="none" stroke="#d6e0e7" strokeWidth="2.5" strokeOpacity=".9">
-      <path d="M112 48 L788 48 L850 475 L50 475 Z"/>
-      <path d="M205 48 L190 250 Q450 455 710 250 L695 48"/>
-      <path d="M355 48 L350 230 L550 230 L545 48"/>
-      <path d="M395 48 L395 105 Q450 165 505 105 L505 48"/>
-      <path d="M350 230 Q450 305 550 230"/>
-      <path d="M365 475 A85 85 0 0 1 535 475"/>
-      <path d="M190 250 L75 285 M710 250 L825 285"/>
+     <g fill="none" stroke="#edf3f7" strokeWidth="3" strokeOpacity=".96">
+      <path d="M205 52 V258 M695 52 V258"/>
+      <path d="M205 390 Q450 655 695 390"/>
+      <path d="M350 52 V285 H550 V52"/>
+      <path d="M382 52 V150 Q450 225 518 150 V52"/>
+      <path d="M350 285 Q450 355 550 285"/>
+      <path d="M105 48 H795 V658 H105 Z"/>
+      <path d="M365 658 A85 85 0 0 1 535 658"/>
      </g>
-     <g fill="none" stroke="#f3f7fa" strokeWidth="3">
-      <rect x="414" y="14" width="72" height="34" rx="2" fill="#34495a"/>
-      <path d="M430 48 H470 M450 48 V62" strokeWidth="3"/>
-      <circle cx="450" cy="75" r="11" stroke="#f08a62"/>
+     <g>
+      <rect x="410" y="35" width="80" height="12" rx="2" fill="#d9e5ec" stroke="#ffffff" strokeWidth="2"/>
+      <path d="M430 47 V62 H470 V47" fill="none" stroke="#ffffff" strokeWidth="3"/>
+      <ellipse cx="450" cy="82" rx="19" ry="7" fill="none" stroke="#ff9a70" strokeWidth="4"/>
+      <path d="M435 86 L440 104 M445 88 L447 105 M455 88 L453 105 M465 86 L460 104" stroke="#dbe6ed" strokeWidth="1.6"/>
+      <text x="450" y="125" textAnchor="middle" fill="#f4f7fa" fontSize="13" fontWeight="900" letterSpacing="2">BASKET</text>
+     </g>
+     <g fill="#eaf1f7" fontSize="15" fontWeight="900" letterSpacing="1.4" textAnchor="middle">
+      <text x="150" y="235">LEFT</text><text x="150" y="253">CORNER 3</text>
+      <text x="750" y="235">RIGHT</text><text x="750" y="253">CORNER 3</text>
+      <text x="450" y="320">PAINT</text>
+      <text x="450" y="190">RESTRICTED</text>
+      <text x="450" y="205">AREA</text>
+      <text x="285" y="430">MID-RANGE</text><text x="615" y="430">MID-RANGE</text>
+      <text x="450" y="610">ABOVE THE BREAK 3</text>
      </g>
      <g className="sz-bubbles">{visible.map(badge)}</g>
     </svg></div>
