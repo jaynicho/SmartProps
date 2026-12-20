@@ -402,6 +402,8 @@ export default function App(){
   const [showData,setShowData]=useState(false);
   const position=String(dvpPosition||"").toUpperCase();
   const positionLabel=({G:"guards",PG:"point guards",SG:"shooting guards",F:"forwards",SF:"small forwards",PF:"power forwards",C:"centers"})[position]||position.toLowerCase();
+  const defensiveUpdatedAt=feeds.position_defense?.generated_at||feeds.position_defense?.updated_at||feeds.position_defense_source?.checked_at||null;
+  const defensiveUpdatedLabel=defensiveUpdatedAt&&!Number.isNaN(new Date(defensiveUpdatedAt).getTime())?new Date(defensiveUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}):"Date unavailable";
   const valid=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v));
   const row=hasPositionEvidence?positionDefenseRows.find(r=>String(r.position||"").toUpperCase()===position&&normalizeDvpTeam(r.team)===normalizeDvpTeam(opponent)):null;
   const stats=["points","rebounds","assists"].map(stat=>{
@@ -441,11 +443,11 @@ export default function App(){
    </div>
    <button type="button" className="matchup-show-data" onClick={()=>setShowData(v=>!v)} aria-expanded={showData}>{showData?"Hide data":"Show data"} <span>{showData?"−":"＋"}</span></button>
    {showData&&<div className="matchup-supporting-data">
+    <div className="matchup-supporting-data-heading"><b>LATEST 10-GAME DEFENSIVE DATA</b><span>Updated {defensiveUpdatedLabel}</span></div>
     <div><span>Player season average</span><b>{fmt(item.playerAvg)} {item.label.toLowerCase()}</b></div>
     <div><span>{opponent} allowed to {positionLabel}</span><b>{fmt(item.allowed)} per game</b></div>
     <div><span>League average allowed</span><b>{fmt(item.leagueAvg)} per game</b></div>
     <div><span>Difference vs league</span><b>{item.delta===null?"—":(item.delta>0?"+":"")+fmt(item.delta)} per game</b></div>
-    <div><span>Defensive sample</span><b>{item.sample||"—"} games</b></div>
     <div><span>Position rank</span><b>{valid(item.rank)&&Number(item.count)===30?ordinal(item.rank)+" of 30":"Not verified"}</b></div>
    </div>}
    <div className="matchup-data-note">The comparison uses the latest 10-game defensive sample and a complete 30-team league average. It describes the matchup, not a guaranteed result.</div>
