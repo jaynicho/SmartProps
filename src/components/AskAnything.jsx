@@ -31,6 +31,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
  const [league,setLeague]=useState(initialLeague),[question,setQuestion]=useState(""),[messages,setMessages]=useState([]),[chartRange,setChartRange]=useState("L10"),[analysis,setAnalysis]=useState(null);
  const [nflFeeds,setNflFeeds]=useState({data:nflData,props:nflPropData,injuries:nflInjuryData,loading:false,error:""});
  const geminiProcessed=useRef(new Set());
+ const nflConversationRef=useRef({playerName:"",marketKey:"",side:"over",line:null});
  useEffect(()=>{
   if(!messages.length)return;
   const index=messages.length-1,assistant=messages[index],user=messages[index-1];
@@ -40,7 +41,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
   geminiProcessed.current.add(key);
   let active=true;
   const worker=(import.meta.env.VITE_SHOTCHART_API_URL||"https://smartprop-shotcharts.jaynicho1994.workers.dev").replace(/\/$/,"");
-  fetch(worker+"/api/gemini",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({question:user.text,evidence:assistant.text,metrics:assistant.metrics||[]})})
+  fetch(worker+"/api/gemini",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({question:user.text,evidence:assistant.text,metrics:assistant.metrics||[],history:messages.slice(Math.max(0,index-7),index+1).map(m=>({role:m.role,text:m.text||m.structured?.headline||""}))})})
    .then(async response=>{const body=await response.json().catch(()=>({}));if(!response.ok)throw new Error(body.error||"Gemini unavailable");return body;})
    .then(body=>{if(active&&body.text)setMessages(old=>old.map((message,i)=>i===index?{...message,text:body.text,aiModel:"Gemini"}:message));})
    .catch(()=>{});
@@ -63,8 +64,10 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    if(!feed){setMessages(old=>[...old,userMessage,{role:"assistant",text:nflFeeds.loading?"The NFL research feed is still loading. Try that question again in a moment.":"I can’t complete this matchup read because the NFL research feed is unavailable right now."}]);setQuestion("");return;}
    const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
    const mentioned=players.filter(p=>{const n=clean(p.player);return n&&(" "+normalized.replace(/[^a-z0-9]+/g," ")+" ").includes(" "+n+" ");}).sort((a,b)=>clean(b.player).length-clean(a.player).length);
-   const player=mentioned[0]||null;
-   if(!player){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I couldn't match a player name to the current NFL analytics roster. Include the player's full name and I’ll check his role, recent production, opponent defense and injury status."}]);setQuestion("");return;}
+   const previous=nflConversationRef.current;
+   const remembered=players.find(p=>clean(p.player)===clean(previous.playerName))||null;
+   const player=mentioned[0]||remembered;
+   if(!player){setMessages(old=>[...old,userMessage,{role:"assistant",text:"I couldn't identify a player in this question or the active conversation. Name the player once and I’ll keep them in context for follow-ups."}]);setQuestion("");return;}
    const qb=String(player.position||"").toUpperCase()==="QB";
    const rb=["RB","FB"].includes(String(player.position||"").toUpperCase());
    const nflMarkets=[
@@ -72,11 +75,15 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
     {key:"passingTD",label:"Passing touchdowns",aliases:["passing touchdowns","passing touchdown","pass touchdowns","pass td","passing td"]},
     {key:"rushingYards",label:"Rushing yards",aliases:["rushing yards","rush yards","rush yds","rushing"]},
     {key:"receivingYards",label:"Receiving yards",aliases:["receiving yards","receiving","rec yards","rec yds"]},
-    {key:"receptions",label:"Receptions",aliases:["receptions","catches","rec"]}
+    {key:"receptions",label:"Receptions",aliases:["receptions","reception","catches","catch","rec"]},
+    {key:"targets",label:"Targets",aliases:["targets","target","target count"]}
    ];
-   const market=nflMarkets.find(m=>m.aliases.some(a=>normalized.includes(a)))||(qb?nflMarkets[0]:rb?nflMarkets[2]:nflMarkets[3]);
-   const lineMatch=normalized.match(/\b(?:over|under|o|u)\s*(\d+(?:\.\d+)?)/i)||normalized.match(/\b(\d+(?:\.\d+)?)\s*(?:yards|yds|receptions|catches)/i);
-   const line=lineMatch?Number(lineMatch[1]):null,side=/\bunder\b|\bu\s*\d/i.test(normalized)?"under":"over";
+   const detectedMarket=nflMarkets.find(m=>m.aliases.some(a=>normalized.includes(a)));
+   const market=detectedMarket||(previous.playerName===player.player?nflMarkets.find(m=>m.key===previous.marketKey):null)||(qb?nflMarkets[0]:rb?nflMarkets[2]:nflMarkets[3]);
+   const lineMatch=normalized.match(/\b(?:over|under|o|u)\s*(\d+(?:\.\d+)?)/i)||normalized.match(/\b(\d+(?:\.\d+)?)\s*(?:yards|yds|receptions|reception|catches|targets)/i);
+   const sameMarket=previous.playerName===player.player&&previous.marketKey===market.key;
+   const line=lineMatch?Number(lineMatch[1]):(sameMarket?previous.line:null);
+   const side=/\bunder\b|\bu\s*\d/i.test(normalized)?"under":/\bover\b|\bo\s*\d/i.test(normalized)?"over":(previous.playerName===player.player?previous.side:"over");
    const playerId=String(player.playerId||"");
    const teamId=String(player.teamId||"");
    const isListedFor=(g,side)=>((g.expectedStarters?.[side]||[]).some(x=>String(x.id)===playerId));
@@ -172,7 +179,9 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
    const consistencyDescription=spread===null?"There are not enough game results to measure consistency.":"His "+statName+" results have a standard deviation of "+spread.toFixed(1)+" across "+values.length+" games. Higher variation means less predictable weekly production."+(injuryShortenedGame?" This sample includes an injury-shortened game, which may overstate normal healthy-game variation.":"");
    const answer={headline:"Lean: "+lean+" (Fair Line: "+(fairLine===null?"—":"~"+fairLine.toFixed(1))+" "+(market.key==="receptions"?"REC":"YDS")+")",subhead:teamName+" "+(home?"vs ":"@ ")+(oppName||"Opponent unconfirmed")+" · "+(gameDate||"Date unconfirmed")+" · Model Proj: "+(projection===null?"—":projection.toFixed(1))+" "+(market.key==="receptions"?"REC":"YDS")+(injuryShortenedGame?" (injury sensitivity; game retained in model)":outlierExists?" (low game retained; sensitivity shown)":""),bullets:[{label:"Matchup",text:matchupBullet},{label:injuryShortenedGame?"Injury Sensitivity":"Outlier Sensitivity",text:outlierBullet+" The main projection retains all games; exclusion is sensitivity only."},{label:"Game Script & "+(qb?"Passing":rb?"Rushing":"Target")+" Volume",text:volumeBullet},{label:"Recent Efficiency",text:efficiencyBullet}],pills:[{label:"MATCHUP",value:matchupGrade+(rank!==null?" · #"+rank+"/"+ordered.length:""),description:rank!==null?oppName+" ranks #"+rank+" of "+ordered.length+" defenses against "+player.position+". Higher rank means more production allowed.":"No verified opponent ranking is available."},{label:volumeLabel,value:volume!==null?volume.toFixed(1)+" "+volumeUnit:"Not confirmed",description:volume!==null?"Recent opportunity volume based on "+attempts.length+" logged games.":"The available game log does not contain enough "+(qb?"passing-attempt":rb?"rushing-attempt":"target")+" data to assess volume."},{label:"GAME-TO-GAME CONSISTENCY",value:volatility==="Unverified"?"Not enough data":volatility+" variation",description:consistencyDescription}]};
    const result={kind:"nfl",player:player.player,team:teamName,position:player.position,opponent:oppName||"Not confirmed",market,line:actualLine,side,price,l5avg,seasonAvg,l10,l5,rank,total:ordered.length,tier,partialCoverage,defenseCoverage,projection,fairLine,volume,injury:injury?.status||"NO LISTING",answer};
-   setAnalysis(result);setMessages(old=>[...old,userMessage,{role:"assistant",structured:answer}]);setQuestion("");return;
+   nflConversationRef.current={playerName:player.player,marketKey:market.key,side,line:actualLine};
+   const evidenceText=[answer.headline,answer.subhead,...answer.bullets.map(x=>x.label+": "+x.text),...answer.pills.map(x=>x.label+": "+x.value+(x.description?" · "+x.description:""))].join("\n");
+   setAnalysis(result);setMessages(old=>[...old,userMessage,{role:"assistant",text:evidenceText,structured:answer}]);setQuestion("");return;
   }
   if(league!=="NBA"){setMessages(old=>[...old,userMessage,{role:"assistant",text:league+" research is not connected yet. Select NFL or NBA for available player research."}]);setQuestion("");setAnalysis(null);return;}
   const intent=routeAskIntent(q);
@@ -340,7 +349,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
     <div className="sp-ask-chat-head"><div className="sp-ask-avatar"><Sparkles size={17}/></div><div><b>SmartProps AI</b><small>{league} · Ask your prop question</small></div><span className="sp-ask-online">ONLINE</span></div>
     <div className="sp-ask-messages">
      {!messages.length&&<div className="sp-ask-welcome"><div className="sp-ask-welcome-icon"><MessageCircle size={22}/></div><h3>{contextPlayer?`Ask about ${contextPlayer.name||contextPlayer.player}`:"What are we researching?"}</h3><p>Ask about a player, prop line, matchup or price. I’ll check the available data and show what passes—and what doesn’t.</p><div className="sp-ask-chips">{quickPrompts.map(c=><button type="button" key={c} onClick={()=>runQuestion(c)}>{c}<ArrowUpRight size={12}/></button>)}</div></div>}
-     {messages.map((m,i)=><div className={"sp-chat-message "+m.role} key={i}><span className="sp-chat-label">{m.role==="user"?"YOU":"SMARTPROPS GEMINI"}</span>{m.role==="assistant"&&m.structured?<div className="sp-chat-structured"><b className="sp-chat-verdict">{m.structured.headline}</b><div className="sp-chat-subhead">{m.structured.subhead}</div><div className="sp-chat-analysis-points">{m.structured.bullets.map((item,j)=><div className="sp-chat-analysis-point" key={j}><b>{item.label}</b><span>{item.text}</span></div>)}</div><div className="sp-chat-pills">{m.structured.pills.map(pill=><div key={pill.label}><small>{pill.label}</small><b>{pill.value}</b>{pill.description&&<span>{pill.description}</span>}</div>)}</div></div>:m.role==="assistant"?<div className="sp-chat-copy">{String(m.text||"").split("\n").filter(Boolean).map((line,j)=><div className="sp-chat-copy-line" key={j}>{line}</div>)}</div>:<p className="sp-chat-user-copy">{m.text}</p>}{m.metrics?.length>0&&<div className="sp-prop-metrics sp-chat-metrics">{m.metrics.map(metric=><div key={metric.label}><small>{metric.label}</small><b title={String(metric.value)}>{metric.value}</b></div>)}</div>}</div>)}
+     {messages.map((m,i)=><div className={"sp-chat-message "+m.role} key={i}><span className="sp-chat-label">{m.role==="user"?"YOU":"SMARTPROPS GEMINI"}</span>{m.role==="assistant"&&m.structured?<div className="sp-chat-structured"><b className="sp-chat-verdict">{m.structured.headline}</b><div className="sp-chat-subhead">{m.structured.subhead}</div><div className="sp-chat-analysis-points">{m.structured.bullets.map((item,j)=><div className="sp-chat-analysis-point" key={j}><b>{item.label}</b><span>{item.text}</span></div>)}</div><div className="sp-chat-pills">{m.structured.pills.map(pill=><div key={pill.label}><small>{pill.label}</small><b>{pill.value}</b>{pill.description&&<span>{pill.description}</span>}</div>)}</div>{m.text&&<div className="sp-chat-copy sp-chat-gemini-followup">{String(m.text).split("\n").filter(Boolean).map((line,j)=><div className="sp-chat-copy-line" key={j}>{line}</div>)}</div>}</div>:m.role==="assistant"?<div className="sp-chat-copy">{String(m.text||"").split("\n").filter(Boolean).map((line,j)=><div className="sp-chat-copy-line" key={j}>{line}</div>)}</div>:<p className="sp-chat-user-copy">{m.text}</p>}{m.metrics?.length>0&&<div className="sp-prop-metrics sp-chat-metrics">{m.metrics.map(metric=><div key={metric.label}><small>{metric.label}</small><b title={String(metric.value)}>{metric.value}</b></div>)}</div>}</div>)}
     </div>
     <form className="sp-ask-input" onSubmit={e=>{e.preventDefault();runQuestion(question);}}><input value={question} onChange={e=>setQuestion(e.target.value)} placeholder={contextPlayer?`Ask about ${contextPlayer.name||contextPlayer.player}…`:"Ask about a player, line or matchup…"}/><button type="submit" disabled={!question.trim()} aria-label="Send question"><Send size={16}/></button></form>
    </section>
