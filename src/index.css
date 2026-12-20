@@ -3221,3 +3221,14 @@
 .matchup-proof span>small{font-size:10px;line-height:1.25;color:var(--muted,#94a3b8)}
 .matchup-form-note{margin-top:9px;font-size:11px;line-height:1.45;color:var(--muted,#94a3b8)}
 @media(max-width:560px){.matchup-proof{gap:5px}.matchup-proof span>b{font-size:15px}.matchup-proof span>small{font-size:9px}}
+
+
+/* RotoBot-style compact NBA matchup summary */
+.matchup-player-name{margin:5px 0 8px;font-size:20px;line-height:1.2;font-weight:850;color:var(--text,#e5edf7)}
+.matchup-stat-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.matchup-stat-pills span{display:flex;flex-direction:column;gap:5px;padding:9px 10px;border:1px solid var(--border,rgba(148,163,184,.22));border-radius:9px;background:rgba(100,116,139,.07);min-width:0}
+.matchup-stat-pills small{font-size:9px;letter-spacing:.08em;font-weight:800;color:var(--muted,#94a3b8)}
+.matchup-stat-pills b{font-size:18px;line-height:1.1;font-weight:850;color:var(--text,#e5edf7)}
+.matchup-data-note,.matchup-hit-note{margin-top:9px;font-size:10px;line-height:1.4;color:var(--muted,#94a3b8)}
+.matchup-form-note{margin-top:9px;font-size:11px;line-height:1.45;color:var(--muted,#94a3b8)}
+@media(max-width:560px){.matchup-stat-pills{gap:5px}.matchup-stat-pills span{padding:8px 7px}.matchup-stat-pills b{font-size:16px}}
