@@ -10,7 +10,7 @@ const ZONES = [
   { source: "Mid-Range", key: "midrange", courtId: "Mid", label: "Mid-range", short: "MID" },
   { source: "Above the Break 3", key: "above_break_3", courtId: "AB3", label: "Above the Break 3", short: "AB3" }
 ];
-const COLORS = { toughest: "#b91c3c", tough: "#e07a24", middle: "#e9c65d", soft: "#45c995", unranked: "#49a9e8" };
+const COLORS = { toughest: "#8B0000", tough: "#F28C28", middle: "#e9c65d", soft: "#45c995", unranked: "#49a9e8" };
 const rankTier = rank => rank == null ? "unranked" : rank <= 5 ? "toughest" : rank <= 10 ? "tough" : rank <= 20 ? "middle" : "soft";
 const fmt = value => value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1) + "%";
 const tierLabel = rank => rank == null ? "UNRANKED" : rank <= 5 ? "TOUGHEST" : rank <= 10 ? "TOUGH" : rank <= 20 ? "MIDDLE" : "SOFT";
