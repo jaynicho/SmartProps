@@ -401,6 +401,7 @@ export default function App(){
  function PlayerDvpSummary({player,opponent,positionDefenseRows=[],hasPositionEvidence=false,dvpPosition=""}){
   const [showData,setShowData]=useState(false);
   const position=String(dvpPosition||"").toUpperCase();
+  const positionLabel=({G:"guards",PG:"point guards",SG:"shooting guards",F:"forwards",SF:"small forwards",PF:"power forwards",C:"centers"})[position]||position.toLowerCase();
   const valid=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v));
   const row=hasPositionEvidence?positionDefenseRows.find(r=>String(r.position||"").toUpperCase()===position&&normalizeDvpTeam(r.team)===normalizeDvpTeam(opponent)):null;
   const stats=["points","rebounds","assists"].map(stat=>{
@@ -427,7 +428,7 @@ export default function App(){
    const difference=Math.abs(x.delta);
    const comparison=difference<0.05?"right around the league average":x.delta>0?fmt(difference)+" above the league average":fmt(difference)+" below the league average";
    const matchup=x.tier==="soft"?"That gives "+playerName+" a potentially favourable matchup.":x.tier==="tough"?"That points to a tougher-than-average matchup for "+playerName+".":"That makes this a fairly average matchup for "+playerName+".";
-   return playerPart+opponent+" allow "+fmt(x.allowed)+" "+x.label.toLowerCase()+" per game to "+position+"s, compared with "+fmt(x.leagueAvg)+" league-wide ("+comparison+"). "+matchup;
+   return playerPart+opponent+" allow "+fmt(x.allowed)+" "+x.label.toLowerCase()+" per game to "+positionLabel+", compared with "+fmt(x.leagueAvg)+" league-wide ("+comparison+"). "+matchup;
   };
   const Signal=({item,kind})=>item?<div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"||kind==="all-tough"?"disadvantage":"neutral")}>
    <small>{kind==="soft"?"POTENTIALLY FAVOURABLE MATCHUP":kind==="tough"?"TOUGHEST MATCHUP":kind==="all-tough"?"NO CLEAR DEFENSIVE OPENING":"MATCHUP OVERVIEW"}</small>
@@ -441,7 +442,7 @@ export default function App(){
    <button type="button" className="matchup-show-data" onClick={()=>setShowData(v=>!v)} aria-expanded={showData}>{showData?"Hide data":"Show data"} <span>{showData?"−":"＋"}</span></button>
    {showData&&<div className="matchup-supporting-data">
     <div><span>Player season average</span><b>{fmt(item.playerAvg)} {item.label.toLowerCase()}</b></div>
-    <div><span>{opponent} allowed to {position}s</span><b>{fmt(item.allowed)} per game</b></div>
+    <div><span>{opponent} allowed to {positionLabel}</span><b>{fmt(item.allowed)} per game</b></div>
     <div><span>League average allowed</span><b>{fmt(item.leagueAvg)} per game</b></div>
     <div><span>Difference vs league</span><b>{item.delta===null?"—":(item.delta>0?"+":"")+fmt(item.delta)} per game</b></div>
     <div><span>Defensive sample</span><b>{item.sample||"—"} games</b></div>
@@ -450,7 +451,7 @@ export default function App(){
    <div className="matchup-data-note">The comparison uses the latest 10-game defensive sample and a complete 30-team league average. It describes the matchup, not a guaranteed result.</div>
   </div>:null;
   return <section className="pm-panel matchup-read pm-dvp-first-look">
-   <div className="pm-panel-head"><div><span className="eyebrow">MATCHUP INTELLIGENCE</span><h3>{opponent?opponent+" vs "+position:"Opponent matchup overview"}</h3></div></div>
+   <div className="pm-panel-head"><div><span className="eyebrow">MATCHUP INTELLIGENCE</span><h3>{opponent?opponent+" vs "+positionLabel:"Opponent matchup overview"}</h3></div></div>
    {soft||tough||bestAvailable?<div className="matchup-signal-grid">
     {soft?<Signal item={soft} kind="soft"/>:<Signal item={bestAvailable} kind={bestAvailableKind==="all-tough"?"all-tough":"neutral"}/>}
     {tough&&(soft||signals.neutral)?<Signal item={tough} kind="tough"/>:null}
