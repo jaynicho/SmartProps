@@ -26,3 +26,13 @@
 .szps-zone-meta,.szps-zone-rank em{color:#526476!important}
 .szps-detail{background:#f8fafb!important;border-color:#cbd4dc!important;color:#34495b!important}
 .szps-detail b{color:#243444!important}
+
+
+/* Make the court image itself light grey; the image previously covered the grey panel. */
+.szps-court{background:#e5e9ed!important}
+.szps-court svg{background:#e5e9ed!important}
+.szps-court svg .szps-court-photo{opacity:.32!important;filter:grayscale(1) brightness(1.65) contrast(.78)!important}
+.szps-court svg text{fill:#34495b!important}
+.szps-court svg rect[fill="#edf1f4"]{fill:#f8fafb!important}
+.szps-court svg rect[fill="#edf1f4"]{stroke:#c5cfd8!important}
+.szps-legend span{color:#34495b!important}
