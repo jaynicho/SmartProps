@@ -1,0 +1,64 @@
+name: "Gemini Assistant Dispatch"
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+jobs:
+  dispatch:
+    if: >-
+      github.event.sender.type == 'User' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+      startsWith(github.event.comment.body, '@gemini-cli')
+    runs-on: ubuntu-latest
+    outputs:
+      command: ${{ steps.parse.outputs.command }}
+      additional_context: ${{ steps.parse.outputs.additional_context }}
+    steps:
+      - name: Parse request
+        id: parse
+        uses: actions/github-script@v7
+        env:
+          REQUEST: ${{ github.event.comment.body }}
+        with:
+          script: |
+            const request = process.env.REQUEST || '';
+            if (request.startsWith('@gemini-cli /approve')) {
+              core.setOutput('command', 'approve');
+              core.setOutput('additional_context', request.replace(/^@gemini-cli \/approve/, '').trim());
+            } else {
+              core.setOutput('command', 'invoke');
+              core.setOutput('additional_context', request.replace(/^@gemini-cli/, '').trim());
+            }
+      - name: Acknowledge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPOSITORY: ${{ github.repository }}
+        run: gh issue comment "$ISSUE_NUMBER" --repo "$REPOSITORY" --body "Gemini received your request. Track progress in GitHub Actions."
+  invoke:
+    needs: dispatch
+    if: needs.dispatch.outputs.command == 'invoke'
+    uses: ./.github/workflows/gemini-invoke.yml
+    permissions:
+      contents: read
+      id-token: write
+      issues: write
+      pull-requests: write
+    with:
+      additional_context: ${{ needs.dispatch.outputs.additional_context }}
+    secrets: inherit
+  plan-execute:
+    needs: dispatch
+    if: needs.dispatch.outputs.command == 'approve'
+    uses: ./.github/workflows/gemini-plan-execute.yml
+    permissions:
+      contents: write
+      id-token: write
+      issues: write
+      pull-requests: write
+    with:
+      additional_context: ${{ needs.dispatch.outputs.additional_context }}
+    secrets: inherit
