@@ -42,6 +42,12 @@ jobs:
         with:
           persist-credentials: 'false'
 
+      - name: 'Install SmartProps Gemini command'
+        shell: 'bash'
+        run: |-
+          mkdir -p .gemini/commands
+          cp .github/commands/gemini-invoke.toml .gemini/commands/smartprops-invoke.toml
+
       - name: 'Prepare prompt context'
         shell: 'bash'
         run: |-
@@ -131,4 +137,4 @@ jobs:
                 "core": []
               }
             }
-          prompt: '/gemini-invoke'
+          prompt: '/smartprops-invoke'
