@@ -90,6 +90,7 @@ export default function NFLDashboard() {
   const [data, setData] = useState(null), [propData, setPropData] = useState(null), [injuryData, setInjuryData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
   const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [defensePosition, setDefensePosition] = useState("RB"), [market, setMarket] = useState("rushingYards"), [defenseSort, setDefenseSort] = useState("TOUGHEST");
   const [filter, setFilter] = useState("Today");
+  const [gameSearch, setGameSearch] = useState("");
   const [selectedProfileTeamId, setSelectedProfileTeamId] = useState(()=>{try{return sessionStorage.getItem("smartprops-nfl-team")||"";}catch{return "";}});
 
   const [weatherByGame, setWeatherByGame] = useState({});
@@ -119,6 +120,10 @@ export default function NFLDashboard() {
   const todayGames = allGames.filter(game => dateKey(game.date) === today);
   const nextGames = allGames.filter(game => game.date && new Date(game.date).getTime() >= Date.now() && !game.completed).sort((a,b) => new Date(a.date)-new Date(b.date)).slice(0,16);
   const visibleGames = filter === "Next" ? nextGames : todayGames;
+  const displayedGames = visibleGames.filter(game => {
+    const text = [game.awayTeam?.name,game.awayTeam?.abbreviation,game.homeTeam?.name,game.homeTeam?.abbreviation].filter(Boolean).join(" ").toLowerCase();
+    return !gameSearch.trim() || text.includes(gameSearch.trim().toLowerCase());
+  });
   const weatherGameKey = visibleGames.map(game => String(game.id)+":"+String(game.date)+":"+String(game.venue)).join("|");
   useEffect(() => {
     let cancelled = false;
@@ -351,10 +356,16 @@ if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">GAMES & MATCHUPS</div><h3>Tonight's schedule</h3></div><span className="nfl-count">{todayGames.length} games today</span></div>
       <div className="nfl-filters">
-        {["Today","Next"].map(value=><button key={value} className={filter===value?"active":""} onClick={()=>setFilter(value)}>{value==="Today"?"Tonight":"Upcoming"}</button>)}
+        {["Today","Next"].map(value=><button key={value} className={filter===value?"active":""} onClick={()=>{setFilter(value);setGameSearch("");}}>{value==="Today"?"Tonight":"Upcoming"}</button>)}
       </div>
+      <label style={{display:"flex",alignItems:"center",gap:9,margin:"12px 0",padding:"10px 12px",border:"1px solid #334155",borderRadius:10,background:"#0f172a",color:"#cbd5e1"}}>
+        <Search size={17} />
+        <input value={gameSearch} onChange={event=>setGameSearch(event.target.value)} placeholder="Find a game or team (e.g. Bills, BUF, Chiefs)" aria-label="Search NFL games by team" style={{width:"100%",minWidth:0,border:0,outline:0,background:"transparent",color:"inherit",fontSize:14}} />
+        {gameSearch&&<button type="button" onClick={()=>setGameSearch("")} aria-label="Clear game search" style={{border:0,background:"transparent",color:"#7dd3fc",fontWeight:800}}>CLEAR</button>}
+      </label>
+      <div style={{fontSize:11,color:"#94a3b8",margin:"-5px 0 10px"}}>{displayedGames.length} of {visibleGames.length} matchups shown · Search either team's name or abbreviation</div>
 
-      {visibleGames.length ? <div className="nfl-game-grid">{visibleGames.map(game=>{
+      {displayedGames.length ? <div className="nfl-game-grid">{displayedGames.map(game=>{
         const away=game.awayTeam||{},home=game.homeTeam||{},markets=game.odds||null,projection=game.projection||null;
         const gameRows=matchupResearch.filter(row=>String(row.gameId)===String(game.id));
         const gameLeads=[away,home].map(team=>{
@@ -415,7 +426,7 @@ if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile
             </div>;
           })()}
         </article>;
-      })}</div> : <div className="nfl-empty">{filter==="Today"?"No NFL game is scheduled today in the current slate feed. Use Upcoming to see the next games.":"No games are available in this schedule snapshot."}</div>}
+      })}</div> : <div className="nfl-empty">{gameSearch ? "No matchup matches that team search. Try a team name or abbreviation." : filter==="Today"?"No NFL game is scheduled today in the current slate feed. Use Upcoming to see the next games.":"No games are available in this schedule snapshot."}</div>}
     </section>
 
     <section className="nfl-section">
