@@ -11,14 +11,15 @@ const ZONES = [
 ];
 const COLORS = { toughest: "#ef625e", tough: "#ed9458", middle: "#e9c65d", soft: "#45c995", unranked: "#49a9e8" };
 const rankTier = rank => rank == null ? "unranked" : rank <= 5 ? "toughest" : rank <= 10 ? "tough" : rank <= 20 ? "middle" : "soft";
-const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(1) + "%" : "—";
+const fmt = value => value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1) + "%";
 
 export default function ESPNCourtZones({ profile, defense, opponentCode, opponentName }) {
   const [windowKey, setWindowKey] = useState("season");
   const [mode, setMode] = useState("edge");
   const [selected, setSelected] = useState(null);
   const player = profile?.windows?.[windowKey] || profile;
-  const opponent = defense?.teams?.[opponentCode] || null;
+  const normalizedOpponentCode = ({ GS: "GSW", SA: "SAS", NO: "NOP", NY: "NYK", UT: "UTA", UTAH: "UTA", WSH: "WAS" })[opponentCode] || opponentCode;
+  const opponent = defense?.teams?.[normalizedOpponentCode] || null;
   const rows = useMemo(() => ZONES.map(z => {
     const p = player?.zones?.[z.source] || null;
     const d = opponent?.[z.source] || null;
