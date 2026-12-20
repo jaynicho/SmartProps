@@ -33,7 +33,7 @@ export default function ShotZoneCourt({ zones = [], filterMode = "all", selected
   const totalFga = visible.reduce((sum,z) => sum + (Number(z.fga)||0), 0);
   // Rank colors must be solid and identical across every zone in the same tier.
   const fill = id => {
-    const z=byId[id]; return z ? { fill:z.color, fillOpacity:1, onClick:()=>onSelectZone?.(z), style:{cursor:"pointer"} } : {};
+    const z=byId[id]; return z ? { fill:z.color, fillOpacity:1, opacity:1, onClick:()=>onSelectZone?.(z), style:{ fill:z.color, fillOpacity:1, opacity:1, cursor:"pointer", mixBlendMode:"normal" } } : {};
   };
   const callout = (z, mobile=false) => <button key={(mobile?"m-":"d-")+z.id} type="button" className={mobile ? "sz-mobile-card" : "sz-callout"} style={mobile ? {borderLeftColor:z.color} : {left:z.callout[0]+"%",top:z.callout[1]+"%",borderColor:z.color}} onClick={()=>onSelectZone?.(z)}>
     <span className={mobile?"sz-mobile-top":"sz-callout-main"}><strong>{z.label}</strong><span>{z.fgPct == null ? "—" : Number(z.fgPct).toFixed(1)+"%"}</span></span>
@@ -47,9 +47,9 @@ export default function ShotZoneCourt({ zones = [], filterMode = "all", selected
           <linearGradient id="szWoodDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b98a55"/><stop offset="1" stopColor="#9c6f3e"/></linearGradient>
           <linearGradient id="szCourtTurf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e6e9e7"/><stop offset="1" stopColor="#cbd2cf"/></linearGradient>
           <clipPath id="szCourtClip"><polygon points="215,232 985,232 1142,528 58,528"/></clipPath>
-          <mask id="szMaskPaint"><polygon points="468,232 732,232 792,388 408,388" fill="white"/><path d="M520 232 L680 232 A80 68 0 0 1 520 232Z" fill="black"/></mask>
-          <mask id="szMaskMid"><path d="M292 232 L908 232 L988 418 Q600 615 212 418Z" fill="white"/><polygon points="468,232 732,232 792,388 408,388" fill="black"/></mask>
-          <mask id="szMaskAB3"><polygon points="215,232 985,232 1142,528 58,528" fill="white"/><path d="M292 232 L908 232 L988 418 Q600 615 212 418Z" fill="black"/><polygon points="215,232 292,232 212,418 112,418" fill="black"/><polygon points="908,232 985,232 1088,418 988,418" fill="black"/></mask>
+          <mask id="szMaskPaint" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="1200" height="620" style={{maskType:"luminance"}}><polygon points="468,232 732,232 792,388 408,388" fill="white"/><path d="M520 232 L680 232 A80 68 0 0 1 520 232Z" fill="black"/></mask>
+          <mask id="szMaskMid" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="1200" height="620" style={{maskType:"luminance"}}><path d="M292 232 L908 232 L988 418 Q600 615 212 418Z" fill="white"/><polygon points="468,232 732,232 792,388 408,388" fill="black"/></mask>
+          <mask id="szMaskAB3" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="1200" height="620" style={{maskType:"luminance"}}><polygon points="215,232 985,232 1142,528 58,528" fill="white"/><path d="M292 232 L908 232 L988 418 Q600 615 212 418Z" fill="black"/><polygon points="215,232 292,232 212,418 112,418" fill="black"/><polygon points="908,232 985,232 1088,418 988,418" fill="black"/></mask>
         </defs>
         <polygon points="204,218 996,218 1172,554 28,554" fill="url(#szWoodDeck)" stroke="#5e3f20" strokeWidth="2"/>
         <g clipPath="url(#szCourtClip)">
