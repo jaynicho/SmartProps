@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import "./NFLTeamSoftSpots.css";
 
 const POSITIONS = ["QB", "RB", "WR", "TE"];
 const cleanStatus = value => String(value || "").trim().toUpperCase().replace(/[_-]+/g, " ").replace(/\\s+/g, " ");
