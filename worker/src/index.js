@@ -36,6 +36,7 @@ async function geminiAnswer(request, env) {
   try { input = await request.json(); } catch { return json({ error: "Invalid JSON request." }, 400); }
   const question = String(input.question || "").trim().slice(0, 1200);
   const evidence = String(input.evidence || "").trim().slice(0, 5000);
+  const history = Array.isArray(input.history) ? input.history.slice(-8).map(item => ({ role: String(item?.role || "").slice(0, 20), text: String(item?.text || "").slice(0, 1800) })) : [];
   let metrics = input.metrics;
   if (typeof metrics !== "string") {
     try { metrics = JSON.stringify(metrics || []); } catch { metrics = "[]"; }
@@ -48,6 +49,8 @@ async function geminiAnswer(request, env) {
     "Keep points, rebounds, and assists separate; never combine them into PRA unless the user explicitly asks. Never invent a sportsbook price. State sample sizes when present.",
     "Use a short matchup explanation followed by compact evidence. Be clear when the evidence supports PASS or when probability/edge is unavailable. Avoid hype and guarantees.",
     "For NFL props, distinguish season positional ranks from last-10 ranks and receptions from receiving yards. Never infer a yards over solely from receptions allowed. If a favorable defense conflicts with an under projection, explicitly explain the conflict and identify missing evidence. Do not discard low games without verified injury or role evidence; show sensitivity separately. Compare projections with the actual quoted line, not a model-generated fair line. Historical hit rates are not calibrated probabilities.",
+    "Conversation continuity is required. Read the recent conversation history before interpreting the latest question. Resolve short follow-ups such as \"How about receptions?\", \"what about targets?\", \"his last five?\", \"and the under?\" using the most recently discussed player, matchup, market and requested side when the user has not changed them. If the user names a different player, switch to that player. Do not ask for a full name when the history clearly identifies the player. A new market must use only evidence for that market; never reuse receiving-yards figures as reception evidence.",
+    "Recent conversation history: " + JSON.stringify(history),
     "User question: " + question,
     "Existing SmartProps evidence: " + evidence,
     "Verified metrics: " + metrics,
