@@ -1,18 +1,20 @@
 import React, { useMemo, useState } from "react";
 import "./ESPNCourtZones.css";
+import ShotZoneCourt from "./ShotZoneCourt";
 
 const ZONES = [
-  { source: "Restricted Area", key: "restricted_area", label: "Restricted Area", short: "RA", x: 379, y: 93, box: [258, 4, 136, 58], line: [326, 62] },
-  { source: "In The Paint (Non-RA)", key: "paint", label: "Paint", short: "PAINT", x: 517, y: 96, box: [495, 4, 155, 58], line: [572, 62] },
-  { source: "Left Corner 3", key: "corner_left", label: "Left Corner 3", short: "LC3", x: 227, y: 128, box: [18, 151, 150, 58], line: [168, 180] },
-  { source: "Right Corner 3", key: "corner_right", label: "Right Corner 3", short: "RC3", x: 668, y: 128, box: [728, 151, 150, 58], line: [728, 180] },
-  { source: "Mid-Range", key: "midrange", label: "Mid-range", short: "MID", x: 335, y: 173, box: [252, 288, 150, 58], line: [327, 288] },
-  { source: "Above the Break 3", key: "above_break_3", label: "AB3", short: "AB3", x: 550, y: 253, box: [475, 288, 205, 58], line: [578, 288] }
+  { source: "Restricted Area", key: "restricted_area", courtId: "RA", label: "Restricted Area", short: "RA" },
+  { source: "In The Paint (Non-RA)", key: "paint", courtId: "Paint", label: "Paint", short: "PAINT" },
+  { source: "Left Corner 3", key: "corner_left", courtId: "LC3", label: "Left Corner 3", short: "LC3" },
+  { source: "Right Corner 3", key: "corner_right", courtId: "RC3", label: "Right Corner 3", short: "RC3" },
+  { source: "Mid-Range", key: "midrange", courtId: "Mid", label: "Mid-range", short: "MID" },
+  { source: "Above the Break 3", key: "above_break_3", courtId: "AB3", label: "Above the Break 3", short: "AB3" }
 ];
 const COLORS = { toughest: "#ef625e", tough: "#ed9458", middle: "#e9c65d", soft: "#45c995", unranked: "#49a9e8" };
 const rankTier = rank => rank == null ? "unranked" : rank <= 5 ? "toughest" : rank <= 10 ? "tough" : rank <= 20 ? "middle" : "soft";
 const fmt = value => value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1) + "%";
 const tierLabel = rank => rank == null ? "UNRANKED" : rank <= 5 ? "TOUGHEST" : rank <= 10 ? "TOUGH" : rank <= 20 ? "MIDDLE" : "SOFT";
+
 export default function ESPNCourtZones({ profile, defense, opponentCode, opponentName }) {
   const [windowKey, setWindowKey] = useState("season");
   const [mode, setMode] = useState("edge");
@@ -32,17 +34,27 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
   const totals = rows.reduce((a, x) => ({ fga: a.fga + (Number(x.p?.fga) || 0), fgm: a.fgm + (Number(x.p?.fgm) || 0) }), { fga: 0, fgm: 0 });
   const fg = totals.fga ? totals.fgm / totals.fga * 100 : null;
   const active = selected ? rows.find(x => x.key === selected) : null;
-  const courtImage = `${import.meta.env.BASE_URL || "/"}shot-zone-half-court.svg?v=20261220b`;
+  const courtZones = rows.filter(x => x.p || x.rank != null).map(x => ({
+    id: x.courtId,
+    label: x.short,
+    fga: Number(x.p?.fga) || 0,
+    fgPct: x.playerPct,
+    rank: x.rank,
+    difficulty: mode === "player" ? "PLAYER FG%" : tierLabel(x.rank),
+    color: x.color
+  }));
+  const selectedCourtId = rows.find(x => x.key === selected)?.courtId || null;
 
   return <section className="pm-court-module sz-propseason">
     <header className="szps-head">
       <div><span className="eyebrow">ESPN SHOT DATA · MATCHUP ZONES</span><h3>{player?.name || profile?.name || "Player"} <span>vs</span> {opponentName || "Opponent"}</h3><p>Live player shot profile matched with opponent defensive efficiency by court zone.</p></div>
       <div className="szps-controls">
-        <div className="szps-segment"><button className={windowKey === "season" ? "active" : ""} onClick={() => setWindowKey("season")}>SEASON</button><button className={windowKey === "last20" ? "active" : ""} onClick={() => setWindowKey("last20")}>LAST 20</button></div>
-        <div className="szps-segment"><button className={mode === "edge" ? "active" : ""} onClick={() => setMode("edge")}>MATCHUP</button><button className={mode === "player" ? "active" : ""} onClick={() => setMode("player")}>PLAYER</button></div>
+        <div className="szps-segment"><button className={windowKey === "season" ? "active" : ""} onClick={() => {setWindowKey("season");setSelected(null);}}>SEASON</button><button className={windowKey === "last20" ? "active" : ""} onClick={() => {setWindowKey("last20");setSelected(null);}}>LAST 20</button></div>
+        <div className="szps-segment"><button className={mode === "edge" ? "active" : ""} onClick={() => {setMode("edge");setSelected(null);}}>MATCHUP</button><button className={mode === "player" ? "active" : ""} onClick={() => {setMode("player");setSelected(null);}}>PLAYER</button></div>
       </div>
     </header>
     <div className="szps-summary"><div><small>PLAYER FGA</small><b>{totals.fga.toLocaleString()}</b></div><div><small>PLAYER FG%</small><b>{fmt(fg)}</b></div><div><small>PTS / SHOT</small><b>{Number.isFinite(Number(player?.points_per_shot)) ? Number(player.points_per_shot).toFixed(2) : "—"}</b></div><div><small>GAMES TRACKED</small><b>{player?.game_count ?? "—"}</b></div></div>
+    <ShotZoneCourt zones={courtZones} selectedZoneId={selectedCourtId} onSelectZone={zone => setSelected(rows.find(x => x.courtId === zone.id)?.key || null)} />
     <div className="szps-layout" style={{gridTemplateColumns:"minmax(0, 1fr)"}}>
       <aside className="szps-zone-list">
         {rows.map(x => <button type="button" key={x.key} className={`szps-zone-row ${selected === x.key ? "selected" : ""}`} onClick={() => setSelected(x.key)} style={{"--zone-color": x.color}}>
