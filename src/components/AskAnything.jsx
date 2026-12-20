@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useState} from "react";
+import React,{useEffect,useMemo,useRef,useState} from "react";
 import {MessageCircle,Send,ArrowUpRight,Sparkles,BarChart3} from "lucide-react";
 import {dvpTier,normalizeDvpTeam} from "../lib/dvpCalculator.js";
 import {routeAskIntent} from "../lib/askIntent.js";
@@ -30,6 +30,23 @@ function summarize(games,field,line,side,count){
 export default function AskAnything({roster=[],season=[],odds,positionDefenseRows=[],teamDefenseRows=[],playerPositions={},games=[],injuries=[],dataUpdatedAt="",onSelectPlayer,contextPlayer=null,compact=false,initialLeague="NBA",nflData=null,nflPropData=null,nflInjuryData=null}){
  const [league,setLeague]=useState(initialLeague),[question,setQuestion]=useState(""),[messages,setMessages]=useState([]),[chartRange,setChartRange]=useState("L10"),[analysis,setAnalysis]=useState(null);
  const [nflFeeds,setNflFeeds]=useState({data:nflData,props:nflPropData,injuries:nflInjuryData,loading:false,error:""});
+ const geminiProcessed=useRef(new Set());
+ useEffect(()=>{
+  if(!messages.length)return;
+  const index=messages.length-1,assistant=messages[index],user=messages[index-1];
+  if(!assistant||assistant.role!=="assistant"||typeof assistant.text!=="string"||!user||user.role!=="user")return;
+  const key=String(index)+":"+user.text;
+  if(geminiProcessed.current.has(key))return;
+  geminiProcessed.current.add(key);
+  let active=true;
+  const worker=(import.meta.env.VITE_SHOTCHART_API_URL||"https://smartprop-shotcharts.jaynicho1994.workers.dev").replace(/\/$/,"");
+  fetch(worker+"/api/gemini",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({question:user.text,evidence:assistant.text,metrics:assistant.metrics||[]})})
+   .then(async response=>{const body=await response.json().catch(()=>({}));if(!response.ok)throw new Error(body.error||"Gemini unavailable");return body;})
+   .then(body=>{if(active&&body.text)setMessages(old=>old.map((message,i)=>i===index?{...message,text:body.text,aiModel:"Gemini"}:message));})
+   .catch(()=>{});
+  return()=>{active=false;};
+ },[messages]);
+
  useEffect(()=>{if(nflData||nflPropData||nflInjuryData)setNflFeeds(v=>({...v,data:nflData||v.data,props:nflPropData||v.props,injuries:nflInjuryData||v.injuries}));},[nflData,nflPropData,nflInjuryData]);
  useEffect(()=>{if(league!=="NFL"||nflFeeds.data||nflFeeds.loading)return;let live=true;setNflFeeds(v=>({...v,loading:true,error:""}));Promise.all([
  fetch(`${import.meta.env.BASE_URL}data/nfl-analytics.json`).then(r=>{if(!r.ok)throw new Error("NFL analytics unavailable");return r.json();}),
@@ -318,7 +335,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
     <div className="sp-ask-chat-head"><div className="sp-ask-avatar"><Sparkles size={17}/></div><div><b>SmartProps AI</b><small>{league} · Ask your prop question</small></div><span className="sp-ask-online">ONLINE</span></div>
     <div className="sp-ask-messages">
      {!messages.length&&<div className="sp-ask-welcome"><div className="sp-ask-welcome-icon"><MessageCircle size={22}/></div><h3>{contextPlayer?`Ask about ${contextPlayer.name||contextPlayer.player}`:"What are we researching?"}</h3><p>Ask about a player, prop line, matchup or price. I’ll check the available data and show what passes—and what doesn’t.</p><div className="sp-ask-chips">{quickPrompts.map(c=><button type="button" key={c} onClick={()=>runQuestion(c)}>{c}<ArrowUpRight size={12}/></button>)}</div></div>}
-     {messages.map((m,i)=><div className={"sp-chat-message "+m.role} key={i}><span className="sp-chat-label">{m.role==="user"?"YOU":"SMARTPROPS AI"}</span>{m.role==="assistant"&&m.structured?<div className="sp-chat-structured"><b className="sp-chat-verdict">{m.structured.headline}</b><div className="sp-chat-subhead">{m.structured.subhead}</div><div className="sp-chat-analysis-points">{m.structured.bullets.map((item,j)=><div className="sp-chat-analysis-point" key={j}><b>{item.label}</b><span>{item.text}</span></div>)}</div><div className="sp-chat-pills">{m.structured.pills.map(pill=><div key={pill.label}><small>{pill.label}</small><b>{pill.value}</b>{pill.description&&<span>{pill.description}</span>}</div>)}</div></div>:m.role==="assistant"?<div className="sp-chat-copy">{String(m.text||"").split("\n").filter(Boolean).map((line,j)=><div className="sp-chat-copy-line" key={j}>{line}</div>)}</div>:<p className="sp-chat-user-copy">{m.text}</p>}{m.metrics?.length>0&&<div className="sp-prop-metrics sp-chat-metrics">{m.metrics.map(metric=><div key={metric.label}><small>{metric.label}</small><b title={String(metric.value)}>{metric.value}</b></div>)}</div>}</div>)}
+     {messages.map((m,i)=><div className={"sp-chat-message "+m.role} key={i}><span className="sp-chat-label">{m.role==="user"?"YOU":"SMARTPROPS GEMINI"}</span>{m.role==="assistant"&&m.structured?<div className="sp-chat-structured"><b className="sp-chat-verdict">{m.structured.headline}</b><div className="sp-chat-subhead">{m.structured.subhead}</div><div className="sp-chat-analysis-points">{m.structured.bullets.map((item,j)=><div className="sp-chat-analysis-point" key={j}><b>{item.label}</b><span>{item.text}</span></div>)}</div><div className="sp-chat-pills">{m.structured.pills.map(pill=><div key={pill.label}><small>{pill.label}</small><b>{pill.value}</b>{pill.description&&<span>{pill.description}</span>}</div>)}</div></div>:m.role==="assistant"?<div className="sp-chat-copy">{String(m.text||"").split("\n").filter(Boolean).map((line,j)=><div className="sp-chat-copy-line" key={j}>{line}</div>)}</div>:<p className="sp-chat-user-copy">{m.text}</p>}{m.metrics?.length>0&&<div className="sp-prop-metrics sp-chat-metrics">{m.metrics.map(metric=><div key={metric.label}><small>{metric.label}</small><b title={String(metric.value)}>{metric.value}</b></div>)}</div>}</div>)}
     </div>
     <form className="sp-ask-input" onSubmit={e=>{e.preventDefault();runQuestion(question);}}><input value={question} onChange={e=>setQuestion(e.target.value)} placeholder={contextPlayer?`Ask about ${contextPlayer.name||contextPlayer.player}…`:"Ask about a player, line or matchup…"}/><button type="submit" disabled={!question.trim()} aria-label="Send question"><Send size={16}/></button></form>
    </section>
