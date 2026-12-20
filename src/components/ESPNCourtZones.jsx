@@ -43,20 +43,7 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
       </div>
     </header>
     <div className="szps-summary"><div><small>PLAYER FGA</small><b>{totals.fga.toLocaleString()}</b></div><div><small>PLAYER FG%</small><b>{fmt(fg)}</b></div><div><small>PTS / SHOT</small><b>{Number.isFinite(Number(player?.points_per_shot)) ? Number(player.points_per_shot).toFixed(2) : "—"}</b></div><div><small>GAMES TRACKED</small><b>{player?.game_count ?? "—"}</b></div></div>
-    <div className="szps-layout">
-      <div className="szps-court-wrap">
-        <div className="szps-court">
-          <img className="szps-court-photo" src={courtImage} alt="Full NBA basketball court, hardwood floor, overhead view" />
-        </div>
-        <div className="szps-legend">
-          <span><i style={{background:COLORS.toughest}}/>Toughest 1–5</span>
-          <span><i style={{background:COLORS.tough}}/>Tough 6–10</span>
-          <span><i style={{background:COLORS.middle}}/>Middle 11–20</span>
-          <span><i style={{background:COLORS.soft}}/>Soft 21–30</span>
-          <span><i style={{background:COLORS.unranked}}/>Unranked / low sample</span>
-        </div>
-        <p className="szps-note">Defense rank: #1 allows the lowest opponent FG% (toughest); #30 allows the highest (softest). Displayed player values come from the selected ESPN sample; missing data stays blank.</p>
-      </div>
+    <div className="szps-layout" style={{gridTemplateColumns:"minmax(0, 1fr)"}}>
       <aside className="szps-zone-list">
         {rows.map(x => <button type="button" key={x.key} className={`szps-zone-row ${selected === x.key ? "selected" : ""}`} onClick={() => setSelected(x.key)} style={{"--zone-color": x.color}}>
           <span className="szps-zone-top"><b>{x.label}</b><strong>{fmt(x.playerPct)}</strong></span>
