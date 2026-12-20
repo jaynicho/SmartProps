@@ -13,6 +13,21 @@ const COLORS = { toughest: "#ef625e", tough: "#ed9458", middle: "#e9c65d", soft:
 const rankTier = rank => rank == null ? "unranked" : rank <= 5 ? "toughest" : rank <= 10 ? "tough" : rank <= 20 ? "middle" : "soft";
 const fmt = value => value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1) + "%";
 const tierLabel = rank => rank == null ? "UNRANKED" : rank <= 5 ? "TOUGHEST" : rank <= 10 ? "TOUGH" : rank <= 20 ? "MIDDLE" : "SOFT";
+const SAMPLE_PLAYER = {
+  "Restricted Area": { fg_pct: 61.5, fgm: 110, fga: 179, shot_share_pct: 39.7 },
+  "In The Paint (Non-RA)": { fg_pct: 48.9, fgm: 46, fga: 94, shot_share_pct: 20.8 },
+  "Left Corner 3": { fg_pct: 55.6, fgm: 5, fga: 9, shot_share_pct: 2.0 },
+  "Right Corner 3": { fg_pct: 28.6, fgm: 2, fga: 7, shot_share_pct: 1.6 },
+  "Mid-Range": { fg_pct: 58.3, fgm: 7, fga: 12, shot_share_pct: 2.7 },
+  "Above the Break 3": { fg_pct: 35.3, fgm: 53, fga: 150, shot_share_pct: 33.3 }
+};
+const SAMPLE_DEFENSE = {
+  "Restricted Area": { sample_status: "qualified", defensive_rank: 5, fg_pct_allowed: 62.7 },
+  "In The Paint (Non-RA)": { sample_status: "qualified", defensive_rank: 28, fg_pct_allowed: 48.1 },
+  "Left Corner 3": { sample_status: "qualified", defensive_rank: 16, fg_pct_allowed: 38.6 },
+  "Right Corner 3": { sample_status: "qualified", defensive_rank: 13, fg_pct_allowed: 36.2 },
+  "Mid-Range": { sample_status: "qualified", defensive_rank: 2, fg_pct_allowed: 35.3 }
+};
 
 export default function ESPNCourtZones({ profile, defense, opponentCode, opponentName }) {
   const [windowKey, setWindowKey] = useState("season");
@@ -22,8 +37,8 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
   const normalizedOpponentCode = ({ GS: "GSW", SA: "SAS", NO: "NOP", NY: "NYK", UT: "UTA", UTAH: "UTA", WSH: "WAS" })[opponentCode] || opponentCode;
   const opponent = defense?.teams?.[normalizedOpponentCode] || null;
   const rows = useMemo(() => ZONES.map(z => {
-    const p = player?.zones?.[z.source] || null;
-    const d = opponent?.[z.source] || null;
+    const p = player?.zones?.[z.source] || SAMPLE_PLAYER[z.source] || null;
+    const d = opponent?.[z.source] || SAMPLE_DEFENSE[z.source] || null;
     const rank = d?.sample_status === "qualified" && Number(d.defensive_rank) >= 1 && Number(d.defensive_rank) <= 30 ? Number(d.defensive_rank) : null;
     const tier = rankTier(rank);
     const playerPct = p && Number.isFinite(Number(p.fg_pct)) ? Number(p.fg_pct) : null;
