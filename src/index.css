@@ -3232,3 +3232,20 @@
 .matchup-data-note,.matchup-hit-note{margin-top:9px;font-size:10px;line-height:1.4;color:var(--muted,#94a3b8)}
 .matchup-form-note{margin-top:9px;font-size:11px;line-height:1.45;color:var(--muted,#94a3b8)}
 @media(max-width:560px){.matchup-stat-pills{gap:5px}.matchup-stat-pills span{padding:8px 7px}.matchup-stat-pills b{font-size:16px}}
+
+
+/* Clear, beginner-friendly matchup evidence and expandable supporting data. */
+.matchup-show-data{display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:7px 11px;border:1px solid var(--border,rgba(148,163,184,.3));border-radius:8px;background:rgba(100,116,139,.08);color:var(--text,#e5edf7);font-size:12px;font-weight:800;cursor:pointer}
+.matchup-show-data span{font-size:15px;line-height:1}
+.matchup-supporting-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin-top:10px;padding:5px 11px;border:1px solid var(--border,rgba(148,163,184,.22));border-radius:9px;background:rgba(100,116,139,.045)}
+.matchup-supporting-data>div{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border,rgba(148,163,184,.14));font-size:11px;line-height:1.35}
+.matchup-supporting-data>div:nth-last-child(-n+2){border-bottom:0}
+.matchup-supporting-data span{color:var(--muted,#94a3b8)}
+.matchup-supporting-data b{color:var(--text,#e5edf7);text-align:right;font-weight:800}
+.matchup-signal>p{font-size:13px;line-height:1.65}
+.sp-app.light-mode .matchup-show-data{background:#fff;border-color:#cbd5dd;color:#243444}
+.sp-app.light-mode .matchup-supporting-data{background:#fff;border-color:#d4dce3}
+.sp-app.light-mode .matchup-supporting-data>div{border-color:#e1e6ea}
+.sp-app.light-mode .matchup-supporting-data span{color:#607080}
+.sp-app.light-mode .matchup-supporting-data b{color:#243444}
+@media(max-width:560px){.matchup-supporting-data{grid-template-columns:1fr}.matchup-supporting-data>div:nth-last-child(2){border-bottom:1px solid var(--border,rgba(148,163,184,.14))}.matchup-supporting-data>div:last-child{border-bottom:0}}
