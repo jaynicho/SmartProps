@@ -32,7 +32,7 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
   const totals = rows.reduce((a, x) => ({ fga: a.fga + (Number(x.p?.fga) || 0), fgm: a.fgm + (Number(x.p?.fgm) || 0) }), { fga: 0, fgm: 0 });
   const fg = totals.fga ? totals.fgm / totals.fga * 100 : null;
   const active = selected ? rows.find(x => x.key === selected) : null;
-  const courtImage = `${import.meta.env.BASE_URL || "/"}shot-zone-court.svg?v=20261220a`;
+  const courtImage = "https://upload.wikimedia.org/wikipedia/commons/f/f0/NBA_basketball_court_perspective_top_view.webp";
 
   return <section className="pm-court-module sz-propseason">
     <header className="szps-head">
@@ -46,7 +46,7 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
     <div className="szps-layout">
       <div className="szps-court-wrap">
         <div className="szps-court">
-          <img className="szps-court-photo" src={courtImage} alt="Clean NBA-style hardwood half court" />
+          <img className="szps-court-photo" src={courtImage} alt="Full NBA basketball court, hardwood floor, overhead view" />
         </div>
         <div className="szps-legend">
           <span><i style={{background:COLORS.toughest}}/>Toughest 1–5</span>

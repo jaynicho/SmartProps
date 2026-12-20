@@ -37,6 +37,7 @@
 .szps-court svg rect[fill="#edf1f4"]{stroke:#c5cfd8!important}
 .szps-legend span{color:#34495b!important}
 
-/* Clean NBA court image: no SVG callouts, labels, or overlays. */
-.szps-court{aspect-ratio:896/352!important;background:#e7ebee!important}
-.szps-court-photo{display:block;width:100%;height:100%;object-fit:fill;filter:none!important}
+/* Wikimedia CC0 NBA hardwood court image. Crop the red image border so the court fills the frame. */
+.szps-court{aspect-ratio:2/1!important;background:#c18d5b!important}
+.szps-court-photo{display:block;width:100%;height:100%;object-fit:fill;transform:scale(1.3);filter:none!important}
+@media(max-width:680px){.szps-court{aspect-ratio:2/1!important}}
