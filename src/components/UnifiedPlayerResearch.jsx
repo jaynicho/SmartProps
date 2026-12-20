@@ -20,7 +20,8 @@ export default function UnifiedPlayerResearch({historicalGames=[],player,opponen
  const opponentValue=g=>{const raw=g.opponent??g.opponent_name??g.opponent_team_name??g.opponent_abbreviation??g.opponent_team_abbreviation??g.opponent_abbr??g.opponent_team??g.opponentTeam??g.opponent_data; if(raw&&typeof raw==="object")return raw.displayName||raw.display_name||raw.name||raw.abbreviation||raw.abbr||raw.team?.displayName||raw.team?.name||raw.team?.abbreviation||"";return raw??"";};
  const canonicalTeam=value=>{const raw=typeof value==="string"?value:value&&typeof value==="object"?(value.displayName||value.display_name||value.name||value.abbreviation||value.abbr||""):"";const key=normalize(raw).replace(/^(vs\\.?|at|@)\\s*/i,"").replace(/[^a-z]/g,"");return teamAliases[key]||key;};
  const targetOpponent=canonicalTeam(opponent);
- const historicalRows=historicalGames.filter(g=>marketValue(g)!==null);\n const h2hGames=[...allGames,...historicalRows].filter(g=>targetOpponent&&canonicalTeam(opponentValue(g))===targetOpponent).filter((g,i,a)=>a.findIndex(x=>String(x.game_id||x.date)===String(g.game_id||g.date))===i).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+ const historicalRows=historicalGames.filter(g=>marketValue(g)!==null);
+  const h2hGames=[...allGames,...historicalRows].filter(g=>targetOpponent&&canonicalTeam(opponentValue(g))===targetOpponent).filter((g,i,a)=>a.findIndex(x=>String(x.game_id||x.date)===String(g.game_id||g.date))===i).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
  const games=chartRange==="H2H"?h2hGames:allGames;
  const rangeGames=chartRange==="L5"?games.slice(0,5):chartRange==="L10"?games.slice(0,10):games;
  useEffect(()=>setSelectedGame(null),[market,chartRange]);
