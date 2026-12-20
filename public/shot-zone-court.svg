@@ -1,42 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="896" height="352" viewBox="0 0 896 352">
 <defs>
- <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f4f6f7"/><stop offset="1" stop-color="#dfe5e9"/></linearGradient>
- <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#e8d0ad"/><stop offset="1" stop-color="#c9a77b"/></linearGradient>
- <linearGradient id="woodShade" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#765431" stop-opacity=".12"/></linearGradient>
- <clipPath id="floor"><polygon points="142,82 754,82 872,340 24,340"/></clipPath>
+ <linearGradient id="page" x2="0" y2="1"><stop stop-color="#f7f8f9"/><stop offset="1" stop-color="#e7ebee"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#f0d9b7"/><stop offset=".48" stop-color="#dfbd91"/><stop offset="1" stop-color="#c99e6b"/></linearGradient>
+ <linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#6f4c2d" stop-opacity=".12"/></linearGradient>
+ <clipPath id="court"><polygon points="142,57 754,57 872,340 24,340"/></clipPath>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="7"/></filter>
 </defs>
-<rect width="896" height="352" fill="url(#bg)"/>
-<polygon points="142,82 754,82 872,340 24,340" fill="url(#wood)" stroke="#7d654b" stroke-width="4"/>
-<g clip-path="url(#floor)">
- <rect x="0" y="80" width="896" height="270" fill="url(#woodShade)"/>
- <g stroke="#8d7252" stroke-opacity=".23" stroke-width="1">
-  <path d="M0 110H896 M0 140H896 M0 170H896 M0 200H896 M0 230H896 M0 260H896 M0 290H896 M0 320H896"/>
-  <path d="M160 70L55 350 M230 70L170 350 M300 70L285 350 M370 70L400 350 M440 70L448 350 M510 70L590 350 M580 70L730 350 M650 70L860 350"/>
+<rect width="896" height="352" fill="url(#page)"/>
+<polygon points="142,64 754,64 872,345 24,345" fill="#5d4a36" opacity=".22" filter="url(#shadow)"/>
+<polygon points="142,57 754,57 872,340 24,340" fill="url(#floor)" stroke="#76583b" stroke-width="5"/>
+<g clip-path="url(#court)">
+ <rect x="0" y="55" width="896" height="290" fill="url(#shine)"/>
+ <!-- maple floor boards -->
+ <g stroke="#9c744d" stroke-opacity=".28" stroke-width="1.4">
+  <path d="M0 85H896 M0 111H896 M0 137H896 M0 163H896 M0 189H896 M0 215H896 M0 241H896 M0 267H896 M0 293H896 M0 319H896"/>
+  <path d="M170 50L90 350 M230 50L170 350 M290 50L255 350 M350 50L345 350 M410 50L430 350 M470 50L515 350 M530 50L600 350 M590 50L685 350 M650 50L770 350 M710 50L855 350"/>
  </g>
- <g fill="none" stroke="#fff9ed" stroke-width="3" stroke-opacity=".9">
-  <path d="M142 82H754 M24 340H872 M142 82L24 340 M754 82L872 340"/>
-  <path d="M345 82V191H551V82"/>
-  <path d="M345 191H551"/>
-  <path d="M345 191A103 103 0 0 0 551 191"/>
-  <path d="M401 82V129H495V82"/>
-  <path d="M401 129A47 47 0 0 0 495 129"/>
-  <circle cx="448" cy="116" r="8"/>
-  <path d="M438 106H458"/>
-  <path d="M245 82C245 210 330 278 448 278C566 278 651 210 651 82"/>
-  <path d="M245 82C210 155 174 241 150 340 M651 82C686 155 722 241 746 340"/>
-  <path d="M286 82C286 180 350 235 448 235C546 235 610 180 610 82"/>
+ <!-- regulation half-court markings -->
+ <g fill="none" stroke="#fffaf0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M142 57H754 M24 340H872 M142 57L24 340 M754 57L872 340"/>
+  <path d="M357 57V184H539V57"/>
+  <path d="M357 184H539"/>
+  <path d="M357 184A91 91 0 0 0 539 184"/>
+  <path d="M357 184A91 91 0 0 1 539 184" stroke-dasharray="5 5" opacity=".7"/>
+  <path d="M405 57V112H491V57"/>
+  <path d="M405 112A43 43 0 0 0 491 112"/>
+  <path d="M405 112A43 43 0 0 1 491 112" stroke-dasharray="4 4" opacity=".7"/>
+  <path d="M244 57C244 194 326 266 448 266C570 266 652 194 652 57"/>
+  <path d="M244 57C207 151 172 247 143 340 M652 57C689 151 724 247 753 340"/>
+  <path d="M281 57C281 165 347 222 448 222C549 222 615 165 615 57" opacity=".55"/>
  </g>
- <g fill="none" stroke="#fff8e9" stroke-width="2" stroke-opacity=".85">
-  <path d="M421 85V70H475V85"/>
-  <path d="M427 70H469"/>
+ <!-- backboard, rim and net -->
+ <g stroke="#fdfbf5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M420 53V39H476V53" stroke="#6b6258" stroke-width="4"/>
+  <rect x="421" y="26" width="54" height="19" rx="2" fill="#eaf1f4" fill-opacity=".75" stroke="#ffffff" stroke-width="2"/>
+  <path d="M437 39H459" stroke="#e55b42" stroke-width="2.5"/>
+  <ellipse cx="448" cy="55" rx="17" ry="5" fill="none" stroke="#e65e42" stroke-width="3"/>
+  <path d="M433 57L439 70L448 73L457 70L463 57 M438 59L443 68 M448 60V72 M458 59L453 68" fill="none" stroke="#fff8ed" stroke-width="1.4"/>
  </g>
- <!-- six transparent shot zones, deliberately free of baked-in labels or numbers -->
- <path d="M411 102L485 102L495 137Q448 161 401 137Z" fill="#ef625e" fill-opacity=".48" stroke="#b84743" stroke-width="2"/>
- <path d="M371 102H525L548 190H348Z" fill="#ed9458" fill-opacity=".34" stroke="#bd7a43" stroke-width="2"/>
- <path d="M142 85H225L190 180L106 180Z" fill="#e9c65d" fill-opacity=".48" stroke="#b89a3d" stroke-width="2"/>
- <path d="M671 85H754L790 180L706 180Z" fill="#e9c65d" fill-opacity=".48" stroke="#b89a3d" stroke-width="2"/>
- <path d="M300 150Q448 275 596 150L628 246Q448 335 268 246Z" fill="#ed9458" fill-opacity=".22" stroke="#bd7a43" stroke-width="2"/>
- <path d="M225 83Q448 25 671 83L650 124Q448 78 246 124Z" fill="#45c995" fill-opacity=".3" stroke="#319d72" stroke-width="2"/>
+ <!-- shot zones: muted overlays keep the hardwood and markings visible -->
+ <path d="M363 57H533V184H363Z" fill="#ed985f" fill-opacity=".19" stroke="#bd7a43" stroke-width="1.7"/>
+ <path d="M411 82L485 82L491 118Q448 143 405 118Z" fill="#e95d58" fill-opacity=".43" stroke="#b84743" stroke-width="2"/>
+ <path d="M142 59H224L188 160L101 160Z" fill="#e8c55c" fill-opacity=".39" stroke="#b89a3d" stroke-width="1.8"/>
+ <path d="M672 59H754L795 160L708 160Z" fill="#e8c55c" fill-opacity=".39" stroke="#b89a3d" stroke-width="1.8"/>
+ <path d="M286 151Q448 276 610 151L641 239Q448 332 255 239Z" fill="#ed985f" fill-opacity=".18" stroke="#bd7a43" stroke-width="1.8"/>
+ <path d="M224 58Q448 3 672 58L649 105Q448 60 247 105Z" fill="#42bd8d" fill-opacity=".24" stroke="#319d72" stroke-width="1.8"/>
 </g>
-<g fill="#6b553d" opacity=".7"><circle cx="448" cy="102" r="4"/><path d="M436 96H460" stroke="#6b553d" stroke-width="3"/></g>
 </svg>
