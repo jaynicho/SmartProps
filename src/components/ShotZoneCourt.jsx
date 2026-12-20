@@ -2,8 +2,8 @@ import React, { useMemo } from "react";
 import "./ShotZoneCourt.css";
 
 export const SMARTPROPS_RANK_TIERS = [
-  { key: "toughest", label: "Toughest", range: "1–5", min: 1, max: 5, color: "#b91c3c" },
-  { key: "tough", label: "Tough", range: "6–10", min: 6, max: 10, color: "#e07a24" },
+  { key: "toughest", label: "Toughest", range: "1–5", min: 1, max: 5, color: "#8B0000" },
+  { key: "tough", label: "Tough", range: "6–10", min: 6, max: 10, color: "#F28C28" },
   { key: "middle", label: "Middle", range: "11–20", min: 11, max: 20, color: "#e9c65d" },
   { key: "soft", label: "Soft", range: "21–30", min: 21, max: 30, color: "#45c995" },
   { key: "unranked", label: "Unranked", range: null, min: null, max: null, color: "#49a9e8" },
@@ -22,7 +22,6 @@ function tierFor(rank) {
   return SMARTPROPS_RANK_TIERS.find(t => typeof rank === "number" && rank >= (t.min ?? Infinity) && rank <= (t.max ?? -Infinity))
     || SMARTPROPS_RANK_TIERS[4];
 }
-const opacityFor = (fga, max) => !fga || !max ? 0.18 : 0.28 + Math.min(1, fga / max) * 0.48;
 
 export default function ShotZoneCourt({ zones = [], filterMode = "all", selectedZoneId = null, onSelectZone }) {
   const normalized = useMemo(() => zones.filter(z => LAYOUT[z.id]).map(z => {
@@ -31,10 +30,10 @@ export default function ShotZoneCourt({ zones = [], filterMode = "all", selected
   }), [zones]);
   const visible = normalized.filter(z => filterMode === "all" || z.type === filterMode);
   const byId = Object.fromEntries(visible.map(z => [z.id, z]));
-  const maxFga = Math.max(0, ...visible.map(z => Number(z.fga) || 0));
   const totalFga = visible.reduce((sum,z) => sum + (Number(z.fga)||0), 0);
+  // Rank colors must be solid and identical across every zone in the same tier.
   const fill = id => {
-    const z=byId[id]; return z ? { fill:z.color, fillOpacity:opacityFor(Number(z.fga)||0,maxFga), onClick:()=>onSelectZone?.(z), style:{cursor:"pointer"} } : {};
+    const z=byId[id]; return z ? { fill:z.color, fillOpacity:1, onClick:()=>onSelectZone?.(z), style:{cursor:"pointer"} } : {};
   };
   const callout = (z, mobile=false) => <button key={(mobile?"m-":"d-")+z.id} type="button" className={mobile ? "sz-mobile-card" : "sz-callout"} style={mobile ? {borderLeftColor:z.color} : {left:z.callout[0]+"%",top:z.callout[1]+"%",borderColor:z.color}} onClick={()=>onSelectZone?.(z)}>
     <span className={mobile?"sz-mobile-top":"sz-callout-main"}><strong>{z.label}</strong><span>{z.fgPct == null ? "—" : Number(z.fgPct).toFixed(1)+"%"}</span></span>
@@ -74,6 +73,6 @@ export default function ShotZoneCourt({ zones = [], filterMode = "all", selected
       <div className="sz-callouts-desktop">{visible.map(z=>callout(z))}</div>
     </div>
     <div className="sz-callouts-mobile">{visible.map(z=>callout(z,true))}</div>
-    <footer className="sz-court-legend">{SMARTPROPS_RANK_TIERS.map(t=><span className="sz-legend-item" key={t.key}><i style={{background:t.color}}/>{t.label}{t.range?" · "+t.range:""}</span>)}<span className="sz-legend-note">Fill opacity = player FGA volume</span></footer>
+    <footer className="sz-court-legend">{SMARTPROPS_RANK_TIERS.map(t=><span className="sz-legend-item" key={t.key}><i style={{background:t.color}}/>{t.label}{t.range?" · "+t.range:""}</span>)}<span className="sz-legend-note">Solid fill = defensive rank category</span></footer>
   </section>;
 }
