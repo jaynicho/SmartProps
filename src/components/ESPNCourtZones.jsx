@@ -2,12 +2,12 @@ import React, { useMemo, useState } from "react";
 import "./ESPNCourtZones.css";
 
 const ZONES = [
-  { source: "Restricted Area", key: "restricted_area", label: "Restricted Area", short: "RA", x: 445, y: 140, box: [258, 48, 145, 43], line: [403, 91] },
-  { source: "In The Paint (Non-RA)", key: "paint", label: "Paint", short: "PAINT", x: 480, y: 166, box: [500, 48, 148, 43], line: [500, 91] },
-  { source: "Left Corner 3", key: "corner_left", label: "Left Corner 3", short: "LC3", x: 225, y: 131, box: [88, 106, 145, 43], line: [233, 127] },
-  { source: "Right Corner 3", key: "corner_right", label: "Right Corner 3", short: "RC3", x: 672, y: 129, box: [660, 106, 145, 43], line: [660, 127] },
-  { source: "Mid-Range", key: "midrange", label: "Mid-range", short: "MID", x: 335, y: 174, box: [292, 239, 145, 43], line: [365, 239] },
-  { source: "Above the Break 3", key: "above_break_3", label: "Above the Break 3", short: "AB3", x: 550, y: 254, box: [468, 239, 165, 43], line: [540, 239] }
+  { source: "Restricted Area", key: "restricted_area", label: "Restricted Area", short: "RA", x: 379, y: 93, box: [258, 72, 136, 34], line: [394, 89] },
+  { source: "In The Paint (Non-RA)", key: "paint", label: "Paint", short: "PAINT", x: 517, y: 96, box: [495, 73, 155, 42], line: [517, 115] },
+  { source: "Left Corner 3", key: "corner_left", label: "Left Corner 3", short: "LC3", x: 227, y: 128, box: [95, 111, 150, 39], line: [245, 130] },
+  { source: "Right Corner 3", key: "corner_right", label: "Right Corner 3", short: "RC3", x: 668, y: 128, box: [648, 111, 145, 39], line: [648, 130] },
+  { source: "Mid-Range", key: "midrange", label: "Mid-range", short: "MID", x: 335, y: 173, box: [323, 236, 108, 39], line: [362, 236] },
+  { source: "Above the Break 3", key: "above_break_3", label: "Above the Break 3", short: "AB3", x: 550, y: 253, box: [473, 236, 205, 39], line: [550, 236] }
 ];
 const COLORS = { toughest: "#ef625e", tough: "#ed9458", middle: "#e9c65d", soft: "#45c995", unranked: "#49a9e8" };
 const rankTier = rank => rank == null ? "unranked" : rank <= 5 ? "toughest" : rank <= 10 ? "tough" : rank <= 20 ? "middle" : "soft";
