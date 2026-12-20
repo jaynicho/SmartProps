@@ -308,6 +308,26 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
 
       <div style={sectionCard}>
         <div><div style={{fontWeight:900,color:"#075985",letterSpacing:".06em",fontSize:13}}>PLAYER RESEARCH</div><div style={{fontSize:12,color:"#475569"}}>{player.player} · game log, matchup & FanDuel reference</div></div>
+        {(()=>{
+          const seasonAvg=getSeason(player,activeMarket);
+          const l5Avg=average(windows.L5,activeMarket);
+          const l10Avg=average(windows.L10,activeMarket);
+          const line=fdLine?.line!=null?Number(fdLine.line):null;
+          const odds=fdLine?.odds;
+          const allowed=opponentDefense?.windows?.L10?.[activeMarket]??opponentDefense?.[activeMarket]??null;
+          const rank=defenseRank;
+          const total=rankedDefense.length;
+          const matchupLabel=statLabel(activeMarket).toLowerCase();
+          const rankText=rank&&total?rank<=10?`one of the ${rank} most generous defenses`:rank>=23?`one of the ${total-rank+1} toughest defenses`:`ranked ${rank} of ${total} in allowance`:"unranked for this market";
+          const edgeText=seasonAvg!==null&&line!==null?(seasonAvg>line?`The season average is ${(seasonAvg-line).toFixed(1)} above the current line.`:seasonAvg<line?`The season average is ${(line-seasonAvg).toFixed(1)} below the current line.`:"The season average sits directly on the current line."):"A verified FanDuel line or season average is unavailable, so no line edge is stated.";
+          return <div style={{marginTop:12,padding:"13px 14px",borderRadius:10,border:"1px solid #1e3a5f",background:"linear-gradient(145deg,#102238,#0b1726)",color:"#dbeafe"}}>
+            <div style={{fontSize:11,fontWeight:950,letterSpacing:".1em",color:"#7dd3fc",marginBottom:7}}>PLAYER MATCHUP EDGE</div>
+            <div style={{fontSize:13,lineHeight:1.6,color:"#e2e8f0"}}>
+              <b style={{color:"#fff"}}>{player.player} {activeMarket==="receptions"?"receptions":matchupLabel}:</b> averages <b style={{color:"#fff"}}>{fmt(seasonAvg)} per game</b> across {player.season?.gamesPlayed??"—"} games{l5Avg!==null?`, with ${fmt(l5Avg)} over the last five`:""}{l10Avg!==null?` and ${fmt(l10Avg)} over the last ten`:""}. {opponentTeam?.name||"The opponent"} is {rankText}{allowed!==null?`, allowing ${fmt(allowed)} ${matchupLabel} per game to ${player.position}s over the last 10 games`:"; recent position-allowance data is unavailable"}. {line!==null?`FanDuel lists ${activeMarket==="receptions"?"Over ":"Over "}${line}${odds!==null&&odds!==undefined?` (${Number(odds)>0?"+":""}${odds})`:""}.`:"No verified FanDuel line is currently attached to this player and matchup."} ${edgeText}
+            </div>
+            <div style={{marginTop:8,paddingTop:7,borderTop:"1px solid #29445f",fontSize:10,lineHeight:1.5,color:"#93a9bd"}}>Evidence: SmartProps season player logs, last-10 opponent-position allowance and captured FanDuel main line. Opponent defensive injuries are only named when the injury feed can verify the player's team; unassigned injury names are not guessed.</div>
+          </div>;
+        })()}
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:8,marginTop:12}}>
           {[[ "SEASON AVG",getSeason(player,activeMarket) ],["L5 AVG",average(windows.L5,activeMarket)],["L10 AVG",average(windows.L10,activeMarket)],["L15 AVG",average(windows.L15,activeMarket)],["L20 AVG",average(windows.L20,activeMarket)],["GAMES",player.season?.gamesPlayed]].map(([label,value])=><div key={label} style={metricCard}><small style={{fontSize:10,fontWeight:900,color:"#475569"}}>{label}</small><div style={{fontSize:21,fontWeight:950,color:"#0f172a",marginTop:4}}>{fmt(value)}</div></div>)}
         </div>
