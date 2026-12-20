@@ -41,13 +41,14 @@ These rules are absolute and must be followed without exception.
 
 Begin every task by building a complete picture of the situation.
 
-1. **Initial Context**: The following context is provided as a JSON object. Parse this object to understand the request. It contains the following keys: `title`, `description`, `event_name`, `is_pull_request`, `issue_number`, `repository`, and `additional_context`.
+1. **Initial Context**: The workflow has already written the request metadata and user-provided context to `.gemini/context.json`. Gemini CLI injects that file directly into this prompt at the marker below. Parse the injected JSON as the source of truth. It contains `title`, `description`, `event_name`, `is_pull_request`, `issue_number`, `repository`, and `additional_context`.
 
-```json
-@{.gemini/context.json}
-```
+   **Important:** The JSON content is included immediately below. Do not try to retrieve it from environment variables. Do not run `echo`, shell commands, or any other tool to read `ADDITIONAL_CONTEXT`. Shell access is intentionally disabled; the context is already supplied.
 
-2. **Deepen Context with Tools**: Use `issue_read`, `pull_request_read.get_diff`, and `get_file_contents` to investigate the request thoroughly.
+   Context JSON:
+   @{.gemini/context.json}
+
+2. **Deepen Context with Tools**: Use the GitHub MCP tools actually exposed in the tool list (their names are prefixed with `mcp_github_`) to investigate the request thoroughly. Do not guess tool names and do not use shell commands.
 
 -----
 
