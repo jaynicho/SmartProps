@@ -127,10 +127,11 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const h2hGames = games.filter(g=>String(g.opponentId||"")===String(opponentTeam?.id||"") && g[activeMarket]!==null && g[activeMarket]!==undefined && Number.isFinite(Number(g[activeMarket])));
   const chartGames = chartWindow==="H2H" ? h2hGames : games;
   const gradedGames = games.filter(g=>g[activeMarket]!==null&&g[activeMarket]!==undefined&&Number.isFinite(Number(g[activeMarket])));
-  const h2hHitRate = activeLine===null || !h2hGames.length ? null : Math.round(h2hGames.filter(g=>Number(g[activeMarket])>activeLine).length/h2hGames.filter(g=>Number(g[activeMarket])!==activeLine).length*100);
   const l10Reference = gradedGames.length ? Math.round((gradedGames.slice(0,10).reduce((sum,g)=>sum+Number(g[activeMarket]),0)/Math.min(10,gradedGames.length))*2)/2 : null;
   const activeLine = manualLine.trim()!=="" ? Number(manualLine) : fdLine?.line!=null ? Number(fdLine.line) : l10Reference;
   const lineSource = manualLine.trim()!=="" ? "CUSTOM LINE" : fdLine?.line!=null ? "FANDUEL LINE" : "L10 AVG REFERENCE";
+  const h2hDecidedGames = h2hGames.filter(g=>activeLine!==null&&Number(g[activeMarket])!==activeLine);
+  const h2hHitRate = activeLine===null || !h2hDecidedGames.length ? null : Math.round(h2hDecidedGames.filter(g=>Number(g[activeMarket])>activeLine).length/h2hDecidedGames.length*100);
   const hitRate = (n) => {
     if(activeLine===null||!Number.isFinite(activeLine)) return null;
     const vals=games.slice(0,n).map(g=>g[activeMarket]).filter(v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))&&Number(v)!==activeLine);
