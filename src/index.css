@@ -3253,3 +3253,51 @@
 /* Keep the defensive evidence title compact, left-aligned, and on one line. */
 .matchup-supporting-data-heading{grid-column:1/-1;display:flex;justify-content:flex-start;align-items:center;width:100%;min-width:0;margin:0;padding:5px 0 9px;text-align:left;white-space:nowrap;}
 .matchup-supporting-data-heading b{display:block;text-align:left;font-size:11px;line-height:1.2;letter-spacing:.055em;white-space:nowrap;}
+
+
+/* Performance chart: compact horizontally-scrollable stat tabs and selectable sample cards. */
+#root .pm-unified-research .pm-chart-market-tabs{
+ display:flex;align-items:center;gap:5px;width:100%;overflow-x:auto;overflow-y:hidden;
+ padding:3px 1px 8px;margin:8px 0 5px;scrollbar-width:thin;
+ -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+}
+#root .pm-unified-research .pm-chart-market-tabs button{
+ flex:0 0 auto;min-width:43px;padding:8px 10px;border:1px solid #cbd5dd;
+ border-radius:8px;background:#e8edf1;color:#425466;font-size:11px;font-weight:850;
+ line-height:1;white-space:nowrap;
+}
+#root .pm-unified-research .pm-chart-market-tabs button.active{
+ background:#173d5b;border-color:#2875a5;color:#fff;box-shadow:0 0 0 1px #2875a555;
+}
+#root .pm-unified-research .pm-chart-range-label{
+ margin:4px 0 8px;color:#748394;font-size:9px;font-weight:800;letter-spacing:.09em;
+}
+#root .pm-unified-research .pm-chart-range-label b{color:#243b50}
+#root .pm-unified-research .pm-unified-hitrow{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 14px;
+}
+#root .pm-unified-research .pm-chart-sample-card{
+ display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:3px;
+ padding:8px 7px;border:1px solid #d4dce3;border-radius:9px;background:#f4f6f8;
+ color:#263442;text-align:left;cursor:pointer;
+}
+#root .pm-unified-research .pm-chart-sample-card.active{
+ border-color:#2875a5;background:#e5eff6;box-shadow:inset 0 0 0 1px #2875a522;
+}
+#root .pm-unified-research .pm-chart-sample-card small{
+ color:#647588;font-size:9px;font-weight:850;letter-spacing:.04em;
+}
+#root .pm-unified-research .pm-chart-sample-card b{
+ color:#172b3d;font-size:17px;line-height:1.1;font-weight:900;
+}
+#root .pm-unified-research .pm-chart-sample-card span{
+ color:#526477;font-size:10px;font-weight:750;
+}
+#root .pm-unified-research .pm-unified-loghead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#root .pm-unified-research .pm-unified-loghead span{font-size:9px}
+@media(max-width:420px){
+ #root .pm-unified-research .pm-unified-hitrow{gap:4px}
+ #root .pm-unified-research .pm-chart-sample-card{padding:7px 5px}
+ #root .pm-unified-research .pm-chart-sample-card b{font-size:15px}
+ #root .pm-unified-research .pm-chart-sample-card small{font-size:8px}
+}
