@@ -60,7 +60,7 @@ export default function NFLMarketIntelligence({ data, propData, injuryData, game
     const volume = isBack ? l5.rushingAttempts : l5.targets;
     return { player:player.player, position:player.position, team:player.team, share, shareLabel:isBack?"L3 touch share":"L3 target share", volume, volumeLabel:isBack?"L5 carries / game":"L5 targets / game" };
   }).filter(row => row.share != null || row.volume != null)
-    .sort((a,b) => (b.share ?? -1) - (a.share ?? -1)).slice(0,8), [players]);
+    .sort((a,b) => (b.share ?? -1) - (a.share ?? -1)).slice(0,8), [players, selectedName]);
   const sharpBookCount = new Set(propEvents.flatMap(event => (event.bookmakers || []).map(book => book.title || book.key).filter(Boolean))).size;
   const hasMultiBook = sharpBookCount > 1;
   const routeCount = players.filter(p => p.windows?.L3?.routeParticipation != null && Number.isFinite(Number(p.windows.L3.routeParticipation))).length;
@@ -68,7 +68,7 @@ export default function NFLMarketIntelligence({ data, propData, injuryData, game
   const spreadGames = games.filter(game => Number.isFinite(Number(game.odds?.homeSpread)) || Number.isFinite(Number(game.odds?.awaySpread)));
   const weatherCount = games.filter(game => weatherByGame[String(game.id)] && !weatherByGame[String(game.id)].error).length;
   const cards = [
-    {n:"01",title:"No-vig fair probability",state:pairedMarkets.length?"CALCULATED":"NO TWO-SIDED QUOTES",color:pairedMarkets.length?"#55d6a4":"#e5ad55",detail:pairedMarkets.length?pairedMarkets.length+" matched Over/Under prices at identical player, market and line.":"Requires both Over and Under prices at the same line. No probability is invented."},
+    {n:"01",title:"No-vig fair probability",state:pairedMarkets.length?"CALCULATED":"NO TWO-SIDED QUOTES",color:visibleMarkets.length?"#55d6a4":"#e5ad55",detail:visibleMarkets.length?visibleMarkets.length+" matched Over/Under prices at identical player, market and line.":"Requires both Over and Under prices at the same line. No probability is invented."},
     {n:"02",title:"Sharp-book line comparison",state:hasMultiBook?"MULTI-BOOK DATA":"FANDUEL ONLY",color:hasMultiBook?"#55d6a4":"#e5ad55",detail:hasMultiBook?"Multiple bookmakers appear in the current prop snapshot.":"Current NFL player-prop collector stores FanDuel only; Pinnacle / Circa comparison is not connected."},
     {n:"03",title:"Injury / on-off usage",state:injuryFresh?"INJURY FEED FRESH":"INJURY FEED STALE",color:injuryFresh?"#55d6a4":"#ef7373",detail:injuryPlayers.length+" player injury records. Player-level teammate-absence on/off splits are not yet collected."},
     {n:"04",title:"Snap / route participation",state:(snapCount+routeCount)?"PARTIAL COVERAGE":"NOT IN FEED",color:(snapCount+routeCount)?"#e5ad55":"#e5ad55",detail:"Snap share: "+snapCount+" players · Route participation: "+routeCount+" players. Box-score-derived shares are not substitutes for snap/route tracking."},
@@ -98,8 +98,8 @@ export default function NFLMarketIntelligence({ data, propData, injuryData, game
         {pill(card.state,card.color)}
       </div>)}
     </div>
-    {pairedMarkets.length>0&&<div style={{marginTop:13,border:"1px solid #25364a",borderRadius:7,overflow:"hidden"}}>
-      <div style={{padding:"10px 12px",background:"#101c2a",fontSize:10,fontWeight:900,letterSpacing:".1em",color:"#a9bacd"}}>MATCHED NO-VIG PRICES · {pairedMarkets.length} AVAILABLE</div>
+    {visibleMarkets.length>0&&<div style={{marginTop:13,border:"1px solid #25364a",borderRadius:7,overflow:"hidden"}}>
+      <div style={{padding:"10px 12px",background:"#101c2a",fontSize:10,fontWeight:900,letterSpacing:".1em",color:"#a9bacd"}}>MATCHED NO-VIG PRICES · {visibleMarkets.length} AVAILABLE</div>
       <div style={{overflowX:"auto"}}><table style={{width:"100%",minWidth:560,borderCollapse:"collapse",fontSize:10}}><thead><tr>{["PLAYER / MARKET","LINE","OVER ODDS","UNDER ODDS","FAIR OVER","FAIR UNDER"].map(label=><th key={label} style={{textAlign:"left",padding:9,color:"#8496ab",fontSize:8,letterSpacing:".08em"}}>{label}</th>)}</tr></thead><tbody>{pairedMarkets.slice(0,12).map((row,i)=><tr key={row.player+row.market+row.line+i}><td style={{padding:9,borderTop:"1px solid #1d2a3a",color:"#e6edf6"}}>{row.player}<div style={{color:"#8192a8",fontSize:9}}>{row.market}</div></td><td style={{padding:9,borderTop:"1px solid #1d2a3a"}}>{row.line}</td><td style={{padding:9,borderTop:"1px solid #1d2a3a"}}>{row.overOdds>0?"+"+row.overOdds:row.overOdds}</td><td style={{padding:9,borderTop:"1px solid #1d2a3a"}}>{row.underOdds>0?"+"+row.underOdds:row.underOdds}</td><td style={{padding:9,borderTop:"1px solid #1d2a3a",color:"#55d6a4",fontWeight:800}}>{fmtPct(row.fairOver)}</td><td style={{padding:9,borderTop:"1px solid #1d2a3a",color:"#55d6a4",fontWeight:800}}>{fmtPct(row.fairUnder)}</td></tr>)}</tbody></table></div>
       <div style={{padding:"8px 12px",fontSize:9,color:"#8192a8"}}>These are de-vigged FanDuel prices, not sharp-market probabilities and not +EV by themselves. +EV requires an independently calibrated projection probability and the actual entry payout.</div>
     </div>}
