@@ -546,6 +546,6 @@ export default function App(){
     <footer className="sp-footer">Team defense is not positional DvP. Verify sportsbook lines before betting.</footer>
    </main>
   </div>
-  <nav className="sp-bottom-nav">{[["Home","⌂"],["Ask AI","✧"],["Discover","✦"],["ZONES","◉"],["Player Props","▤"]].map(([n,ic])=><button key={n} className={section===n?"active":""} onClick={()=>navigateSection(n)}><span>{ic}</span><small>{n==="Player Props"?"Props":n==="ZONES"?"Zones":n}</small></button>)}</nav>
+  <nav className="sp-bottom-nav">{[["Home","⌂"],["Ask AI","✧"],["Discover","✦"],["Player Props","▤"]].map(([n,ic])=><button key={n} className={section===n?"active":""} onClick={()=>navigateSection(n)}><span>{ic}</span><small>{n==="Player Props"?"Props":n}</small></button>)}</nav>
  </div>;
 }
