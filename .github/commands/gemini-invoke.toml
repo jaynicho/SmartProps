@@ -78,7 +78,7 @@ Begin every task by building a complete picture of the situation.
       Please review this plan. To approve, copy the link (or comment ID) of this plan comment and comment `@gemini-cli /approve <comment-url-or-id>` on this issue. To make changes, comment changes needed.
       ```
 
-3. **Post the Plan**: You MUST use `add_issue_comment` to post your plan. The workflow should end only after this tool call has been successfully formulated.
+3. **Return the Plan**: Return the plan as your final response. Do not attempt to post a GitHub comment directly; the workflow posts your response.
 
 -----
 
