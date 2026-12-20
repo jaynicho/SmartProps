@@ -86,7 +86,7 @@ export default function NFLMarketIntelligence({ data, propData, injuryData, game
     </div>
     <p className="nfl-intro">This panel separates live evidence from missing feeds. A metric marked unavailable is excluded from edge grading; SmartProps will not fill gaps with estimated odds or invented participation.</p>
     <div style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:9,margin:"13px 0"}}>
-      <Stat label="FANDUEL PROP GAMES" value={fdEvents.length+"/"+propEvents.length} note="Events with captured FanDuel player prices"/>
+      <Stat label="FANDUEL PROP GAMES" value={(player ? playerPropEvents.filter(event => event.bookmaker === "FanDuel").length : fdEvents.length)+"/"+(player ? playerPropEvents.length : propEvents.length)} note="Events with captured FanDuel player prices"/>
       <Stat label="NO-VIG PAIRS" value={pairedMarkets.length} note="Matched Over + Under at the exact same line"/>
       <Stat label="INJURY RECORDS" value={injuryPlayers.length} note={injuryFresh?"Feed updated within 6 hours":"Feed is stale or timestamp missing"}/>
       <Stat label="ROSTER SNAPSHOT" value={rosterFresh?"FRESH":"UNVERIFIED"} note={data?.meta?.currentRosterUpdatedAt ? "Updated "+new Date(data.meta.currentRosterUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}) : "No dedicated roster timestamp"}/>
