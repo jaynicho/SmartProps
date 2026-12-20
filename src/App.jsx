@@ -436,8 +436,8 @@ export default function App(){
    <p>{rankSentence(item)}</p>
    <div className="matchup-stat-pills">
     <span><small>DEF VS {position}</small><b>{valid(item.rank)?ordinal(item.rank)+" / 30":"—"}</b></span>
-    <span><small>OPPONENT ALLOWS</small><b>{fmt(item.allowed)}</b></span>
-    <span><small>LEAGUE AVERAGE</small><b>{fmt(item.leagueAvg)}</b></span>
+    <span><small>EDGE</small><b>{valid(item.edgePct)?(Number(item.edgePct)>0?"+":"")+Number(item.edgePct).toFixed(1)+"%":"—"}</b></span>
+    <span><small>PROB</small><b>{valid(item.probability)?Number(item.probability).toFixed(1)+"%":"—"}</b></span>
    </div>
    <button type="button" className="matchup-show-data" onClick={()=>setShowData(v=>!v)} aria-expanded={showData}>{showData?"Hide data":"Show data"} <span>{showData?"−":"＋"}</span></button>
    {showData&&<div className="matchup-supporting-data">
