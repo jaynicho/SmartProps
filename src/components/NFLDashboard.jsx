@@ -375,8 +375,10 @@ if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile
               const away=game.awayTeam?.abbreviation||game.awayTeam?.name||"Away";
               const home=game.homeTeam?.abbreviation||game.homeTeam?.name||"Home";
               const active=String(selectedGameId)===String(game.id);
-              return <button type="button" role="tab" aria-selected={active} key={game.id} onClick={()=>setSelectedGameId(String(game.id))} style={{flex:"0 0 auto",minWidth:124,minHeight:44,padding:"11px 14px",borderRadius:10,border:active?"2px solid #0284c7":"1px solid #94a3b8",background:active?"#0284c7":"#e2e8f0",color:active?"#ffffff":"#0f172a",fontWeight:900,fontSize:13,textAlign:"center",boxShadow:active?"0 0 0 2px rgba(2,132,199,.18)":"0 1px 2px rgba(15,23,42,.12)"}}>
-                {away} @ {home}
+              return <button type="button" role="tab" aria-label={`${away} at ${home}`} title={`${away} at ${home}`} aria-selected={active} key={game.id} onClick={()=>setSelectedGameId(String(game.id))} style={{flex:"0 0 auto",minWidth:104,minHeight:54,padding:"7px 12px",display:"flex",alignItems:"center",justifyContent:"center",gap:10,borderRadius:10,border:active?"2px solid #0284c7":"1px solid #94a3b8",background:active?"#0284c7":"#e2e8f0",color:active?"#ffffff":"#0f172a",fontWeight:900,fontSize:11,textAlign:"center",boxShadow:active?"0 0 0 2px rgba(2,132,199,.18)":"0 1px 2px rgba(15,23,42,.12)"}}>
+                <img src={teamLogoUrl(game.awayTeam)} alt={away} style={{width:32,height:32,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>
+                <span style={{fontSize:10,opacity:.75}}>@</span>
+                <img src={teamLogoUrl(game.homeTeam)} alt={home} style={{width:32,height:32,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>
               </button>;
             })}
           </div>
