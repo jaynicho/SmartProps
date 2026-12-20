@@ -3124,3 +3124,50 @@
 .sp-app.light-mode td{color:#344454!important}
 .sp-app.light-mode :is(.pm-player-card,.pm-game-card,.pm-roster-player,.pm-template-player-line,.pm-line-item,.pm-research-stat,.pm-research-hit,.pm-market-summary>div,.pm-court-summary>div,.pm-court-zone-card){background:#fff!important;border-color:#d7dfe5!important;color:#263442!important;box-shadow:none!important}
 .sp-app.light-mode :is(.input,.select,textarea,input){background:#fff!important;color:#17212b!important;border-color:#cbd5dd!important}
+
+
+/* Shot Zone Efficiency: light-grey surfaces and dark, readable labels. */
+#root .sp-app.light-mode .sz-matte-module .sz-court-card,
+#root .sp-app.light-mode .sz-matte-module .sz-lower-card{
+  background:#eef1f4!important;
+  border-color:#cbd4dc!important;
+  box-shadow:0 2px 8px #2634420c!important;
+  color:#17212b!important;
+}
+#root .sp-app.light-mode .sz-matte-module .sz-card-top b,
+#root .sp-app.light-mode .sz-matte-module .sz-card-top span,
+#root .sp-app.light-mode .sz-matte-module .sz-card-top small,
+#root .sp-app.light-mode .sz-matte-module .sz-legend,
+#root .sp-app.light-mode .sz-matte-module .sz-top-zone span,
+#root .sp-app.light-mode .sz-matte-module .sz-top-zone small,
+#root .sp-app.light-mode .sz-matte-module .sz-table th,
+#root .sp-app.light-mode .sz-matte-module .sz-table td,
+#root .sp-app.light-mode .sz-matte-module .sz-table td small,
+#root .sp-app.light-mode .sz-matte-module .sz-source-note{
+  color:#344454!important;
+}
+#root .sp-app.light-mode .sz-matte-module .sz-segmented{
+  background:#e2e7eb!important;border-color:#c5cfd8!important;
+}
+#root .sp-app.light-mode .sz-matte-module .sz-btn{
+  color:#344454!important;
+}
+#root .sp-app.light-mode .sz-matte-module .sz-btn.active{
+  background:#d5eadc!important;color:#145c36!important;
+}
+#root .sp-app.light-mode .sz-matte-module .sz-top-zone{
+  background:#f8fafb!important;border-color:#cbd4dc!important;
+}
+#root .sp-app.light-mode .sz-matte-module .sz-top-zone b{
+  color:#17212b!important;
+}
+#root .sp-app.light-mode .sz-matte-module .sz-table th,
+#root .sp-app.light-mode .sz-matte-module .sz-table td{
+  border-color:#d4dce3!important;
+}
+#root .sp-app.light-mode .sz-matte-module .sz-source-note{
+  background:#e4e9ed!important;border-left-color:#6e9b7e!important;
+}
+#root .sp-app.light-mode .sz-matte-module .sz-court-stage{
+  background:#e3e8eb!important;border-color:#c5cfd8!important;
+}
