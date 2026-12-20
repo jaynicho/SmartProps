@@ -2,8 +2,8 @@ import React, { useMemo } from "react";
 import "./ShotZoneCourt.css";
 
 export const SMARTPROPS_RANK_TIERS = [
-  { key: "toughest", label: "Toughest", range: "1–5", min: 1, max: 5, color: "#ef625e" },
-  { key: "tough", label: "Tough", range: "6–10", min: 6, max: 10, color: "#ed9458" },
+  { key: "toughest", label: "Toughest", range: "1–5", min: 1, max: 5, color: "#d62828" },
+  { key: "tough", label: "Tough", range: "6–10", min: 6, max: 10, color: "#f59e0b" },
   { key: "middle", label: "Middle", range: "11–20", min: 11, max: 20, color: "#e9c65d" },
   { key: "soft", label: "Soft", range: "21–30", min: 21, max: 30, color: "#45c995" },
   { key: "unranked", label: "Unranked", range: null, min: null, max: null, color: "#49a9e8" },
