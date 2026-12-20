@@ -32,7 +32,7 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
   const totals = rows.reduce((a, x) => ({ fga: a.fga + (Number(x.p?.fga) || 0), fgm: a.fgm + (Number(x.p?.fgm) || 0) }), { fga: 0, fgm: 0 });
   const fg = totals.fga ? totals.fgm / totals.fga * 100 : null;
   const active = selected ? rows.find(x => x.key === selected) : null;
-  const courtImage = "https://upload.wikimedia.org/wikipedia/commons/f/f0/NBA_basketball_court_perspective_top_view.webp";
+  const courtImage = `${import.meta.env.BASE_URL || "/"}shot-zone-half-court.svg?v=20261220b`;
 
   return <section className="pm-court-module sz-propseason">
     <header className="szps-head">
