@@ -45,6 +45,12 @@ jobs:
           persist-credentials: false
           ref: '${{ github.event.repository.default_branch }}'
 
+      - name: 'Install SmartProps Gemini command'
+        shell: 'bash'
+        run: |-
+          mkdir -p .gemini/commands
+          cp .github/commands/gemini-plan-execute.toml .gemini/commands/smartprops-plan-execute.toml
+
       - name: 'Prepare prompt context'
         shell: 'bash'
         run: |-
@@ -129,4 +135,4 @@ jobs:
                 "core": []
               }
             }
-          prompt: '/gemini-plan-execute'
+          prompt: '/smartprops-plan-execute'
