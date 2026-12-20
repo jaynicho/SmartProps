@@ -370,27 +370,42 @@ try:
     old_players = {str(row.get("player_id")): row for row in history_feed.get("players", []) if row.get("player_id") is not None}
     history_rows, history_errors, history_fetched = [], [], 0
     seasons_to_keep = list(range(max(2003, current_year - 5), current_year))
+    pending = {}
+    season_logs_by_player = {}
+    roster_by_id = {}
     for roster_player in roster_players:
         pid = str(roster_player.get("id") or "")
         if not pid:
             continue
+        roster_by_id[pid] = roster_player
         old_row = old_players.get(pid, {})
         old_seasons = old_row.get("seasons", {}) if isinstance(old_row.get("seasons"), dict) else {}
-        season_logs = {}
+        season_logs_by_player[pid] = {}
         for hist_season in seasons_to_keep:
             cached_games = old_seasons.get(str(hist_season))
             if isinstance(cached_games, list):
-                season_logs[str(hist_season)] = cached_games
-                continue
-            _, fetched_games, error = parse_season_gamelog(roster_player, hist_season)
+                season_logs_by_player[pid][str(hist_season)] = cached_games
+            else:
+                pending[(pid, str(hist_season))] = (roster_player, hist_season)
+    # Fetch missing player/season combinations concurrently; all completed
+    # seasons are cached on subsequent daily refreshes.
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = {
+            pool.submit(parse_season_gamelog, player, hist_season): (pid, str(hist_season))
+            for (pid, _), (player, hist_season) in pending.items()
+        }
+        for future in as_completed(futures):
+            pid, hist_season = futures[future]
+            player, fetched_games, error = future.result()
             if error:
-                history_errors.append({"player": roster_player.get("name"), "season": hist_season, "error": error[:120]})
+                history_errors.append({"player": player.get("name"), "season": int(hist_season), "error": error[:120]})
                 continue
             for game in fetched_games:
-                game["season"] = hist_season
-            season_logs[str(hist_season)] = fetched_games
+                game["season"] = int(hist_season)
+            season_logs_by_player[pid][hist_season] = fetched_games
             history_fetched += 1
-            time.sleep(0.05)
+    for pid, roster_player in roster_by_id.items():
+        season_logs = season_logs_by_player[pid]
         combined = [game for games_for_season in season_logs.values() for game in games_for_season]
         combined.sort(key=lambda game: game.get("date") or "", reverse=True)
         history_rows.append({"player_id": pid, "player": roster_player.get("name"), "team": roster_player.get("team"), "seasons": season_logs, "games": combined})
