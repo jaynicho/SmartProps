@@ -352,6 +352,5 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
     </>}
    </section>}
   </div>
-  {league!=="NFL"&&<p className="sp-ask-footnote">Answers use the selected league’s connected feeds. NBA and NFL research are supported; NHL and MLB are not connected. NFL DvP: #1–#10 tough, #11–#20 neutral, #21–#32 soft.</p>}
  </div>;
 }
