@@ -3212,3 +3212,12 @@
   background-image:none!important;
   border-color:#c5cfd8!important;
 }
+
+
+/* Compact evidence row for the player matchup verdict */
+.matchup-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border,rgba(148,163,184,.2))}
+.matchup-proof span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.matchup-proof span>b{font-size:17px;line-height:1.1;color:var(--text,#e5edf7);font-weight:800}
+.matchup-proof span>small{font-size:10px;line-height:1.25;color:var(--muted,#94a3b8)}
+.matchup-form-note{margin-top:9px;font-size:11px;line-height:1.45;color:var(--muted,#94a3b8)}
+@media(max-width:560px){.matchup-proof{gap:5px}.matchup-proof span>b{font-size:15px}.matchup-proof span>small{font-size:9px}}
