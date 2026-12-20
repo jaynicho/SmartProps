@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Activity, Shield, Clock3, Radio, RefreshCw } from "lucide-react";
 import NFLTeamProfiles from "./NFLTeamProfiles.jsx";
+import NFLTeamSoftSpots from "./NFLTeamSoftSpots.jsx";
 
 const MARKETS = [
   { key: "passingYards", label: "Passing yards", short: "PASS YDS" },
@@ -422,6 +423,7 @@ if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile
                 <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b>{row?.qualified?<span className="nfl-tier-qualified">QUALIFIED</span>:<span className="nfl-tier-best">BEST AVAILABLE</span>}</div>
                 {row?<div className="nfl-card-lead" role="button" tabIndex={0} aria-label={`Analyze ${row.player} ${row.market} over`} onClick={()=>{try{sessionStorage.setItem("smartprops-nfl-player",String(row.playerId));sessionStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();try{sessionStorage.setItem("smartprops-nfl-player",String(row.playerId));sessionStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}} style={{cursor:"pointer"}}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{row.l3Share!==null&&<small>{row.l3ShareLabel} {row.l3Share.toFixed(1)}%</small>}{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}<small style={{fontWeight:800,color:"#0369a1",marginTop:4}}>TAP TO ANALYZE THIS PLAY →</small></div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible player with a verified FanDuel pregame Over line and odds. No pick will be shown."}</div>}
               </div>
+              <NFLTeamSoftSpots team={team} opponent={index===0?home:away} data={data} injuryData={injuryData} />
             </div>;
           })}
           {(() => {
