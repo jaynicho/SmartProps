@@ -6,9 +6,11 @@ const fmt=v=>v===null||v===undefined?"—":Number(v).toFixed(1);
 const broad=p=>String(p||"").toUpperCase();
 const normalize=s=>String(s||"").trim().toLowerCase();
 function tier(rank,count){const value=dvpTier(rank,count);return value==="neutral"?"middle":value==="tough"?"toughest":value;}
-export default function UnifiedPlayerResearch({historicalGames=[],player,opponent,market,markets,onMarketChange,marketValue,marketRows,games:gameRows=[],line,odds,quotes=[],injury,positionDefenseRows=[],dvpPosition="",roster=[],seasonProfiles=[],oddsFeed,teamDefenseRows=[],playerPositions={},slateGames=[],injuries=[],dataUpdatedAt="",onSelectPlayer}){
+export default function UnifiedPlayerResearch({chartRange:chartRangeProp,onChartRangeChange,historicalGames=[],player,opponent,market,markets,onMarketChange,marketValue,marketRows,games:gameRows=[],line,odds,quotes=[],injury,positionDefenseRows=[],dvpPosition="",roster=[],seasonProfiles=[],oddsFeed,teamDefenseRows=[],playerPositions={},slateGames=[],injuries=[],dataUpdatedAt="",onSelectPlayer}){
  const [manualLine,setManualLine]=useState(line==null?"":String(line));
- const [chartRange,setChartRange]=useState("L10");
+ const [localChartRange,setLocalChartRange]=useState("L10");
+ const chartRange=chartRangeProp??localChartRange;
+ const setChartRange=onChartRangeChange??setLocalChartRange;
  const [selectedGame,setSelectedGame]=useState(null);
  useEffect(()=>setManualLine(line==null?"":String(line)),[market,line]);
  const allGames=gameRows.filter(g=>marketValue(g)!==null);
