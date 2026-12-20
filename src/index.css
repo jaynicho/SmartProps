@@ -3302,23 +3302,3 @@
  #root .pm-unified-research .pm-chart-sample-card small{font-size:8px}
 }
 
-
-
-/* Collapse the complete sticky title bar after the page scrolls, not just its text. */
-.sp-topbar{height:70px;min-height:70px;overflow:hidden;transition:height .22s ease,min-height .22s ease,padding .22s ease,box-shadow .22s ease;}
-.sp-topbar.is-compact{height:46px;min-height:46px;padding-top:0;padding-bottom:0;box-shadow:0 2px 10px rgba(0,0,0,.12);}
-.sp-topbar.is-compact .sp-brand{gap:7px;min-width:0;}
-.sp-topbar.is-compact .sp-brand-mark{width:27px;height:27px;border-radius:7px;font-size:17px;}
-.sp-topbar.is-compact .sp-brand b{font-size:12px;}
-.sp-topbar.is-compact .sp-brand small{display:none;}
-.sp-topbar.is-compact .sp-top-center{gap:7px;}
-.sp-topbar.is-compact .sp-updated,.sp-topbar.is-compact .sp-mode-pill{display:none;}
-.sp-topbar.is-compact .sp-refresh{padding:6px 8px;}
-@media(max-width:640px){
- .sp-topbar{height:62px;min-height:62px;gap:8px;}
- .sp-topbar.is-compact{height:43px;min-height:43px;}
- .sp-top-center{display:none;}
- .sp-brand{min-width:0;}
- .sp-top-actions{gap:6px;}
- .sp-topbar.is-compact .sp-refresh{padding:5px 7px;}
-}
