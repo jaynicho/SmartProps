@@ -399,6 +399,7 @@ export default function App(){
   </section>;
  }
  function PlayerDvpSummary({player,opponent,positionDefenseRows=[],hasPositionEvidence=false,dvpPosition=""}){
+  const [showData,setShowData]=useState(false);
   const position=String(dvpPosition||"").toUpperCase();
   const valid=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v));
   const row=hasPositionEvidence?positionDefenseRows.find(r=>String(r.position||"").toUpperCase()===position&&normalizeDvpTeam(r.team)===normalizeDvpTeam(opponent)):null;
@@ -410,7 +411,7 @@ export default function App(){
    const rankL20=row?.[stat+"_allowed_rank_l20"],countL20=row?.[stat+"_allowed_rank_count_l20"];
    const rankSeason=row?.[stat+"_allowed_rank_season"],countSeason=row?.[stat+"_allowed_rank_count_season"];
    const playerAvg=player?.season_averages?.[stat],recentAvg=player?.[stat+"_l10"];
-   const delta=valid(playerAvg)&&valid(recentAvg)?Number(recentAvg)-Number(playerAvg):null;
+   const delta=valid(allowed)&&valid(leagueAvg)?Number(allowed)-Number(leagueAvg):null;
    return {stat,label:({points:"Points",rebounds:"Rebounds",assists:"Assists"})[stat],allowed,leagueAvg,rank,count,
     tier:dvpTier(rank,count),tierL20:dvpTier(rankL20,countL20),tierSeason:dvpTier(rankSeason,countSeason),
     playerAvg,recentAvg,delta,sample:row?.[stat+"_games_l10"]??0};
@@ -419,26 +420,34 @@ export default function App(){
   const soft=signals.soft,tough=signals.toughest,bestAvailable=signals.bestAvailable,bestAvailableKind=signals.bestAvailableKind;
   const fmt=v=>valid(v)?Number(v).toFixed(1):"—";
   const ordinal=n=>{const v=Number(n),m=v%100;if(m>=11&&m<=13)return v+"th";return v+(v%10===1?"st":v%10===2?"nd":v%10===3?"rd":"th");};
-  const trendSummary=x=>x.tier==="soft"?(x.tierL20==="soft"&&x.tierSeason==="soft"?"The weakness is supported by both the last 20 games and season-long results.":x.tierL20==="soft"||x.tierSeason==="soft"?"The longer-term data partly supports this weakness.":"The recent sample is favorable, but the longer-term trend is less clear."):x.tier==="tough"?(x.tierL20==="tough"&&x.tierSeason==="tough"?"The defensive strength is supported by both the last 20 games and season-long results.":x.tierL20==="tough"||x.tierSeason==="tough"?"The longer-term data partly supports this resistance.":"The recent sample is difficult, but the longer-term trend is less clear."):"There is no strong defensive edge in this category.";
   const rankSentence=x=>{
-   if(!x||x.tier==="unranked")return "There is not enough verified league-wide data to make a confident matchup call.";
-   const comparison=valid(x.leagueAvg)?" "+fmt(x.allowed)+" allowed per game versus "+fmt(x.leagueAvg)+" league-wide.":"";
-   if(x.tier==="soft")return opponent+" have been vulnerable to "+x.label.toLowerCase()+" production from "+position+" players."+comparison+" "+trendSummary(x);
-   if(x.tier==="tough")return opponent+" have generally limited "+x.label.toLowerCase()+" production from "+position+" players."+comparison+" "+trendSummary(x);
-   return opponent+" have been around the league middle against "+position+" players for "+x.label.toLowerCase()+"."+comparison+" "+trendSummary(x);
+   const playerName=player?.player||player?.name||"This player";
+   const playerPart=valid(x.playerAvg)?playerName+" averages "+fmt(x.playerAvg)+" "+x.label.toLowerCase()+" per game. ":"";
+   if(!valid(x.leagueAvg))return playerPart+"The opponent's allowed average is "+fmt(x.allowed)+" per game, but a complete league comparison is not available yet.";
+   const difference=Math.abs(x.delta);
+   const comparison=difference<0.05?"right around the league average":x.delta>0?fmt(difference)+" above the league average":fmt(difference)+" below the league average";
+   const matchup=x.tier==="soft"?"That gives "+playerName+" a potentially favourable matchup.":x.tier==="tough"?"That points to a tougher-than-average matchup for "+playerName+".":"That makes this a fairly average matchup for "+playerName+".";
+   return playerPart+opponent+" allow "+fmt(x.allowed)+" "+x.label.toLowerCase()+" per game to "+position+"s, compared with "+fmt(x.leagueAvg)+" league-wide ("+comparison+"). "+matchup;
   };
   const Signal=({item,kind})=>item?<div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"||kind==="all-tough"?"disadvantage":"neutral")}>
-   <small>{kind==="soft"?"BEST MATCHUP ADVANTAGE":kind==="tough"?"BIGGEST MATCHUP CHALLENGE":kind==="all-tough"?"NO CLEAR DEFENSIVE OPENING":"MATCHUP READ"}</small>
+   <small>{kind==="soft"?"POTENTIALLY FAVOURABLE MATCHUP":kind==="tough"?"TOUGHEST MATCHUP":kind==="all-tough"?"NO CLEAR DEFENSIVE OPENING":"MATCHUP OVERVIEW"}</small>
    <h3 className="matchup-player-name">{player?.player||player?.name||"Player"}</h3>
    <p>{rankSentence(item)}</p>
    <div className="matchup-stat-pills">
-    <span><small>DEF VS {position}</small><b>{valid(item.rank)?ordinal(item.rank):"—"}</b></span>
-    <span><small>EDGE</small><b>—</b></span>
-    <span><small>PROB</small><b>—</b></span>
+    <span><small>DEF VS {position}</small><b>{valid(item.rank)?ordinal(item.rank)+" / 30":"—"}</b></span>
+    <span><small>OPPONENT ALLOWS</small><b>{fmt(item.allowed)}</b></span>
+    <span><small>LEAGUE AVERAGE</small><b>{fmt(item.leagueAvg)}</b></span>
    </div>
-   <div className="matchup-data-note">Edge and probability require a verified projection model; they are not estimated from defensive rank alone.</div>
-   {item.delta!==null&&<div className="matchup-form-note">Recent form: {Math.abs(item.delta)<0.3?"in line with":item.delta>0?"above":"below"} season average by {Math.abs(item.delta).toFixed(1)} {item.label.toLowerCase()} per game.</div>}
-   <div className="matchup-hit-note">Prior-season regular-season hit rate: unavailable until prior-season game logs and a matching prop line are connected.</div>
+   <button type="button" className="matchup-show-data" onClick={()=>setShowData(v=>!v)} aria-expanded={showData}>{showData?"Hide data":"Show data"} <span>{showData?"−":"＋"}</span></button>
+   {showData&&<div className="matchup-supporting-data">
+    <div><span>Player season average</span><b>{fmt(item.playerAvg)} {item.label.toLowerCase()}</b></div>
+    <div><span>{opponent} allowed to {position}s</span><b>{fmt(item.allowed)} per game</b></div>
+    <div><span>League average allowed</span><b>{fmt(item.leagueAvg)} per game</b></div>
+    <div><span>Difference vs league</span><b>{item.delta===null?"—":(item.delta>0?"+":"")+fmt(item.delta)} per game</b></div>
+    <div><span>Defensive sample</span><b>{item.sample||"—"} games</b></div>
+    <div><span>Position rank</span><b>{valid(item.rank)&&Number(item.count)===30?ordinal(item.rank)+" of 30":"Not verified"}</b></div>
+   </div>}
+   <div className="matchup-data-note">The comparison uses the latest 10-game defensive sample and a complete 30-team league average. It describes the matchup, not a guaranteed result.</div>
   </div>:null;
   return <section className="pm-panel matchup-read pm-dvp-first-look">
    <div className="pm-panel-head"><div><span className="eyebrow">MATCHUP INTELLIGENCE</span><h3>{opponent?opponent+" vs "+position:"Opponent matchup overview"}</h3></div></div>
@@ -449,7 +458,6 @@ export default function App(){
    <div className="matchup-zone-list">{stats.filter(x=>x!==soft&&x!==tough).map(x=><div className="matchup-zone-row" key={x.stat}><b>{x.label}</b><span>{rankSentence(x)}</span></div>)}</div>
   </section>;
  }
-
  function PlayerProfile(){
   if(!player)return <div className="pm-empty-profile"><div className="eyebrow">PLAYER RESEARCH</div><h2>Select a player</h2><p>Choose a name from today's prop board to open the full player breakdown.</p><button className="btn primary" onClick={()=>navigateSection("Home")}>Back to today's board</button></div>;
   const game=games.find(e=>(e.competitions?.[0]?.competitors||[]).some(c=>teamName(c)===player.team)),cs=game?.competitions?.[0]?.competitors||[],opp=cs.find(c=>teamName(c)!==player.team),opponent=opp?teamName(opp):null,abbr=roster.find(p=>p.team===opponent)?.team_abbreviation,code=({SA:"SAS",GS:"GSW",NO:"NOP",NY:"NYK",UTAH:"UTA",WSH:"WAS"})[abbr]||abbr;
