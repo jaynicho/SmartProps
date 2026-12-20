@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import AskAnything from "./AskAnything.jsx";
-import NFLMarketIntelligence from "./NFLMarketIntelligence.jsx";
 
 const POSITIONS = ["QB","RB","FB","WR","TE"];
 const fmt = v => v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? "—" : Number(v).toFixed(1);
@@ -339,8 +338,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           <AskAnything key={"nfl-"+player.playerId} initialLeague="NFL" nflData={data} nflPropData={propData} nflInjuryData={injuryData} contextPlayer={{name:player.player,team:teamName,id:player.playerId,position:player.position}} compact />
         </div>
       </div>
-      <div style={{marginTop:14}}><NFLMarketIntelligence data={data} propData={propData} injuryData={injuryData} games={upcomingGame?[upcomingGame]:[]} weatherByGame={{}} player={player} /></div>
-      <div className="nfl-similar-players" style={{background:"#e5e7eb",border:"1px solid #cbd5e1",borderRadius:14,padding:14,minWidth:0,boxSizing:"border-box",color:"#111827",marginTop:14}}>
+<div className="nfl-similar-players" style={{background:"#e5e7eb",border:"1px solid #cbd5e1",borderRadius:14,padding:14,minWidth:0,boxSizing:"border-box",color:"#111827",marginTop:14}}>
         <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:10,marginBottom:13}}>
           <div style={{minWidth:0}}>
             <div style={{fontWeight:900,color:"#111827",fontSize:16}}>Similar {similarPosition || "Player"} performances vs {opponentTeam?.name || "opponent"}</div>
