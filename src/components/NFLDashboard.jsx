@@ -375,7 +375,7 @@ if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile
               const away=game.awayTeam?.abbreviation||game.awayTeam?.name||"Away";
               const home=game.homeTeam?.abbreviation||game.homeTeam?.name||"Home";
               const active=String(selectedGameId)===String(game.id);
-              return <button type="button" role="tab" aria-selected={active} key={game.id} onClick={()=>setSelectedGameId(String(game.id))} style={{flex:"0 0 auto",minWidth:112,padding:"10px 12px",borderRadius:10,border:active?"2px solid #38bdf8":"1px solid #334155",background:active?"#082f49":"#0f172a",color:active?"#e0f2fe":"#cbd5e1",fontWeight:850,fontSize:12,textAlign:"center"}}>
+              return <button type="button" role="tab" aria-selected={active} key={game.id} onClick={()=>setSelectedGameId(String(game.id))} style={{flex:"0 0 auto",minWidth:124,minHeight:44,padding:"11px 14px",borderRadius:10,border:active?"2px solid #0284c7":"1px solid #94a3b8",background:active?"#0284c7":"#e2e8f0",color:active?"#ffffff":"#0f172a",fontWeight:900,fontSize:13,textAlign:"center",boxShadow:active?"0 0 0 2px rgba(2,132,199,.18)":"0 1px 2px rgba(15,23,42,.12)"}}>
                 {away} @ {home}
               </button>;
             })}
