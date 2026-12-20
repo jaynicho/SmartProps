@@ -319,15 +319,20 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           const total=rankedDefense.length;
           const matchupLabel=statLabel(activeMarket).toLowerCase();
           const rankText=rank&&total?rank<=10?`one of the ${rank} most generous defenses`:rank>=23?`one of the ${total-rank+1} toughest defenses`:`ranked ${rank} of ${total} in allowance`:"unranked for this market";
-          const edgeText=seasonAvg!==null&&line!==null?(seasonAvg>line?`The season average is ${(seasonAvg-line).toFixed(1)} above the current line.`:seasonAvg<line?`The season average is ${(line-seasonAvg).toFixed(1)} below the current line.`:"The season average sits directly on the current line."):"A verified FanDuel line or season average is unavailable, so no line edge is stated.";
+          const edgeText=seasonAvg!==null&&line!==null
+            ? seasonAvg>line?`Season production is ${(seasonAvg-line).toFixed(1)} above the FanDuel line.`:seasonAvg<line?`Season production is ${(line-seasonAvg).toFixed(1)} below the FanDuel line.`:"Season average is level with the FanDuel line.";
           return <div style={{marginTop:12,padding:"13px 14px",borderRadius:10,border:"1px solid #cbd5e1",background:"#f8fafc",color:"#1e293b"}}>
-            <div style={{fontSize:11,fontWeight:950,letterSpacing:".1em",color:"#075985",marginBottom:7}}>PLAYER MATCHUP EDGE</div>
-            <div style={{fontSize:13,lineHeight:1.6,color:"#334155"}}>
-              <b style={{color:"#0f172a"}}>{player.player} {activeMarket==="receptions"?"receptions":matchupLabel}:</b> averages <b style={{color:"#fff"}}>{fmt(seasonAvg)} per game</b> across {player.season?.gamesPlayed??"—"} games{l5Avg!==null?`, with ${fmt(l5Avg)} over the last five`:""}{l10Avg!==null?` and ${fmt(l10Avg)} over the last ten`:""}. {opponentTeam?.name||"The opponent"} is {rankText}{allowed!==null?`, allowing ${fmt(allowed)} ${matchupLabel} per game to ${player.position}s over the last 10 games`:"; recent position-allowance data is unavailable"}. {line!==null?`FanDuel lists ${activeMarket==="receptions"?"Over ":"Over "}${line}${odds!==null&&odds!==undefined?` (${Number(odds)>0?"+":""}${odds})`:""}.`:"No verified FanDuel line is currently attached to this player and matchup."} ${edgeText}
+            <div style={{fontSize:11,fontWeight:950,letterSpacing:".1em",color:"#075985",marginBottom:7}}>MATCHUP SUMMARY</div>
+            <div style={{fontSize:13,lineHeight:1.65,color:"#334155"}}>
+              <b style={{color:"#0f172a"}}>{player.player}</b> averages <b style={{color:"#0f172a"}}>{fmt(seasonAvg)} {matchupLabel} per game</b> this season across {player.season?.gamesPlayed??"—"} games.
+              {l5Avg!==null?<span> Recent form: {fmt(l5Avg)} over the last five games.</span>:null}
+              {l10Avg!==null?<span> Last 10: {fmt(l10Avg)} per game.</span>:null}
+              <span> {opponentTeam?.name||"The opponent"} is {rankText}{allowed!==null?`, allowing ${fmt(allowed)} ${matchupLabel} per game to ${player.position}s over the last 10 games.`:"; recent position-allowance data is unavailable."}</span>
+              <div style={{marginTop:7,fontWeight:800,color:line!==null?"#0f766e":"#92400e"}}>
+                {line!==null?<>{`FanDuel line: OVER ${line}`}{odds!==null&&odds!==undefined?<>{` · ${Number(odds)>0?"+":""}${odds}`}</>:null}{seasonAvg!==null?<span> · {edgeText}</span>:<span> · Season comparison unavailable.</span>}</>: "FanDuel line unavailable. Matchup and season trends are shown for research; no betting-line edge can be calculated."}
+              </div>
             </div>
-            
-          </div>;
-        })()}
+          </div>;       })()}
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:8,marginTop:12}}>
           {[[ "SEASON AVG",getSeason(player,activeMarket) ],["L5 AVG",average(windows.L5,activeMarket)],["L10 AVG",average(windows.L10,activeMarket)],["L15 AVG",average(windows.L15,activeMarket)],["L20 AVG",average(windows.L20,activeMarket)],["GAMES",player.season?.gamesPlayed]].map(([label,value])=><div key={label} style={metricCard}><small style={{fontSize:10,fontWeight:900,color:"#475569"}}>{label}</small><div style={{fontSize:21,fontWeight:950,color:"#0f172a",marginTop:4}}>{fmt(value)}</div></div>)}
         </div>
