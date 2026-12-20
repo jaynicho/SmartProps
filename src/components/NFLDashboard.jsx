@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Activity, Search, Shield, Clock3, Radio, RefreshCw } from "lucide-react";
 import NFLTeamProfiles from "./NFLTeamProfiles.jsx";
+import NFLMarketIntelligence from "./NFLMarketIntelligence.jsx";
 
 const MARKETS = [
   { key: "passingYards", label: "Passing yards", short: "PASS YDS" },
@@ -436,6 +437,8 @@ if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile
         return reason ? <div className="nfl-empty" key={game.id}><b>{game.awayTeam?.abbreviation || game.awayTeam?.name} @ {game.homeTeam?.abbreviation || game.homeTeam?.name}</b><br/>{reason}</div> : null;
       })}</div>}
     </section>
+
+    <NFLMarketIntelligence data={data} propData={propData} injuryData={injuryData} games={visibleGames} weatherByGame={weatherByGame} />
 
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">DEFENSIVE ALLOWANCES</div><h3>Position matchup rankings</h3></div><Shield size={18}/></div>
