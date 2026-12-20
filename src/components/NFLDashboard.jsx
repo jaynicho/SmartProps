@@ -126,6 +126,13 @@ export default function NFLDashboard() {
     }
   }, [filter, visibleGames.map(game => String(game.id)).join("|")]);
   const displayedGames = visibleGames.filter(game => String(game.id) === String(selectedGameId));
+  const gameTimeGroups = visibleGames.reduce((groups, game) => {
+    const label = `${dateFmt(game.date)} · ${timeFmt(game.date)}`;
+    const existing = groups.find(group => group.label === label);
+    if (existing) existing.games.push(game);
+    else groups.push({ label, games: [game] });
+    return groups;
+  }, []);
   const weatherGameKey = visibleGames.map(game => String(game.id)+":"+String(game.date)+":"+String(game.venue)).join("|");
   useEffect(() => {
     let cancelled = false;
@@ -360,16 +367,20 @@ if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile
       <div className="nfl-filters">
         {["Today","Next"].map(value=><button key={value} className={filter===value?"active":""} onClick={()=>setFilter(value)}>{value==="Today"?"Tonight":"Upcoming"}</button>)}
       </div>
-      <div role="tablist" aria-label="NFL games" style={{display:"flex",gap:8,overflowX:"auto",padding:"8px 1px 12px",scrollbarWidth:"thin"}}>
-        {visibleGames.map(game=>{
-          const away=game.awayTeam?.abbreviation||game.awayTeam?.name||"Away";
-          const home=game.homeTeam?.abbreviation||game.homeTeam?.name||"Home";
-          const active=String(selectedGameId)===String(game.id);
-          return <button type="button" role="tab" aria-selected={active} key={game.id} onClick={()=>setSelectedGameId(String(game.id))} style={{flex:"0 0 auto",minWidth:112,padding:"10px 12px",borderRadius:10,border:active?"2px solid #38bdf8":"1px solid #334155",background:active?"#082f49":"#0f172a",color:active?"#e0f2fe":"#cbd5e1",fontWeight:850,fontSize:12,textAlign:"center"}}>
-            <span style={{display:"block"}}>{away} @ {home}</span>
-            <span style={{display:"block",marginTop:4,fontSize:10,fontWeight:650,color:active?"#7dd3fc":"#94a3b8"}}>{timeFmt(game.date)}</span>
-          </button>;
-        })}
+      <div style={{display:"grid",gap:12,padding:"8px 0 12px"}}>
+        {gameTimeGroups.map(group=><section key={group.label} style={{minWidth:0}}>
+          <div style={{fontSize:11,fontWeight:900,letterSpacing:".07em",color:"#7dd3fc",margin:"0 0 7px",textTransform:"uppercase"}}>{group.label}</div>
+          <div role="tablist" aria-label={`NFL games at ${group.label}`} style={{display:"flex",gap:8,overflowX:"auto",padding:"1px 1px 5px",scrollbarWidth:"thin"}}>
+            {group.games.map(game=>{
+              const away=game.awayTeam?.abbreviation||game.awayTeam?.name||"Away";
+              const home=game.homeTeam?.abbreviation||game.homeTeam?.name||"Home";
+              const active=String(selectedGameId)===String(game.id);
+              return <button type="button" role="tab" aria-selected={active} key={game.id} onClick={()=>setSelectedGameId(String(game.id))} style={{flex:"0 0 auto",minWidth:112,padding:"10px 12px",borderRadius:10,border:active?"2px solid #38bdf8":"1px solid #334155",background:active?"#082f49":"#0f172a",color:active?"#e0f2fe":"#cbd5e1",fontWeight:850,fontSize:12,textAlign:"center"}}>
+                {away} @ {home}
+              </button>;
+            })}
+          </div>
+        </section>)}
       </div>
       {displayedGames.length ? <div className="nfl-game-grid">{displayedGames.map(game=>{
         const away=game.awayTeam||{},home=game.homeTeam||{},markets=game.odds||null,projection=game.projection||null;
