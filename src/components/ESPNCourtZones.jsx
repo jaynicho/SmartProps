@@ -34,14 +34,14 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
   const totals = rows.reduce((a, x) => ({ fga: a.fga + (Number(x.p?.fga) || 0), fgm: a.fgm + (Number(x.p?.fgm) || 0) }), { fga: 0, fgm: 0 });
   const fg = totals.fga ? totals.fgm / totals.fga * 100 : null;
   const active = selected ? rows.find(x => x.key === selected) : null;
-  const courtZones = rows.filter(x => x.p || x.rank != null).map(x => ({
+  const courtZones = rows.map(x => ({
     id: x.courtId,
     label: x.short,
     fga: Number(x.p?.fga) || 0,
     fgPct: x.playerPct,
     rank: x.rank,
     difficulty: mode === "player" ? "PLAYER FG%" : tierLabel(x.rank),
-    color: x.color
+    color: x.color || COLORS.unranked
   }));
   const selectedCourtId = rows.find(x => x.key === selected)?.courtId || null;
 
