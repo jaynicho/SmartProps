@@ -2,12 +2,12 @@ import React, { useMemo, useState } from "react";
 import "./ESPNCourtZones.css";
 
 const ZONES = [
-  { source: "Restricted Area", key: "restricted_area", label: "Restricted Area", short: "RA", x: 379, y: 93, box: [258, 10, 136, 42], line: [326, 52] },
-  { source: "In The Paint (Non-RA)", key: "paint", label: "Paint", short: "PAINT", x: 517, y: 96, box: [495, 10, 155, 42], line: [572, 52] },
-  { source: "Left Corner 3", key: "corner_left", label: "Left Corner 3", short: "LC3", x: 227, y: 128, box: [18, 166, 150, 42], line: [168, 187] },
-  { source: "Right Corner 3", key: "corner_right", label: "Right Corner 3", short: "RC3", x: 668, y: 128, box: [728, 166, 150, 42], line: [728, 187] },
-  { source: "Mid-Range", key: "midrange", label: "Mid-range", short: "MID", x: 335, y: 173, box: [252, 286, 150, 42], line: [327, 286] },
-  { source: "Above the Break 3", key: "above_break_3", label: "AB3", short: "AB3", x: 550, y: 253, box: [475, 286, 205, 42], line: [578, 286] }
+  { source: "Restricted Area", key: "restricted_area", label: "Restricted Area", short: "RA", x: 379, y: 93, box: [258, 4, 136, 58], line: [326, 62] },
+  { source: "In The Paint (Non-RA)", key: "paint", label: "Paint", short: "PAINT", x: 517, y: 96, box: [495, 4, 155, 58], line: [572, 62] },
+  { source: "Left Corner 3", key: "corner_left", label: "Left Corner 3", short: "LC3", x: 227, y: 128, box: [18, 151, 150, 58], line: [168, 180] },
+  { source: "Right Corner 3", key: "corner_right", label: "Right Corner 3", short: "RC3", x: 668, y: 128, box: [728, 151, 150, 58], line: [728, 180] },
+  { source: "Mid-Range", key: "midrange", label: "Mid-range", short: "MID", x: 335, y: 173, box: [252, 288, 150, 58], line: [327, 288] },
+  { source: "Above the Break 3", key: "above_break_3", label: "AB3", short: "AB3", x: 550, y: 253, box: [475, 288, 205, 58], line: [578, 288] }
 ];
 const COLORS = { toughest: "#ef625e", tough: "#ed9458", middle: "#e9c65d", soft: "#45c995", unranked: "#49a9e8" };
 const rankTier = rank => rank == null ? "unranked" : rank <= 5 ? "toughest" : rank <= 10 ? "tough" : rank <= 20 ? "middle" : "soft";
@@ -52,8 +52,9 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
             {rows.map(x => <g key={x.key}>
               <path d={`M${x.line[0]} ${x.line[1]} L${x.x} ${x.y}`} stroke={x.color} strokeWidth="1.8" fill="none" opacity=".95"/>
               <rect x={x.box[0]} y={x.box[1]} width={x.box[2]} height={x.box[3]} rx="7" fill="#edf1f4" stroke={x.color} strokeWidth="1.4"/>
-              <text x={x.box[0]+8} y={x.box[1]+16} fill="#243444" fontSize="9" fontWeight="800" textLength={x.box[2]-16} lengthAdjust="spacingAndGlyphs">{x.short} · {mode === "player" ? "PLAYER" : (x.rank == null ? "UNRANKED" : `DEF #${x.rank} · ${tierLabel(x.rank)}`)}</text>
-              <text x={x.box[0]+8} y={x.box[1]+33} fill="#425466" fontSize="9" textLength={x.box[2]-16} lengthAdjust="spacingAndGlyphs">{fmt(x.playerPct)} FG · {x.p?.fga ?? "—"} FGA</text>
+              <text x={x.box[0]+8} y={x.box[1]+15} fill="#243444" fontSize="8.5" fontWeight="800" textLength={x.box[2]-16} lengthAdjust="spacingAndGlyphs">{x.short} · {mode === "player" ? "PLAYER VIEW" : (x.rank == null ? "DEF —" : `DEF #${x.rank} · ${tierLabel(x.rank)}`)}</text>
+              <text x={x.box[0]+8} y={x.box[1]+33} fill="#243444" fontSize="8.5" fontWeight="800" textLength={x.box[2]-16} lengthAdjust="spacingAndGlyphs">{fmt(x.playerPct)} FG · {x.p?.fgm ?? "—"}/{x.p?.fga ?? "—"} MADE</text>
+              <text x={x.box[0]+8} y={x.box[1]+49} fill="#425466" fontSize="8" textLength={x.box[2]-16} lengthAdjust="spacingAndGlyphs">{x.p?.shot_share_pct == null ? "Share —" : Number(x.p.shot_share_pct).toFixed(1) + "% SHARE"} · OPP {x.d?.fg_pct_allowed == null ? "—" : fmt(x.d.fg_pct_allowed)}</text>
               <circle cx={x.x} cy={x.y} r="15" fill="#f8fafb" stroke={x.color} strokeWidth="2.5"/>
               <text x={x.x} y={x.y+3} textAnchor="middle" fill="#243444" fontSize="8" fontWeight="900">{fmt(x.playerPct)}</text>
               <circle cx={x.x} cy={x.y} r="18" fill="transparent" stroke="#fff" strokeOpacity=".65" strokeWidth="1"/>
