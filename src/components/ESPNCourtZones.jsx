@@ -46,7 +46,7 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
     <div className="szps-layout">
       <div className="szps-court-wrap">
         <div className="szps-court">
-          <img className="szps-court-photo" src={courtImage} alt="Clean NBA-style hardwood half court" />    </svg>
+          <img className="szps-court-photo" src={courtImage} alt="Clean NBA-style hardwood half court" />
         </div>
         <div className="szps-legend">
           <span><i style={{background:COLORS.toughest}}/>Toughest 1–5</span>
