@@ -3171,3 +3171,44 @@
 #root .sp-app.light-mode .sz-matte-module .sz-court-stage{
   background:#e3e8eb!important;border-color:#c5cfd8!important;
 }
+
+
+/* Hard override for the SHOT ZONE EFFICIENCY card in light mode. */
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-court-card,
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-lower-card,
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-explain-banner,
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-source-note{
+  background:#edf1f4!important;
+  background-image:none!important;
+  color:#243444!important;
+  border-color:#cbd4dc!important;
+  box-shadow:none!important;
+}
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-card-top,
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-filter-row,
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-segmented{
+  background:#edf1f4!important;
+  background-image:none!important;
+  color:#243444!important;
+}
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-card-top :is(b,small,span),
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-filter-row :is(b,small,span),
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-legend,
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-source-note,
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-explain-banner{
+  color:#243444!important;
+}
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-segmented{
+  border:1px solid #c5cfd8!important;
+}
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-btn{
+  background:transparent!important;color:#243444!important;
+}
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-btn.active{
+  background:#d8eadf!important;color:#145c36!important;
+}
+#root .sp-app.light-mode .pm-court-module.sz-matte-module .sz-court-stage{
+  background:#e2e8ec!important;
+  background-image:none!important;
+  border-color:#c5cfd8!important;
+}
