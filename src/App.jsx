@@ -458,7 +458,6 @@ export default function App(){
     {soft?<Signal item={soft} kind="soft"/>:<Signal item={bestAvailable} kind={bestAvailableKind==="all-tough"?"all-tough":"neutral"}/>}
     {tough&&(soft||signals.neutral)?<Signal item={tough} kind="tough"/>:null}
    </div>:<div className="pm-data-empty compact"><b>No clear matchup read yet</b><p>SmartProps is waiting for a reliable defensive sample before making a summary.</p></div>}
-   <div className="matchup-zone-list">{stats.filter(x=>x!==soft&&x!==tough).map(x=><div className="matchup-zone-row" key={x.stat}><b>{x.label}</b><span>{rankSentence(x)}</span></div>)}</div>
   </section>;
  }
  function PlayerProfile(){
