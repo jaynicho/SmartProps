@@ -325,7 +325,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
             <div style={{fontSize:13,lineHeight:1.6,color:"#334155"}}>
               <b style={{color:"#0f172a"}}>{player.player} {activeMarket==="receptions"?"receptions":matchupLabel}:</b> averages <b style={{color:"#fff"}}>{fmt(seasonAvg)} per game</b> across {player.season?.gamesPlayed??"—"} games{l5Avg!==null?`, with ${fmt(l5Avg)} over the last five`:""}{l10Avg!==null?` and ${fmt(l10Avg)} over the last ten`:""}. {opponentTeam?.name||"The opponent"} is {rankText}{allowed!==null?`, allowing ${fmt(allowed)} ${matchupLabel} per game to ${player.position}s over the last 10 games`:"; recent position-allowance data is unavailable"}. {line!==null?`FanDuel lists ${activeMarket==="receptions"?"Over ":"Over "}${line}${odds!==null&&odds!==undefined?` (${Number(odds)>0?"+":""}${odds})`:""}.`:"No verified FanDuel line is currently attached to this player and matchup."} ${edgeText}
             </div>
-            <div style={{marginTop:8,paddingTop:7,borderTop:"1px solid #cbd5e1",fontSize:10,lineHeight:1.5,color:"#64748b"}}>Evidence: SmartProps season player logs, last-10 opponent-position allowance and captured FanDuel main line. Opponent defensive injuries are only named when the injury feed can verify the player's team; unassigned injury names are not guessed.</div>
+            
           </div>;
         })()}
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:8,marginTop:12}}>
