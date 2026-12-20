@@ -400,7 +400,6 @@ export default function App(){
  }
  function PlayerDvpSummary({player,opponent,positionDefenseRows=[],hasPositionEvidence=false,dvpPosition=""}){
   const position=String(dvpPosition||"").toUpperCase();
-  const positionLabel=position;
   const norm=s=>String(s||"").trim().toLowerCase();
   const valid=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v));
   const row=hasPositionEvidence?positionDefenseRows.find(r=>String(r.position||"").toUpperCase()===position&&normalizeDvpTeam(r.team)===normalizeDvpTeam(opponent)):null;
@@ -409,43 +408,43 @@ export default function App(){
    const leagueRows=positionDefenseRows.filter(r=>String(r.position||"").toUpperCase()===position&&valid(r[stat+"_allowed_l10"])&&Number(r[stat+"_allowed_rank_count_l10"])===30&&Number(r[stat+"_games_l10"]||0)>=8);
    const leagueAvg=leagueRows.length===30?leagueRows.reduce((sum,r)=>sum+Number(r[stat+"_allowed_l10"]),0)/30:null;
    const gap=valid(allowed)&&leagueAvg!==null?Number(allowed)-leagueAvg:null;
-   const rank=row?.[stat+"_allowed_rank_l10"];
-   const count=row?.[stat+"_allowed_rank_count_l10"];
+   const rank=row?.[stat+"_allowed_rank_l10"],count=row?.[stat+"_allowed_rank_count_l10"];
    const rankL20=row?.[stat+"_allowed_rank_l20"],countL20=row?.[stat+"_allowed_rank_count_l20"];
    const rankSeason=row?.[stat+"_allowed_rank_season"],countSeason=row?.[stat+"_allowed_rank_count_season"];
+   const playerAvg=player?.season_averages?.[stat];
+   const recentAvg=player?.[stat+"_l10"];
+   const delta=valid(playerAvg)&&valid(recentAvg)?Number(recentAvg)-Number(playerAvg):null;
    return {stat,label:({points:"Points",rebounds:"Rebounds",assists:"Assists"})[stat],allowed,rank,count,
     tier:dvpTier(rank,count),rankL20,countL20,tierL20:dvpTier(rankL20,countL20),rankSeason,countSeason,tierSeason:dvpTier(rankSeason,countSeason),
-    playerAvg:player?.season_averages?.[stat],leagueAvg,gap,
-    sample:row?.[stat+"_games_l10"]??0,coverage:count??0};
+    playerAvg,recentAvg,delta,gap,sample:row?.[stat+"_games_l10"]??0,coverage:count??0};
   }).filter(x=>valid(x.allowed));
   const signals=selectDvpMatchupSignals(stats);
-  const soft=signals.soft;
-  const tough=signals.toughest;
-  const bestAvailable=signals.bestAvailable;
-  const bestAvailableKind=signals.bestAvailableKind;
-  const fmt=v=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1);
-  const ordinal=n=>{const v=Number(n),m=v%100;if(m>=11&&m<=13)return v+"th";return v+(v%10===1?"st":v%10===2?"nd":v%10===3?"rd":"th");};
-  const rank=x=>"#"+x.rank+"/30";
-  const rankMeaning=x=>Number(x.rank)<=10?ordinal(x.rank)+"-fewest allowed":ordinal(31-Number(x.rank))+"-most allowed";
-  const leagueContext=x=>x.gap===null?"League comparison unavailable":Math.abs(x.gap)<0.05?"About league average":fmt(Math.abs(x.gap))+" "+(x.gap<0?"below":"above")+" league average.";
-  const trendSummary=x=>x.tier==="soft"?(x.tierL20==="soft"&&x.tierSeason==="soft"?"This has been a consistent weakness across recent and season-long results.":x.tierL20==="soft"||x.tierSeason==="soft"?"The recent weakness is also supported by part of the longer-term trend.":"The latest sample points to a recent weakness; the longer-term trend is less clear."):x.tier==="tough"?(x.tierL20==="tough"&&x.tierSeason==="tough"?"This has been a consistent strength across recent and season-long results.":x.tierL20==="tough"||x.tierSeason==="tough"?"The recent resistance is also supported by part of the longer-term trend.":"The latest sample points to a difficult matchup; the longer-term trend is less clear."):"The matchup has been relatively balanced, without a clear defensive edge.";
+  const soft=signals.soft,tough=signals.toughest,bestAvailable=signals.bestAvailable,bestAvailableKind=signals.bestAvailableKind;
+  const fmt=v=>valid(v)?Number(v).toFixed(1):"—";
+  const trendSummary=x=>x.tier==="soft"?(x.tierL20==="soft"&&x.tierSeason==="soft"?"The weakness is also showing in the longer-term data.":x.tierL20==="soft"||x.tierSeason==="soft"?"Some longer-term data supports the recent weakness.":"The recent sample looks favorable, but the longer-term trend is less clear."):x.tier==="tough"?(x.tierL20==="tough"&&x.tierSeason==="tough"?"The resistance is also showing in the longer-term data.":x.tierL20==="tough"||x.tierSeason==="tough"?"Some longer-term data supports the defensive strength.":"The recent sample looks difficult, but the longer-term trend is less clear."):"There is no strong defensive edge in this category.";
   const rankSentence=x=>{
-   if(!x||x.tier==="unranked")return "There is not enough verified league-wide data to summarize this category confidently.";
-   if(x.tier==="soft")return opponent+" have been vulnerable to "+x.label.toLowerCase()+" production from "+positionLabel+" players. "+trendSummary(x);
-   if(x.tier==="tough")return opponent+" have generally limited "+x.label.toLowerCase()+" production from "+positionLabel+" players. "+trendSummary(x);
-   return opponent+" have been around the league middle against "+positionLabel+" players for "+x.label.toLowerCase()+". "+trendSummary(x);
+   if(!x||x.tier==="unranked")return "There is not enough verified league-wide data to make a confident matchup call.";
+   if(x.tier==="soft")return opponent+" have been vulnerable to "+x.label.toLowerCase()+" production from "+position+" players. "+trendSummary(x);
+   if(x.tier==="tough")return opponent+" have generally limited "+x.label.toLowerCase()+" production from "+position+" players. "+trendSummary(x);
+   return opponent+" have been around the league middle against "+position+" players for "+x.label.toLowerCase()+". "+trendSummary(x);
   };
-  const Signal=({item,kind})=>item?<div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"||kind==="all-tough"?"disadvantage":"neutral")}><small>{kind==="soft"?"BEST MATCHUP ADVANTAGE":kind==="tough"?"BIGGEST MATCHUP CHALLENGE":kind==="all-tough"?"NO CLEAR DEFENSIVE OPENING":"MOST NEUTRAL MATCHUP"}</small><b>{item.label}</b><p>{rankSentence(item)}</p></div>:null;
-  const coverageText=stats.map(x=>x.label+": "+x.coverage+"/30 teams; opponent sample "+x.sample+"/10").join(" · ");
+  const Signal=({item,kind})=>item?<div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"||kind==="all-tough"?"disadvantage":"neutral")}>
+   <small>{kind==="soft"?"BEST MATCHUP ADVANTAGE":kind==="tough"?"BIGGEST MATCHUP CHALLENGE":kind==="all-tough"?"NO CLEAR DEFENSIVE OPENING":"MOST NEUTRAL MATCHUP"}</small>
+   <b>{item.label}</b><p>{rankSentence(item)}</p>
+   <div className="matchup-proof">
+    <span><b>{fmt(item.allowed)}</b><small>Opponent allows / game</small></span>
+    <span><b>{fmt(item.playerAvg)}</b><small>Player season avg</small></span>
+    <span><b>{fmt(item.recentAvg)}</b><small>Player last 10 avg</small></span>
+   </div>
+   {item.delta!==null&&<div className="matchup-form-note">Recent form is {Math.abs(item.delta)<0.3?"roughly in line with":item.delta>0?"above":"below"} the season baseline by {Math.abs(item.delta).toFixed(1)} {item.label.toLowerCase()} per game.</div>}
+  </div>:null;
   return <section className="pm-panel matchup-read pm-dvp-first-look">
-   <div className="pm-panel-head"><div><span className="eyebrow">FIRST LOOK · DEFENSE VS POSITION</span><h3>{opponent?opponent+" vs "+positionLabel:"Opponent DvP overview"}</h3></div></div>
-   <div className="dvp-rank-explainer">Matchup summary based on recent defensive results and longer-term trends.</div>
+   <div className="pm-panel-head"><div><span className="eyebrow">MATCHUP INTELLIGENCE</span><h3>{opponent?opponent+" vs "+position:"Opponent matchup overview"}</h3></div></div>
    {soft||tough||bestAvailable?<div className="matchup-signal-grid">
     {soft?<Signal item={soft} kind="soft"/>:<Signal item={bestAvailable} kind={bestAvailableKind==="all-tough"?"all-tough":"neutral"}/>}
     {tough&&(soft||signals.neutral)?<Signal item={tough} kind="tough"/>:null}
    </div>:<div className="pm-data-empty compact"><b>No clear matchup read yet</b><p>SmartProps is waiting for a reliable defensive sample before making a summary.</p></div>}
-   <div className="matchup-zone-list">{stats.map(x=><div className="matchup-zone-row" key={x.stat}><b>{x.label}</b><span>{rankSentence(x)}</span></div>)}</div>
-   
+   <div className="matchup-zone-list">{stats.filter(x=>x!==soft&&x!==tough).map(x=><div className="matchup-zone-row" key={x.stat}><b>{x.label}</b><span>{rankSentence(x)}</span></div>)}</div>
   </section>;
  }
 
