@@ -491,7 +491,21 @@ export default function App(){
   const recent=playerGames.slice(0,10).slice().reverse(),max=Math.max(1,...recent.map(g=>Number(g.points)||0));
   const profileMarkets=[{key:"points",label:"Points",unit:"PTS"},{key:"rebounds",label:"Rebounds",unit:"REB"},{key:"assists",label:"Assists",unit:"AST"},{key:"threes",label:"Three-pointers made",unit:"3PM"},{key:"pts_ast",label:"Points + Assists",unit:"P+A"},{key:"pts_reb",label:"Points + Rebounds",unit:"P+R"},{key:"reb_ast",label:"Rebounds + Assists",unit:"R+A"},{key:"pts_reb_ast",label:"Points + Rebounds + Assists",unit:"PRA"},{key:"steals",label:"Steals",unit:"STL"},{key:"blocks",label:"Blocks",unit:"BLK"},{key:"turnovers",label:"Turnovers",unit:"TOV"},{key:"fouls",label:"Personal fouls",unit:"PF"},{key:"ft_attempted",label:"Free throws attempted",unit:"FTA"},{key:"double_double",label:"Double-double",unit:"DD"},{key:"triple_double",label:"Triple-double",unit:"TD"}];
   const selectedProfileMarket=profileMarkets.find(m=>m.key===profileMarket)||profileMarkets[0];
-  const marketValue=g=>selectedProfileMarket.key==="double_double"?(g.double_double?1:0):selectedProfileMarket.key==="triple_double"?(g.triple_double?1:0):g[selectedProfileMarket.key]!==null&&g[selectedProfileMarket.key]!==undefined&&g[selectedProfileMarket.key]!==""&&Number.isFinite(Number(g[selectedProfileMarket.key]))?Number(g[selectedProfileMarket.key]):null;
+  const marketValue=g=>{
+   const aliases={points:["points","pts"],rebounds:["rebounds","reb"],assists:["assists","ast"],threes:["threes","three_pointers_made","three_pointers","fg3m","3pm"],steals:["steals","stl"],blocks:["blocks","blk"],turnovers:["turnovers","tov"],fouls:["fouls","personal_fouls","pf"],ft_attempted:["ft_attempted","free_throws_attempted","fta"]};
+   if(selectedProfileMarket.key==="double_double")return g.double_double===true||g.double_double===1?1:g.double_double===false||g.double_double===0?0:null;
+   if(selectedProfileMarket.key==="triple_double")return g.triple_double===true||g.triple_double===1?1:g.triple_double===false||g.triple_double===0?0:null;
+   if(["pts_ast","pts_reb","reb_ast","pts_reb_ast"].includes(selectedProfileMarket.key)){
+    const p=Number(g.points??g.pts),r=Number(g.rebounds??g.reb),a=Number(g.assists??g.ast);
+    if(selectedProfileMarket.key==="pts_ast")return Number.isFinite(p)&&Number.isFinite(a)?p+a:null;
+    if(selectedProfileMarket.key==="pts_reb")return Number.isFinite(p)&&Number.isFinite(r)?p+r:null;
+    if(selectedProfileMarket.key==="reb_ast")return Number.isFinite(r)&&Number.isFinite(a)?r+a:null;
+    return Number.isFinite(p)&&Number.isFinite(r)&&Number.isFinite(a)?p+r+a:null;
+   }
+   const keys=aliases[selectedProfileMarket.key]||[selectedProfileMarket.key];
+   for(const key of keys){const value=g[key];if(value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)))return Number(value);}
+   return null;
+  };
   const marketRows=playerGames.filter(g=>marketValue(g)!==null);
   const avgRows=marketRows.slice(0,player.games_played||marketRows.length);
   const avgValue=avgRows.length?avgRows.reduce((a,g)=>a+marketValue(g),0)/avgRows.length:null;
