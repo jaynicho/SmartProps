@@ -454,7 +454,7 @@ export default function App(){
     <div><span>Position rank</span><b>{valid(item.rank)&&Number(item.count)===30?ordinal(item.rank)+" of 30":"Not verified"}</b></div>
    </div>}
    <div className="matchup-data-note">The comparison uses the latest 10-game defensive sample and a complete 30-team league average. It describes the matchup, not a guaranteed result.</div>
-  </div>:null};
+  </div>;};
   return <section className="pm-panel matchup-read pm-dvp-first-look">
    <div className="pm-panel-head"><div><span className="eyebrow">MATCHUP INTELLIGENCE</span><h3>{opponent?opponent+" vs "+positionLabel:"Opponent matchup overview"}</h3></div></div>
    {soft||tough||bestAvailable?<div className="matchup-signal-grid">
