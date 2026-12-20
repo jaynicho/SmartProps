@@ -360,6 +360,51 @@ try:
 except Exception as exc:
     snapshot["feeds"]["season_gamelogs"] = PREVIOUS_SNAPSHOT.get("feeds", {}).get("season_gamelogs", {"ok": False, "error": str(exc), "players": []})
 
+# Historical player logs for H2H. Keep these separate from current-season form.
+# Five prior seasons are cached by stable ESPN athlete ID + season, so a trade
+# never changes the player's opponent history and completed seasons are not
+# downloaded again on every refresh.
+try:
+    current_year = season_year
+    history_feed = PREVIOUS_SNAPSHOT.get("feeds", {}).get("h2h_gamelogs", {})
+    old_players = {str(row.get("player_id")): row for row in history_feed.get("players", []) if row.get("player_id") is not None}
+    history_rows, history_errors, history_fetched = [], [], 0
+    seasons_to_keep = list(range(max(2003, current_year - 5), current_year))
+    for roster_player in roster_players:
+        pid = str(roster_player.get("id") or "")
+        if not pid:
+            continue
+        old_row = old_players.get(pid, {})
+        old_seasons = old_row.get("seasons", {}) if isinstance(old_row.get("seasons"), dict) else {}
+        season_logs = {}
+        for hist_season in seasons_to_keep:
+            cached_games = old_seasons.get(str(hist_season))
+            if isinstance(cached_games, list):
+                season_logs[str(hist_season)] = cached_games
+                continue
+            _, fetched_games, error = parse_season_gamelog(roster_player, hist_season)
+            if error:
+                history_errors.append({"player": roster_player.get("name"), "season": hist_season, "error": error[:120]})
+                continue
+            for game in fetched_games:
+                game["season"] = hist_season
+            season_logs[str(hist_season)] = fetched_games
+            history_fetched += 1
+            time.sleep(0.05)
+        combined = [game for games_for_season in season_logs.values() for game in games_for_season]
+        combined.sort(key=lambda game: game.get("date") or "", reverse=True)
+        history_rows.append({"player_id": pid, "player": roster_player.get("name"), "team": roster_player.get("team"), "seasons": season_logs, "games": combined})
+    snapshot["feeds"]["h2h_gamelogs"] = {
+        "ok": bool(history_rows), "source": "ESPN public Web API v3 (unofficial; free)",
+        "seasons_covered": seasons_to_keep, "players_count": len(history_rows),
+        "historical_seasons_fetched_this_run": history_fetched, "request_errors": len(history_errors),
+        "errors": history_errors[:20],
+        "note": "Historical regular-season box-score logs cached by stable ESPN athlete ID. Separate from current-season form; coverage is limited to the listed seasons.",
+        "players": history_rows,
+    }
+except Exception as exc:
+    snapshot["feeds"]["h2h_gamelogs"] = PREVIOUS_SNAPSHOT.get("feeds", {}).get("h2h_gamelogs", {"ok": False, "error": str(exc), "players": []})
+
 # Position splits use full-season player logs and the source's broad G/F/C labels.
 try:
     position_players = snapshot.get("feeds", {}).get("season_gamelogs", {}).get("players", [])
