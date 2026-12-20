@@ -307,6 +307,22 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:10}}>
           {["L5","L10","L15","L20","Season"].map(w=><button type="button" key={w} aria-pressed={chartWindow===w} onClick={()=>setChartWindow(w)} style={{flex:"1 1 45px",padding:"8px 4px",borderRadius:7,border:0,fontWeight:850,fontSize:12,background:chartWindow===w?"#0369a1":"#e2e8f0",color:chartWindow===w?"white":"#334155"}}>{w.toUpperCase()}</button>)}
         </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:5,marginBottom:10}}>
+          {["STREAK","SEASON","L5","L10"].map(w=>{
+            const vals=gradedGames.map(g=>Number(g[activeMarket]));
+            const sample=w==="SEASON"?vals:vals.slice(0,w==="L5"?5:10);
+            const valid=activeLine!==null&&Number.isFinite(activeLine);
+            const graded=valid?sample.filter(v=>v!==activeLine):[];
+            const hits=graded.filter(v=>v>activeLine).length;
+            let streak=0;
+            if(valid&&vals.length&&vals[0]!==activeLine){const over=vals[0]>activeLine;for(const v of vals){if(v===activeLine||(v>activeLine)!==over)break;streak++;}if(!over)streak=-streak;}
+            return <div key={w} style={{...metricCard,padding:"7px 5px",textAlign:"center"}}>
+              <div style={{fontSize:10,fontWeight:900,color:"#475569"}}>{w}</div>
+              <div style={{fontSize:19,fontWeight:950,color:"#0f172a"}}>{w==="STREAK"?(valid&&vals.length?(streak>0?"O"+streak:streak<0?"U"+Math.abs(streak):"0"):"—"):graded.length?Math.round(100*hits/graded.length)+"%":"—"}</div>
+              {w!=="STREAK"&&<div style={{fontSize:11,color:"#475569"}}>{graded.length?hits+"/"+graded.length:"—"}</div>}
+            </div>;
+          })}
+        </div>
         <div className="nfl-chart-controls" style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) minmax(0,1fr)",gap:8,marginTop:12,alignItems:"stretch"}}>
           <div className="nfl-chart-market" style={{...metricCard,padding:"9px 11px"}}><small style={{fontWeight:900,color:"#0369a1",fontSize:10}}>FANDUEL MARKET</small><div style={{fontSize:19,fontWeight:950,color:"#0f172a",lineHeight:1.2,marginTop:3}}>{fdLine?String(fdLine.line)+" OVER":"Market line unavailable"}</div><b style={{color:"#075985",fontSize:13}}>{fdLine?(Number(fdLine.odds)>0?"+":"")+fdLine.odds:"No current FanDuel line is available for this stat."}</b></div>
           <label className="nfl-chart-line" style={{...metricCard,padding:"9px 11px",fontSize:10,fontWeight:900,color:"#0369a1"}}>YOUR LINE<input type="number" step="0.5" min="0" value={manualLine} onChange={e=>setManualLine(e.target.value)} placeholder={fdLine?.line!=null?String(fdLine.line):"Enter line"} style={{display:"block",width:"100%",boxSizing:"border-box",marginTop:5,padding:"9px",border:"1px solid #94a3b8",borderRadius:7,background:"#fff",color:"#0f172a",fontSize:16}}/><button type="button" onClick={()=>setManualLine("")} style={{display:"block",width:"100%",marginTop:6,padding:"7px 8px",border:"1px solid #93c5fd",borderRadius:7,background:"#eff6ff",color:"#075985",fontWeight:900,fontSize:11}}>USE FANDUEL LINE</button></label>
