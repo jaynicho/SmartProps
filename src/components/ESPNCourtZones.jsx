@@ -47,7 +47,7 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
     <div className="szps-layout">
       <div className="szps-court-wrap">
         <div className="szps-court">
-          <svg viewBox="0 0 896 352" role="img" aria-label="Angled basketball court with live six-zone shot and defensive statistics">
+          <svg viewBox="0 0 896 352" preserveAspectRatio="none" role="img" aria-label="Angled basketball court with live six-zone shot and defensive statistics">
             <image href={courtImage} x="0" y="0" width="896" height="352" preserveAspectRatio="none"/>
             {rows.map(x => <g key={x.key}>
               <path d={`M${x.line[0]} ${x.line[1]} L${x.x} ${x.y}`} stroke={x.color} strokeWidth="1.8" fill="none" opacity=".95"/>
