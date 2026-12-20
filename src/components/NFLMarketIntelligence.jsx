@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Activity, Cloud, TrendingUp, Shield, Users, Clock3, Target, AlertTriangle } from "lucide-react";
 
 const norm = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-const pct = value => Number.isFinite(Number(value)) ? (Math.abs(Number(value)) <= 1 ? Number(value) * 100 : Number(value)) : null;
+const pct = value => value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? null : (Math.abs(Number(value)) <= 1 ? Number(value) * 100 : Number(value));
 const implied = odds => {
   const n = Number(odds);
   if (!Number.isFinite(n) || n === 0) return null;
@@ -63,8 +63,8 @@ export default function NFLMarketIntelligence({ data, propData, injuryData, game
     .sort((a,b) => (b.share ?? -1) - (a.share ?? -1)).slice(0,8), [players]);
   const sharpBookCount = new Set(propEvents.flatMap(event => (event.bookmakers || []).map(book => book.title || book.key).filter(Boolean))).size;
   const hasMultiBook = sharpBookCount > 1;
-  const routeCount = players.filter(p => Number.isFinite(Number(p.windows?.L3?.routeParticipation))).length;
-  const snapCount = players.filter(p => Number.isFinite(Number(p.windows?.L3?.snapShare))).length;
+  const routeCount = players.filter(p => p.windows?.L3?.routeParticipation != null && Number.isFinite(Number(p.windows.L3.routeParticipation))).length;
+  const snapCount = players.filter(p => p.windows?.L3?.snapShare != null && Number.isFinite(Number(p.windows.L3.snapShare))).length;
   const spreadGames = games.filter(game => Number.isFinite(Number(game.odds?.homeSpread)) || Number.isFinite(Number(game.odds?.awaySpread)));
   const weatherCount = games.filter(game => weatherByGame[String(game.id)] && !weatherByGame[String(game.id)].error).length;
   const cards = [
