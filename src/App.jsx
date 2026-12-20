@@ -398,7 +398,7 @@ export default function App(){
    <div className="court-data-note">Advantage summaries compare the player's actual field-goal percentage in each zone with the opponent's allowed percentage and league rank. This is a shot-profile matchup signal, not a guarantee or a substitute for minutes, usage, defender assignments, or the betting line.</div>
   </section>;
  }
- function PlayerDvpSummary({player,opponent,positionDefenseRows=[],hasPositionEvidence=false,dvpPosition=""}){
+ function PlayerDvpSummary({player,opponent,positionDefenseRows=[],hasPositionEvidence=false,dvpPosition="",market="points",line=null}){
   const [showData,setShowData]=useState(false);
   const position=String(dvpPosition||"").toUpperCase();
   const positionLabel=({G:"guards",PG:"point guards",SG:"shooting guards",F:"forwards",SF:"small forwards",PF:"power forwards",C:"centers"})[position]||position.toLowerCase();
@@ -415,7 +415,7 @@ export default function App(){
    const delta=valid(allowed)&&valid(leagueAvg)?Number(allowed)-Number(leagueAvg):null;
    return {stat,label:({points:"Points",rebounds:"Rebounds",assists:"Assists"})[stat],allowed,leagueAvg,rank,count,
     tier:dvpTier(rank,count),tierL20:dvpTier(rankL20,countL20),tierSeason:dvpTier(rankSeason,countSeason),
-    playerAvg,recentAvg,delta,sample:row?.[stat+"_games_l10"]??0};
+    playerAvg,recentAvg,delta,edgePct:valid(leagueAvg)&&Number(leagueAvg)!==0&&valid(allowed)?(Number(allowed)-Number(leagueAvg))/Number(leagueAvg)*100:null,sample:row?.[stat+"_games_l10"]??0};
   }).filter(x=>valid(x.allowed));
   const signals=selectDvpMatchupSignals(stats);
   const soft=signals.soft,tough=signals.toughest,bestAvailable=signals.bestAvailable,bestAvailableKind=signals.bestAvailableKind;
@@ -430,14 +430,19 @@ export default function App(){
    const matchup=x.tier==="soft"?"That gives "+playerName+" a potentially favourable matchup.":x.tier==="tough"?"That points to a tougher-than-average matchup for "+playerName+".":"That makes this a fairly average matchup for "+playerName+".";
    return playerPart+opponent+" allow "+fmt(x.allowed)+" "+x.label.toLowerCase()+" per game to "+positionLabel+", compared with "+fmt(x.leagueAvg)+" league-wide ("+comparison+"). "+matchup;
   };
-  const Signal=({item,kind})=>item?<div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"||kind==="all-tough"?"disadvantage":"neutral")}>
+  const Signal=({item,kind})=>{if(!item)return null;
+   const aliases={points:["points","pts"],rebounds:["rebounds","reb"],assists:["assists","ast"]};
+   const values=(player?.games||[]).slice(0,10).map(game=>{for(const key of (aliases[item.stat]||[item.stat])){const value=game?.[key];if(value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)))return Number(value);}return null;}).filter(value=>value!==null);
+   const decided=values.filter(value=>value!==Number(line));
+   const probability=market===item.stat&&valid(line)&&decided.length>=5?decided.filter(value=>value>Number(line)).length/decided.length*100:null;
+   return <div className={"matchup-signal "+(kind==="soft"?"advantage":kind==="tough"||kind==="all-tough"?"disadvantage":"neutral")}>
    <small>{kind==="soft"?"POTENTIALLY FAVOURABLE MATCHUP":kind==="tough"?"TOUGHEST MATCHUP":kind==="all-tough"?"NO CLEAR DEFENSIVE OPENING":"MATCHUP OVERVIEW"}</small>
    <h3 className="matchup-player-name">{player?.player||player?.name||"Player"}</h3>
    <p>{rankSentence(item)}</p>
    <div className="matchup-stat-pills">
     <span><small>DEF VS {position}</small><b>{valid(item.rank)?ordinal(item.rank)+" / 30":"—"}</b></span>
-    <span><small>EDGE</small><b>{valid(item.edgePct)?(Number(item.edgePct)>0?"+":"")+Number(item.edgePct).toFixed(1)+"%":"—"}</b></span>
-    <span><small>PROB</small><b>{valid(item.probability)?Number(item.probability).toFixed(1)+"%":"—"}</b></span>
+    <span><small>EDGE VS LEAGUE</small><b>{valid(item.edgePct)?(Number(item.edgePct)>0?"+":"")+Number(item.edgePct).toFixed(1)+"%":"—"}</b></span>
+    <span><small>PROB · L10</small><b>{valid(probability)?probability.toFixed(1)+"%":"—"}</b></span>
    </div>
    <button type="button" className="matchup-show-data" onClick={()=>setShowData(v=>!v)} aria-expanded={showData}>{showData?"Hide data":"Show data"} <span>{showData?"−":"＋"}</span></button>
    {showData&&<div className="matchup-supporting-data">
@@ -449,7 +454,7 @@ export default function App(){
     <div><span>Position rank</span><b>{valid(item.rank)&&Number(item.count)===30?ordinal(item.rank)+" of 30":"Not verified"}</b></div>
    </div>}
    <div className="matchup-data-note">The comparison uses the latest 10-game defensive sample and a complete 30-team league average. It describes the matchup, not a guaranteed result.</div>
-  </div>:null;
+  </div>:null};
   return <section className="pm-panel matchup-read pm-dvp-first-look">
    <div className="pm-panel-head"><div><span className="eyebrow">MATCHUP INTELLIGENCE</span><h3>{opponent?opponent+" vs "+positionLabel:"Opponent matchup overview"}</h3></div></div>
    {soft||tough||bestAvailable?<div className="matchup-signal-grid">
@@ -538,7 +543,7 @@ export default function App(){
   return <div className="pm-profile"><div className="pm-profile-crumb"><button className="pm-crumb-back" onClick={()=>navigateSection("Player Props")}>← BACK TO PLAYER PROPS</button><span>/</span><b>{player.player.toUpperCase()}</b></div>
   <section className="pm-player-hero pm-player-banner" style={{"--team-accent":teamAccent}}><div className="pm-avatar pm-player-photo"><span className="pm-photo-fallback">#{jerseyNumber||"—"}</span><img src={`https://a.espncdn.com/i/headshots/nba/players/full/${player.player_id}.png`} alt={`${player.player} portrait`} onError={e=>{e.currentTarget.style.display="none";e.currentTarget.parentElement.classList.add("photo-missing");}}/></div><div className="pm-player-identity"><div className="eyebrow">PLAYER PROFILE / 2026–27</div><h2>{player.player}</h2><p>{player.team} · {player.position||"NBA"} · {player.games_played||0} games {opponent?"· vs "+opponent:""}</p><div className="pm-banner-meta"><span>#{jerseyNumber||"—"} JERSEY</span><span>{teamAbbr}</span><span>{opponent?"VS "+(abbr||"OPP"):"NO GAME"}</span></div></div><div className="pm-banner-team"><img src={`https://a.espncdn.com/i/teamlogos/nba/500/${String(teamAbbr).toLowerCase()}.png`} alt={`${player.team} logo`} onError={e=>{e.currentTarget.style.display="none";}}/><b>{teamAbbr}</b></div></section>
   
-  <PlayerDvpSummary player={player} opponent={opponent} positionDefenseRows={positionDefenseRows} hasPositionEvidence={playerHasPositionEvidence} dvpPosition={playerDvpPosition}/>
+  <PlayerDvpSummary player={player} opponent={opponent} positionDefenseRows={positionDefenseRows} hasPositionEvidence={playerHasPositionEvidence} dvpPosition={playerDvpPosition} market={profileMarket} line={researchLine}/>
   <ESPNCourtZones profile={espnPlayerProfile} defense={zoneDefense} opponentCode={code} opponentName={opponent || "Opponent"} />
   <UnifiedPlayerResearch chartRange={profileChartRange} onChartRangeChange={setProfileChartRange} historicalGames={h2hMap.get(String(player.player_id))||[]} player={player} opponent={opponent} market={profileMarket} markets={profileMarkets} onMarketChange={setProfileMarket} marketValue={marketValue} marketRows={marketRows} games={playerGames} line={researchLine} odds={researchOdds} quotes={lines.filter(o=>(oddsMarketByProfile[profileMarket]||[]).includes(o.provider_market||o.market))} injury={injury} positionDefenseRows={positionDefenseRows} dvpPosition={playerDvpPosition} roster={roster} seasonProfiles={season} oddsFeed={odds} teamDefenseRows={feeds.team_defense?.teams||[]} playerPositions={feeds.position_defense?.player_positions||{}} slateGames={games} injuries={feeds.injuries?.items||[]} dataUpdatedAt={snapshot?.generated_at||""} onSelectPlayer={name=>{const p=roster.find(x=>String(x.name||"").toLowerCase()===String(name||"").toLowerCase());if(p)selectPlayer(p.id,"Player Profile");}} />
   <div className="pm-profile-columns" style={{gridTemplateColumns:"minmax(0,1fr)"}}>
