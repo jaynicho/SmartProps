@@ -2,8 +2,8 @@ import React, { useMemo } from "react";
 import "./ShotZoneCourt.css";
 
 export const SMARTPROPS_RANK_TIERS = [
-  { key: "toughest", label: "Toughest", range: "1–5", min: 1, max: 5, color: "#8B0000" },
-  { key: "tough", label: "Tough", range: "6–10", min: 6, max: 10, color: "#F28C28" },
+  { key: "toughest", label: "Toughest", range: "1–5", min: 1, max: 5, color: "#b91c3c" },
+  { key: "tough", label: "Tough", range: "6–10", min: 6, max: 10, color: "#e07a24" },
   { key: "middle", label: "Middle", range: "11–20", min: 11, max: 20, color: "#e9c65d" },
   { key: "soft", label: "Soft", range: "21–30", min: 21, max: 30, color: "#45c995" },
   { key: "unranked", label: "Unranked", range: null, min: null, max: null, color: "#49a9e8" },
@@ -39,10 +39,10 @@ export default function ShotZoneCourt({ zones = [], filterMode = "all", selected
     <span className={mobile?"sz-mobile-top":"sz-callout-main"}><strong>{z.label}</strong><span>{z.fgPct == null ? "—" : Number(z.fgPct).toFixed(1)+"%"}</span></span>
     <span className={mobile?"sz-mobile-meta":"sz-callout-sub"}>{z.fga ?? 0} FGA · {z.rank == null ? "Unranked" : "#"+z.rank} · {z.difficulty}</span>
   </button>;
-  return <section className="sz-court-shell" aria-label="Shot zone efficiency">
-    <header className="sz-court-header"><h2 className="sz-court-title">SHOT ZONE EFFICIENCY</h2><p className="sz-court-subtitle">{visible.length ? totalFga.toLocaleString()+" Total Field Goal Attempts" : "No shot-zone data available"}</p></header>
+  return <section className="sz-court-shell" aria-label="NBA shot-location intelligence zones">
+    <header className="sz-court-header"><h2 className="sz-court-title">NBA SHOT-LOCATION INTELLIGENCE</h2><p className="sz-court-subtitle">{visible.length ? totalFga.toLocaleString()+" Total Field Goal Attempts" : "No shot-zone data available"}</p></header>
     <div className="sz-court-stage">
-      <svg className="sz-court-svg" viewBox="0 0 1200 620" role="img" aria-label="Perspective basketball half court with six shot zones">
+      <svg className="sz-court-svg" viewBox="0 0 1200 620" role="img" aria-label="NBA half court with six non-overlapping shot-location zones">
         <defs>
           <linearGradient id="szWoodDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b98a55"/><stop offset="1" stopColor="#9c6f3e"/></linearGradient>
           <linearGradient id="szCourtTurf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e6e9e7"/><stop offset="1" stopColor="#cbd2cf"/></linearGradient>
@@ -70,6 +70,6 @@ export default function ShotZoneCourt({ zones = [], filterMode = "all", selected
       <div className="sz-callouts-desktop">{visible.map(z=>callout(z))}</div>
     </div>
     <div className="sz-callouts-mobile">{visible.map(z=>callout(z,true))}</div>
-    <footer className="sz-court-legend">{SMARTPROPS_RANK_TIERS.map(t=><span className="sz-legend-item" key={t.key}><i style={{background:t.color}}/>{t.label}{t.range?" · "+t.range:""}</span>)}<span className="sz-legend-note">Solid fill = defensive rank category</span></footer>
+    <footer className="sz-court-legend">{SMARTPROPS_RANK_TIERS.map(t=><span className="sz-legend-item" key={t.key}><i style={{background:t.color}}/>{t.label}{t.range?" · "+t.range:""}</span>)}<span className="sz-legend-note">Zone fill = defensive rank category</span></footer>
   </section>;
 }
