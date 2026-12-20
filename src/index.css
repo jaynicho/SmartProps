@@ -3105,3 +3105,22 @@
   #root .sp-app .sz-matte-module .sz-top-zone{min-height:64px;padding:10px 12px!important}
   #root .sp-app .sz-matte-module .sz-card-top b{font-size:12px!important}
 }
+
+
+/* Permanent light-grey SmartProps theme: neutral surfaces across every page. */
+:root{color-scheme:light!important;background:#eef1f4!important;color:#263442!important}
+#root,.sp-app,.sp-app.light-mode{background:#eef1f4!important;color:#263442!important}
+.sp-app.light-mode .shell,.sp-app.light-mode .workspace,.sp-app.light-mode .pm-home,.sp-app.light-mode .pm-profile{background:transparent!important}
+.sp-app.light-mode :is(.sz-propseason,.szps-summary>div,.szps-segment,.szps-zone-row,.szps-detail,.court-card,.court-placeholder,.zone-cell,.trend,.game-card,.metric,.slip-row,.source-note,.slate-date-card,.quick-stat,.overview-grid>*,.slate-column,.board-column,.matchup-tile,.team-chip,.prop-board-row,.research-shortcuts){background:#f4f6f8!important;border-color:#d4dce3!important;color:#263442!important;box-shadow:none!important}
+.sp-app.light-mode .sz-propseason :is(h1,h2,h3,h4,b,strong,span,p,small,label){color:#263442!important}
+.sp-app.light-mode .sz-propseason .szps-segment button{background:#e8edf1!important;color:#344454!important;border:1px solid #d0d9e0!important}
+.sp-app.light-mode .sz-propseason .szps-segment button.active{background:#dcefe4!important;color:#155b35!important;border-color:#9acfab!important}
+.sp-app.light-mode .sz-propseason .szps-court{background:#e8edf1!important;border-color:#cbd5dd!important}
+.sp-app.light-mode .sz-propseason .szps-zone-row.selected{background:#e8f0f5!important}
+.sp-app.light-mode .sp-theme-toggle{display:none!important}
+.sp-app.light-mode :is(.panel,.pm-panel,.pm-games-section,.pm-court-module,.pm-filters,.pm-data-state,.pm-no-lines,.pm-data-empty,.pm-unified-research,.pm-roster-team,.pm-roster-controls){background:#f4f6f8!important;border-color:#d4dce3!important;color:#263442!important;box-shadow:none!important}
+.sp-app.light-mode :is(.table-wrap,table,th,td){border-color:#d7dfe5!important}
+.sp-app.light-mode th{background:#e9eef2!important;color:#526273!important}
+.sp-app.light-mode td{color:#344454!important}
+.sp-app.light-mode :is(.pm-player-card,.pm-game-card,.pm-roster-player,.pm-template-player-line,.pm-line-item,.pm-research-stat,.pm-research-hit,.pm-market-summary>div,.pm-court-summary>div,.pm-court-zone-card){background:#fff!important;border-color:#d7dfe5!important;color:#263442!important;box-shadow:none!important}
+.sp-app.light-mode :is(.input,.select,textarea,input){background:#fff!important;color:#17212b!important;border-color:#cbd5dd!important}
