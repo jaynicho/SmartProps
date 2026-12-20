@@ -117,7 +117,9 @@ function summarizeGames(games) {
   const result = {};
   for (const key of keys) {
     const values = games.map(g => g[key]).filter(Number.isFinite);
-    result[key] = values.length ? Number((values.reduce((a,b)=>a+b,0)/values.length).toFixed(2)) : null;
+    const average = values.length ? values.reduce((a,b)=>a+b,0)/values.length : null;
+    const precision = key === "targetShare" || key === "touchShare" ? 4 : 2;
+    result[key] = average === null ? null : Number(average.toFixed(precision));
   }
   result.gamesPlayed = games.length;
   return result;
