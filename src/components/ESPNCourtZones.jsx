@@ -48,19 +48,19 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
       <div className="szps-court-wrap">
         <div className="szps-court">
           <svg viewBox="0 0 896 352" preserveAspectRatio="none" role="img" aria-label="Angled basketball court with live six-zone shot and defensive statistics">
-            <image href={courtImage} x="0" y="0" width="896" height="352" preserveAspectRatio="none"/>
+            <image className="szps-court-photo" href={courtImage} x="0" y="0" width="896" height="352" preserveAspectRatio="none"/>
             {rows.map(x => <g key={x.key}>
               <path d={`M${x.line[0]} ${x.line[1]} L${x.x} ${x.y}`} stroke={x.color} strokeWidth="1.8" fill="none" opacity=".95"/>
-              <rect x={x.box[0]} y={x.box[1]} width={x.box[2]} height={x.box[3]} rx="7" fill="#101b29" stroke={x.color} strokeWidth="1.4"/>
-              <text x={x.box[0]+10} y={x.box[1]+16} fill="#f5f8fc" fontSize="10" fontWeight="800">{x.short} · {mode === "player" ? "PLAYER" : (x.rank == null ? "UNRANKED" : `DEF #${x.rank} · ${tierLabel(x.rank)}`)}</text>
-              <text x={x.box[0]+10} y={x.box[1]+32} fill="#c9d7e4" fontSize="10">{fmt(x.playerPct)} FG · {x.p?.fga ?? "—"} FGA</text>
-              <circle cx={x.x} cy={x.y} r="19" fill="#0a1724" stroke={x.color} strokeWidth="3"/>
-              <text x={x.x} y={x.y+4} textAnchor="middle" fill="#fff" fontSize="10" fontWeight="900">{fmt(x.playerPct)}</text>
+              <rect x={x.box[0]} y={x.box[1]} width={x.box[2]} height={x.box[3]} rx="7" fill="#edf1f4" stroke={x.color} strokeWidth="1.4"/>
+              <text x={x.box[0]+10} y={x.box[1]+16} fill="#243444" fontSize="10" fontWeight="800">{x.short} · {mode === "player" ? "PLAYER" : (x.rank == null ? "UNRANKED" : `DEF #${x.rank} · ${tierLabel(x.rank)}`)}</text>
+              <text x={x.box[0]+10} y={x.box[1]+32} fill="#425466" fontSize="10">{fmt(x.playerPct)} FG · {x.p?.fga ?? "—"} FGA</text>
+              <circle cx={x.x} cy={x.y} r="19" fill="#edf1f4" stroke={x.color} strokeWidth="3"/>
+              <text x={x.x} y={x.y+4} textAnchor="middle" fill="#243444" fontSize="10" fontWeight="900">{fmt(x.playerPct)}</text>
               <circle cx={x.x} cy={x.y} r="23" fill="transparent" stroke="#fff" strokeOpacity=".4" strokeWidth="1"/>
               <rect x={x.box[0]-2} y={x.box[1]-2} width={x.box[2]+4} height={x.box[3]+4} rx="8" fill="transparent" stroke={selected === x.key ? "#fff" : "transparent"} strokeWidth="2" onClick={() => setSelected(x.key)} style={{cursor:"pointer"}}/>
             </g>)}
-            <rect x="119" y="310" width="658" height="26" rx="7" fill="#101b29" stroke="#40536a"/>
-            <circle cx="135" cy="323" r="4" fill={COLORS.toughest}/><text x="145" y="327" fill="#d7e1eb" fontSize="9">Toughest 1–5</text>
+            <rect x="119" y="310" width="658" height="26" rx="7" fill="#edf1f4" stroke="#c5cfd8"/>
+            <circle cx="135" cy="323" r="4" fill={COLORS.toughest}/><text x="145" y="327" fill="#425466" fontSize="9">Toughest 1–5</text>
             <circle cx="235" cy="323" r="4" fill={COLORS.tough}/><text x="245" y="327" fill="#d7e1eb" fontSize="9">Tough 6–10</text>
             <circle cx="330" cy="323" r="4" fill={COLORS.middle}/><text x="340" y="327" fill="#d7e1eb" fontSize="9">Middle 11–20</text>
             <circle cx="440" cy="323" r="4" fill={COLORS.soft}/><text x="450" y="327" fill="#d7e1eb" fontSize="9">Soft 21–30</text>
