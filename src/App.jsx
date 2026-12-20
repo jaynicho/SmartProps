@@ -372,8 +372,8 @@ export default function App(){
        <text x="285" y="390">MID-RANGE</text><text x="615" y="390">MID-RANGE</text>
        <text x="450" y="615">ABOVE THE BREAK 3</text>
       </g>
-      <g className="sz-bubbles">{visible.map(badge)}</g>
      </g>
+     <g className="sz-bubbles">{visible.map(badge)}</g>
     </svg></div>
     <div className="sz-mobile-zones">{visible.map(x=><div key={x.key} className="sz-mobile-zone" data-def-rank={x.rank??"unranked"} style={{borderLeftColor:x.color,"--zone-color":x.color}}><b>{x.label}</b><span>{fmt(x.pct)} FG · {x.attempts} FGA</span><small style={{color:x.rank===null?"#526477":x.rank<=5?"#a51d22":x.rank<=10?"#a34617":x.rank<=20?"#775600":"#116a45"}}>{x.rank===null?"Defense unranked":"DEF #"+x.rank+"/30 · "+x.status}</small></div>)}</div>
     <div className="sz-legend"><span><i style={{background:"#F0645A"}}/>Toughest · 1–5</span><span><i style={{background:"#F28A55"}}/>Tough · 6–10</span><span><i style={{background:"#F0C653"}}/>Middle · 11–20</span><span><i style={{background:"#42D39A"}}/>Soft · 21–30</span><span><i style={{background:"#48A9E8"}}/>Unranked</span></div>
