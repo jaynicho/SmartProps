@@ -144,22 +144,38 @@ export default function App(){
   </button>})}
   
   </div></div>)}
-  <div className="pm-game-grid" style={{marginTop:12}}>{matchups.length?[matchups.find(x=>String(x.id)===nbaGameTab)||matchups[0]].map(g=><button className="pm-game-card pm-game-card-updated" key={g.id} onClick={()=>navigateGame(g.away,g.home)} style={{display:"block",width:"100%",padding:0,overflow:"hidden",background:"#fff",color:"#172b42",border:"1px solid #cbd8e5",borderRadius:18,boxShadow:"0 5px 18px rgba(25,50,75,.09)",textAlign:"left"}}>
-   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 15px",background:"#edf5fc",borderBottom:"1px solid #d7e4ef"}}><span style={{fontSize:11,fontWeight:800,letterSpacing:".08em",color:"#315b7e"}}>GAME CENTER</span><span style={{fontSize:11,fontWeight:700,color:"#315b7e"}}>{g.time} ET · {g.status}</span></div>
-   <div style={{display:"grid",gridTemplateColumns:"1fr auto 1fr",alignItems:"center",gap:8,padding:"17px 14px 14px"}}>
-    <div style={{display:"grid",justifyItems:"center",gap:6}}><img src={"https://a.espncdn.com/i/teamlogos/nba/500/"+nbaLogoCode(roster.find(p=>p.team===g.away)?.team_abbreviation)+".png"} alt="" style={{width:48,height:48,objectFit:"contain"}}/><b style={{fontSize:13,textAlign:"center",color:"#172b42"}}>{g.away}</b><small style={{color:"#62778c"}}>AWAY</small></div>
-    <div style={{textAlign:"center",minWidth:65}}><b style={{fontSize:14,color:"#7890a6"}}>@</b><div style={{fontSize:10,fontWeight:800,color:"#315b7e",marginTop:5}}>MATCHUP</div></div>
-    <div style={{display:"grid",justifyItems:"center",gap:6}}><img src={"https://a.espncdn.com/i/teamlogos/nba/500/"+nbaLogoCode(roster.find(p=>p.team===g.home)?.team_abbreviation)+".png"} alt="" style={{width:48,height:48,objectFit:"contain"}}/><b style={{fontSize:13,textAlign:"center",color:"#172b42"}}>{g.home}</b><small style={{color:"#62778c"}}>HOME</small></div>
-   </div>
-   <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:1,background:"#dce6ef",borderTop:"1px solid #dce6ef",borderBottom:"1px solid #dce6ef"}}>{[["GAME TOTAL",g.total===null?"—":g.total],["AWAY PROJ",g.awayProj??"—"],["HOME PROJ",g.homeProj??"—"]].map(([label,value])=><div key={label} style={{padding:"10px 6px",background:"#f7fafc",textAlign:"center"}}><small style={{display:"block",fontSize:9,fontWeight:800,color:"#71869a",letterSpacing:".06em"}}>{label}</small><b style={{display:"block",fontSize:15,color:"#203c56",marginTop:3}}>{value}</b></div>)}</div>
-   <div style={{padding:"12px 14px 5px"}}><div style={{fontSize:10,fontWeight:800,letterSpacing:".08em",color:"#55738e",marginBottom:8}}>MATCHUP PLAYER SPOTLIGHTS</div>
-   {[[g.away,g.awayBest,g.awayLineup],[g.home,g.homeBest,g.homeLineup]].map(([team,best,lineup])=><div key={team} style={{padding:"10px 0",borderTop:"1px solid #e4ebf1"}}>
-    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}><b style={{fontSize:12,color:"#203c56"}}>{team}</b><span style={{fontSize:9,fontWeight:800,color:best?.qualified?"#16734a":"#6b7785",background:best?.qualified?"#e6f6ed":"#eef2f6",padding:"4px 7px",borderRadius:20}}>{best?(best.qualified?"QUALIFIED EDGE":"NOT QUALIFIED"):"NO VERIFIED PROP"}</span></div>
-    {best&&(matchupFilter==="all"||best.qualified)?<><div style={{fontSize:14,fontWeight:800,color:"#172b42",marginTop:6}}>{best.player}</div><div style={{fontSize:11,color:"#315b7e",fontWeight:700,marginTop:3}}>{best.market.toUpperCase()} OVER {best.line} · {formatOdds(best.odds)} · FanDuel</div><div style={{fontSize:10,color:"#63798d",marginTop:4}}>{best.position} · DvP {best.rank===null?"pending":"#"+best.rank+"/30"} · L5 {best.minutes.toFixed(1)} MPG</div>{!best.qualified&&<div style={{fontSize:10,color:"#78899a",marginTop:4}}>{best.reason||"Does not meet all qualification requirements."}</div>}</>:<div style={{fontSize:11,color:"#71869a",marginTop:5}}>{matchupFilter==="qualified"?"No qualified player for this team.":"No active rotation player with verified minutes and a matching line."}</div>}
-    <div style={{fontSize:10,color:"#6b7f91",marginTop:7}}>{lineup.status==="Confirmed"?"CONFIRMED STARTERS":lineup.status==="Expected"?"EXPECTED STARTERS":"STARTERS NOT ANNOUNCED"} · {(lineup.status==="Confirmed"?lineup.confirmed:lineup.expected||[]).length?((lineup.status==="Confirmed"?lineup.confirmed:lineup.expected).map(p=>p.name+(p.injury_status?" ("+p.injury_status+")":"")).join(" · ")):"No verified lineup posted."}</div>
-   </div>)}</div>
-   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"11px 14px",background:"#f4f8fb",borderTop:"1px solid #e0e8ef",fontSize:10,color:"#5d7488"}}><span>{g.total===null?"Game odds unavailable":"Odds source: "+g.provider}</span><b style={{color:"#2671a8"}}>OPEN GAME PLAYER PROPS →</b></div>
-  </button>):<div className="empty">No games in the latest scoreboard snapshot.</div>}</div>
+  <div className="pm-game-grid" style={{marginTop:12}}>{matchups.length?[matchups.find(x=>String(x.id)===nbaGameTab)||matchups[0]].map(g=>{
+   const renderTeam=(team,side,best,lineup)=>{
+    const abbr=roster.find(p=>p.team===team)?.team_abbreviation||"";
+    const soft=best&&Number(best.rank)>=21&&Number(best.rank)<=30;
+    const starters=lineup.status==="Confirmed"?lineup.confirmed:lineup.expected||[];
+    const sample=Number(best?.rank)>=21?"L10":"";
+    return <div key={team} style={{padding:"15px 14px",borderBottom:"1px solid #e5eaf0"}}>
+     <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto auto auto",alignItems:"center",gap:12}}>
+      <div style={{display:"flex",alignItems:"center",gap:12,minWidth:0}}><img src={"https://a.espncdn.com/i/teamlogos/nba/500/"+nbaLogoCode(abbr)+".png"} alt="" onError={e=>{e.currentTarget.style.visibility="hidden";}} style={{width:48,height:48,objectFit:"contain",flex:"0 0 auto"}}/><div style={{minWidth:0}}><b style={{display:"block",fontSize:16,color:"#172033"}}>{team}</b><span style={{display:"block",fontSize:12,color:"#64748b",marginTop:3}}>{side.toUpperCase()} · PROJ {side==="away"?(g.awayProj??"—"):(g.homeProj??"—")}</span></div></div>
+      <div style={{textAlign:"center"}}><small style={{display:"block",fontSize:10,color:"#94a3b8",fontWeight:800}}>SPREAD</small><b style={{fontSize:14,color:"#26364b"}}>{side==="away"?(g.awaySpread??"—"):(g.homeSpread??"—")}</b></div>
+      <div style={{textAlign:"center"}}><small style={{display:"block",fontSize:10,color:"#94a3b8",fontWeight:800}}>ML</small><b style={{fontSize:14,color:"#475569"}}>{formatOdds(side==="away"?g.awayML:g.homeML)}</b></div>
+      <div style={{textAlign:"center"}}><small style={{display:"block",fontSize:10,color:"#94a3b8",fontWeight:800}}>TOTAL</small><b style={{fontSize:14,color:"#26364b"}}>{(side==="away"?"O ":"U ")+(g.total??"—")}</b></div>
+     </div>
+     <div style={{marginTop:14,padding:"15px 14px",borderRadius:17,border:soft?"2px solid #a7ead4":"1px solid #e2e8f0",borderLeft:soft?"6px solid #16b981":"1px solid #e2e8f0",background:soft?"#f4fbf8":"#f8fafc"}}>
+      {soft?<><div style={{display:"inline-block",padding:"5px 10px",borderRadius:9,background:"#d9f4eb",border:"1px solid #91e2ca",color:"#087b5a",fontSize:11,fontWeight:900,letterSpacing:".04em"}}>SOFT SPOT · #{best.rank}/30</div>
+       <div style={{fontSize:19,fontWeight:850,color:"#172033",marginTop:9}}>{best.player}</div>
+       <div style={{fontSize:13,color:"#64748b",marginTop:3}}>{best.position||"Position"} · L5 {best.minutes>0?best.minutes.toFixed(1)+" MPG":"minutes unavailable"} · DvP #{best.rank}/30</div>
+       <div style={{display:"inline-flex",alignItems:"center",gap:9,marginTop:12,padding:"9px 12px",borderRadius:13,border:"1px solid #a7ead4",background:"#fff"}}><b style={{fontSize:13,color:"#172033"}}>{String(best.market).toUpperCase()} O {best.line}</b><span style={{fontSize:12,color:"#94a3b8"}}>FanDuel</span><b style={{padding:"6px 9px",borderRadius:9,background:"#07966e",color:"#fff",fontSize:14}}>{formatOdds(best.odds)}</b></div>
+       <div style={{marginTop:12,paddingTop:11,borderTop:"1px solid #c9eee1",fontSize:13,lineHeight:1.45,color:"#17664f"}}>✓ {best.reason||"Verified positional defensive rank indicates a soft matchup."}</div>
+      </>:<div style={{fontSize:13,color:"#64748b",fontWeight:650}}>{best?"No verified soft positional matchup for this player.":"No verified FanDuel player prop is available for this team."}</div>}
+     </div>
+     <div style={{marginTop:14,padding:14,border:"1px solid #e2e8f0",borderRadius:15,background:"#f8fafc"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:10}}><b style={{fontSize:12,color:"#94a3b8",letterSpacing:".04em"}}>{lineup.status==="Confirmed"?"CONFIRMED STARTING FIVE":"EXPECTED STARTING FIVE"}</b><span style={{fontSize:11,color:"#dc3655",fontWeight:800}}>{lineup.status==="Confirmed"||lineup.status==="Expected"?"": "LINEUP NOT POSTED"}</span></div>
+      {starters.length?<div style={{display:"flex",flexWrap:"wrap",gap:7}}>{starters.slice(0,5).map((p,i)=><span key={p.id||p.name||i} style={{padding:"7px 10px",borderRadius:11,border:"1px solid #e0e6ed",background:"#fff",fontSize:12,color:"#263449"}}><b style={{color:"#94a3b8",marginRight:6}}>{p.position||["PG","SG","SF","PF","C"][i]}</b>{p.name}</span>)}</div>:<div style={{fontSize:12,color:"#64748b"}}>No verified starting five is available yet.</div>}
+     </div>
+    </div>;
+   };
+   return <section className="pm-game-card pm-game-card-updated" key={g.id} style={{display:"block",width:"100%",padding:0,overflow:"hidden",background:"#fff",color:"#172b42",border:"1px solid #dce4ec",borderRadius:18,boxShadow:"0 4px 16px rgba(25,50,75,.07)"}}>
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"13px 15px",background:"#f8fafc",borderBottom:"1px solid #e2e8f0"}}><b style={{fontSize:13,color:"#334155"}}>{g.time} ET</b><b style={{fontSize:15,color:"#475569"}}>O/U {g.total??"—"}</b><span style={{padding:"6px 10px",borderRadius:30,background:"#d9f4eb",border:"1px solid #91e2ca",color:"#087b5a",fontSize:11,fontWeight:900}}>● SOFTEST MATCHUPS</span></div>
+    <div style={{display:"grid",gridTemplateColumns:"1fr",gap:0}}>{renderTeam(g.away,"away",g.awayBest,g.awayLineup)}{renderTeam(g.home,"home",g.homeBest,g.homeLineup)}</div>
+   </section>;
+  }):<div className="empty">No games in the latest scoreboard snapshot.</div>}</div>
   {activeGame&&<NBASoftestMatchups games={[activeGame]} rows={positionDefenseRows} ready={officialDvpReady}/>}
   </section>
   <div className="pm-board-head"><div><span className="eyebrow">DVP + PLAYER FORM + FANDUEL PRICE</span><h3>Best DvP value on today's slate</h3><p>Only verified defensive soft spots with supporting player evidence. No forced picks.</p></div><span className="pm-count">{qualifiedCount} QUALIFIED</span></div>
