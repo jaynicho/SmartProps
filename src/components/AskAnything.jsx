@@ -30,6 +30,21 @@ function summarize(games,field,line,side,count){
 export default function AskAnything({roster=[],season=[],odds,positionDefenseRows=[],teamDefenseRows=[],playerPositions={},games=[],injuries=[],dataUpdatedAt="",onSelectPlayer,contextPlayer=null,compact=false,initialLeague="NBA",nflData=null,nflPropData=null,nflInjuryData=null}){
  const [league,setLeague]=useState(initialLeague),[question,setQuestion]=useState(""),[messages,setMessages]=useState([]),[chartRange,setChartRange]=useState("L10"),[analysis,setAnalysis]=useState(null);
  const [nflFeeds,setNflFeeds]=useState({data:nflData,props:nflPropData,injuries:nflInjuryData,loading:false,error:""});
+ const [promptVisit,setPromptVisit]=useState(0);
+ const promptPlayerKey=league+"|"+normalizePlayerName(contextPlayer?.name||contextPlayer?.player||"");
+ const promptVisitKey=useRef("");
+ useEffect(()=>{
+  if(!contextPlayer)return;
+  if(promptVisitKey.current===promptPlayerKey)return;
+  promptVisitKey.current=promptPlayerKey;
+  let visit=0;
+  try{
+   const storageKey="smartprops-ai-prompt-visits:"+promptPlayerKey;
+   visit=Number(sessionStorage.getItem(storageKey)||0);
+   sessionStorage.setItem(storageKey,String(visit+1));
+  }catch{}
+  setPromptVisit(visit);
+ },[promptPlayerKey,contextPlayer]);
  const geminiProcessed=useRef(new Set());
  const nflConversationRef=useRef({playerName:"",marketKey:"",side:"over",line:null});
  useEffect(()=>{
@@ -326,7 +341,7 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
  const contextPosition=String(contextPlayer?.position||"").toUpperCase();
  const contextName=contextPlayer?.name||contextPlayer?.player||"this player";
  const promptSeed=normalizePlayerName(contextName).split("").reduce((sum,char)=>sum+char.charCodeAt(0),0);
- const promptVariant=promptSeed%3;
+ const promptVariant=(promptSeed+promptVisit)%3;
  const nflPromptSets=contextPosition==="QB"?[
   [`Check ${contextName}’s passing-yard line against recent volume and opponent coverage.`,`Where can ${contextName} attack this defense: short, intermediate or deep passing?`,`How could pressure and game script change ${contextName}’s passing attempts?`],
   [`Is ${contextName}’s passing-touchdown prop supported by recent red-zone production?`,`Which defensive weaknesses give ${contextName} the clearest passing advantage?`,`How do receiver injuries affect ${contextName}’s passing outlook?`],
