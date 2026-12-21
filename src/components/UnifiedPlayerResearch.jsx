@@ -43,6 +43,22 @@ export default function UnifiedPlayerResearch({chartRange:chartRangeProp,onChart
  const logoCode=value=>teamCodes[String(value||"").trim().toUpperCase()]||teamNames[normalize(value)]||teamCodes[String(value||"").trim().slice(0,3).toUpperCase()]||null;
  return <section className="pm-panel pm-unified-research">
   <div className="pm-panel-head"><div><span className="eyebrow">UNIFIED PLAYER RESEARCH</span><h3>{player.player} · Game log & matchup</h3></div><span className="pm-panel-meta">{player.team} · {player.position||"POSITION N/A"}</span></div>
+  {String(player.sport||"").toUpperCase()!=="NFL" && (["points","rebounds","assists"].includes(market)) && (()=>{
+   const statLabel=market.charAt(0).toUpperCase()+market.slice(1);
+   const seasonAvg=num(player.season_averages?.[market])??avg(allGames);
+   const l5=avg(allGames.slice(0,5)),l10=avg(allGames.slice(0,10));
+   const rank=current?.[market+"_allowed_rank_l10"], count=current?.[market+"_allowed_rank_count_l10"];
+   const allowed=num(current?.[market+"_allowed_l10"]);
+   const rankValid=dvpTier(rank,count)!=="unranked";
+   const fd=num(line), price=odds===null||odds===undefined||odds===""?null:odds;
+   const diff=fd!==null&&seasonAvg!==null?seasonAvg-fd:null;
+   return <div className="pm-unified-dvp" style={{marginBottom:12}}>
+    <div className="pm-dvp-head"><div><b>MATCHUP SUMMARY</b><span>{statLabel} · {position||"Position unverified"} · {opponent||"Opponent unavailable"}</span></div></div>
+    <p>{seasonAvg!==null?`${player.player} averages ${fmt(seasonAvg)} ${market} per game${allGames.length?` across ${allGames.length} available game logs`:" this season"}.`:"Season average unavailable."} {l5!==null?`Recent form: ${fmt(l5)} over the last ${Math.min(5,allGames.length)} games.`:""} {l10!==null?`Last ${Math.min(10,allGames.length)}: ${fmt(l10)} per game.`:""}</p>
+    <p>{allowed!==null?`${opponent} allowed ${fmt(allowed)} ${market} per game to ${position}s over its last ${current?.games_sampled?Math.min(10,current.games_sampled):10} games.`:"No verified opponent position allowance is available."} {rankValid?`Defense vs position: #${rank}/30 (1 = toughest, 30 = softest).`:"Full-league DvP rank unavailable."}</p>
+    <p>{fd!==null?`FanDuel line: OVER ${fd}${price!==null?` · ${Number(price)>0?"+":""}${price}`:" · price unavailable"}.`:"No verified FanDuel line available."} {diff!==null?`Season average is ${Math.abs(diff).toFixed(1)} ${diff>=0?"above":"below"} the line.`:""}</p>
+   </div>;
+  })()}
   <div className="pm-unified-kpis">
    <div><small>SEASON AVG</small><b>{fmt(player.season_averages?.[market]??avg(games))}</b></div><div><small>L5 AVG MIN</small><b>{fmt(mins(games.slice(0,5)))}</b></div><div><small>L10 AVG MIN</small><b>{fmt(mins(games.slice(0,10)))}</b></div><div><small>SEASON MPG</small><b>{fmt(player.season_averages?.minutes??mins(games))}</b></div>
   </div>
