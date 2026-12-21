@@ -40,26 +40,11 @@ export default function NFLTeamSoftSpots({ team, opponent, data, injuryData }) {
     }).filter(Boolean).sort((a, b) => a.rank - b.rank);
   }, [data, teamId]);
 
-  const injuries = useMemo(() => {
-    if (!injuryFresh) return [];
-    const rosterByName = new Map((data?.players || []).filter(player => teamOf(player) === teamId).map(player => [normName(player.player), player]));
-    const seen = new Set();
-    return (injuryData?.players || []).flatMap(report => {
-      const player = rosterByName.get(normName(report.player));
-      if (!player) return [];
-      const status = cleanStatus(report.status);
-      const key = normName(report.player) + "|" + status;
-      if (!status || seen.has(key)) return [];
-      seen.add(key);
-      return [{ name: report.player, status, detail: report.injury || "" }];
-    }).sort((a, b) => a.name.localeCompare(b.name));
-  }, [data, injuryData, injuryFresh, teamId]);
-
   const notable = softSpots.filter(item => item.rank <= 10).slice(0, 2);
   const shown = notable.length ? notable : softSpots.slice(0, 2);
 
   return <section className="nfl-softspot-panel" aria-label={`${team?.name || "Team"} defensive soft spots`}>
-    <div className="nfl-softspot-heading"><span>KEY DvP & INJURY SOFT SPOTS</span><small>{team?.abbreviation || team?.name || "TEAM"} DEFENSE</small></div>
+    <div className="nfl-softspot-heading"><span>KEY DvP SOFT SPOTS</span><small>{team?.abbreviation || team?.name || "TEAM"} DEFENSE</small></div>
     {shown.length ? <div className="nfl-softspot-copy">
       {shown.map(item => <p key={item.position}>
         <b>{item.position} vs {team?.abbreviation || team?.name}:</b> {item.rank <= 10 ? `ranked #${item.rank} softest of ${item.total} defenses` : `ranked ${item.rank} of ${item.total} in points allowed`} — approximately <b>{fmt(item.ppr)} PPR points allowed per game</b> ({item.sample ?? "—"} game sample). {opponent?.abbreviation || opponent?.name || "Opposing"} {item.position}s are the position group to investigate.
