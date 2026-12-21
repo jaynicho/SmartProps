@@ -325,22 +325,25 @@ export default function AskAnything({roster=[],season=[],odds,positionDefenseRow
  const chartMax=isPlayerAnalysis?Math.max(1,analysis.line||0,...chartRows.map(g=>num(g[analysis.market.field])||0)):1;
  const contextPosition=String(contextPlayer?.position||"").toUpperCase();
  const contextName=contextPlayer?.name||contextPlayer?.player||"this player";
- const quickPrompts=contextPlayer?(league==="NFL"?(contextPosition==="QB"?[
-  `Analyze ${contextName} passing yards prop`,
-  `Analyze ${contextName} passing touchdowns prop`,
-  `What does the opponent allow to quarterbacks in passing yards?`
+ const promptSeed=normalizePlayerName(contextName).split("").reduce((sum,char)=>sum+char.charCodeAt(0),0);
+ const promptVariant=promptSeed%3;
+ const nflPromptSets=contextPosition==="QB"?[
+  [`Check ${contextName}’s passing-yard line against recent volume and opponent coverage.`,`Where can ${contextName} attack this defense: short, intermediate or deep passing?`,`How could pressure and game script change ${contextName}’s passing attempts?`],
+  [`Is ${contextName}’s passing-touchdown prop supported by recent red-zone production?`,`Which defensive weaknesses give ${contextName} the clearest passing advantage?`,`How do receiver injuries affect ${contextName}’s passing outlook?`],
+  [`Compare ${contextName}’s passing yards over the last five and ten games.`,`How does this opponent defend quarterbacks and limit passing efficiency?`,`What matchup or workload factors could hold back ${contextName}?`]
  ]:["RB","FB"].includes(contextPosition)?[
-  `Analyze ${contextName} rushing yards prop`,
-  `What rushing weaknesses can ${contextName} exploit?`,
-  `How do teammate injuries affect ${contextName}’s workload?`
+  [`Evaluate ${contextName}’s rushing-yard line using carries, yards per carry and recent form.`,`Which run-defense weakness is the best matchup for ${contextName}?`,`Could backfield injuries or competition change ${contextName}’s carries?`],
+  [`Is ${contextName}’s rushing volume strong enough to support an over?`,`How does the opponent defend inside runs versus outside runs?`,`How have game script and recent workload affected ${contextName}?`],
+  [`Compare ${contextName}’s rushing production and attempts across L5, L10 and season.`,`Where is this defense most vulnerable to running backs?`,`Who else in the backfield could take touches away from ${contextName}?`]
  ]:[
-  `Analyze ${contextName} receiving yards prop`,
-  `What does the defense allow to ${contextPosition||"receivers"} in receiving yards?`,
-  `How do teammate injuries affect ${contextName}’s targets?`
- ]):[
-  `Analyze ${contextName} points prop`,
-  `What defensive weaknesses can ${contextName} exploit?`,
-  `How do injuries affect ${contextName}’s role?`
+  [`Evaluate ${contextName}’s receiving-yard line using targets, catches and recent production.`,`Which coverage or positional weakness can ${contextName} exploit?`,`How could teammate absences change ${contextName}’s target share?`],
+  [`Is ${contextName}’s reception prop supported by a consistent target floor?`,`How does this defense perform against ${contextPosition||"receivers"}?`,`Does the expected game script help or hurt ${contextName}’s receiving volume?`],
+  [`Compare ${contextName}’s targets, receptions and receiving yards over L5 and L10.`,`What defensive coverage matchup matters most for ${contextName}?`,`Are there teammates competing with ${contextName} for targets?`]
+ ];
+ const quickPrompts=contextPlayer?(league==="NFL"?nflPromptSets[promptVariant]:[
+  `Evaluate ${contextName}’s recent production against the available prop lines.`,
+  `Which opponent weakness best matches ${contextName}’s strengths?`,
+  `How could lineup changes affect ${contextName}’s role and opportunity?`
  ]):roster.slice(0,3).map(p=>"Analyze "+p.name+" prop");
  return <div className={"sp-ask-page "+(compact?"sp-ask-embedded":"")}>
   <div className="sp-ask-title"><div><span className="eyebrow">PLAYER RESEARCH AI</span><h2>Ask Anything</h2><p>{contextPlayer?.name||contextPlayer?.player?`Ask anything about ${contextPlayer.name||contextPlayer.player} — matchup, role, injuries, strengths or prop lines.`:"Ask about team strengths, defensive weaknesses, positional matchups, players and prop lines."}</p></div><span className="sp-ask-status"><i/> LIVE {league} DATA</span></div>
