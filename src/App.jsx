@@ -144,7 +144,7 @@ export default function App(){
   </button>})}
   
   </div></div>)}
-  <div className="pm-game-grid" style={{marginTop:10}}>{matchups.length?[matchups.find(x=>String(x.id)===nbaGameTab)||matchups[0]].map(g=><button className="pm-game-card" key={g.id} onClick={()=>navigateGame(g.away,g.home)} style={{display:"block",padding:12}}>
+  <div className="pm-game-grid" style={{marginTop:10}}>{matchups.length?[matchups.find(x=>String(x.id)===nbaGameTab)||matchups[0]].map(g=><button className="pm-game-card pm-game-card-updated" key={g.id} onClick={()=>navigateGame(g.away,g.home)} style={{display:"block",width:"100%",padding:14,background:"#ffffff",color:"#172b42",border:"1px solid #dce4ec",borderRadius:16,boxShadow:"0 3px 12px rgba(15,23,42,.06)",textAlign:"left"}}>
   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:11}}><span className="pm-game-time" style={{margin:0,fontSize:10}}>{g.time}</span><b style={{font:"10px 'DM Mono',monospace",color:"#9db2c6"}}>O/U {g.total??"—"}</b></div>
   <div style={{display:"grid",gridTemplateColumns:"minmax(0,1.7fr) repeat(3,minmax(38px,.65fr))",gap:5,paddingBottom:6,borderBottom:"1px solid #26372d",color:"#7e9586",font:"8px 'DM Mono',monospace"}}><span>TEAM / PROJ</span><span>SPREAD</span><span>ML</span><span>TOTAL</span></div>
   {[[g.away,"AWAY",g.awayProj,g.awaySpread,g.awayML,"O",g.awayBest,g.awayLineup],[g.home,"HOME",g.homeProj,g.homeSpread,g.homeML,"U",g.homeBest,g.homeLineup]].map(([team,side,proj,spread,ml,totalSide,best,lineup])=><div key={team}>
