@@ -186,7 +186,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   useEffect(()=>{setShareVisibleCount(5);},[shareMetric,shareWindow,sharePosition,playerId]);
   const nflOpponentCode = value => {
     const code = String(value || "").toUpperCase();
-    return ({ LA: "LAR", JAC: "JAX", WAS: "WSH" })[code] || code;
+    return ({ LAR: "LA", JAC: "JAX", WSH: "WAS" })[code] || code;
   };
   const similarMatchups = similarSourceData?.matchups || {};
   const similarOpponent = nflOpponentCode(opponentTeam?.abbreviation || opponentTeam?.shortDisplayName || "");
