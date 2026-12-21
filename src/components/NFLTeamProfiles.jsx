@@ -278,36 +278,6 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       <div style={{margin:"12px 0",padding:"10px 12px",borderRadius:8,background:"#eef2f6",color:"#1e293b",border:"1px solid #cbd5e1",fontSize:13,fontWeight:650}}>{playerStatus?.detail}{injuryUpdatedAt?" · Injury report updated "+new Date(injuryUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}):""}</div>
 
       <div style={sectionCard}>
-        <div style={{fontWeight:900,color:"#075985",letterSpacing:".06em",fontSize:13}}>DEFENSIVE MATCHUP SUMMARY</div>
-        <div style={{color:"#475569",fontSize:12,margin:"4px 0 10px"}}>{opponentTeam?.name||"Upcoming opponent"} vs {player.position} · #1–#10 tough · #11–#20 neutral · #21–#32 soft</div>
-        {!opponentTeam ? <p style={{color:"#64748b",fontSize:13}}>No upcoming opponent is attached to this player in the current schedule.</p> : (()=> {
-          const summaries = profileMarkets.map(item => {
-            const rows = (data?.defenses||[]).filter(r=>r.position===player.position);
-            const row = rows.find(r=>String(r.teamId)===String(opponentTeam.id));
-            const metric = period => {
-              const getValue = r => period==="Season" ? (r.windows?.Season?.[item.key]??r[item.key]) : r.windows?.[period]?.[item.key];
-              const ranked = rows.filter(r=>getValue(r)!==null&&getValue(r)!==undefined&&Number.isFinite(Number(getValue(r)))).sort((a,b)=>Number(getValue(a))-Number(getValue(b)));
-              const rank = row&&getValue(row)!==null&&getValue(row)!==undefined&&Number.isFinite(Number(getValue(row))) ? ranked.findIndex(r=>String(r.teamId)===String(row.teamId))+1 : null;
-              return {value:row?getValue(row):null,rank,total:ranked.length,avg:ranked.length?ranked.reduce((sum,r)=>sum+Number(getValue(r)),0)/ranked.length:null,games:row?.windows?.[period]?.gamesPlayed??(period==="Season"?row?.gamesPlayed:null)};
-            };
-            return {item,row,l10:metric("L10"),l20:metric("L20"),season:metric("Season"),playerAvg:getSeason(player,item.key)};
-          }).filter(x=>x.l10.rank&&x.l10.total>=24);
-          const soft = summaries.filter(x=>x.l10.rank>=21).sort((a,b)=>b.l10.rank-a.l10.rank)[0]||null;
-          const tough = summaries.filter(x=>x.l10.rank<=10).sort((a,b)=>a.l10.rank-b.l10.rank)[0]||null;
-          const renderSummary = (entry,label) => entry ? <div style={{...metricCard,padding:13}}>
-            <div style={{fontWeight:950,color:label.startsWith("SOFT")?"#15803d":"#b91c1c",fontSize:12,letterSpacing:".04em"}}>{label}</div>
-            <div style={{fontSize:17,fontWeight:950,color:"#0f172a",marginTop:5}}>{entry.item.label}</div>
-            <div style={{fontSize:13,color:"#334155",lineHeight:1.55,marginTop:5}}>Ranking (#{entry.l10.rank}/{entry.l10.total}): {opponentTeam.name} {entry.l10.rank>=21?"allow":"allow"} the {entry.l10.rank<=16 ? (entry.l10.rank + (entry.l10.rank%10===1&&entry.l10.rank!==11?"st":entry.l10.rank%10===2&&entry.l10.rank!==12?"nd":entry.l10.rank%10===3&&entry.l10.rank!==13?"rd":"th") + "-fewest") : ((entry.l10.total+1-entry.l10.rank) + ((33-entry.l10.rank)%10===1&&(33-entry.l10.rank)!==11?"st":(33-entry.l10.rank)%10===2&&(33-entry.l10.rank)!==12?"nd":(33-entry.l10.rank)%10===3&&(33-entry.l10.rank)!==13?"rd":"th") + "-most")} {entry.item.label.toLowerCase()} to {player.position} players over their last 10 games.</div>
-            <div style={{fontSize:12,color:"#334155",lineHeight:1.6,marginTop:5}}>{fmt(entry.l10.value)} allowed per game · League avg: {fmt(entry.l10.avg)} · {entry.l10.avg!==null&&entry.l10.value!==null?Math.abs(Number(entry.l10.value)-Number(entry.l10.avg)).toFixed(1)+" "+(Number(entry.l10.value)>Number(entry.l10.avg)?"above":"below")+" league average": "League comparison unavailable"}.</div>
-                      </div> : label.startsWith("SOFT") ? <div style={{...metricCard,fontSize:13,color:"#64748b"}}>No verified soft DvP opening (L10 rank #21–#32) is available for this position.</div> : null;
-          return <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:10}}>
-            {renderSummary(soft,"SOFT DvP SPOT · POTENTIAL OPENING")}
-            {renderSummary(tough,"TOUGHEST DvP AREA")}
-          </div>;
-        })()}
-      </div>
-
-      <div style={sectionCard}>
         <div><div style={{fontWeight:900,color:"#075985",letterSpacing:".06em",fontSize:13}}>PLAYER RESEARCH</div><div style={{fontSize:12,color:"#475569"}}>{player.player} · game log, matchup & FanDuel reference</div></div>
         {(()=>{
           const seasonAvg=getSeason(player,activeMarket);
