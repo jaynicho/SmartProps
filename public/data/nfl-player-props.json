@@ -1,9 +1,9 @@
 {
   "ok": true,
   "source": "PropLine / FanDuel",
-  "updatedAt": "2026-12-20T14:20:45.403974+00:00",
+  "updatedAt": "2026-12-21T00:18:48.611986+00:00",
   "eventsCount": 31,
-  "propsCount": 1037,
+  "propsCount": 1035,
   "marketsRequested": [
     "player_pass_yds",
     "player_rush_yds",
@@ -11,57 +11,1649 @@
     "player_receptions"
   ],
   "limitations": "Main Over/Under lines for passing yards, rushing yards, receiving yards and receptions. Pregame prices refresh before kickoff and are frozen at kickoff. Games without a verified pregame capture are not assigned live prices. Missing FanDuel markets are not estimated.",
-  "failures": [
-    {
-      "event": "32700",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "event": "1031248",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "event": "53204",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "event": "1031582",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "event": "1026783",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "event": "1027379",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "event": "1027380",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "event": "1027453",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "event": "1031202",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "event": "53205",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "event": "1027439",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "event": "1027827",
-      "error": "HTTP Error 429: Too Many Requests"
-    }
-  ],
+  "failures": [],
   "events": [
+    {
+      "gameId": "401873138",
+      "eventId": "997538",
+      "homeTeam": "Minnesota Vikings",
+      "awayTeam": "Detroit Lions",
+      "commenceTime": "2026-12-21T01:20:00Z",
+      "bookmaker": "FanDuel",
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": [
+        {
+          "player": "Jared Goff",
+          "playerId": "espn:3046779",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 2.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jared Goff",
+          "playerId": "espn:3046779",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 2.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Kirk Cousins",
+          "playerId": "espn:14880",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 0.5,
+          "odds": -128,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Kirk Cousins",
+          "playerId": "espn:14880",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 0.5,
+          "odds": 100,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jared Goff",
+          "playerId": "espn:3046779",
+          "market": "passingYards",
+          "providerMarket": "player_pass_yds",
+          "line": 238.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jared Goff",
+          "playerId": "espn:3046779",
+          "market": "passingYards",
+          "providerMarket": "player_pass_yds",
+          "line": 238.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Kirk Cousins",
+          "playerId": "espn:14880",
+          "market": "passingYards",
+          "providerMarket": "player_pass_yds",
+          "line": 250.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Kirk Cousins",
+          "playerId": "espn:14880",
+          "market": "passingYards",
+          "providerMarket": "player_pass_yds",
+          "line": 250.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Aaron Jones",
+          "playerId": "espn:3042519",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 13.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Aaron Jones",
+          "playerId": "espn:3042519",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 13.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Amon-Ra St. Brown",
+          "playerId": "espn:4374302",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 75.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Amon-Ra St. Brown",
+          "playerId": "espn:4374302",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 75.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Ben Yurosek",
+          "playerId": "espn:4433959",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 7.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Ben Yurosek",
+          "playerId": "espn:4433959",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 7.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Cody White",
+          "playerId": "espn:4241983",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 3.5,
+          "odds": 114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Cody White",
+          "playerId": "espn:4241983",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 3.5,
+          "odds": -146,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Isaac TeSlaa",
+          "playerId": "espn:5123663",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 11.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Isaac TeSlaa",
+          "playerId": "espn:5123663",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 11.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jahmyr Gibbs",
+          "playerId": "espn:4429795",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 25.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jahmyr Gibbs",
+          "playerId": "espn:4429795",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 25.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jameson Williams",
+          "playerId": "espn:4426388",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 48.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jameson Williams",
+          "playerId": "espn:4426388",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 48.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jordan Addison",
+          "playerId": "espn:4429205",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 44.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jordan Addison",
+          "playerId": "espn:4429205",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 44.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Justin Jefferson",
+          "playerId": "",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 88.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Justin Jefferson",
+          "playerId": "",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 88.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Sam LaPorta",
+          "playerId": "espn:4430027",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 36.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Sam LaPorta",
+          "playerId": "espn:4430027",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 36.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "T.J. Hockenson",
+          "playerId": "espn:4036133",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 43.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "T.J. Hockenson",
+          "playerId": "espn:4036133",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 43.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Aaron Jones",
+          "playerId": "espn:3042519",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": 116,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Aaron Jones",
+          "playerId": "espn:3042519",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": -154,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Amon-Ra St. Brown",
+          "playerId": "espn:4374302",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 6.5,
+          "odds": -172,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Amon-Ra St. Brown",
+          "playerId": "espn:4374302",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 6.5,
+          "odds": 128,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Ben Yurosek",
+          "playerId": "espn:4433959",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 0.5,
+          "odds": -205,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Ben Yurosek",
+          "playerId": "espn:4433959",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 0.5,
+          "odds": 152,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Isaac TeSlaa",
+          "playerId": "espn:5123663",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 1.5,
+          "odds": 154,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Isaac TeSlaa",
+          "playerId": "espn:5123663",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 1.5,
+          "odds": -210,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jahmyr Gibbs",
+          "playerId": "espn:4429795",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": -120,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jahmyr Gibbs",
+          "playerId": "espn:4429795",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": -110,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jameson Williams",
+          "playerId": "espn:4426388",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": -118,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jameson Williams",
+          "playerId": "espn:4426388",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": -112,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jordan Addison",
+          "playerId": "espn:4429205",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": -110,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jordan Addison",
+          "playerId": "espn:4429205",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": -120,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Justin Jefferson",
+          "playerId": "",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 7.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Justin Jefferson",
+          "playerId": "",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 7.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Sam LaPorta",
+          "playerId": "espn:4430027",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": -122,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Sam LaPorta",
+          "playerId": "espn:4430027",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": -108,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "T.J. Hockenson",
+          "playerId": "espn:4036133",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 4.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "T.J. Hockenson",
+          "playerId": "espn:4036133",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 4.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Aaron Jones",
+          "playerId": "espn:3042519",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 34.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Aaron Jones",
+          "playerId": "espn:3042519",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 34.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jordan Mason",
+          "playerId": "espn:4360569",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 42.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jordan Mason",
+          "playerId": "espn:4360569",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 42.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jahmyr Gibbs",
+          "playerId": "espn:4429795",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 83.5,
+          "odds": -113,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jahmyr Gibbs",
+          "playerId": "espn:4429795",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 83.5,
+          "odds": -113,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jordan Mason",
+          "playerId": "espn:4360569",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 2.5,
+          "odds": -102,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jordan Mason",
+          "playerId": "espn:4360569",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 2.5,
+          "odds": -125,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jordan Mason",
+          "playerId": "espn:4360569",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 0.5,
+          "odds": -148,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jordan Mason",
+          "playerId": "espn:4360569",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 0.5,
+          "odds": 112,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jacob Saylors",
+          "playerId": "espn:4383429",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 3.5,
+          "odds": -120,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        },
+        {
+          "player": "Jacob Saylors",
+          "playerId": "espn:4383429",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 3.5,
+          "odds": -106,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:18:07.338687Z"
+        }
+      ]
+    },
+    {
+      "gameId": "401873139",
+      "eventId": "53203",
+      "homeTeam": "Kansas City Chiefs",
+      "awayTeam": "New England Patriots",
+      "commenceTime": "2026-12-22T01:15:00Z",
+      "bookmaker": "FanDuel",
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": [
+        {
+          "player": "Patrick Mahomes",
+          "playerId": "espn:3139477",
+          "market": "passingYards",
+          "providerMarket": "player_pass_yds",
+          "line": 228.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Patrick Mahomes",
+          "playerId": "espn:3139477",
+          "market": "passingYards",
+          "providerMarket": "player_pass_yds",
+          "line": 228.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Tommy DeVito",
+          "playerId": "espn:4240391",
+          "market": "passingYards",
+          "providerMarket": "player_pass_yds",
+          "line": 159.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Tommy DeVito",
+          "playerId": "espn:4240391",
+          "market": "passingYards",
+          "providerMarket": "player_pass_yds",
+          "line": 159.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Patrick Mahomes",
+          "playerId": "espn:3139477",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 7.5,
+          "odds": -120,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Patrick Mahomes",
+          "playerId": "espn:3139477",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 7.5,
+          "odds": -108,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Tommy DeVito",
+          "playerId": "espn:4240391",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 15.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Tommy DeVito",
+          "playerId": "espn:4240391",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 15.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Emmett Johnson",
+          "playerId": "espn:4832955",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 13.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Emmett Johnson",
+          "playerId": "espn:4832955",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 13.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Kenneth Walker III",
+          "playerId": "espn:4567048",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 16.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Kenneth Walker III",
+          "playerId": "espn:4567048",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 16.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "playerId": "espn:4569173",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 18.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "playerId": "espn:4569173",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 18.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Emmett Johnson",
+          "playerId": "espn:4832955",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 1.5,
+          "odds": -140,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Emmett Johnson",
+          "playerId": "espn:4832955",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 1.5,
+          "odds": 106,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Kenneth Walker III",
+          "playerId": "espn:4567048",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": -122,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Kenneth Walker III",
+          "playerId": "espn:4567048",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": -108,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "playerId": "espn:4569173",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": 112,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "playerId": "espn:4569173",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": -148,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Emmett Johnson",
+          "playerId": "espn:4832955",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 11.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Emmett Johnson",
+          "playerId": "espn:4832955",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 11.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Kenneth Walker III",
+          "playerId": "espn:4567048",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 87.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Kenneth Walker III",
+          "playerId": "espn:4567048",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 87.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "playerId": "espn:4569173",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 52.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "playerId": "espn:4569173",
+          "market": "rushingYards",
+          "providerMarket": "player_rush_yds",
+          "line": 52.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Josh Downs",
+          "playerId": "espn:4688813",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 41.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Josh Downs",
+          "playerId": "espn:4688813",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 41.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Rashee Rice",
+          "playerId": "espn:4428331",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 34.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Rashee Rice",
+          "playerId": "espn:4428331",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 34.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Travis Kelce",
+          "playerId": "espn:15847",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 41.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Travis Kelce",
+          "playerId": "espn:15847",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 41.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Josh Downs",
+          "playerId": "espn:4688813",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 4.5,
+          "odds": 134,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Josh Downs",
+          "playerId": "espn:4688813",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 4.5,
+          "odds": -180,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Rashee Rice",
+          "playerId": "espn:4428331",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": 120,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Rashee Rice",
+          "playerId": "espn:4428331",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": -160,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Travis Kelce",
+          "playerId": "espn:15847",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": -130,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Travis Kelce",
+          "playerId": "espn:15847",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 3.5,
+          "odds": -102,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Cyrus Allen",
+          "playerId": "espn:4912218",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 19.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Cyrus Allen",
+          "playerId": "espn:4912218",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 19.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Xavier Worthy",
+          "playerId": "espn:4683062",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 14.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Xavier Worthy",
+          "playerId": "espn:4683062",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 14.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Cyrus Allen",
+          "playerId": "espn:4912218",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 1.5,
+          "odds": -102,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Cyrus Allen",
+          "playerId": "espn:4912218",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 1.5,
+          "odds": -130,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Xavier Worthy",
+          "playerId": "espn:4683062",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 1.5,
+          "odds": 154,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Xavier Worthy",
+          "playerId": "espn:4683062",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 1.5,
+          "odds": -210,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Demario Douglas",
+          "playerId": "espn:4427095",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 23.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Demario Douglas",
+          "playerId": "espn:4427095",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 23.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Mack Hollins",
+          "playerId": "espn:2991662",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 27.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Mack Hollins",
+          "playerId": "espn:2991662",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 27.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Romeo Doubs",
+          "playerId": "espn:4361432",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 27.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Romeo Doubs",
+          "playerId": "espn:4361432",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 27.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Demario Douglas",
+          "playerId": "espn:4427095",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": 104,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Demario Douglas",
+          "playerId": "espn:4427095",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": -138,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Mack Hollins",
+          "playerId": "espn:2991662",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": -144,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Mack Hollins",
+          "playerId": "espn:2991662",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": 108,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Romeo Doubs",
+          "playerId": "espn:4361432",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Romeo Doubs",
+          "playerId": "espn:4361432",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Eli Raridon",
+          "playerId": "espn:4831959",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 17.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Eli Raridon",
+          "playerId": "espn:4831959",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 17.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Hunter Henry",
+          "playerId": "espn:3046439",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 26.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Hunter Henry",
+          "playerId": "espn:3046439",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 26.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Eli Raridon",
+          "playerId": "espn:4831959",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": 134,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Eli Raridon",
+          "playerId": "espn:4831959",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": -180,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Hunter Henry",
+          "playerId": "espn:3046439",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": -132,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Hunter Henry",
+          "playerId": "espn:3046439",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 2.5,
+          "odds": 100,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Noah Gray",
+          "playerId": "espn:4240472",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 10.5,
+          "odds": -114,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Noah Gray",
+          "playerId": "espn:4240472",
+          "market": "receivingYards",
+          "providerMarket": "player_reception_yds",
+          "line": 10.5,
+          "odds": -114,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Noah Gray",
+          "playerId": "espn:4240472",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 1.5,
+          "odds": 120,
+          "side": "Over",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        },
+        {
+          "player": "Noah Gray",
+          "playerId": "espn:4240472",
+          "market": "receptions",
+          "providerMarket": "player_receptions",
+          "line": 1.5,
+          "odds": -160,
+          "side": "Under",
+          "lineType": "main",
+          "updatedAt": "2026-12-21T00:17:26.586624Z"
+        }
+      ]
+    },
+    {
+      "gameId": "401873140",
+      "eventId": "32697",
+      "homeTeam": "Philadelphia Eagles",
+      "awayTeam": "Houston Texans",
+      "commenceTime": "2026-12-25T01:15:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873141",
+      "eventId": "32698",
+      "homeTeam": "Chicago Bears",
+      "awayTeam": "Green Bay Packers",
+      "commenceTime": "2026-12-25T18:01:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873142",
+      "eventId": "32699",
+      "homeTeam": "Denver Broncos",
+      "awayTeam": "Buffalo Bills",
+      "commenceTime": "2026-12-25T21:31:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873143",
+      "eventId": "32700",
+      "homeTeam": "Seattle Seahawks",
+      "awayTeam": "Los Angeles Rams",
+      "commenceTime": "2026-12-26T01:15:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873145",
+      "eventId": "1031248",
+      "homeTeam": "Indianapolis Colts",
+      "awayTeam": "Cincinnati Bengals",
+      "commenceTime": "2026-12-26T21:30:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873147",
+      "eventId": "53204",
+      "homeTeam": "Minnesota Vikings",
+      "awayTeam": "Washington Commanders",
+      "commenceTime": "2026-12-27T01:00:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873144",
+      "eventId": "1031582",
+      "homeTeam": "Pittsburgh Steelers",
+      "awayTeam": "Carolina Panthers",
+      "commenceTime": "2026-12-27T18:00:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873148",
+      "eventId": "1026783",
+      "homeTeam": "New Orleans Saints",
+      "awayTeam": "Arizona Cardinals",
+      "commenceTime": "2026-12-27T18:00:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873150",
+      "eventId": "1027379",
+      "homeTeam": "Miami Dolphins",
+      "awayTeam": "Los Angeles Chargers",
+      "commenceTime": "2026-12-27T18:00:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873149",
+      "eventId": "1027380",
+      "homeTeam": "Baltimore Ravens",
+      "awayTeam": "Cleveland Browns",
+      "commenceTime": "2026-12-27T18:00:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873151",
+      "eventId": "1027453",
+      "homeTeam": "New York Jets",
+      "awayTeam": "New England Patriots",
+      "commenceTime": "2026-12-27T18:00:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873146",
+      "eventId": "1031202",
+      "homeTeam": "Atlanta Falcons",
+      "awayTeam": "Tampa Bay Buccaneers",
+      "commenceTime": "2026-12-27T18:00:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873152",
+      "eventId": "53205",
+      "homeTeam": "Las Vegas Raiders",
+      "awayTeam": "Tennessee Titans",
+      "commenceTime": "2026-12-27T21:05:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873153",
+      "eventId": "1027439",
+      "homeTeam": "Kansas City Chiefs",
+      "awayTeam": "San Francisco 49ers",
+      "commenceTime": "2026-12-27T21:25:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
+    {
+      "gameId": "401873154",
+      "eventId": "1027827",
+      "homeTeam": "Dallas Cowboys",
+      "awayTeam": "Jacksonville Jaguars",
+      "commenceTime": "2026-12-28T01:20:00Z",
+      "bookmaker": null,
+      "capturedAt": "2026-12-21T00:18:48.611986+00:00",
+      "lineStatus": "PREGAME_TRACKING",
+      "outcomes": []
+    },
     {
       "gameId": "401873128",
       "eventId": "53198",
@@ -70,7 +1662,7 @@
       "commenceTime": "2026-12-20T18:00:00Z",
       "bookmaker": "FanDuel",
       "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
+      "lineStatus": "LOCKED_PREGAME",
       "outcomes": [
         {
           "player": "DK Metcalf",
@@ -908,7 +2500,8 @@
           "lineType": "main",
           "updatedAt": "2026-12-20T14:19:56.659157Z"
         }
-      ]
+      ],
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873127",
@@ -918,7 +2511,7 @@
       "commenceTime": "2026-12-20T18:00:00Z",
       "bookmaker": "FanDuel",
       "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
+      "lineStatus": "LOCKED_PREGAME",
       "outcomes": [
         {
           "player": "Andy Dalton",
@@ -1558,7 +3151,8 @@
           "lineType": "main",
           "updatedAt": "2026-12-20T14:19:59.626578Z"
         }
-      ]
+      ],
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873130",
@@ -1568,7 +3162,7 @@
       "commenceTime": "2026-12-20T18:00:00Z",
       "bookmaker": "FanDuel",
       "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
+      "lineStatus": "LOCKED_PREGAME",
       "outcomes": [
         {
           "player": "J.J McCarthy",
@@ -2186,7 +3780,8 @@
           "lineType": "main",
           "updatedAt": "2026-12-20T14:20:00.121054Z"
         }
-      ]
+      ],
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873129",
@@ -2196,7 +3791,7 @@
       "commenceTime": "2026-12-20T18:00:00Z",
       "bookmaker": "FanDuel",
       "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
+      "lineStatus": "LOCKED_PREGAME",
       "outcomes": [
         {
           "player": "Bryce Young",
@@ -2924,7 +4519,8 @@
           "lineType": "main",
           "updatedAt": "2026-12-20T14:20:42.390283Z"
         }
-      ]
+      ],
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873133",
@@ -2934,7 +4530,7 @@
       "commenceTime": "2026-12-20T18:00:00Z",
       "bookmaker": "FanDuel",
       "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
+      "lineStatus": "LOCKED_PREGAME",
       "outcomes": [
         {
           "player": "Jordan Love",
@@ -3618,7 +5214,8 @@
           "lineType": "main",
           "updatedAt": "2026-12-20T14:19:59.866340Z"
         }
-      ]
+      ],
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873134",
@@ -3628,7 +5225,7 @@
       "commenceTime": "2026-12-20T18:00:00Z",
       "bookmaker": "FanDuel",
       "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
+      "lineStatus": "LOCKED_PREGAME",
       "outcomes": [
         {
           "player": "Baker Mayfield",
@@ -4400,7 +5997,8 @@
           "lineType": "main",
           "updatedAt": "2026-12-20T14:19:59.410679Z"
         }
-      ]
+      ],
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873132",
@@ -4410,7 +6008,7 @@
       "commenceTime": "2026-12-20T18:00:00Z",
       "bookmaker": "FanDuel",
       "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
+      "lineStatus": "LOCKED_PREGAME",
       "outcomes": [
         {
           "player": "C.J. Stroud",
@@ -5204,7 +6802,8 @@
           "lineType": "main",
           "updatedAt": "2026-12-20T14:20:42.227082Z"
         }
-      ]
+      ],
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873131",
@@ -5214,7 +6813,7 @@
       "commenceTime": "2026-12-20T18:00:00Z",
       "bookmaker": "FanDuel",
       "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
+      "lineStatus": "LOCKED_PREGAME",
       "outcomes": [
         {
           "player": "Cam Ward",
@@ -5964,7 +7563,8 @@
           "lineType": "main",
           "updatedAt": "2026-12-20T14:19:59.147751Z"
         }
-      ]
+      ],
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873135",
@@ -5974,7 +7574,7 @@
       "commenceTime": "2026-12-20T21:05:00Z",
       "bookmaker": "FanDuel",
       "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
+      "lineStatus": "LOCKED_PREGAME",
       "outcomes": [
         {
           "player": "Geno Smith",
@@ -6724,7 +8324,8 @@
           "lineType": "main",
           "updatedAt": "2026-12-20T14:20:46.735890Z"
         }
-      ]
+      ],
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873137",
@@ -6734,7 +8335,7 @@
       "commenceTime": "2026-12-20T21:25:00Z",
       "bookmaker": "FanDuel",
       "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
+      "lineStatus": "LOCKED_PREGAME",
       "outcomes": [
         {
           "player": "Bo Nix",
@@ -7396,7 +8997,8 @@
           "lineType": "main",
           "updatedAt": "2026-12-20T14:19:45.523325Z"
         }
-      ]
+      ],
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873136",
@@ -7406,7 +9008,7 @@
       "commenceTime": "2026-12-20T21:25:00Z",
       "bookmaker": "FanDuel",
       "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
+      "lineStatus": "LOCKED_PREGAME",
       "outcomes": [
         {
           "player": "Dak Prescott",
@@ -8112,1670 +9714,8 @@
           "lineType": "main",
           "updatedAt": "2026-12-20T14:19:47.025851Z"
         }
-      ]
-    },
-    {
-      "gameId": "401873138",
-      "eventId": "997538",
-      "homeTeam": "Minnesota Vikings",
-      "awayTeam": "Detroit Lions",
-      "commenceTime": "2026-12-21T01:20:00Z",
-      "bookmaker": "FanDuel",
-      "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": [
-        {
-          "player": "Jared Goff",
-          "playerId": "espn:3046779",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 2.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jared Goff",
-          "playerId": "espn:3046779",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 2.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Kirk Cousins",
-          "playerId": "espn:14880",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 0.5,
-          "odds": -128,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Kirk Cousins",
-          "playerId": "espn:14880",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 0.5,
-          "odds": 100,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jared Goff",
-          "playerId": "espn:3046779",
-          "market": "passingYards",
-          "providerMarket": "player_pass_yds",
-          "line": 238.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jared Goff",
-          "playerId": "espn:3046779",
-          "market": "passingYards",
-          "providerMarket": "player_pass_yds",
-          "line": 238.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Kirk Cousins",
-          "playerId": "espn:14880",
-          "market": "passingYards",
-          "providerMarket": "player_pass_yds",
-          "line": 248.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Kirk Cousins",
-          "playerId": "espn:14880",
-          "market": "passingYards",
-          "providerMarket": "player_pass_yds",
-          "line": 248.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Aaron Jones",
-          "playerId": "espn:3042519",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 13.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Aaron Jones",
-          "playerId": "espn:3042519",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 13.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Amon-Ra St. Brown",
-          "playerId": "espn:4374302",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 75.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Amon-Ra St. Brown",
-          "playerId": "espn:4374302",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 75.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Ben Yurosek",
-          "playerId": "espn:4433959",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 7.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Ben Yurosek",
-          "playerId": "espn:4433959",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 7.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Cody White",
-          "playerId": "espn:4241983",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 3.5,
-          "odds": 114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Cody White",
-          "playerId": "espn:4241983",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 3.5,
-          "odds": -146,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Isaac TeSlaa",
-          "playerId": "espn:5123663",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 11.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Isaac TeSlaa",
-          "playerId": "espn:5123663",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 11.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jahmyr Gibbs",
-          "playerId": "espn:4429795",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 25.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jahmyr Gibbs",
-          "playerId": "espn:4429795",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 25.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jameson Williams",
-          "playerId": "espn:4426388",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 48.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jameson Williams",
-          "playerId": "espn:4426388",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 48.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jordan Addison",
-          "playerId": "espn:4429205",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 41.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jordan Addison",
-          "playerId": "espn:4429205",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 41.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Justin Jefferson",
-          "playerId": "",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 88.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Justin Jefferson",
-          "playerId": "",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 88.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Sam LaPorta",
-          "playerId": "espn:4430027",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 36.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Sam LaPorta",
-          "playerId": "espn:4430027",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 36.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "T.J. Hockenson",
-          "playerId": "espn:4036133",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 43.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "T.J. Hockenson",
-          "playerId": "espn:4036133",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 43.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Aaron Jones",
-          "playerId": "espn:3042519",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": 116,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Aaron Jones",
-          "playerId": "espn:3042519",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": -154,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Amon-Ra St. Brown",
-          "playerId": "espn:4374302",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 6.5,
-          "odds": -172,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Amon-Ra St. Brown",
-          "playerId": "espn:4374302",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 6.5,
-          "odds": 128,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Ben Yurosek",
-          "playerId": "espn:4433959",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 0.5,
-          "odds": -250,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Ben Yurosek",
-          "playerId": "espn:4433959",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 0.5,
-          "odds": 182,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Isaac TeSlaa",
-          "playerId": "espn:5123663",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 1.5,
-          "odds": 154,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Isaac TeSlaa",
-          "playerId": "espn:5123663",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 1.5,
-          "odds": -210,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jahmyr Gibbs",
-          "playerId": "espn:4429795",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": -120,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jahmyr Gibbs",
-          "playerId": "espn:4429795",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": -110,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jameson Williams",
-          "playerId": "espn:4426388",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": -118,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jameson Williams",
-          "playerId": "espn:4426388",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": -112,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jordan Addison",
-          "playerId": "espn:4429205",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": -102,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jordan Addison",
-          "playerId": "espn:4429205",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": -130,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Justin Jefferson",
-          "playerId": "",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 7.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Justin Jefferson",
-          "playerId": "",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 7.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Sam LaPorta",
-          "playerId": "espn:4430027",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": -108,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Sam LaPorta",
-          "playerId": "espn:4430027",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": -122,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "T.J. Hockenson",
-          "playerId": "espn:4036133",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 4.5,
-          "odds": -102,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "T.J. Hockenson",
-          "playerId": "espn:4036133",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 4.5,
-          "odds": -130,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Aaron Jones",
-          "playerId": "espn:3042519",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 32.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Aaron Jones",
-          "playerId": "espn:3042519",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 32.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jordan Mason",
-          "playerId": "espn:4360569",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 43.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jordan Mason",
-          "playerId": "espn:4360569",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 43.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jahmyr Gibbs",
-          "playerId": "espn:4429795",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 83.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jahmyr Gibbs",
-          "playerId": "espn:4429795",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 83.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jordan Mason",
-          "playerId": "espn:4360569",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 2.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jordan Mason",
-          "playerId": "espn:4360569",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 2.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jordan Mason",
-          "playerId": "espn:4360569",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 0.5,
-          "odds": -172,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jordan Mason",
-          "playerId": "espn:4360569",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 0.5,
-          "odds": 128,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jacob Saylors",
-          "playerId": "espn:4383429",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 2.5,
-          "odds": -113,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        },
-        {
-          "player": "Jacob Saylors",
-          "playerId": "espn:4383429",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 2.5,
-          "odds": -113,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.228989Z"
-        }
-      ]
-    },
-    {
-      "gameId": "401873139",
-      "eventId": "53203",
-      "homeTeam": "Kansas City Chiefs",
-      "awayTeam": "New England Patriots",
-      "commenceTime": "2026-12-22T01:15:00Z",
-      "bookmaker": "FanDuel",
-      "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": [
-        {
-          "player": "Patrick Mahomes",
-          "playerId": "espn:3139477",
-          "market": "passingYards",
-          "providerMarket": "player_pass_yds",
-          "line": 228.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Patrick Mahomes",
-          "playerId": "espn:3139477",
-          "market": "passingYards",
-          "providerMarket": "player_pass_yds",
-          "line": 228.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Tommy DeVito",
-          "playerId": "espn:4240391",
-          "market": "passingYards",
-          "providerMarket": "player_pass_yds",
-          "line": 159.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Tommy DeVito",
-          "playerId": "espn:4240391",
-          "market": "passingYards",
-          "providerMarket": "player_pass_yds",
-          "line": 159.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Patrick Mahomes",
-          "playerId": "espn:3139477",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 7.5,
-          "odds": -120,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Patrick Mahomes",
-          "playerId": "espn:3139477",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 7.5,
-          "odds": -108,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Tommy DeVito",
-          "playerId": "espn:4240391",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 15.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Tommy DeVito",
-          "playerId": "espn:4240391",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 15.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Emmett Johnson",
-          "playerId": "espn:4832955",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 13.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Emmett Johnson",
-          "playerId": "espn:4832955",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 13.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Kenneth Walker III",
-          "playerId": "espn:4567048",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 16.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Kenneth Walker III",
-          "playerId": "espn:4567048",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 16.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Rhamondre Stevenson",
-          "playerId": "espn:4569173",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 18.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Rhamondre Stevenson",
-          "playerId": "espn:4569173",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 18.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Emmett Johnson",
-          "playerId": "espn:4832955",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 1.5,
-          "odds": -140,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Emmett Johnson",
-          "playerId": "espn:4832955",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 1.5,
-          "odds": 106,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Kenneth Walker III",
-          "playerId": "espn:4567048",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": -122,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Kenneth Walker III",
-          "playerId": "espn:4567048",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": -108,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Rhamondre Stevenson",
-          "playerId": "espn:4569173",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": 134,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Rhamondre Stevenson",
-          "playerId": "espn:4569173",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": -180,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Emmett Johnson",
-          "playerId": "espn:4832955",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 11.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Emmett Johnson",
-          "playerId": "espn:4832955",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 11.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Kenneth Walker III",
-          "playerId": "espn:4567048",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 87.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Kenneth Walker III",
-          "playerId": "espn:4567048",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 87.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Rhamondre Stevenson",
-          "playerId": "espn:4569173",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 45.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Rhamondre Stevenson",
-          "playerId": "espn:4569173",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 45.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Josh Downs",
-          "playerId": "espn:4688813",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 41.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Josh Downs",
-          "playerId": "espn:4688813",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 41.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Rashee Rice",
-          "playerId": "espn:4428331",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 34.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Rashee Rice",
-          "playerId": "espn:4428331",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 34.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Travis Kelce",
-          "playerId": "espn:15847",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 41.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Travis Kelce",
-          "playerId": "espn:15847",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 41.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Josh Downs",
-          "playerId": "espn:4688813",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 4.5,
-          "odds": 134,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Josh Downs",
-          "playerId": "espn:4688813",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 4.5,
-          "odds": -180,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Rashee Rice",
-          "playerId": "espn:4428331",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": 120,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Rashee Rice",
-          "playerId": "espn:4428331",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": -160,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Travis Kelce",
-          "playerId": "espn:15847",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": -130,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Travis Kelce",
-          "playerId": "espn:15847",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 3.5,
-          "odds": -102,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Cyrus Allen",
-          "playerId": "espn:4912218",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 19.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Cyrus Allen",
-          "playerId": "espn:4912218",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 19.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Xavier Worthy",
-          "playerId": "espn:4683062",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 14.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Xavier Worthy",
-          "playerId": "espn:4683062",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 14.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Cyrus Allen",
-          "playerId": "espn:4912218",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 1.5,
-          "odds": -102,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Cyrus Allen",
-          "playerId": "espn:4912218",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 1.5,
-          "odds": -130,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Xavier Worthy",
-          "playerId": "espn:4683062",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 1.5,
-          "odds": 154,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Xavier Worthy",
-          "playerId": "espn:4683062",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 1.5,
-          "odds": -210,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Demario Douglas",
-          "playerId": "espn:4427095",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 23.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Demario Douglas",
-          "playerId": "espn:4427095",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 23.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Mack Hollins",
-          "playerId": "espn:2991662",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 28.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Mack Hollins",
-          "playerId": "espn:2991662",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 28.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Romeo Doubs",
-          "playerId": "espn:4361432",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 28.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Romeo Doubs",
-          "playerId": "espn:4361432",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 28.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Demario Douglas",
-          "playerId": "espn:4427095",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": 104,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Demario Douglas",
-          "playerId": "espn:4427095",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": -138,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Mack Hollins",
-          "playerId": "espn:2991662",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": -144,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Mack Hollins",
-          "playerId": "espn:2991662",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": 108,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Romeo Doubs",
-          "playerId": "espn:4361432",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Romeo Doubs",
-          "playerId": "espn:4361432",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Eli Raridon",
-          "playerId": "espn:4831959",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 18.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Eli Raridon",
-          "playerId": "espn:4831959",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 18.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Hunter Henry",
-          "playerId": "espn:3046439",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 26.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Hunter Henry",
-          "playerId": "espn:3046439",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 26.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Eli Raridon",
-          "playerId": "espn:4831959",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": 134,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Eli Raridon",
-          "playerId": "espn:4831959",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": -180,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Hunter Henry",
-          "playerId": "espn:3046439",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": -132,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Hunter Henry",
-          "playerId": "espn:3046439",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 2.5,
-          "odds": 100,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Noah Gray",
-          "playerId": "espn:4240472",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 10.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Noah Gray",
-          "playerId": "espn:4240472",
-          "market": "receivingYards",
-          "providerMarket": "player_reception_yds",
-          "line": 10.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Noah Gray",
-          "playerId": "espn:4240472",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 1.5,
-          "odds": 120,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "Noah Gray",
-          "playerId": "espn:4240472",
-          "market": "receptions",
-          "providerMarket": "player_receptions",
-          "line": 1.5,
-          "odds": -160,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "TreVeyon Henderson",
-          "playerId": "espn:4432710",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 17.5,
-          "odds": -114,
-          "side": "Over",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        },
-        {
-          "player": "TreVeyon Henderson",
-          "playerId": "espn:4432710",
-          "market": "rushingYards",
-          "providerMarket": "player_rush_yds",
-          "line": 17.5,
-          "odds": -114,
-          "side": "Under",
-          "lineType": "main",
-          "updatedAt": "2026-12-20T14:19:47.346101Z"
-        }
-      ]
-    },
-    {
-      "gameId": "401873140",
-      "eventId": "32697",
-      "homeTeam": "Philadelphia Eagles",
-      "awayTeam": "Houston Texans",
-      "commenceTime": "2026-12-25T01:15:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873141",
-      "eventId": "32698",
-      "homeTeam": "Chicago Bears",
-      "awayTeam": "Green Bay Packers",
-      "commenceTime": "2026-12-25T18:01:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873142",
-      "eventId": "32699",
-      "homeTeam": "Denver Broncos",
-      "awayTeam": "Buffalo Bills",
-      "commenceTime": "2026-12-25T21:31:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T14:20:45.403974+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873143",
-      "eventId": "32700",
-      "homeTeam": "Seattle Seahawks",
-      "awayTeam": "Los Angeles Rams",
-      "commenceTime": "2026-12-26T01:15:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T13:20:24.523018+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873145",
-      "eventId": "1031248",
-      "homeTeam": "Indianapolis Colts",
-      "awayTeam": "Cincinnati Bengals",
-      "commenceTime": "2026-12-26T21:30:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T13:20:24.523018+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873147",
-      "eventId": "53204",
-      "homeTeam": "Minnesota Vikings",
-      "awayTeam": "Washington Commanders",
-      "commenceTime": "2026-12-27T01:00:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T13:20:24.523018+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873144",
-      "eventId": "1031582",
-      "homeTeam": "Pittsburgh Steelers",
-      "awayTeam": "Carolina Panthers",
-      "commenceTime": "2026-12-27T18:00:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T13:20:24.523018+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873148",
-      "eventId": "1026783",
-      "homeTeam": "New Orleans Saints",
-      "awayTeam": "Arizona Cardinals",
-      "commenceTime": "2026-12-27T18:00:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T13:20:24.523018+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873150",
-      "eventId": "1027379",
-      "homeTeam": "Miami Dolphins",
-      "awayTeam": "Los Angeles Chargers",
-      "commenceTime": "2026-12-27T18:00:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T13:20:24.523018+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873149",
-      "eventId": "1027380",
-      "homeTeam": "Baltimore Ravens",
-      "awayTeam": "Cleveland Browns",
-      "commenceTime": "2026-12-27T18:00:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T13:20:24.523018+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873151",
-      "eventId": "1027453",
-      "homeTeam": "New York Jets",
-      "awayTeam": "New England Patriots",
-      "commenceTime": "2026-12-27T18:00:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T13:20:24.523018+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873146",
-      "eventId": "1031202",
-      "homeTeam": "Atlanta Falcons",
-      "awayTeam": "Tampa Bay Buccaneers",
-      "commenceTime": "2026-12-27T18:00:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T13:20:24.523018+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873152",
-      "eventId": "53205",
-      "homeTeam": "Las Vegas Raiders",
-      "awayTeam": "Tennessee Titans",
-      "commenceTime": "2026-12-27T21:05:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T13:20:24.523018+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873153",
-      "eventId": "1027439",
-      "homeTeam": "Kansas City Chiefs",
-      "awayTeam": "San Francisco 49ers",
-      "commenceTime": "2026-12-27T21:25:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T13:20:24.523018+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
-    },
-    {
-      "gameId": "401873154",
-      "eventId": "1027827",
-      "homeTeam": "Dallas Cowboys",
-      "awayTeam": "Jacksonville Jaguars",
-      "commenceTime": "2026-12-28T01:20:00Z",
-      "bookmaker": null,
-      "capturedAt": "2026-12-20T13:20:24.523018+00:00",
-      "lineStatus": "PREGAME_TRACKING",
-      "outcomes": []
+      ],
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873126",
@@ -10712,7 +10652,7 @@
           "updatedAt": "2026-12-20T00:34:25.076200Z"
         }
       ],
-      "lockedAt": "2026-12-20T14:20:45.403974+00:00"
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873125",
@@ -11451,7 +11391,7 @@
           "updatedAt": "2026-12-19T21:37:20.516759Z"
         }
       ],
-      "lockedAt": "2026-12-20T14:20:45.403974+00:00"
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     },
     {
       "gameId": "401873124",
@@ -11895,7 +11835,7 @@
           "sourceBookmaker": "fanduel"
         }
       ],
-      "lockedAt": "2026-12-20T14:20:45.403974+00:00"
+      "lockedAt": "2026-12-21T00:18:48.611986+00:00"
     }
   ]
 }
