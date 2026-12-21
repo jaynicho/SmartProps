@@ -65,12 +65,5 @@ export default function NFLTeamSoftSpots({ team, opponent, data, injuryData }) {
         <b>{item.position} vs {team?.abbreviation || team?.name}:</b> {item.rank <= 10 ? `ranked #${item.rank} softest of ${item.total} defenses` : `ranked ${item.rank} of ${item.total} in points allowed`} — approximately <b>{fmt(item.ppr)} PPR points allowed per game</b> ({item.sample ?? "—"} game sample). {opponent?.abbreviation || opponent?.name || "Opposing"} {item.position}s are the position group to investigate.
       </p>)}
     </div> : <p className="nfl-softspot-muted">Position-based defensive data is not available for this team yet.</p>}
-    <div className="nfl-softspot-injuries">
-      <b>INJURY IMPACT</b>
-      {!injuryFresh ? <p className="nfl-softspot-muted">Current injury report is unavailable or older than 6 hours. No player is assumed healthy.</p> :
-        injuries.length ? <ul>{injuries.map((item, index) => <li key={item.name + index}><b>{item.name}</b> <span style={{color:statusTone(item.status)}}>{item.status}</span>{item.detail ? ` · ${item.detail}` : ""}</li>)}</ul> :
-        <p className="nfl-softspot-muted">No players from this team appear on the current ESPN injury report. This does not independently confirm game-day Active status.</p>}
-    </div>
-    <div className="nfl-softspot-foot">DvP uses SmartProps season defensive position logs and estimated PPR scoring (0.5 PPR not used). Injury status: ESPN · {injuryFresh ? new Date(injuryUpdatedAt).toLocaleString("en-CA", { month:"short", day:"numeric", hour:"numeric", minute:"2-digit" }) : "not current"}.</div>
   </section>;
 }
