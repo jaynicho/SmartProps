@@ -321,7 +321,8 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           const matchupLabel=statLabel(activeMarket).toLowerCase();
           const rankText=rank&&total?rank<=10?`one of the ${rank} most generous defenses`:rank>=23?`one of the ${total-rank+1} toughest defenses`:`ranked ${rank} of ${total} in allowance`:"unranked for this market";
           const edgeText=seasonAvg!==null&&line!==null
-            ? seasonAvg>line?`Season production is ${(seasonAvg-line).toFixed(1)} above the FanDuel line.`:seasonAvg<line?`Season production is ${(line-seasonAvg).toFixed(1)} below the FanDuel line.`:"Season average is level with the FanDuel line.";
+            ? seasonAvg>line?`Season production is ${(seasonAvg-line).toFixed(1)} above the FanDuel line.`:seasonAvg<line?`Season production is ${(line-seasonAvg).toFixed(1)} below the FanDuel line.`:"Season average is level with the FanDuel line."
+            : "FanDuel line or season average unavailable.";
           return <div style={{marginTop:12,padding:"13px 14px",borderRadius:10,border:"1px solid #cbd5e1",background:"#f8fafc",color:"#1e293b"}}>
             <div style={{fontSize:11,fontWeight:950,letterSpacing:".1em",color:"#075985",marginBottom:7}}>MATCHUP SUMMARY</div>
             <div style={{fontSize:13,lineHeight:1.65,color:"#334155"}}>
