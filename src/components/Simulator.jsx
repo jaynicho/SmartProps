@@ -21,7 +21,7 @@ export function simulate(games,market,line,odds){
  return {p,implied,edge:(p-implied)*100,fair:fair(p),hits,misses,pushes,sample:values.length};
 }
 export default function Simulator({odds,roster,season,positionDefense,playerPositions,shotcharts,injuries,onSelectPlayer}){
- const [market,setMarket]=useState("All"),[search,setSearch]=useState(""),[team,setTeam]=useState("All teams"),[collapsed,setCollapsed]=useState({});
+ const [market,setMarket]=useState("All"),[search,setSearch]=useState(""),[matchupFilter,setMatchupFilter]=useState("All matchups"),[collapsed,setCollapsed]=useState({});
  const rows=useMemo(()=>{
   const board=buildDiscoveryBoard({odds,roster,seasonPlayers:season,positionDefense,playerPositions,shotcharts,injuries});
   const byId=new Map((season||[]).map(p=>[String(p.player_id),p]));
@@ -29,24 +29,31 @@ export default function Simulator({odds,roster,season,positionDefense,playerPosi
   return board.map(r=>{const p=byId.get(String(r.playerId))||byId.get(String(byRoster.get(String(r.playerId))?.player_id));return {...r,sim:simulate(p?.games,r.market,r.line,r.odds)};}).filter(r=>r.sim).sort((a,b)=>b.sim.edge-a.sim.edge);
  },[odds,roster,season,positionDefense,playerPositions,shotcharts,injuries]);
  const matchups=[...new Set(rows.map(r=>r.matchup))].sort();
- const filtered=rows.filter(r=>(team==="All teams"||r.matchup===team)&&(market==="All"||r.market===market)&&r.player.toLowerCase().includes(search.toLowerCase()));
- const groups=[...new Set(filtered.map(r=>r.matchup))].sort().map(name=>({name,rows:filtered.filter(r=>r.matchup===name)}));
+ const filtered=rows.filter(r=>(matchupFilter==="All matchups"||r.matchup===matchupFilter)&&(market==="All"||r.market===market)&&r.player.toLowerCase().includes(search.toLowerCase()));
+ const groups=matchups.filter(name=>matchupFilter==="All matchups"||name===matchupFilter).map(name=>{const matchupRows=filtered.filter(r=>r.matchup===name);const teams=[...new Set(matchupRows.map(r=>r.team).filter(Boolean))].sort();return {name,rows:matchupRows,teams:teams.map(team=>({name:team,rows:matchupRows.filter(r=>r.team===team)}))};}).filter(g=>g.rows.length);
  const pct=x=>(x*100).toFixed(1)+"%";
  return <section className="panel" style={{padding:16}}>
-  <div className="panel-title"><div><span className="eyebrow">NBA · RESEARCH LAB</span><h2>SmartProps Simulator</h2></div></div>
-  <p className="subtle">10,000 weighted resamples of up to 30 recorded games per prop. Recent games receive more weight. This is a historical bootstrap, not a full game simulation or a calibrated prediction.</p>
-  <div className="note-box">NBA only · Main FanDuel over lines · Pushes excluded from conditional probability. Injuries and DvP are shown as context, not numerical model adjustments. No guarantee of profit.</div>
-  <div style={{display:"flex",gap:8,flexWrap:"wrap",margin:"14px 0"}}>{["All","points","rebounds","assists"].map(m=><button key={m} className={"btn "+(market===m?"primary":"ghost")} onClick={()=>setMarket(m)}>{m}</button>)}<select className="input" aria-label="Filter by matchup" value={team} onChange={e=>setTeam(e.target.value)}><option>All teams</option>{matchups.map(t=><option key={t}>{t}</option>)}</select><input className="input" placeholder="Find player" value={search} onChange={e=>setSearch(e.target.value)}/></div>
-  <p className="subtle">Odds snapshot: {odds?.updated_at||"unavailable"} · {filtered.length} modeled props</p>
+  <div className="panel-title"><div><span className="eyebrow">NBA · MATCHUP SIMULATIONS</span><h2>Team vs Team</h2></div><span className="subtle">{filtered.length} props</span></div>
+  <div style={{display:"flex",gap:8,flexWrap:"wrap",margin:"14px 0"}}>{["All","points","rebounds","assists"].map(m=><button key={m} className={"btn "+(market===m?"primary":"ghost")} onClick={()=>setMarket(m)}>{m}</button>)}<select className="input" aria-label="Filter by matchup" value={matchupFilter} onChange={e=>setMatchupFilter(e.target.value)}><option>All matchups</option>{matchups.map(t=><option key={t}>{t}</option>)}</select><input className="input" placeholder="Find player" value={search} onChange={e=>setSearch(e.target.value)}/></div>
+  <p className="subtle">FanDuel odds snapshot: {odds?.updated_at||"unavailable"}</p>
   {!filtered.length&&<div className="empty">No matching props with a verified price and at least 10 recorded games.</div>}
-  {groups.map(group=><section key={group.name} style={{marginTop:18}}><button className="btn ghost" style={{width:"100%",display:"flex",justifyContent:"space-between",textAlign:"left",fontWeight:800}} aria-expanded={!collapsed[group.name]} onClick={()=>setCollapsed(old=>({...old,[group.name]:!old[group.name]}))}><span>⚔ {group.name}</span><span>{group.rows.length} props {collapsed[group.name]?"▸":"▾"}</span></button>{!collapsed[group.name]&&group.rows.map(r=><article key={r.key} style={{border:"1px solid var(--border,#475569)",borderRadius:12,padding:14,marginTop:10}}>
-   <div style={{display:"flex",justifyContent:"space-between",gap:8,flexWrap:"wrap"}}><button className="btn ghost" onClick={()=>onSelectPlayer?.(r.playerId)}>{r.player} ↗</button><b>OVER {r.line} {r.market} · FD {fmt(r.odds)}</b></div>
-   <p className="subtle">{r.team} · {r.weaknessLabel}</p>
-   <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:10}}>
-    {[["SIM OVER",pct(r.sim.p)],["BREAK-EVEN",pct(r.sim.implied)],["MODEL GAP",r.sim.edge.toFixed(1)+" pp"],["FAIR ODDS",r.sim.fair],["L10 HIT",r.windows?.[10]?.pct==null?"—":r.windows[10].pct+"%"],["SAMPLE",r.sim.sample+" games"]].map(([k,v])=><div key={k}><small className="subtle">{k}</small><div style={{fontWeight:800}}>{v}</div></div>)}
-   </div>
-   <p className="subtle">DvP: {r.defense?.rank?"#"+r.defense.rank+"/30 · "+r.defense.position:"unverified"} · L10 avg {r.l10Average?.toFixed(1)??"—"} · Season avg {r.seasonAverage?.toFixed(1)??"—"}</p>
-   <small className="subtle">10,000 draws · {r.sim.pushes} pushes · {r.sim.hits} overs · {r.sim.misses} unders. Gap is model probability minus price break-even, not proven value.</small>
-  </article>)}</section>)}
+  {groups.map(group=><section key={group.name} style={{marginTop:20,border:"1px solid var(--border,#475569)",borderRadius:14,overflow:"hidden"}}>
+   <button className="btn ghost" style={{width:"100%",display:"flex",justifyContent:"space-between",alignItems:"center",textAlign:"left",fontWeight:900,padding:14,borderRadius:0,background:"rgba(100,116,139,.12)"}} aria-expanded={!collapsed[group.name]} onClick={()=>setCollapsed(old=>({...old,[group.name]:!old[group.name]}))}>
+    <span style={{fontSize:18}}>⚔ {group.name.replace(" @ ","  VS  ")}</span><span>{group.rows.length} props {collapsed[group.name]?"▸":"▾"}</span>
+   </button>
+   {!collapsed[group.name]&&group.teams.map(team=><section key={team.name} style={{padding:"12px 14px 4px"}}>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,borderBottom:"1px solid var(--border,#475569)",paddingBottom:8,marginBottom:8}}>
+     <h3 style={{margin:0,fontSize:15,fontWeight:900}}>{team.name}</h3><span className="subtle">{team.rows.length} player props</span>
+    </div>
+    {team.rows.map(r=><article key={r.key} style={{border:"1px solid var(--border,#475569)",borderRadius:12,padding:14,marginBottom:10}}>
+     <div style={{display:"flex",justifyContent:"space-between",gap:8,flexWrap:"wrap",alignItems:"center"}}><button className="btn ghost" onClick={()=>onSelectPlayer?.(r.playerId)}>{r.player} ↗</button><b>OVER {r.line} {r.market} · FD {fmt(r.odds)}</b></div>
+     <p className="subtle" style={{margin:"5px 0 10px"}}>{r.weaknessLabel||"Matchup context unavailable"}</p>
+     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:10}}>
+      {[[ "SIM OVER",pct(r.sim.p) ],[ "BREAK-EVEN",pct(r.sim.implied) ],[ "EDGE",r.sim.edge.toFixed(1)+" pp" ],[ "FAIR ODDS",r.sim.fair ],[ "L10 HIT",r.windows?.[10]?.pct==null?"—":r.windows[10].pct+"%" ],[ "SAMPLE",r.sim.sample+" games" ]].map(([k,v])=><div key={k}><small className="subtle">{k}</small><div style={{fontWeight:800}}>{v}</div></div>)}
+     </div>
+     <p className="subtle" style={{margin:"9px 0 0"}}>DvP: {r.defense?.rank?"#"+r.defense.rank+"/30 · "+r.defense.position:"unverified"} · L10 avg {r.l10Average?.toFixed(1)??"—"} · Season avg {r.seasonAverage?.toFixed(1)??"—"}</p>
+    </article>)}
+   </section>)}
+  </section>)}
  </section>;
 }
