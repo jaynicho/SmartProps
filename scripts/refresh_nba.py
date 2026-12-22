@@ -658,19 +658,38 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
             continue
         lineup["confirmed"] = []
         candidates = []
+        recent_team_games = set(team_recent_game_ids.get(team_id, []))
         for player in roster_by_team.get(team_id, []):
-            starts = player.get("starts_last5")
-            if starts is None or int(starts or 0) < 1:
+            player_id = str(player.get("id") or "")
+            if not player_id:
                 continue
-            injury = injury_by_id.get(str(player.get("id")))
+            injury = injury_by_id.get(player_id)
             status = str((injury or {}).get("status") or "").lower()
             if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
                 continue
-            candidates.append({"id": str(player.get("id")), "name": player.get("name"), "position": player.get("position"), "starts_last5": int(starts), "injury_status": (injury or {}).get("status")})
-        candidates.sort(key=lambda p: p["starts_last5"], reverse=True)
+            appearances = [
+                row for row in player_games.get(player_id, [])
+                if row.get("game_id") in recent_team_games
+            ]
+            if not appearances:
+                continue
+            starts = sum(1 for row in appearances if row.get("started"))
+            minutes = [float(row.get("minutes") or 0) for row in appearances if row.get("minutes") is not None]
+            avg_minutes = sum(minutes) / len(minutes) if minutes else 0
+            # Prioritize actual recent starters, then established rotation players
+            # by minutes. This allows a healthy replacement to fill a vacancy
+            # when an injured regular has not played in the recent sample.
+            candidates.append({
+                "id": player_id, "name": player.get("name"),
+                "position": player.get("position"),
+                "starts_last5": starts, "recent_appearances": len(appearances),
+                "recent_minutes": round(avg_minutes, 1),
+                "injury_status": (injury or {}).get("status")
+            })
+        candidates.sort(key=lambda p: (p["starts_last5"], p["recent_minutes"], p["recent_appearances"]), reverse=True)
         lineup["expected"] = candidates[:5] if len(candidates) >= 5 else []
         lineup["status"] = "Expected" if len(candidates) >= 5 else "Not announced"
-        lineup["source"] = "ESPN recent starting history + current injury report"
+        lineup["source"] = "ESPN recent starts + rotation minutes + current injury report"
 
 
 Path("data").mkdir(exist_ok=True)
