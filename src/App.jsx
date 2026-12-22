@@ -111,6 +111,10 @@ export default function App(){
    const rawAwaySpread=ao.spread??go.away_spread??go.spread_away;
    const awaySpread=rawAwaySpread==null?(homeSpread===null?null:-homeSpread):Number(rawAwaySpread);
    const validTotal=Number.isFinite(total)&&total>0;
+   const awaySpreadOdds=ao.spreadOdds??ao.spread_odds??go.away_spread_odds??null;
+   const homeSpreadOdds=ho.spreadOdds??ho.spread_odds??go.home_spread_odds??null;
+   const overOdds=go.overOdds??go.over_odds??go.overUnderOdds?.over??go.total_over_odds??null;
+   const underOdds=go.underOdds??go.under_odds??go.overUnderOdds?.under??go.total_under_odds??null;
    const projectionSpread=homeSpread??(awaySpread==null?null:-awaySpread);
    const homeProj=validTotal&&projectionSpread!==null?((total-projectionSpread)/2).toFixed(1):null;
    const awayProj=validTotal&&projectionSpread!==null?((total+projectionSpread)/2).toFixed(1):null;
@@ -128,7 +132,7 @@ export default function App(){
    };
    const teamLineup=team=>{const teamId=roster.find(p=>p.team===team)?.team_id;return (e.competitions?.[0]?.lineups||[]).find(x=>(teamId&&String(x.team_id)===String(teamId))||x.team===team)||{status:"Not announced",confirmed:[],expected:[]};};
    const provider=go.provider?.name||go.provider_name||"ESPN odds";
-   return{id:e.id,away,home,provider,time:e.date?new Date(e.date).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}):"Time TBA",status:e.status||"Scheduled",total:validTotal?total:null,awaySpread,homeSpread,awayML:ao.moneyLine??ao.moneyline??go.away_team_odds_money_line??go.away_moneyline??null,homeML:ho.moneyLine??ho.moneyline??go.home_team_odds_money_line??go.home_moneyline??null,awayProj,homeProj,awayBest:bestFor(away,home),homeBest:bestFor(home,away),awayLineup:teamLineup(away),homeLineup:teamLineup(home)};
+   return{id:e.id,away,home,provider,time:e.date?new Date(e.date).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}):"Time TBA",status:e.status||"Scheduled",total:validTotal?total:null,overOdds,underOdds,awaySpread,homeSpread,awaySpreadOdds,homeSpreadOdds,awayML:ao.moneyLine??ao.moneyline??go.away_team_odds_money_line??go.away_moneyline??null,homeML:ho.moneyLine??ho.moneyline??go.home_team_odds_money_line??go.home_moneyline??null,awayProj,homeProj,awayBest:bestFor(away,home),homeBest:bestFor(home,away),awayLineup:teamLineup(away),homeLineup:teamLineup(home)};
   });
   const activeGame=games.find(e=>String(e.id)===String(nbaGameTab))||games[0]||null;
   const qualified=valueBoard.filter(row=>row.assessment.qualified).slice(0,8);
@@ -153,9 +157,9 @@ export default function App(){
     return <div key={team} style={{padding:"15px 14px",borderBottom:"1px solid #e5eaf0"}}>
      <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto auto auto",alignItems:"center",gap:12}}>
       <div style={{display:"flex",alignItems:"center",gap:12,minWidth:0}}><img src={"https://a.espncdn.com/i/teamlogos/nba/500/"+nbaLogoCode(abbr)+".png"} alt="" onError={e=>{e.currentTarget.style.visibility="hidden";}} style={{width:48,height:48,objectFit:"contain",flex:"0 0 auto"}}/><div style={{minWidth:0}}><b style={{display:"block",fontSize:16,color:"#172033"}}>{team}</b><span style={{display:"block",fontSize:12,color:"#64748b",marginTop:3}}>{side.toUpperCase()} · PROJ {side==="away"?(g.awayProj??"—"):(g.homeProj??"—")}</span></div></div>
-      <div style={{textAlign:"center"}}><small style={{display:"block",fontSize:10,color:"#94a3b8",fontWeight:800}}>SPREAD</small><b style={{fontSize:14,color:"#26364b"}}>{side==="away"?(g.awaySpread??"—"):(g.homeSpread??"—")}</b></div>
+      <div style={{textAlign:"center"}}><small style={{display:"block",fontSize:10,color:"#94a3b8",fontWeight:800}}>SPREAD</small><b style={{fontSize:14,color:"#26364b"}}>{side==="away"?(g.awaySpread??"—"):(g.homeSpread??"—")}</b><small style={{display:"block",fontSize:11,color:"#64748b"}}>{formatOdds(side==="away"?g.awaySpreadOdds:g.homeSpreadOdds)}</small></div>
       <div style={{textAlign:"center"}}><small style={{display:"block",fontSize:10,color:"#94a3b8",fontWeight:800}}>ML</small><b style={{fontSize:14,color:"#475569"}}>{formatOdds(side==="away"?g.awayML:g.homeML)}</b></div>
-      <div style={{textAlign:"center"}}><small style={{display:"block",fontSize:10,color:"#94a3b8",fontWeight:800}}>TOTAL</small><b style={{fontSize:14,color:"#26364b"}}>{(side==="away"?"O ":"U ")+(g.total??"—")}</b></div>
+      <div style={{textAlign:"center"}}><small style={{display:"block",fontSize:10,color:"#94a3b8",fontWeight:800}}>TOTAL</small><b style={{fontSize:14,color:"#26364b"}}>{(side==="away"?"O ":"U ")+(g.total??"—")}</b><small style={{display:"block",fontSize:11,color:"#64748b"}}>{formatOdds(side==="away"?g.overOdds:g.underOdds)}</small></div>
      </div>
      <div style={{marginTop:14,padding:"15px 14px",borderRadius:17,border:soft?"2px solid #a7ead4":"1px solid #e2e8f0",borderLeft:soft?"6px solid #16b981":"1px solid #e2e8f0",background:soft?"#f4fbf8":"#f8fafc"}}>
       {soft?<><div style={{display:"inline-block",padding:"5px 10px",borderRadius:9,background:"#d9f4eb",border:"1px solid #91e2ca",color:"#087b5a",fontSize:11,fontWeight:900,letterSpacing:".04em"}}>SOFT SPOT · #{best.rank}/30</div>
