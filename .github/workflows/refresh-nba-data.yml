@@ -46,5 +46,10 @@ jobs:
           git commit -m "Refresh free NBA data"
           # Another GitHub action or UI commit may have updated main during the
           # data refresh. Rebase this generated snapshot onto the latest main.
-          git pull --rebase -X theirs origin main
-          git push
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          echo "Could not publish NBA snapshot after retries" >&2
+          exit 1
