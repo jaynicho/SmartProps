@@ -963,11 +963,78 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
             candidates.extend(roster_fallback[:max(0, 5 - len(candidates))])
             if roster_fallback:
                 lineup["projection_note"] = "Projected using current roster because recent starter/depth-chart data did not identify five."
+        # Deduplicate by both provider ID and normalized player name. ESPN's
+        # roster, boxscore and depth-chart feeds can disagree on player IDs.
+        unique_candidates = []
+        seen_candidate_ids, seen_candidate_names = set(), set()
+        for candidate in candidates:
+            candidate_id = str(candidate.get("id") or "")
+            candidate_name = clean_player_key(candidate.get("name"))
+            if (candidate_id and candidate_id in seen_candidate_ids) or (candidate_name and candidate_name in seen_candidate_names):
+                continue
+            unique_candidates.append(candidate)
+            if candidate_id:
+                seen_candidate_ids.add(candidate_id)
+            if candidate_name:
+                seen_candidate_names.add(candidate_name)
+        candidates = unique_candidates
+
         # Preserve partial projections; the UI can show named players plus
         # TBD positions instead of discarding the whole lineup.
         lineup["expected"] = candidates[:5]
         lineup["status"] = "Expected" if candidates else "Not announced"
         lineup["source"] = "ESPN recent starters + current injury report + ESPN depth chart fallback"
+
+# Audit all 30 clubs on every refresh, not just teams on today's slate.
+lineup_audit = []
+slate_lineups = {
+    str(lineup.get("team_id") or ""): lineup
+    for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", [])
+    for lineup in event.get("competitions", [{}])[0].get("lineups", [])
+}
+for team in snapshot.get("feeds", {}).get("teams", {}).get("teams", []):
+    team_id = str(team.get("id") or "")
+    team_name = str(team.get("displayName") or team.get("name") or team_id)
+    team_roster = roster_by_team.get(team_id, [])
+    eligible_roster = [p for p in team_roster if not unavailable_player(p, team_id, team_name)]
+    recent_ids = set(team_recent_game_ids.get(team_id, []))
+    recent_rotation = []
+    for player in eligible_roster:
+        pid = str(player.get("id") or "")
+        appearances = [row for row in player_starts.get(pid, []) if row.get("game_id") in recent_ids and row.get("team_id") == team_id]
+        if appearances:
+            recent_rotation.append(player)
+    lineup = slate_lineups.get(team_id)
+    selected = (lineup.get("confirmed") or []) if lineup and lineup.get("status") == "Confirmed" else ((lineup or {}).get("expected") or [])
+    selected_ids = [str(p.get("id") or p.get("player_id") or "") for p in selected]
+    selected_names = [clean_player_key(p.get("name") or p.get("fullName")) for p in selected]
+    duplicate_ids = len([x for x in selected_ids if x]) != len(set(x for x in selected_ids if x))
+    duplicate_names = len([x for x in selected_names if x]) != len(set(x for x in selected_names if x))
+    lineup_audit.append({
+        "team_id": team_id, "team": team_name,
+        "roster_count": len(team_roster),
+        "eligible_roster_count": len(eligible_roster),
+        "recent_rotation_count": len(recent_rotation),
+        "recent_starter_count": sum(1 for p in recent_rotation if int(p.get("starts_last5") or 0) > 0),
+        "on_slate": bool(lineup),
+        "lineup_status": (lineup or {}).get("status"),
+        "selected_count": len(selected),
+        "unresolved_slots": max(0, 5 - len(selected)) if lineup else None,
+        "duplicate_ids": duplicate_ids,
+        "duplicate_names": duplicate_names,
+        "source": (lineup or {}).get("source"),
+        "reason": (lineup or {}).get("reason") or (lineup or {}).get("projection_note") or (lineup or {}).get("depth_chart_error"),
+    })
+snapshot["feeds"]["lineup_audit"] = {
+    "ok": len(lineup_audit) == 30,
+    "team_count": len(lineup_audit),
+    "slate_team_count": sum(1 for row in lineup_audit if row["on_slate"]),
+    "complete_slate_lineups": sum(1 for row in lineup_audit if row["on_slate"] and row["selected_count"] == 5 and not row["duplicate_ids"] and not row["duplicate_names"]),
+    "incomplete_slate_lineups": [row for row in lineup_audit if row["on_slate"] and (row["selected_count"] != 5 or row["duplicate_ids"] or row["duplicate_names"])],
+    "teams": lineup_audit,
+    "note": "All-team roster, recent rotation, injury eligibility and scheduled-lineup audit. Expected lineups are projections, not confirmations.",
+}
+print("NBA lineup audit:", sum(1 for row in lineup_audit if row["selected_count"] == 5), "/", sum(1 for row in lineup_audit if row["on_slate"]), "slate teams complete;", len(lineup_audit), "teams scanned")
 
 
 Path("data").mkdir(exist_ok=True)
