@@ -852,15 +852,33 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                     "injury_status": (injury or {}).get("status"),
                     "projection_basis": "Current ESPN roster; limited recent rotation evidence",
                 })
+            # Fill missing positional roles before adding another player at
+            # a position already represented. In particular, do not rank C
+            # below guards/forwards when the projected five has no center.
+            represented = set()
+            for current in candidates:
+                raw_pos = str(current.get("position") or "").upper().replace("-", "/")
+                represented.update(part.strip() for part in raw_pos.split("/") if part.strip() in {"PG", "SG", "SF", "PF", "C"})
+            def fallback_position_priority(player):
+                raw_pos = str(player.get("position") or "").upper().replace("-", "/")
+                positions = {part.strip() for part in raw_pos.split("/") if part.strip() in {"PG", "SG", "SF", "PF", "C"}}
+                missing = positions - represented
+                # Centers and forwards are deliberately preferred when those
+                # roles are absent; this is a projection, not a confirmed lineup.
+                role_score = max(({"C": 5, "PF": 4, "SF": 3, "SG": 2, "PG": 1}.get(pos, 0) for pos in missing), default=0)
+                return role_score
             roster_fallback.sort(key=lambda p: (
+                fallback_position_priority(p),
                 p["starts_last5"], p["recent_appearances"],
-                {"PG": 5, "SG": 4, "SF": 3, "PF": 2, "C": 1}.get(str(p.get("position") or "").upper(), 0)
+                p["recent_minutes"]
             ), reverse=True)
             candidates.extend(roster_fallback[:max(0, 5 - len(candidates))])
             if roster_fallback:
                 lineup["projection_note"] = "Projected using current roster because recent starter/depth-chart data did not identify five."
-        lineup["expected"] = candidates[:5] if len(candidates) >= 5 else []
-        lineup["status"] = "Expected" if len(candidates) >= 5 else "Not announced"
+        # Preserve partial projections; the UI can show named players plus
+        # TBD positions instead of discarding the whole lineup.
+        lineup["expected"] = candidates[:5]
+        lineup["status"] = "Expected" if candidates else "Not announced"
         lineup["source"] = "ESPN recent starters + current injury report + ESPN depth chart fallback"
 
 
