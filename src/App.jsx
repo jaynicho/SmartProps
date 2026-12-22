@@ -171,7 +171,7 @@ export default function App(){
      return ["jr","sr","ii","iii","iv","v"].reduce((name,suffix)=>name.endsWith(suffix)?name.slice(0,-suffix.length):name,compact);
     };
     const names=new Set(teamBlocked.map(x=>normalizeAthleteName(x.athlete?.displayName||x.athlete?.fullName||x.name)).filter(Boolean));
-    const eligible=p=>{const id=String(p.id||p.player_id||"");return !(id&&ids.has(id))&&!names.has(normalizeAthleteName(p.name));};
+    const eligible=p=>{const id=String(p.id||p.player_id||"");return id? !ids.has(id): !names.has(normalizeAthleteName(p.name));};
     const confirmed=(raw.confirmed||[]).filter(eligible);
     const expected=(raw.expected||[]).filter(eligible);
     if(raw.status==="Confirmed"&&confirmed.length===5)return {...raw,confirmed,expected:confirmed};
