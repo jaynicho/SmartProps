@@ -120,7 +120,8 @@ export default function NFLDashboard() {
   const today = dateKey(new Date().toISOString());
   const todayGames = allGames.filter(game => dateKey(game.date) === today);
   const nextGames = allGames.filter(game => game.date && new Date(game.date).getTime() >= Date.now() && !game.completed).sort((a,b) => new Date(a.date)-new Date(b.date)).slice(0,16);
-  const visibleGames = filter === "Next" ? nextGames : todayGames;
+  const effectiveFilter = filter === "Today" && todayGames.length === 0 ? "Next" : filter;
+  const visibleGames = effectiveFilter === "Next" ? nextGames : todayGames;
   useEffect(() => {
     if (!visibleGames.some(game => String(game.id) === String(selectedGameId))) {
       setSelectedGameId(visibleGames[0] ? String(visibleGames[0].id) : "");
@@ -364,9 +365,9 @@ if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile
   return <div className="nfl-dashboard">
 
     <section className="nfl-section">
-      <div className="nfl-section-head"><div><div className="eyebrow">GAMES & MATCHUPS</div><h3>Tonight's schedule</h3></div><span className="nfl-count">{todayGames.length} games today</span></div>
+      <div className="nfl-section-head"><div><div className="eyebrow">GAMES & MATCHUPS</div><h3>{effectiveFilter === "Next" ? "Upcoming games" : "Today's schedule"}</h3></div><span className="nfl-count">{todayGames.length} games today</span></div>
       <div className="nfl-filters">
-        {["Today","Next"].map(value=><button key={value} className={filter===value?"active":""} onClick={()=>setFilter(value)}>{value==="Today"?"Tonight":"Upcoming"}</button>)}
+        {["Today","Next"].map(value=><button key={value} className={effectiveFilter===value?"active":""} onClick={()=>setFilter(value)}>{value==="Today"?"Today":"Upcoming"}</button>)}
       </div>
       <div style={{display:"grid",gap:12,padding:"8px 0 12px"}}>
         {gameTimeGroups.map(group=><section key={group.label} style={{minWidth:0}}>
@@ -447,7 +448,7 @@ if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile
             </div>;
           })()}
         </article>;
-      })}</div> : <div className="nfl-empty">{filter==="Today"?"No NFL game is scheduled today in the current slate feed. Use Upcoming to see the next games.":"No games are available in this schedule snapshot."}</div>}
+      })}</div> : <div className="nfl-empty">{effectiveFilter==="Today"?"No NFL game is scheduled today in the current slate feed.":"No upcoming NFL games are available in the current schedule snapshot."}</div>}
     </section>
 
     <section className="nfl-section">
