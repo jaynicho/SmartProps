@@ -887,7 +887,8 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                         already.add(candidate_id)
                         if name_key:
                             already_names.add(name_key)
-                        break            except Exception as exc:
+                        break
+            except Exception as exc:
                 lineup["depth_chart_error"] = str(exc)[:160]
         # Last-resort free fallback: use the current ESPN roster and recent
         # rotation evidence to complete a clearly PROJECTED five. This is not
