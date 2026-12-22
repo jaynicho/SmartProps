@@ -14,7 +14,7 @@ on:
       - "scripts/refresh_nba_dvp.py"
       - ".github/workflows/refresh-nba-data.yml"
   schedule:
-    - cron: "17 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
