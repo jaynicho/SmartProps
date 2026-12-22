@@ -806,18 +806,17 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
             official = nba_daily_lineups.get(clean_team_key(abbr))
         if official and len(official.get("players", [])) == 5:
             official_players = [p for p in official["players"] if not unavailable_player(p, team_id, team_name)]
-            if len(official_players) != 5:
-                official_players = []
-            if str(official.get("status", "")).lower() == "confirmed":
-                lineup["confirmed"] = official_players
-                lineup["expected"] = official_players
-                lineup["status"] = "Confirmed"
-            else:
-                lineup["confirmed"] = []
-                lineup["expected"] = official_players
-                lineup["status"] = "Expected"
-            lineup["source"] = official["source"]
-            continue
+            if len(official_players) == 5:
+                if str(official.get("status", "")).lower() == "confirmed":
+                    lineup["confirmed"] = official_players
+                    lineup["expected"] = official_players
+                    lineup["status"] = "Confirmed"
+                else:
+                    lineup["confirmed"] = []
+                    lineup["expected"] = official_players
+                    lineup["status"] = "Expected"
+                lineup["source"] = official["source"]
+                continue
         # A posted lineup can be superseded by a team-scoped injury update.
         if len(confirmed) == 5 and not any(unavailable_player(p, team_id, team_name) for p in confirmed):
             lineup["status"] = "Confirmed"
