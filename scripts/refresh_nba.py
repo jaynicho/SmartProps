@@ -449,7 +449,11 @@ try:
     player_games = defaultdict(list)
     player_starts = defaultdict(list)
     for event_id, game in unique_games.items():
-        summary = fetch(f"{BASE}/summary?event={event_id}")
+        try:
+            summary = fetch(f"{BASE}/summary?event={event_id}")
+        except Exception as exc:
+            print(f"Skipping unavailable boxscore {event_id}: {exc}")
+            continue
         box = summary.get("boxscore", {})
         teams = box.get("teams", [])
         # ESPN boxscore player groups expose stat labels alongside each player's
@@ -575,45 +579,6 @@ try:
             "rotation_sample_source": "No verified recent boxscore sample",
         }))
 
-    injury_by_id = {}
-    for injury_team in snapshot.get("feeds", {}).get("injuries", {}).get("items", []):
-        for injury in injury_team.get("injuries", []):
-            athlete = injury.get("athlete") or {}
-            pid = str(athlete.get("id") or injury.get("id") or "")
-            if pid:
-                injury_by_id[pid] = {"status": injury.get("status") or "Unknown", "note": injury.get("shortComment") or ""}
-    roster_by_team = defaultdict(list)
-    for player in snapshot.get("feeds", {}).get("rosters", {}).get("players", []):
-        roster_by_team[str(player.get("team_id") or "")].append(player)
-    for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
-        for lineup in event.get("competitions", [{}])[0].get("lineups", []):
-            team_id = str(lineup.get("team_id") or "")
-            confirmed = lineup.get("confirmed") or []
-            # A posted lineup can be superseded by a later injury update.
-            def unavailable_player(p):
-                injury = injury_by_id.get(str(p.get("id") or p.get("player_id") or ""))
-                status = str((injury or {}).get("status") or "").lower()
-                return any(token in status for token in ("out", "inactive", "suspend", "doubtful", "injured reserve"))
-            if len(confirmed) == 5 and not any(unavailable_player(p) for p in confirmed):
-                lineup["status"] = "Confirmed"
-                lineup["expected"] = confirmed
-                continue
-            lineup["confirmed"] = []
-            candidates = []
-            for player in roster_by_team.get(team_id, []):
-                starts = player.get("starts_last5")
-                if starts is None or int(starts or 0) < 1:
-                    continue
-                injury = injury_by_id.get(str(player.get("id")))
-                status = str((injury or {}).get("status") or "").lower()
-                if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
-                    continue
-                candidates.append({"id": str(player.get("id")), "name": player.get("name"), "position": player.get("position"), "starts_last5": int(starts), "injury_status": (injury or {}).get("status")})
-            candidates.sort(key=lambda p: p["starts_last5"], reverse=True)
-            lineup["expected"] = candidates[:5] if len(candidates) >= 5 else []
-            lineup["status"] = "Expected" if len(candidates) >= 5 else "Not announced"
-            lineup["source"] = "ESPN recent starting history + current injury report"
-
     defense = []
     for team_id, records in allowed.items():
         records.sort(key=lambda row: row.get("date") or "", reverse=True)
@@ -666,6 +631,47 @@ try:
     }
 except Exception as exc:
     snapshot["feeds"]["team_defense"] = {"ok": False, "error": str(exc)}
+
+# Build lineups independently of defensive-stat processing failures.
+injury_by_id = {}
+for injury_team in snapshot.get("feeds", {}).get("injuries", {}).get("items", []):
+    for injury in injury_team.get("injuries", []):
+        athlete = injury.get("athlete") or {}
+        pid = str(athlete.get("id") or injury.get("id") or "")
+        if pid:
+            injury_by_id[pid] = {"status": injury.get("status") or "Unknown", "note": injury.get("shortComment") or ""}
+roster_by_team = defaultdict(list)
+for player in snapshot.get("feeds", {}).get("rosters", {}).get("players", []):
+    roster_by_team[str(player.get("team_id") or "")].append(player)
+for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
+    for lineup in event.get("competitions", [{}])[0].get("lineups", []):
+        team_id = str(lineup.get("team_id") or "")
+        confirmed = lineup.get("confirmed") or []
+        # A posted lineup can be superseded by a later injury update.
+        def unavailable_player(p):
+            injury = injury_by_id.get(str(p.get("id") or p.get("player_id") or ""))
+            status = str((injury or {}).get("status") or "").lower()
+            return any(token in status for token in ("out", "inactive", "suspend", "doubtful", "injured reserve"))
+        if len(confirmed) == 5 and not any(unavailable_player(p) for p in confirmed):
+            lineup["status"] = "Confirmed"
+            lineup["expected"] = confirmed
+            continue
+        lineup["confirmed"] = []
+        candidates = []
+        for player in roster_by_team.get(team_id, []):
+            starts = player.get("starts_last5")
+            if starts is None or int(starts or 0) < 1:
+                continue
+            injury = injury_by_id.get(str(player.get("id")))
+            status = str((injury or {}).get("status") or "").lower()
+            if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
+                continue
+            candidates.append({"id": str(player.get("id")), "name": player.get("name"), "position": player.get("position"), "starts_last5": int(starts), "injury_status": (injury or {}).get("status")})
+        candidates.sort(key=lambda p: p["starts_last5"], reverse=True)
+        lineup["expected"] = candidates[:5] if len(candidates) >= 5 else []
+        lineup["status"] = "Expected" if len(candidates) >= 5 else "Not announced"
+        lineup["source"] = "ESPN recent starting history + current injury report"
+
 
 Path("data").mkdir(exist_ok=True)
 Path("data/nba.json").write_text(json.dumps(snapshot, indent=2), encoding="utf-8")
