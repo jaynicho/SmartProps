@@ -589,10 +589,16 @@ try:
         for lineup in event.get("competitions", [{}])[0].get("lineups", []):
             team_id = str(lineup.get("team_id") or "")
             confirmed = lineup.get("confirmed") or []
-            if len(confirmed) == 5:
+            # A posted lineup can be superseded by a later injury update.
+            def unavailable_player(p):
+                injury = injury_by_id.get(str(p.get("id") or p.get("player_id") or ""))
+                status = str((injury or {}).get("status") or "").lower()
+                return any(token in status for token in ("out", "inactive", "suspend", "doubtful", "injured reserve"))
+            if len(confirmed) == 5 and not any(unavailable_player(p) for p in confirmed):
                 lineup["status"] = "Confirmed"
                 lineup["expected"] = confirmed
                 continue
+            lineup["confirmed"] = []
             candidates = []
             for player in roster_by_team.get(team_id, []):
                 starts = player.get("starts_last5")
