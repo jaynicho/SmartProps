@@ -123,9 +123,11 @@ export default function App(){
     const starters=lineup.status==="Confirmed"?lineup.confirmed||[]:lineup.status==="Expected"?lineup.expected||[]:[];
     const starterIds=new Set(starters.map(p=>String(p.id||p.player_id||"")).filter(Boolean));
     const starterNames=new Set(starters.map(p=>String(p.name||"").trim().toLowerCase()).filter(Boolean));
-    const unavailable=new Set((feeds.injuries?.items||[]).filter(x=>/out|inactive|suspend|doubtful/i.test(String(x.status||""))).map(x=>String(x.player_id||x.id||"")).filter(Boolean));
+    const injuryEntries=(feeds.injuries?.items||[]).flatMap(t=>t.injuries||[]);
+    const unavailable=new Set(injuryEntries.filter(x=>/\\bout\\b|inactive|suspend|doubtful/i.test(String(x.status||x.type?.description||""))).map(x=>String(x.athlete?.id||x.player_id||"")).filter(Boolean));
+    const unavailableNames=new Set(injuryEntries.filter(x=>/\\bout\\b|inactive|suspend|doubtful/i.test(String(x.status||x.type?.description||""))).map(x=>String(x.athlete?.displayName||"").toLowerCase()).filter(Boolean));
     const candidates=valueBoard.filter(row=>row.team===team&&row.opponent===opponent
-      &&!unavailable.has(String(row.playerId))
+      &&!unavailable.has(String(row.playerId))&&!unavailableNames.has(String(row.player||"").toLowerCase())
       &&(starterIds.has(String(row.playerId))||starterNames.has(String(row.player||"").trim().toLowerCase())));
     return candidates.map(row=>{
      const r=seasonMap.get(String(row.playerId));
