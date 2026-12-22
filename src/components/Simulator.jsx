@@ -23,7 +23,7 @@ export function simulate(games,market,line,odds){
 const logoCode=abbr=>({BRK:"bkn",GSW:"gs",GS:"gs",NOP:"no",NO:"no",NYK:"ny",NY:"ny",SAS:"sa",SA:"sa",UTA:"utah",UTAH:"utah",WAS:"wsh",WSH:"wsh",PHO:"phx",PHX:"phx"})[String(abbr||"").toUpperCase()]||String(abbr||"").toLowerCase();
 const teamLogo=(abbr)=>`https://a.espncdn.com/i/teamlogos/nba/500/${logoCode(abbr)}.png`;
 export default function Simulator({odds,roster,season,positionDefense,playerPositions,shotcharts,injuries,onSelectPlayer}){
- const [market,setMarket]=useState("All"),[search,setSearch]=useState(""),[matchupFilter,setMatchupFilter]=useState("All matchups"),[openGames,setOpenGames]=useState({}),[activeTeams,setActiveTeams]=useState({});
+ const [market,setMarket]=useState("All"),[search,setSearch]=useState(""),[matchupFilter,setMatchupFilter]=useState("All matchups"),[openGames,setOpenGames]=useState({}),[activeTeams,setActiveTeams]=useState({}),[activeMarkets,setActiveMarkets]=useState({});
  const rows=useMemo(()=>{
   const board=buildDiscoveryBoard({odds,roster,seasonPlayers:season,positionDefense,playerPositions,shotcharts,injuries});
   const byId=new Map((season||[]).map(p=>[String(p.player_id),p]));
@@ -44,7 +44,7 @@ export default function Simulator({odds,roster,season,positionDefense,playerPosi
  return <section className="panel" style={{padding:16}}>
   <div className="panel-title"><div><span className="eyebrow">NBA · MATCHUP SIMULATIONS</span><h2>Team vs Team</h2></div><span className="subtle">{filtered.length} props</span></div>
   <div style={{display:"flex",gap:8,flexWrap:"wrap",margin:"14px 0"}}>
-   {["All","points","rebounds","assists"].map(m=><button key={m} className={"btn "+(market===m?"primary":"ghost")} onClick={()=>setMarket(m)}>{m}</button>)}
+   
    <select className="input" aria-label="Filter by matchup" value={matchupFilter} onChange={e=>setMatchupFilter(e.target.value)}><option>All matchups</option>{matchups.map(t=><option key={t}>{t}</option>)}</select>
    <input className="input" placeholder="Find player" value={search} onChange={e=>setSearch(e.target.value)}/>
   </div>
@@ -52,7 +52,7 @@ export default function Simulator({odds,roster,season,positionDefense,playerPosi
   {!filtered.length&&<div className="empty">No matching props with a verified price and at least 10 recorded games.</div>}
   {groups.map(group=>{
    const selected=activeTeams[group.name]||group.teams[0];
-   const teamRows=group.rows.filter(r=>r.team===selected);
+   const teamRows=group.rows.filter(r=>r.team===selected&&((activeMarkets[group.name]||"All")==="All"||r.market===(activeMarkets[group.name]||"All")));
    return <section key={group.name} style={{marginTop:16,border:"1px solid var(--border,#475569)",borderRadius:14,overflow:"hidden"}}>
     <button className="btn ghost" style={{width:"100%",display:"flex",justifyContent:"center",alignItems:"center",gap:14,padding:13,borderRadius:0,background:"rgba(100,116,139,.12)"}} aria-expanded={!!openGames[group.name]} onClick={()=>setOpenGames(v=>({...v,[group.name]:!v[group.name]}))}>
      <span style={{display:"flex",alignItems:"center",gap:7,fontWeight:900}}>
@@ -76,6 +76,7 @@ export default function Simulator({odds,roster,season,positionDefense,playerPosi
       })}
      </div>
      <div style={{padding:"4px 12px 12px"}}>
+      <div role="tablist" aria-label={selected+" prop markets"} style={{display:"flex",gap:8,flexWrap:"wrap",margin:"4px 0 12px"}}>{["All","points","rebounds","assists","threes"].map(m=><button key={m} role="tab" aria-selected={(activeMarkets[group.name]||"All")===m} className={"btn "+((activeMarkets[group.name]||"All")===m?"primary":"ghost")} onClick={()=>setActiveMarkets(v=>({...v,[group.name]:m}))}>{m==="All"?"All props":m[0].toUpperCase()+m.slice(1)}</button>)}</div>
       <div style={{fontWeight:900,margin:"4px 0 10px"}}>{selected} player prop simulations <span className="subtle">· {teamRows.length}</span></div>
       {!teamRows.length&&<div className="empty">No qualifying player simulations for this team with the selected filters.</div>}
       {teamRows.map(r=><article key={r.key} style={{border:"1px solid var(--border,#475569)",borderRadius:12,padding:14,marginBottom:10}}>
