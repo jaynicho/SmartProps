@@ -978,6 +978,39 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
             if candidate_name:
                 seen_candidate_names.add(candidate_name)
         candidates = unique_candidates
+        # Refill any slot exposed by deduplication, selecting the next best
+        # eligible roster player while updating positional coverage each time.
+        represented_after_dedupe = set()
+        for current in candidates:
+            represented_after_dedupe.update(normalize_position_roles(current.get("position")))
+        while len(candidates) < 5:
+            remaining = []
+            for player in roster_by_team.get(team_id, []):
+                player_id = str(player.get("id") or "")
+                player_name = clean_player_key(player.get("name"))
+                if not player_id or player_id in seen_candidate_ids or (player_name and player_name in seen_candidate_names):
+                    continue
+                if unavailable_player(player, team_id, team_name):
+                    continue
+                roles = normalize_position_roles(player.get("position"))
+                missing = roles - represented_after_dedupe
+                role_score = max(({"C": 5, "PF": 4, "SF": 3, "SG": 2, "PG": 1, "F": 3, "G": 1}.get(pos, 0) for pos in missing), default=0)
+                remaining.append((role_score, int(player.get("starts_last5") or 0), player.get("name") or "", player))
+            if not remaining:
+                break
+            remaining.sort(key=lambda item: (item[0], item[1]), reverse=True)
+            player = remaining[0][3]
+            candidate = {
+                "id": str(player.get("id")), "name": player.get("name") or "Unknown",
+                "position": player.get("position") or "", "starts_last5": int(player.get("starts_last5") or 0),
+                "recent_appearances": int(player.get("team_games_sampled") or 0), "recent_minutes": 0,
+                "projection_basis": "Healthy current-roster backfill after ID/name deduplication",
+            }
+            candidates.append(candidate)
+            seen_candidate_ids.add(str(player.get("id")))
+            if player_name := clean_player_key(player.get("name")):
+                seen_candidate_names.add(player_name)
+            represented_after_dedupe.update(normalize_position_roles(candidate.get("position")))
 
         # Preserve partial projections; the UI can show named players plus
         # TBD positions instead of discarding the whole lineup.
