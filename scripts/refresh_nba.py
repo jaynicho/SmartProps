@@ -31,6 +31,82 @@ def fetch(url):
     with urllib.request.urlopen(request, timeout=25) as response:
         return json.loads(response.read().decode("utf-8"))
 
+def fetch_nba_daily_lineups(day):
+    """Best-effort official NBA daily lineup feed; never treat projections as confirmed."""
+    url = f"https://stats.nba.com/js/data/leaders/00_daily_lineups_{day}.json"
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+        "Referer": "https://www.nba.com/",
+        "Origin": "https://www.nba.com",
+        "Accept": "application/json, text/plain, */*",
+    })
+    with urllib.request.urlopen(request, timeout=18) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+def clean_team_key(value):
+    return "".join(ch for ch in str(value or "").lower() if ch.isalnum())
+
+def daily_lineup_teams(payload):
+    """Normalize NBA daily-lineup file team records."""
+    root = payload.get("resultSets", payload) if isinstance(payload, dict) else {}
+    games = root.get("games", []) if isinstance(root, dict) else []
+    found = {}
+    for game in games if isinstance(games, list) else []:
+        if not isinstance(game, dict):
+            continue
+        for side in ("homeTeam", "awayTeam", "home_team", "away_team"):
+            team = game.get(side)
+            if not isinstance(team, dict):
+                continue
+            name = team.get("teamName") or team.get("team_name") or team.get("name") or team.get("teamTricode") or team.get("tricode") or team.get("abbreviation")
+            players = team.get("players") or team.get("starters") or []
+            if not isinstance(players, list):
+                continue
+            normalized = []
+            for player in players:
+                if not isinstance(player, dict):
+                    continue
+                pid = player.get("personId") or player.get("playerId") or player.get("player_id") or player.get("id")
+                pname = player.get("playerName") or player.get("fullName") or player.get("name")
+                if not pname:
+                    pname = " ".join(x for x in (player.get("firstName"), player.get("lastName")) if x)
+                if pname:
+                    normalized.append({"id": str(pid or ""), "name": pname, "position": player.get("position") or player.get("pos") or ""})
+            if name and len(normalized) == 5:
+                found[clean_team_key(name)] = {
+                    "players": normalized,
+                    "status": str(team.get("lineupStatus") or team.get("lineup_status") or game.get("lineupStatus") or "Expected").title(),
+                    "source": "NBA.com daily lineup file",
+                }
+    return found
+
+def depth_chart_players(team_id):
+    """Return ordered ESPN depth-chart players grouped by position."""
+    data = fetch(f"{BASE}/teams/{team_id}/depthcharts")
+    result = defaultdict(list)
+    position_map = {"pg":"PG", "point guard":"PG", "sg":"SG", "shooting guard":"SG",
+                    "sf":"SF", "small forward":"SF", "pf":"PF", "power forward":"PF",
+                    "c":"C", "center":"C"}
+    def walk(node, current_position=None):
+        if isinstance(node, dict):
+            label = str(node.get("abbreviation") or node.get("name") or node.get("displayName") or "").strip().lower()
+            pos = position_map.get(label, current_position)
+            athlete = node.get("athlete") if isinstance(node.get("athlete"), dict) else node
+            if pos and (athlete.get("id") or athlete.get("uid")) and (athlete.get("fullName") or athlete.get("displayName") or athlete.get("name")):
+                result[pos].append({"id": str(athlete.get("id") or athlete.get("uid")), "name": athlete.get("fullName") or athlete.get("displayName") or athlete.get("name"), "position": pos})
+            for key, value in node.items():
+                next_pos = position_map.get(str(key).lower(), pos)
+                if isinstance(value, (dict, list)):
+                    walk(value, next_pos)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value, current_position)
+    walk(data)
+    for pos in result:
+        seen = set()
+        result[pos] = [p for p in result[pos] if not (p["id"] in seen or seen.add(p["id"]))]
+    return result
+
 def team_list(data):
     sports = data.get("sports", [])
     leagues = sports[0].get("leagues", []) if sports else []
@@ -42,6 +118,22 @@ snapshot = {
     "source": "ESPN public site API (unofficial; free)",
     "feeds": {},
 }
+
+# Tier 1: official NBA daily lineup file. Cloud runners may be blocked; fallbacks remain active.
+nba_daily_lineups = {}
+try:
+    raw_daily = fetch_nba_daily_lineups(LOCAL_NOW.strftime("%Y%m%d"))
+    nba_daily_lineups = daily_lineup_teams(raw_daily)
+    snapshot["feeds"]["official_lineups"] = {
+        "ok": bool(nba_daily_lineups), "count": len(nba_daily_lineups),
+        "source": "NBA.com daily lineup JSON", "updated_at": NOW.isoformat(),
+        "error": None if nba_daily_lineups else "No recognized five-player team lineups in response",
+    }
+except Exception as exc:
+    snapshot["feeds"]["official_lineups"] = {
+        "ok": False, "count": 0, "source": "NBA.com daily lineup JSON",
+        "updated_at": NOW.isoformat(), "error": str(exc)[:180],
+    }
 
 # Today's schedule, league teams and current injury feed.
 for name, url in {
@@ -648,6 +740,24 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
     for lineup in event.get("competitions", [{}])[0].get("lineups", []):
         team_id = str(lineup.get("team_id") or "")
         confirmed = lineup.get("confirmed") or []
+        # Prefer the official NBA daily lineup file when it supplies five players.
+        team_name = str(lineup.get("team") or "")
+        official = nba_daily_lineups.get(clean_team_key(team_name))
+        if not official:
+            abbr = next((p.get("team_abbreviation") for p in roster_by_team.get(team_id, []) if p.get("team_abbreviation")), "")
+            official = nba_daily_lineups.get(clean_team_key(abbr))
+        if official and len(official.get("players", [])) == 5:
+            official_players = official["players"]
+            if str(official.get("status", "")).lower() == "confirmed":
+                lineup["confirmed"] = official_players
+                lineup["expected"] = official_players
+                lineup["status"] = "Confirmed"
+            else:
+                lineup["confirmed"] = []
+                lineup["expected"] = official_players
+                lineup["status"] = "Expected"
+            lineup["source"] = official["source"]
+            continue
         # A posted lineup can be superseded by a later injury update.
         def unavailable_player(p):
             injury = injury_by_id.get(str(p.get("id") or p.get("player_id") or ""))
@@ -692,9 +802,36 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                 "injury_status": (injury or {}).get("status")
             })
         candidates.sort(key=lambda p: (p["starts_last5"], p["recent_minutes"], p["recent_appearances"]), reverse=True)
+        # Tier 2: injury-adjusted recent starters. If fewer than five remain,
+        # promote healthy players from ESPN's positional depth chart.
+        if len(candidates) < 5:
+            try:
+                depth = depth_chart_players(team_id)
+                by_id = {str(p.get("id")): p for p in roster_by_team.get(team_id, [])}
+                already = {p["id"] for p in candidates}
+                for pos in ("PG", "SG", "SF", "PF", "C"):
+                    for rank, dp in enumerate(depth.get(pos, []), 1):
+                        player_id = str(dp.get("id") or "")
+                        roster_player = by_id.get(player_id)
+                        if not roster_player or player_id in already:
+                            continue
+                        injury = injury_by_id.get(player_id)
+                        status = str((injury or {}).get("status") or "").lower()
+                        if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
+                            continue
+                        candidates.append({
+                            "id": player_id, "name": roster_player.get("name") or dp.get("name"),
+                            "position": pos, "starts_last5": 0, "recent_appearances": 0,
+                            "recent_minutes": 0, "depth_chart_rank": rank,
+                            "injury_status": (injury or {}).get("status"),
+                        })
+                        already.add(player_id)
+                        break
+            except Exception as exc:
+                lineup["depth_chart_error"] = str(exc)[:160]
         lineup["expected"] = candidates[:5] if len(candidates) >= 5 else []
         lineup["status"] = "Expected" if len(candidates) >= 5 else "Not announced"
-        lineup["source"] = "ESPN recent starts + rotation minutes + current injury report"
+        lineup["source"] = "ESPN recent starters + current injury report + ESPN depth chart fallback"
 
 
 Path("data").mkdir(exist_ok=True)
