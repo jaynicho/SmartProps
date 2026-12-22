@@ -119,7 +119,14 @@ export default function App(){
    const homeProj=validTotal&&projectionSpread!==null?((total-projectionSpread)/2).toFixed(1):null;
    const awayProj=validTotal&&projectionSpread!==null?((total+projectionSpread)/2).toFixed(1):null;
    const bestFor=(team,opponent)=>{
-    const candidates=valueBoard.filter(row=>row.team===team&&row.opponent===opponent);
+    const lineup=teamLineup(team);
+    const starters=lineup.status==="Confirmed"?lineup.confirmed||[]:lineup.status==="Expected"?lineup.expected||[]:[];
+    const starterIds=new Set(starters.map(p=>String(p.id||p.player_id||"")).filter(Boolean));
+    const starterNames=new Set(starters.map(p=>String(p.name||"").trim().toLowerCase()).filter(Boolean));
+    const unavailable=new Set((feeds.injuries?.items||[]).filter(x=>/out|inactive|suspend|doubtful/i.test(String(x.status||""))).map(x=>String(x.player_id||x.id||"")).filter(Boolean));
+    const candidates=valueBoard.filter(row=>row.team===team&&row.opponent===opponent
+      &&!unavailable.has(String(row.playerId))
+      &&(starterIds.has(String(row.playerId))||starterNames.has(String(row.player||"").trim().toLowerCase())));
     return candidates.map(row=>{
      const r=seasonMap.get(String(row.playerId));
      const minutes=Number(r?.minutes_l5);
@@ -167,7 +174,7 @@ export default function App(){
        <div style={{fontSize:13,color:"#64748b",marginTop:3}}>{best.position||"Position"} · L5 {best.minutes>0?best.minutes.toFixed(1)+" MPG":"minutes unavailable"} · DvP #{best.rank}/30</div>
        <div style={{display:"inline-flex",alignItems:"center",gap:9,marginTop:12,padding:"9px 12px",borderRadius:13,border:"1px solid #a7ead4",background:"#fff"}}><b style={{fontSize:13,color:"#172033"}}>{String(best.market).toUpperCase()} O {best.line}</b><span style={{fontSize:12,color:"#94a3b8"}}>FanDuel</span><b style={{padding:"6px 9px",borderRadius:9,background:"#07966e",color:"#fff",fontSize:14}}>{formatOdds(best.odds)}</b></div>
        <div style={{marginTop:12,paddingTop:11,borderTop:"1px solid #c9eee1",fontSize:13,lineHeight:1.45,color:"#17664f"}}>✓ {best.reason||"Verified positional defensive rank indicates a soft matchup."}</div>
-      </>:<div style={{fontSize:13,color:"#64748b",fontWeight:650}}>{best?"No verified soft positional matchup for this player.":"No verified FanDuel player prop is available for this team."}</div>}
+      </>:<div style={{fontSize:13,color:"#64748b",fontWeight:650}}>{best?"No qualifying soft matchup for the available starters.":"No verified starting-five prop is available yet."}</div>}
      </div>
      <div style={{marginTop:14,padding:14,border:"1px solid #e2e8f0",borderRadius:15,background:"#f8fafc"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:10}}><b style={{fontSize:12,color:"#94a3b8",letterSpacing:".04em"}}>{lineup.status==="Confirmed"?"CONFIRMED STARTING FIVE":"EXPECTED STARTING FIVE"}</b><span style={{fontSize:11,color:"#dc3655",fontWeight:800}}>{lineup.status==="Confirmed"||lineup.status==="Expected"?"": "LINEUP NOT POSTED"}</span></div>
