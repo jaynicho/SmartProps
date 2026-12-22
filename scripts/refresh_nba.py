@@ -829,6 +829,36 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                         break
             except Exception as exc:
                 lineup["depth_chart_error"] = str(exc)[:160]
+        # Last-resort free fallback: use the current ESPN roster and recent
+        # rotation evidence to complete a clearly PROJECTED five. This is not
+        # marked confirmed and still excludes players reported OUT/Doubtful.
+        if len(candidates) < 5:
+            already = {str(p.get("id") or "") for p in candidates}
+            roster_fallback = []
+            for player in roster_by_team.get(team_id, []):
+                player_id = str(player.get("id") or "")
+                if not player_id or player_id in already:
+                    continue
+                injury = injury_by_id.get(player_id)
+                status = str((injury or {}).get("status") or "").lower()
+                if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
+                    continue
+                roster_fallback.append({
+                    "id": player_id, "name": player.get("name") or "Unknown",
+                    "position": player.get("position") or "",
+                    "starts_last5": int(player.get("starts_last5") or 0),
+                    "recent_appearances": int(player.get("team_games_sampled") or 0),
+                    "recent_minutes": 0,
+                    "injury_status": (injury or {}).get("status"),
+                    "projection_basis": "Current ESPN roster; limited recent rotation evidence",
+                })
+            roster_fallback.sort(key=lambda p: (
+                p["starts_last5"], p["recent_appearances"],
+                {"PG": 5, "SG": 4, "SF": 3, "PF": 2, "C": 1}.get(str(p.get("position") or "").upper(), 0)
+            ), reverse=True)
+            candidates.extend(roster_fallback[:max(0, 5 - len(candidates))])
+            if roster_fallback:
+                lineup["projection_note"] = "Projected using current roster because recent starter/depth-chart data did not identify five."
         lineup["expected"] = candidates[:5] if len(candidates) >= 5 else []
         lineup["status"] = "Expected" if len(candidates) >= 5 else "Not announced"
         lineup["source"] = "ESPN recent starters + current injury report + ESPN depth chart fallback"
