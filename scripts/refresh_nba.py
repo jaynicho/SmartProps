@@ -769,7 +769,8 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
             continue
         lineup["confirmed"] = []
         candidates = []
-        recent_team_games = set(team_recent_game_ids.get(team_id, []))
+        recent_game_ids = team_recent_game_ids.get(team_id, [])
+        recent_team_games = set(recent_game_ids)
         for player in roster_by_team.get(team_id, []):
             player_id = str(player.get("id") or "")
             if not player_id:
@@ -801,7 +802,21 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                 "recent_minutes": round(avg_minutes, 1),
                 "injury_status": (injury or {}).get("status")
             })
-        candidates.sort(key=lambda p: (p["starts_last5"], p["recent_minutes"], p["recent_appearances"]), reverse=True)
+        # A starter from the most recent completed game takes precedence
+        # over someone who started more often earlier in the sample. This
+        # prevents a returning starter (e.g. Jaylen Brown) being displaced by
+        # a temporary replacement (e.g. Dominick Barlow) on a 2-of-4 count.
+        most_recent_game_id = recent_game_ids[0] if recent_game_ids else None
+        for candidate in candidates:
+            candidate["started_most_recent"] = any(
+                row.get("game_id") == most_recent_game_id and row.get("started")
+                for row in player_starts.get(candidate["id"], [])
+                if row.get("team_id") == team_id
+            )
+        candidates.sort(key=lambda p: (
+            p["started_most_recent"], p["starts_last5"],
+            p["recent_minutes"], p["recent_appearances"]
+        ), reverse=True)
         # Tier 2: injury-adjusted recent starters. If fewer than five remain,
         # promote healthy players from ESPN's positional depth chart.
         if len(candidates) < 5:
