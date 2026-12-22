@@ -152,8 +152,12 @@ export default function App(){
    const renderTeam=(team,side,best,lineup)=>{
     const abbr=roster.find(p=>p.team===team)?.team_abbreviation||"";
     const teamSoftSpot=side==="away"?g.awaySoftSpot:g.homeSoftSpot;
-    const soft=best&&Number(best.rank)>=21&&Number(best.rank)<=30;
     const starters=lineup.status==="Confirmed"?lineup.confirmed:lineup.expected||[];
+    const propPosition=String(best?.position||"").toUpperCase().startsWith("C")?"C":String(best?.position||"").toUpperCase().startsWith("F")?"F":String(best?.position||"").toUpperCase().startsWith("G")?"G":"";
+    const propMarket=String(best?.market||"").toLowerCase();
+    const propStat=propMarket.includes("rebound")?"rebounds":propMarket.includes("assist")?"assists":propMarket.includes("point")?"points":propMarket.includes("3")?"fg3m":"";
+    const isMatchingActiveStarter=starters.some(p=>String(p.name||"").trim().toLowerCase()===String(best?.player||"").trim().toLowerCase());
+    const soft=Boolean(best&&teamSoftSpot&&Number(best.rank)>=21&&Number(best.rank)<=30&&propPosition===teamSoftSpot.position&&propStat===teamSoftSpot.stat&&isMatchingActiveStarter&&Number(best.rank)===Number(teamSoftSpot.rank));
     const sample=Number(best?.rank)>=21?"L10":"";
     return <div key={team} style={{padding:"15px 14px",borderBottom:"1px solid #e5eaf0"}}>
      <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto auto auto",alignItems:"center",gap:12}}>
