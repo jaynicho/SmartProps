@@ -20,40 +20,75 @@ export function simulate(games,market,line,odds){
  const p=hits/(hits+misses),o=Number(odds),implied=o>0?100/(o+100):Math.abs(o)/(Math.abs(o)+100);
  return {p,implied,edge:(p-implied)*100,fair:fair(p),hits,misses,pushes,sample:values.length};
 }
+const logoCode=abbr=>({BRK:"bkn",GSW:"gs",GS:"gs",NOP:"no",NO:"no",NYK:"ny",NY:"ny",SAS:"sa",SA:"sa",UTA:"utah",UTAH:"utah",WAS:"wsh",WSH:"wsh",PHO:"phx",PHX:"phx"})[String(abbr||"").toUpperCase()]||String(abbr||"").toLowerCase();
+const teamLogo=(abbr)=>`https://a.espncdn.com/i/teamlogos/nba/500/${logoCode(abbr)}.png`;
 export default function Simulator({odds,roster,season,positionDefense,playerPositions,shotcharts,injuries,onSelectPlayer}){
- const [market,setMarket]=useState("All"),[search,setSearch]=useState(""),[matchupFilter,setMatchupFilter]=useState("All matchups"),[collapsed,setCollapsed]=useState({});
+ const [market,setMarket]=useState("All"),[search,setSearch]=useState(""),[matchupFilter,setMatchupFilter]=useState("All matchups"),[openGames,setOpenGames]=useState({}),[activeTeams,setActiveTeams]=useState({});
  const rows=useMemo(()=>{
   const board=buildDiscoveryBoard({odds,roster,seasonPlayers:season,positionDefense,playerPositions,shotcharts,injuries});
   const byId=new Map((season||[]).map(p=>[String(p.player_id),p]));
   const byRoster=new Map((roster||[]).map(p=>[String(p.id),p]));
   return board.map(r=>{const p=byId.get(String(r.playerId))||byId.get(String(byRoster.get(String(r.playerId))?.player_id));return {...r,sim:simulate(p?.games,r.market,r.line,r.odds)};}).filter(r=>r.sim).sort((a,b)=>b.sim.edge-a.sim.edge);
  },[odds,roster,season,positionDefense,playerPositions,shotcharts,injuries]);
- const matchups=[...new Set(rows.map(r=>r.matchup))].sort();
+ const matchups=[...new Set(rows.map(r=>r.matchup).filter(Boolean))].sort();
  const filtered=rows.filter(r=>(matchupFilter==="All matchups"||r.matchup===matchupFilter)&&(market==="All"||r.market===market)&&r.player.toLowerCase().includes(search.toLowerCase()));
- const groups=matchups.filter(name=>matchupFilter==="All matchups"||name===matchupFilter).map(name=>{const matchupRows=filtered.filter(r=>r.matchup===name);const teams=[...new Set(matchupRows.map(r=>r.team).filter(Boolean))].sort();return {name,rows:matchupRows,teams:teams.map(team=>({name:team,rows:matchupRows.filter(r=>r.team===team)}))};}).filter(g=>g.rows.length);
+ const groups=matchups.filter(name=>matchupFilter==="All matchups"||name===matchupFilter).map(name=>{
+  const matchupRows=filtered.filter(r=>r.matchup===name);
+  const teams=[...new Set(rows.filter(r=>r.matchup===name).map(r=>r.team).filter(Boolean))];
+  const parts=name.split(" @ ");
+  const away=parts[0]||teams[0]||"Away",home=parts[1]||teams[1]||"Home";
+  const abbr=team=>roster?.find(p=>p.team===team)?.team_abbreviation||"";
+  return {name,rows:matchupRows,teams,away,home,awayAbbr:abbr(away),homeAbbr:abbr(home)};
+ }).filter(g=>g.rows.length);
  const pct=x=>(x*100).toFixed(1)+"%";
  return <section className="panel" style={{padding:16}}>
   <div className="panel-title"><div><span className="eyebrow">NBA · MATCHUP SIMULATIONS</span><h2>Team vs Team</h2></div><span className="subtle">{filtered.length} props</span></div>
-  <div style={{display:"flex",gap:8,flexWrap:"wrap",margin:"14px 0"}}>{["All","points","rebounds","assists"].map(m=><button key={m} className={"btn "+(market===m?"primary":"ghost")} onClick={()=>setMarket(m)}>{m}</button>)}<select className="input" aria-label="Filter by matchup" value={matchupFilter} onChange={e=>setMatchupFilter(e.target.value)}><option>All matchups</option>{matchups.map(t=><option key={t}>{t}</option>)}</select><input className="input" placeholder="Find player" value={search} onChange={e=>setSearch(e.target.value)}/></div>
+  <div style={{display:"flex",gap:8,flexWrap:"wrap",margin:"14px 0"}}>
+   {["All","points","rebounds","assists"].map(m=><button key={m} className={"btn "+(market===m?"primary":"ghost")} onClick={()=>setMarket(m)}>{m}</button>)}
+   <select className="input" aria-label="Filter by matchup" value={matchupFilter} onChange={e=>setMatchupFilter(e.target.value)}><option>All matchups</option>{matchups.map(t=><option key={t}>{t}</option>)}</select>
+   <input className="input" placeholder="Find player" value={search} onChange={e=>setSearch(e.target.value)}/>
+  </div>
   <p className="subtle">FanDuel odds snapshot: {odds?.updated_at||"unavailable"}</p>
   {!filtered.length&&<div className="empty">No matching props with a verified price and at least 10 recorded games.</div>}
-  {groups.map(group=><section key={group.name} style={{marginTop:20,border:"1px solid var(--border,#475569)",borderRadius:14,overflow:"hidden"}}>
-   <button className="btn ghost" style={{width:"100%",display:"flex",justifyContent:"space-between",alignItems:"center",textAlign:"left",fontWeight:900,padding:14,borderRadius:0,background:"rgba(100,116,139,.12)"}} aria-expanded={!collapsed[group.name]} onClick={()=>setCollapsed(old=>({...old,[group.name]:!old[group.name]}))}>
-    <span style={{fontSize:18}}>⚔ {group.name.replace(" @ ","  VS  ")}</span><span>{group.rows.length} props {collapsed[group.name]?"▸":"▾"}</span>
-   </button>
-   {!collapsed[group.name]&&group.teams.map(team=><section key={team.name} style={{padding:"12px 14px 4px"}}>
-    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,borderBottom:"1px solid var(--border,#475569)",paddingBottom:8,marginBottom:8}}>
-     <h3 style={{margin:0,fontSize:15,fontWeight:900}}>{team.name}</h3><span className="subtle">{team.rows.length} player props</span>
-    </div>
-    {team.rows.map(r=><article key={r.key} style={{border:"1px solid var(--border,#475569)",borderRadius:12,padding:14,marginBottom:10}}>
-     <div style={{display:"flex",justifyContent:"space-between",gap:8,flexWrap:"wrap",alignItems:"center"}}><button className="btn ghost" onClick={()=>onSelectPlayer?.(r.playerId)}>{r.player} ↗</button><b>OVER {r.line} {r.market} · FD {fmt(r.odds)}</b></div>
-     <p className="subtle" style={{margin:"5px 0 10px"}}>{r.weaknessLabel||"Matchup context unavailable"}</p>
-     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:10}}>
-      {[[ "SIM OVER",pct(r.sim.p) ],[ "BREAK-EVEN",pct(r.sim.implied) ],[ "EDGE",r.sim.edge.toFixed(1)+" pp" ],[ "FAIR ODDS",r.sim.fair ],[ "L10 HIT",r.windows?.[10]?.pct==null?"—":r.windows[10].pct+"%" ],[ "SAMPLE",r.sim.sample+" games" ]].map(([k,v])=><div key={k}><small className="subtle">{k}</small><div style={{fontWeight:800}}>{v}</div></div>)}
+  {groups.map(group=>{
+   const selected=activeTeams[group.name]||group.teams[0];
+   const teamRows=group.rows.filter(r=>r.team===selected);
+   return <section key={group.name} style={{marginTop:16,border:"1px solid var(--border,#475569)",borderRadius:14,overflow:"hidden"}}>
+    <button className="btn ghost" style={{width:"100%",display:"flex",justifyContent:"center",alignItems:"center",gap:14,padding:13,borderRadius:0,background:"rgba(100,116,139,.12)"}} aria-expanded={!!openGames[group.name]} onClick={()=>setOpenGames(v=>({...v,[group.name]:!v[group.name]}))}>
+     <span style={{display:"flex",alignItems:"center",gap:7,fontWeight:900}}>
+      <img src={teamLogo(group.awayAbbr)} alt={group.away+" logo"} style={{width:38,height:38,objectFit:"contain"}} onError={e=>{e.currentTarget.style.visibility="hidden"}}/>
+      <span>{group.awayAbbr||group.away}</span>
+     </span>
+     <b style={{fontSize:12,letterSpacing:".08em"}}>VS</b>
+     <span style={{display:"flex",alignItems:"center",gap:7,fontWeight:900}}>
+      <span>{group.homeAbbr||group.home}</span>
+      <img src={teamLogo(group.homeAbbr)} alt={group.home+" logo"} style={{width:38,height:38,objectFit:"contain"}} onError={e=>{e.currentTarget.style.visibility="hidden"}}/>
+     </span>
+     <span className="subtle" style={{marginLeft:6}}>{group.rows.length} props · {openGames[group.name]?"CLOSE":"OPEN"}</span>
+    </button>
+    {openGames[group.name]&&<>
+     <div role="tablist" aria-label={group.name+" team props"} style={{display:"flex",gap:8,padding:12,borderTop:"1px solid var(--border,#475569)"}}>
+      {group.teams.map(team=>{
+       const active=selected===team,abbr=roster?.find(p=>p.team===team)?.team_abbreviation||"";
+       return <button key={team} role="tab" aria-selected={active} className={"btn "+(active?"primary":"ghost")} onClick={()=>setActiveTeams(v=>({...v,[group.name]:team}))} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,flex:1,minWidth:0}}>
+        <img src={teamLogo(abbr)} alt="" style={{width:25,height:25,objectFit:"contain"}} onError={e=>{e.currentTarget.style.visibility="hidden"}}/><span>{team}</span>
+       </button>;
+      })}
      </div>
-     <p className="subtle" style={{margin:"9px 0 0"}}>DvP: {r.defense?.rank?"#"+r.defense.rank+"/30 · "+r.defense.position:"unverified"} · L10 avg {r.l10Average?.toFixed(1)??"—"} · Season avg {r.seasonAverage?.toFixed(1)??"—"}</p>
-    </article>)}
-   </section>)}
-  </section>)}
+     <div style={{padding:"4px 12px 12px"}}>
+      <div style={{fontWeight:900,margin:"4px 0 10px"}}>{selected} player prop simulations <span className="subtle">· {teamRows.length}</span></div>
+      {!teamRows.length&&<div className="empty">No qualifying player simulations for this team with the selected filters.</div>}
+      {teamRows.map(r=><article key={r.key} style={{border:"1px solid var(--border,#475569)",borderRadius:12,padding:14,marginBottom:10}}>
+       <div style={{display:"flex",justifyContent:"space-between",gap:8,flexWrap:"wrap",alignItems:"center"}}><button className="btn ghost" onClick={()=>onSelectPlayer?.(r.playerId)}>{r.player} ↗</button><b>OVER {r.line} {r.market} · FD {fmt(r.odds)}</b></div>
+       <p className="subtle" style={{margin:"5px 0 10px"}}>{r.weaknessLabel||"Matchup context unavailable"}</p>
+       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:10}}>
+        {[[ "SIM OVER",pct(r.sim.p) ],[ "BREAK-EVEN",pct(r.sim.implied) ],[ "EDGE",r.sim.edge.toFixed(1)+" pp" ],[ "FAIR ODDS",r.sim.fair ],[ "L10 HIT",r.windows?.[10]?.pct==null?"—":r.windows[10].pct+"%" ],[ "SAMPLE",r.sim.sample+" games" ]].map(([k,v])=><div key={k}><small className="subtle">{k}</small><div style={{fontWeight:800}}>{v}</div></div>)}
+       </div>
+       <p className="subtle" style={{margin:"9px 0 0"}}>DvP: {r.defense?.rank?"#"+r.defense.rank+"/30 · "+r.defense.position:"unverified"} · L10 avg {r.l10Average?.toFixed(1)??"—"} · Season avg {r.seasonAverage?.toFixed(1)??"—"}</p>
+      </article>)}
+     </div>
+    </>}
+   </section>;
+  })}
  </section>;
 }
