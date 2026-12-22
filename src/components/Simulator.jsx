@@ -32,7 +32,7 @@ export default function Simulator({odds,roster,season,positionDefense,playerPosi
  },[odds,roster,season,positionDefense,playerPositions,shotcharts,injuries]);
  const matchups=[...new Set(rows.map(r=>r.matchup).filter(Boolean))].sort();
  const filtered=rows;
- const groups=matchups.filter(name=>matchupFilter==="All matchups"||name===matchupFilter).map(name=>{
+ const groups=matchups.map(name=>{
   const matchupRows=filtered.filter(r=>r.matchup===name);
   const teams=[...new Set(rows.filter(r=>r.matchup===name).map(r=>r.team).filter(Boolean))];
   const parts=name.split(" @ ");
