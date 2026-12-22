@@ -600,7 +600,7 @@ try:
                     continue
                 injury = injury_by_id.get(str(player.get("id")))
                 status = str((injury or {}).get("status") or "").lower()
-                if any(token in status for token in ("out", "inactive", "suspend", "injured reserve")):
+                if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
                     continue
                 candidates.append({"id": str(player.get("id")), "name": player.get("name"), "position": player.get("position"), "starts_last5": int(starts), "injury_status": (injury or {}).get("status")})
             candidates.sort(key=lambda p: p["starts_last5"], reverse=True)
