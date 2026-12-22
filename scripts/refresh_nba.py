@@ -846,13 +846,12 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
             try:
                 depth = depth_chart_players(team_id)
                 by_id = {str(p.get("id")): p for p in roster_by_team.get(team_id, [])}
+                by_name = {clean_team_key(p.get("name")): p for p in roster_by_team.get(team_id, []) if p.get("name")}
                 already = {str(p.get("id") or "") for p in candidates}
+                already_names = {clean_team_key(p.get("name")) for p in candidates if p.get("name")}
                 represented_roles = set()
                 for current in candidates:
                     represented_roles.update(normalize_position_roles(current.get("position")))
-                # Fill the missing frontcourt roles first. In particular, a
-                # missing center must not be displaced by a second guard just
-                # because PG appears first in ESPN's depth-chart response.
                 position_priority = {"C": 0, "PF": 1, "SF": 2, "SG": 3, "PG": 4}
                 position_order = sorted(
                     ("PG", "SG", "SF", "PF", "C"),
@@ -863,22 +862,32 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                         break
                     for rank, dp in enumerate(depth.get(pos, []), 1):
                         player_id = str(dp.get("id") or "")
-                        roster_player = by_id.get(player_id)
-                        if not player_id or player_id in already:
+                        depth_name = str(dp.get("name") or "").strip()
+                        name_key = clean_team_key(depth_name)
+                        roster_player = by_id.get(player_id) or by_name.get(name_key)
+                        # The depth-chart endpoint is already scoped to this team.
+                        # Do not discard its athlete just because the separate roster
+                        # endpoint omitted the player or returned a different ID.
+                        if (player_id and player_id in already) or (name_key and name_key in already_names):
                             continue
-                        injury = injury_by_id.get(player_id)
+                        if not player_id and not depth_name:
+                            continue
+                        injury = injury_by_id.get(player_id) if player_id else None
                         status = str((injury or {}).get("status") or "").lower()
                         if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
                             continue
+                        candidate_id = player_id or ("depth-" + name_key)
                         candidates.append({
-                            "id": player_id, "name": (roster_player or {}).get("name") or dp.get("name"),
+                            "id": candidate_id, "name": (roster_player or {}).get("name") or depth_name,
                             "position": pos, "starts_last5": 0, "recent_appearances": 0,
                             "recent_minutes": 0, "depth_chart_rank": rank,
                             "injury_status": (injury or {}).get("status"),
+                            "projection_basis": "ESPN team depth chart; roster-feed ID/name mismatch tolerated",
                         })
-                        already.add(player_id)
-                        break
-            except Exception as exc:
+                        already.add(candidate_id)
+                        if name_key:
+                            already_names.add(name_key)
+                        break            except Exception as exc:
                 lineup["depth_chart_error"] = str(exc)[:160]
         # Last-resort free fallback: use the current ESPN roster and recent
         # rotation evidence to complete a clearly PROJECTED five. This is not
