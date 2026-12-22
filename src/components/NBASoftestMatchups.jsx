@@ -8,23 +8,19 @@ const logo=abbr=>`https://a.espncdn.com/i/teamlogos/nba/500/${logoCode(abbr)}.pn
 const teamName=c=>typeof c?.team==="string"?c.team:c?.team?.displayName||c?.team?.name||"";
 const teamAbbr=c=>c?.team_abbreviation||c?.abbreviation||c?.team?.abbreviation||teamName(c);
 const ordinal=n=>n===1?"st":n===2?"nd":n===3?"rd":"th";
-export default function NBASoftestMatchups({games=[],rows=[],ready=false}){
- const gameId=games[0]?.id;
- const [window,setWindow]=React.useState("l10");
- React.useEffect(()=>{setWindow("l10");},[gameId]);
- const pick=team=>{
-  if(!ready)return null;
-  const candidates=[];
-  for(const r of rows.filter(x=>normalizeDvpTeam(x.team)===normalizeDvpTeam(team))){
-   if(!positions[r.position])continue;
-   for(const stat of stats){
-    const rank=r[stat+"_allowed_rank_"+window],count=r[stat+"_allowed_rank_count_"+window],allowed=r[stat+"_allowed_"+window];
-    if(dvpTier(rank,count)!=="soft"||allowed==null)continue;
-    candidates.push({position:r.position,stat,rank,allowed});
-   }
+export function getTeamSoftSpot(rows=[],team,window="l10"){
+ const candidates=[];
+ for(const r of rows.filter(x=>normalizeDvpTeam(x.team)===normalizeDvpTeam(team))){
+  if(!positions[r.position])continue;
+  for(const stat of stats){
+   const rank=r[stat+"_allowed_rank_"+window],count=r[stat+"_allowed_rank_count_"+window],allowed=r[stat+"_allowed_"+window];
+   if(dvpTier(rank,count)!=="soft"||allowed==null)continue;
+   candidates.push({team:r.team,position:r.position,stat,rank,allowed,window,sample:window.toUpperCase()});
   }
-  return candidates.sort((a,b)=>b.rank-a.rank||stats.indexOf(a.stat)-stats.indexOf(b.stat)||a.position.localeCompare(b.position))[0]||null;
- };
+ }
+ return candidates.sort((a,b)=>b.rank-a.rank||stats.indexOf(a.stat)-stats.indexOf(b.stat)||a.position.localeCompare(b.position))[0]||null;
+}
+export default function NBASoftestMatchups({games=[],rows=[],ready=false,awaySoftSpot=null,homeSoftSpot=null,window="l10",onWindowChange=()=>{}}){
  const game=games[0]||null;
  const competitors=game?.competitions?.[0]?.competitors||[];
  const away=competitors.find(c=>c.home_away==="away")||competitors[0];
@@ -32,7 +28,7 @@ export default function NBASoftestMatchups({games=[],rows=[],ready=false}){
  const time=game?.date?new Date(game.date).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}):"Time TBA";
  if(!game||!away||!home)return null;
  const renderSide=(offense,defense)=>{
-  const signal=pick(teamName(defense));
+  const signal=teamName(offense)===teamName(away)?awaySoftSpot:homeSoftSpot;
   return <div key={teamName(offense)} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto",gap:12,alignItems:"center",padding:"11px 0",borderTop:"1px solid #e8edf2"}}>
    <div style={{minWidth:0}}>
     <div style={{fontSize:11,fontWeight:800,letterSpacing:".04em",color:"#526579"}}>{teamAbbr(offense)} OFFENSE <span style={{fontWeight:500,color:"#94a3b8"}}>vs</span> {teamAbbr(defense)} DEFENSE</div>
@@ -56,7 +52,7 @@ export default function NBASoftestMatchups({games=[],rows=[],ready=false}){
      <span>{teamAbbr(home)}</span><span style={{fontSize:11,fontWeight:600,color:"#64748b"}}>· {time} ET</span>
     </div>
    </div>
-   <select aria-label="Defensive sample window" value={window} onChange={e=>setWindow(e.target.value)} style={{flex:"0 0 auto",padding:"8px 10px",border:"1px solid #cbd5e1",borderRadius:9,background:"#fff",color:"#334155",fontSize:12,fontWeight:700}}>
+   <select aria-label="Defensive sample window" value={window} onChange={e=>onWindowChange(e.target.value)} style={{flex:"0 0 auto",padding:"8px 10px",border:"1px solid #cbd5e1",borderRadius:9,background:"#fff",color:"#334155",fontSize:12,fontWeight:700}}>
     <option value="l10">Last 10</option><option value="l20">Last 20</option><option value="season">Season</option>
    </select>
   </div>
