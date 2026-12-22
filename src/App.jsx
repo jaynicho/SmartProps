@@ -148,12 +148,20 @@ export default function App(){
     if(!raw)return {...empty,reason:"Lineup data has not been collected for this game."};
     if(!feeds.injuries?.ok)return {...empty,reason:"Injury report unavailable; starters are withheld."};
     if(!Number.isFinite(age)||age>45*60*1000||age< -60000)return {...empty,reason:"Data refresh is overdue; starters are withheld."};
-    const entries=(feeds.injuries.items||[]).flatMap(t=>t.injuries||[]);
-    const blocked=entries.filter(x=>/\bout\b|inactive|suspend|doubtful|injured reserve/i.test(String(x.status||x.type?.description||"")));
+    const injuryTeams=feeds.injuries.items||[];
+    const entries=injuryTeams.flatMap(t=>t.injuries||[]);
+    const blocked=entries.filter(x=>/\\bout\\b|inactive|suspend|doubtful|injured reserve/i.test(String(x.status||x.type?.description||"")));
     const ids=new Set(blocked.map(x=>String(x.athlete?.id||x.player_id||"")).filter(Boolean));
-    const normalizeAthleteName=value=>String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/\\b(jr|sr|ii|iii|iv|v)\\b/g,"").replace(/[^a-z0-9]/g,"");
-    const names=new Set(blocked.map(x=>normalizeAthleteName(x.athlete?.displayName||x.athlete?.fullName||x.name)).filter(Boolean));
-    const eligible=p=>{const id=String(p.id||p.player_id||"");if(id)return !ids.has(id);return !names.has(normalizeAthleteName(p.name));};
+    // Match names only within the same team. A league-wide name set can
+    // incorrectly remove a same-named player from another club.
+    const teamInjuryItems=injuryTeams.filter(t=>{
+     const injuryTeamId=String(t.team?.id||t.teamId||t.team_id||t.id||"");
+     return injuryTeamId&&teamId&&injuryTeamId===String(teamId);
+    });
+    const teamBlocked=teamInjuryItems.flatMap(t=>t.injuries||[]).filter(x=>/\\bout\\b|inactive|suspend|doubtful|injured reserve/i.test(String(x.status||x.type?.description||"")));
+    const normalizeAthleteName=value=>String(value||"").normalize("NFKD").replace(/[\\\\u0300-\\\\u036f]/g,"").toLowerCase().replace(/\\\\b(jr|sr|ii|iii|iv|v)\\\\b/g,"").replace(/[^a-z0-9]/g,"");
+    const names=new Set(teamBlocked.map(x=>normalizeAthleteName(x.athlete?.displayName||x.athlete?.fullName||x.name)).filter(Boolean));
+    const eligible=p=>{const id=String(p.id||p.player_id||"");return !(id&&ids.has(id))&&!names.has(normalizeAthleteName(p.name));};
     const confirmed=(raw.confirmed||[]).filter(eligible);
     const expected=(raw.expected||[]).filter(eligible);
     if(raw.status==="Confirmed"&&confirmed.length===5)return {...raw,confirmed,expected:confirmed};
