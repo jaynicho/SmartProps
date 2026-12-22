@@ -916,6 +916,13 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                 lineup["projection_note"] = "Projected using current roster because recent starter/depth-chart data did not identify five."
         # Preserve partial projections; the UI can show named players plus
         # TBD positions instead of discarding the whole lineup.
+        if team_id == "20":
+            print("PHI_LINEUP_DIAGNOSTIC", {
+                "roster": [{"id": str(p.get("id")), "name": p.get("name"), "position": p.get("position"), "injury": injury_by_id.get(str(p.get("id")))} for p in roster_by_team.get(team_id, [])],
+                "depth_chart": {k: v for k, v in (depth if "depth" in locals() else {}).items()},
+                "selected": candidates[:5],
+                "recent_game_ids": recent_game_ids,
+            })
         lineup["expected"] = candidates[:5]
         lineup["status"] = "Expected" if candidates else "Not announced"
         lineup["source"] = "ESPN recent starters + current injury report + ESPN depth chart fallback"
