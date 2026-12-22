@@ -153,7 +153,7 @@ export default function App(){
     const ids=new Set(blocked.map(x=>String(x.athlete?.id||x.player_id||"")).filter(Boolean));
     const normalizeAthleteName=value=>String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/\\b(jr|sr|ii|iii|iv|v)\\b/g,"").replace(/[^a-z0-9]/g,"");
     const names=new Set(blocked.map(x=>normalizeAthleteName(x.athlete?.displayName||x.athlete?.fullName||x.name)).filter(Boolean));
-    const eligible=p=>!ids.has(String(p.id||p.player_id||""))&&!names.has(normalizeAthleteName(p.name));
+    const eligible=p=>{const id=String(p.id||p.player_id||"");if(id)return !ids.has(id);return !names.has(normalizeAthleteName(p.name));};
     const confirmed=(raw.confirmed||[]).filter(eligible);
     const expected=(raw.expected||[]).filter(eligible);
     if(raw.status==="Confirmed"&&confirmed.length===5)return {...raw,confirmed,expected:confirmed};
