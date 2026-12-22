@@ -437,7 +437,7 @@ except Exception as exc:
 # last 10 calendar days. These are team averages allowed, not position DvP.
 try:
     games = []
-    for offset in range(14):
+    for offset in range(35):
         day = (NOW - timedelta(days=offset)).strftime("%Y%m%d")
         data = fetch(f"{BASE}/scoreboard?dates={day}")
         for event in data.get("events", []):
@@ -491,6 +491,7 @@ try:
                     player_starts[str(athlete["id"])].append({
                         "team_id": team_id, "game_id": event_id,
                         "date": game.get("date"), "started": started,
+                        "minutes": values.get("minutes"),
                     })
                     if any(k in values for k in ("points", "rebounds", "assists")):
                         player_games[str(athlete["id"])].append({
@@ -667,9 +668,13 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
             status = str((injury or {}).get("status") or "").lower()
             if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
                 continue
+            # Use every athlete row from recent ESPN boxscores, not only
+            # rows that also contained parsed points/rebounds/assists stats.
+            # Some ESPN categories omit those stats for rotation players,
+            # which previously left fewer than five lineup candidates.
             appearances = [
-                row for row in player_games.get(player_id, [])
-                if row.get("game_id") in recent_team_games
+                row for row in player_starts.get(player_id, [])
+                if row.get("game_id") in recent_team_games and row.get("team_id") == team_id
             ]
             if not appearances:
                 continue
