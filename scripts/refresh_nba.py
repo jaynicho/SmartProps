@@ -846,8 +846,21 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
             try:
                 depth = depth_chart_players(team_id)
                 by_id = {str(p.get("id")): p for p in roster_by_team.get(team_id, [])}
-                already = {p["id"] for p in candidates}
-                for pos in ("PG", "SG", "SF", "PF", "C"):
+                already = {str(p.get("id") or "") for p in candidates}
+                represented_roles = set()
+                for current in candidates:
+                    represented_roles.update(normalize_position_roles(current.get("position")))
+                # Fill the missing frontcourt roles first. In particular, a
+                # missing center must not be displaced by a second guard just
+                # because PG appears first in ESPN's depth-chart response.
+                position_priority = {"C": 0, "PF": 1, "SF": 2, "SG": 3, "PG": 4}
+                position_order = sorted(
+                    ("PG", "SG", "SF", "PF", "C"),
+                    key=lambda pos: (bool(normalize_position_roles(pos) & represented_roles), position_priority[pos])
+                )
+                for pos in position_order:
+                    if len(candidates) >= 5:
+                        break
                     for rank, dp in enumerate(depth.get(pos, []), 1):
                         player_id = str(dp.get("id") or "")
                         roster_player = by_id.get(player_id)
@@ -857,9 +870,6 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                         status = str((injury or {}).get("status") or "").lower()
                         if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
                             continue
-                        # ESPN depth charts can contain an eligible player whose
-                        # roster-feed ID is absent or formatted differently.
-                        # Keep the depth-chart athlete as a projected candidate.
                         candidates.append({
                             "id": player_id, "name": (roster_player or {}).get("name") or dp.get("name"),
                             "position": pos, "starts_last5": 0, "recent_appearances": 0,
