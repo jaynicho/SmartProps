@@ -770,7 +770,9 @@ for injury_team in snapshot.get("feeds", {}).get("injuries", {}).get("items", []
     for injury in injury_team.get("injuries", []):
         athlete = injury.get("athlete") or {}
         pid = str(athlete.get("id") or injury.get("player_id") or "")
-        status = injury.get("status") or injury.get("type", {}).get("description") or "Unknown"
+        injury_type = injury.get("type")
+        type_description = injury_type.get("description") if isinstance(injury_type, dict) else injury_type
+        status = injury.get("status") or type_description or "Unknown"
         entry = {"status": status, "note": injury.get("shortComment") or ""}
         if pid:
             injury_by_id[pid] = entry
