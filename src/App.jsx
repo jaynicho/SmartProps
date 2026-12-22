@@ -167,7 +167,8 @@ export default function App(){
      const plain=Array.from(String(value||"").normalize("NFKD").toLowerCase()).filter(ch=>{
       const code=ch.codePointAt(0);return !(code>=768&&code<=879);
      }).join("").replaceAll(".","").replaceAll(",","").replaceAll("'","");
-     return plain.split(/\\s+/).filter(part=>!["jr","sr","ii","iii","iv","v"].includes(part)).join("");
+     const compact=plain.replaceAll(" ","");
+     return ["jr","sr","ii","iii","iv","v"].reduce((name,suffix)=>name.endsWith(suffix)?name.slice(0,-suffix.length):name,compact);
     };
     const names=new Set(teamBlocked.map(x=>normalizeAthleteName(x.athlete?.displayName||x.athlete?.fullName||x.name)).filter(Boolean));
     const eligible=p=>{const id=String(p.id||p.player_id||"");return !(id&&ids.has(id))&&!names.has(normalizeAthleteName(p.name));};
