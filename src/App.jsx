@@ -144,7 +144,8 @@ export default function App(){
     const teamId=roster.find(p=>p.team===team)?.team_id;
     const raw=(e.competitions?.[0]?.lineups||[]).find(x=>(teamId&&String(x.team_id)===String(teamId))||x.team===team);
     const empty={status:"Not announced",confirmed:[],expected:[]};
-    if(!raw||!feeds.injuries?.ok)return empty;
+    const age=Date.now()-Date.parse(snapshot?.updated_at||"");
+    if(!raw||!feeds.injuries?.ok||!Number.isFinite(age)||age>45*60*1000||age< -60000)return empty;
     const entries=(feeds.injuries.items||[]).flatMap(t=>t.injuries||[]);
     const blocked=entries.filter(x=>/\bout\b|inactive|suspend|doubtful|injured reserve/i.test(String(x.status||x.type?.description||"")));
     const ids=new Set(blocked.map(x=>String(x.athlete?.id||x.player_id||"")).filter(Boolean));
