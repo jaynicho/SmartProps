@@ -41,7 +41,7 @@ export default function Simulator({odds,roster,season,positionDefense,playerPosi
   return {name,rows:matchupRows,teams,away,home,awayAbbr:abbr(away),homeAbbr:abbr(home)};
  }).filter(g=>g.rows.length);
  const pct=x=>(x*100).toFixed(1)+"%";
- return <section className="panel" style={{padding:16}}>
+ return <><div className="hero"><div><div className="eyebrow">NBA · DATA-DRIVEN RESEARCH</div><h2>Player Prop Simulator</h2><div className="subtle">Explore weighted historical over simulations by matchup, team, and market.</div></div></div><section className="panel" style={{padding:16}}>
   {!filtered.length&&<div className="empty">No matching props with a verified price and at least 10 recorded games.</div>}
   {groups.map(group=>{
    const selected=activeTeams[group.name]||group.teams[0];
@@ -84,5 +84,5 @@ export default function Simulator({odds,roster,season,positionDefense,playerPosi
     </>}
    </section>;
   })}
- </section>;
+ </section></>;
 }
