@@ -42,13 +42,11 @@ export default function Simulator({odds,roster,season,positionDefense,playerPosi
  }).filter(g=>g.rows.length);
  const pct=x=>(x*100).toFixed(1)+"%";
  return <section className="panel" style={{padding:16}}>
-  <div className="panel-title"><div><span className="eyebrow">NBA · MATCHUP SIMULATIONS</span><h2>Team vs Team</h2></div><span className="subtle">{filtered.length} props</span></div>
   <div style={{display:"flex",gap:8,flexWrap:"wrap",margin:"14px 0"}}>
    
    <select className="input" aria-label="Filter by matchup" value={matchupFilter} onChange={e=>setMatchupFilter(e.target.value)}><option>All matchups</option>{matchups.map(t=><option key={t}>{t}</option>)}</select>
    <input className="input" placeholder="Find player" value={search} onChange={e=>setSearch(e.target.value)}/>
   </div>
-  <p className="subtle">FanDuel odds snapshot: {odds?.updated_at||"unavailable"}</p>
   {!filtered.length&&<div className="empty">No matching props with a verified price and at least 10 recorded games.</div>}
   {groups.map(group=>{
    const selected=activeTeams[group.name]||group.teams[0];
