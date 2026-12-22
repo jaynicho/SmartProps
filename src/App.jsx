@@ -151,13 +151,20 @@ export default function App(){
     const entries=(feeds.injuries.items||[]).flatMap(t=>t.injuries||[]);
     const blocked=entries.filter(x=>/\bout\b|inactive|suspend|doubtful|injured reserve/i.test(String(x.status||x.type?.description||"")));
     const ids=new Set(blocked.map(x=>String(x.athlete?.id||x.player_id||"")).filter(Boolean));
-    const names=new Set(blocked.map(x=>String(x.athlete?.displayName||"").trim().toLowerCase()).filter(Boolean));
-    const eligible=p=>!ids.has(String(p.id||p.player_id||""))&&!names.has(String(p.name||"").trim().toLowerCase());
+    const normalizeAthleteName=value=>String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/\\b(jr|sr|ii|iii|iv|v)\\b/g,"").replace(/[^a-z0-9]/g,"");
+    const names=new Set(blocked.map(x=>normalizeAthleteName(x.athlete?.displayName||x.athlete?.fullName||x.name)).filter(Boolean));
+    const eligible=p=>!ids.has(String(p.id||p.player_id||""))&&!names.has(normalizeAthleteName(p.name));
     const confirmed=(raw.confirmed||[]).filter(eligible);
     const expected=(raw.expected||[]).filter(eligible);
     if(raw.status==="Confirmed"&&confirmed.length===5)return {...raw,confirmed,expected:confirmed};
     if(raw.status==="Expected"&&expected.length===5)return {...raw,confirmed:[],expected};
-    return {...empty,reason:"Fewer than five eligible starters were identified from recent games."};
+    // Never hide a useful partial projection just because an ID mismatch or
+    // incomplete feed leaves fewer than five. Render the available names and
+    // explicit TBD slots; this remains Expected, never Confirmed.
+    const partial=(expected.length?expected:confirmed).slice(0,5);
+    if(partial.length)return {...raw,status:"Expected",confirmed:[],expected:partial,
+      reason:`Only ${partial.length} eligible projected players are available; remaining spots are TBD.`};
+    return {...empty,reason:"No eligible projected players are available from the current feeds."};
    };
    const provider=go.provider?.name||go.provider_name||"ESPN odds";
    return{id:e.id,away,home,provider,time:e.date?new Date(e.date).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}):"Time TBA",status:e.status||"Scheduled",total:validTotal?total:null,overOdds,underOdds,awaySpread,homeSpread,awaySpreadOdds,homeSpreadOdds,awayML:ao.moneyLine??ao.moneyline??go.away_team_odds_money_line??go.away_moneyline??null,homeML:ho.moneyLine??ho.moneyline??go.home_team_odds_money_line??go.home_moneyline??null,awayProj,homeProj,awayBest:bestFor(away,home),homeBest:bestFor(home,away),awayLineup:teamLineup(away),homeLineup:teamLineup(home)};
@@ -199,7 +206,7 @@ export default function App(){
      </div>
      <div style={{marginTop:14,padding:14,border:"1px solid #e2e8f0",borderRadius:15,background:"#f8fafc"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:10}}><b style={{fontSize:12,color:"#94a3b8",letterSpacing:".04em"}}>{lineup.status==="Confirmed"?"CONFIRMED STARTING FIVE":"EXPECTED STARTING FIVE"}</b><span style={{fontSize:11,color:"#dc3655",fontWeight:800}}>{lineup.status==="Confirmed"||lineup.status==="Expected"?"": "LINEUP NOT POSTED"}</span></div>
-      {starters.length?<div style={{display:"flex",flexWrap:"wrap",gap:7}}>{starters.slice(0,5).map((p,i)=><span key={p.id||p.name||i} style={{padding:"7px 10px",borderRadius:11,border:"1px solid #e0e6ed",background:"#fff",fontSize:12,color:"#263449"}}><b style={{color:"#94a3b8",marginRight:6}}>{p.position||["PG","SG","SF","PF","C"][i]}</b>{p.name}</span>)}</div>:<div style={{fontSize:12,color:"#64748b"}}>{lineup.reason||"No verified starting five is available yet."}</div>}
+      {starters.length?<div style={{display:"flex",flexWrap:"wrap",gap:7}}>{Array.from({length:5},(_,i)=>starters[i]?<span key={starters[i].id||starters[i].name||i} style={{padding:"7px 10px",borderRadius:11,border:"1px solid #e0e6ed",background:"#fff",fontSize:12,color:"#263449"}}><b style={{color:"#94a3b8",marginRight:6}}>{starters[i].position||["PG","SG","SF","PF","C"][i]}</b>{starters[i].name}</span>:<span key={"tbd-"+i} style={{padding:"7px 10px",borderRadius:11,border:"1px dashed #b8c3cf",background:"#f1f5f9",fontSize:12,color:"#64748b"}}><b style={{marginRight:6}}>{["PG","SG","SF","PF","C"][i]}</b>TBD</span>)}</div>:<div style={{fontSize:12,color:"#64748b"}}>{lineup.reason||"No verified starting five is available yet."}</div>}
      </div>
     </div>;
    };
