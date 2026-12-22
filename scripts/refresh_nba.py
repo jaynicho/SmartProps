@@ -750,12 +750,47 @@ except Exception as exc:
 
 # Build lineups independently of defensive-stat processing failures.
 injury_by_id = {}
+injury_names_by_team = defaultdict(set)
+
+def clean_player_key(value):
+    key = clean_team_key(value)
+    for suffix in ("jr", "sr", "ii", "iii", "iv", "v"):
+        if key.endswith(suffix):
+            key = key[:-len(suffix)]
+    return key
+
 for injury_team in snapshot.get("feeds", {}).get("injuries", {}).get("items", []):
+    team_obj = injury_team.get("team") if isinstance(injury_team.get("team"), dict) else {}
+    injury_team_id = str(team_obj.get("id") or injury_team.get("teamId") or injury_team.get("team_id") or injury_team.get("id") or "")
+    team_keys = {key for key in (
+        injury_team_id,
+        clean_team_key(team_obj.get("displayName") or team_obj.get("name") or ""),
+        clean_team_key(injury_team.get("displayName") or injury_team.get("name") or ""),
+    ) if key}
     for injury in injury_team.get("injuries", []):
         athlete = injury.get("athlete") or {}
-        pid = str(athlete.get("id") or injury.get("id") or "")
+        pid = str(athlete.get("id") or injury.get("player_id") or "")
+        status = injury.get("status") or injury.get("type", {}).get("description") or "Unknown"
+        entry = {"status": status, "note": injury.get("shortComment") or ""}
         if pid:
-            injury_by_id[pid] = {"status": injury.get("status") or "Unknown", "note": injury.get("shortComment") or ""}
+            injury_by_id[pid] = entry
+        if any(token in str(status).lower() for token in ("out", "inactive", "suspend", "doubtful", "injured reserve")):
+            athlete_name = athlete.get("displayName") or athlete.get("fullName") or injury.get("name") or ""
+            name_key = clean_player_key(athlete_name)
+            if name_key:
+                for team_key in team_keys:
+                    injury_names_by_team[team_key].add(name_key)
+
+def unavailable_player(player, team_id="", team_name=""):
+    pid = str(player.get("id") or player.get("player_id") or "")
+    injury = injury_by_id.get(pid)
+    status = str((injury or {}).get("status") or "").lower()
+    if any(token in status for token in ("out", "inactive", "suspend", "doubtful", "injured reserve")):
+        return True
+    name_key = clean_player_key(player.get("name") or player.get("fullName") or "")
+    team_keys = (str(team_id or ""), clean_team_key(team_name))
+    return bool(name_key and any(name_key in injury_names_by_team.get(key, set()) for key in team_keys if key))
+
 roster_by_team = defaultdict(list)
 for player in snapshot.get("feeds", {}).get("rosters", {}).get("players", []):
     roster_by_team[str(player.get("team_id") or "")].append(player)
