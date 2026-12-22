@@ -3326,3 +3326,21 @@
     line-height:1.1!important;
   }
 }
+
+
+/* iOS Safari bottom navigation hit-target / stacking fix. */
+@media(max-width:800px){
+  #root .sp-app .sp-bottom-nav{
+    position:fixed!important;inset:auto 0 0 0!important;z-index:9999!important;
+    display:flex!important;pointer-events:auto!important;touch-action:manipulation;
+    isolation:isolate;transform:translateZ(0);
+  }
+  #root .sp-app .sp-bottom-nav button{
+    position:relative;z-index:1;display:grid!important;flex:1 1 25%;
+    min-width:0;min-height:42px;pointer-events:auto!important;
+    touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  #root .sp-app .sp-bottom-nav button span,
+  #root .sp-app .sp-bottom-nav button small{pointer-events:none;}
+  #root .sp-app .sp-main{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;}
+}
