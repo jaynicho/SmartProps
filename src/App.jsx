@@ -140,7 +140,22 @@ export default function App(){
       source:"Verified main FanDuel Over line + ESPN evidence"};
     }).sort((a,b)=>Number(b.qualified)-Number(a.qualified)||b.score-a.score)[0]||null;
    };
-   const teamLineup=team=>{const teamId=roster.find(p=>p.team===team)?.team_id;return (e.competitions?.[0]?.lineups||[]).find(x=>(teamId&&String(x.team_id)===String(teamId))||x.team===team)||{status:"Not announced",confirmed:[],expected:[]};};
+   const teamLineup=team=>{
+    const teamId=roster.find(p=>p.team===team)?.team_id;
+    const raw=(e.competitions?.[0]?.lineups||[]).find(x=>(teamId&&String(x.team_id)===String(teamId))||x.team===team);
+    const empty={status:"Not announced",confirmed:[],expected:[]};
+    if(!raw||!feeds.injuries?.ok)return empty;
+    const entries=(feeds.injuries.items||[]).flatMap(t=>t.injuries||[]);
+    const blocked=entries.filter(x=>/\bout\b|inactive|suspend|doubtful|injured reserve/i.test(String(x.status||x.type?.description||"")));
+    const ids=new Set(blocked.map(x=>String(x.athlete?.id||x.player_id||"")).filter(Boolean));
+    const names=new Set(blocked.map(x=>String(x.athlete?.displayName||"").trim().toLowerCase()).filter(Boolean));
+    const eligible=p=>!ids.has(String(p.id||p.player_id||""))&&!names.has(String(p.name||"").trim().toLowerCase());
+    const confirmed=(raw.confirmed||[]).filter(eligible);
+    const expected=(raw.expected||[]).filter(eligible);
+    if(raw.status==="Confirmed"&&confirmed.length===5)return {...raw,confirmed,expected:confirmed};
+    if(raw.status==="Expected"&&expected.length===5)return {...raw,confirmed:[],expected};
+    return empty;
+   };
    const provider=go.provider?.name||go.provider_name||"ESPN odds";
    return{id:e.id,away,home,provider,time:e.date?new Date(e.date).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}):"Time TBA",status:e.status||"Scheduled",total:validTotal?total:null,overOdds,underOdds,awaySpread,homeSpread,awaySpreadOdds,homeSpreadOdds,awayML:ao.moneyLine??ao.moneyline??go.away_team_odds_money_line??go.away_moneyline??null,homeML:ho.moneyLine??ho.moneyline??go.home_team_odds_money_line??go.home_moneyline??null,awayProj,homeProj,awayBest:bestFor(away,home),homeBest:bestFor(home,away),awayLineup:teamLineup(away),homeLineup:teamLineup(home)};
   });
