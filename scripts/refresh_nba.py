@@ -805,7 +805,9 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
             abbr = next((p.get("team_abbreviation") for p in roster_by_team.get(team_id, []) if p.get("team_abbreviation")), "")
             official = nba_daily_lineups.get(clean_team_key(abbr))
         if official and len(official.get("players", [])) == 5:
-            official_players = official["players"]
+            official_players = [p for p in official["players"] if not unavailable_player(p, team_id, team_name)]
+            if len(official_players) != 5:
+                official_players = []
             if str(official.get("status", "")).lower() == "confirmed":
                 lineup["confirmed"] = official_players
                 lineup["expected"] = official_players
@@ -816,12 +818,8 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                 lineup["status"] = "Expected"
             lineup["source"] = official["source"]
             continue
-        # A posted lineup can be superseded by a later injury update.
-        def unavailable_player(p):
-            injury = injury_by_id.get(str(p.get("id") or p.get("player_id") or ""))
-            status = str((injury or {}).get("status") or "").lower()
-            return any(token in status for token in ("out", "inactive", "suspend", "doubtful", "injured reserve"))
-        if len(confirmed) == 5 and not any(unavailable_player(p) for p in confirmed):
+        # A posted lineup can be superseded by a team-scoped injury update.
+        if len(confirmed) == 5 and not any(unavailable_player(p, team_id, team_name) for p in confirmed):
             lineup["status"] = "Confirmed"
             lineup["expected"] = confirmed
             continue
@@ -834,8 +832,7 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
             if not player_id:
                 continue
             injury = injury_by_id.get(player_id)
-            status = str((injury or {}).get("status") or "").lower()
-            if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
+            if unavailable_player(player, team_id, team_name):
                 continue
             # Use every athlete row from recent ESPN boxscores, not only
             # rows that also contained parsed points/rebounds/assists stats.
@@ -908,8 +905,7 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                         if not player_id and not depth_name:
                             continue
                         injury = injury_by_id.get(player_id) if player_id else None
-                        status = str((injury or {}).get("status") or "").lower()
-                        if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
+                        if unavailable_player(dp, team_id, team_name):
                             continue
                         candidate_id = player_id or ("depth-" + name_key)
                         candidates.append({
@@ -936,8 +932,7 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                 if not player_id or player_id in already:
                     continue
                 injury = injury_by_id.get(player_id)
-                status = str((injury or {}).get("status") or "").lower()
-                if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
+                if unavailable_player(player, team_id, team_name):
                     continue
                 roster_fallback.append({
                     "id": player_id, "name": player.get("name") or "Unknown",
