@@ -107,6 +107,29 @@ def depth_chart_players(team_id):
         result[pos] = [p for p in result[pos] if not (p["id"] in seen or seen.add(p["id"]))]
     return result
 
+def normalize_position_roles(value):
+    """Normalize ESPN single- and multi-position labels into standard NBA roles."""
+    if isinstance(value, (list, tuple, set)):
+        raw_values = list(value)
+    else:
+        raw_values = [value]
+    roles = set()
+    for raw in raw_values:
+        label = str(raw or "").strip().upper()
+        if not label:
+            continue
+        # Handle labels such as C-F, F/C, Center-Forward and Center/Forward.
+        if "C" == label or "CENTER" in label or label.startswith("C-") or label.endswith("-C") or "/C" in label or "C/" in label:
+            roles.add("C")
+        if label in ("F", "PF", "SF") or "FORWARD" in label or "F-" in label or "-F" in label or "/F" in label or "F/" in label:
+            roles.add("F")
+        if label in ("G", "PG", "SG") or "GUARD" in label or "G-" in label or "-G" in label or "/G" in label or "G/" in label:
+            roles.add("G")
+        for role in ("PG", "SG", "SF", "PF"):
+            if role in label:
+                roles.add(role)
+    return roles
+
 def team_list(data):
     sports = data.get("sports", [])
     leagues = sports[0].get("leagues", []) if sports else []
@@ -828,14 +851,17 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                     for rank, dp in enumerate(depth.get(pos, []), 1):
                         player_id = str(dp.get("id") or "")
                         roster_player = by_id.get(player_id)
-                        if not roster_player or player_id in already:
+                        if not player_id or player_id in already:
                             continue
                         injury = injury_by_id.get(player_id)
                         status = str((injury or {}).get("status") or "").lower()
                         if any(token in status for token in ("out", "inactive", "suspend", "injured reserve", "doubtful")):
                             continue
+                        # ESPN depth charts can contain an eligible player whose
+                        # roster-feed ID is absent or formatted differently.
+                        # Keep the depth-chart athlete as a projected candidate.
                         candidates.append({
-                            "id": player_id, "name": roster_player.get("name") or dp.get("name"),
+                            "id": player_id, "name": (roster_player or {}).get("name") or dp.get("name"),
                             "position": pos, "starts_last5": 0, "recent_appearances": 0,
                             "recent_minutes": 0, "depth_chart_rank": rank,
                             "injury_status": (injury or {}).get("status"),
@@ -872,11 +898,9 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
             # below guards/forwards when the projected five has no center.
             represented = set()
             for current in candidates:
-                raw_pos = str(current.get("position") or "").upper().replace("-", "/")
-                represented.update(part.strip() for part in raw_pos.split("/") if part.strip() in {"PG", "SG", "SF", "PF", "C"})
+                represented.update(normalize_position_roles(current.get("position")))
             def fallback_position_priority(player):
-                raw_pos = str(player.get("position") or "").upper().replace("-", "/")
-                positions = {part.strip() for part in raw_pos.split("/") if part.strip() in {"PG", "SG", "SF", "PF", "C"}}
+                positions = normalize_position_roles(player.get("position"))
                 missing = positions - represented
                 # Centers and forwards are deliberately preferred when those
                 # roles are absent; this is a projection, not a confirmed lineup.
