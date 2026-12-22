@@ -3302,3 +3302,27 @@
  #root .pm-unified-research .pm-chart-sample-card small{font-size:8px}
 }
 
+
+
+/* Compact bottom navigation: reduce the Home / Ask AI / Simulator / Props tabs by about 35%. */
+@media(max-width:760px){
+  #root .sp-app .sp-bottom-nav{
+    min-height:0!important;
+    padding:5px 8px calc(5px + env(safe-area-inset-bottom, 0px))!important;
+    gap:4px!important;
+  }
+  #root .sp-app .sp-bottom-nav button{
+    min-height:0!important;
+    padding:5px 6px!important;
+    gap:2px!important;
+    border-radius:7px!important;
+  }
+  #root .sp-app .sp-bottom-nav button span{
+    font-size:14px!important;
+    line-height:1!important;
+  }
+  #root .sp-app .sp-bottom-nav button small{
+    font-size:9px!important;
+    line-height:1.1!important;
+  }
+}
