@@ -5,6 +5,8 @@ const CORE = {
   player_points: "points", player_points_alternate: "points",
   player_rebounds: "rebounds", player_rebounds_alternate: "rebounds",
   player_assists: "assists", player_assists_alternate: "assists",
+  player_threes: "threes", player_threes_alternate: "threes",
+  player_three_pointers: "threes", player_three_pointers_alternate: "threes",
 };
 const normalize = value => String(value || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
 const num = value => value === null || value === undefined || value === "" ? null : Number.isFinite(Number(value)) ? Number(value) : null;
