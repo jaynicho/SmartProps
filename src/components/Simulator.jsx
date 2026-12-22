@@ -23,7 +23,7 @@ export function simulate(games,market,line,odds){
 const logoCode=abbr=>({BRK:"bkn",GSW:"gs",GS:"gs",NOP:"no",NO:"no",NYK:"ny",NY:"ny",SAS:"sa",SA:"sa",UTA:"utah",UTAH:"utah",WAS:"wsh",WSH:"wsh",PHO:"phx",PHX:"phx"})[String(abbr||"").toUpperCase()]||String(abbr||"").toLowerCase();
 const teamLogo=(abbr)=>`https://a.espncdn.com/i/teamlogos/nba/500/${logoCode(abbr)}.png`;
 export default function Simulator({odds,roster,season,positionDefense,playerPositions,shotcharts,injuries,onSelectPlayer}){
- const [market,setMarket]=useState("All"),[search,setSearch]=useState(""),[matchupFilter,setMatchupFilter]=useState("All matchups"),[openGames,setOpenGames]=useState({}),[activeTeams,setActiveTeams]=useState({}),[activeMarkets,setActiveMarkets]=useState({});
+ const [search,setSearch]=useState(""),[matchupFilter,setMatchupFilter]=useState("All matchups"),[openGames,setOpenGames]=useState({}),[activeTeams,setActiveTeams]=useState({}),[activeMarkets,setActiveMarkets]=useState({});
  const rows=useMemo(()=>{
   const board=buildDiscoveryBoard({odds,roster,seasonPlayers:season,positionDefense,playerPositions,shotcharts,injuries});
   const byId=new Map((season||[]).map(p=>[String(p.player_id),p]));
@@ -31,7 +31,7 @@ export default function Simulator({odds,roster,season,positionDefense,playerPosi
   return board.map(r=>{const p=byId.get(String(r.playerId))||byId.get(String(byRoster.get(String(r.playerId))?.player_id));return {...r,sim:simulate(p?.games,r.market,r.line,r.odds)};}).filter(r=>r.sim).sort((a,b)=>b.sim.edge-a.sim.edge);
  },[odds,roster,season,positionDefense,playerPositions,shotcharts,injuries]);
  const matchups=[...new Set(rows.map(r=>r.matchup).filter(Boolean))].sort();
- const filtered=rows.filter(r=>(matchupFilter==="All matchups"||r.matchup===matchupFilter)&&(market==="All"||r.market===market)&&r.player.toLowerCase().includes(search.toLowerCase()));
+ const filtered=rows.filter(r=>(matchupFilter==="All matchups"||r.matchup===matchupFilter)&&r.player.toLowerCase().includes(search.trim().toLowerCase()));
  const groups=matchups.filter(name=>matchupFilter==="All matchups"||name===matchupFilter).map(name=>{
   const matchupRows=filtered.filter(r=>r.matchup===name);
   const teams=[...new Set(rows.filter(r=>r.matchup===name).map(r=>r.team).filter(Boolean))];
@@ -42,10 +42,10 @@ export default function Simulator({odds,roster,season,positionDefense,playerPosi
  }).filter(g=>g.rows.length);
  const pct=x=>(x*100).toFixed(1)+"%";
  return <section className="panel" style={{padding:16}}>
-  <div style={{display:"flex",gap:8,flexWrap:"wrap",margin:"14px 0"}}>
+  <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center",margin:"0 0 10px"}}>
    
-   <select className="input" aria-label="Filter by matchup" value={matchupFilter} onChange={e=>setMatchupFilter(e.target.value)}><option>All matchups</option>{matchups.map(t=><option key={t}>{t}</option>)}</select>
-   <input className="input" placeholder="Find player" value={search} onChange={e=>setSearch(e.target.value)}/>
+   <select className="input" aria-label="All matchups" value={matchupFilter} onChange={e=>setMatchupFilter(e.target.value)} style={{flex:"1 1 180px",minWidth:0}}><option value="All matchups">All matchups</option>{matchups.map(t=><option key={t} value={t}>{t}</option>)}</select>
+   <input className="input" type="search" aria-label="Search player across matchups" placeholder="Search player…" value={search} onChange={e=>setSearch(e.target.value)} style={{flex:"2 1 220px",minWidth:0}}/>
   </div>
   {!filtered.length&&<div className="empty">No matching props with a verified price and at least 10 recorded games.</div>}
   {groups.map(group=>{
