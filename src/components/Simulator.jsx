@@ -15,7 +15,7 @@ export function simulate(games,market,line,odds){
  // Deterministic seed makes the same snapshot reproducible.
  let seed=2166136261;for(const c of values.join(",")+market+line)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
- for(let i=0;i<10000;i++){let r=rand()*total,j=0;while(j<weights.length-1&&r>=weights[j]){r-=weights[j];j++;}const v=values[j];if(v>line)hits++;else if(v<line)misses++;else pushes++;}
+ for(let i=0;i<50000;i++){let r=rand()*total,j=0;while(j<weights.length-1&&r>=weights[j]){r-=weights[j];j++;}const v=values[j];if(v>line)hits++;else if(v<line)misses++;else pushes++;}
  if(!hits&&!misses)return null;
  const p=hits/(hits+misses),o=Number(odds),implied=o>0?100/(o+100):Math.abs(o)/(Math.abs(o)+100);
  return {p,implied,edge:(p-implied)*100,fair:fair(p),hits,misses,pushes,sample:values.length};
