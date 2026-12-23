@@ -12,6 +12,7 @@ import json
 import re
 import time
 from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Any
 
@@ -82,12 +83,13 @@ def _actor_id(play: dict[str, Any]) -> str:
 def _assist_id(play: dict[str, Any], names: dict[str, str]) -> str:
     """Return an assister only when the play text explicitly labels one."""
     text = str(play.get("text") or play.get("shortText") or "")
-    match = re.search(r"\bassist(?:ed by)?\s*:\s*([^.;,]+)", text, re.I)
-    if not match:
-        return ""
-    stated = match.group(1).strip().casefold()
+    folded = text.casefold()
+    # Match only an explicitly named assister in ESPN's event description.
     for pid, name in names.items():
-        if name.casefold() == stated:
+        escaped = re.escape(name.casefold())
+        if re.search(r"\\b" + escaped + r"\\s+assist\\s*:", folded):
+            return pid
+        if re.search(r"\\bassist(?:ed by)?\\s*:\\s*" + escaped + r"\\b", folded):
             return pid
     return ""
 
@@ -113,6 +115,8 @@ def parse_game_events(summary: dict[str, Any], game_date: str | None = None) -> 
             continue
         kind = _play_type(play)
         text = str(play.get("text") or play.get("shortText") or "")
+        if previous_miss and index != previous_miss["event_index"] + 1:
+            previous_miss = None
         period = _period(play)
         team_id = str(play.get("team_id") or (play.get("team") or {}).get("id") or "")
         team = teams.get(team_id, {})
@@ -198,7 +202,7 @@ def parse_game_events(summary: dict[str, Any], game_date: str | None = None) -> 
 def collect(days: int = 7, games_dir: Path = DEFAULT_GAMES, output: Path = DEFAULT_OUTPUT) -> dict[str, Any]:
     if days < 1 or days > 30:
         raise ValueError("--days must be between 1 and 30")
-    end = date.today() - timedelta(days=1)
+    end = datetime.now(ZoneInfo("America/New_York")).date() - timedelta(days=1)
     game_files = 0
     for offset in range(days - 1, -1, -1):
         day = end - timedelta(days=offset)
@@ -230,7 +234,7 @@ def collect(days: int = 7, games_dir: Path = DEFAULT_GAMES, output: Path = DEFAU
     all_events.sort(key=lambda row: (row.get("game_date") or "", row.get("game_id") or "", row.get("event_index", -1)))
     result = {
         "source": "ESPN NBA Site API v2",
-        "generated_at": datetime.utcnow().isoformat(timespec="seconds") + "Z",
+        "generated_at": datetime.now(ZoneInfo("UTC")).isoformat(timespec="seconds"),
         "coverage_note": "Assists require an explicitly labelled assister in the event text. Rebound locations are not available here; missed-shot locations are context only.",
         "game_files": len(list(games_dir.glob("game_*.json"))),
         "events": len(all_events),
