@@ -25,7 +25,7 @@ const teamKey=value=>String(value||"").toLowerCase().normalize("NFKD").replace(/
 const teamLogo=(abbr)=>`https://a.espncdn.com/i/teamlogos/nba/500/${logoCode(abbr)}.png`;
 export default function Simulator({odds,games=[],roster,season,positionDefense,playerPositions,shotcharts,injuries,onSelectPlayer}){
  const [openGames,setOpenGames]=useState({}),[activeTeams,setActiveTeams]=useState({}),[activeMarkets,setActiveMarkets]=useState({});
- const rows=useMemo(()=>{
+ const result=useMemo(()=>{
   // The scoreboard feed is already the app's selected daily slate. Use it
   // as the authoritative date boundary and match odds by team pair. Odds
   // providers can timestamp the same scheduled game on an adjacent UTC date,
@@ -47,7 +47,8 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
   const byId=new Map((season||[]).map(p=>[String(p.player_id),p]));
   const byRoster=new Map((roster||[]).map(p=>[String(p.id),p]));
   const normalizeName=value=>String(value||"").toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]/g,"");
-  return board.map(r=>{
+  let matchedPlayers=0, usableLogs=0;
+  const simulated=board.map(r=>{
    const rosterPlayer=byRoster.get(String(r.playerId));
    // Discovery can resolve a player by name + team when roster and season
    // feed IDs differ. In that case row.playerId is the roster ID, not the
@@ -55,9 +56,14 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
    const p=byId.get(String(r.playerId))
     ||byId.get(String(rosterPlayer?.player_id||""))
     ||(season||[]).find(x=>normalizeName(x.player)===normalizeName(r.player)&&normalizeName(x.team)===normalizeName(r.team));
+   if(p)matchedPlayers++;
+   if((p?.games||[]).filter(g=>valid(g?.[r.market])).length>=10)usableLogs++;
    return {...r,sim:simulate(p?.games,r.market,r.line,r.odds)};
-  }).filter(r=>r.sim).sort((a,b)=>b.sim.edge-a.sim.edge);
+  });
+  const rows=simulated.filter(r=>r.sim).sort((a,b)=>b.sim.edge-a.sim.edge);
+  return {rows,diagnostic:{scheduleGames:scheduled.size,oddsEvents:(odds?.events||[]).length,matchedEvents:todaysOdds.events.length,boardRows:board.length,matchedPlayers,usableLogs,simulatedRows:rows.length}};
  },[odds,games,roster,season,positionDefense,playerPositions,shotcharts,injuries]);
+ const {rows,diagnostic}=result;
  const matchups=[...new Set(rows.map(r=>r.matchup).filter(Boolean))].sort();
  const filtered=rows;
  const groups=matchups.map(name=>{
@@ -70,7 +76,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
  }).filter(g=>g.rows.length);
  const pct=x=>(x*100).toFixed(1)+"%";
  return <><div className="hero"><div><div className="eyebrow">NBA · DATA-DRIVEN RESEARCH</div><h2>Player Prop Simulator</h2><div className="subtle">Explore weighted historical over simulations by matchup, team, and market.</div></div></div><section className="panel" style={{padding:16}}>
-  {!filtered.length&&<div className="empty">No matching props with a verified price and at least 10 recorded games.</div>}
+  {!filtered.length&&<div className="empty">No qualifying simulations are available yet.<div style={{marginTop:10,fontSize:12,lineHeight:1.7,textAlign:"left"}}>Today’s scheduled games: {diagnostic.scheduleGames}<br/>FanDuel events loaded: {diagnostic.oddsEvents}<br/>Events matching today’s games: {diagnostic.matchedEvents}<br/>Verified prop rows found: {diagnostic.boardRows}<br/>Players matched to game logs: {diagnostic.matchedPlayers}<br/>Players with 10+ market games: {diagnostic.usableLogs}<br/>Completed simulations: {diagnostic.simulatedRows}</div></div>}
   {groups.map(group=>{
    const selected=activeTeams[group.name]||group.teams[0];
    const teamRows=group.rows.filter(r=>r.team===selected&&((activeMarkets[group.name]||"All")==="All"||r.market===(activeMarkets[group.name]||"All")));
