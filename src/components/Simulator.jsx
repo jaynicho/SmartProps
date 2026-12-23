@@ -78,7 +78,10 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
   const parts=name.split(" @ ");
   const away=parts[0]||teams[0]||"Away",home=parts[1]||teams[1]||"Home";
   const abbr=team=>roster?.find(p=>p.team===team)?.team_abbreviation||"";
-  return {name,rows:matchupRows,teams:[away,home],away,home,awayAbbr:abbr(away),homeAbbr:abbr(home)};
+  const game=(games||[]).find(g=>{const c=g.competitions?.[0]?.competitors||[];const n=x=>x?.team?.displayName||x?.team?.name||x?.displayName||x?.name||"";return [n(c[0]),n(c[1])].sort().join(" @ ")===[away,home].sort().join(" @ ");});
+  const date=game?.date||game?.competitions?.[0]?.date;
+  const time=date&&!Number.isNaN(Date.parse(date))?new Date(date).toLocaleTimeString("en-US",{timeZone:"America/Toronto",hour:"numeric",minute:"2-digit",timeZoneName:"short"}):"Time TBD";
+  return {name,rows:matchupRows,teams:[away,home],away,home,awayAbbr:abbr(away),homeAbbr:abbr(home),time};
  });
  const pct=x=>(x*100).toFixed(1)+"%";
  return <><div className="hero"><div><div className="eyebrow">NBA · DATA-DRIVEN RESEARCH</div><h2>Player Prop Simulator</h2><div className="subtle">Explore weighted historical over simulations by matchup, team, and market.</div></div></div><section className="panel" style={{padding:16}}>
@@ -87,7 +90,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
    const selected=activeTeams[group.name]||group.teams[0];
    const teamRows=group.rows.filter(r=>r.team===selected&&((activeMarkets[group.name]||"All")==="All"||r.market===(activeMarkets[group.name]||"All")));
    return <section key={group.name} style={{marginTop:16,border:"1px solid var(--border,#475569)",borderRadius:14,overflow:"hidden"}}>
-    <button className="btn ghost" style={{width:"100%",display:"flex",justifyContent:"center",alignItems:"center",gap:14,padding:13,borderRadius:0,background:"rgba(100,116,139,.12)"}} aria-expanded={!!openGames[group.name]} onClick={()=>setOpenGames(v=>({...v,[group.name]:!v[group.name]}))}>
+    <button className="btn ghost" style={{width:"100%",display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center",gap:14,padding:13,borderRadius:0,background:"rgba(100,116,139,.12)"}} aria-expanded={!!openGames[group.name]} onClick={()=>setOpenGames(v=>({...v,[group.name]:!v[group.name]}))}>
      <span style={{display:"flex",alignItems:"center",gap:7,fontWeight:900}}>
       <img src={teamLogo(group.awayAbbr)} alt={group.away+" logo"} style={{width:38,height:38,objectFit:"contain"}} onError={e=>{e.currentTarget.style.visibility="hidden"}}/>
       <span>{group.awayAbbr||group.away}</span>
@@ -97,7 +100,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
       <span>{group.homeAbbr||group.home}</span>
       <img src={teamLogo(group.homeAbbr)} alt={group.home+" logo"} style={{width:38,height:38,objectFit:"contain"}} onError={e=>{e.currentTarget.style.visibility="hidden"}}/>
      </span>
-     <span className="subtle" style={{marginLeft:6}}>{openGames[group.name]?"CLOSE":"OPEN"}</span>
+     <span className="subtle" style={{marginLeft:6}}>{openGames[group.name]?"CLOSE":"OPEN"}</span><span style={{flexBasis:"100%",textAlign:"center",fontSize:13,fontWeight:600}}>{group.time}</span>
     </button>
 <p className="subtle" style={{margin:"0",padding:"8px 12px",fontSize:12,lineHeight:1.4}}>Simulation estimates are not guarantees. Actual player results may differ.</p>
     {openGames[group.name]&&<>
