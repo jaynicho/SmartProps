@@ -26,21 +26,23 @@ const teamLogo=(abbr)=>`https://a.espncdn.com/i/teamlogos/nba/500/${logoCode(abb
 export default function Simulator({odds,games=[],roster,season,positionDefense,playerPositions,shotcharts,injuries,onSelectPlayer}){
  const [openGames,setOpenGames]=useState({}),[activeTeams,setActiveTeams]=useState({}),[activeMarkets,setActiveMarkets]=useState({});
  const rows=useMemo(()=>{
-  const board=buildDiscoveryBoard({odds,roster,seasonPlayers:season,positionDefense,playerPositions,shotcharts,injuries});
-  const byId=new Map((season||[]).map(p=>[String(p.player_id),p]));
-  const byRoster=new Map((roster||[]).map(p=>[String(p.id),p]));
-  const scheduledPairs=new Set((games||[]).map(game=>{
+  const dateKey=value=>{if(!value)return "";const d=new Date(value);return Number.isNaN(d.getTime())?"":d.toLocaleDateString("en-CA",{timeZone:"America/Toronto"});};
+  const scheduled=new Set((games||[]).map(game=>{
    const competitors=game.competitions?.[0]?.competitors||[];
    const away=competitors.find(c=>c.homeAway==="away"||c.home_away==="away")||competitors[0];
    const home=competitors.find(c=>c.homeAway==="home"||c.home_away==="home")||competitors[1];
    const name=c=>c?.team?.displayName||c?.team?.name||c?.displayName||c?.name||"";
-   return [teamKey(name(away)),teamKey(name(home))].sort().join("|");
-  }).filter(pair=>pair!=="|"));
-  return board.filter(r=>{
-   if(!scheduledPairs.size)return true;
-   const [away,home]=String(r.matchup||"").split(" @ ");
-   return scheduledPairs.has([teamKey(away),teamKey(home)].sort().join("|"));
-  }).map(r=>{const p=byId.get(String(r.playerId))||byId.get(String(byRoster.get(String(r.playerId))?.player_id));return {...r,sim:simulate(p?.games,r.market,r.line,r.odds)};}).filter(r=>r.sim).sort((a,b)=>b.sim.edge-a.sim.edge);
+   const pair=[teamKey(name(away)),teamKey(name(home))].sort().join("|");
+   return pair&&pair!=="|"&&dateKey(game.date)?dateKey(game.date)+"|"+pair:"";
+  }).filter(Boolean));
+  const todaysOdds={...odds,events:(odds?.events||[]).filter(event=>{
+   const pair=[teamKey(event.away_team),teamKey(event.home_team)].sort().join("|");
+   return !!pair&&scheduled.has(dateKey(event.commence_time)+"|"+pair);
+  })};
+  const board=buildDiscoveryBoard({odds:todaysOdds,roster,seasonPlayers:season,positionDefense,playerPositions,shotcharts,injuries});
+  const byId=new Map((season||[]).map(p=>[String(p.player_id),p]));
+  const byRoster=new Map((roster||[]).map(p=>[String(p.id),p]));
+  return board.map(r=>{const p=byId.get(String(r.playerId))||byId.get(String(byRoster.get(String(r.playerId))?.player_id));return {...r,sim:simulate(p?.games,r.market,r.line,r.odds)};}).filter(r=>r.sim).sort((a,b)=>b.sim.edge-a.sim.edge);
  },[odds,games,roster,season,positionDefense,playerPositions,shotcharts,injuries]);
  const matchups=[...new Set(rows.map(r=>r.matchup).filter(Boolean))].sort();
  const filtered=rows;
