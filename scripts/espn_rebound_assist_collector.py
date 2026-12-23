@@ -87,9 +87,9 @@ def _assist_id(play: dict[str, Any], names: dict[str, str]) -> str:
     # Match only an explicitly named assister in ESPN's event description.
     for pid, name in names.items():
         escaped = re.escape(name.casefold())
-        if re.search(r"\\b" + escaped + r"\\s+assist\\s*:", folded):
+        if re.search(r"\b" + escaped + r"\s+assist\\s*:", folded):
             return pid
-        if re.search(r"\\bassist(?:ed by)?\\s*:\\s*" + escaped + r"\\b", folded):
+        if re.search(r"\\bassist(?:ed by)?\\s*:\\s*" + escaped + r"\b", folded):
             return pid
     return ""
 
