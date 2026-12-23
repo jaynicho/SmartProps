@@ -6,7 +6,8 @@ const zoneLabel=z=>z==="In The Paint (Non-RA)"?"Paint":z||"Unknown";
 export default function ReboundAssistIntel({events,playerId,playerName,mode="assists"}){
  const [windowKey,setWindowKey]=useState("season");
  const rows=events?.rows||[];
- const selected=useMemo(()=>rows.filter(e=>String(e.player_id)===String(playerId)&&e.event_type===mode.slice(0,-1)),[rows,playerId,mode]);
+ const normalizePlayerName=value=>String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const selected=useMemo(()=>rows.filter(e=>e.event_type===mode.slice(0,-1)&&((playerId&&String(e.player_id)===String(playerId))||(normalizePlayerName(e.player_name)===normalizePlayerName(playerName)))),[rows,playerId,playerName,mode]);
  const dates=[...new Set(selected.map(e=>e.game_date).filter(Boolean))].sort().reverse();
  const cutoff=windowKey==="last20"?new Set(dates.slice(0,20)):null;
  const filtered=selected.filter(e=>!cutoff||cutoff.has(e.game_date));
