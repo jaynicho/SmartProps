@@ -1,3 +1,4 @@
+import CustomLine from "./CustomLine";
 import React,{useMemo,useState} from "react";
 import {buildDiscoveryBoard} from "../lib/discovery.js";
 
@@ -58,7 +59,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
     ||(season||[]).find(x=>normalizeName(x.player)===normalizeName(r.player)&&normalizeName(x.team)===normalizeName(r.team));
    if(p)matchedPlayers++;
    if((p?.games||[]).filter(g=>valid(g?.[r.market])).length>=3)usableLogs++;
-   return {...r,sim:simulate(p?.games,r.market,r.line,r.odds)};
+   return {...r,customGames:p?.games||[],sim:simulate(p?.games,r.market,r.line,r.odds)};
   });
   const rows=simulated.filter(r=>r.sim).sort((a,b)=>b.sim.edge-a.sim.edge);
   return {rows,diagnostic:{scheduleGames:scheduled.size,oddsEvents:(odds?.events||[]).length,matchedEvents:todaysOdds.events.length,boardRows:board.length,matchedPlayers,usableLogs,simulatedRows:rows.length}};
@@ -123,6 +124,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
         {[[ "SIM OVER",pct(r.sim.p) ],[ "BREAK-EVEN",pct(r.sim.implied) ],[ "EDGE",r.sim.edge.toFixed(1)+" pp" ],[ "FAIR ODDS",r.sim.fair ],[ "L10 HIT",r.windows?.[10]?.pct==null?"—":r.windows[10].pct+"%" ],[ "SAMPLE",r.sim.sample+" games" ]].map(([k,v])=><div key={k}><small className="subtle">{k}</small><div style={{fontWeight:800}}>{v}</div></div>)}
        </div>
        <p className="subtle" style={{margin:"9px 0 0"}}>{r.sim.sample<10?"Small sample — lower confidence. ":""}DvP: {r.defense?.rank?"#"+r.defense.rank+"/30 · "+r.defense.position:"unverified"} · L10 avg {r.l10Average?.toFixed(1)??"—"} · Season avg {r.seasonAverage?.toFixed(1)??"—"}</p>
+       <CustomLine line={r.line} market={r.market} games={r.customGames} simulate={simulate} odds={r.odds}/>
       </article>)}
      </div>
     </>}
