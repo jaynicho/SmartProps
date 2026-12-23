@@ -4,6 +4,29 @@
   "source": "ESPN NBA Site API v2",
   "events": [
     {
+      "event_id": "401910129:1:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 1,
+      "period": 1,
+      "clock": "11:42",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "teammate_id": "3945274",
+      "teammate_name": "Luka Doncic",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 70.0,
+        "y": 70.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Luka Doncic makes 10-foot driving floating jump shot (Walker Kessler assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:3:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -28,6 +51,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Jake LaRavia defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:4:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 4,
+      "period": 1,
+      "clock": "11:15",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "3945274",
+      "teammate_name": "Luka Doncic",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 90.0,
+        "y": 40.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Luka Doncic makes 9-foot pullup jump shot (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:6:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 6,
+      "period": 1,
+      "clock": "10:51",
+      "player_id": "4592691",
+      "player_name": "Jake LaRavia",
+      "teammate_id": "3945274",
+      "teammate_name": "Luka Doncic",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -130.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Luka Doncic makes 25-foot three point jumper (Jake LaRavia assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -82,6 +151,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Matisse Thybulle defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:12:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 12,
+      "period": 1,
+      "clock": "10:04",
+      "player_id": "3945274",
+      "player_name": "Luka Doncic",
+      "teammate_id": "4592691",
+      "teammate_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jake LaRavia makes running layup (Luka Doncic assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -166,6 +258,121 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:31:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 31,
+      "period": 1,
+      "clock": "7:33",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4592691",
+      "teammate_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jake LaRavia makes 1-foot layup (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:36:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 36,
+      "period": 1,
+      "clock": "7:03",
+      "player_id": "3907498",
+      "player_name": "Matisse Thybulle",
+      "teammate_id": "4066457",
+      "teammate_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 140.0,
+        "y": 200.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Austin Reaves makes 25-foot three pointer (Matisse Thybulle assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:37:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 37,
+      "period": 1,
+      "clock": "6:47",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "teammate_id": "4433247",
+      "teammate_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jonathan Kuminga makes 24-foot three point step back jumpshot (Rudy Gobert assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:40:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 40,
+      "period": 1,
+      "clock": "6:28",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "teammate_id": "4066457",
+      "teammate_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -60.0,
+        "y": 80.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Austin Reaves makes 10-foot driving floating jump shot (Walker Kessler assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:41:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 41,
+      "period": 1,
+      "clock": "6:13",
+      "player_id": "4433247",
+      "player_name": "Jonathan Kuminga",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 240.0,
+        "y": 30.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes 23-foot three point jumper (Jonathan Kuminga assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:43:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -244,6 +451,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "LaMelo Ball offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:52:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 52,
+      "period": 1,
+      "clock": "5:01",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "teammate_id": "3945274",
+      "teammate_name": "Luka Doncic",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Luka Doncic makes 24-foot three point step back jumpshot (Walker Kessler assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:53:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 53,
+      "period": 1,
+      "clock": "4:51",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes driving layup (LaMelo Ball assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -355,6 +608,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:71:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 71,
+      "period": 1,
+      "clock": "3:14",
+      "player_id": "3945274",
+      "player_name": "Luka Doncic",
+      "teammate_id": "4433137",
+      "teammate_name": "Ziaire Williams",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -140.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ziaire Williams makes 25-foot three point jumper (Luka Doncic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:73:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -379,6 +655,75 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Luka Doncic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:75:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 75,
+      "period": 1,
+      "clock": "2:32",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes 1-foot two point shot (Zyon Pullin assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:81:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 81,
+      "period": 1,
+      "clock": "1:46",
+      "player_id": "4432247",
+      "player_name": "Jaylen Clark",
+      "teammate_id": "3136196",
+      "teammate_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Trey Lyles makes layup (Jaylen Clark assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:83:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 83,
+      "period": 1,
+      "clock": "1:27",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "teammate_id": "4433247",
+      "teammate_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jonathan Kuminga makes 1-foot layup (Jaden McDaniels assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -409,6 +754,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:87:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 87,
+      "period": 1,
+      "clock": "58.5",
+      "player_id": "4278580",
+      "player_name": "Sandro Mamukelashvili",
+      "teammate_id": "3945274",
+      "teammate_name": "Luka Doncic",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Luka Doncic makes layup (Sandro Mamukelashvili assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:91:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -436,6 +804,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:95:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 95,
+      "period": 1,
+      "clock": "34.6",
+      "player_id": "4278580",
+      "player_name": "Sandro Mamukelashvili",
+      "teammate_id": "5060631",
+      "teammate_name": "Adou Thiero",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Adou Thiero makes dunk (Sandro Mamukelashvili assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:109:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -460,6 +851,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Walker Kessler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:111:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 111,
+      "period": 2,
+      "clock": "11:13",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -60.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes 25-foot three point jumper (Rudy Gobert assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:115:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 115,
+      "period": 2,
+      "clock": "10:53",
+      "player_id": "4432247",
+      "player_name": "Jaylen Clark",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes running layup (Jaylen Clark assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -571,6 +1008,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:130:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 130,
+      "period": 2,
+      "clock": "9:14",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "3136196",
+      "teammate_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 230.0,
+        "y": 40.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Trey Lyles makes 23-foot three point jumper (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:134:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -652,6 +1112,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:143:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 143,
+      "period": 2,
+      "clock": "8:16",
+      "player_id": "3907498",
+      "player_name": "Matisse Thybulle",
+      "teammate_id": "4277811",
+      "teammate_name": "Collin Sexton",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 10.0,
+        "y": 80.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Sexton makes 8-foot driving floating jump shot (Matisse Thybulle assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:145:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -706,6 +1189,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:153:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 153,
+      "period": 2,
+      "clock": "7:26",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes running layup (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:156:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -757,6 +1263,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Jaden McDaniels defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:164:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 164,
+      "period": 2,
+      "clock": "6:25",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes running layup (LaMelo Ball assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -949,6 +1478,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:194:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 194,
+      "period": 2,
+      "clock": "3:27",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -10.0,
+        "y": 50.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes 5-foot layup (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:196:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -973,6 +1525,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Ayo Dosunmu defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:197:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 197,
+      "period": 2,
+      "clock": "3:00",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 30.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes driving layup (LaMelo Ball assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1030,6 +1605,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:203:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 203,
+      "period": 2,
+      "clock": "2:31",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes two point shot (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:209:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1054,6 +1652,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Ayo Dosunmu defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:211:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 211,
+      "period": 2,
+      "clock": "1:59",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 40.0,
+        "y": 280.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 29-foot three point jumper (Jaden McDaniels assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1108,6 +1729,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Johni Broome defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:218:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 218,
+      "period": 2,
+      "clock": "1:01",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 20.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes running layup (LaMelo Ball assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1192,6 +1836,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:246:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 246,
+      "period": 3,
+      "clock": "11:37",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "3032976",
+      "teammate_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rudy Gobert makes dunk (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:248:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -1243,6 +1910,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:251:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 251,
+      "period": 3,
+      "clock": "11:03",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 150.0,
+        "y": 50.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes 16-foot pullup jump shot (Rudy Gobert assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1327,6 +2017,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:264:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 264,
+      "period": 3,
+      "clock": "9:51",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes two point shot (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:267:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1354,6 +2067,75 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:268:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 268,
+      "period": 3,
+      "clock": "9:08",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 20.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 25-foot three point jumper (Jaden McDaniels assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:270:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 270,
+      "period": 3,
+      "clock": "8:45",
+      "player_id": "4592691",
+      "player_name": "Jake LaRavia",
+      "teammate_id": "4433136",
+      "teammate_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": 40.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Walker Kessler makes 4-foot two point shot (Jake LaRavia assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:271:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 271,
+      "period": 3,
+      "clock": "8:36",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -110.0,
+        "y": 260.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 28-foot three pointer (Ayo Dosunmu assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:273:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -1378,6 +2160,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Walker Kessler offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:274:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 274,
+      "period": 3,
+      "clock": "8:12",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "teammate_id": "3945274",
+      "teammate_name": "Luka Doncic",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 90.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Luka Doncic makes 26-foot three point jumper (Walker Kessler assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1462,6 +2267,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:287:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 287,
+      "period": 3,
+      "clock": "6:33",
+      "player_id": "3945274",
+      "player_name": "Luka Doncic",
+      "teammate_id": "4066457",
+      "teammate_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 70.0,
+        "y": 260.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Austin Reaves makes 27-foot three point jumper (Luka Doncic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:301:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1516,6 +2344,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:309:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 309,
+      "period": 3,
+      "clock": "5:14",
+      "player_id": "4433247",
+      "player_name": "Jonathan Kuminga",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes driving dunk (Jonathan Kuminga assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:311:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 311,
+      "period": 3,
+      "clock": "4:42",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "teammate_id": "4432247",
+      "teammate_name": "Jaylen Clark",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -240.0,
+        "y": 0.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaylen Clark makes 23-foot three point jumper (Ayo Dosunmu assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:319:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1543,6 +2417,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:324:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 324,
+      "period": 3,
+      "clock": "3:59",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "teammate_id": "4432247",
+      "teammate_name": "Jaylen Clark",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -100.0,
+        "y": 0.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaylen Clark makes 9-foot driving floating jump shot (Zyon Pullin assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:330:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1558,6 +2455,29 @@
       "missed_shot_context": null,
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Adou Thiero defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:331:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 331,
+      "period": 3,
+      "clock": "3:41",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4278580",
+      "teammate_name": "Sandro Mamukelashvili",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Sandro Mamukelashvili makes layup (Austin Reaves assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1588,6 +2508,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:334:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 334,
+      "period": 3,
+      "clock": "3:24",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "4278580",
+      "teammate_name": "Sandro Mamukelashvili",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Sandro Mamukelashvili makes two point shot (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:335:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 335,
+      "period": 3,
+      "clock": "3:10",
+      "player_id": "3136196",
+      "player_name": "Trey Lyles",
+      "teammate_id": "4592979",
+      "teammate_name": "Zyon Pullin",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Zyon Pullin makes 2-foot two point shot (Trey Lyles assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:337:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1612,6 +2578,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Trey Lyles defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:343:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 343,
+      "period": 3,
+      "clock": "2:24",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -60.0,
+        "y": 50.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes 8-foot pullup jump shot (LaMelo Ball assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1642,6 +2631,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:354:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 354,
+      "period": 3,
+      "clock": "1:23",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 70.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 24-foot three point step back jumpshot (Jaden McDaniels assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:356:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1666,6 +2678,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Zyon Pullin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:357:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 357,
+      "period": 3,
+      "clock": "49.1",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "3136196",
+      "teammate_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 220.0,
+        "y": -10.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Trey Lyles makes 22-foot three point jumper (LaMelo Ball assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1723,6 +2758,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:362:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 362,
+      "period": 3,
+      "clock": "2.6",
+      "player_id": "4278580",
+      "player_name": "Sandro Mamukelashvili",
+      "teammate_id": "4397014",
+      "teammate_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 200.0,
+        "y": 150.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Quentin Grimes makes 24-foot three point jumper (Sandro Mamukelashvili assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:369:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -1747,6 +2805,98 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Walker Kessler offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:372:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 372,
+      "period": 4,
+      "clock": "11:16",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "3136196",
+      "teammate_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 30.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Trey Lyles makes 24-foot three point jumper (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:376:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 376,
+      "period": 4,
+      "clock": "10:51",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "3136196",
+      "teammate_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 60.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Trey Lyles makes 24-foot three point jumper (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:377:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 377,
+      "period": 4,
+      "clock": "10:35",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4592691",
+      "teammate_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jake LaRavia makes 1-foot layup (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:381:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 381,
+      "period": 4,
+      "clock": "9:58",
+      "player_id": "4592691",
+      "player_name": "Jake LaRavia",
+      "teammate_id": "4277811",
+      "teammate_name": "Collin Sexton",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -50.0,
+        "y": 90.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Sexton makes 10-foot driving floating jump shot (Jake LaRavia assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1801,6 +2951,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Collin Sexton offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:386:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 386,
+      "period": 4,
+      "clock": "9:17",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "teammate_id": "4066457",
+      "teammate_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 230.0,
+        "y": 40.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Austin Reaves makes 24-foot three point jumper (Collin Sexton assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1993,6 +3166,121 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:411:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 411,
+      "period": 4,
+      "clock": "6:58",
+      "player_id": "3945274",
+      "player_name": "Luka Doncic",
+      "teammate_id": "4397014",
+      "teammate_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -110.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Quentin Grimes makes 24-foot running pullup jump shot (Luka Doncic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:412:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 412,
+      "period": 4,
+      "clock": "6:32",
+      "player_id": "4432247",
+      "player_name": "Jaylen Clark",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -60.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes 6-foot pullup jump shot (Jaylen Clark assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:418:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 418,
+      "period": 4,
+      "clock": "5:43",
+      "player_id": "4592691",
+      "player_name": "Jake LaRavia",
+      "teammate_id": "4397014",
+      "teammate_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -120.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Quentin Grimes makes 25-foot three point jumper (Jake LaRavia assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:419:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 419,
+      "period": 4,
+      "clock": "5:25",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4433247",
+      "teammate_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -230.0,
+        "y": 0.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jonathan Kuminga makes 23-foot three point jumper (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:428:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 428,
+      "period": 4,
+      "clock": "4:46",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "3136196",
+      "teammate_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Trey Lyles makes 1-foot dunk (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:430:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -2017,6 +3305,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Trey Lyles defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:431:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 431,
+      "period": 4,
+      "clock": "4:18",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes alley oop dunk (LaMelo Ball assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -2146,6 +3457,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910129:453:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 453,
+      "period": 4,
+      "clock": "2:16",
+      "player_id": "3136196",
+      "player_name": "Trey Lyles",
+      "teammate_id": "4433247",
+      "teammate_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jonathan Kuminga makes 1-foot dunk (Trey Lyles assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910129:455:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -2170,6 +3504,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Ayo Dosunmu defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910129:456:assist",
+      "event_type": "assist",
+      "game_id": "401910129",
+      "game_date": "2026-12-16",
+      "event_index": 456,
+      "period": 4,
+      "clock": "1:43",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -240.0,
+        "y": 170.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 30-foot three point jumper (Ayo Dosunmu assists)",
       "source": "ESPN NBA Site API v2"
     },
     {

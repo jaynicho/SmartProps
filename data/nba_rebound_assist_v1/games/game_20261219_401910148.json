@@ -4,6 +4,75 @@
   "source": "ESPN NBA Site API v2",
   "events": [
     {
+      "event_id": "401910148:1:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 1,
+      "period": 1,
+      "clock": "11:54",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "4431767",
+      "teammate_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Christian Braun makes driving layup (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:2:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 2,
+      "period": 1,
+      "clock": "11:33",
+      "player_id": "4433137",
+      "player_name": "Ziaire Williams",
+      "teammate_id": "4592691",
+      "teammate_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -230.0,
+        "y": -20.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jake LaRavia makes 23-foot three point step back jumpshot (Ziaire Williams assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:3:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 3,
+      "period": 1,
+      "clock": "11:17",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -250.0,
+        "y": 0.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes 24-foot three point jumper (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:5:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -139,6 +208,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:20:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 20,
+      "period": 1,
+      "clock": "8:44",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes layup (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:22:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -190,6 +282,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Ziaire Williams defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:25:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 25,
+      "period": 1,
+      "clock": "8:00",
+      "player_id": "4433137",
+      "player_name": "Ziaire Williams",
+      "teammate_id": "4433136",
+      "teammate_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 10.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Walker Kessler makes 3-foot layup (Ziaire Williams assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -301,6 +416,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:35:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 35,
+      "period": 1,
+      "clock": "6:46",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "4431767",
+      "teammate_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -210.0,
+        "y": 120.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Christian Braun makes 24-foot running jump shot (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:39:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -328,6 +466,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:40:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 40,
+      "period": 1,
+      "clock": "6:17",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "4066648",
+      "teammate_name": "Rui Hachimura",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rui Hachimura makes two point shot (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:41:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 41,
+      "period": 1,
+      "clock": "6:04",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "4066457",
+      "teammate_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -70.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Austin Reaves makes 24-foot three point step back jumpshot (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:43:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -352,6 +536,121 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Austin Reaves defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:44:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 44,
+      "period": 1,
+      "clock": "5:33",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4397014",
+      "teammate_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 40.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Quentin Grimes makes running layup (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:49:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 49,
+      "period": 1,
+      "clock": "4:54",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -20.0,
+        "y": -20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes running layup (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:56:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 56,
+      "period": 1,
+      "clock": "4:28",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "2991139",
+      "teammate_name": "Kris Dunn",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 100.0,
+        "y": 40.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kris Dunn makes 11-foot driving floating jump shot (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:57:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 57,
+      "period": 1,
+      "clock": "4:10",
+      "player_id": "4278580",
+      "player_name": "Sandro Mamukelashvili",
+      "teammate_id": "4397014",
+      "teammate_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 220.0,
+        "y": 130.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Quentin Grimes makes 25-foot three point jumper (Sandro Mamukelashvili assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:58:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 58,
+      "period": 1,
+      "clock": "3:50",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 60.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes 6-foot floating jump shot (Jamal Murray assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -535,6 +834,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:92:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 92,
+      "period": 1,
+      "clock": "1:22",
+      "player_id": "3978",
+      "player_name": "DeMar DeRozan",
+      "teammate_id": "3936099",
+      "teammate_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 230.0,
+        "y": 30.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Derrick Jones Jr. makes 22-foot three point step back jumpshot (DeMar DeRozan assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:94:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 94,
+      "period": 1,
+      "clock": "57.9",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3936099",
+      "teammate_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -190.0,
+        "y": 160.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Derrick Jones Jr. makes 25-foot three point jumper (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:97:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -559,6 +904,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Derrick Jones Jr. offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:98:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 98,
+      "period": 1,
+      "clock": "30.4",
+      "player_id": "3936099",
+      "player_name": "Derrick Jones Jr.",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 120.0,
+        "y": 110.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes 17-foot jumper (Derrick Jones Jr. assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:99:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 99,
+      "period": 1,
+      "clock": "10.5",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "teammate_id": "4278580",
+      "teammate_name": "Sandro Mamukelashvili",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -20.0,
+        "y": 110.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Sandro Mamukelashvili makes 11-foot floating jump shot (Collin Sexton assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -616,6 +1007,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:115:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 115,
+      "period": 2,
+      "clock": "11:13",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "5113969",
+      "teammate_name": "Cameron Carr",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -240.0,
+        "y": -30.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Carr makes 23-foot three point jumper (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:117:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -640,6 +1054,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Sandro Mamukelashvili defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:119:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 119,
+      "period": 2,
+      "clock": "10:42",
+      "player_id": "4432181",
+      "player_name": "Julian Strawther",
+      "teammate_id": "3936099",
+      "teammate_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -20.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Derrick Jones Jr. makes 1-foot layup (Julian Strawther assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -721,6 +1158,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "DeMar DeRozan defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:138:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 138,
+      "period": 2,
+      "clock": "9:00",
+      "player_id": "4278580",
+      "player_name": "Sandro Mamukelashvili",
+      "teammate_id": "4066457",
+      "teammate_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Austin Reaves makes running layup (Sandro Mamukelashvili assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:142:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 142,
+      "period": 2,
+      "clock": "8:47",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "teammate_id": "4277848",
+      "teammate_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Marvin Bagley III makes 1-foot alley oop dunk (Christian Braun assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -940,6 +1423,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:165:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 165,
+      "period": 2,
+      "clock": "6:29",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4433137",
+      "teammate_name": "Ziaire Williams",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 70.0,
+        "y": 60.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ziaire Williams makes 10-foot pullup jump shot (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:169:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -967,6 +1473,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:170:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 170,
+      "period": 2,
+      "clock": "6:04",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "4433136",
+      "teammate_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Walker Kessler makes alley oop layup (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:172:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -991,6 +1520,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Quentin Grimes defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:173:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 173,
+      "period": 2,
+      "clock": "5:47",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "4066457",
+      "teammate_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 200.0,
+        "y": 160.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Austin Reaves makes 26-foot running jump shot (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:177:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 177,
+      "period": 2,
+      "clock": "5:38",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "4066648",
+      "teammate_name": "Rui Hachimura",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -120.0,
+        "y": 0.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rui Hachimura makes 12-foot turnaround jump shot (Nikola Jokic assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1093,6 +1668,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:193:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 193,
+      "period": 2,
+      "clock": "4:22",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "4277811",
+      "teammate_name": "Collin Sexton",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 40.0,
+        "y": 10.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Sexton makes 4-foot two point shot (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:196:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1117,6 +1715,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Christian Braun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:201:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 201,
+      "period": 2,
+      "clock": "3:28",
+      "player_id": "4278077",
+      "player_name": "Jarred Vanderbilt",
+      "teammate_id": "4592691",
+      "teammate_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 0.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jake LaRavia makes two point shot (Jarred Vanderbilt assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:203:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 203,
+      "period": 2,
+      "clock": "3:07",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes 1-foot layup (Jamal Murray assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1171,6 +1815,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Jarred Vanderbilt defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:209:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 209,
+      "period": 2,
+      "clock": "2:20",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "teammate_id": "4433137",
+      "teammate_name": "Ziaire Williams",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 20.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ziaire Williams makes 24-foot three point jumper (Collin Sexton assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1246,6 +1913,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:231:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 231,
+      "period": 2,
+      "clock": "37.0",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 140.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes 24-foot three pointer (Christian Braun assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:236:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 236,
+      "period": 2,
+      "clock": "17.1",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "teammate_id": "3936299",
+      "teammate_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -50.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamal Murray makes 23-foot three point step back jumpshot (Christian Braun assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:238:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1297,6 +2010,75 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:242:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 242,
+      "period": 3,
+      "clock": "11:34",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "teammate_id": "3936299",
+      "teammate_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -90.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamal Murray makes 26-foot three point jumper (Christian Braun assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:243:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 243,
+      "period": 3,
+      "clock": "11:17",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4433136",
+      "teammate_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -10.0,
+        "y": 100.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Walker Kessler makes 10-foot turnaround jump shot (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:244:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 244,
+      "period": 3,
+      "clock": "10:58",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "4066648",
+      "teammate_name": "Rui Hachimura",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 240.0,
+        "y": 0.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rui Hachimura makes 23-foot three point jumper (Nikola Jokic assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1354,6 +2136,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:251:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 251,
+      "period": 3,
+      "clock": "10:00",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4433137",
+      "teammate_name": "Ziaire Williams",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ziaire Williams makes 1-foot alley oop dunk (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:252:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 252,
+      "period": 3,
+      "clock": "9:38",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 240.0,
+        "y": 0.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes 23-foot three point jumper (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:259:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1405,6 +2233,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Walker Kessler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:268:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 268,
+      "period": 3,
+      "clock": "7:30",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4397014",
+      "teammate_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -30.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Quentin Grimes makes two point shot (Austin Reaves assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1462,6 +2313,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:285:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 285,
+      "period": 3,
+      "clock": "6:10",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "4433137",
+      "teammate_name": "Ziaire Williams",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 130.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ziaire Williams makes 27-foot three point jumper (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:295:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1486,6 +2360,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Walker Kessler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:299:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 299,
+      "period": 3,
+      "clock": "4:41",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "teammate_id": "3936299",
+      "teammate_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 30.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamal Murray makes two point shot (Kris Dunn assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1567,6 +2464,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Rui Hachimura defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:316:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 316,
+      "period": 3,
+      "clock": "3:16",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "2991139",
+      "teammate_name": "Kris Dunn",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -230.0,
+        "y": -30.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kris Dunn makes 23-foot running jump shot (Nikola Jokic assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1723,6 +2643,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:363:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 363,
+      "period": 4,
+      "clock": "11:30",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "teammate_id": "4397014",
+      "teammate_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 220.0,
+        "y": 20.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Quentin Grimes makes 22-foot three point jumper (Collin Sexton assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:364:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 364,
+      "period": 4,
+      "clock": "11:11",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "4277848",
+      "teammate_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 10.0,
+        "y": 60.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Marvin Bagley III makes 6-foot floating jump shot (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:366:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -1801,6 +2767,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Walker Kessler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:383:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 383,
+      "period": 4,
+      "clock": "9:21",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -90.0,
+        "y": 90.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes 13-foot pullup jump shot (Jamal Murray assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1885,6 +2874,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:394:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 394,
+      "period": 4,
+      "clock": "8:05",
+      "player_id": "4592691",
+      "player_name": "Jake LaRavia",
+      "teammate_id": "4277811",
+      "teammate_name": "Collin Sexton",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -20.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Sexton makes running layup (Jake LaRavia assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:396:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -1909,6 +2921,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Derrick Jones Jr. offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:398:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 398,
+      "period": 4,
+      "clock": "7:28",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "teammate_id": "4592691",
+      "teammate_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jake LaRavia makes driving layup (Collin Sexton assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -2020,6 +3055,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:415:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 415,
+      "period": 4,
+      "clock": "5:58",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "teammate_id": "3936099",
+      "teammate_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 30.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Derrick Jones Jr. makes 2-foot dunk (Kris Dunn assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:422:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -2047,6 +3105,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:430:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 430,
+      "period": 4,
+      "clock": "4:37",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "4066457",
+      "teammate_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 0.0,
+        "y": 260.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Austin Reaves makes 26-foot three point step back jumpshot (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:433:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -2071,6 +3152,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Ziaire Williams defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:435:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 435,
+      "period": 4,
+      "clock": "3:53",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "4431767",
+      "teammate_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 250.0,
+        "y": 40.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Christian Braun makes 25-foot running jump shot (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:437:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 437,
+      "period": 4,
+      "clock": "3:31",
+      "player_id": "4433137",
+      "player_name": "Ziaire Williams",
+      "teammate_id": "4592691",
+      "teammate_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 230.0,
+        "y": 30.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jake LaRavia makes 22-foot three point jumper (Ziaire Williams assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -2146,6 +3273,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910148:454:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 454,
+      "period": 4,
+      "clock": "1:57",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4433137",
+      "teammate_name": "Ziaire Williams",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -130.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ziaire Williams makes 26-foot three point jumper (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:466:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 466,
+      "period": 4,
+      "clock": "1:02",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "4433136",
+      "teammate_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Walker Kessler makes dunk (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910148:468:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -2170,6 +3343,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Ziaire Williams defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910148:469:assist",
+      "event_type": "assist",
+      "game_id": "401910148",
+      "game_date": "2026-12-19",
+      "event_index": 469,
+      "period": 4,
+      "clock": "33.3",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4397014",
+      "teammate_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Quentin Grimes makes 2-foot two point shot (Austin Reaves assists)",
       "source": "ESPN NBA Site API v2"
     }
   ]

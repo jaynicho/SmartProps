@@ -4,6 +4,29 @@
   "source": "ESPN NBA Site API v2",
   "events": [
     {
+      "event_id": "401910169:1:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 1,
+      "period": 1,
+      "clock": "11:44",
+      "player_id": "5160992",
+      "player_name": "Alex Sarr",
+      "teammate_id": "5174563",
+      "teammate_name": "Kyshawn George",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": 150.0,
+        "y": 90.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyshawn George makes 18-foot fade away jump shot (Alex Sarr assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:3:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -31,6 +54,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:4:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 4,
+      "period": 1,
+      "clock": "11:11",
+      "player_id": "4277905",
+      "player_name": "Trae Young",
+      "teammate_id": "5142718",
+      "teammate_name": "AJ Dybantsa",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "AJ Dybantsa makes 1-foot dunk (Trae Young assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:6:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -55,6 +101,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Trae Young defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:7:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 7,
+      "period": 1,
+      "clock": "10:33",
+      "player_id": "4277905",
+      "player_name": "Trae Young",
+      "teammate_id": "6583",
+      "teammate_name": "Anthony Davis",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": 10.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Anthony Davis makes 2-foot dunk (Trae Young assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -139,6 +208,75 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:16:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 16,
+      "period": 1,
+      "clock": "9:16",
+      "player_id": "4277905",
+      "player_name": "Trae Young",
+      "teammate_id": "6583",
+      "teammate_name": "Anthony Davis",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": -10.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Anthony Davis makes 3-foot hook shot (Trae Young assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:17:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 17,
+      "period": 1,
+      "clock": "9:07",
+      "player_id": "4395724",
+      "player_name": "Immanuel Quickley",
+      "teammate_id": "5093267",
+      "teammate_name": "Collin Murray-Boyles",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 40.0,
+        "y": 70.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Murray-Boyles makes 8-foot floating jump shot (Immanuel Quickley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:18:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 18,
+      "period": 1,
+      "clock": "8:51",
+      "player_id": "5142718",
+      "player_name": "AJ Dybantsa",
+      "teammate_id": "5160992",
+      "teammate_name": "Alex Sarr",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": 60.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Alex Sarr makes driving layup (AJ Dybantsa assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:21:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -163,6 +301,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "RJ Barrett offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:22:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 22,
+      "period": 1,
+      "clock": "8:24",
+      "player_id": "4395625",
+      "player_name": "RJ Barrett",
+      "teammate_id": "5093267",
+      "teammate_name": "Collin Murray-Boyles",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 0.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Murray-Boyles makes layup (RJ Barrett assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -247,6 +408,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:39:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 39,
+      "period": 1,
+      "clock": "7:09",
+      "player_id": "4684272",
+      "player_name": "Ja'Kobe Walter",
+      "teammate_id": "5093267",
+      "teammate_name": "Collin Murray-Boyles",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Murray-Boyles makes running dunk (Ja'Kobe Walter assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:40:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 40,
+      "period": 1,
+      "clock": "6:51",
+      "player_id": "6583",
+      "player_name": "Anthony Davis",
+      "teammate_id": "5174563",
+      "teammate_name": "Kyshawn George",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": -20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyshawn George makes 1-foot layup (Anthony Davis assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:42:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -274,6 +481,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:43:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 43,
+      "period": 1,
+      "clock": "6:25",
+      "player_id": "4277905",
+      "player_name": "Trae Young",
+      "teammate_id": "5160992",
+      "teammate_name": "Alex Sarr",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Alex Sarr makes 2-foot alley oop dunk (Trae Young assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:51:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -298,6 +528,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Anthony Davis defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:52:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 52,
+      "period": 1,
+      "clock": "5:42",
+      "player_id": "5142718",
+      "player_name": "AJ Dybantsa",
+      "teammate_id": "6583",
+      "teammate_name": "Anthony Davis",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": 40.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Anthony Davis makes 4-foot alley oop dunk (AJ Dybantsa assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -355,6 +608,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:62:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 62,
+      "period": 1,
+      "clock": "4:25",
+      "player_id": "4432241",
+      "player_name": "Jamal Shead",
+      "teammate_id": "4431893",
+      "teammate_name": "Jamison Battle",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 160.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamison Battle makes 26-foot running jump shot (Jamal Shead assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:69:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 69,
+      "period": 1,
+      "clock": "4:03",
+      "player_id": "4432241",
+      "player_name": "Jamal Shead",
+      "teammate_id": "4431893",
+      "teammate_name": "Jamison Battle",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": -250.0,
+        "y": -30.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamison Battle makes 24-foot three point jumper (Jamal Shead assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:72:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -406,6 +705,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Anthony Davis defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:75:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 75,
+      "period": 1,
+      "clock": "3:20",
+      "player_id": "5144126",
+      "player_name": "Will Riley",
+      "teammate_id": "6583",
+      "teammate_name": "Anthony Davis",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": 60.0,
+        "y": 90.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Anthony Davis makes 11-foot floating jump shot (Will Riley assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -625,6 +947,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:106:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 106,
+      "period": 1,
+      "clock": "16.7",
+      "player_id": "4395724",
+      "player_name": "Immanuel Quickley",
+      "teammate_id": "4431893",
+      "teammate_name": "Jamison Battle",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": -130.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamison Battle makes 25-foot three point jumper (Immanuel Quickley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:108:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -649,6 +994,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Nate Bittle defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:124:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 124,
+      "period": 2,
+      "clock": "11:47",
+      "player_id": "5093267",
+      "player_name": "Collin Murray-Boyles",
+      "teammate_id": "4431893",
+      "teammate_name": "Jamison Battle",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": -30.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamison Battle makes 3-foot reverse layup (Collin Murray-Boyles assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -703,6 +1071,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Jamison Battle defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:137:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 137,
+      "period": 2,
+      "clock": "10:15",
+      "player_id": "4395724",
+      "player_name": "Immanuel Quickley",
+      "teammate_id": "5093267",
+      "teammate_name": "Collin Murray-Boyles",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 0.0,
+        "y": -20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Murray-Boyles makes 1-foot dunk (Immanuel Quickley assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -832,6 +1223,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:159:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 159,
+      "period": 2,
+      "clock": "8:54",
+      "player_id": "4277905",
+      "player_name": "Trae Young",
+      "teammate_id": "5160992",
+      "teammate_name": "Alex Sarr",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": -180.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Alex Sarr makes 28-foot three point jumper (Trae Young assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:161:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -883,6 +1297,75 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Alijah Martin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:165:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 165,
+      "period": 2,
+      "clock": "7:59",
+      "player_id": "4277905",
+      "player_name": "Trae Young",
+      "teammate_id": "5144126",
+      "teammate_name": "Will Riley",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": -20.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Will Riley makes driving layup (Trae Young assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:166:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 166,
+      "period": 2,
+      "clock": "7:46",
+      "player_id": "4395724",
+      "player_name": "Immanuel Quickley",
+      "teammate_id": "4395625",
+      "teammate_name": "RJ Barrett",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 240.0,
+        "y": -10.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "RJ Barrett makes 23-foot three point jumper (Immanuel Quickley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:173:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 173,
+      "period": 2,
+      "clock": "6:48",
+      "player_id": "5174563",
+      "player_name": "Kyshawn George",
+      "teammate_id": "6583",
+      "teammate_name": "Anthony Davis",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": 110.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Anthony Davis makes 27-foot three point jumper (Kyshawn George assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1120,6 +1603,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:222:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 222,
+      "period": 2,
+      "clock": "2:40",
+      "player_id": "4432241",
+      "player_name": "Jamal Shead",
+      "teammate_id": "4395625",
+      "teammate_name": "RJ Barrett",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "RJ Barrett makes layup (Jamal Shead assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:229:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1147,6 +1653,75 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:237:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 237,
+      "period": 2,
+      "clock": "45.8",
+      "player_id": "5142718",
+      "player_name": "AJ Dybantsa",
+      "teammate_id": "5174563",
+      "teammate_name": "Kyshawn George",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": -180.0,
+        "y": 200.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyshawn George makes 27-foot three point jumper (AJ Dybantsa assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:243:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 243,
+      "period": 2,
+      "clock": "8.7",
+      "player_id": "4395724",
+      "player_name": "Immanuel Quickley",
+      "teammate_id": "5093267",
+      "teammate_name": "Collin Murray-Boyles",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 240.0,
+        "y": -20.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Murray-Boyles makes 23-foot three point jumper (Immanuel Quickley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:244:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 244,
+      "period": 2,
+      "clock": "0.1",
+      "player_id": "4277905",
+      "player_name": "Trae Young",
+      "teammate_id": "5142718",
+      "teammate_name": "AJ Dybantsa",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": 240.0,
+        "y": 50.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "AJ Dybantsa makes 25-foot three point step back jumpshot (Trae Young assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:249:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1171,6 +1746,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Alex Sarr defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:250:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 250,
+      "period": 3,
+      "clock": "11:39",
+      "player_id": "4277905",
+      "player_name": "Trae Young",
+      "teammate_id": "5142718",
+      "teammate_name": "AJ Dybantsa",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": -210.0,
+        "y": 40.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "AJ Dybantsa makes 21-foot jumper (Trae Young assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:252:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 252,
+      "period": 3,
+      "clock": "11:13",
+      "player_id": "4277905",
+      "player_name": "Trae Young",
+      "teammate_id": "5142718",
+      "teammate_name": "AJ Dybantsa",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": -40.0,
+        "y": -10.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "AJ Dybantsa makes 4-foot dunk (Trae Young assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1255,6 +1876,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:261:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 261,
+      "period": 3,
+      "clock": "9:40",
+      "player_id": "4395625",
+      "player_name": "RJ Barrett",
+      "teammate_id": "5093267",
+      "teammate_name": "Collin Murray-Boyles",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 50.0,
+        "y": -10.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Murray-Boyles makes running layup (RJ Barrett assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:263:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1279,6 +1923,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "RJ Barrett defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:267:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 267,
+      "period": 3,
+      "clock": "9:00",
+      "player_id": "5142718",
+      "player_name": "AJ Dybantsa",
+      "teammate_id": "5160992",
+      "teammate_name": "Alex Sarr",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": 20.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Alex Sarr makes 25-foot three point jumper (AJ Dybantsa assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1498,6 +2165,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:288:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 288,
+      "period": 3,
+      "clock": "7:27",
+      "player_id": "4395625",
+      "player_name": "RJ Barrett",
+      "teammate_id": "5149115",
+      "teammate_name": "Allen Graves",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 30.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Allen Graves makes 3-foot layup (RJ Barrett assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:290:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 290,
+      "period": 3,
+      "clock": "6:56",
+      "player_id": "5093267",
+      "player_name": "Collin Murray-Boyles",
+      "teammate_id": "4395724",
+      "teammate_name": "Immanuel Quickley",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 240.0,
+        "y": -20.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Immanuel Quickley makes 23-foot three point jumper (Collin Murray-Boyles assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:299:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1543,6 +2256,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:313:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 313,
+      "period": 3,
+      "clock": "4:40",
+      "player_id": "4432241",
+      "player_name": "Jamal Shead",
+      "teammate_id": "4684272",
+      "teammate_name": "Ja'Kobe Walter",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": -230.0,
+        "y": 110.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ja'Kobe Walter makes 25-foot three point jumper (Jamal Shead assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:316:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1567,6 +2303,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "AJ Dybantsa defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:317:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 317,
+      "period": 3,
+      "clock": "4:18",
+      "player_id": "5144126",
+      "player_name": "Will Riley",
+      "teammate_id": "6583",
+      "teammate_name": "Anthony Davis",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": -30.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Anthony Davis makes 3-foot dunk (Will Riley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:319:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 319,
+      "period": 3,
+      "clock": "3:41",
+      "player_id": "5142718",
+      "player_name": "AJ Dybantsa",
+      "teammate_id": "5144126",
+      "teammate_name": "Will Riley",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": 180.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Will Riley makes 26-foot three point jumper (AJ Dybantsa assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1639,6 +2421,29 @@
       "missed_shot_context": null,
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Collin Murray-Boyles defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:337:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 337,
+      "period": 3,
+      "clock": "2:34",
+      "player_id": "5093267",
+      "player_name": "Collin Murray-Boyles",
+      "teammate_id": "4395724",
+      "teammate_name": "Immanuel Quickley",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 10.0,
+        "y": 140.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Immanuel Quickley makes 14-foot step back jumpshot (Collin Murray-Boyles assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1723,6 +2528,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:351:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 351,
+      "period": 3,
+      "clock": "53.6",
+      "player_id": "4277905",
+      "player_name": "Trae Young",
+      "teammate_id": "5238230",
+      "teammate_name": "Tre Johnson",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": -190.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tre Johnson makes 27-foot three point jumper (Trae Young assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:353:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -1747,6 +2575,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Ja'Kobe Walter offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:359:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 359,
+      "period": 3,
+      "clock": "0.7",
+      "player_id": "4395724",
+      "player_name": "Immanuel Quickley",
+      "teammate_id": "4702656",
+      "teammate_name": "Alijah Martin",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": -70.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Alijah Martin makes 26-foot three point jumper (Immanuel Quickley assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1828,6 +2679,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Alijah Martin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:378:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 378,
+      "period": 4,
+      "clock": "10:16",
+      "player_id": "5174563",
+      "player_name": "Kyshawn George",
+      "teammate_id": "5160992",
+      "teammate_name": "Alex Sarr",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": -20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Alex Sarr makes layup (Kyshawn George assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -2128,6 +3002,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:435:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 435,
+      "period": 4,
+      "clock": "4:19",
+      "player_id": "5093267",
+      "player_name": "Collin Murray-Boyles",
+      "teammate_id": "4395724",
+      "teammate_name": "Immanuel Quickley",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": 170.0,
+        "y": 20.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Immanuel Quickley makes 16-foot fade away jump shot (Collin Murray-Boyles assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:437:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -2290,6 +3187,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910169:457:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 457,
+      "period": 4,
+      "clock": "1:50",
+      "player_id": "4684272",
+      "player_name": "Ja'Kobe Walter",
+      "teammate_id": "5093267",
+      "teammate_name": "Collin Murray-Boyles",
+      "team": "TOR",
+      "opponent": "WSH",
+      "context_location": {
+        "x": -20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Murray-Boyles makes running layup (Ja'Kobe Walter assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:458:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 458,
+      "period": 4,
+      "clock": "1:33",
+      "player_id": "5174563",
+      "player_name": "Kyshawn George",
+      "teammate_id": "5104155",
+      "teammate_name": "Bilal Coulibaly",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": -250.0,
+        "y": -10.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bilal Coulibaly makes 24-foot three point jumper (Kyshawn George assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910169:464:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -2314,6 +3257,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Trae Young defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910169:465:assist",
+      "event_type": "assist",
+      "game_id": "401910169",
+      "game_date": "2026-12-22",
+      "event_index": 465,
+      "period": 4,
+      "clock": "56.4",
+      "player_id": "4277905",
+      "player_name": "Trae Young",
+      "teammate_id": "5142718",
+      "teammate_name": "AJ Dybantsa",
+      "team": "WSH",
+      "opponent": "TOR",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "AJ Dybantsa makes running layup (Trae Young assists)",
       "source": "ESPN NBA Site API v2"
     },
     {

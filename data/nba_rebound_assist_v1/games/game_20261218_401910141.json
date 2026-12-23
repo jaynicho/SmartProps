@@ -4,6 +4,52 @@
   "source": "ESPN NBA Site API v2",
   "events": [
     {
+      "event_id": "401910141:1:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 1,
+      "period": 1,
+      "clock": "11:47",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes 2-foot alley oop dunk (Kyle Kuzma assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:2:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 2,
+      "period": 1,
+      "clock": "11:29",
+      "player_id": "3907497",
+      "player_name": "Dejounte Murray",
+      "teammate_id": "3136193",
+      "teammate_name": "Devin Booker",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -110.0,
+        "y": 140.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Devin Booker makes 18-foot pullup jump shot (Dejounte Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:4:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -31,6 +77,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:5:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 5,
+      "period": 1,
+      "clock": "11:03",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 40.0,
+        "y": 170.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes 17-foot jumper (Ryan Rollins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:7:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -55,6 +124,75 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:12:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 12,
+      "period": 1,
+      "clock": "10:09",
+      "player_id": "3155526",
+      "player_name": "Dillon Brooks",
+      "teammate_id": "4066383",
+      "teammate_name": "Miles Bridges",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 80.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Miles Bridges makes 26-foot three point jumper (Dillon Brooks assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:13:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 13,
+      "period": 1,
+      "clock": "9:55",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "teammate_id": "4591725",
+      "teammate_name": "Ryan Rollins",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -170.0,
+        "y": 180.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ryan Rollins makes 25-foot three pointer (Kyle Kuzma assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:16:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 16,
+      "period": 1,
+      "clock": "9:16",
+      "player_id": "3136193",
+      "player_name": "Devin Booker",
+      "teammate_id": "3155526",
+      "teammate_name": "Dillon Brooks",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Dillon Brooks makes 1-foot running dunk (Devin Booker assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -136,6 +274,75 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Ryan Rollins defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:24:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 24,
+      "period": 1,
+      "clock": "8:25",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "teammate_id": "5082206",
+      "teammate_name": "Brayden Burries",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -30.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brayden Burries makes 6-foot running pullup jump shot (Ryan Rollins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:26:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 26,
+      "period": 1,
+      "clock": "8:03",
+      "player_id": "3136193",
+      "player_name": "Devin Booker",
+      "teammate_id": "5203685",
+      "teammate_name": "Khaman Maluach",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Khaman Maluach makes 2-foot floating jump shot (Devin Booker assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:29:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 29,
+      "period": 1,
+      "clock": "7:33",
+      "player_id": "3155526",
+      "player_name": "Dillon Brooks",
+      "teammate_id": "4066383",
+      "teammate_name": "Miles Bridges",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 20.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Miles Bridges makes 3-foot dunk (Dillon Brooks assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -274,6 +481,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:53:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 53,
+      "period": 1,
+      "clock": "5:12",
+      "player_id": "4397475",
+      "player_name": "AJ Green",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes layup (AJ Green assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:56:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -325,6 +555,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:60:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 60,
+      "period": 1,
+      "clock": "4:14",
+      "player_id": "3907497",
+      "player_name": "Dejounte Murray",
+      "teammate_id": "4888725",
+      "teammate_name": "Ryan Dunn",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ryan Dunn makes running layup (Dejounte Murray assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -463,6 +716,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:78:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 78,
+      "period": 1,
+      "clock": "2:04",
+      "player_id": "4397475",
+      "player_name": "AJ Green",
+      "teammate_id": "5214640",
+      "teammate_name": "Kasparas Jakucionis",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 50.0,
+        "y": 90.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kasparas Jakucionis makes 10-foot driving floating jump shot (AJ Green assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:87:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -514,6 +790,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Pete Nance defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:90:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 90,
+      "period": 1,
+      "clock": "59.7",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "teammate_id": "5214640",
+      "teammate_name": "Kasparas Jakucionis",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kasparas Jakucionis makes running layup (Kyle Kuzma assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -571,6 +870,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:102:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 102,
+      "period": 2,
+      "clock": "11:43",
+      "player_id": "4280245",
+      "player_name": "Jamaree Bouyea",
+      "teammate_id": "4601023",
+      "teammate_name": "Oso Ighodaro",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -30.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Oso Ighodaro makes 2-foot dunk (Jamaree Bouyea assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:107:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -625,6 +947,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:114:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 114,
+      "period": 2,
+      "clock": "10:34",
+      "player_id": "4066383",
+      "player_name": "Miles Bridges",
+      "teammate_id": "4278402",
+      "teammate_name": "Jordan Goodwin",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -10.0,
+        "y": 80.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jordan Goodwin makes 9-foot pullup jump shot (Miles Bridges assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:115:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 115,
+      "period": 2,
+      "clock": "10:24",
+      "player_id": "4277843",
+      "player_name": "Gary Trent Jr.",
+      "teammate_id": "3134907",
+      "teammate_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyle Kuzma makes 1-foot driving dunk (Gary Trent Jr. assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:118:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -649,6 +1017,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Jordan Goodwin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:126:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 126,
+      "period": 2,
+      "clock": "9:22",
+      "player_id": "4280245",
+      "player_name": "Jamaree Bouyea",
+      "teammate_id": "5203685",
+      "teammate_name": "Khaman Maluach",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Khaman Maluach makes alley oop layup (Jamaree Bouyea assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:127:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 127,
+      "period": 2,
+      "clock": "9:01",
+      "player_id": "5214640",
+      "player_name": "Kasparas Jakucionis",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 90.0,
+        "y": -10.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes 8-foot floating jump shot (Kasparas Jakucionis assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -703,6 +1117,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Khaman Maluach defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:133:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 133,
+      "period": 2,
+      "clock": "8:01",
+      "player_id": "4997526",
+      "player_name": "Ousmane Dieng",
+      "teammate_id": "4277843",
+      "teammate_name": "Gary Trent Jr.",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -70.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Gary Trent Jr. makes 24-foot three point jumper (Ousmane Dieng assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -787,6 +1224,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:145:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 145,
+      "period": 2,
+      "clock": "7:03",
+      "player_id": "4280245",
+      "player_name": "Jamaree Bouyea",
+      "teammate_id": "5203685",
+      "teammate_name": "Khaman Maluach",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -10.0,
+        "y": 70.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Khaman Maluach makes 7-foot floating jump shot (Jamaree Bouyea assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:147:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -838,6 +1298,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Rasheer Fleming offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:156:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 156,
+      "period": 2,
+      "clock": "6:20",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 20.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes 2-foot two point shot (Brayden Burries assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -919,6 +1402,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Devin Booker offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:165:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 165,
+      "period": 2,
+      "clock": "5:34",
+      "player_id": "3136193",
+      "player_name": "Devin Booker",
+      "teammate_id": "3907497",
+      "teammate_name": "Dejounte Murray",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 240.0,
+        "y": 60.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Dejounte Murray makes 24-foot three point jumper (Devin Booker assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:166:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 166,
+      "period": 2,
+      "clock": "5:12",
+      "player_id": "4397233",
+      "player_name": "Pete Nance",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 240.0,
+        "y": 10.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes 23-foot three point jumper (Pete Nance assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1057,6 +1586,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:182:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 182,
+      "period": 2,
+      "clock": "3:36",
+      "player_id": "4888725",
+      "player_name": "Ryan Dunn",
+      "teammate_id": "3136193",
+      "teammate_name": "Devin Booker",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 200.0,
+        "y": 150.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Devin Booker makes 25-foot running pullup jump shot (Ryan Dunn assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:186:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1162,6 +1714,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Rasheer Fleming offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:195:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 195,
+      "period": 2,
+      "clock": "2:25",
+      "player_id": "3136193",
+      "player_name": "Devin Booker",
+      "teammate_id": "4888725",
+      "teammate_name": "Ryan Dunn",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 240.0,
+        "y": -10.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ryan Dunn makes 23-foot three point jumper (Devin Booker assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1408,6 +1983,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:237:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 237,
+      "period": 3,
+      "clock": "11:04",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "teammate_id": "3134907",
+      "teammate_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 10.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyle Kuzma makes driving layup (Brayden Burries assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:244:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 244,
+      "period": 3,
+      "clock": "9:41",
+      "player_id": "3136193",
+      "player_name": "Devin Booker",
+      "teammate_id": "5203685",
+      "teammate_name": "Khaman Maluach",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Khaman Maluach makes layup (Devin Booker assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:246:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1432,6 +2053,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Khaman Maluach defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:250:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 250,
+      "period": 3,
+      "clock": "8:53",
+      "player_id": "4397475",
+      "player_name": "AJ Green",
+      "teammate_id": "5082206",
+      "teammate_name": "Brayden Burries",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 0.0,
+        "y": 260.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brayden Burries makes 26-foot three pointer (AJ Green assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1489,6 +2133,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:258:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 258,
+      "period": 3,
+      "clock": "8:07",
+      "player_id": "4066383",
+      "player_name": "Miles Bridges",
+      "teammate_id": "3907497",
+      "teammate_name": "Dejounte Murray",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -40.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Dejounte Murray makes 5-foot driving floating jump shot (Miles Bridges assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:271:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 271,
+      "period": 3,
+      "clock": "6:42",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -60.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes 6-foot two point shot (Ryan Rollins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:273:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -1513,6 +2203,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Khaman Maluach offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:281:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 281,
+      "period": 3,
+      "clock": "5:19",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "teammate_id": "3134907",
+      "teammate_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -20.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyle Kuzma makes 3-foot layup (Ryan Rollins assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1570,6 +2283,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:292:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 292,
+      "period": 3,
+      "clock": "4:24",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "teammate_id": "3134907",
+      "teammate_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyle Kuzma makes running layup (Ryan Rollins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:294:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1594,6 +2330,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Brayden Burries defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:295:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 295,
+      "period": 3,
+      "clock": "3:43",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes driving layup (Ryan Rollins assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1624,6 +2383,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:299:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 299,
+      "period": 3,
+      "clock": "3:12",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes dunk (Kyle Kuzma assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:307:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -1648,6 +2430,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Kel'el Ware offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:319:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 319,
+      "period": 3,
+      "clock": "1:22",
+      "player_id": "4278402",
+      "player_name": "Jordan Goodwin",
+      "teammate_id": "3136193",
+      "teammate_name": "Devin Booker",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -110.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Devin Booker makes 27-foot three pointer (Jordan Goodwin assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1705,6 +2510,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:340:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 340,
+      "period": 4,
+      "clock": "11:17",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "teammate_id": "4277843",
+      "teammate_name": "Gary Trent Jr.",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -220.0,
+        "y": 120.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Gary Trent Jr. makes 25-foot three point jumper (Brayden Burries assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:341:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 341,
+      "period": 4,
+      "clock": "11:04",
+      "player_id": "4280245",
+      "player_name": "Jamaree Bouyea",
+      "teammate_id": "5105977",
+      "teammate_name": "Rasheer Fleming",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -90.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rasheer Fleming makes 24-foot three point jumper (Jamaree Bouyea assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:346:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1756,6 +2607,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Rasheer Fleming offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:355:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 355,
+      "period": 4,
+      "clock": "9:41",
+      "player_id": "4997526",
+      "player_name": "Ousmane Dieng",
+      "teammate_id": "5082206",
+      "teammate_name": "Brayden Burries",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -10.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brayden Burries makes 4-foot driving floating jump shot (Ousmane Dieng assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1813,6 +2687,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:370:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 370,
+      "period": 4,
+      "clock": "8:03",
+      "player_id": "5203685",
+      "player_name": "Khaman Maluach",
+      "teammate_id": "4278402",
+      "teammate_name": "Jordan Goodwin",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -50.0,
+        "y": 50.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jordan Goodwin makes 7-foot pullup jump shot (Khaman Maluach assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:376:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1864,6 +2761,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Miles Bridges defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:383:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 383,
+      "period": 4,
+      "clock": "6:22",
+      "player_id": "4280245",
+      "player_name": "Jamaree Bouyea",
+      "teammate_id": "4066383",
+      "teammate_name": "Miles Bridges",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -100.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Miles Bridges makes 24-foot running jump shot (Jamaree Bouyea assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:385:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 385,
+      "period": 4,
+      "clock": "6:04",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "teammate_id": "4591725",
+      "teammate_name": "Ryan Rollins",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 30.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ryan Rollins makes 3-foot layup (Kyle Kuzma assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1945,6 +2888,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Brayden Burries defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:407:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 407,
+      "period": 4,
+      "clock": "4:06",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "teammate_id": "3134907",
+      "teammate_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -230.0,
+        "y": 110.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyle Kuzma makes 25-foot three point jumper (Ryan Rollins assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -2056,6 +3022,75 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910141:426:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 426,
+      "period": 4,
+      "clock": "2:16",
+      "player_id": "3136193",
+      "player_name": "Devin Booker",
+      "teammate_id": "4066383",
+      "teammate_name": "Miles Bridges",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Miles Bridges makes running layup (Devin Booker assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:427:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 427,
+      "period": 4,
+      "clock": "2:13",
+      "player_id": "4277843",
+      "player_name": "Gary Trent Jr.",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 20.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes 3-foot dunk (Gary Trent Jr. assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:428:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 428,
+      "period": 4,
+      "clock": "1:44",
+      "player_id": "3907497",
+      "player_name": "Dejounte Murray",
+      "teammate_id": "4066383",
+      "teammate_name": "Miles Bridges",
+      "team": "PHX",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -230.0,
+        "y": -30.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Miles Bridges makes 23-foot three point jumper (Dejounte Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910141:430:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -2080,6 +3115,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Kyle Kuzma offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:435:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 435,
+      "period": 4,
+      "clock": "1:08",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "teammate_id": "4591725",
+      "teammate_name": "Ryan Rollins",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -210.0,
+        "y": 140.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ryan Rollins makes 25-foot three pointer (Kel'el Ware assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -2134,6 +3192,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Ryan Dunn defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910141:461:assist",
+      "event_type": "assist",
+      "game_id": "401910141",
+      "game_date": "2026-12-18",
+      "event_index": 461,
+      "period": 4,
+      "clock": "10.3",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "teammate_id": "4397475",
+      "teammate_name": "AJ Green",
+      "team": "MIL",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -240.0,
+        "y": 30.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "AJ Green makes 24-foot three point jumper (Brayden Burries assists)",
       "source": "ESPN NBA Site API v2"
     },
     {

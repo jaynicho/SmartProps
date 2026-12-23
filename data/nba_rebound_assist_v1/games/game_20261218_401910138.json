@@ -4,6 +4,29 @@
   "source": "ESPN NBA Site API v2",
   "events": [
     {
+      "event_id": "401910138:1:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 1,
+      "period": 1,
+      "clock": "11:43",
+      "player_id": "3992",
+      "player_name": "James Harden",
+      "teammate_id": "4066757",
+      "teammate_name": "Sam Merrill",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 130.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Sam Merrill makes 26-foot three point jumper (James Harden assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:3:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -28,6 +51,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Ausar Thompson offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:7:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 7,
+      "period": 1,
+      "clock": "10:59",
+      "player_id": "4432158",
+      "player_name": "Evan Mobley",
+      "teammate_id": "3908809",
+      "teammate_name": "Donovan Mitchell",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 50.0,
+        "y": 0.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Donovan Mitchell makes 5-foot layup (Evan Mobley assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -85,6 +131,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:12:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 12,
+      "period": 1,
+      "clock": "10:09",
+      "player_id": "4684742",
+      "player_name": "Ausar Thompson",
+      "teammate_id": "4395702",
+      "teammate_name": "Isaiah Joe",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 220.0,
+        "y": 110.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Isaiah Joe makes 25-foot three pointer (Ausar Thompson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:14:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -109,6 +178,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "John Collins defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:15:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 15,
+      "period": 1,
+      "clock": "9:26",
+      "player_id": "5107199",
+      "player_name": "Daniss Jenkins",
+      "teammate_id": "4684742",
+      "teammate_name": "Ausar Thompson",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 20.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ausar Thompson makes 3-foot driving floating jump shot (Daniss Jenkins assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -139,6 +231,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:22:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 22,
+      "period": 1,
+      "clock": "8:33",
+      "player_id": "4684742",
+      "player_name": "Ausar Thompson",
+      "teammate_id": "4395702",
+      "teammate_name": "Isaiah Joe",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 220.0,
+        "y": 150.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Isaiah Joe makes 26-foot three point jumper (Ausar Thompson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:25:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 25,
+      "period": 1,
+      "clock": "7:57",
+      "player_id": "4066757",
+      "player_name": "Sam Merrill",
+      "teammate_id": "3908809",
+      "teammate_name": "Donovan Mitchell",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 240.0,
+        "y": 0.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Donovan Mitchell makes 23-foot three point jumper (Sam Merrill assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:27:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -163,6 +301,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Evan Mobley defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:28:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 28,
+      "period": 1,
+      "clock": "7:21",
+      "player_id": "3992",
+      "player_name": "James Harden",
+      "teammate_id": "3908809",
+      "teammate_name": "Donovan Mitchell",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 130.0,
+        "y": 110.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Donovan Mitchell makes 17-foot pullup jump shot (James Harden assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -244,6 +405,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Jarrett Allen offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:36:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 36,
+      "period": 1,
+      "clock": "6:39",
+      "player_id": "3992",
+      "player_name": "James Harden",
+      "teammate_id": "3908809",
+      "teammate_name": "Donovan Mitchell",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 50.0,
+        "y": 60.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Donovan Mitchell makes 7-foot driving floating jump shot (James Harden assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -382,6 +566,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:61:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 61,
+      "period": 1,
+      "clock": "4:22",
+      "player_id": "5041951",
+      "player_name": "Meleek Thomas",
+      "teammate_id": "3992",
+      "teammate_name": "James Harden",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 240.0,
+        "y": 40.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "James Harden makes 24-foot three point jumper (Meleek Thomas assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:74:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -397,6 +604,29 @@
       "missed_shot_context": null,
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Ausar Thompson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:75:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 75,
+      "period": 1,
+      "clock": "3:19",
+      "player_id": "4684742",
+      "player_name": "Ausar Thompson",
+      "teammate_id": "5107199",
+      "teammate_name": "Daniss Jenkins",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 10.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Daniss Jenkins makes 4-foot floating jump shot (Ausar Thompson assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -427,6 +657,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:78:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 78,
+      "period": 1,
+      "clock": "3:00",
+      "player_id": "5107199",
+      "player_name": "Daniss Jenkins",
+      "teammate_id": "4700852",
+      "teammate_name": "Chaz Lanier",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 240.0,
+        "y": 0.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Chaz Lanier makes 23-foot running jump shot (Daniss Jenkins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:80:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 80,
+      "period": 1,
+      "clock": "2:34",
+      "player_id": "5107199",
+      "player_name": "Daniss Jenkins",
+      "teammate_id": "4684742",
+      "teammate_name": "Ausar Thompson",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": -80.0,
+        "y": 50.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ausar Thompson makes 9-foot jumper (Daniss Jenkins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:87:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -451,6 +727,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Evan Mobley offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:89:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 89,
+      "period": 1,
+      "clock": "1:24",
+      "player_id": "4066372",
+      "player_name": "Kevin Huerter",
+      "teammate_id": "4397882",
+      "teammate_name": "Tolu Smith",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": -50.0,
+        "y": 10.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tolu Smith makes 5-foot alley oop dunk (Kevin Huerter assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -517,6 +816,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:117:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 117,
+      "period": 2,
+      "clock": "11:05",
+      "player_id": "5258459",
+      "player_name": "Ebuka Okorie",
+      "teammate_id": "4683771",
+      "teammate_name": "Ronald Holland II",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 230.0,
+        "y": 20.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ronald Holland II makes 23-foot three point jumper (Ebuka Okorie assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:122:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -562,6 +884,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:125:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 125,
+      "period": 2,
+      "clock": "10:18",
+      "player_id": "4432158",
+      "player_name": "Evan Mobley",
+      "teammate_id": "3934723",
+      "teammate_name": "Thomas Bryant",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 30.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Thomas Bryant makes 4-foot hook shot (Evan Mobley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:127:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -586,6 +931,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Thomas Bryant defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:128:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 128,
+      "period": 2,
+      "clock": "9:56",
+      "player_id": "4701233",
+      "player_name": "Craig Porter Jr.",
+      "teammate_id": "3934723",
+      "teammate_name": "Thomas Bryant",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 20.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Thomas Bryant makes 4-foot driving floating jump shot (Craig Porter Jr. assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:129:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 129,
+      "period": 2,
+      "clock": "9:40",
+      "player_id": "4066372",
+      "player_name": "Kevin Huerter",
+      "teammate_id": "5258459",
+      "teammate_name": "Ebuka Okorie",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 80.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ebuka Okorie makes 7-foot driving floating jump shot (Kevin Huerter assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -643,6 +1034,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:148:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 148,
+      "period": 2,
+      "clock": "8:01",
+      "player_id": "3908845",
+      "player_name": "John Collins",
+      "teammate_id": "3157465",
+      "teammate_name": "Duncan Robinson",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": -180.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Duncan Robinson makes 26-foot three point step back jumpshot (John Collins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:150:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -670,6 +1084,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:151:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 151,
+      "period": 2,
+      "clock": "7:40",
+      "player_id": "4066372",
+      "player_name": "Kevin Huerter",
+      "teammate_id": "3908845",
+      "teammate_name": "John Collins",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 30.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "John Collins makes 3-foot dunk (Kevin Huerter assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:154:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -694,6 +1131,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Kevin Huerter defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:155:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 155,
+      "period": 2,
+      "clock": "6:52",
+      "player_id": "3908845",
+      "player_name": "John Collins",
+      "teammate_id": "3157465",
+      "teammate_name": "Duncan Robinson",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 30.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Duncan Robinson makes 4-foot layup (John Collins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:164:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 164,
+      "period": 2,
+      "clock": "6:17",
+      "player_id": "4701233",
+      "player_name": "Craig Porter Jr.",
+      "teammate_id": "5041951",
+      "teammate_name": "Meleek Thomas",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": -230.0,
+        "y": 0.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Meleek Thomas makes 23-foot three point jumper (Craig Porter Jr. assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -769,6 +1252,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:174:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 174,
+      "period": 2,
+      "clock": "5:14",
+      "player_id": "4066328",
+      "player_name": "Jarrett Allen",
+      "teammate_id": "5041951",
+      "teammate_name": "Meleek Thomas",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": -50.0,
+        "y": 0.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Meleek Thomas makes driving layup (Jarrett Allen assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:178:rebound",
       "event_type": "rebound",
       "rebound_type": "offensive",
@@ -823,6 +1329,98 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:196:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 196,
+      "period": 2,
+      "clock": "3:04",
+      "player_id": "5107199",
+      "player_name": "Daniss Jenkins",
+      "teammate_id": "4684742",
+      "teammate_name": "Ausar Thompson",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": -60.0,
+        "y": 10.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ausar Thompson makes alley oop layup (Daniss Jenkins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:205:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 205,
+      "period": 2,
+      "clock": "2:25",
+      "player_id": "4432158",
+      "player_name": "Evan Mobley",
+      "teammate_id": "3908809",
+      "teammate_name": "Donovan Mitchell",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 40.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Donovan Mitchell makes layup (Evan Mobley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:213:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 213,
+      "period": 2,
+      "clock": "1:40",
+      "player_id": "3908809",
+      "player_name": "Donovan Mitchell",
+      "teammate_id": "4432158",
+      "teammate_name": "Evan Mobley",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 40.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Evan Mobley makes 5-foot two point shot (Donovan Mitchell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:220:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 220,
+      "period": 2,
+      "clock": "44.4",
+      "player_id": "3992",
+      "player_name": "James Harden",
+      "teammate_id": "4576087",
+      "teammate_name": "Peyton Watson",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 60.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Peyton Watson makes 6-foot driving floating jump shot (James Harden assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:222:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -874,6 +1472,75 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Ausar Thompson offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:241:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 241,
+      "period": 3,
+      "clock": "11:14",
+      "player_id": "3992",
+      "player_name": "James Harden",
+      "teammate_id": "4432158",
+      "teammate_name": "Evan Mobley",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": -40.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Evan Mobley makes 4-foot dunk (James Harden assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:242:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 242,
+      "period": 3,
+      "clock": "11:04",
+      "player_id": "4395702",
+      "player_name": "Isaiah Joe",
+      "teammate_id": "4684742",
+      "teammate_name": "Ausar Thompson",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 60.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ausar Thompson makes 6-foot fade away jump shot (Isaiah Joe assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:248:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 248,
+      "period": 3,
+      "clock": "10:23",
+      "player_id": "3157465",
+      "player_name": "Duncan Robinson",
+      "teammate_id": "4684742",
+      "teammate_name": "Ausar Thompson",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 50.0,
+        "y": 0.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ausar Thompson makes layup (Duncan Robinson assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -985,6 +1652,75 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:262:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 262,
+      "period": 3,
+      "clock": "8:40",
+      "player_id": "4395702",
+      "player_name": "Isaiah Joe",
+      "teammate_id": "3908845",
+      "teammate_name": "John Collins",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": -70.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "John Collins makes 26-foot three point jumper (Isaiah Joe assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:263:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 263,
+      "period": 3,
+      "clock": "8:21",
+      "player_id": "4066328",
+      "player_name": "Jarrett Allen",
+      "teammate_id": "4066757",
+      "teammate_name": "Sam Merrill",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": -240.0,
+        "y": -10.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Sam Merrill makes 24-foot three point jumper (Jarrett Allen assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:264:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 264,
+      "period": 3,
+      "clock": "7:54",
+      "player_id": "5107199",
+      "player_name": "Daniss Jenkins",
+      "teammate_id": "3157465",
+      "teammate_name": "Duncan Robinson",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 240.0,
+        "y": 60.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Duncan Robinson makes 25-foot three point jumper (Daniss Jenkins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:266:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1036,6 +1772,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Evan Mobley defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:269:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 269,
+      "period": 3,
+      "clock": "7:22",
+      "player_id": "3992",
+      "player_name": "James Harden",
+      "teammate_id": "4066328",
+      "teammate_name": "Jarrett Allen",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 40.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jarrett Allen makes running layup (James Harden assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1144,6 +1903,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Jarrett Allen defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:287:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 287,
+      "period": 3,
+      "clock": "5:50",
+      "player_id": "4066372",
+      "player_name": "Kevin Huerter",
+      "teammate_id": "3908845",
+      "teammate_name": "John Collins",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 70.0,
+        "y": -20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "John Collins makes 6-foot dunk (Kevin Huerter assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1273,6 +2055,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:305:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 305,
+      "period": 3,
+      "clock": "4:14",
+      "player_id": "4066757",
+      "player_name": "Sam Merrill",
+      "teammate_id": "5041951",
+      "teammate_name": "Meleek Thomas",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": -40.0,
+        "y": 50.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Meleek Thomas makes 7-foot two point shot (Sam Merrill assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:315:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1300,6 +2105,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:320:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 320,
+      "period": 3,
+      "clock": "3:10",
+      "player_id": "4683771",
+      "player_name": "Ronald Holland II",
+      "teammate_id": "4066372",
+      "teammate_name": "Kevin Huerter",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 140.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kevin Huerter makes 27-foot three point jumper (Ronald Holland II assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:327:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1324,6 +2152,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Peyton Watson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:329:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 329,
+      "period": 3,
+      "clock": "2:08",
+      "player_id": "3157465",
+      "player_name": "Duncan Robinson",
+      "teammate_id": "4066372",
+      "teammate_name": "Kevin Huerter",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 240.0,
+        "y": 0.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kevin Huerter makes 24-foot three point jumper (Duncan Robinson assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1408,6 +2259,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:342:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 342,
+      "period": 3,
+      "clock": "46.6",
+      "player_id": "5258459",
+      "player_name": "Ebuka Okorie",
+      "teammate_id": "4066372",
+      "teammate_name": "Kevin Huerter",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 150.0,
+        "y": 70.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kevin Huerter makes 17-foot step back jumpshot (Ebuka Okorie assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:349:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1450,6 +2324,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Meleek Thomas defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:376:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 376,
+      "period": 4,
+      "clock": "10:38",
+      "player_id": "4066372",
+      "player_name": "Kevin Huerter",
+      "teammate_id": "4683771",
+      "teammate_name": "Ronald Holland II",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 10.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ronald Holland II makes driving layup (Kevin Huerter assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:377:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 377,
+      "period": 4,
+      "clock": "10:28",
+      "player_id": "3908809",
+      "player_name": "Donovan Mitchell",
+      "teammate_id": "4432158",
+      "teammate_name": "Evan Mobley",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 30.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Evan Mobley makes 4-foot dunk (Donovan Mitchell assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1504,6 +2424,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "James Harden defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:392:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 392,
+      "period": 4,
+      "clock": "9:17",
+      "player_id": "3992",
+      "player_name": "James Harden",
+      "teammate_id": "3908809",
+      "teammate_name": "Donovan Mitchell",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 40.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Donovan Mitchell makes driving layup (James Harden assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1642,6 +2585,52 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:412:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 412,
+      "period": 4,
+      "clock": "7:58",
+      "player_id": "4683771",
+      "player_name": "Ronald Holland II",
+      "teammate_id": "5258459",
+      "teammate_name": "Ebuka Okorie",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 190.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ebuka Okorie makes 27-foot three point step back jumpshot (Ronald Holland II assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:414:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 414,
+      "period": 4,
+      "clock": "7:14",
+      "player_id": "4683771",
+      "player_name": "Ronald Holland II",
+      "teammate_id": "3157465",
+      "teammate_name": "Duncan Robinson",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 240.0,
+        "y": 0.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Duncan Robinson makes 24-foot three point jumper (Ronald Holland II assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:421:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1666,6 +2655,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "James Harden defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:423:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 423,
+      "period": 4,
+      "clock": "6:35",
+      "player_id": "4395702",
+      "player_name": "Isaiah Joe",
+      "teammate_id": "4397882",
+      "teammate_name": "Tolu Smith",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": -40.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tolu Smith makes 3-foot alley oop dunk (Isaiah Joe assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1723,6 +2735,121 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:438:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 438,
+      "period": 4,
+      "clock": "5:26",
+      "player_id": "4432158",
+      "player_name": "Evan Mobley",
+      "teammate_id": "5041951",
+      "teammate_name": "Meleek Thomas",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": -90.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Meleek Thomas makes 27-foot three point jumper (Evan Mobley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:439:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 439,
+      "period": 4,
+      "clock": "5:05",
+      "player_id": "3908845",
+      "player_name": "John Collins",
+      "teammate_id": "4395702",
+      "teammate_name": "Isaiah Joe",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": -130.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Isaiah Joe makes 28-foot three pointer (John Collins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:440:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 440,
+      "period": 4,
+      "clock": "4:40",
+      "player_id": "5041951",
+      "player_name": "Meleek Thomas",
+      "teammate_id": "4576087",
+      "teammate_name": "Peyton Watson",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 60.0,
+        "y": 80.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Peyton Watson makes 10-foot turnaround jump shot (Meleek Thomas assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:445:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 445,
+      "period": 4,
+      "clock": "4:17",
+      "player_id": "3908809",
+      "player_name": "Donovan Mitchell",
+      "teammate_id": "4576087",
+      "teammate_name": "Peyton Watson",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": -240.0,
+        "y": 50.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Peyton Watson makes 24-foot three point jumper (Donovan Mitchell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:446:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 446,
+      "period": 4,
+      "clock": "4:00",
+      "player_id": "4066372",
+      "player_name": "Kevin Huerter",
+      "teammate_id": "3908845",
+      "teammate_name": "John Collins",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": -20.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "John Collins makes 4-foot alley oop dunk (Kevin Huerter assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:452:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1765,6 +2892,29 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "John Collins defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:456:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 456,
+      "period": 4,
+      "clock": "3:00",
+      "player_id": "4684742",
+      "player_name": "Ausar Thompson",
+      "teammate_id": "4066372",
+      "teammate_name": "Kevin Huerter",
+      "team": "DET",
+      "opponent": "CLE",
+      "context_location": {
+        "x": 200.0,
+        "y": 170.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kevin Huerter makes 26-foot three pointer (Ausar Thompson assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
@@ -1876,6 +3026,29 @@
       "source": "ESPN NBA Site API v2"
     },
     {
+      "event_id": "401910138:467:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 467,
+      "period": 4,
+      "clock": "1:29",
+      "player_id": "4066757",
+      "player_name": "Sam Merrill",
+      "teammate_id": "4576087",
+      "teammate_name": "Peyton Watson",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 230.0,
+        "y": 100.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Peyton Watson makes 25-foot three point jumper (Sam Merrill assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
       "event_id": "401910138:469:rebound",
       "event_type": "rebound",
       "rebound_type": "defensive",
@@ -1900,6 +3073,52 @@
       },
       "location_semantics": "missed_shot_context_not_rebounder_location",
       "source_event_text": "Peyton Watson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:470:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 470,
+      "period": 4,
+      "clock": "1:00",
+      "player_id": "4066757",
+      "player_name": "Sam Merrill",
+      "teammate_id": "3992",
+      "teammate_name": "James Harden",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 220.0,
+        "y": 130.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "James Harden makes 26-foot three point jumper (Sam Merrill assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910138:475:assist",
+      "event_type": "assist",
+      "game_id": "401910138",
+      "game_date": "2026-12-18",
+      "event_index": 475,
+      "period": 4,
+      "clock": "32.5",
+      "player_id": "4066757",
+      "player_name": "Sam Merrill",
+      "teammate_id": "4066328",
+      "teammate_name": "Jarrett Allen",
+      "team": "CLE",
+      "opponent": "DET",
+      "context_location": {
+        "x": 40.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jarrett Allen makes 3-foot layup (Sam Merrill assists)",
       "source": "ESPN NBA Site API v2"
     },
     {
