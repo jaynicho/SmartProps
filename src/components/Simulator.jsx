@@ -64,19 +64,25 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
   return {rows,diagnostic:{scheduleGames:scheduled.size,oddsEvents:(odds?.events||[]).length,matchedEvents:todaysOdds.events.length,boardRows:board.length,matchedPlayers,usableLogs,simulatedRows:rows.length}};
  },[odds,games,roster,season,positionDefense,playerPositions,shotcharts,injuries]);
  const {rows,diagnostic}=result;
- const matchups=[...new Set(rows.map(r=>r.matchup).filter(Boolean))].sort();
+ const matchups=[...new Set((games||[]).map(game=>{
+  const c=game.competitions?.[0]?.competitors||[];
+  const a=c.find(x=>x.homeAway==="away"||x.home_away==="away")||c[0];
+  const h=c.find(x=>x.homeAway==="home"||x.home_away==="home")||c[1];
+  const name=x=>x?.team?.displayName||x?.team?.name||x?.displayName||x?.name||"";
+  return name(a)&&name(h)?name(a)+" @ "+name(h):"";
+ }).filter(Boolean))];
  const filtered=rows;
  const groups=matchups.map(name=>{
-  const matchupRows=filtered.filter(r=>r.matchup===name);
+  const matchupRows=filtered.filter(r=>teamKey(r.matchup)===teamKey(name));
   const teams=[...new Set(rows.filter(r=>r.matchup===name).map(r=>r.team).filter(Boolean))];
   const parts=name.split(" @ ");
   const away=parts[0]||teams[0]||"Away",home=parts[1]||teams[1]||"Home";
   const abbr=team=>roster?.find(p=>p.team===team)?.team_abbreviation||"";
-  return {name,rows:matchupRows,teams,away,home,awayAbbr:abbr(away),homeAbbr:abbr(home)};
- }).filter(g=>g.rows.length);
+  return {name,rows:matchupRows,teams:[away,home],away,home,awayAbbr:abbr(away),homeAbbr:abbr(home)};
+ });
  const pct=x=>(x*100).toFixed(1)+"%";
  return <><div className="hero"><div><div className="eyebrow">NBA · DATA-DRIVEN RESEARCH</div><h2>Player Prop Simulator</h2><div className="subtle">Explore weighted historical over simulations by matchup, team, and market.</div></div></div><section className="panel" style={{padding:16}}>
-  {!filtered.length&&<div className="empty">No qualifying simulations are available yet.<div style={{marginTop:10,fontSize:12,lineHeight:1.7,textAlign:"left"}}>Today’s scheduled games: {diagnostic.scheduleGames}<br/>FanDuel events loaded: {diagnostic.oddsEvents}<br/>Events matching today’s games: {diagnostic.matchedEvents}<br/>Verified prop rows found: {diagnostic.boardRows}<br/>Players matched to game logs: {diagnostic.matchedPlayers}<br/>Players with 10+ market games: {diagnostic.usableLogs}<br/>Completed simulations: {diagnostic.simulatedRows}</div></div>}
+  {!groups.length&&<div className="empty">No qualifying simulations are available yet.<div style={{marginTop:10,fontSize:12,lineHeight:1.7,textAlign:"left"}}>Today’s scheduled games: {diagnostic.scheduleGames}<br/>FanDuel events loaded: {diagnostic.oddsEvents}<br/>Events matching today’s games: {diagnostic.matchedEvents}<br/>Verified prop rows found: {diagnostic.boardRows}<br/>Players matched to game logs: {diagnostic.matchedPlayers}<br/>Players with 10+ market games: {diagnostic.usableLogs}<br/>Completed simulations: {diagnostic.simulatedRows}</div></div>}
   {groups.map(group=>{
    const selected=activeTeams[group.name]||group.teams[0];
    const teamRows=group.rows.filter(r=>r.team===selected&&((activeMarkets[group.name]||"All")==="All"||r.market===(activeMarkets[group.name]||"All")));
@@ -91,7 +97,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
       <span>{group.homeAbbr||group.home}</span>
       <img src={teamLogo(group.homeAbbr)} alt={group.home+" logo"} style={{width:38,height:38,objectFit:"contain"}} onError={e=>{e.currentTarget.style.visibility="hidden"}}/>
      </span>
-     <span className="subtle" style={{marginLeft:6}}>{group.rows.length} props · {openGames[group.name]?"CLOSE":"OPEN"}</span>
+     <span className="subtle" style={{marginLeft:6}}>{openGames[group.name]?"CLOSE":"OPEN"}</span>
     </button>
 <p className="subtle" style={{margin:"0",padding:"8px 12px",fontSize:12,lineHeight:1.4}}>Simulation estimates are not guarantees. Actual player results may differ.</p>
     {openGames[group.name]&&<>
