@@ -12,7 +12,7 @@ async function getJson(path,{fresh=false}={}){
  }finally{clearTimeout(timer);}
 }
 export function useLiveProps(){
- const [snapshot,setSnapshot]=useState(null),[odds,setOdds]=useState(null),[shotcharts,setShotcharts]=useState(null),[zoneDefense,setZoneDefense]=useState(null),[playerZoneProfiles,setPlayerZoneProfiles]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState("");
+ const [snapshot,setSnapshot]=useState(null),[odds,setOdds]=useState(null),[shotcharts,setShotcharts]=useState(null),[zoneDefense,setZoneDefense]=useState(null),[playerZoneProfiles,setPlayerZoneProfiles]=useState(null),[reboundAssistEvents,setReboundAssistEvents]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState("");
  const refresh=useCallback(async({silent=false}={})=>{
   if(!silent)setLoading(true);
   setError("");
@@ -20,7 +20,7 @@ export function useLiveProps(){
   // must never hold the entire application on the loading screen.
   const optional=[
    ["data/odds.json",setOdds],["data/shotcharts.json",setShotcharts],
-   ["data/zone_defense.json",setZoneDefense],["data/player_zone_profiles.json",setPlayerZoneProfiles]
+   ["data/zone_defense.json",setZoneDefense],["data/player_zone_profiles.json",setPlayerZoneProfiles],["data/rebound_assist_events.json",setReboundAssistEvents]
   ];
   for(const [path,setter] of optional){
    getJson(path,{fresh:silent}).then(setter).catch(()=>{});
@@ -47,5 +47,5 @@ export function useLiveProps(){
  const getTeamDefenseChart=useCallback(async(team,season=2027)=>{if(!SHOTCHART_API)throw new Error("On-demand shot charts are not connected yet. Finish the Cloudflare Worker setup.");const u=new URL(SHOTCHART_API+"/api/team-defense-chart");u.searchParams.set("team",team);u.searchParams.set("season",String(season));const r=await fetch(u,{headers:{Accept:"application/json"}});const body=await r.json();if(!r.ok)throw new Error(body.error||"Opponent defense chart request failed.");return body;},[]);
  const getLeagueDefenseZones=useCallback(async(season=2027)=>{if(!SHOTCHART_API)throw new Error("League defense rankings are not connected.");const u=new URL(SHOTCHART_API+"/api/league-defense-zones");u.searchParams.set("season",String(season));const r=await fetch(u,{headers:{Accept:"application/json"}});const body=await r.json();if(!r.ok)throw new Error(body.error||"League defense ranking request failed.");return body;},[]);
  const bdlStatus=import.meta.env.VITE_BDL_PROXY_URL?"Custom server proxy configured":"ESPN fallback on GitHub Pages";
- return {snapshot,odds,shotcharts,zoneDefense,playerZoneProfiles,loading,error,refresh,bdlStatus,getBdlStats,getPlayerShotChart,getTeamDefenseChart,getLeagueDefenseZones,shotchartApiConfigured:Boolean(SHOTCHART_API)};
+ return {snapshot,odds,shotcharts,zoneDefense,playerZoneProfiles,reboundAssistEvents,loading,error,refresh,bdlStatus,getBdlStats,getPlayerShotChart,getTeamDefenseChart,getLeagueDefenseZones,shotchartApiConfigured:Boolean(SHOTCHART_API)};
 }
