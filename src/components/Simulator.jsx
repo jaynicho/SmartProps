@@ -59,6 +59,7 @@ export default function Simulator({odds,roster,season,positionDefense,playerPosi
      </span>
      <span className="subtle" style={{marginLeft:6}}>{group.rows.length} props · {openGames[group.name]?"CLOSE":"OPEN"}</span>
     </button>
+<p className="subtle" style={{margin:"0",padding:"8px 12px",fontSize:12,lineHeight:1.4}}>Simulation estimates are not guarantees. Actual player results may differ.</p>
     {openGames[group.name]&&<>
      <div role="tablist" aria-label={group.name+" team props"} style={{display:"flex",gap:8,padding:12,borderTop:"1px solid var(--border,#475569)"}}>
       {group.teams.map(team=>{
