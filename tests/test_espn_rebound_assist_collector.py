@@ -59,6 +59,21 @@ class EspnReboundAssistCollectorTests(unittest.TestCase):
         self.assertEqual(assist["location_semantics"], "assisted_shot_location_not_passer_location")
         self.assertEqual(assist["context_location"], {"x": 0.0, "y": 20.0})
 
+
+    def test_assist_accepts_espn_assisted_by_format(self):
+        summary = dict(self.summary)
+        summary["plays"] = [dict(self.summary["plays"][2], text="Jayson Tatum makes 2-pt layup (assisted by Jaylen Brown)")]
+        rows = parse_game_events(summary, "2026-12-20")
+        assist = next(row for row in rows if row["event_type"] == "assist")
+        self.assertEqual(assist["player_id"], "10")
+
+    def test_assist_accepts_assists_colon_format(self):
+        summary = dict(self.summary)
+        summary["plays"] = [dict(self.summary["plays"][2], text="Jayson Tatum makes 2-pt layup (assists: Jaylen Brown)")]
+        rows = parse_game_events(summary, "2026-12-20")
+        assist = next(row for row in rows if row["event_type"] == "assist")
+        self.assertEqual(assist["player_id"], "10")
+
     def test_unlabelled_made_shot_does_not_invent_assist(self):
         summary = dict(self.summary)
         summary["plays"] = [dict(self.summary["plays"][2], text="Jayson Tatum makes 2-pt layup")]
