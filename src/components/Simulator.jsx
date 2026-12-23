@@ -8,7 +8,7 @@ const fair=p=>p<=0||p>=1?"—":p>=.5?String(Math.round(-100*p/(1-p))):"+"+Math.r
 // Recent games get extra weight. Pushes are excluded from the conditional probability.
 export function simulate(games,market,line,odds){
  const values=(games||[]).filter(g=>valid(g[market])).slice().sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)).slice(0,30).map(g=>Number(g[market]));
- if(values.length<10||!valid(line)||!valid(odds)||Number(odds)===0)return null;
+ if(values.length<3||!valid(line)||!valid(odds)||Number(odds)===0)return null;
  const weights=values.map((_,i)=>i<5?3:i<10?2:1);
  const total=weights.reduce((a,b)=>a+b,0);
  let hits=0,misses=0,pushes=0;
@@ -57,7 +57,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
     ||byId.get(String(rosterPlayer?.player_id||""))
     ||(season||[]).find(x=>normalizeName(x.player)===normalizeName(r.player)&&normalizeName(x.team)===normalizeName(r.team));
    if(p)matchedPlayers++;
-   if((p?.games||[]).filter(g=>valid(g?.[r.market])).length>=10)usableLogs++;
+   if((p?.games||[]).filter(g=>valid(g?.[r.market])).length>=3)usableLogs++;
    return {...r,sim:simulate(p?.games,r.market,r.line,r.odds)};
   });
   const rows=simulated.filter(r=>r.sim).sort((a,b)=>b.sim.edge-a.sim.edge);
@@ -85,7 +85,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
  });
  const pct=x=>(x*100).toFixed(1)+"%";
  return <><div className="hero"><div><div className="eyebrow">NBA · DATA-DRIVEN RESEARCH</div><h2>Player Prop Simulator</h2><div className="subtle">Explore weighted historical over simulations by matchup, team, and market.</div></div></div><section className="panel" style={{padding:16}}>
-  {!groups.length&&<div className="empty">No qualifying simulations are available yet.<div style={{marginTop:10,fontSize:12,lineHeight:1.7,textAlign:"left"}}>Today’s scheduled games: {diagnostic.scheduleGames}<br/>FanDuel events loaded: {diagnostic.oddsEvents}<br/>Events matching today’s games: {diagnostic.matchedEvents}<br/>Verified prop rows found: {diagnostic.boardRows}<br/>Players matched to game logs: {diagnostic.matchedPlayers}<br/>Players with 10+ market games: {diagnostic.usableLogs}<br/>Completed simulations: {diagnostic.simulatedRows}</div></div>}
+  {!groups.length&&<div className="empty">No qualifying simulations are available yet.<div style={{marginTop:10,fontSize:12,lineHeight:1.7,textAlign:"left"}}>Today’s scheduled games: {diagnostic.scheduleGames}<br/>FanDuel events loaded: {diagnostic.oddsEvents}<br/>Events matching today’s games: {diagnostic.matchedEvents}<br/>Verified prop rows found: {diagnostic.boardRows}<br/>Players matched to game logs: {diagnostic.matchedPlayers}<br/>Players with 3+ market games: {diagnostic.usableLogs}<br/>Completed simulations: {diagnostic.simulatedRows}</div></div>}
   {groups.map(group=>{
    const selected=activeTeams[group.name]||group.teams[0];
    const teamRows=group.rows.filter(r=>r.team===selected&&((activeMarkets[group.name]||"All")==="All"||r.market===(activeMarkets[group.name]||"All")));
@@ -122,7 +122,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:10}}>
         {[[ "SIM OVER",pct(r.sim.p) ],[ "BREAK-EVEN",pct(r.sim.implied) ],[ "EDGE",r.sim.edge.toFixed(1)+" pp" ],[ "FAIR ODDS",r.sim.fair ],[ "L10 HIT",r.windows?.[10]?.pct==null?"—":r.windows[10].pct+"%" ],[ "SAMPLE",r.sim.sample+" games" ]].map(([k,v])=><div key={k}><small className="subtle">{k}</small><div style={{fontWeight:800}}>{v}</div></div>)}
        </div>
-       <p className="subtle" style={{margin:"9px 0 0"}}>DvP: {r.defense?.rank?"#"+r.defense.rank+"/30 · "+r.defense.position:"unverified"} · L10 avg {r.l10Average?.toFixed(1)??"—"} · Season avg {r.seasonAverage?.toFixed(1)??"—"}</p>
+       <p className="subtle" style={{margin:"9px 0 0"}}>{r.sim.sample<10?"Small sample — lower confidence. ":""}DvP: {r.defense?.rank?"#"+r.defense.rank+"/30 · "+r.defense.position:"unverified"} · L10 avg {r.l10Average?.toFixed(1)??"—"} · Season avg {r.seasonAverage?.toFixed(1)??"—"}</p>
       </article>)}
      </div>
     </>}
