@@ -74,6 +74,25 @@ class EspnReboundAssistCollectorTests(unittest.TestCase):
         assist = next(row for row in rows if row["event_type"] == "assist")
         self.assertEqual(assist["player_id"], "10")
 
+    def test_assist_uses_second_structured_participant(self):
+        summary = dict(self.summary)
+        play = dict(self.summary["plays"][2])
+        play["participants"] = '[{"athlete":{"id":"11"}},{"athlete":{"id":"10"}}]'
+        play["text"] = "Jayson Tatum makes 2-pt layup"
+        summary["plays"] = [play]
+        rows = parse_game_events(summary, "2026-12-20")
+        assist = next(row for row in rows if row["event_type"] == "assist")
+        self.assertEqual(assist["player_id"], "10")
+        self.assertEqual(assist["teammate_id"], "11")
+
+    def test_unknown_second_participant_is_not_accepted_as_assist(self):
+        summary = dict(self.summary)
+        play = dict(self.summary["plays"][2])
+        play["participants"] = '[{"athlete":{"id":"11"}},{"athlete":{"id":"999"}}]'
+        play["text"] = "Jayson Tatum makes 2-pt layup"
+        summary["plays"] = [play]
+        self.assertEqual(parse_game_events(summary), [])
+
     def test_unlabelled_made_shot_does_not_invent_assist(self):
         summary = dict(self.summary)
         summary["plays"] = [dict(self.summary["plays"][2], text="Jayson Tatum makes 2-pt layup")]
