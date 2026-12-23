@@ -82,14 +82,13 @@ def _actor_id(play: dict[str, Any]) -> str:
 
 def _assist_id(play: dict[str, Any], names: dict[str, str]) -> str:
     """Return an assister only when the play text explicitly labels one."""
-    text = str(play.get("text") or play.get("shortText") or "")
-    folded = text.casefold()
-    # Match only an explicitly named assister in ESPN's event description.
+    text = str(play.get("text") or play.get("shortText") or "").casefold()
     for pid, name in names.items():
-        escaped = re.escape(name.casefold())
-        if re.search(r"\b" + escaped + r"\s+assist\\s*:", folded):
+        label = name.casefold()
+        # ESPN commonly writes '(Player Name assist: 1)'.
+        if label + " assist:" in text or label + " assists:" in text:
             return pid
-        if re.search(r"\\bassist(?:ed by)?\\s*:\\s*" + escaped + r"\b", folded):
+        if "assist: " + label in text or "assisted by: " + label in text:
             return pid
     return ""
 
