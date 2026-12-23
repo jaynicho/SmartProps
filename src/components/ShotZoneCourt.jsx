@@ -23,7 +23,14 @@ function tierFor(rank) {
     || SMARTPROPS_RANK_TIERS[4];
 }
 
-export default function ShotZoneCourt({ zones = [], filterMode = "all", selectedZoneId = null, onSelectZone }) {
+export default function ShotZoneCourt({
+  zones = [], filterMode = "all", selectedZoneId = null, onSelectZone,
+  title = "NBA SHOT-LOCATION INTELLIGENCE",
+  subtitle,
+  metricLabel = "FGA",
+  showRank = true,
+  showLegend = true,
+}) {
   const normalized = useMemo(() => zones.filter(z => LAYOUT[z.id]).map(z => {
     const layout = LAYOUT[z.id], tier = tierFor(z.rank);
     return { ...z, ...layout, color: z.color || tier.color, difficulty: z.difficulty || tier.label };
@@ -31,18 +38,17 @@ export default function ShotZoneCourt({ zones = [], filterMode = "all", selected
   const visible = normalized.filter(z => filterMode === "all" || z.type === filterMode);
   const byId = Object.fromEntries(visible.map(z => [z.id, z]));
   const totalFga = visible.reduce((sum,z) => sum + (Number(z.fga)||0), 0);
-  // Rank colors must be solid and identical across every zone in the same tier.
   const fill = id => {
     const z=byId[id]; return z ? { fill:z.color, fillOpacity:1, opacity:1, onClick:()=>onSelectZone?.(z), style:{ fill:z.color, fillOpacity:1, opacity:1, cursor:"pointer", mixBlendMode:"normal" } } : {};
   };
   const callout = (z, mobile=false) => <button key={(mobile?"m-":"d-")+z.id} type="button" className={mobile ? "sz-mobile-card" : "sz-callout"} style={mobile ? {borderLeftColor:z.color} : {left:z.callout[0]+"%",top:z.callout[1]+"%",borderColor:z.color}} onClick={()=>onSelectZone?.(z)}>
     <span className={mobile?"sz-mobile-top":"sz-callout-main"}><strong>{z.label}</strong><span>{z.fgPct == null ? "—" : Number(z.fgPct).toFixed(1)+"%"}</span></span>
-    <span className={mobile?"sz-mobile-meta":"sz-callout-sub"}>{z.fga ?? 0} FGA · {z.rank == null ? "Unranked" : "#"+z.rank} · {z.difficulty}</span>
+    <span className={mobile?"sz-mobile-meta":"sz-callout-sub"}>{z.fga ?? 0} {metricLabel}{showRank ? " · "+(z.rank == null ? "Unranked" : "#"+z.rank)+" · "+z.difficulty : ""}</span>
   </button>;
-  return <section className="sz-court-shell" aria-label="NBA shot-location intelligence zones">
-    <header className="sz-court-header"><h2 className="sz-court-title">NBA SHOT-LOCATION INTELLIGENCE</h2><p className="sz-court-subtitle">{visible.length ? totalFga.toLocaleString()+" Total Field Goal Attempts" : "No shot-zone data available"}</p></header>
+  return <section className="sz-court-shell" aria-label="NBA half-court shot-location diagram">
+    <header className="sz-court-header"><h2 className="sz-court-title">{title}</h2><p className="sz-court-subtitle">{subtitle || (visible.length ? totalFga.toLocaleString()+" Total Field Goal Attempts" : "No shot-zone data available")}</p></header>
     <div className="sz-court-stage">
-      <svg className="sz-court-svg" viewBox="0 0 1200 620" role="img" aria-label="NBA half court with six non-overlapping shot-location zones">
+      <svg className="sz-court-svg" viewBox="0 0 1200 620" role="img" aria-label="NBA half court divided into six shot-location zones">
         <defs>
           <linearGradient id="szWoodDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b98a55"/><stop offset="1" stopColor="#9c6f3e"/></linearGradient>
           <linearGradient id="szCourtTurf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e6e9e7"/><stop offset="1" stopColor="#cbd2cf"/></linearGradient>
@@ -70,6 +76,6 @@ export default function ShotZoneCourt({ zones = [], filterMode = "all", selected
       <div className="sz-callouts-desktop">{visible.map(z=>callout(z))}</div>
     </div>
     <div className="sz-callouts-mobile">{visible.map(z=>callout(z,true))}</div>
-    <footer className="sz-court-legend">{SMARTPROPS_RANK_TIERS.map(t=><span className="sz-legend-item" key={t.key}><i style={{background:t.color}}/>{t.label}{t.range?" · "+t.range:""}</span>)}<span className="sz-legend-note">Zone fill = defensive rank category</span></footer>
+    {showLegend && <footer className="sz-court-legend">{SMARTPROPS_RANK_TIERS.map(t=><span className="sz-legend-item" key={t.key}><i style={{background:t.color}}/>{t.label}{t.range?" · "+t.range:""}</span>)}<span className="sz-legend-note">Zone fill = defensive rank category</span></footer>}
   </section>;
 }
