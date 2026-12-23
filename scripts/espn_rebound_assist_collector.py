@@ -81,7 +81,18 @@ def _actor_id(play: dict[str, Any]) -> str:
 
 
 def _assist_id(play: dict[str, Any], names: dict[str, str]) -> str:
-    """Return an assister only when ESPN explicitly names them in play text."""
+    """Return an assister from ESPN's explicit participant slot or play text."""
+    # ESPN NBA play participants are ordered: shooter first, assister second.
+    # Accept the second participant only when their ID is present in this game's roster.
+    participants = _participants(play)
+    if len(participants) > 1 and isinstance(participants[1], dict):
+        participant = participants[1]
+        athlete = participant.get("athlete") or participant.get("player") or {}
+        assister_id = _id_from_ref(athlete)
+        if not assister_id:
+            assister_id = str(participant.get("athlete_id") or participant.get("player_id") or "")
+        if assister_id in names:
+            return assister_id
     text = re.sub(r"\s+", " ", str(play.get("text") or play.get("shortText") or "")).casefold()
     for pid, name in names.items():
         label = re.escape(name.casefold())
