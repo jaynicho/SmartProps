@@ -82,17 +82,17 @@ def _actor_id(play: dict[str, Any]) -> str:
 
 def _assist_id(play: dict[str, Any], names: dict[str, str]) -> str:
     """Return an assister only when ESPN explicitly names them in play text."""
-    text = re.sub(r"\\s+", " ", str(play.get("text") or play.get("shortText") or "")).casefold()
+    text = re.sub(r"\s+", " ", str(play.get("text") or play.get("shortText") or "")).casefold()
     for pid, name in names.items():
         label = re.escape(name.casefold())
         # ESPN feeds use several explicit forms, including:
         # "(Player Name assist: 1)", "(assisted by Player Name)",
         # and "assists: Player Name". Require a boundary after the full name.
         patterns = (
-            rf"(?<![\\w]){label}(?![\\w])\\s+assists?\\s*:? ",
-            rf"assists?\\s*:?\\s*{label}(?![\\w])",
-            rf"assisted by\\s*:?\\s*{label}(?![\\w])",
-            rf"assist by\\s*:?\\s*{label}(?![\\w])",
+            rf"(?<![\w]){label}(?![\w])\s+assists?\s*:? ",
+            rf"assists?\s*:?\s*{label}(?![\w])",
+            rf"assisted by\s*:?\s*{label}(?![\w])",
+            rf"assist by\s*:?\s*{label}(?![\w])",
         )
         if any(re.search(pattern, text) for pattern in patterns):
             return pid
