@@ -46,7 +46,17 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
   const board=buildDiscoveryBoard({odds:todaysOdds,roster,seasonPlayers:season,positionDefense,playerPositions,shotcharts,injuries});
   const byId=new Map((season||[]).map(p=>[String(p.player_id),p]));
   const byRoster=new Map((roster||[]).map(p=>[String(p.id),p]));
-  return board.map(r=>{const p=byId.get(String(r.playerId))||byId.get(String(byRoster.get(String(r.playerId))?.player_id));return {...r,sim:simulate(p?.games,r.market,r.line,r.odds)};}).filter(r=>r.sim).sort((a,b)=>b.sim.edge-a.sim.edge);
+  const normalizeName=value=>String(value||"").toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+  return board.map(r=>{
+   const rosterPlayer=byRoster.get(String(r.playerId));
+   // Discovery can resolve a player by name + team when roster and season
+   // feed IDs differ. In that case row.playerId is the roster ID, not the
+   // season-log ID, so resolve the actual game-log record by name + team.
+   const p=byId.get(String(r.playerId))
+    ||byId.get(String(rosterPlayer?.player_id||""))
+    ||(season||[]).find(x=>normalizeName(x.player)===normalizeName(r.player)&&normalizeName(x.team)===normalizeName(r.team));
+   return {...r,sim:simulate(p?.games,r.market,r.line,r.odds)};
+  }).filter(r=>r.sim).sort((a,b)=>b.sim.edge-a.sim.edge);
  },[odds,games,roster,season,positionDefense,playerPositions,shotcharts,injuries]);
  const matchups=[...new Set(rows.map(r=>r.matchup).filter(Boolean))].sort();
  const filtered=rows;
