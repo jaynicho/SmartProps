@@ -43,6 +43,16 @@ export default function UnifiedPlayerResearch({chartRange:chartRangeProp,onChart
  const logoCode=value=>teamCodes[String(value||"").trim().toUpperCase()]||teamNames[normalize(value)]||teamCodes[String(value||"").trim().slice(0,3).toUpperCase()]||null;
  return <section className="pm-panel pm-unified-research">
   <div className="pm-panel-head"><div><span className="eyebrow">UNIFIED PLAYER RESEARCH</span><h3>{player.player} · Game log & matchup</h3></div><span className="pm-panel-meta">{player.team} · {player.position||"POSITION N/A"}</span></div>
+  <div className="pm-unified-dvp" style={{marginBottom:12}}>
+   <div className="pm-dvp-head"><div><b>RECENT FORM</b><span>{selected.label} · per game</span></div></div>
+   <div className="pm-unified-hitrow">
+    {[["L3",3],["L5",5],["L10",10],["SEASON",allGames.length]].map(([label,n])=>{
+      const rows=allGames.slice(0,n), value=label==="SEASON"?(num(player.season_averages?.[market])??avg(rows)):avg(rows);
+      return <div className="pm-chart-sample-card" key={label}><small>{label} AVG</small><b>{fmt(value)}</b><span>{rows.length} games</span></div>;
+    })}
+   </div>
+   {(()=>{const values=allGames.slice(0,10).map(g=>num(marketValue(g))).filter(v=>v!==null).sort((a,b)=>a-b);if(!values.length)return null;const mid=Math.floor(values.length/2),median=values.length%2?values[mid]:(values[mid-1]+values[mid])/2;return <div className="pm-unified-kpis"><div><small>L10 MEDIAN</small><b>{fmt(median)}</b></div><div><small>L10 LOW</small><b>{values[0]}</b></div><div><small>L10 HIGH</small><b>{values[values.length-1]}</b></div><div><small>L10 SAMPLE</small><b>{values.length}</b></div></div>;})()}
+  </div>
   {String(player.sport||"").toUpperCase()!=="NFL" && (["points","rebounds","assists"].includes(market)) && (()=>{
    const statLabel=market.charAt(0).toUpperCase()+market.slice(1);
    const seasonAvg=num(player.season_averages?.[market])??avg(allGames);
