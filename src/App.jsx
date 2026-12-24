@@ -41,21 +41,29 @@ export default function App(){
  const {snapshot,odds,shotcharts,zoneDefense,playerZoneProfiles,reboundAssistEvents,loading,error,refresh,bdlStatus,getBdlStats,getPlayerShotChart,getTeamDefenseChart,getLeagueDefenseZones,shotchartApiConfigured}=useLiveProps();
  const [liveScoreboard,setLiveScoreboard]=useState(null);
  const [scoreboardError,setScoreboardError]=useState(false);
- useEffect(()=>{let active=true;const loadScores=async()=>{
-  const today=nbaLocalDay(), base="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=100&dates=";
-  const get=async day=>{const response=await fetch(base+day.replace(/-/g,""),{cache:"no-store"});if(!response.ok)throw new Error("Scoreboard HTTP "+response.status);return response.json();};
-  try{
-   let data=await get(today),displayDay=today;
-   if(!(data.events||[]).length){
-    for(let i=1;i<=14;i++){
-     const d=new Date(today+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+i);const day=d.toISOString().slice(0,10);
-     const candidate=await get(day);
-     if((candidate.events||[]).length){data=candidate;displayDay=day;break;}
+ useEffect(()=>{
+  let active=true,controller=null,busy=false;
+  const loadScores=async()=>{
+   if(busy)return;busy=true;controller=new AbortController();
+   const timeout=window.setTimeout(()=>controller?.abort(),10000);
+   try{
+    const today=nbaLocalDay(),base="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=100&dates=";
+    const get=async day=>{const response=await fetch(base+day.replace(/-/g,""),{cache:"no-store",signal:controller.signal});if(!response.ok)throw new Error("Scoreboard HTTP "+response.status);return response.json();};
+    let data=await get(today),displayDay=today;
+    if(!(data.events||[]).length){
+     const days=Array.from({length:14},(_,i)=>{const d=new Date(today+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+i+1);return d.toISOString().slice(0,10);});
+     const results=await Promise.allSettled(days.map(day=>get(day)));
+     const next=results.findIndex(r=>r.status==="fulfilled"&&(r.value.events||[]).length>0);
+     if(next>=0){data=results[next].value;displayDay=days[next];}
+     else if(results.some(r=>r.status==="rejected"))throw new Error("Upcoming schedule unavailable");
     }
-   }
-   if(active){setLiveScoreboard({...data,displayDay});setScoreboardError(false);}
-  }catch{if(active)setScoreboardError(true);}
- };loadScores();const timer=window.setInterval(loadScores,60000);return()=>{active=false;window.clearInterval(timer);};},[]);
+    if(active){setLiveScoreboard({...data,displayDay});setScoreboardError(false);}
+   }catch{if(active)setScoreboardError(true);}
+   finally{window.clearTimeout(timeout);busy=false;}
+  };
+  loadScores();const timer=window.setInterval(loadScores,60000);
+  return()=>{active=false;controller?.abort();window.clearInterval(timer);};
+ },[]);
  // SmartProps uses the light-grey theme by default.
  const [lightMode,setLightMode]=useState(true);
  useEffect(()=>{try{localStorage.setItem("smartprops-theme",lightMode?"light":"dark");}catch{}},[lightMode]);
@@ -72,7 +80,7 @@ export default function App(){
  const feeds=snapshot?.feeds||{},roster=feeds.rosters?.players||[],season=feeds.season_gamelogs?.players||[],seasonMap=useMemo(()=>new Map(season.map(p=>[String(p.player_id),p])),[season]); const h2hPlayers=feeds.h2h_gamelogs?.players||[],h2hMap=useMemo(()=>new Map(h2hPlayers.map(p=>[String(p.player_id),p.games||[]])),[h2hPlayers]);
  const officialDvpReady=feeds.position_defense_source?.ok===true&&feeds.position_defense?.source==="ESPN per-game NBA boxscore summaries";
  const positionDefenseRows=officialDvpReady?(feeds.position_defense?.teams||[]):[];
- const games=(liveScoreboard?.events ?? (feeds.scoreboard?.events||[]).filter(e=>e.date&&nbaLocalDay(e.date)===nbaLocalDay())),teamsPlaying=useMemo(()=>{const names=new Set();games.forEach(e=>e.competitions?.forEach(c=>c.competitors?.forEach(p=>names.add(teamName(p).toLowerCase()))));return [...new Set(roster.filter(p=>names.has(String(p.team).toLowerCase())).map(p=>p.team))].sort();},[games,roster]);
+ const games=useMemo(()=>liveScoreboard?.events ?? (feeds.scoreboard?.events||[]).filter(e=>e.date&&nbaLocalDay(e.date)===nbaLocalDay()),[liveScoreboard,feeds.scoreboard]),teamsPlaying=useMemo(()=>{const names=new Set();games.forEach(e=>e.competitions?.forEach(c=>c.competitors?.forEach(p=>names.add(teamName(p).toLowerCase()))));return [...new Set(roster.filter(p=>names.has(String(p.team).toLowerCase())).map(p=>p.team))].sort();},[games,roster]);
  const players=useMemo(()=>roster.filter(p=>teamsPlaying.includes(p.team)),[roster,teamsPlaying]),filtered=useMemo(()=>players.filter(p=>(!selectedGameTeams||selectedGameTeams.includes(p.team))&&(teamFilter==="All teams"||p.team===teamFilter)&&(!query||p.name.toLowerCase().includes(query.toLowerCase())||p.team.toLowerCase().includes(query.toLowerCase()))),[players,selectedGameTeams,teamFilter,query]);
  const zoneProfileList=useMemo(()=>Object.values(playerZoneProfiles?.players||{}).map(profile=>{const matched=roster.find(p=>String(p.id||p.player_id)===String(profile.player_id)||String(p.name||"").toLowerCase()===String(profile.name||"").toLowerCase());return {...profile,rosterPlayer:matched||null,displayTeam:matched?.team||profile.team||"Team unavailable",displayAbbr:matched?.team_abbreviation||profile.team||"—"};}).sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""))),[playerZoneProfiles,roster]);
  useEffect(()=>{if(!zoneProfileList.length||zoneProfileList.some(p=>String(p.player_id)===String(zonesPlayerId)))return;const current=zoneProfileList.find(p=>String(p.player_id)===String(playerId));const firstScheduled=zoneProfileList.find(p=>p.rosterPlayer&&games.some(g=>(g.competitions?.[0]?.competitors||[]).some(x=>teamName(x)===p.rosterPlayer.team)));const initial=current||firstScheduled||zoneProfileList[0];setZonesPlayerId(String(initial.player_id));},[zoneProfileList,playerId,games,zonesPlayerId]);
