@@ -40,7 +40,19 @@ function injuriesByName(feed){const map=new Map();for(const t of feed?.items||[]
 export default function App(){
  const {snapshot,odds,shotcharts,zoneDefense,playerZoneProfiles,reboundAssistEvents,loading,error,refresh,bdlStatus,getBdlStats,getPlayerShotChart,getTeamDefenseChart,getLeagueDefenseZones,shotchartApiConfigured}=useLiveProps();
  const [liveScoreboard,setLiveScoreboard]=useState(null);
- useEffect(()=>{let active=true;const loadScores=async()=>{try{const response=await fetch("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates="+nbaLocalDay().replace(/-/g,""),{cache:"no-store"});if(!response.ok)throw new Error("Scoreboard HTTP "+response.status);const data=await response.json();if(active)setLiveScoreboard(data);}catch{}};loadScores();const timer=window.setInterval(loadScores,30000);return()=>{active=false;window.clearInterval(timer);};},[]);
+ useEffect(()=>{let active=true;const loadScores=async()=>{try{
+  const today=nbaLocalDay(), base="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=100&dates=";
+  const get=async dates=>{const response=await fetch(base+dates,{cache:"no-store"});if(!response.ok)throw new Error("Scoreboard HTTP "+response.status);return response.json();};
+  let data=await get(today.replace(/-/g,"")),displayDay=today;
+  if(!(data.events||[]).length){
+   const end=new Date(today+"T12:00:00Z");end.setUTCDate(end.getUTCDate()+30);
+   const endDay=end.toISOString().slice(0,10);
+   const upcoming=await get(today.replace(/-/g,"")+"-"+endDay.replace(/-/g,""));
+   const future=(upcoming.events||[]).filter(e=>e.date&&nbaLocalDay(e.date)>today).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+   if(future.length){displayDay=nbaLocalDay(future[0].date);data={...upcoming,events:future.filter(e=>nbaLocalDay(e.date)===displayDay)};}
+  }
+  if(active)setLiveScoreboard({...data,displayDay});
+ }catch{}};loadScores();const timer=window.setInterval(loadScores,30000);return()=>{active=false;window.clearInterval(timer);};},[]);
  // SmartProps uses the light-grey theme by default.
  const [lightMode,setLightMode]=useState(true);
  useEffect(()=>{try{localStorage.setItem("smartprops-theme",lightMode?"light":"dark");}catch{}},[lightMode]);
@@ -57,7 +69,7 @@ export default function App(){
  const feeds=snapshot?.feeds||{},roster=feeds.rosters?.players||[],season=feeds.season_gamelogs?.players||[],seasonMap=useMemo(()=>new Map(season.map(p=>[String(p.player_id),p])),[season]); const h2hPlayers=feeds.h2h_gamelogs?.players||[],h2hMap=useMemo(()=>new Map(h2hPlayers.map(p=>[String(p.player_id),p.games||[]])),[h2hPlayers]);
  const officialDvpReady=feeds.position_defense_source?.ok===true&&feeds.position_defense?.source==="ESPN per-game NBA boxscore summaries";
  const positionDefenseRows=officialDvpReady?(feeds.position_defense?.teams||[]):[];
- const games=feeds.scoreboard?.events||[],teamsPlaying=useMemo(()=>{const names=new Set();games.forEach(e=>e.competitions?.forEach(c=>c.competitors?.forEach(p=>names.add(teamName(p).toLowerCase()))));return [...new Set(roster.filter(p=>names.has(String(p.team).toLowerCase())).map(p=>p.team))].sort();},[games,roster]);
+ const games=(liveScoreboard?.displayDay&&liveScoreboard.displayDay!==nbaLocalDay()?liveScoreboard.events:feeds.scoreboard?.events)||[],teamsPlaying=useMemo(()=>{const names=new Set();games.forEach(e=>e.competitions?.forEach(c=>c.competitors?.forEach(p=>names.add(teamName(p).toLowerCase()))));return [...new Set(roster.filter(p=>names.has(String(p.team).toLowerCase())).map(p=>p.team))].sort();},[games,roster]);
  const players=useMemo(()=>roster.filter(p=>teamsPlaying.includes(p.team)),[roster,teamsPlaying]),filtered=useMemo(()=>players.filter(p=>(!selectedGameTeams||selectedGameTeams.includes(p.team))&&(teamFilter==="All teams"||p.team===teamFilter)&&(!query||p.name.toLowerCase().includes(query.toLowerCase())||p.team.toLowerCase().includes(query.toLowerCase()))),[players,selectedGameTeams,teamFilter,query]);
  const zoneProfileList=useMemo(()=>Object.values(playerZoneProfiles?.players||{}).map(profile=>{const matched=roster.find(p=>String(p.id||p.player_id)===String(profile.player_id)||String(p.name||"").toLowerCase()===String(profile.name||"").toLowerCase());return {...profile,rosterPlayer:matched||null,displayTeam:matched?.team||profile.team||"Team unavailable",displayAbbr:matched?.team_abbreviation||profile.team||"—"};}).sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""))),[playerZoneProfiles,roster]);
  useEffect(()=>{if(!zoneProfileList.length||zoneProfileList.some(p=>String(p.player_id)===String(zonesPlayerId)))return;const current=zoneProfileList.find(p=>String(p.player_id)===String(playerId));const firstScheduled=zoneProfileList.find(p=>p.rosterPlayer&&games.some(g=>(g.competitions?.[0]?.competitors||[]).some(x=>teamName(x)===p.rosterPlayer.team)));const initial=current||firstScheduled||zoneProfileList[0];setZonesPlayerId(String(initial.player_id));},[zoneProfileList,playerId,games,zonesPlayerId]);
@@ -217,6 +229,7 @@ export default function App(){
   </button>})}
   
   </div></div>)}
+  {liveScoreboard?.displayDay&&liveScoreboard.displayDay!==nbaLocalDay()&&<div className="note-box" style={{marginBottom:10}}>No NBA games today · Next games: {new Date(liveScoreboard.displayDay+"T12:00:00Z").toLocaleDateString("en-CA",{weekday:"long",month:"long",day:"numeric",timeZone:"America/Toronto"})} · Eastern time</div>}
   <div className="pm-game-grid" style={{marginTop:12}}>{matchups.length?[matchups.find(x=>String(x.id)===nbaGameTab)||matchups[0]].map(g=>{
    const openTeam=team=>{const route={section:"Player Props",selectedGameTeams:[team],selectedGameLabel:team,playerId:""};window.history.pushState({...window.history.state,smartPropsRoute:route},"",window.location.href);setSelectedGameTeams([team]);setSelectedGameLabel(team);setTeamFilter(team);setQuery("");setPlayerId("");setSection("Player Props");};
     const openRosterPlayer=(team,name)=>{const p=roster.find(x=>x.team===team&&String(x.name||"").toLowerCase()===String(name||"").toLowerCase())||roster.find(x=>String(x.name||"").toLowerCase()===String(name||"").toLowerCase());if(p)selectPlayer(p.id,"Player Profile");};
