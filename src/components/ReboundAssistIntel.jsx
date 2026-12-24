@@ -11,7 +11,7 @@ const COURT_ZONE_IDS={
  "Right Corner 3":"RC3",
  "Above the Break 3":"AB3"
 };
-const zoneLabel=z=>z==="In The Paint (Non-RA)"?"Paint":z||"Unknown";
+const zoneLabel=z=>z==="Paint"?"In The Paint (Non-RA)":z||"Unknown";
 export default function ReboundAssistIntel({events,playerId,playerName,mode="assists"}){
  const [windowKey,setWindowKey]=useState("season");
  const rows=events?.rows||[];
