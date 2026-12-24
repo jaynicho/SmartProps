@@ -40,19 +40,22 @@ function injuriesByName(feed){const map=new Map();for(const t of feed?.items||[]
 export default function App(){
  const {snapshot,odds,shotcharts,zoneDefense,playerZoneProfiles,reboundAssistEvents,loading,error,refresh,bdlStatus,getBdlStats,getPlayerShotChart,getTeamDefenseChart,getLeagueDefenseZones,shotchartApiConfigured}=useLiveProps();
  const [liveScoreboard,setLiveScoreboard]=useState(null);
- useEffect(()=>{let active=true;const loadScores=async()=>{try{
+ const [scoreboardError,setScoreboardError]=useState(false);
+ useEffect(()=>{let active=true;const loadScores=async()=>{
   const today=nbaLocalDay(), base="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=100&dates=";
-  const get=async dates=>{const response=await fetch(base+dates,{cache:"no-store"});if(!response.ok)throw new Error("Scoreboard HTTP "+response.status);return response.json();};
-  let data=await get(today.replace(/-/g,"")),displayDay=today;
-  if(!(data.events||[]).length){
-   const end=new Date(today+"T12:00:00Z");end.setUTCDate(end.getUTCDate()+30);
-   const endDay=end.toISOString().slice(0,10);
-   const upcoming=await get(today.replace(/-/g,"")+"-"+endDay.replace(/-/g,""));
-   const future=(upcoming.events||[]).filter(e=>e.date&&nbaLocalDay(e.date)>today).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
-   if(future.length){displayDay=nbaLocalDay(future[0].date);data={...upcoming,events:future.filter(e=>nbaLocalDay(e.date)===displayDay)};}
-  }
-  if(active)setLiveScoreboard({...data,displayDay});
- }catch{}};loadScores();const timer=window.setInterval(loadScores,30000);return()=>{active=false;window.clearInterval(timer);};},[]);
+  const get=async day=>{const response=await fetch(base+day.replace(/-/g,""),{cache:"no-store"});if(!response.ok)throw new Error("Scoreboard HTTP "+response.status);return response.json();};
+  try{
+   let data=await get(today),displayDay=today;
+   if(!(data.events||[]).length){
+    for(let i=1;i<=14;i++){
+     const d=new Date(today+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+i);const day=d.toISOString().slice(0,10);
+     const candidate=await get(day);
+     if((candidate.events||[]).length){data=candidate;displayDay=day;break;}
+    }
+   }
+   if(active){setLiveScoreboard({...data,displayDay});setScoreboardError(false);}
+  }catch{if(active)setScoreboardError(true);}
+ };loadScores();const timer=window.setInterval(loadScores,60000);return()=>{active=false;window.clearInterval(timer);};},[]);
  // SmartProps uses the light-grey theme by default.
  const [lightMode,setLightMode]=useState(true);
  useEffect(()=>{try{localStorage.setItem("smartprops-theme",lightMode?"light":"dark");}catch{}},[lightMode]);
@@ -264,7 +267,7 @@ export default function App(){
     {(g.scoreState==="in"||g.scoreCompleted)&&g.awayScore!==null&&g.homeScore!==null&&<div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,padding:"13px 16px",background:g.scoreCompleted?"#eef2f7":"#eaf7f2",borderBottom:"1px solid #dce5ed"}}><span style={{fontSize:11,fontWeight:900,letterSpacing:".06em",color:g.scoreCompleted?"#475569":"#087b5a"}}>{g.scoreCompleted?"FINAL":"● LIVE · "+g.scoreStatus}</span><b style={{fontSize:20,fontWeight:900,color:"#172b42",fontVariantNumeric:"tabular-nums"}}>{roster.find(p=>p.team===g.away)?.team_abbreviation||"AWAY"} {g.awayScore} <span style={{color:"#94a3b8"}}>–</span> {roster.find(p=>p.team===g.home)?.team_abbreviation||"HOME"} {g.homeScore}</b></div>}
     <div style={{display:"grid",gridTemplateColumns:"1fr",gap:0}}>{renderTeam(g.away,"away",g.awayBest,g.awayLineup)}{renderTeam(g.home,"home",g.homeBest,g.homeLineup)}</div>
    </section>;
-  }):<div className="empty">No games in the latest scoreboard snapshot.</div>}</div>
+  }):<div className="empty">{scoreboardError?"Unable to load the live NBA schedule. Retrying automatically…":liveScoreboard?"No upcoming NBA games found in the next 14 days.":"Loading upcoming NBA games…"}</div>}</div>
   {activeGame&&<NBASoftestMatchups games={[activeGame]} rows={positionDefenseRows} ready={officialDvpReady}/>}
   </section>
   <div className="pm-board-head"><div><span className="eyebrow">DVP + PLAYER FORM + FANDUEL PRICE</span><h3>Best DvP value on today's slate</h3><p>Only verified defensive soft spots with supporting player evidence. No forced picks.</p></div><span className="pm-count">{qualifiedCount} QUALIFIED</span></div>
