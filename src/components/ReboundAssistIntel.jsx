@@ -22,9 +22,10 @@ export default function ReboundAssistIntel({events,playerId,playerName,mode="ass
  const filtered=selected.filter(e=>!cutoff||cutoff.has(e.game_date));
  const zones=ZONES.map(zone=>({zone,count:filtered.filter(e=>mode==="assists"?zoneLabel(e.context_zone)===zone:(zoneLabel(e.missed_shot_context?.shot_zone)===zone)).length})).filter(x=>x.count).sort((a,b)=>b.count-a.count);
  const total=filtered.length;
+ const peak=Math.max(1,...zones.filter(z=>COURT_ZONE_IDS[z.zone]).map(z=>z.count));
  const courtZones=zones.filter(z=>COURT_ZONE_IDS[z.zone]).map(z=>({
   id:COURT_ZONE_IDS[z.zone],label:z.zone,fga:z.count,fgPct:total?z.count/total*100:null,
-  difficulty:mode==="assists"?"ASSISTED SHOTS":"MISSED-SHOT CONTEXT",color:"#4285b8"
+  difficulty:mode==="assists"?"ASSISTED SHOTS":"MISSED-SHOT CONTEXT",color:z.count/peak>=0.67?"#45c995":z.count/peak>=0.34?"#e9c65d":"#b91c3c"
  }));
  const teammates=mode==="assists"?Object.values(filtered.reduce((acc,e)=>{const n=e.teammate_name||"Unknown teammate";acc[n]??={name:n,count:0,zones:{}};acc[n].count++;const z=zoneLabel(e.context_zone);acc[n].zones[z]=(acc[n].zones[z]||0)+1;return acc;},{})).sort((a,b)=>b.count-a.count):[];
  const offensive=filtered.filter(e=>e.rebound_type==="offensive").length;
