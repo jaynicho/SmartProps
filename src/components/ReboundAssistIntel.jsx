@@ -20,12 +20,12 @@ export default function ReboundAssistIntel({events,playerId,playerName,mode="ass
  const dates=[...new Set(selected.map(e=>e.game_date).filter(Boolean))].sort().reverse();
  const cutoff=windowKey==="last20"?new Set(dates.slice(0,20)):null;
  const filtered=selected.filter(e=>!cutoff||cutoff.has(e.game_date));
- const zones=ZONES.map(zone=>({zone,count:filtered.filter(e=>mode==="assists"?zoneLabel(e.context_zone)===zone:(zoneLabel(e.missed_shot_context?.shot_zone)===zone)).length})).filter(x=>x.count).sort((a,b)=>b.count-a.count);
+ const zones=ZONES.map(zone=>({zone,count:filtered.filter(e=>mode==="assists"?zoneLabel(e.context_zone)===zone:(zoneLabel(e.missed_shot_context?.shot_zone)===zone)).length})).sort((a,b)=>b.count-a.count);
  const total=filtered.length;
  const peak=Math.max(1,...zones.filter(z=>COURT_ZONE_IDS[z.zone]).map(z=>z.count));
  const courtZones=zones.filter(z=>COURT_ZONE_IDS[z.zone]).map(z=>({
   id:COURT_ZONE_IDS[z.zone],label:z.zone,fga:z.count,fgPct:total?z.count/total*100:null,
-  difficulty:mode==="assists"?"ASSISTED SHOTS":"MISSED-SHOT CONTEXT",color:z.count/peak>=0.67?"#45c995":z.count/peak>=0.34?"#e9c65d":"#b91c3c"
+  difficulty:mode==="assists"?"ASSISTED SHOTS":"MISSED-SHOT CONTEXT",color:z.count===0?"#cbd5e1":z.count/peak>=0.67?"#45c995":z.count/peak>=0.34?"#e9c65d":"#b91c3c"
  }));
  const teammates=mode==="assists"?Object.values(filtered.reduce((acc,e)=>{const n=e.teammate_name||"Unknown teammate";acc[n]??={name:n,count:0,zones:{}};acc[n].count++;const z=zoneLabel(e.context_zone);acc[n].zones[z]=(acc[n].zones[z]||0)+1;return acc;},{})).sort((a,b)=>b.count-a.count):[];
  const offensive=filtered.filter(e=>e.rebound_type==="offensive").length;
@@ -36,6 +36,7 @@ export default function ReboundAssistIntel({events,playerId,playerName,mode="ass
   {total===0?<div className="rai-empty">No verified {mode} events found for this player in the selected window.</div>:<>
    <div className="rai-section-title">{mode==="assists"?"ASSISTED SHOT ZONES":"PRECEDING MISSED-SHOT ZONES"}</div>
    <ShotZoneCourt zones={courtZones} title={mode==="assists"?"ASSISTED SHOT LOCATIONS":"REBOUND SHOT CONTEXT"} subtitle={total.toLocaleString()+" events across "+new Set(filtered.map(e=>e.game_id)).size+" games"} metricLabel={mode==="assists"?"AST":"EVENTS"} showRank={false} showLegend={false}/>
+   <div className="rai-note">Green: most frequent · Yellow: moderate · Red: less frequent · Gray: no recorded events</div>
    <div className="rai-zone-list">{zones.map(z=><div className="rai-zone" key={z.zone}><span>{zoneLabel(z.zone)}</span><div className="rai-bar"><i style={{width:(z.count/total*100)+"%"}}/></div><b>{z.count}</b><small>{(z.count/total*100).toFixed(1)}%</small></div>)}</div>
    {mode==="assists"&&<><div className="rai-section-title">TEAMMATES THIS PLAYER SET UP</div><div className="rai-teammates">{teammates.slice(0,12).map(t=><div className="rai-teammate" key={t.name}><b>{t.name}</b><strong>{t.count} AST</strong><small>{Object.entries(t.zones).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([z,n])=>zoneLabel(z)+" "+n).join(" · ")}</small></div>)}</div></>}
   </>}
