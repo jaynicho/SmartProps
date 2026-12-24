@@ -17,7 +17,7 @@ const tierLabel = rank => rank == null ? "UNRANKED" : rank <= 5 ? "TOUGHEST" : r
 
 export default function ESPNCourtZones({ profile, defense, opponentCode, opponentName }) {
   const [windowKey, setWindowKey] = useState("season");
-  const [mode, setMode] = useState("edge");
+  const [mode, setMode] = useState("player");
   const [selected, setSelected] = useState(null);
   const player = profile?.windows?.[windowKey] || profile;
   const normalizedOpponentCode = ({ GS: "GSW", SA: "SAS", NO: "NOP", NY: "NYK", UT: "UTA", UTAH: "UTA", WSH: "WAS" })[opponentCode] || opponentCode;
@@ -27,8 +27,9 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
     const d = opponent?.[z.source] || null;
     const rank = d?.sample_status === "qualified" && Number(d.defensive_rank) >= 1 && Number(d.defensive_rank) <= 30 ? Number(d.defensive_rank) : null;
     const tier = rankTier(rank);
-    const playerPct = p && Number.isFinite(Number(p.fg_pct)) ? Number(p.fg_pct) : null;
-    const color = mode === "player" ? (playerPct == null ? COLORS.unranked : playerPct >= 50 ? COLORS.soft : playerPct >= 38 ? COLORS.middle : COLORS.toughest) : COLORS[tier];
+    const playerPct = p && p.fg_pct != null && Number.isFinite(Number(p.fg_pct)) ? Number(p.fg_pct) : null;
+    const playerColor = playerPct == null ? COLORS.unranked : playerPct >= 50 ? COLORS.soft : playerPct >= 38 ? COLORS.middle : COLORS.toughest;
+    const color = mode === "player" || rank == null ? playerColor : COLORS[tier];
     return { ...z, p, d, rank, tier, playerPct, color };
   }), [player, opponent, mode]);
   const totals = rows.reduce((a, x) => ({ fga: a.fga + (Number(x.p?.fga) || 0), fgm: a.fgm + (Number(x.p?.fgm) || 0) }), { fga: 0, fgm: 0 });
@@ -40,7 +41,7 @@ export default function ESPNCourtZones({ profile, defense, opponentCode, opponen
     fga: Number(x.p?.fga) || 0,
     fgPct: x.playerPct,
     rank: x.rank,
-    difficulty: mode === "player" ? "PLAYER FG%" : tierLabel(x.rank),
+    difficulty: mode === "player" || x.rank == null ? "PLAYER FG%" : tierLabel(x.rank),
     color: x.color || COLORS.unranked
   }));
   const selectedCourtId = rows.find(x => x.key === selected)?.courtId || null;
