@@ -651,7 +651,19 @@ export default function App(){
   const h5=windowHit(5),h10=windowHit(10),h20=windowHit(20);
   const matchupGrade="NOT GRADED";
   const researchExplanation=researchLine===null?"No matching FanDuel line is available for this market. Select a market with a live line to calculate hit rates against its actual price.":projection===null?"A verified projection cannot be calculated because the game log has no usable sample.":`The last ${projectionRows.length} recorded games average ${formatMarketValue(projection)} ${selectedProfileMarket.unit}. The current FanDuel line is ${researchLine}. ${h10?.count?`The player cleared it in ${h10.hits} of ${h10.count} decided L10 games (${h10.pct}%).`:"There is not enough recent game-log data to calculate an L10 hit rate."} This is a recent-form baseline, not a predictive model.`;
-  return <div className="pm-profile"><div className="pm-profile-crumb"><button className="pm-crumb-back" onClick={()=>navigateSection("Player Props")}>← BACK TO PLAYER PROPS</button><span>/</span><b>{player.player.toUpperCase()}</b></div>
+  return <div className="pm-profile"><div className="pm-profile-crumb"><button className="pm-crumb-back" onClick={()=>{if(game&&cs.length===2){const names=cs.map(teamName);navigateGame(names[0],names[1]);}else navigateSection("Player Props");}}>← {game?"BACK TO MATCHUP":"BACK TO PLAYER PROPS"}</button><span>/</span><b>{player.player.toUpperCase()}</b></div>
+  <section className="panel" style={{marginBottom:12,padding:12}}>
+   <div className="eyebrow" style={{marginBottom:8}}>SWITCH PLAYER</div>
+   <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:8}}>
+    {[player.team,opponent].filter(Boolean).map(team=><label key={team} style={{display:"grid",gap:4,fontSize:12,fontWeight:700}}>
+     {team===player.team?"Teammates":"Opponents"} · {team}
+     <select className="select" value={team===player.team?String(player.player_id):""} onChange={e=>{if(e.target.value)selectPlayer(e.target.value,"Player Profile");}}>
+      <option value="" disabled>Select player</option>
+      {roster.filter(p=>p.team===team&&seasonMap.has(String(p.id||p.player_id))).sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(p=><option key={p.id||p.player_id} value={String(p.id||p.player_id)}>{p.name} · {p.position||"—"}</option>)}
+     </select>
+    </label>)}
+   </div>
+  </section>
   <section className="pm-player-hero pm-player-banner" style={{"--team-accent":teamAccent}}><div className="pm-avatar pm-player-photo"><span className="pm-photo-fallback">#{jerseyNumber||"—"}</span><img src={`https://a.espncdn.com/i/headshots/nba/players/full/${player.player_id}.png`} alt={`${player.player} portrait`} onError={e=>{e.currentTarget.style.display="none";e.currentTarget.parentElement.classList.add("photo-missing");}}/></div><div className="pm-player-identity"><div className="eyebrow">PLAYER PROFILE / 2026–27</div><h2>{player.player}</h2><p>{player.team} · {player.position||"NBA"} · {player.games_played||0} games {opponent?"· vs "+opponent:""}</p><div className="pm-banner-meta"><span>#{jerseyNumber||"—"} JERSEY</span><span>{teamAbbr}</span><span>{opponent?"VS "+(abbr||"OPP"):"NO GAME"}</span></div></div><div className="pm-banner-team"><img src={`https://a.espncdn.com/i/teamlogos/nba/500/${String(teamAbbr).toLowerCase()}.png`} alt={`${player.team} logo`} onError={e=>{e.currentTarget.style.display="none";}}/><b>{teamAbbr}</b></div></section>
   
   <PlayerDvpSummary player={player} opponent={opponent} positionDefenseRows={positionDefenseRows} hasPositionEvidence={playerHasPositionEvidence} dvpPosition={playerDvpPosition} market={profileMarket} line={researchLine} marketValues={marketRows.map(marketValue)}/>
