@@ -35,7 +35,7 @@ const normalize = v => String(v || "").toLowerCase().replace(/[^a-z0-9]/g,"");
 const dateKey = value => value ? new Date(value).toLocaleDateString("en-CA",{timeZone:"America/Toronto"}) : "";
 const marketSets = {
   QB: [["passingYards","Passing yards"],["passingTD","Passing TDs"],["completions","Completions"],["attempts","Pass attempts"],["rushingYards","Rushing yards"],["interceptions","Interceptions"]],
-  RB: [["rushReceivingYards","Rush + receiving yards"],["rushingYards","Rushing yards"],["rushingAttempts","Carries"],["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingTD","Rushing TDs"]],
+  RB: [["rushingYards","Rushing yards"],["rushingAttempts","Carries"],["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingTD","Rushing TDs"]],
   FB: [["rushReceivingYards","Rush + receiving yards"],["rushingYards","Rushing yards"],["rushingAttempts","Carries"],["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingTD","Rushing TDs"]],
   WR: [["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingYards","Rushing yards"],["receivingTD","Receiving TDs"]],
   TE: [["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingYards","Rushing yards"],["receivingTD","Receiving TDs"]]
