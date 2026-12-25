@@ -160,7 +160,7 @@ export function buildNFLAnalytics(games, meta = {}, slateGames = []) {
     for (const n of [3,5,10,15,20]) windows["L"+n] = summarizeGames(rows.slice(0,n));
     players.push({
       playerId, player: latest.player, position: latest.position, team: latest.team, teamId: latest.teamId, teamAbbreviation: latest.teamAbbreviation,
-      opponent: latest.opponent, games: rows, season: summarizeGames(rows), windows
+      opponent: latest.opponent, games: rows, historicalGames: prior[playerId] || [], season: summarizeGames(rows), windows
     });
   }
   players.sort((a,b) => a.player.localeCompare(b.player));
@@ -186,10 +186,10 @@ export function buildNFLAnalytics(games, meta = {}, slateGames = []) {
   });
   return {
     schemaVersion: 1,
-    meta: { sport: "NFL", season: YEAR, source: "ESPN public NFL game summaries", generatedAt: new Date().toISOString(),
+    meta: { sport: "NFL", season, priorSeason: season - 1, source: "ESPN public NFL game summaries", generatedAt: new Date().toISOString(),
       completedGames: new Set(games.map(g=>g.gameId)).size, playerGameRows: games.length, playerCount: players.length,
       propsLinesStatus: "unavailable", depthChartsStatus: "ESPN public team depth charts", limitations: "Historical player game logs and opponent-position allowances; projected starters are based on ESPN team depth-chart rank and are not official game-day confirmations. No verified FanDuel player prop lines are included.", ...meta },
-    players, defenses, slateGames
+    priorSeasonGames: prior, players, defenses, slateGames
   };
 }
 
@@ -285,6 +285,26 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
     const game = { id: String(event.id), date: event.date, status: event.status?.type?.detail || "", competitors: competitors.map(c => ({team:c.team,opponent:c.opponent})) };
     return parseNFLBoxscore(summary, game, positionByPlayer);
   });
+  // Keep prior-season logs separate from current-season form and defense rankings.
+  // Reuse the previous snapshot after the first successful historical backfill.
+  let prior = {};
+  try {
+    const saved = JSON.parse(await fs.promises.readFile(output, "utf8"));
+    if (Number(saved.meta?.priorSeason) === season - 1 && saved.priorSeasonGames) prior = saved.priorSeasonGames;
+  } catch {}
+  if (!Object.keys(prior).length) {
+    const priorBoards = await Promise.all(Array.from({length: WEEKS}, (_, i) =>
+      getJson(SITE + "/scoreboard?seasontype=2&week=" + (i + 1) + "&limit=100&season=" + (season - 1))
+    ));
+    const priorEvents = [...new Map(priorBoards.flatMap(b => b.events || []).filter(e => e.status?.type?.completed === true).map(e => [String(e.id), e])).values()];
+    const priorRows = await mapLimit(priorEvents, CONCURRENCY, async event => {
+      const summary = await getJson(SITE + "/summary?event=" + encodeURIComponent(event.id));
+      const cs = event.competitions?.[0]?.competitors || [];
+      const competitors = cs.map(c => ({team:teamInfo(c.team), opponent:teamInfo(cs.find(o => String(o.id) !== String(c.id))?.team)}));
+      return parseNFLBoxscore(summary, {id:String(event.id), date:event.date, status:event.status?.type?.detail || "", competitors}, positionByPlayer);
+    });
+    for (const row of priorRows.flat()) (prior[row.playerId] ||= []).push(row);
+  }
   const rows = games.flat();
   if (!completed.length || !rows.length) throw new Error("NFL analytics validation failed: ESPN returned no completed games or no parsed player statistics. Existing output was preserved.");
   const slateGames = events.map(event => {
