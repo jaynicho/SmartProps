@@ -3,8 +3,8 @@
   "meta": {
     "sport": "NBA",
     "source": "ESPN public Web API v3 + ESPN position-defense aggregation",
-    "sourceUpdatedAt": "2026-12-25T16:26:22.641Z",
-    "sourceAgeHours": 0.41,
+    "sourceUpdatedAt": "2026-12-25T17:13:49.328Z",
+    "sourceAgeHours": 0.55,
     "season": 2027,
     "playerCount": 530,
     "gameLogCount": 9258,
@@ -20,20 +20,20 @@
       ],
       "minimumAmericanOdds": -200
     },
-    "contentHash": "bcece88a1eebf6140f890d21b98bdbd0ed19af3fee080ad2c30a7319f12897ee"
+    "contentHash": "e026e6af34ff638a8db4bf2f079968c59c21b602e85154e75700341d60086f2e"
   },
   "schedule": [
     {
       "id": "401909097",
       "name": "San Antonio Spurs at New York Knicks",
       "date": "2026-12-25T17:00Z",
-      "status": "Fri, December 25th at 12:00 PM EST",
+      "status": "9:58 - 1st Quarter",
       "competitions": [
         {
           "competitors": [
             {
               "team": "New York Knicks",
-              "score": "0",
+              "score": "4",
               "home_away": "home"
             },
             {
@@ -282,6 +282,9 @@
                   },
                   "open": {
                     "odds": "-120"
+                  },
+                  "live": {
+                    "odds": "OFF"
                   }
                 },
                 "away": {
@@ -314,6 +317,9 @@
                   },
                   "open": {
                     "odds": "+100"
+                  },
+                  "live": {
+                    "odds": "OFF"
                   }
                 }
               },
@@ -352,6 +358,9 @@
                   "open": {
                     "line": "-1.5",
                     "odds": "-110"
+                  },
+                  "live": {
+                    "odds": "OFF"
                   }
                 },
                 "away": {
@@ -386,6 +395,9 @@
                   "open": {
                     "line": "+1.5",
                     "odds": "-110"
+                  },
+                  "live": {
+                    "odds": "OFF"
                   }
                 }
               },
@@ -424,6 +436,9 @@
                   "open": {
                     "line": "o229.5",
                     "odds": "-110"
+                  },
+                  "live": {
+                    "odds": "OFF"
                   }
                 },
                 "under": {
@@ -458,6 +473,9 @@
                   "open": {
                     "line": "u229.5",
                     "odds": "-110"
+                  },
+                  "live": {
+                    "odds": "OFF"
                   }
                 }
               },
@@ -493,120 +511,122 @@
             {
               "team_id": "18",
               "team": "New York Knicks",
-              "status": "Expected",
-              "confirmed": [],
-              "expected": [
+              "status": "Confirmed",
+              "confirmed": [
                 {
-                  "id": "3147657",
-                  "name": "Mikal Bridges",
-                  "position": "G",
-                  "starts_last5": 5,
-                  "recent_appearances": 5,
-                  "recent_minutes": 36.8,
-                  "injury_status": null,
-                  "started_most_recent": true
+                  "id": "3934719",
+                  "name": "OG Anunoby",
+                  "position": "F"
                 },
                 {
                   "id": "3136195",
                   "name": "Karl-Anthony Towns",
-                  "position": "C",
-                  "starts_last5": 5,
-                  "recent_appearances": 5,
-                  "recent_minutes": 34.2,
-                  "injury_status": null,
-                  "started_most_recent": true
+                  "position": "C"
                 },
                 {
                   "id": "3062679",
                   "name": "Josh Hart",
-                  "position": "G",
-                  "starts_last5": 5,
-                  "recent_appearances": 5,
-                  "recent_minutes": 34,
-                  "injury_status": null,
-                  "started_most_recent": true
+                  "position": "G"
                 },
                 {
-                  "id": "3934719",
-                  "name": "OG Anunoby",
-                  "position": "F",
-                  "starts_last5": 5,
-                  "recent_appearances": 5,
-                  "recent_minutes": 32.6,
-                  "injury_status": null,
-                  "started_most_recent": true
+                  "id": "3147657",
+                  "name": "Mikal Bridges",
+                  "position": "G"
                 },
                 {
                   "id": "3934672",
                   "name": "Jalen Brunson",
-                  "position": "G",
-                  "starts_last5": 4,
-                  "recent_appearances": 4,
-                  "recent_minutes": 37.5,
-                  "injury_status": null,
-                  "started_most_recent": true
+                  "position": "G"
                 }
               ],
-              "source": "ESPN recent starters + current injury report + ESPN depth chart fallback"
+              "expected": [
+                {
+                  "id": "3934719",
+                  "name": "OG Anunoby",
+                  "position": "F"
+                },
+                {
+                  "id": "3136195",
+                  "name": "Karl-Anthony Towns",
+                  "position": "C"
+                },
+                {
+                  "id": "3062679",
+                  "name": "Josh Hart",
+                  "position": "G"
+                },
+                {
+                  "id": "3147657",
+                  "name": "Mikal Bridges",
+                  "position": "G"
+                },
+                {
+                  "id": "3934672",
+                  "name": "Jalen Brunson",
+                  "position": "G"
+                }
+              ],
+              "source": "ESPN game summary boxscore"
             },
             {
               "team_id": "24",
               "team": "San Antonio Spurs",
-              "status": "Expected",
-              "confirmed": [],
-              "expected": [
-                {
-                  "id": "5037871",
-                  "name": "Dylan Harper",
-                  "position": "G",
-                  "starts_last5": 5,
-                  "recent_appearances": 5,
-                  "recent_minutes": 33,
-                  "injury_status": null,
-                  "started_most_recent": true
-                },
+              "status": "Confirmed",
+              "confirmed": [
                 {
                   "id": "4592479",
                   "name": "Julian Champagnie",
-                  "position": "F",
-                  "starts_last5": 5,
-                  "recent_appearances": 5,
-                  "recent_minutes": 32.4,
-                  "injury_status": null,
-                  "started_most_recent": true
-                },
-                {
-                  "id": "4845367",
-                  "name": "Stephon Castle",
-                  "position": "G",
-                  "starts_last5": 5,
-                  "recent_appearances": 5,
-                  "recent_minutes": 32,
-                  "injury_status": null,
-                  "started_most_recent": true
+                  "position": "F"
                 },
                 {
                   "id": "5104157",
                   "name": "Victor Wembanyama",
-                  "position": "F",
-                  "starts_last5": 4,
-                  "recent_appearances": 4,
-                  "recent_minutes": 32.5,
-                  "injury_status": null,
-                  "started_most_recent": true
+                  "position": "F"
                 },
                 {
                   "id": "4395630",
                   "name": "Devin Vassell",
-                  "position": "G",
-                  "starts_last5": 4,
-                  "recent_appearances": 4,
-                  "recent_minutes": 31.2,
-                  "injury_status": null,
-                  "started_most_recent": true
+                  "position": "G"
+                },
+                {
+                  "id": "4845367",
+                  "name": "Stephon Castle",
+                  "position": "G"
+                },
+                {
+                  "id": "5037871",
+                  "name": "Dylan Harper",
+                  "position": "G"
                 }
               ],
-              "source": "ESPN recent starters + current injury report + ESPN depth chart fallback"
+              "expected": [
+                {
+                  "id": "4592479",
+                  "name": "Julian Champagnie",
+                  "position": "F"
+                },
+                {
+                  "id": "5104157",
+                  "name": "Victor Wembanyama",
+                  "position": "F"
+                },
+                {
+                  "id": "4395630",
+                  "name": "Devin Vassell",
+                  "position": "G"
+                },
+                {
+                  "id": "4845367",
+                  "name": "Stephon Castle",
+                  "position": "G"
+                },
+                {
+                  "id": "5037871",
+                  "name": "Dylan Harper",
+                  "position": "G"
+                }
+              ],
+              "source": "ESPN game summary boxscore"
             }
           ]
         }
@@ -2420,10 +2440,10 @@
                 ]
               },
               "details": "DEN -4.5",
-              "overUnder": 236.5,
+              "overUnder": 235.5,
               "spread": 4.5,
-              "overOdds": -106,
-              "underOdds": -114,
+              "overOdds": -113,
+              "underOdds": -107,
               "awayTeamOdds": {
                 "favorite": true,
                 "underdog": false,
@@ -2550,7 +2570,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34510099%3Foutcomes%3D0OU85841559O23650_1",
+                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34510099%3Foutcomes%3D0OU85841559O23550_1",
                   "text": "Over Odds",
                   "shortText": "Over Odds",
                   "isExternal": true,
@@ -2563,7 +2583,7 @@
                       "gameId": 401909101,
                       "betSide": "over",
                       "betType": "straight",
-                      "betDetails": "Over:236.5"
+                      "betDetails": "Over:235.5"
                     }
                   }
                 },
@@ -2574,7 +2594,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34510099%3Foutcomes%3D0OU85841559U23650_3",
+                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34510099%3Foutcomes%3D0OU85841559U23550_3",
                   "text": "Under Odds",
                   "shortText": "Under Odds",
                   "isExternal": true,
@@ -2587,7 +2607,7 @@
                       "gameId": 401909101,
                       "betSide": "under",
                       "betType": "straight",
-                      "betDetails": "Under:236.5"
+                      "betDetails": "Under:235.5"
                     }
                   }
                 },
@@ -2750,8 +2770,8 @@
                 "shortDisplayName": "Total",
                 "over": {
                   "close": {
-                    "line": "o236.5",
-                    "odds": "-106",
+                    "line": "o235.5",
+                    "odds": "-113",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2759,7 +2779,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34510099%3Foutcomes%3D0OU85841559O23650_1",
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34510099%3Foutcomes%3D0OU85841559O23550_1",
                       "text": "Over Odds",
                       "shortText": "Over Odds",
                       "isExternal": true,
@@ -2772,7 +2792,7 @@
                           "gameId": 401909101,
                           "betSide": "over",
                           "betType": "straight",
-                          "betDetails": "Over:236.5"
+                          "betDetails": "Over:235.5"
                         }
                       }
                     }
@@ -2784,8 +2804,8 @@
                 },
                 "under": {
                   "close": {
-                    "line": "u236.5",
-                    "odds": "-114",
+                    "line": "u235.5",
+                    "odds": "-107",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2793,7 +2813,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34510099%3Foutcomes%3D0OU85841559U23650_3",
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34510099%3Foutcomes%3D0OU85841559U23550_3",
                       "text": "Under Odds",
                       "shortText": "Under Odds",
                       "isExternal": true,
@@ -2806,7 +2826,7 @@
                           "gameId": 401909101,
                           "betSide": "under",
                           "betType": "straight",
-                          "betDetails": "Under:236.5"
+                          "betDetails": "Under:235.5"
                         }
                       }
                     }
