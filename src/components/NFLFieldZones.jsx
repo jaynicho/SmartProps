@@ -9,10 +9,18 @@ export default function NFLFieldZones({player}) {
   const [kind,setKind]=useState(player?.position==="QB"?"passing":(["RB","FB"].includes(player?.position)?"rushing":"receiving"));
   useEffect(()=>{let live=true;fetch(import.meta.env.BASE_URL+"data/nfl-field-zones.json").then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(live)setData(d)}).catch(()=>{if(live)setFailed(true)});return()=>{live=false}},[]);
   const match=useMemo(()=>{
-    const entries=Object.entries(data?.players||{}).filter(([,p])=>normalize(p.name)===normalize(player?.player));
+    const entries=Object.entries(data?.players||{});
+    const full=normalize(player?.player);
     const team=String(player?.teamAbbreviation||"").toUpperCase();
-    if(entries.length===1)return entries[0][1];
-    if(team){const filtered=entries.filter(([,p])=>Object.values(p.games||{}).some(g=>g.team===team));if(filtered.length===1)return filtered[0][1];}
+    const teamMatches=entries.filter(([,p])=>team && Object.values(p.games||{}).some(g=>g.team===team));
+    const exact=entries.filter(([,p])=>normalize(p.name)===full);
+    if(exact.length===1)return exact[0][1];
+    const parts=String(player?.player||"").trim().split(/\s+/);
+    const surname=normalize(parts.slice(1).join(" "));
+    const initial=normalize(parts[0]).slice(0,1);
+    const abbreviated=initial+surname;
+    const candidates=teamMatches.filter(([,p])=>normalize(p.name)===abbreviated);
+    if(candidates.length===1)return candidates[0][1];
     return null;
   },[data,player]);
   const games=Object.values(match?.games||{}).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
