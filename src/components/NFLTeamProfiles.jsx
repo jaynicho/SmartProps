@@ -323,7 +323,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         {activeMarket==="rushReceivingYards" && <div style={{...sectionCard,marginTop:10}}>
           <div style={{fontWeight:900,color:"#075985",marginBottom:8}}>RUSH / RECEIVING BREAKDOWN</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:6}}>
-            {[["Season",games],["L5",windows.L5],["L10",windows.L10],["H2H",h2hGames]].map(([label,rows])=><div key={label} style={metricCard}>
+            {[["Season",games],["L5",windows.L5],["L10",windows.L10]].map(([label,rows])=><div key={label} style={metricCard}>
               <b>{label}</b><div>Rush: {fmt(average(rows,"rushingYards"))}</div>
               <div>Rec: {fmt(average(rows,"receivingYards"))}</div>
               <div style={{fontWeight:900}}>Total: {fmt(average(rows,"rushReceivingYards"))}</div>
