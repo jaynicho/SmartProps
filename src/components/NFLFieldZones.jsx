@@ -46,7 +46,7 @@ export default function NFLFieldZones({player,teamAbbreviation}) {
         <div style={{textAlign:"center",color:"#334155",fontSize:10,fontWeight:800,marginBottom:5}}>↑ OFFENSE DIRECTION</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:4}}>
           {lanes.map(l=><div key={l} style={{textAlign:"center",color:"#334155",fontSize:11,fontWeight:800}}>{l.toUpperCase()}</div>)}
-          {rows.map(([band,label])=>lanes.map(l=>{const n=actualCounts[band+"_"+l]||0;return <div key={band+l} style={{background:shade(n),borderRadius:5,minHeight:54,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",color:"#111827",textShadow:"none",fontWeight:800}}><span style={{fontSize:10}}>{label}</span><span style={{fontSize:16}}>{n}</span><span style={{fontSize:10}}>{Math.round(n/sum*100)}%</span></div>;}))}
+          {rows.map(([band,label])=>lanes.map(l=>{const n=(active==="rushing"?actualCounts[l+"_"+band]:actualCounts[band+"_"+l])||0;return <div key={band+l} style={{background:shade(n),borderRadius:5,minHeight:54,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",color:"#111827",textShadow:"none",fontWeight:800}}><span style={{fontSize:10}}>{label}</span><span style={{fontSize:16}}>{n}</span><span style={{fontSize:10}}>{Math.round(n/sum*100)}%</span></div>;}))}
         </div>
       </div>
       <div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:11,marginTop:8}}>{[["#dc2626","Low"],["#eab308","Medium"],["#16a34a","High"]].map(([c,t])=><span key={t}><span style={{display:"inline-block",width:10,height:10,borderRadius:2,background:c,marginRight:4}}/>{t} frequency</span>)}</div>
