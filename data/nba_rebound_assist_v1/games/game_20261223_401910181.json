@@ -1,0 +1,3689 @@
+{
+  "game_id": "401910181",
+  "game_date": "2026-12-23",
+  "source": "ESPN NBA Site API v2",
+  "events": [
+    {
+      "event_id": "401910181:2:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 2,
+      "period": 1,
+      "clock": "11:42",
+      "player_id": "4433247",
+      "player_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 150.0,
+          "y": 60.0
+        },
+        "shot_event_index": 1
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jonathan Kuminga offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:5:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 5,
+      "period": 1,
+      "clock": "11:40",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:7:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 7,
+      "period": 1,
+      "clock": "11:20",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "3134907",
+        "shooter_name": "Kyle Kuzma",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -70.0,
+          "y": 140.0
+        },
+        "shot_event_index": 6
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LaMelo Ball defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:9:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 9,
+      "period": 1,
+      "clock": "10:52",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "teammate_id": "4397233",
+      "teammate_name": "Pete Nance",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 240.0,
+        "y": 40.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Pete Nance makes 24-foot three point jumper (Brayden Burries assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:10:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 10,
+      "period": 1,
+      "clock": "10:43",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -30.0,
+        "y": 60.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 8-foot floating jump shot (Ayo Dosunmu assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:13:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 13,
+      "period": 1,
+      "clock": "10:19",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 50.0,
+          "y": 240.0
+        },
+        "shot_event_index": 12
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kyle Kuzma defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:14:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 14,
+      "period": 1,
+      "clock": "10:04",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "teammate_id": "3134907",
+      "teammate_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyle Kuzma makes 2-foot layup (Ryan Rollins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:16:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 16,
+      "period": 1,
+      "clock": "9:50",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4433247",
+        "shooter_name": "Jonathan Kuminga",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -20.0
+        },
+        "shot_event_index": 15
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brayden Burries defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:18:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 18,
+      "period": 1,
+      "clock": "9:38",
+      "player_id": "4433247",
+      "player_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "5082206",
+        "shooter_name": "Brayden Burries",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 10.0,
+          "y": 90.0
+        },
+        "shot_event_index": 17
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jonathan Kuminga defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:19:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 19,
+      "period": 1,
+      "clock": "9:30",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "teammate_id": "3032976",
+      "teammate_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rudy Gobert makes layup (Ayo Dosunmu assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:26:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 26,
+      "period": 1,
+      "clock": "9:23",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -30.0,
+          "y": 100.0
+        },
+        "shot_event_index": 25
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:30:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 30,
+      "period": 1,
+      "clock": "9:03",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -20.0,
+          "y": 70.0
+        },
+        "shot_event_index": 29
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:31:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 31,
+      "period": 1,
+      "clock": "8:52",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "teammate_id": "3032976",
+      "teammate_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rudy Gobert makes dunk (Ayo Dosunmu assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:33:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 33,
+      "period": 1,
+      "clock": "8:25",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "3134907",
+        "shooter_name": "Kyle Kuzma",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -110.0,
+          "y": 40.0
+        },
+        "shot_event_index": 32
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:35:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 35,
+      "period": 1,
+      "clock": "8:20",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 10.0
+        },
+        "shot_event_index": 34
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:37:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 37,
+      "period": 1,
+      "clock": "8:03",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "5082206",
+        "shooter_name": "Brayden Burries",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 140.0,
+          "y": 220.0
+        },
+        "shot_event_index": 36
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ryan Rollins offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:42:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 42,
+      "period": 1,
+      "clock": "7:29",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 70.0,
+          "y": 110.0
+        },
+        "shot_event_index": 41
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kyle Kuzma defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:44:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 44,
+      "period": 1,
+      "clock": "7:03",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "5082206",
+        "shooter_name": "Brayden Burries",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -180.0,
+          "y": 190.0
+        },
+        "shot_event_index": 43
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaden McDaniels defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:46:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 46,
+      "period": 1,
+      "clock": "6:55",
+      "player_id": "4397233",
+      "player_name": "Pete Nance",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 30.0,
+          "y": 240.0
+        },
+        "shot_event_index": 45
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pete Nance defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:50:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 50,
+      "period": 1,
+      "clock": "6:39",
+      "player_id": "4397475",
+      "player_name": "AJ Green",
+      "teammate_id": "3134907",
+      "teammate_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 230.0,
+        "y": 70.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyle Kuzma makes 24-foot three point jumper (AJ Green assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:55:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 55,
+      "period": 1,
+      "clock": "6:04",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 0.0,
+          "y": 80.0
+        },
+        "shot_event_index": 54
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:57:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 57,
+      "period": 1,
+      "clock": "5:46",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "3032976",
+      "teammate_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rudy Gobert makes layup (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:62:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 62,
+      "period": 1,
+      "clock": "5:18",
+      "player_id": "4997526",
+      "player_name": "Ousmane Dieng",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes 1-foot alley oop dunk (Ousmane Dieng assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:64:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 64,
+      "period": 1,
+      "clock": "5:06",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -170.0,
+          "y": 160.0
+        },
+        "shot_event_index": 63
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:68:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 68,
+      "period": 1,
+      "clock": "4:36",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": 20.0
+        },
+        "shot_event_index": 67
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kyle Kuzma offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:71:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 71,
+      "period": 1,
+      "clock": "4:21",
+      "player_id": "4397475",
+      "player_name": "AJ Green",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4592492",
+        "shooter_name": "Bones Hyland",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -130.0,
+          "y": 200.0
+        },
+        "shot_event_index": 70
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "AJ Green defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:72:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 72,
+      "period": 1,
+      "clock": "4:08",
+      "player_id": "4397475",
+      "player_name": "AJ Green",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes 2-foot driving dunk (AJ Green assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:73:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 73,
+      "period": 1,
+      "clock": "3:54",
+      "player_id": "4592492",
+      "player_name": "Bones Hyland",
+      "teammate_id": "4433247",
+      "teammate_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -20.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jonathan Kuminga makes driving layup (Bones Hyland assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:75:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 75,
+      "period": 1,
+      "clock": "3:31",
+      "player_id": "4592492",
+      "player_name": "Bones Hyland",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 20.0,
+          "y": 260.0
+        },
+        "shot_event_index": 74
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bones Hyland defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:76:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 76,
+      "period": 1,
+      "clock": "3:23",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "teammate_id": "4433247",
+      "teammate_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jonathan Kuminga makes driving layup (Jaden McDaniels assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:77:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 77,
+      "period": 1,
+      "clock": "3:05",
+      "player_id": "4997526",
+      "player_name": "Ousmane Dieng",
+      "teammate_id": "3134907",
+      "teammate_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -20.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyle Kuzma makes 2-foot dunk (Ousmane Dieng assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:88:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 88,
+      "period": 1,
+      "clock": "2:06",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "teammate_id": "4592492",
+      "teammate_name": "Bones Hyland",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -160.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bones Hyland makes 27-foot three point jumper (Ayo Dosunmu assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:93:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 93,
+      "period": 1,
+      "clock": "1:55",
+      "player_id": "4432247",
+      "player_name": "Jaylen Clark",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Clark defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:94:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 94,
+      "period": 1,
+      "clock": "1:45",
+      "player_id": "4432247",
+      "player_name": "Jaylen Clark",
+      "teammate_id": "3136196",
+      "teammate_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 130.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Trey Lyles makes 25-foot three point jumper (Jaylen Clark assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:96:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 96,
+      "period": 1,
+      "clock": "1:25",
+      "player_id": "4592492",
+      "player_name": "Bones Hyland",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4397475",
+        "shooter_name": "AJ Green",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -190.0,
+          "y": 190.0
+        },
+        "shot_event_index": 95
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bones Hyland defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:98:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 98,
+      "period": 1,
+      "clock": "1:12",
+      "player_id": "4277922",
+      "player_name": "Jericho Sims",
+      "teammate_id": "4397475",
+      "teammate_name": "AJ Green",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -240.0,
+        "y": 30.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "AJ Green makes 24-foot three point jumper (Jericho Sims assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:100:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 100,
+      "period": 1,
+      "clock": "55.9",
+      "player_id": "4432247",
+      "player_name": "Jaylen Clark",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4432247",
+        "shooter_name": "Jaylen Clark",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -110.0,
+          "y": 40.0
+        },
+        "shot_event_index": 99
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Clark offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:104:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 104,
+      "period": 1,
+      "clock": "25.6",
+      "player_id": "4432247",
+      "player_name": "Jaylen Clark",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4997526",
+        "shooter_name": "Ousmane Dieng",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 10.0
+        },
+        "shot_event_index": 103
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Clark defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:109:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 109,
+      "period": 1,
+      "clock": "0.3",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "3136196",
+        "shooter_name": "Trey Lyles",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": 80.0
+        },
+        "shot_event_index": 108
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ryan Rollins defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:114:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 114,
+      "period": 2,
+      "clock": "11:37",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4997526",
+        "shooter_name": "Ousmane Dieng",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -120.0,
+          "y": 220.0
+        },
+        "shot_event_index": 113
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:115:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 115,
+      "period": 2,
+      "clock": "11:26",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4592492",
+      "teammate_name": "Bones Hyland",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -230.0,
+        "y": 50.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bones Hyland makes 24-foot three point jumper (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:118:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 118,
+      "period": 2,
+      "clock": "10:59",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "3136196",
+        "shooter_name": "Trey Lyles",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 150.0,
+          "y": 210.0
+        },
+        "shot_event_index": 117
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:120:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 120,
+      "period": 2,
+      "clock": "10:54",
+      "player_id": "4592492",
+      "player_name": "Bones Hyland",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4592492",
+        "shooter_name": "Bones Hyland",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -190.0,
+          "y": 170.0
+        },
+        "shot_event_index": 119
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bones Hyland offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:123:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 123,
+      "period": 2,
+      "clock": "10:31",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "5082206",
+        "shooter_name": "Brayden Burries",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -140.0,
+          "y": 10.0
+        },
+        "shot_event_index": 122
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:124:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 124,
+      "period": 2,
+      "clock": "10:09",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "teammate_id": "3136196",
+      "teammate_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -40.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Trey Lyles makes 3-foot layup (Rudy Gobert assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:126:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 126,
+      "period": 2,
+      "clock": "9:46",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4997526",
+        "shooter_name": "Ousmane Dieng",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -110.0,
+          "y": 70.0
+        },
+        "shot_event_index": 125
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:128:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 128,
+      "period": 2,
+      "clock": "9:33",
+      "player_id": "4277922",
+      "player_name": "Jericho Sims",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432247",
+        "shooter_name": "Jaylen Clark",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -150.0,
+          "y": 210.0
+        },
+        "shot_event_index": 127
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jericho Sims defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:134:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 134,
+      "period": 2,
+      "clock": "9:03",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "teammate_id": "4397475",
+      "teammate_name": "AJ Green",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 20.0,
+        "y": 300.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "AJ Green makes 30-foot three point jumper (Kyle Kuzma assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:136:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 136,
+      "period": 2,
+      "clock": "8:40",
+      "player_id": "3136196",
+      "player_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4592492",
+        "shooter_name": "Bones Hyland",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 160.0,
+          "y": 200.0
+        },
+        "shot_event_index": 135
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Trey Lyles offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:139:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 139,
+      "period": 2,
+      "clock": "8:21",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4397233",
+        "shooter_name": "Pete Nance",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 20.0
+        },
+        "shot_event_index": 138
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:147:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 147,
+      "period": 2,
+      "clock": "7:43",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "5105623",
+        "shooter_name": "Kel'el Ware",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 80.0,
+          "y": 260.0
+        },
+        "shot_event_index": 146
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kyle Kuzma offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:149:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 149,
+      "period": 2,
+      "clock": "7:24",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -50.0,
+        "y": 10.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 5-foot two point shot (Zyon Pullin assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:151:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 151,
+      "period": 2,
+      "clock": "7:06",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4397233",
+        "shooter_name": "Pete Nance",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 200.0,
+          "y": 170.0
+        },
+        "shot_event_index": 150
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zyon Pullin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:159:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 159,
+      "period": 2,
+      "clock": "6:35",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes running layup (Zyon Pullin assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:161:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 161,
+      "period": 2,
+      "clock": "6:26",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -20.0,
+          "y": 220.0
+        },
+        "shot_event_index": 160
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:162:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 162,
+      "period": 2,
+      "clock": "6:22",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "teammate_id": "5082206",
+      "teammate_name": "Brayden Burries",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -150.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brayden Burries makes 27-foot three point jumper (Ryan Rollins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:168:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 168,
+      "period": 2,
+      "clock": "5:29",
+      "player_id": "4433247",
+      "player_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4397233",
+        "shooter_name": "Pete Nance",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -10.0,
+          "y": 70.0
+        },
+        "shot_event_index": 167
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jonathan Kuminga defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:177:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 177,
+      "period": 2,
+      "clock": "4:54",
+      "player_id": "3136196",
+      "player_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -200.0,
+          "y": 160.0
+        },
+        "shot_event_index": 176
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Trey Lyles offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:179:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 179,
+      "period": 2,
+      "clock": "4:41",
+      "player_id": "4397233",
+      "player_name": "Pete Nance",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -60.0,
+          "y": 70.0
+        },
+        "shot_event_index": 178
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pete Nance defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:186:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 186,
+      "period": 2,
+      "clock": "4:34",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaden McDaniels defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:189:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 189,
+      "period": 2,
+      "clock": "4:02",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "3134907",
+        "shooter_name": "Kyle Kuzma",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 0.0,
+          "y": 70.0
+        },
+        "shot_event_index": 188
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kyle Kuzma offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:191:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 191,
+      "period": 2,
+      "clock": "4:01",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "3134907",
+        "shooter_name": "Kyle Kuzma",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 30.0,
+          "y": 0.0
+        },
+        "shot_event_index": 190
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zyon Pullin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:193:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 193,
+      "period": 2,
+      "clock": "3:54",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 160.0,
+          "y": 190.0
+        },
+        "shot_event_index": 192
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ryan Rollins defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:195:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 195,
+      "period": 2,
+      "clock": "3:33",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "teammate_id": "4433247",
+      "teammate_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -210.0,
+        "y": 140.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jonathan Kuminga makes 25-foot three point jumper (Zyon Pullin assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:203:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 203,
+      "period": 2,
+      "clock": "2:48",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -30.0,
+          "y": 250.0
+        },
+        "shot_event_index": 202
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:207:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 207,
+      "period": 2,
+      "clock": "2:33",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -170.0,
+          "y": 190.0
+        },
+        "shot_event_index": 206
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:209:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 209,
+      "period": 2,
+      "clock": "2:24",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "5105623",
+        "shooter_name": "Kel'el Ware",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -50.0,
+          "y": 50.0
+        },
+        "shot_event_index": 208
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaden McDaniels defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:211:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 211,
+      "period": 2,
+      "clock": "2:01",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 100.0,
+          "y": 230.0
+        },
+        "shot_event_index": 210
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:214:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 214,
+      "period": 2,
+      "clock": "1:43",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4397475",
+        "shooter_name": "AJ Green",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -10.0,
+          "y": 280.0
+        },
+        "shot_event_index": 213
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ayo Dosunmu defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:219:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 219,
+      "period": 2,
+      "clock": "1:39",
+      "player_id": "4397475",
+      "player_name": "AJ Green",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "AJ Green defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:222:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 222,
+      "period": 2,
+      "clock": "1:14",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -140.0,
+          "y": 60.0
+        },
+        "shot_event_index": 221
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:224:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 224,
+      "period": 2,
+      "clock": "1:03",
+      "player_id": "4433247",
+      "player_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "5082206",
+        "shooter_name": "Brayden Burries",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 40.0,
+          "y": 10.0
+        },
+        "shot_event_index": 223
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jonathan Kuminga defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:225:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 225,
+      "period": 2,
+      "clock": "58.7",
+      "player_id": "4433247",
+      "player_name": "Jonathan Kuminga",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes 1-foot running dunk (Jonathan Kuminga assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:228:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 228,
+      "period": 2,
+      "clock": "35.2",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "5082206",
+        "shooter_name": "Brayden Burries",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -220.0,
+          "y": 90.0
+        },
+        "shot_event_index": 227
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LaMelo Ball defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:236:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 236,
+      "period": 2,
+      "clock": "6.3",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaden McDaniels defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:244:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 244,
+      "period": 3,
+      "clock": "11:23",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 0.0,
+          "y": 280.0
+        },
+        "shot_event_index": 243
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brayden Burries defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:248:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 248,
+      "period": 3,
+      "clock": "10:56",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -80.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 26-foot three point jumper (Ayo Dosunmu assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:250:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 250,
+      "period": 3,
+      "clock": "10:37",
+      "player_id": "4397233",
+      "player_name": "Pete Nance",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "3134907",
+        "shooter_name": "Kyle Kuzma",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -170.0,
+          "y": 170.0
+        },
+        "shot_event_index": 249
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pete Nance offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:258:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 258,
+      "period": 3,
+      "clock": "10:11",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 20.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes 2-foot running dunk (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:260:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 260,
+      "period": 3,
+      "clock": "9:48",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -160.0,
+          "y": 180.0
+        },
+        "shot_event_index": 259
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:261:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 261,
+      "period": 3,
+      "clock": "9:32",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -60.0,
+        "y": 70.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes 9-foot driving floating jump shot (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:267:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 267,
+      "period": 3,
+      "clock": "8:55",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 0.0,
+          "y": 90.0
+        },
+        "shot_event_index": 266
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:269:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 269,
+      "period": 3,
+      "clock": "8:46",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4397233",
+        "shooter_name": "Pete Nance",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -20.0
+        },
+        "shot_event_index": 268
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:273:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 273,
+      "period": 3,
+      "clock": "8:16",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes 1-foot two point shot (Kyle Kuzma assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:274:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 274,
+      "period": 3,
+      "clock": "7:53",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "3032976",
+      "teammate_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 10.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rudy Gobert makes 3-foot dunk (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:276:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 276,
+      "period": 3,
+      "clock": "7:38",
+      "player_id": "4433247",
+      "player_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "3134907",
+        "shooter_name": "Kyle Kuzma",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -20.0
+        },
+        "shot_event_index": 275
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jonathan Kuminga defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:285:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 285,
+      "period": 3,
+      "clock": "6:55",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4433247",
+      "teammate_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jonathan Kuminga makes 2-foot alley oop dunk (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:287:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 287,
+      "period": 3,
+      "clock": "6:29",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": 40.0
+        },
+        "shot_event_index": 286
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LaMelo Ball defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:288:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 288,
+      "period": 3,
+      "clock": "6:22",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4433247",
+      "teammate_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -230.0,
+        "y": 0.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jonathan Kuminga makes 23-foot three point jumper (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:289:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 289,
+      "period": 3,
+      "clock": "6:03",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -130.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes 26-foot three point jumper (Brayden Burries assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:291:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 291,
+      "period": 3,
+      "clock": "5:38",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": 50.0
+        },
+        "shot_event_index": 290
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:299:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 299,
+      "period": 3,
+      "clock": "4:46",
+      "player_id": "4277922",
+      "player_name": "Jericho Sims",
+      "teammate_id": "4591725",
+      "teammate_name": "Ryan Rollins",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ryan Rollins makes driving layup (Jericho Sims assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:300:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 300,
+      "period": 3,
+      "clock": "4:38",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "teammate_id": "4592492",
+      "teammate_name": "Bones Hyland",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -210.0,
+        "y": 140.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bones Hyland makes 25-foot three point step back jumpshot (Rudy Gobert assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:301:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 301,
+      "period": 3,
+      "clock": "4:30",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "teammate_id": "3134907",
+      "teammate_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyle Kuzma makes layup (Ryan Rollins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:306:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 306,
+      "period": 3,
+      "clock": "4:07",
+      "player_id": "3136196",
+      "player_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4592492",
+        "shooter_name": "Bones Hyland",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -170.0,
+          "y": 190.0
+        },
+        "shot_event_index": 305
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Trey Lyles offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:309:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 309,
+      "period": 3,
+      "clock": "3:50",
+      "player_id": "4997526",
+      "player_name": "Ousmane Dieng",
+      "teammate_id": "4397475",
+      "teammate_name": "AJ Green",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -40.0,
+        "y": 260.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "AJ Green makes 26-foot three point jumper (Ousmane Dieng assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:319:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 319,
+      "period": 3,
+      "clock": "2:50",
+      "player_id": "4997526",
+      "player_name": "Ousmane Dieng",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -80.0,
+          "y": 240.0
+        },
+        "shot_event_index": 318
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ousmane Dieng offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:321:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 321,
+      "period": 3,
+      "clock": "2:43",
+      "player_id": "4433247",
+      "player_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 320
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jonathan Kuminga defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:330:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 330,
+      "period": 3,
+      "clock": "2:19",
+      "player_id": "4397475",
+      "player_name": "AJ Green",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "AJ Green defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:331:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 331,
+      "period": 3,
+      "clock": "2:04",
+      "player_id": "4997526",
+      "player_name": "Ousmane Dieng",
+      "teammate_id": "4277922",
+      "teammate_name": "Jericho Sims",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -30.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jericho Sims makes 3-foot alley oop dunk (Ousmane Dieng assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:333:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 333,
+      "period": 3,
+      "clock": "1:50",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4592492",
+        "shooter_name": "Bones Hyland",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -30.0,
+          "y": 280.0
+        },
+        "shot_event_index": 332
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brayden Burries defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:340:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 340,
+      "period": 3,
+      "clock": "1:14",
+      "player_id": "4432247",
+      "player_name": "Jaylen Clark",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4592492",
+        "shooter_name": "Bones Hyland",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 120.0,
+          "y": 20.0
+        },
+        "shot_event_index": 339
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Clark offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:341:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 341,
+      "period": 3,
+      "clock": "1:08",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "teammate_id": "3136196",
+      "teammate_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": -240.0,
+        "y": -30.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Trey Lyles makes 23-foot three pointer (Jaden McDaniels assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:343:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 343,
+      "period": 3,
+      "clock": "43.3",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "5082206",
+        "shooter_name": "Brayden Burries",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 50.0,
+          "y": 260.0
+        },
+        "shot_event_index": 342
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:348:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 348,
+      "period": 3,
+      "clock": "38.0",
+      "player_id": "5214989",
+      "player_name": "Bogoljub Markovic",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bogoljub Markovic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:351:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 351,
+      "period": 3,
+      "clock": "4.1",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4432247",
+        "shooter_name": "Jaylen Clark",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -210.0,
+          "y": 150.0
+        },
+        "shot_event_index": 350
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:353:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 353,
+      "period": 3,
+      "clock": "3.2",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "3032976",
+        "shooter_name": "Rudy Gobert",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 352
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:361:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 361,
+      "period": 4,
+      "clock": "11:43",
+      "player_id": "4397475",
+      "player_name": "AJ Green",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "3136196",
+        "shooter_name": "Trey Lyles",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": -10.0
+        },
+        "shot_event_index": 360
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "AJ Green defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:364:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 364,
+      "period": 4,
+      "clock": "11:09",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 110.0,
+          "y": 220.0
+        },
+        "shot_event_index": 363
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ryan Rollins defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:368:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 368,
+      "period": 4,
+      "clock": "10:30",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 60.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 6-foot two point shot (Rudy Gobert assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:370:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 370,
+      "period": 4,
+      "clock": "10:08",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "5105623",
+        "shooter_name": "Kel'el Ware",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -70.0,
+          "y": 30.0
+        },
+        "shot_event_index": 369
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:372:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 372,
+      "period": 4,
+      "clock": "9:52",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 50.0,
+        "y": 60.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes 7-foot pullup jump shot (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:375:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 375,
+      "period": 4,
+      "clock": "9:39",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes alley oop layup (Kyle Kuzma assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:378:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 378,
+      "period": 4,
+      "clock": "9:13",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4433247",
+        "shooter_name": "Jonathan Kuminga",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 90.0,
+          "y": 30.0
+        },
+        "shot_event_index": 377
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:380:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 380,
+      "period": 4,
+      "clock": "9:03",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4397233",
+        "shooter_name": "Pete Nance",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -40.0
+        },
+        "shot_event_index": 379
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LaMelo Ball defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:383:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 383,
+      "period": 4,
+      "clock": "8:50",
+      "player_id": "4432247",
+      "player_name": "Jaylen Clark",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4397475",
+        "shooter_name": "AJ Green",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 210.0,
+          "y": 160.0
+        },
+        "shot_event_index": 382
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Clark defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:391:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 391,
+      "period": 4,
+      "clock": "8:24",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4433247",
+        "shooter_name": "Jonathan Kuminga",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": 0.0
+        },
+        "shot_event_index": 390
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:399:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 399,
+      "period": 4,
+      "clock": "7:50",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "5082206",
+        "shooter_name": "Brayden Burries",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 70.0,
+          "y": 30.0
+        },
+        "shot_event_index": 398
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LaMelo Ball defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:404:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 404,
+      "period": 4,
+      "clock": "7:23",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "teammate_id": "3032976",
+      "teammate_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rudy Gobert makes alley oop dunk (Ayo Dosunmu assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:407:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 407,
+      "period": 4,
+      "clock": "6:54",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "5105623",
+        "shooter_name": "Kel'el Ware",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -140.0,
+          "y": 210.0
+        },
+        "shot_event_index": 406
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brayden Burries offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:409:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 409,
+      "period": 4,
+      "clock": "6:50",
+      "player_id": "4433247",
+      "player_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "3134907",
+        "shooter_name": "Kyle Kuzma",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 10.0,
+          "y": 250.0
+        },
+        "shot_event_index": 408
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jonathan Kuminga defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:410:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 410,
+      "period": 4,
+      "clock": "6:45",
+      "player_id": "4433247",
+      "player_name": "Jonathan Kuminga",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "MIL",
+      "context_location": {
+        "x": 30.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes two point shot (Jonathan Kuminga assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:417:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 417,
+      "period": 4,
+      "clock": "6:00",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -180.0,
+          "y": 180.0
+        },
+        "shot_event_index": 416
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:419:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 419,
+      "period": 4,
+      "clock": "5:47",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "5082206",
+        "shooter_name": "Brayden Burries",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -10.0
+        },
+        "shot_event_index": 418
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaden McDaniels defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:421:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 421,
+      "period": 4,
+      "clock": "5:44",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4592492",
+        "shooter_name": "Bones Hyland",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 10.0
+        },
+        "shot_event_index": 420
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:423:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 423,
+      "period": 4,
+      "clock": "5:35",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "teammate_id": "5105623",
+      "teammate_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kel'el Ware makes 3-foot dunk (Kyle Kuzma assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:425:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 425,
+      "period": 4,
+      "clock": "5:15",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 0.0
+        },
+        "shot_event_index": 424
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:427:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 427,
+      "period": 4,
+      "clock": "5:09",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "3134907",
+        "shooter_name": "Kyle Kuzma",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 426
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaden McDaniels defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:429:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 429,
+      "period": 4,
+      "clock": "4:56",
+      "player_id": "3134907",
+      "player_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4592492",
+        "shooter_name": "Bones Hyland",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -130.0,
+          "y": 210.0
+        },
+        "shot_event_index": 428
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kyle Kuzma defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:433:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 433,
+      "period": 4,
+      "clock": "4:40",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "teammate_id": "3134907",
+      "teammate_name": "Kyle Kuzma",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kyle Kuzma makes two point shot (Ryan Rollins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:436:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 436,
+      "period": 4,
+      "clock": "4:06",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "3134907",
+        "shooter_name": "Kyle Kuzma",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 120.0,
+          "y": 210.0
+        },
+        "shot_event_index": 435
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:442:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 442,
+      "period": 4,
+      "clock": "3:31",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4397475",
+        "shooter_name": "AJ Green",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 100.0,
+          "y": 230.0
+        },
+        "shot_event_index": 441
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:444:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 444,
+      "period": 4,
+      "clock": "3:23",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4397475",
+        "shooter_name": "AJ Green",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 150.0,
+          "y": 220.0
+        },
+        "shot_event_index": 443
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brayden Burries offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:445:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 445,
+      "period": 4,
+      "clock": "3:18",
+      "player_id": "4397233",
+      "player_name": "Pete Nance",
+      "teammate_id": "4591725",
+      "teammate_name": "Ryan Rollins",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -120.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ryan Rollins makes 26-foot three point jumper (Pete Nance assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:453:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 453,
+      "period": 4,
+      "clock": "2:55",
+      "player_id": "4591725",
+      "player_name": "Ryan Rollins",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 0.0,
+          "y": 50.0
+        },
+        "shot_event_index": 452
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ryan Rollins offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:459:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 459,
+      "period": 4,
+      "clock": "2:39",
+      "player_id": "4397475",
+      "player_name": "AJ Green",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "AJ Green defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:461:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 461,
+      "period": 4,
+      "clock": "2:17",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "5082206",
+        "shooter_name": "Brayden Burries",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 10.0
+        },
+        "shot_event_index": 460
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brayden Burries offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:468:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 468,
+      "period": 4,
+      "clock": "2:14",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:469:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 469,
+      "period": 4,
+      "clock": "2:00",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "teammate_id": "4591725",
+      "teammate_name": "Ryan Rollins",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ryan Rollins makes layup (Kel'el Ware assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:474:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 474,
+      "period": 4,
+      "clock": "1:40",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:475:assist",
+      "event_type": "assist",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 475,
+      "period": 4,
+      "clock": "1:24",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "teammate_id": "5082206",
+      "teammate_name": "Brayden Burries",
+      "team": "MIL",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -60.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brayden Burries makes 8-foot pullup jump shot (Kel'el Ware assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:477:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 477,
+      "period": 4,
+      "clock": "1:01",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 30.0,
+          "y": 10.0
+        },
+        "shot_event_index": 476
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:482:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 482,
+      "period": 4,
+      "clock": "1:01",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:484:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 484,
+      "period": 4,
+      "clock": "43.2",
+      "player_id": "5105623",
+      "player_name": "Kel'el Ware",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4397475",
+        "shooter_name": "AJ Green",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -160.0,
+          "y": 210.0
+        },
+        "shot_event_index": 483
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kel'el Ware offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:486:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 486,
+      "period": 4,
+      "clock": "39.0",
+      "player_id": "5082206",
+      "player_name": "Brayden Burries",
+      "team": "MIL",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 150.0,
+          "y": 200.0
+        },
+        "shot_event_index": 485
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brayden Burries offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:492:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 492,
+      "period": 4,
+      "clock": "29.3",
+      "player_id": "4433247",
+      "player_name": "Jonathan Kuminga",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4591725",
+        "shooter_name": "Ryan Rollins",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": -20.0
+        },
+        "shot_event_index": 491
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jonathan Kuminga defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910181:497:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910181",
+      "game_date": "2026-12-23",
+      "event_index": 497,
+      "period": 4,
+      "clock": "13.5",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "MIL",
+      "missed_shot_context": {
+        "shooter_id": "4397475",
+        "shooter_name": "AJ Green",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 60.0,
+          "y": 250.0
+        },
+        "shot_event_index": 496
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ayo Dosunmu defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    }
+  ]
+}

@@ -1,0 +1,3216 @@
+{
+  "game_id": "401910179",
+  "game_date": "2026-12-23",
+  "source": "ESPN NBA Site API v2",
+  "events": [
+    {
+      "event_id": "401910179:2:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 2,
+      "period": 1,
+      "clock": "11:39",
+      "player_id": "5105637",
+      "player_name": "Adem Bona",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "5124612",
+        "shooter_name": "VJ Edgecombe",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -150.0,
+          "y": 230.0
+        },
+        "shot_event_index": 1
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Adem Bona offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:4:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 4,
+      "period": 1,
+      "clock": "11:36",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "5105637",
+        "shooter_name": "Adem Bona",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 3
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Alperen Sengun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:6:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 6,
+      "period": 1,
+      "clock": "11:13",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4871144",
+        "shooter_name": "Alperen Sengun",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -90.0,
+          "y": -30.0
+        },
+        "shot_event_index": 5
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Brown defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:10:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 10,
+      "period": 1,
+      "clock": "10:36",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "3202",
+        "shooter_name": "Kevin Durant",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 110.0,
+          "y": 100.0
+        },
+        "shot_event_index": 9
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tyrese Maxey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:11:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 11,
+      "period": 1,
+      "clock": "10:30",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "teammate_id": "5124612",
+      "teammate_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "VJ Edgecombe makes two point shot (Tyrese Maxey assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:16:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 16,
+      "period": 1,
+      "clock": "9:54",
+      "player_id": "2991230",
+      "player_name": "Fred VanVleet",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -110.0,
+          "y": 120.0
+        },
+        "shot_event_index": 15
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Fred VanVleet defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:18:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 18,
+      "period": 1,
+      "clock": "9:34",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4871144",
+        "shooter_name": "Alperen Sengun",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 10.0,
+          "y": 50.0
+        },
+        "shot_event_index": 17
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dean Wade defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:20:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 20,
+      "period": 1,
+      "clock": "9:15",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "teammate_id": "5105637",
+      "teammate_name": "Adem Bona",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": -40.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Adem Bona makes 5-foot two point shot (Dean Wade assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:21:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 21,
+      "period": 1,
+      "clock": "9:07",
+      "player_id": "2991230",
+      "player_name": "Fred VanVleet",
+      "teammate_id": "4871144",
+      "teammate_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Alperen Sengun makes driving dunk (Fred VanVleet assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:23:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 23,
+      "period": 1,
+      "clock": "8:53",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 30.0
+        },
+        "shot_event_index": 22
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Alperen Sengun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:26:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 26,
+      "period": 1,
+      "clock": "8:24",
+      "player_id": "3202",
+      "player_name": "Kevin Durant",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3912848",
+        "shooter_name": "Dean Wade",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 40.0,
+          "y": 250.0
+        },
+        "shot_event_index": 25
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kevin Durant defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:28:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 28,
+      "period": 1,
+      "clock": "8:11",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3202",
+        "shooter_name": "Kevin Durant",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -80.0,
+          "y": 230.0
+        },
+        "shot_event_index": 27
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Alperen Sengun offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:29:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 29,
+      "period": 1,
+      "clock": "8:07",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "teammate_id": "2990992",
+      "teammate_name": "Marcus Smart",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 180.0,
+        "y": 200.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Marcus Smart makes 26-foot three point jumper (Alperen Sengun assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:31:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 31,
+      "period": 1,
+      "clock": "7:44",
+      "player_id": "3202",
+      "player_name": "Kevin Durant",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "shot_event_index": 30
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kevin Durant defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:33:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 33,
+      "period": 1,
+      "clock": "7:31",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4871144",
+        "shooter_name": "Alperen Sengun",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": -10.0
+        },
+        "shot_event_index": 32
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Brown defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:37:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 37,
+      "period": 1,
+      "clock": "7:19",
+      "player_id": "4433192",
+      "player_name": "Tari Eason",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": -10.0
+        },
+        "shot_event_index": 36
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tari Eason defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:39:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 39,
+      "period": 1,
+      "clock": "7:08",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4684740",
+        "shooter_name": "Amen Thompson",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 10.0
+        },
+        "shot_event_index": 38
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dean Wade defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:41:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 41,
+      "period": 1,
+      "clock": "6:59",
+      "player_id": "5105637",
+      "player_name": "Adem Bona",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 30.0
+        },
+        "shot_event_index": 40
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Adem Bona offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:44:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 44,
+      "period": 1,
+      "clock": "6:09",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "teammate_id": "5124612",
+      "teammate_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "VJ Edgecombe makes driving dunk (Jaylen Brown assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:57:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 57,
+      "period": 1,
+      "clock": "4:55",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "5124612",
+        "shooter_name": "VJ Edgecombe",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -60.0,
+          "y": 10.0
+        },
+        "shot_event_index": 56
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "VJ Edgecombe offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:59:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 59,
+      "period": 1,
+      "clock": "4:53",
+      "player_id": "4432446",
+      "player_name": "Jabari Walker",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "5124612",
+        "shooter_name": "VJ Edgecombe",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 58
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jabari Walker offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:65:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 65,
+      "period": 1,
+      "clock": "4:16",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -140.0,
+          "y": 230.0
+        },
+        "shot_event_index": 64
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Alperen Sengun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:72:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 72,
+      "period": 1,
+      "clock": "3:51",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "teammate_id": "4870562",
+      "teammate_name": "Dominick Barlow",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Dominick Barlow makes dunk (VJ Edgecombe assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:77:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 77,
+      "period": 1,
+      "clock": "3:15",
+      "player_id": "2991235",
+      "player_name": "Steven Adams",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 20.0,
+          "y": 40.0
+        },
+        "shot_event_index": 76
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Steven Adams defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:80:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 80,
+      "period": 1,
+      "clock": "3:06",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": -10.0
+        },
+        "shot_event_index": 79
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tyrese Maxey offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:81:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 81,
+      "period": 1,
+      "clock": "2:58",
+      "player_id": "2581018",
+      "player_name": "Kentavious Caldwell-Pope",
+      "teammate_id": "4870562",
+      "teammate_name": "Dominick Barlow",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Dominick Barlow makes layup (Kentavious Caldwell-Pope assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:89:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 89,
+      "period": 1,
+      "clock": "1:55",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "3202",
+        "shooter_name": "Kevin Durant",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 90.0,
+          "y": 80.0
+        },
+        "shot_event_index": 88
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tyrese Maxey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:91:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 91,
+      "period": 1,
+      "clock": "1:34",
+      "player_id": "4433192",
+      "player_name": "Tari Eason",
+      "teammate_id": "2990992",
+      "teammate_name": "Marcus Smart",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -240.0,
+        "y": -40.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Marcus Smart makes 24-foot three point jumper (Tari Eason assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:99:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 99,
+      "period": 1,
+      "clock": "1:09",
+      "player_id": "2581018",
+      "player_name": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kentavious Caldwell-Pope defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:101:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 101,
+      "period": 1,
+      "clock": "38.8",
+      "player_id": "3202",
+      "player_name": "Kevin Durant",
+      "teammate_id": "2990992",
+      "teammate_name": "Marcus Smart",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -160.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Marcus Smart makes 25-foot three point jumper (Kevin Durant assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:103:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 103,
+      "period": 1,
+      "clock": "31.2",
+      "player_id": "2990992",
+      "player_name": "Marcus Smart",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 140.0,
+          "y": 230.0
+        },
+        "shot_event_index": 102
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marcus Smart defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:105:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 105,
+      "period": 1,
+      "clock": "6.4",
+      "player_id": "4711272",
+      "player_name": "Reed Sheppard",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "2990992",
+        "shooter_name": "Marcus Smart",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 140.0,
+          "y": 240.0
+        },
+        "shot_event_index": 104
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Reed Sheppard offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:120:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 120,
+      "period": 2,
+      "clock": "11:50",
+      "player_id": "3037789",
+      "player_name": "Bogdan Bogdanovic",
+      "teammate_id": "4433192",
+      "teammate_name": "Tari Eason",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 240.0,
+        "y": -10.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tari Eason makes 24-foot three point jumper (Bogdan Bogdanovic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:126:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 126,
+      "period": 2,
+      "clock": "11:22",
+      "player_id": "3037789",
+      "player_name": "Bogdan Bogdanovic",
+      "teammate_id": "4871144",
+      "teammate_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Alperen Sengun makes layup (Bogdan Bogdanovic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:129:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 129,
+      "period": 2,
+      "clock": "10:46",
+      "player_id": "2581018",
+      "player_name": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4433192",
+        "shooter_name": "Tari Eason",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 10.0,
+          "y": 70.0
+        },
+        "shot_event_index": 128
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kentavious Caldwell-Pope defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:134:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 134,
+      "period": 2,
+      "clock": "10:41",
+      "player_id": "4433192",
+      "player_name": "Tari Eason",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tari Eason defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:138:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 138,
+      "period": 2,
+      "clock": "10:02",
+      "player_id": "2990992",
+      "player_name": "Marcus Smart",
+      "teammate_id": "4684740",
+      "teammate_name": "Amen Thompson",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 240.0,
+        "y": 10.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Amen Thompson makes 23-foot three point jumper (Marcus Smart assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:139:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 139,
+      "period": 2,
+      "clock": "9:48",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "teammate_id": "4431678",
+      "teammate_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tyrese Maxey makes driving layup (Jaylen Brown assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:142:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 142,
+      "period": 2,
+      "clock": "9:27",
+      "player_id": "5105637",
+      "player_name": "Adem Bona",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 20.0,
+          "y": 40.0
+        },
+        "shot_event_index": 141
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Adem Bona offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:148:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 148,
+      "period": 2,
+      "clock": "8:41",
+      "player_id": "4684740",
+      "player_name": "Amen Thompson",
+      "teammate_id": "3037789",
+      "teammate_name": "Bogdan Bogdanovic",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 200.0,
+        "y": 200.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bogdan Bogdanovic makes 28-foot three point jumper (Amen Thompson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:154:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 154,
+      "period": 2,
+      "clock": "8:01",
+      "player_id": "2991235",
+      "player_name": "Steven Adams",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "2581018",
+        "shooter_name": "Kentavious Caldwell-Pope",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -150.0,
+          "y": 210.0
+        },
+        "shot_event_index": 153
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Steven Adams defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:156:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 156,
+      "period": 2,
+      "clock": "7:37",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "teammate_id": "4351851",
+      "teammate_name": "Anfernee Simons",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": -20.0,
+        "y": 260.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Anfernee Simons makes 27-foot three point jumper (Tyrese Maxey assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:162:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 162,
+      "period": 2,
+      "clock": "6:53",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "teammate_id": "3912848",
+      "teammate_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": 240.0,
+        "y": -40.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Dean Wade makes 23-foot three point jumper (VJ Edgecombe assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:163:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 163,
+      "period": 2,
+      "clock": "6:31",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "teammate_id": "4684740",
+      "teammate_name": "Amen Thompson",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -170.0,
+        "y": 180.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Amen Thompson makes 25-foot three point jumper (Alperen Sengun assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:172:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 172,
+      "period": 2,
+      "clock": "5:52",
+      "player_id": "2991235",
+      "player_name": "Steven Adams",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "2991235",
+        "shooter_name": "Steven Adams",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 171
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Steven Adams offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:183:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 183,
+      "period": 2,
+      "clock": "5:14",
+      "player_id": "4711272",
+      "player_name": "Reed Sheppard",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "5124612",
+        "shooter_name": "VJ Edgecombe",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -30.0
+        },
+        "shot_event_index": 182
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Reed Sheppard defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:187:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 187,
+      "period": 2,
+      "clock": "4:56",
+      "player_id": "3202",
+      "player_name": "Kevin Durant",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kevin Durant offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:189:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 189,
+      "period": 2,
+      "clock": "4:47",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "3202",
+        "shooter_name": "Kevin Durant",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -60.0,
+          "y": 130.0
+        },
+        "shot_event_index": 188
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Brown defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:190:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 190,
+      "period": 2,
+      "clock": "4:42",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "teammate_id": "5124612",
+      "teammate_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": -180.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "VJ Edgecombe makes 27-foot three point jumper (Jaylen Brown assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:191:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 191,
+      "period": 2,
+      "clock": "4:23",
+      "player_id": "2991230",
+      "player_name": "Fred VanVleet",
+      "teammate_id": "3202",
+      "teammate_name": "Kevin Durant",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -130.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kevin Durant makes 26-foot three point jumper (Fred VanVleet assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:203:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 203,
+      "period": 2,
+      "clock": "3:04",
+      "player_id": "3202",
+      "player_name": "Kevin Durant",
+      "teammate_id": "2991230",
+      "teammate_name": "Fred VanVleet",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 120.0,
+        "y": 170.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Fred VanVleet makes 22-foot pullup jump shot (Kevin Durant assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:205:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 205,
+      "period": 2,
+      "clock": "2:49",
+      "player_id": "4433192",
+      "player_name": "Tari Eason",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "5124612",
+        "shooter_name": "VJ Edgecombe",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -30.0
+        },
+        "shot_event_index": 204
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tari Eason defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:222:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 222,
+      "period": 2,
+      "clock": "1:03",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4871144",
+        "shooter_name": "Alperen Sengun",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 30.0
+        },
+        "shot_event_index": 221
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Alperen Sengun offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:223:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 223,
+      "period": 2,
+      "clock": "1:01",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "teammate_id": "3202",
+      "teammate_name": "Kevin Durant",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -230.0,
+        "y": -40.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kevin Durant makes 23-foot three point jumper (Alperen Sengun assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:225:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 225,
+      "period": 2,
+      "clock": "49.3",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 130.0
+        },
+        "shot_event_index": 224
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Alperen Sengun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:226:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 226,
+      "period": 2,
+      "clock": "42.5",
+      "player_id": "4684740",
+      "player_name": "Amen Thompson",
+      "teammate_id": "4871144",
+      "teammate_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -150.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Alperen Sengun makes 26-foot three point jumper (Amen Thompson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:228:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 228,
+      "period": 2,
+      "clock": "25.8",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "teammate_id": "3202",
+      "teammate_name": "Kevin Durant",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -50.0,
+        "y": 60.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kevin Durant makes 8-foot pullup jump shot (Alperen Sengun assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:230:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 230,
+      "period": 2,
+      "clock": "1.1",
+      "player_id": "2991230",
+      "player_name": "Fred VanVleet",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "5124612",
+        "shooter_name": "VJ Edgecombe",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 80.0
+        },
+        "shot_event_index": 229
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Fred VanVleet defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:241:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 241,
+      "period": 3,
+      "clock": "11:19",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "3202",
+        "shooter_name": "Kevin Durant",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 30.0,
+          "y": 170.0
+        },
+        "shot_event_index": 240
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Brown defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:246:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 246,
+      "period": 3,
+      "clock": "10:56",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4871144",
+        "shooter_name": "Alperen Sengun",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -10.0,
+          "y": 250.0
+        },
+        "shot_event_index": 245
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tyrese Maxey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:248:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 248,
+      "period": 3,
+      "clock": "10:38",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "5124612",
+        "shooter_name": "VJ Edgecombe",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 10.0,
+          "y": 40.0
+        },
+        "shot_event_index": 247
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Alperen Sengun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:250:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 250,
+      "period": 3,
+      "clock": "10:17",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4871144",
+        "shooter_name": "Alperen Sengun",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -30.0,
+          "y": 10.0
+        },
+        "shot_event_index": 249
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dean Wade defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:252:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 252,
+      "period": 3,
+      "clock": "10:08",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 70.0,
+          "y": 240.0
+        },
+        "shot_event_index": 251
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Alperen Sengun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:255:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 255,
+      "period": 3,
+      "clock": "9:58",
+      "player_id": "2991230",
+      "player_name": "Fred VanVleet",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -20.0,
+          "y": 250.0
+        },
+        "shot_event_index": 254
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Fred VanVleet defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:258:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 258,
+      "period": 3,
+      "clock": "9:34",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4871144",
+        "shooter_name": "Alperen Sengun",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 0.0,
+          "y": 80.0
+        },
+        "shot_event_index": 257
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tyrese Maxey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:260:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 260,
+      "period": 3,
+      "clock": "9:27",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -10.0,
+          "y": 260.0
+        },
+        "shot_event_index": 259
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Alperen Sengun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:263:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 263,
+      "period": 3,
+      "clock": "8:50",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 70.0,
+          "y": 90.0
+        },
+        "shot_event_index": 262
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Alperen Sengun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:266:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 266,
+      "period": 3,
+      "clock": "8:31",
+      "player_id": "2990992",
+      "player_name": "Marcus Smart",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 265
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marcus Smart defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:267:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 267,
+      "period": 3,
+      "clock": "8:28",
+      "player_id": "2990992",
+      "player_name": "Marcus Smart",
+      "teammate_id": "4684740",
+      "teammate_name": "Amen Thompson",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Amen Thompson makes running dunk (Marcus Smart assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:268:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 268,
+      "period": 3,
+      "clock": "8:18",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "teammate_id": "3912848",
+      "teammate_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": 240.0,
+        "y": 10.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Dean Wade makes 24-foot three point jumper (Jaylen Brown assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:270:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 270,
+      "period": 3,
+      "clock": "7:59",
+      "player_id": "5105637",
+      "player_name": "Adem Bona",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4684740",
+        "shooter_name": "Amen Thompson",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 50.0
+        },
+        "shot_event_index": 269
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Adem Bona defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:275:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 275,
+      "period": 3,
+      "clock": "7:44",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "teammate_id": "4684740",
+      "teammate_name": "Amen Thompson",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Amen Thompson makes 1-foot alley oop dunk (Alperen Sengun assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:277:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 277,
+      "period": 3,
+      "clock": "7:25",
+      "player_id": "4684740",
+      "player_name": "Amen Thompson",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "5124612",
+        "shooter_name": "VJ Edgecombe",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -110.0,
+          "y": 220.0
+        },
+        "shot_event_index": 276
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Amen Thompson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:278:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 278,
+      "period": 3,
+      "clock": "7:16",
+      "player_id": "2990992",
+      "player_name": "Marcus Smart",
+      "teammate_id": "4871144",
+      "teammate_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Alperen Sengun makes layup (Marcus Smart assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:280:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 280,
+      "period": 3,
+      "clock": "7:06",
+      "player_id": "4684740",
+      "player_name": "Amen Thompson",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3912848",
+        "shooter_name": "Dean Wade",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -10.0,
+          "y": 250.0
+        },
+        "shot_event_index": 279
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Amen Thompson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:285:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 285,
+      "period": 3,
+      "clock": "6:33",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "teammate_id": "3202",
+      "teammate_name": "Kevin Durant",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -20.0,
+        "y": 260.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kevin Durant makes 26-foot three point jumper (Alperen Sengun assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:286:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 286,
+      "period": 3,
+      "clock": "6:20",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "teammate_id": "3917376",
+      "teammate_name": "Jaylen Brown",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": 0.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaylen Brown makes 25-foot three point jumper (VJ Edgecombe assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:289:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 289,
+      "period": 3,
+      "clock": "5:45",
+      "player_id": "5105637",
+      "player_name": "Adem Bona",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 100.0,
+          "y": 110.0
+        },
+        "shot_event_index": 288
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Adem Bona offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:291:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 291,
+      "period": 3,
+      "clock": "5:40",
+      "player_id": "3202",
+      "player_name": "Kevin Durant",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "5105637",
+        "shooter_name": "Adem Bona",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 290
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kevin Durant defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:297:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 297,
+      "period": 3,
+      "clock": "5:21",
+      "player_id": "2581018",
+      "player_name": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "2991230",
+        "shooter_name": "Fred VanVleet",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": 60.0
+        },
+        "shot_event_index": 296
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kentavious Caldwell-Pope defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:300:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 300,
+      "period": 3,
+      "clock": "4:50",
+      "player_id": "3202",
+      "player_name": "Kevin Durant",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4433192",
+        "shooter_name": "Tari Eason",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 170.0,
+          "y": 190.0
+        },
+        "shot_event_index": 299
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kevin Durant offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:302:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 302,
+      "period": 3,
+      "clock": "4:41",
+      "player_id": "4684740",
+      "player_name": "Amen Thompson",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4871144",
+        "shooter_name": "Alperen Sengun",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "shot_event_index": 301
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Amen Thompson offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:304:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 304,
+      "period": 3,
+      "clock": "4:33",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "teammate_id": "5105637",
+      "teammate_name": "Adem Bona",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Adem Bona makes dunk (Jaylen Brown assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:310:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 310,
+      "period": 3,
+      "clock": "4:32",
+      "player_id": "4433192",
+      "player_name": "Tari Eason",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tari Eason defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:316:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 316,
+      "period": 3,
+      "clock": "4:02",
+      "player_id": "2581018",
+      "player_name": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4433192",
+        "shooter_name": "Tari Eason",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -180.0,
+          "y": 70.0
+        },
+        "shot_event_index": 315
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kentavious Caldwell-Pope defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:318:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 318,
+      "period": 3,
+      "clock": "3:52",
+      "player_id": "4433192",
+      "player_name": "Tari Eason",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "2581018",
+        "shooter_name": "Kentavious Caldwell-Pope",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 0.0,
+          "y": 160.0
+        },
+        "shot_event_index": 317
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tari Eason defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:319:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 319,
+      "period": 3,
+      "clock": "3:37",
+      "player_id": "4711272",
+      "player_name": "Reed Sheppard",
+      "teammate_id": "4433192",
+      "teammate_name": "Tari Eason",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -180.0,
+        "y": 170.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tari Eason makes 25-foot three point jumper (Reed Sheppard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:321:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 321,
+      "period": 3,
+      "clock": "3:18",
+      "player_id": "4870562",
+      "player_name": "Dominick Barlow",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -30.0,
+          "y": 110.0
+        },
+        "shot_event_index": 320
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dominick Barlow offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:323:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 323,
+      "period": 3,
+      "clock": "3:12",
+      "player_id": "2990992",
+      "player_name": "Marcus Smart",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 0.0,
+          "y": 240.0
+        },
+        "shot_event_index": 322
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marcus Smart defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:324:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 324,
+      "period": 3,
+      "clock": "3:06",
+      "player_id": "3202",
+      "player_name": "Kevin Durant",
+      "teammate_id": "4711272",
+      "teammate_name": "Reed Sheppard",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -240.0,
+        "y": 40.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Reed Sheppard makes 25-foot running jump shot (Kevin Durant assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:330:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 330,
+      "period": 3,
+      "clock": "2:32",
+      "player_id": "2990992",
+      "player_name": "Marcus Smart",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4870562",
+        "shooter_name": "Dominick Barlow",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -10.0,
+          "y": 40.0
+        },
+        "shot_event_index": 329
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marcus Smart defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:332:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 332,
+      "period": 3,
+      "clock": "2:15",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4711272",
+        "shooter_name": "Reed Sheppard",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": 40.0
+        },
+        "shot_event_index": 331
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tyrese Maxey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:337:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 337,
+      "period": 3,
+      "clock": "1:42",
+      "player_id": "2990992",
+      "player_name": "Marcus Smart",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3202",
+        "shooter_name": "Kevin Durant",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -140.0,
+          "y": 240.0
+        },
+        "shot_event_index": 336
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marcus Smart offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:341:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 341,
+      "period": 3,
+      "clock": "1:42",
+      "player_id": "4351851",
+      "player_name": "Anfernee Simons",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Anfernee Simons defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:342:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 342,
+      "period": 3,
+      "clock": "1:33",
+      "player_id": "4351851",
+      "player_name": "Anfernee Simons",
+      "teammate_id": "2581018",
+      "teammate_name": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": -150.0,
+        "y": 200.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kentavious Caldwell-Pope makes 25-foot three point jumper (Anfernee Simons assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:344:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 344,
+      "period": 3,
+      "clock": "1:20",
+      "player_id": "2991235",
+      "player_name": "Steven Adams",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3202",
+        "shooter_name": "Kevin Durant",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -60.0,
+          "y": 160.0
+        },
+        "shot_event_index": 343
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Steven Adams offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:351:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 351,
+      "period": 3,
+      "clock": "1:03",
+      "player_id": "4711272",
+      "player_name": "Reed Sheppard",
+      "teammate_id": "3202",
+      "teammate_name": "Kevin Durant",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 10.0,
+        "y": 90.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kevin Durant makes 9-foot step back jumpshot (Reed Sheppard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:353:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 353,
+      "period": 3,
+      "clock": "49.7",
+      "player_id": "3202",
+      "player_name": "Kevin Durant",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 40.0,
+          "y": 20.0
+        },
+        "shot_event_index": 352
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kevin Durant defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:374:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 374,
+      "period": 4,
+      "clock": "11:39",
+      "player_id": "4433192",
+      "player_name": "Tari Eason",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": 90.0
+        },
+        "shot_event_index": 373
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tari Eason defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:375:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 375,
+      "period": 4,
+      "clock": "11:30",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "teammate_id": "4684740",
+      "teammate_name": "Amen Thompson",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -210.0,
+        "y": 40.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Amen Thompson makes 21-foot jumper (Alperen Sengun assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:380:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 380,
+      "period": 4,
+      "clock": "10:10",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4684740",
+        "shooter_name": "Amen Thompson",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": 70.0
+        },
+        "shot_event_index": 379
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dean Wade defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:384:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 384,
+      "period": 4,
+      "clock": "9:57",
+      "player_id": "4433192",
+      "player_name": "Tari Eason",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "5124612",
+        "shooter_name": "VJ Edgecombe",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -130.0,
+          "y": 40.0
+        },
+        "shot_event_index": 383
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tari Eason defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:386:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 386,
+      "period": 4,
+      "clock": "9:39",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "teammate_id": "4432446",
+      "teammate_name": "Jabari Walker",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jabari Walker makes running layup (Jaylen Brown assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:393:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 393,
+      "period": 4,
+      "clock": "9:22",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Brown defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:398:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 398,
+      "period": 4,
+      "clock": "9:08",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dean Wade defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:400:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 400,
+      "period": 4,
+      "clock": "8:55",
+      "player_id": "4684740",
+      "player_name": "Amen Thompson",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3912848",
+        "shooter_name": "Dean Wade",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -50.0,
+          "y": 240.0
+        },
+        "shot_event_index": 399
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Amen Thompson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:402:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 402,
+      "period": 4,
+      "clock": "8:42",
+      "player_id": "3037789",
+      "player_name": "Bogdan Bogdanovic",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4433192",
+        "shooter_name": "Tari Eason",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 90.0,
+          "y": 250.0
+        },
+        "shot_event_index": 401
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bogdan Bogdanovic offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:403:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 403,
+      "period": 4,
+      "clock": "8:39",
+      "player_id": "3037789",
+      "player_name": "Bogdan Bogdanovic",
+      "teammate_id": "4433192",
+      "teammate_name": "Tari Eason",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -30.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tari Eason makes 25-foot three pointer (Bogdan Bogdanovic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:404:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 404,
+      "period": 4,
+      "clock": "8:16",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "teammate_id": "4432446",
+      "teammate_name": "Jabari Walker",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": -240.0,
+        "y": 20.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jabari Walker makes 23-foot three point jumper (Dean Wade assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:405:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 405,
+      "period": 4,
+      "clock": "7:52",
+      "player_id": "4684740",
+      "player_name": "Amen Thompson",
+      "teammate_id": "2990992",
+      "teammate_name": "Marcus Smart",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 100.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Marcus Smart makes 26-foot three point jumper (Amen Thompson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:413:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 413,
+      "period": 4,
+      "clock": "6:51",
+      "player_id": "4873090",
+      "player_name": "Labaron Philon Jr.",
+      "teammate_id": "3917376",
+      "teammate_name": "Jaylen Brown",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": -130.0,
+        "y": -20.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaylen Brown makes 13-foot two point shot (Labaron Philon Jr. assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:415:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 415,
+      "period": 4,
+      "clock": "6:25",
+      "player_id": "4711297",
+      "player_name": "Justin Edwards",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4711272",
+        "shooter_name": "Reed Sheppard",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -100.0,
+          "y": 220.0
+        },
+        "shot_event_index": 414
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Justin Edwards defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:416:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 416,
+      "period": 4,
+      "clock": "6:18",
+      "player_id": "4711297",
+      "player_name": "Justin Edwards",
+      "teammate_id": "4432446",
+      "teammate_name": "Jabari Walker",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": -140.0,
+        "y": 200.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jabari Walker makes 25-foot three point jumper (Justin Edwards assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:418:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 418,
+      "period": 4,
+      "clock": "5:59",
+      "player_id": "3037789",
+      "player_name": "Bogdan Bogdanovic",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4871144",
+        "shooter_name": "Alperen Sengun",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 150.0,
+          "y": 190.0
+        },
+        "shot_event_index": 417
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bogdan Bogdanovic offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:420:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 420,
+      "period": 4,
+      "clock": "5:56",
+      "player_id": "4711297",
+      "player_name": "Justin Edwards",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "3037789",
+        "shooter_name": "Bogdan Bogdanovic",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 419
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Justin Edwards defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:427:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 427,
+      "period": 4,
+      "clock": "5:16",
+      "player_id": "3037789",
+      "player_name": "Bogdan Bogdanovic",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4351851",
+        "shooter_name": "Anfernee Simons",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -140.0,
+          "y": 210.0
+        },
+        "shot_event_index": 426
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bogdan Bogdanovic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:433:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 433,
+      "period": 4,
+      "clock": "4:55",
+      "player_id": "4871144",
+      "player_name": "Alperen Sengun",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4873090",
+        "shooter_name": "Labaron Philon Jr.",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 10.0,
+          "y": 170.0
+        },
+        "shot_event_index": 432
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Alperen Sengun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:438:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 438,
+      "period": 4,
+      "clock": "4:37",
+      "player_id": "3136777",
+      "player_name": "Jae'Sean Tate",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4711272",
+        "shooter_name": "Reed Sheppard",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 60.0,
+          "y": 120.0
+        },
+        "shot_event_index": 437
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jae'Sean Tate offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:441:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 441,
+      "period": 4,
+      "clock": "4:07",
+      "player_id": "4592857",
+      "player_name": "Isaiah Crawford",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4873090",
+        "shooter_name": "Labaron Philon Jr.",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -40.0,
+          "y": 0.0
+        },
+        "shot_event_index": 440
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Isaiah Crawford defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:442:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 442,
+      "period": 4,
+      "clock": "3:54",
+      "player_id": "4711272",
+      "player_name": "Reed Sheppard",
+      "teammate_id": "5105837",
+      "teammate_name": "Bruce Thornton",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -180.0,
+        "y": 180.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bruce Thornton makes 26-foot three point jumper (Reed Sheppard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:443:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 443,
+      "period": 4,
+      "clock": "3:40",
+      "player_id": "4351851",
+      "player_name": "Anfernee Simons",
+      "teammate_id": "4711297",
+      "teammate_name": "Justin Edwards",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": 140.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Justin Edwards makes 25-foot three point jumper (Anfernee Simons assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:445:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 445,
+      "period": 4,
+      "clock": "3:18",
+      "player_id": "4351851",
+      "player_name": "Anfernee Simons",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "5105837",
+        "shooter_name": "Bruce Thornton",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 90.0,
+          "y": 230.0
+        },
+        "shot_event_index": 444
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Anfernee Simons defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:449:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 449,
+      "period": 4,
+      "clock": "2:44",
+      "player_id": "4683860",
+      "player_name": "Quadir Copeland",
+      "teammate_id": "5105553",
+      "teammate_name": "Julian Phillips",
+      "team": "HOU",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 110.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Julian Phillips makes 26-foot three point jumper (Quadir Copeland assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:456:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 456,
+      "period": 4,
+      "clock": "1:50",
+      "player_id": "4873090",
+      "player_name": "Labaron Philon Jr.",
+      "teammate_id": "5099752",
+      "teammate_name": "Rayan Rupert",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": -20.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rayan Rupert makes 1-foot reverse layup (Labaron Philon Jr. assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:458:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 458,
+      "period": 4,
+      "clock": "1:38",
+      "player_id": "5099752",
+      "player_name": "Rayan Rupert",
+      "team": "PHI",
+      "opponent": "HOU",
+      "missed_shot_context": {
+        "shooter_id": "4683860",
+        "shooter_name": "Quadir Copeland",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 457
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rayan Rupert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:460:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 460,
+      "period": 4,
+      "clock": "1:31",
+      "player_id": "5105837",
+      "player_name": "Bruce Thornton",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4711297",
+        "shooter_name": "Justin Edwards",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 170.0,
+          "y": 180.0
+        },
+        "shot_event_index": 459
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bruce Thornton defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:462:assist",
+      "event_type": "assist",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 462,
+      "period": 4,
+      "clock": "1:09",
+      "player_id": "5099752",
+      "player_name": "Rayan Rupert",
+      "teammate_id": "4711297",
+      "teammate_name": "Justin Edwards",
+      "team": "PHI",
+      "opponent": "HOU",
+      "context_location": {
+        "x": 30.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Justin Edwards makes two point shot (Rayan Rupert assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910179:466:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910179",
+      "game_date": "2026-12-23",
+      "event_index": 466,
+      "period": 4,
+      "clock": "42.1",
+      "player_id": "4592857",
+      "player_name": "Isaiah Crawford",
+      "team": "HOU",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4873090",
+        "shooter_name": "Labaron Philon Jr.",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 10.0
+        },
+        "shot_event_index": 465
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Isaiah Crawford defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    }
+  ]
+}

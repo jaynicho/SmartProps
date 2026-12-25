@@ -1,0 +1,3173 @@
+{
+  "game_id": "401910183",
+  "game_date": "2026-12-23",
+  "source": "ESPN NBA Site API v2",
+  "events": [
+    {
+      "event_id": "401910183:3:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 3,
+      "period": 1,
+      "clock": "11:31",
+      "player_id": "4396909",
+      "player_name": "Aaron Nesmith",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4066383",
+        "shooter_name": "Miles Bridges",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 20.0,
+          "y": 270.0
+        },
+        "shot_event_index": 2
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Aaron Nesmith defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:5:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 5,
+      "period": 1,
+      "clock": "11:18",
+      "player_id": "3907497",
+      "player_name": "Dejounte Murray",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "4395712",
+        "shooter_name": "Andrew Nembhard",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 110.0,
+          "y": 150.0
+        },
+        "shot_event_index": 4
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dejounte Murray defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:8:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 8,
+      "period": 1,
+      "clock": "10:43",
+      "player_id": "5203685",
+      "player_name": "Khaman Maluach",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3149673",
+        "shooter_name": "Pascal Siakam",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 100.0
+        },
+        "shot_event_index": 7
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Khaman Maluach defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:12:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 12,
+      "period": 1,
+      "clock": "10:28",
+      "player_id": "3149673",
+      "player_name": "Pascal Siakam",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pascal Siakam defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:15:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 15,
+      "period": 1,
+      "clock": "9:43",
+      "player_id": "3907497",
+      "player_name": "Dejounte Murray",
+      "teammate_id": "3136193",
+      "teammate_name": "Devin Booker",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": -230.0,
+        "y": 100.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Devin Booker makes 25-foot three pointer (Dejounte Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:18:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 18,
+      "period": 1,
+      "clock": "8:50",
+      "player_id": "4888725",
+      "player_name": "Ryan Dunn",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3907497",
+        "shooter_name": "Dejounte Murray",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 80.0,
+          "y": 120.0
+        },
+        "shot_event_index": 17
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ryan Dunn offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:20:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 20,
+      "period": 1,
+      "clock": "8:23",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "teammate_id": "4017837",
+      "teammate_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -60.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ivica Zubac makes 7-foot hook shot (Andrew Nembhard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:22:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 22,
+      "period": 1,
+      "clock": "8:10",
+      "player_id": "5203685",
+      "player_name": "Khaman Maluach",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3136193",
+        "shooter_name": "Devin Booker",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 60.0,
+          "y": 120.0
+        },
+        "shot_event_index": 21
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Khaman Maluach offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:24:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 24,
+      "period": 1,
+      "clock": "8:05",
+      "player_id": "4398207",
+      "player_name": "Jalen Slawson",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4888725",
+        "shooter_name": "Ryan Dunn",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 70.0,
+          "y": 250.0
+        },
+        "shot_event_index": 23
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jalen Slawson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:29:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 29,
+      "period": 1,
+      "clock": "7:31",
+      "player_id": "3907497",
+      "player_name": "Dejounte Murray",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3133603",
+        "shooter_name": "Kelly Oubre Jr.",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 28
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dejounte Murray defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:39:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 39,
+      "period": 1,
+      "clock": "6:49",
+      "player_id": "3907497",
+      "player_name": "Dejounte Murray",
+      "teammate_id": "4066383",
+      "teammate_name": "Miles Bridges",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Miles Bridges makes 1-foot two point shot (Dejounte Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:41:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 41,
+      "period": 1,
+      "clock": "6:34",
+      "player_id": "5203685",
+      "player_name": "Khaman Maluach",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3133603",
+        "shooter_name": "Kelly Oubre Jr.",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": 20.0
+        },
+        "shot_event_index": 40
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Khaman Maluach defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:46:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 46,
+      "period": 1,
+      "clock": "6:03",
+      "player_id": "4066383",
+      "player_name": "Miles Bridges",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "4017837",
+        "shooter_name": "Ivica Zubac",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -70.0,
+          "y": 60.0
+        },
+        "shot_event_index": 45
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Miles Bridges defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:52:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 52,
+      "period": 1,
+      "clock": "5:38",
+      "player_id": "5203685",
+      "player_name": "Khaman Maluach",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "2530530",
+        "shooter_name": "T.J. McConnell",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 10.0,
+          "y": 100.0
+        },
+        "shot_event_index": 51
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Khaman Maluach defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:54:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 54,
+      "period": 1,
+      "clock": "5:22",
+      "player_id": "4278355",
+      "player_name": "Obi Toppin",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3907497",
+        "shooter_name": "Dejounte Murray",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -20.0
+        },
+        "shot_event_index": 53
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Obi Toppin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:55:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 55,
+      "period": 1,
+      "clock": "5:14",
+      "player_id": "4683935",
+      "player_name": "Blake Wesley",
+      "teammate_id": "4278355",
+      "teammate_name": "Obi Toppin",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -210.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Obi Toppin makes 30-foot three point jumper (Blake Wesley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:64:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 64,
+      "period": 1,
+      "clock": "4:36",
+      "player_id": "4601023",
+      "player_name": "Oso Ighodaro",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3149673",
+        "shooter_name": "Pascal Siakam",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -250.0,
+          "y": 0.0
+        },
+        "shot_event_index": 63
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Oso Ighodaro defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:67:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 67,
+      "period": 1,
+      "clock": "4:21",
+      "player_id": "4278402",
+      "player_name": "Jordan Goodwin",
+      "teammate_id": "4280245",
+      "teammate_name": "Jamaree Bouyea",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamaree Bouyea makes running layup (Jordan Goodwin assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:71:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 71,
+      "period": 1,
+      "clock": "3:51",
+      "player_id": "3149673",
+      "player_name": "Pascal Siakam",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3136193",
+        "shooter_name": "Devin Booker",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 50.0,
+          "y": 50.0
+        },
+        "shot_event_index": 70
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pascal Siakam defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:74:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 74,
+      "period": 1,
+      "clock": "3:04",
+      "player_id": "4683935",
+      "player_name": "Blake Wesley",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3136193",
+        "shooter_name": "Devin Booker",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 160.0,
+          "y": 70.0
+        },
+        "shot_event_index": 73
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Blake Wesley defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:77:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 77,
+      "period": 1,
+      "clock": "2:49",
+      "player_id": "4601023",
+      "player_name": "Oso Ighodaro",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3149673",
+        "shooter_name": "Pascal Siakam",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 40.0,
+          "y": 100.0
+        },
+        "shot_event_index": 76
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Oso Ighodaro defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:78:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 78,
+      "period": 1,
+      "clock": "2:39",
+      "player_id": "3136193",
+      "player_name": "Devin Booker",
+      "teammate_id": "4601023",
+      "teammate_name": "Oso Ighodaro",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Oso Ighodaro makes layup (Devin Booker assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:80:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 80,
+      "period": 1,
+      "clock": "2:20",
+      "player_id": "4066383",
+      "player_name": "Miles Bridges",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "4683935",
+        "shooter_name": "Blake Wesley",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -20.0,
+          "y": 270.0
+        },
+        "shot_event_index": 79
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Miles Bridges defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:88:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 88,
+      "period": 1,
+      "clock": "2:07",
+      "player_id": "5105977",
+      "player_name": "Rasheer Fleming",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3136193",
+        "shooter_name": "Devin Booker",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -150.0,
+          "y": 200.0
+        },
+        "shot_event_index": 87
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rasheer Fleming offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:91:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 91,
+      "period": 1,
+      "clock": "1:48",
+      "player_id": "4601023",
+      "player_name": "Oso Ighodaro",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "2580365",
+        "shooter_name": "Larry Nance Jr.",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -20.0,
+          "y": 100.0
+        },
+        "shot_event_index": 90
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Oso Ighodaro defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:102:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 102,
+      "period": 1,
+      "clock": "1:25",
+      "player_id": "4396909",
+      "player_name": "Aaron Nesmith",
+      "teammate_id": "3149673",
+      "teammate_name": "Pascal Siakam",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -30.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Pascal Siakam makes 5-foot driving floating jump shot (Aaron Nesmith assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:108:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 108,
+      "period": 1,
+      "clock": "36.1",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3913174",
+        "shooter_name": "Luke Kennard",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 190.0,
+          "y": 190.0
+        },
+        "shot_event_index": 107
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Andrew Nembhard defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:109:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 109,
+      "period": 1,
+      "clock": "33.5",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "teammate_id": "4396909",
+      "teammate_name": "Aaron Nesmith",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Aaron Nesmith makes running dunk (Andrew Nembhard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:110:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 110,
+      "period": 1,
+      "clock": "9.2",
+      "player_id": "5105977",
+      "player_name": "Rasheer Fleming",
+      "teammate_id": "4280245",
+      "teammate_name": "Jamaree Bouyea",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": 190.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamaree Bouyea makes 31-foot three point jumper (Rasheer Fleming assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:111:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 111,
+      "period": 1,
+      "clock": "1.0",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "teammate_id": "4278355",
+      "teammate_name": "Obi Toppin",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 190.0,
+        "y": 180.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Obi Toppin makes 26-foot three point jumper (Andrew Nembhard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:116:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 116,
+      "period": 2,
+      "clock": "11:44",
+      "player_id": "3913174",
+      "player_name": "Luke Kennard",
+      "teammate_id": "4066383",
+      "teammate_name": "Miles Bridges",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Miles Bridges makes driving layup (Luke Kennard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:117:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 117,
+      "period": 2,
+      "clock": "11:30",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "teammate_id": "4278355",
+      "teammate_name": "Obi Toppin",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 150.0,
+        "y": 180.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Obi Toppin makes 24-foot three point jumper (Andrew Nembhard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:119:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 119,
+      "period": 2,
+      "clock": "10:58",
+      "player_id": "3133603",
+      "player_name": "Kelly Oubre Jr.",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4066383",
+        "shooter_name": "Miles Bridges",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 10.0,
+          "y": 100.0
+        },
+        "shot_event_index": 118
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kelly Oubre Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:121:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 121,
+      "period": 2,
+      "clock": "10:44",
+      "player_id": "4601023",
+      "player_name": "Oso Ighodaro",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "4395712",
+        "shooter_name": "Andrew Nembhard",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -10.0,
+          "y": 60.0
+        },
+        "shot_event_index": 120
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Oso Ighodaro defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:124:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 124,
+      "period": 2,
+      "clock": "10:37",
+      "player_id": "4280245",
+      "player_name": "Jamaree Bouyea",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "4278355",
+        "shooter_name": "Obi Toppin",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": 130.0
+        },
+        "shot_event_index": 123
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jamaree Bouyea defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:138:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 138,
+      "period": 2,
+      "clock": "9:21",
+      "player_id": "3133603",
+      "player_name": "Kelly Oubre Jr.",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4280245",
+        "shooter_name": "Jamaree Bouyea",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -130.0,
+          "y": 180.0
+        },
+        "shot_event_index": 137
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kelly Oubre Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:141:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 141,
+      "period": 2,
+      "clock": "9:11",
+      "player_id": "4017837",
+      "player_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3133603",
+        "shooter_name": "Kelly Oubre Jr.",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -250.0,
+          "y": 30.0
+        },
+        "shot_event_index": 140
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ivica Zubac offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:143:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 143,
+      "period": 2,
+      "clock": "9:04",
+      "player_id": "5105977",
+      "player_name": "Rasheer Fleming",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "2530530",
+        "shooter_name": "T.J. McConnell",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 100.0,
+          "y": 30.0
+        },
+        "shot_event_index": 142
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rasheer Fleming defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:145:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 145,
+      "period": 2,
+      "clock": "8:52",
+      "player_id": "5105977",
+      "player_name": "Rasheer Fleming",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3913174",
+        "shooter_name": "Luke Kennard",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -220.0,
+          "y": 150.0
+        },
+        "shot_event_index": 144
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rasheer Fleming offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:147:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 147,
+      "period": 2,
+      "clock": "8:46",
+      "player_id": "5105977",
+      "player_name": "Rasheer Fleming",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3913174",
+        "shooter_name": "Luke Kennard",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 190.0,
+          "y": 180.0
+        },
+        "shot_event_index": 146
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rasheer Fleming offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:149:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 149,
+      "period": 2,
+      "clock": "8:35",
+      "player_id": "2530530",
+      "player_name": "T.J. McConnell",
+      "teammate_id": "4017837",
+      "teammate_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ivica Zubac makes running dunk (T.J. McConnell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:154:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 154,
+      "period": 2,
+      "clock": "8:15",
+      "player_id": "3907497",
+      "player_name": "Dejounte Murray",
+      "teammate_id": "5203685",
+      "teammate_name": "Khaman Maluach",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Khaman Maluach makes alley oop layup (Dejounte Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:155:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 155,
+      "period": 2,
+      "clock": "8:06",
+      "player_id": "2530530",
+      "player_name": "T.J. McConnell",
+      "teammate_id": "4017837",
+      "teammate_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 0.0,
+        "y": 80.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ivica Zubac makes 8-foot floating jump shot (T.J. McConnell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:157:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 157,
+      "period": 2,
+      "clock": "7:44",
+      "player_id": "3133603",
+      "player_name": "Kelly Oubre Jr.",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4066383",
+        "shooter_name": "Miles Bridges",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": 30.0
+        },
+        "shot_event_index": 156
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kelly Oubre Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:161:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 161,
+      "period": 2,
+      "clock": "7:04",
+      "player_id": "3913174",
+      "player_name": "Luke Kennard",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3133603",
+        "shooter_name": "Kelly Oubre Jr.",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -20.0,
+          "y": 50.0
+        },
+        "shot_event_index": 160
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Luke Kennard defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:171:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 171,
+      "period": 2,
+      "clock": "6:24",
+      "player_id": "4888725",
+      "player_name": "Ryan Dunn",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "2530530",
+        "shooter_name": "T.J. McConnell",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 130.0,
+          "y": 110.0
+        },
+        "shot_event_index": 170
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ryan Dunn defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:173:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 173,
+      "period": 2,
+      "clock": "6:02",
+      "player_id": "4017837",
+      "player_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4278402",
+        "shooter_name": "Jordan Goodwin",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": -20.0
+        },
+        "shot_event_index": 172
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ivica Zubac defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:177:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 177,
+      "period": 2,
+      "clock": "5:43",
+      "player_id": "4278402",
+      "player_name": "Jordan Goodwin",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jordan Goodwin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:180:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 180,
+      "period": 2,
+      "clock": "5:22",
+      "player_id": "4888725",
+      "player_name": "Ryan Dunn",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3136193",
+        "shooter_name": "Devin Booker",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 180.0,
+          "y": 200.0
+        },
+        "shot_event_index": 179
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ryan Dunn offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:182:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 182,
+      "period": 2,
+      "clock": "5:11",
+      "player_id": "2530530",
+      "player_name": "T.J. McConnell",
+      "teammate_id": "4017837",
+      "teammate_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 30.0,
+        "y": 70.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ivica Zubac makes 8-foot hook shot (T.J. McConnell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:184:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 184,
+      "period": 2,
+      "clock": "4:46",
+      "player_id": "2530530",
+      "player_name": "T.J. McConnell",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3907497",
+        "shooter_name": "Dejounte Murray",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -20.0
+        },
+        "shot_event_index": 183
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "T.J. McConnell defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:185:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 185,
+      "period": 2,
+      "clock": "4:44",
+      "player_id": "2530530",
+      "player_name": "T.J. McConnell",
+      "teammate_id": "4278355",
+      "teammate_name": "Obi Toppin",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Obi Toppin makes running dunk (T.J. McConnell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:190:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 190,
+      "period": 2,
+      "clock": "4:10",
+      "player_id": "2530530",
+      "player_name": "T.J. McConnell",
+      "teammate_id": "4017837",
+      "teammate_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 70.0,
+        "y": 90.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ivica Zubac makes 11-foot floating jump shot (T.J. McConnell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:197:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 197,
+      "period": 2,
+      "clock": "3:03",
+      "player_id": "4278355",
+      "player_name": "Obi Toppin",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4278355",
+        "shooter_name": "Obi Toppin",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 190.0,
+          "y": 160.0
+        },
+        "shot_event_index": 196
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Obi Toppin offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:200:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 200,
+      "period": 2,
+      "clock": "2:45",
+      "player_id": "3133603",
+      "player_name": "Kelly Oubre Jr.",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3136193",
+        "shooter_name": "Devin Booker",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -70.0,
+          "y": 70.0
+        },
+        "shot_event_index": 199
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kelly Oubre Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:202:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 202,
+      "period": 2,
+      "clock": "2:32",
+      "player_id": "3136193",
+      "player_name": "Devin Booker",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "2530530",
+        "shooter_name": "T.J. McConnell",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": -10.0
+        },
+        "shot_event_index": 201
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Devin Booker defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:218:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 218,
+      "period": 2,
+      "clock": "1:22",
+      "player_id": "3133603",
+      "player_name": "Kelly Oubre Jr.",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3136193",
+        "shooter_name": "Devin Booker",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -90.0,
+          "y": 120.0
+        },
+        "shot_event_index": 217
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kelly Oubre Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:221:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 221,
+      "period": 2,
+      "clock": "59.9",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "teammate_id": "4396909",
+      "teammate_name": "Aaron Nesmith",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Aaron Nesmith makes driving layup (Andrew Nembhard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:223:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 223,
+      "period": 2,
+      "clock": "47.1",
+      "player_id": "4017837",
+      "player_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3136193",
+        "shooter_name": "Devin Booker",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 60.0
+        },
+        "shot_event_index": 222
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ivica Zubac defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:233:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 233,
+      "period": 2,
+      "clock": "5.3",
+      "player_id": "4278355",
+      "player_name": "Obi Toppin",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3149673",
+        "shooter_name": "Pascal Siakam",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -80.0,
+          "y": 230.0
+        },
+        "shot_event_index": 232
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Obi Toppin offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:243:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 243,
+      "period": 3,
+      "clock": "11:41",
+      "player_id": "3149673",
+      "player_name": "Pascal Siakam",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3136193",
+        "shooter_name": "Devin Booker",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -60.0,
+          "y": 140.0
+        },
+        "shot_event_index": 242
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pascal Siakam defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:249:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 249,
+      "period": 3,
+      "clock": "11:13",
+      "player_id": "4017837",
+      "player_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4395712",
+        "shooter_name": "Andrew Nembhard",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 10.0
+        },
+        "shot_event_index": 248
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ivica Zubac offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:251:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 251,
+      "period": 3,
+      "clock": "11:11",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4017837",
+        "shooter_name": "Ivica Zubac",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "shot_event_index": 250
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Andrew Nembhard offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:252:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 252,
+      "period": 3,
+      "clock": "11:07",
+      "player_id": "4396909",
+      "player_name": "Aaron Nesmith",
+      "teammate_id": "3133603",
+      "teammate_name": "Kelly Oubre Jr.",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 240.0,
+        "y": -10.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kelly Oubre Jr. makes 23-foot three point jumper (Aaron Nesmith assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:254:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 254,
+      "period": 3,
+      "clock": "10:30",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "teammate_id": "4396909",
+      "teammate_name": "Aaron Nesmith",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 230.0,
+        "y": 0.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Aaron Nesmith makes 22-foot three point jumper (Andrew Nembhard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:263:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 263,
+      "period": 3,
+      "clock": "9:58",
+      "player_id": "4066383",
+      "player_name": "Miles Bridges",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3133603",
+        "shooter_name": "Kelly Oubre Jr.",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 40.0
+        },
+        "shot_event_index": 262
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Miles Bridges defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:265:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 265,
+      "period": 3,
+      "clock": "9:50",
+      "player_id": "3149673",
+      "player_name": "Pascal Siakam",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3907497",
+        "shooter_name": "Dejounte Murray",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 50.0,
+          "y": 70.0
+        },
+        "shot_event_index": 264
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pascal Siakam defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:266:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 266,
+      "period": 3,
+      "clock": "9:34",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "teammate_id": "3149673",
+      "teammate_name": "Pascal Siakam",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 60.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Pascal Siakam makes 7-foot turnaround jump shot (Andrew Nembhard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:269:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 269,
+      "period": 3,
+      "clock": "9:13",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4396909",
+        "shooter_name": "Aaron Nesmith",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 20.0
+        },
+        "shot_event_index": 268
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Andrew Nembhard offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:275:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 275,
+      "period": 3,
+      "clock": "8:37",
+      "player_id": "4396909",
+      "player_name": "Aaron Nesmith",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4066383",
+        "shooter_name": "Miles Bridges",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 0.0
+        },
+        "shot_event_index": 274
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Aaron Nesmith defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:277:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 277,
+      "period": 3,
+      "clock": "8:07",
+      "player_id": "4601023",
+      "player_name": "Oso Ighodaro",
+      "teammate_id": "3907497",
+      "teammate_name": "Dejounte Murray",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": 100.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Dejounte Murray makes 24-foot three point step back jumpshot (Oso Ighodaro assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:278:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 278,
+      "period": 3,
+      "clock": "7:46",
+      "player_id": "4017837",
+      "player_name": "Ivica Zubac",
+      "teammate_id": "4396909",
+      "teammate_name": "Aaron Nesmith",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Aaron Nesmith makes reverse layup (Ivica Zubac assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:281:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 281,
+      "period": 3,
+      "clock": "7:31",
+      "player_id": "3149673",
+      "player_name": "Pascal Siakam",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3133603",
+        "shooter_name": "Kelly Oubre Jr.",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 10.0
+        },
+        "shot_event_index": 280
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pascal Siakam offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:284:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 284,
+      "period": 3,
+      "clock": "7:20",
+      "player_id": "3149673",
+      "player_name": "Pascal Siakam",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4278402",
+        "shooter_name": "Jordan Goodwin",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -30.0,
+          "y": 250.0
+        },
+        "shot_event_index": 283
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pascal Siakam defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:286:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 286,
+      "period": 3,
+      "clock": "7:07",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "teammate_id": "4396909",
+      "teammate_name": "Aaron Nesmith",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -110.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Aaron Nesmith makes 25-foot three point jumper (Andrew Nembhard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:288:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 288,
+      "period": 3,
+      "clock": "6:48",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4066383",
+        "shooter_name": "Miles Bridges",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -110.0,
+          "y": 60.0
+        },
+        "shot_event_index": 287
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Andrew Nembhard defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:294:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 294,
+      "period": 3,
+      "clock": "6:44",
+      "player_id": "4278402",
+      "player_name": "Jordan Goodwin",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jordan Goodwin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:296:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 296,
+      "period": 3,
+      "clock": "6:24",
+      "player_id": "3149673",
+      "player_name": "Pascal Siakam",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3136193",
+        "shooter_name": "Devin Booker",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 30.0,
+          "y": 110.0
+        },
+        "shot_event_index": 295
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pascal Siakam defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:298:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 298,
+      "period": 3,
+      "clock": "6:00",
+      "player_id": "4017837",
+      "player_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4395712",
+        "shooter_name": "Andrew Nembhard",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -130.0,
+          "y": 0.0
+        },
+        "shot_event_index": 297
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ivica Zubac offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:300:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 300,
+      "period": 3,
+      "clock": "5:52",
+      "player_id": "3133603",
+      "player_name": "Kelly Oubre Jr.",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3149673",
+        "shooter_name": "Pascal Siakam",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 10.0,
+          "y": 150.0
+        },
+        "shot_event_index": 299
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kelly Oubre Jr. offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:305:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 305,
+      "period": 3,
+      "clock": "5:50",
+      "player_id": "4278402",
+      "player_name": "Jordan Goodwin",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jordan Goodwin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:307:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 307,
+      "period": 3,
+      "clock": "5:27",
+      "player_id": "3133603",
+      "player_name": "Kelly Oubre Jr.",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3136193",
+        "shooter_name": "Devin Booker",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 90.0,
+          "y": 150.0
+        },
+        "shot_event_index": 306
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kelly Oubre Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:309:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 309,
+      "period": 3,
+      "clock": "5:10",
+      "player_id": "4066383",
+      "player_name": "Miles Bridges",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "4395712",
+        "shooter_name": "Andrew Nembhard",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 0.0,
+          "y": 180.0
+        },
+        "shot_event_index": 308
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Miles Bridges defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:311:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 311,
+      "period": 3,
+      "clock": "4:58",
+      "player_id": "4017837",
+      "player_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4278402",
+        "shooter_name": "Jordan Goodwin",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -40.0
+        },
+        "shot_event_index": 310
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ivica Zubac defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:315:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 315,
+      "period": 3,
+      "clock": "4:35",
+      "player_id": "3136193",
+      "player_name": "Devin Booker",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "4395712",
+        "shooter_name": "Andrew Nembhard",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 220.0,
+          "y": 10.0
+        },
+        "shot_event_index": 314
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Devin Booker defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:320:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 320,
+      "period": 3,
+      "clock": "4:15",
+      "player_id": "2530530",
+      "player_name": "T.J. McConnell",
+      "teammate_id": "4278355",
+      "teammate_name": "Obi Toppin",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 240.0,
+        "y": 100.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Obi Toppin makes 26-foot three point jumper (T.J. McConnell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:322:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 322,
+      "period": 3,
+      "clock": "4:02",
+      "player_id": "2530530",
+      "player_name": "T.J. McConnell",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4601023",
+        "shooter_name": "Oso Ighodaro",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 0.0
+        },
+        "shot_event_index": 321
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "T.J. McConnell defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:324:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 324,
+      "period": 3,
+      "clock": "3:57",
+      "player_id": "4017837",
+      "player_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4278355",
+        "shooter_name": "Obi Toppin",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -190.0,
+          "y": 190.0
+        },
+        "shot_event_index": 323
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ivica Zubac offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:327:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 327,
+      "period": 3,
+      "clock": "3:40",
+      "player_id": "2530530",
+      "player_name": "T.J. McConnell",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4066383",
+        "shooter_name": "Miles Bridges",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "shot_event_index": 326
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "T.J. McConnell defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:330:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 330,
+      "period": 3,
+      "clock": "3:09",
+      "player_id": "4396909",
+      "player_name": "Aaron Nesmith",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "3136193",
+        "shooter_name": "Devin Booker",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": -10.0
+        },
+        "shot_event_index": 329
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Aaron Nesmith defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:331:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 331,
+      "period": 3,
+      "clock": "3:07",
+      "player_id": "4683935",
+      "player_name": "Blake Wesley",
+      "teammate_id": "2530530",
+      "teammate_name": "T.J. McConnell",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "T.J. McConnell makes running layup (Blake Wesley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:333:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 333,
+      "period": 3,
+      "clock": "2:48",
+      "player_id": "2530530",
+      "player_name": "T.J. McConnell",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4280245",
+        "shooter_name": "Jamaree Bouyea",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 210.0,
+          "y": 130.0
+        },
+        "shot_event_index": 332
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "T.J. McConnell defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:338:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 338,
+      "period": 3,
+      "clock": "2:33",
+      "player_id": "2530530",
+      "player_name": "T.J. McConnell",
+      "teammate_id": "4396909",
+      "teammate_name": "Aaron Nesmith",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 220.0,
+        "y": 120.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Aaron Nesmith makes 25-foot three pointer (T.J. McConnell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:341:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 341,
+      "period": 3,
+      "clock": "2:20",
+      "player_id": "4601023",
+      "player_name": "Oso Ighodaro",
+      "teammate_id": "4278402",
+      "teammate_name": "Jordan Goodwin",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": -220.0,
+        "y": 120.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jordan Goodwin makes 25-foot three point jumper (Oso Ighodaro assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:345:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 345,
+      "period": 3,
+      "clock": "1:40",
+      "player_id": "4280245",
+      "player_name": "Jamaree Bouyea",
+      "teammate_id": "4278402",
+      "teammate_name": "Jordan Goodwin",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": -240.0,
+        "y": -10.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jordan Goodwin makes 23-foot three point jumper (Jamaree Bouyea assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:349:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 349,
+      "period": 3,
+      "clock": "1:08",
+      "player_id": "5105977",
+      "player_name": "Rasheer Fleming",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "4280245",
+        "shooter_name": "Jamaree Bouyea",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 90.0,
+          "y": -10.0
+        },
+        "shot_event_index": 348
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rasheer Fleming offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:352:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 352,
+      "period": 3,
+      "clock": "35.3",
+      "player_id": "4278355",
+      "player_name": "Obi Toppin",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "2530530",
+        "shooter_name": "T.J. McConnell",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 40.0,
+          "y": 60.0
+        },
+        "shot_event_index": 351
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Obi Toppin offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:354:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 354,
+      "period": 3,
+      "clock": "19.6",
+      "player_id": "4278402",
+      "player_name": "Jordan Goodwin",
+      "teammate_id": "5105977",
+      "teammate_name": "Rasheer Fleming",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": -190.0,
+        "y": 160.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rasheer Fleming makes 25-foot three point jumper (Jordan Goodwin assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:356:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 356,
+      "period": 3,
+      "clock": "1.5",
+      "player_id": "4683935",
+      "player_name": "Blake Wesley",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "2530530",
+        "shooter_name": "T.J. McConnell",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 20.0
+        },
+        "shot_event_index": 355
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Blake Wesley offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:364:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 364,
+      "period": 4,
+      "clock": "11:27",
+      "player_id": "4683935",
+      "player_name": "Blake Wesley",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4280245",
+        "shooter_name": "Jamaree Bouyea",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -10.0,
+          "y": 80.0
+        },
+        "shot_event_index": 363
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Blake Wesley defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:366:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 366,
+      "period": 4,
+      "clock": "11:19",
+      "player_id": "4278355",
+      "player_name": "Obi Toppin",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4683935",
+        "shooter_name": "Blake Wesley",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 0.0
+        },
+        "shot_event_index": 365
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Obi Toppin offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:370:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 370,
+      "period": 4,
+      "clock": "10:35",
+      "player_id": "4280245",
+      "player_name": "Jamaree Bouyea",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "2530530",
+        "shooter_name": "T.J. McConnell",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -160.0,
+          "y": 210.0
+        },
+        "shot_event_index": 369
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jamaree Bouyea defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:372:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 372,
+      "period": 4,
+      "clock": "10:25",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "5105977",
+        "shooter_name": "Rasheer Fleming",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 0.0
+        },
+        "shot_event_index": 371
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Andrew Nembhard defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:373:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 373,
+      "period": 4,
+      "clock": "10:14",
+      "player_id": "4395712",
+      "player_name": "Andrew Nembhard",
+      "teammate_id": "4278355",
+      "teammate_name": "Obi Toppin",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 130.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Obi Toppin makes 26-foot three point jumper (Andrew Nembhard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:377:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 377,
+      "period": 4,
+      "clock": "9:44",
+      "player_id": "4683935",
+      "player_name": "Blake Wesley",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4278402",
+        "shooter_name": "Jordan Goodwin",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -200.0,
+          "y": 180.0
+        },
+        "shot_event_index": 376
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Blake Wesley defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:379:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 379,
+      "period": 4,
+      "clock": "9:20",
+      "player_id": "4280245",
+      "player_name": "Jamaree Bouyea",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "4278355",
+        "shooter_name": "Obi Toppin",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 120.0
+        },
+        "shot_event_index": 378
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jamaree Bouyea defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:389:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 389,
+      "period": 4,
+      "clock": "8:09",
+      "player_id": "2530530",
+      "player_name": "T.J. McConnell",
+      "teammate_id": "2580365",
+      "teammate_name": "Larry Nance Jr.",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Larry Nance Jr. makes two point shot (T.J. McConnell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:400:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 400,
+      "period": 4,
+      "clock": "7:23",
+      "player_id": "3149673",
+      "player_name": "Pascal Siakam",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pascal Siakam defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:401:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 401,
+      "period": 4,
+      "clock": "7:06",
+      "player_id": "3149673",
+      "player_name": "Pascal Siakam",
+      "teammate_id": "4396909",
+      "teammate_name": "Aaron Nesmith",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 30.0,
+        "y": 120.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Aaron Nesmith makes 12-foot pullup jump shot (Pascal Siakam assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:403:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 403,
+      "period": 4,
+      "clock": "6:49",
+      "player_id": "4017837",
+      "player_name": "Ivica Zubac",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4592714",
+        "shooter_name": "Pat Spencer",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -50.0,
+          "y": 80.0
+        },
+        "shot_event_index": 402
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ivica Zubac defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:405:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 405,
+      "period": 4,
+      "clock": "6:33",
+      "player_id": "4888725",
+      "player_name": "Ryan Dunn",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "3133603",
+        "shooter_name": "Kelly Oubre Jr.",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 190.0,
+          "y": 210.0
+        },
+        "shot_event_index": 404
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ryan Dunn defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:413:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 413,
+      "period": 4,
+      "clock": "5:50",
+      "player_id": "4601023",
+      "player_name": "Oso Ighodaro",
+      "teammate_id": "4592714",
+      "teammate_name": "Pat Spencer",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": 10.0,
+        "y": -20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Pat Spencer makes dunk (Oso Ighodaro assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:418:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 418,
+      "period": 4,
+      "clock": "5:11",
+      "player_id": "4592714",
+      "player_name": "Pat Spencer",
+      "teammate_id": "4601023",
+      "teammate_name": "Oso Ighodaro",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": 0.0,
+        "y": -20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Oso Ighodaro makes 1-foot driving dunk (Pat Spencer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:419:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 419,
+      "period": 4,
+      "clock": "4:48",
+      "player_id": "4683935",
+      "player_name": "Blake Wesley",
+      "teammate_id": "3149673",
+      "teammate_name": "Pascal Siakam",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 30.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Pascal Siakam makes 26-foot three point jumper (Blake Wesley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:422:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 422,
+      "period": 4,
+      "clock": "4:04",
+      "player_id": "4280245",
+      "player_name": "Jamaree Bouyea",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "5157066",
+        "shooter_name": "Johnny Furphy",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 130.0,
+          "y": 50.0
+        },
+        "shot_event_index": 421
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jamaree Bouyea defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:429:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 429,
+      "period": 4,
+      "clock": "3:43",
+      "player_id": "4683935",
+      "player_name": "Blake Wesley",
+      "teammate_id": "4065731",
+      "teammate_name": "Jay Huff",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jay Huff makes 1-foot dunk (Blake Wesley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:431:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 431,
+      "period": 4,
+      "clock": "3:16",
+      "player_id": "4888725",
+      "player_name": "Ryan Dunn",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "4066268",
+        "shooter_name": "Duop Reath",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 200.0,
+          "y": 160.0
+        },
+        "shot_event_index": 430
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ryan Dunn offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:435:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 435,
+      "period": 4,
+      "clock": "2:54",
+      "player_id": "5106060",
+      "player_name": "Jarace Walker",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "5105977",
+        "shooter_name": "Rasheer Fleming",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 434
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jarace Walker defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:437:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 437,
+      "period": 4,
+      "clock": "2:43",
+      "player_id": "4592714",
+      "player_name": "Pat Spencer",
+      "team": "PHX",
+      "opponent": "IND",
+      "missed_shot_context": {
+        "shooter_id": "4065731",
+        "shooter_name": "Jay Huff",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 20.0,
+          "y": 260.0
+        },
+        "shot_event_index": 436
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pat Spencer defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:440:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 440,
+      "period": 4,
+      "clock": "2:26",
+      "player_id": "4280245",
+      "player_name": "Jamaree Bouyea",
+      "teammate_id": "4592714",
+      "teammate_name": "Pat Spencer",
+      "team": "PHX",
+      "opponent": "IND",
+      "context_location": {
+        "x": -10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Pat Spencer makes driving layup (Jamaree Bouyea assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:444:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 444,
+      "period": 4,
+      "clock": "2:09",
+      "player_id": "4683935",
+      "player_name": "Blake Wesley",
+      "teammate_id": "5157066",
+      "teammate_name": "Johnny Furphy",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Johnny Furphy makes 1-foot driving dunk (Blake Wesley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:446:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 446,
+      "period": 4,
+      "clock": "1:44",
+      "player_id": "5157066",
+      "player_name": "Johnny Furphy",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4066268",
+        "shooter_name": "Duop Reath",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -100.0,
+          "y": 250.0
+        },
+        "shot_event_index": 445
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Johnny Furphy defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:449:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 449,
+      "period": 4,
+      "clock": "1:08",
+      "player_id": "4683935",
+      "player_name": "Blake Wesley",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4888725",
+        "shooter_name": "Ryan Dunn",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 10.0
+        },
+        "shot_event_index": 448
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Blake Wesley defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:450:assist",
+      "event_type": "assist",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 450,
+      "period": 4,
+      "clock": "49.7",
+      "player_id": "4683935",
+      "player_name": "Blake Wesley",
+      "teammate_id": "5106060",
+      "teammate_name": "Jarace Walker",
+      "team": "IND",
+      "opponent": "PHX",
+      "context_location": {
+        "x": -230.0,
+        "y": 0.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jarace Walker makes 23-foot three point jumper (Blake Wesley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910183:452:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910183",
+      "game_date": "2026-12-23",
+      "event_index": 452,
+      "period": 4,
+      "clock": "34.9",
+      "player_id": "4065731",
+      "player_name": "Jay Huff",
+      "team": "IND",
+      "opponent": "PHX",
+      "missed_shot_context": {
+        "shooter_id": "4066268",
+        "shooter_name": "Duop Reath",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 10.0,
+          "y": 50.0
+        },
+        "shot_event_index": 451
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jay Huff defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    }
+  ]
+}
