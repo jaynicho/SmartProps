@@ -392,7 +392,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           {!opponentTeam ? "Opponent is not available for the selected player." : !similarStat ? "This market is not included in the similar-player dataset." : similarSourceData ? "No qualifying prior performances for this matchup and market." : "Similar-player data is loading."}
         </div>}
       </div>
-      <NFLFieldZones key={player.playerId} player={player} />
+      <NFLFieldZones key={player.playerId} player={player} teamAbbreviation={selectedTeam?.abbreviation} />
       <div className="nfl-opportunity-share" style={{...sectionCard,padding:10,minWidth:0,boxSizing:"border-box"}}>
         <div style={{fontWeight:950,color:"#075985",fontSize:18}}>Opportunity Share</div>
         <div style={{fontSize:12,color:"#475569",margin:"4px 0 8px"}}>{teamName} · Team usage</div>
