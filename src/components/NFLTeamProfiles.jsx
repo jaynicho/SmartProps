@@ -320,6 +320,16 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:8,marginTop:10}}>
           {[["L5 OVER HIT RATE",hitRate(5)],["L10 OVER HIT RATE",hitRate(10)],["H2H OVER HIT RATE",h2hHitRate],["SEASON OVER HIT RATE",hitRate(games.length)]].map(([label,value])=><div key={label} style={metricCard}><small style={{fontSize:10,fontWeight:900,color:"#475569"}}>{label}</small><div style={{fontSize:19,fontWeight:900,color:"#0f172a",marginTop:4}}>{value===null?"—":value+"%"}</div><small style={{fontSize:10,color:"#64748b"}}>{activeLine===null?"Game-log sample unavailable":lineSource+" · "+activeLine}</small></div>)}
         </div>
+        {activeMarket==="rushReceivingYards" && <div style={{...sectionCard,marginTop:10}}>
+          <div style={{fontWeight:900,color:"#075985",marginBottom:8}}>RUSH / RECEIVING BREAKDOWN</div>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:6}}>
+            {[["Season",games],["L5",windows.L5],["L10",windows.L10]].map(([label,rows])=><div key={label} style={metricCard}>
+              <b>{label}</b><div>Rush: {fmt(average(rows,"rushingYards"))}</div>
+              <div>Rec: {fmt(average(rows,"receivingYards"))}</div>
+              <div style={{fontWeight:900}}>Total: {fmt(average(rows,"rushReceivingYards"))}</div>
+            </div>)}
+          </div>
+        </div>}
         <div className="nfl-performance-chart-card" style={{marginTop:10,background:"transparent",border:0,borderRadius:0,padding:4}}>
           <div style={{fontWeight:950,color:"#075985",fontSize:16,marginBottom:8}}>PERFORMANCE CHART</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(82px,1fr))",gap:6,marginBottom:10}}>
