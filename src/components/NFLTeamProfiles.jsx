@@ -35,14 +35,20 @@ const normalize = v => String(v || "").toLowerCase().replace(/[^a-z0-9]/g,"");
 const dateKey = value => value ? new Date(value).toLocaleDateString("en-CA",{timeZone:"America/Toronto"}) : "";
 const marketSets = {
   QB: [["passingYards","Passing yards"],["passingTD","Passing TDs"],["completions","Completions"],["attempts","Pass attempts"],["rushingYards","Rushing yards"],["interceptions","Interceptions"]],
-  RB: [["rushingYards","Rushing yards"],["rushingAttempts","Carries"],["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingTD","Rushing TDs"]],
-  FB: [["rushingYards","Rushing yards"],["rushingAttempts","Carries"],["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingTD","Rushing TDs"]],
+  RB: [["rushReceivingYards","Rush + receiving yards"],["rushingYards","Rushing yards"],["rushingAttempts","Carries"],["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingTD","Rushing TDs"]],
+  FB: [["rushReceivingYards","Rush + receiving yards"],["rushingYards","Rushing yards"],["rushingAttempts","Carries"],["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingTD","Rushing TDs"]],
   WR: [["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingYards","Rushing yards"],["receivingTD","Receiving TDs"]],
   TE: [["receivingYards","Receiving yards"],["receptions","Receptions"],["targets","Targets"],["rushingYards","Rushing yards"],["receivingTD","Receiving TDs"]]
 };
-const getSeason = (p,key) => p?.season?.[key] ?? null;
+const getSeason = (p,key) => {
+  if(key==="rushReceivingYards"){
+    const vals=(p?.games||[]).filter(g=>g.rushingYards!=null&&g.receivingYards!=null&&Number.isFinite(Number(g.rushingYards))&&Number.isFinite(Number(g.receivingYards))).map(g=>Number(g.rushingYards)+Number(g.receivingYards));
+    return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
+  }
+  return p?.season?.[key] ?? null;
+};
 const getWindow = (p,window,key) => p?.windows?.[window]?.[key] ?? null;
-const statLabel = key => ({passingYards:"Passing yards",passingTD:"Passing TDs",interceptions:"Interceptions",completions:"Completions",attempts:"Pass attempts",rushingYards:"Rushing yards",rushingAttempts:"Carries",rushingTD:"Rushing TDs",receivingYards:"Receiving yards",receptions:"Receptions",targets:"Targets",receivingTD:"Receiving TDs"}[key]||key);
+const statLabel = key => ({rushReceivingYards:"Rush + receiving yards",passingYards:"Passing yards",passingTD:"Passing TDs",interceptions:"Interceptions",completions:"Completions",attempts:"Pass attempts",rushingYards:"Rushing yards",rushingAttempts:"Carries",rushingTD:"Rushing TDs",receivingYards:"Receiving yards",receptions:"Receptions",targets:"Targets",receivingTD:"Receiving TDs"}[key]||key);
 const rankTier = (rank,total) => !rank||!total ? "unranked" : rank<=10 ? "tough" : rank<=20 ? "neutral" : "soft";
 const normalizeId = value => String(value||"").replace(/^espn:/,"").replace(/\D/g,"");
 const metricCard = {background:"#eef2f6",border:"1px solid #cbd5e1",borderRadius:10,padding:"12px",minWidth:0,color:"#1e293b"};
@@ -119,13 +125,17 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const injuryStatus = playerStatus?.label || "Not listed";
   const upcomingGame = allSlateGames.filter(g=>!g.completed).find(g=>(String(g.awayTeam?.id)===String(player?.teamId))||(String(g.homeTeam?.id)===String(player?.teamId))) || allSlateGames.find(g=>(String(g.awayTeam?.id)===String(player?.teamId))||(String(g.homeTeam?.id)===String(player?.teamId)));
   const opponentTeam = upcomingGame ? (String(upcomingGame.awayTeam?.id)===String(player?.teamId)?upcomingGame.homeTeam:upcomingGame.awayTeam) : null;
-  const defenseRows = (data?.defenses||[]).filter(r=>r.position===player?.position&&Number.isFinite(Number(r[activeMarket])));
+  const defenseRows = (data?.defenses||[]).filter(r=>r.position===player?.position&&r[activeMarket]!=null&&Number.isFinite(Number(r[activeMarket])));
   const rankedDefense = defenseRows.slice().sort((a,b)=>Number(b[activeMarket])-Number(a[activeMarket]));
   const opponentDefense = rankedDefense.find(r=>String(r.teamId)===String(opponentTeam?.id));
   const defenseRank = opponentDefense ? rankedDefense.findIndex(r=>r.teamId===opponentDefense.teamId)+1 : null;
   const event = (propData?.events||[]).find(e=>String(e.gameId)===String(upcomingGame?.id));
   const fdLine = (event?.outcomes||[]).find(o=>o.market===activeMarket&&(normalizeId(o.playerId)===normalizeId(player?.playerId)||normalize(o.player)===normalize(player?.player))&&String(o.side||"Over").toLowerCase()==="over") || null;
-  const games = (player?.games||[]).slice().sort((a,b)=>new Date(b.gameDate)-new Date(a.gameDate));
+  const withCombined = g => {
+    const valid = v => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v));
+    return {...g, rushReceivingYards:valid(g.rushingYards)&&valid(g.receivingYards)?Number(g.rushingYards)+Number(g.receivingYards):null};
+  };
+  const games = (player?.games||[]).map(withCombined).sort((a,b)=>new Date(b.gameDate)-new Date(a.gameDate));
   // NFL logs are not consistent about opponent fields: some feeds use ESPN IDs,
   // others store abbreviations or display names. Match against every available
   // opponent identifier so H2H does not silently return an empty chart.
@@ -134,7 +144,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     opponentTeam?.displayName, opponentTeam?.name
   ].filter(v=>v!==null&&v!==undefined&&String(v).trim()!=="").map(v=>normalize(v)));
   const opponentIdAliases = new Set([String(opponentTeam?.id||""),normalizeId(opponentTeam?.id)].filter(Boolean));
-  const h2hGames = opponentTeam ? [...games, ...(player?.historicalGames || [])].filter(g=>{
+  const h2hGames = opponentTeam ? [...games, ...(player?.historicalGames || []).map(withCombined)].filter(g=>{
     const raw = g.opponent ?? g.opponentName ?? g.opponentAbbreviation ?? g.opponentTeam?.name ?? "";
     const rawId = g.opponentId ?? g.opponentTeamId ?? g.opponentTeam?.id ?? "";
     const idMatch = rawId !== "" && (opponentIdAliases.has(String(rawId)) || opponentIdAliases.has(normalizeId(rawId)));
