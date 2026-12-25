@@ -134,17 +134,15 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     opponentTeam?.displayName, opponentTeam?.name
   ].filter(v=>v!==null&&v!==undefined&&String(v).trim()!=="").map(v=>normalize(v)));
   const opponentIdAliases = new Set([String(opponentTeam?.id||""),normalizeId(opponentTeam?.id)].filter(Boolean));
-  const h2hGames = opponentTeam ? games.filter(g=>{
-    const rawOpponent = g.opponent ?? g.opponentName ?? g.opponentAbbreviation ??
-      g.opponentTeam?.abbreviation ?? g.opponentTeam?.shortDisplayName ??
-      g.opponentTeam?.displayName ?? g.opponentTeam?.name ?? "";
+  const h2hGames = opponentTeam ? [...games, ...(player?.historicalGames || [])].filter(g=>{
+    const raw = g.opponent ?? g.opponentName ?? g.opponentAbbreviation ?? g.opponentTeam?.name ?? "";
     const rawId = g.opponentId ?? g.opponentTeamId ?? g.opponentTeam?.id ?? "";
-    const idMatch = rawId!=="" && (opponentIdAliases.has(String(rawId)) || opponentIdAliases.has(normalizeId(rawId)));
-    const nameMatch = [rawOpponent, g.opponentAbbreviation, g.opponentName]
-      .filter(Boolean).some(v=>opponentAliases.has(normalize(v)));
+    const idMatch = rawId !== "" && (opponentIdAliases.has(String(rawId)) || opponentIdAliases.has(normalizeId(rawId)));
+    const nameMatch = [raw,g.opponentName,g.opponentAbbreviation].filter(Boolean).some(v=>opponentAliases.has(normalize(v)));
     const value = g[activeMarket];
-    return (idMatch||nameMatch) && value!==null && value!==undefined && value!=="" && Number.isFinite(Number(value));
-  }).sort((a,b)=>new Date(b.gameDate)-new Date(a.gameDate)) : [];
+    return (idMatch || nameMatch) && value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
+  }).filter((g,i,a)=>a.findIndex(x=>String(x.gameId)===String(g.gameId))===i)
+    .sort((a,b)=>new Date(b.gameDate)-new Date(a.gameDate)) : [];
   const chartGames = chartWindow==="H2H" ? h2hGames : games;
   const gradedGames = games.filter(g=>g[activeMarket]!==null&&g[activeMarket]!==undefined&&Number.isFinite(Number(g[activeMarket])));
   const l10Reference = gradedGames.length ? Math.round((gradedGames.slice(0,10).reduce((sum,g)=>sum+Number(g[activeMarket]),0)/Math.min(10,gradedGames.length))*2)/2 : null;
