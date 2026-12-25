@@ -3,7 +3,7 @@ import {useEffect,useMemo,useState} from "react";
 const normalize = s => String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const bands=[["deep","Deep · 20+ yd"],["intermediate","Intermediate · 10–19 yd"],["short","Short · 0–9 yd"],["behind","Behind LOS"]];
 const lanes=["left","middle","right"];
-export default function NFLFieldZones({player}) {
+export default function NFLFieldZones({player,teamAbbreviation}) {
   const [data,setData]=useState(null),[failed,setFailed]=useState(false);
   const [window,setWindow]=useState("Season");
   const [kind,setKind]=useState(player?.position==="QB"?"passing":(["RB","FB"].includes(player?.position)?"rushing":"receiving"));
@@ -11,7 +11,7 @@ export default function NFLFieldZones({player}) {
   const match=useMemo(()=>{
     const entries=Object.entries(data?.players||{});
     const full=normalize(player?.player);
-    const team=String(player?.teamAbbreviation||"").toUpperCase();
+    const team=String(teamAbbreviation||player?.teamAbbreviation||"").toUpperCase();
     const teamMatches=entries.filter(([,p])=>team && Object.values(p.games||{}).some(g=>g.team===team));
     const exact=entries.filter(([,p])=>normalize(p.name)===full);
     if(exact.length===1)return exact[0][1];
@@ -22,7 +22,7 @@ export default function NFLFieldZones({player}) {
     const candidates=teamMatches.filter(([,p])=>normalize(p.name)===abbreviated);
     if(candidates.length===1)return candidates[0][1];
     return null;
-  },[data,player]);
+  },[data,player,teamAbbreviation]);
   const games=Object.values(match?.games||{}).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const selected=window==="L20"?games.slice(0,20):games;
   const counts={}; for(const game of selected)for(const [key,n] of Object.entries(game[kind]||{}))counts[key]=(counts[key]||0)+n;
