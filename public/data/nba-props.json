@@ -3,8 +3,8 @@
   "meta": {
     "sport": "NBA",
     "source": "ESPN public Web API v3 + ESPN position-defense aggregation",
-    "sourceUpdatedAt": "2026-12-26T20:34:12.281Z",
-    "sourceAgeHours": 0.17,
+    "sourceUpdatedAt": "2026-12-26T21:37:22.822Z",
+    "sourceAgeHours": 0.08,
     "season": 2027,
     "playerCount": 530,
     "gameLogCount": 9276,
@@ -20,7 +20,7 @@
       ],
       "minimumAmericanOdds": -200
     },
-    "contentHash": "644cb5dde9bb0ca60bc150bea7b64ca3255d4604d76aff1f835fa4749dc68531"
+    "contentHash": "2c68635efad6874f6cc41ac5b8f237e7bb428a3fba07a9bd1e33d632592213b0"
   },
   "schedule": [
     {
@@ -407,18 +407,18 @@
       "id": "401910188",
       "name": "Charlotte Hornets at Atlanta Hawks",
       "date": "2026-12-26T20:30Z",
-      "status": "Sat, December 26th at 3:30 PM EST",
+      "status": "Halftime",
       "competitions": [
         {
           "competitors": [
             {
               "team": "Atlanta Hawks",
-              "score": "0",
+              "score": "66",
               "home_away": "home"
             },
             {
               "team": "Charlotte Hornets",
-              "score": "0",
+              "score": "62",
               "home_away": "away"
             }
           ],
@@ -662,6 +662,33 @@
                   },
                   "open": {
                     "odds": "-178"
+                  },
+                  "live": {
+                    "odds": "-246",
+                    "link": {
+                      "language": "en-US",
+                      "rel": [
+                        "home",
+                        "desktop",
+                        "bets",
+                        "draftkings---live-odds"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243019%3Foutcomes%3D0ML87819879_1",
+                      "text": "Home Bet",
+                      "shortText": "Home Bet",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910188,
+                          "betSide": "home",
+                          "betType": "straight"
+                        }
+                      }
+                    }
                   }
                 },
                 "away": {
@@ -694,6 +721,33 @@
                   },
                   "open": {
                     "odds": "+150"
+                  },
+                  "live": {
+                    "odds": "+185",
+                    "link": {
+                      "language": "en-US",
+                      "rel": [
+                        "away",
+                        "desktop",
+                        "bets",
+                        "draftkings---live-odds"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243019%3Foutcomes%3D0ML87819879_3",
+                      "text": "Away Bet",
+                      "shortText": "Away Bet",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910188,
+                          "betSide": "away",
+                          "betType": "straight"
+                        }
+                      }
+                    }
                   }
                 }
               },
@@ -732,6 +786,34 @@
                   "open": {
                     "line": "-4.5",
                     "odds": "-108"
+                  },
+                  "live": {
+                    "line": "-5.5",
+                    "odds": "-108",
+                    "link": {
+                      "language": "en-US",
+                      "rel": [
+                        "homeSpread",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243019%3Foutcomes%3D0HC87819879N550_1",
+                      "text": "Home Point Spread",
+                      "shortText": "Home Point Spread",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910188,
+                          "betSide": "none",
+                          "betType": "straight",
+                          "betDetails": "Spread:ATL-5.5"
+                        }
+                      }
+                    }
                   }
                 },
                 "away": {
@@ -766,6 +848,34 @@
                   "open": {
                     "line": "+4.5",
                     "odds": "-112"
+                  },
+                  "live": {
+                    "line": "+5.5",
+                    "odds": "-120",
+                    "link": {
+                      "language": "en-US",
+                      "rel": [
+                        "awaySpread",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243019%3Foutcomes%3D0HC87819879P550_3",
+                      "text": "Away Point Spread",
+                      "shortText": "Away Point Spread",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910188,
+                          "betSide": "none",
+                          "betType": "straight",
+                          "betDetails": "Spread:CHA+5.5"
+                        }
+                      }
+                    }
                   }
                 }
               },
@@ -804,6 +914,34 @@
                   "open": {
                     "line": "o215.5",
                     "odds": "-114"
+                  },
+                  "live": {
+                    "line": "o232.5",
+                    "odds": "-118",
+                    "link": {
+                      "language": "en-US",
+                      "rel": [
+                        "over",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243019%3Foutcomes%3D0OU87819879O23250_1",
+                      "text": "Over Odds",
+                      "shortText": "Over Odds",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910188,
+                          "betSide": "over",
+                          "betType": "straight",
+                          "betDetails": "Over:232.5"
+                        }
+                      }
+                    }
                   }
                 },
                 "under": {
@@ -838,6 +976,34 @@
                   "open": {
                     "line": "u215.5",
                     "odds": "-106"
+                  },
+                  "live": {
+                    "line": "u232.5",
+                    "odds": "-110",
+                    "link": {
+                      "language": "en-US",
+                      "rel": [
+                        "under",
+                        "desktop",
+                        "bets"
+                      ],
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243019%3Foutcomes%3D0OU87819879U23250_3",
+                      "text": "Under Odds",
+                      "shortText": "Under Odds",
+                      "isExternal": true,
+                      "isPremium": false,
+                      "tracking": {
+                        "campaign": "betting-integrations",
+                        "tags": {
+                          "league": "nba",
+                          "sport": "basketball",
+                          "gameId": 401910188,
+                          "betSide": "under",
+                          "betType": "straight",
+                          "betDetails": "Under:232.5"
+                        }
+                      }
+                    }
                   }
                 }
               },
@@ -873,61 +1039,62 @@
             {
               "team_id": "1",
               "team": "Atlanta Hawks",
-              "status": "Expected",
-              "confirmed": [],
-              "expected": [
+              "status": "Confirmed",
+              "confirmed": [
                 {
-                  "id": "5149077",
-                  "name": "Kingston Flemings",
-                  "position": "G",
-                  "starts_last5": 5,
-                  "recent_appearances": 5,
-                  "recent_minutes": 32.8,
-                  "injury_status": null,
-                  "started_most_recent": true
+                  "id": "4431680",
+                  "name": "Onyeka Okongwu",
+                  "position": "F"
                 },
                 {
                   "id": "4278039",
                   "name": "Nickeil Alexander-Walker",
-                  "position": "G",
-                  "starts_last5": 5,
-                  "recent_appearances": 5,
-                  "recent_minutes": 32.8,
-                  "injury_status": null,
-                  "started_most_recent": true
-                },
-                {
-                  "id": "4869342",
-                  "name": "Dyson Daniels",
-                  "position": "G",
-                  "starts_last5": 5,
-                  "recent_appearances": 5,
-                  "recent_minutes": 32.6,
-                  "injury_status": null,
-                  "started_most_recent": true
+                  "position": "G"
                 },
                 {
                   "id": "4397020",
                   "name": "Luguentz Dort",
-                  "position": "G",
-                  "starts_last5": 5,
-                  "recent_appearances": 5,
-                  "recent_minutes": 30.8,
-                  "injury_status": null,
-                  "started_most_recent": true
+                  "position": "G"
                 },
+                {
+                  "id": "4869342",
+                  "name": "Dyson Daniels",
+                  "position": "G"
+                },
+                {
+                  "id": "5149077",
+                  "name": "Kingston Flemings",
+                  "position": "G"
+                }
+              ],
+              "expected": [
                 {
                   "id": "4431680",
                   "name": "Onyeka Okongwu",
-                  "position": "F",
-                  "starts_last5": 5,
-                  "recent_appearances": 5,
-                  "recent_minutes": 29,
-                  "injury_status": null,
-                  "started_most_recent": true
+                  "position": "F"
+                },
+                {
+                  "id": "4278039",
+                  "name": "Nickeil Alexander-Walker",
+                  "position": "G"
+                },
+                {
+                  "id": "4397020",
+                  "name": "Luguentz Dort",
+                  "position": "G"
+                },
+                {
+                  "id": "4869342",
+                  "name": "Dyson Daniels",
+                  "position": "G"
+                },
+                {
+                  "id": "5149077",
+                  "name": "Kingston Flemings",
+                  "position": "G"
                 }
               ],
-              "source": "ESPN recent starters + current injury report + ESPN depth chart fallback"
+              "source": "ESPN game summary boxscore"
             },
             {
               "team_id": "30",
@@ -1040,8 +1207,8 @@
               "awayTeamOdds": {
                 "favorite": true,
                 "underdog": false,
-                "moneyLine": -148,
-                "spreadOdds": -118,
+                "moneyLine": -134,
+                "spreadOdds": -105,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/11?lang=en&region=us"
                 },
@@ -1051,8 +1218,8 @@
               "homeTeamOdds": {
                 "favorite": false,
                 "underdog": true,
-                "moneyLine": 125,
-                "spreadOdds": -103,
+                "moneyLine": 114,
+                "spreadOdds": -115,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/26?lang=en&region=us"
                 },
@@ -1223,7 +1390,7 @@
                 "shortDisplayName": "ML",
                 "home": {
                   "close": {
-                    "odds": "+125",
+                    "odds": "+114",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1255,7 +1422,7 @@
                 },
                 "away": {
                   "close": {
-                    "odds": "-148",
+                    "odds": "-134",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1292,7 +1459,7 @@
                 "home": {
                   "close": {
                     "line": "+2.5",
-                    "odds": "-103",
+                    "odds": "-115",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1326,7 +1493,7 @@
                 "away": {
                   "close": {
                     "line": "-2.5",
-                    "odds": "-118",
+                    "odds": "-105",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1629,7 +1796,7 @@
               "awayTeamOdds": {
                 "favorite": false,
                 "underdog": true,
-                "moneyLine": 105,
+                "moneyLine": 109,
                 "spreadOdds": -107,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/3?lang=en&region=us"
@@ -1640,7 +1807,7 @@
               "homeTeamOdds": {
                 "favorite": true,
                 "underdog": false,
-                "moneyLine": -125,
+                "moneyLine": -129,
                 "spreadOdds": -113,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/17?lang=en&region=us"
@@ -1812,7 +1979,7 @@
                 "shortDisplayName": "ML",
                 "home": {
                   "close": {
-                    "odds": "-125",
+                    "odds": "-129",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1844,7 +2011,7 @@
                 },
                 "away": {
                   "close": {
-                    "odds": "+105",
+                    "odds": "+109",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2211,14 +2378,14 @@
                 ]
               },
               "details": "ORL -3.5",
-              "overUnder": 215.5,
+              "overUnder": 216.5,
               "spread": -3.5,
-              "overOdds": -115,
-              "underOdds": -105,
+              "overOdds": -109,
+              "underOdds": -111,
               "awayTeamOdds": {
                 "favorite": false,
                 "underdog": true,
-                "moneyLine": 136,
+                "moneyLine": 142,
                 "spreadOdds": -105,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/28?lang=en&region=us"
@@ -2229,7 +2396,7 @@
               "homeTeamOdds": {
                 "favorite": true,
                 "underdog": false,
-                "moneyLine": -161,
+                "moneyLine": -169,
                 "spreadOdds": -115,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/19?lang=en&region=us"
@@ -2341,7 +2508,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243023%3Foutcomes%3D0OU87798335O21550_1",
+                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243023%3Foutcomes%3D0OU87798335O21650_1",
                   "text": "Over Odds",
                   "shortText": "Over Odds",
                   "isExternal": true,
@@ -2354,7 +2521,7 @@
                       "gameId": 401910191,
                       "betSide": "over",
                       "betType": "straight",
-                      "betDetails": "Over:215.5"
+                      "betDetails": "Over:216.5"
                     }
                   }
                 },
@@ -2365,7 +2532,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243023%3Foutcomes%3D0OU87798335U21550_3",
+                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243023%3Foutcomes%3D0OU87798335U21650_3",
                   "text": "Under Odds",
                   "shortText": "Under Odds",
                   "isExternal": true,
@@ -2378,7 +2545,7 @@
                       "gameId": 401910191,
                       "betSide": "under",
                       "betType": "straight",
-                      "betDetails": "Under:215.5"
+                      "betDetails": "Under:216.5"
                     }
                   }
                 },
@@ -2401,7 +2568,7 @@
                 "shortDisplayName": "ML",
                 "home": {
                   "close": {
-                    "odds": "-161",
+                    "odds": "-169",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2433,7 +2600,7 @@
                 },
                 "away": {
                   "close": {
-                    "odds": "+136",
+                    "odds": "+142",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2541,8 +2708,8 @@
                 "shortDisplayName": "Total",
                 "over": {
                   "close": {
-                    "line": "o215.5",
-                    "odds": "-115",
+                    "line": "o216.5",
+                    "odds": "-109",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2550,7 +2717,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243023%3Foutcomes%3D0OU87798335O21550_1",
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243023%3Foutcomes%3D0OU87798335O21650_1",
                       "text": "Over Odds",
                       "shortText": "Over Odds",
                       "isExternal": true,
@@ -2563,7 +2730,7 @@
                           "gameId": 401910191,
                           "betSide": "over",
                           "betType": "straight",
-                          "betDetails": "Over:215.5"
+                          "betDetails": "Over:216.5"
                         }
                       }
                     }
@@ -2575,8 +2742,8 @@
                 },
                 "under": {
                   "close": {
-                    "line": "u215.5",
-                    "odds": "-105",
+                    "line": "u216.5",
+                    "odds": "-111",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2584,7 +2751,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243023%3Foutcomes%3D0OU87798335U21550_3",
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243023%3Foutcomes%3D0OU87798335U21650_3",
                       "text": "Under Odds",
                       "shortText": "Under Odds",
                       "isExternal": true,
@@ -2597,7 +2764,7 @@
                           "gameId": 401910191,
                           "betSide": "under",
                           "betType": "straight",
-                          "betDetails": "Under:215.5"
+                          "betDetails": "Under:216.5"
                         }
                       }
                     }
@@ -4798,7 +4965,7 @@
           "blocks": {
             "allowedPerGame": 2,
             "sampleGames": 10,
-            "rank": 28,
+            "rank": 29,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -5675,7 +5842,7 @@
             "tier": "NEUTRAL"
           },
           "assists": {
-            "allowedPerGame": 12.7,
+            "allowedPerGame": 12.8,
             "sampleGames": 10,
             "rank": 2,
             "rankCount": 30,
@@ -5689,9 +5856,9 @@
             "tier": "SOFT"
           },
           "blocks": {
-            "allowedPerGame": 2,
+            "allowedPerGame": 1.9,
             "sampleGames": 10,
-            "rank": 29,
+            "rank": 28,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -5903,7 +6070,7 @@
             "tier": "SOFT"
           },
           "rebounds": {
-            "allowedPerGame": 19,
+            "allowedPerGame": 19.1,
             "sampleGames": 10,
             "rank": 30,
             "rankCount": 30,
@@ -6593,7 +6760,7 @@
           "turnovers": {
             "allowedPerGame": 4,
             "sampleGames": 10,
-            "rank": 5,
+            "rank": 4,
             "rankCount": 30,
             "tier": "TOUGH"
           }
@@ -7101,7 +7268,7 @@
             "tier": "SOFT"
           },
           "blocks": {
-            "allowedPerGame": 2.4,
+            "allowedPerGame": 2.3,
             "sampleGames": 10,
             "rank": 22,
             "rankCount": 30,
@@ -7336,16 +7503,16 @@
             "tier": "NEUTRAL"
           },
           "blocks": {
-            "allowedPerGame": 1.1,
+            "allowedPerGame": 1,
             "sampleGames": 10,
             "rank": 1,
             "rankCount": 30,
             "tier": "TOUGH"
           },
           "turnovers": {
-            "allowedPerGame": 3.9,
+            "allowedPerGame": 4,
             "sampleGames": 10,
-            "rank": 4,
+            "rank": 5,
             "rankCount": 30,
             "tier": "TOUGH"
           }
@@ -8492,7 +8659,7 @@
             "tier": "SOFT"
           },
           "rebounds": {
-            "allowedPerGame": 11.7,
+            "allowedPerGame": 11.6,
             "sampleGames": 10,
             "rank": 18,
             "rankCount": 30,
@@ -8506,7 +8673,7 @@
             "tier": "NEUTRAL"
           },
           "steals": {
-            "allowedPerGame": 1.6,
+            "allowedPerGame": 1.7,
             "sampleGames": 10,
             "rank": 30,
             "rankCount": 30,
@@ -12861,7 +13028,7 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.4,
+              "allowedPerGame": 2.3,
               "sampleGames": 10,
               "rank": 22,
               "rankCount": 30,
@@ -16848,7 +17015,7 @@
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 11.7,
+              "allowedPerGame": 11.6,
               "sampleGames": 10,
               "rank": 18,
               "rankCount": 30,
@@ -16862,7 +17029,7 @@
               "tier": "NEUTRAL"
             },
             "steals": {
-              "allowedPerGame": 1.6,
+              "allowedPerGame": 1.7,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
@@ -23397,7 +23564,7 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.4,
+              "allowedPerGame": 2.3,
               "sampleGames": 10,
               "rank": 22,
               "rankCount": 30,
@@ -24211,7 +24378,7 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.4,
+              "allowedPerGame": 2.3,
               "sampleGames": 10,
               "rank": 22,
               "rankCount": 30,
@@ -29941,7 +30108,7 @@
               "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 12.7,
+              "allowedPerGame": 12.8,
               "sampleGames": 10,
               "rank": 2,
               "rankCount": 30,
@@ -29955,9 +30122,9 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2,
+              "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -39889,7 +40056,7 @@
               "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 12.7,
+              "allowedPerGame": 12.8,
               "sampleGames": 10,
               "rank": 2,
               "rankCount": 30,
@@ -39903,9 +40070,9 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2,
+              "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -49650,7 +49817,7 @@
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 19,
+              "allowedPerGame": 19.1,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
@@ -58132,7 +58299,7 @@
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 19,
+              "allowedPerGame": 19.1,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
@@ -66359,7 +66526,7 @@
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 11.7,
+              "allowedPerGame": 11.6,
               "sampleGames": 10,
               "rank": 18,
               "rankCount": 30,
@@ -66373,7 +66540,7 @@
               "tier": "NEUTRAL"
             },
             "steals": {
-              "allowedPerGame": 1.6,
+              "allowedPerGame": 1.7,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
@@ -68384,16 +68551,16 @@
               "tier": "NEUTRAL"
             },
             "blocks": {
-              "allowedPerGame": 1.1,
+              "allowedPerGame": 1,
               "sampleGames": 10,
               "rank": 1,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "turnovers": {
-              "allowedPerGame": 3.9,
+              "allowedPerGame": 4,
               "sampleGames": 10,
-              "rank": 4,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -83636,7 +83803,7 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.4,
+              "allowedPerGame": 2.3,
               "sampleGames": 10,
               "rank": 22,
               "rankCount": 30,
@@ -85952,7 +86119,7 @@
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 19,
+              "allowedPerGame": 19.1,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
@@ -100191,7 +100358,7 @@
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 19,
+              "allowedPerGame": 19.1,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
@@ -114824,7 +114991,7 @@
               "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 12.7,
+              "allowedPerGame": 12.8,
               "sampleGames": 10,
               "rank": 2,
               "rankCount": 30,
@@ -114838,9 +115005,9 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2,
+              "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -124287,7 +124454,7 @@
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 19,
+              "allowedPerGame": 19.1,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
@@ -130287,16 +130454,16 @@
               "tier": "NEUTRAL"
             },
             "blocks": {
-              "allowedPerGame": 1.1,
+              "allowedPerGame": 1,
               "sampleGames": 10,
               "rank": 1,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "turnovers": {
-              "allowedPerGame": 3.9,
+              "allowedPerGame": 4,
               "sampleGames": 10,
-              "rank": 4,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -130592,7 +130759,7 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.4,
+              "allowedPerGame": 2.3,
               "sampleGames": 10,
               "rank": 22,
               "rankCount": 30,
@@ -139715,7 +139882,7 @@
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 19,
+              "allowedPerGame": 19.1,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
@@ -142318,7 +142485,7 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.4,
+              "allowedPerGame": 2.3,
               "sampleGames": 10,
               "rank": 22,
               "rankCount": 30,
@@ -153779,7 +153946,7 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.4,
+              "allowedPerGame": 2.3,
               "sampleGames": 10,
               "rank": 22,
               "rankCount": 30,
@@ -160953,7 +161120,7 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.4,
+              "allowedPerGame": 2.3,
               "sampleGames": 10,
               "rank": 22,
               "rankCount": 30,
@@ -221439,7 +221606,7 @@
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 19,
+              "allowedPerGame": 19.1,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
@@ -223367,7 +223534,7 @@
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 19,
+              "allowedPerGame": 19.1,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
@@ -224100,7 +224267,7 @@
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 19,
+              "allowedPerGame": 19.1,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
@@ -234976,16 +235143,16 @@
               "tier": "NEUTRAL"
             },
             "blocks": {
-              "allowedPerGame": 1.1,
+              "allowedPerGame": 1,
               "sampleGames": 10,
               "rank": 1,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "turnovers": {
-              "allowedPerGame": 3.9,
+              "allowedPerGame": 4,
               "sampleGames": 10,
-              "rank": 4,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -235607,7 +235774,7 @@
               "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 12.7,
+              "allowedPerGame": 12.8,
               "sampleGames": 10,
               "rank": 2,
               "rankCount": 30,
@@ -235621,9 +235788,9 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2,
+              "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -236866,7 +237033,7 @@
               "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 12.7,
+              "allowedPerGame": 12.8,
               "sampleGames": 10,
               "rank": 2,
               "rankCount": 30,
@@ -236880,9 +237047,9 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2,
+              "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -238156,7 +238323,7 @@
               "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 12.7,
+              "allowedPerGame": 12.8,
               "sampleGames": 10,
               "rank": 2,
               "rankCount": 30,
@@ -238170,9 +238337,9 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2,
+              "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -241468,7 +241635,7 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.4,
+              "allowedPerGame": 2.3,
               "sampleGames": 10,
               "rank": 22,
               "rankCount": 30,
@@ -246598,7 +246765,7 @@
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 19,
+              "allowedPerGame": 19.1,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
@@ -250035,7 +250202,7 @@
               "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 12.7,
+              "allowedPerGame": 12.8,
               "sampleGames": 10,
               "rank": 2,
               "rankCount": 30,
@@ -250049,9 +250216,9 @@
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2,
+              "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
