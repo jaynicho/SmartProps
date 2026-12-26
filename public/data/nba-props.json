@@ -3,8 +3,8 @@
   "meta": {
     "sport": "NBA",
     "source": "ESPN public Web API v3 + ESPN position-defense aggregation",
-    "sourceUpdatedAt": "2026-12-26T19:24:36.296Z",
-    "sourceAgeHours": 0.32,
+    "sourceUpdatedAt": "2026-12-26T20:34:12.281Z",
+    "sourceAgeHours": 0.17,
     "season": 2027,
     "playerCount": 530,
     "gameLogCount": 9276,
@@ -20,25 +20,25 @@
       ],
       "minimumAmericanOdds": -200
     },
-    "contentHash": "c0b2a099a9281378a625671905612ec95177b4a72fe77fc1d288667210120ab8"
+    "contentHash": "644cb5dde9bb0ca60bc150bea7b64ca3255d4604d76aff1f835fa4749dc68531"
   },
   "schedule": [
     {
       "id": "401910187",
       "name": "Portland Trail Blazers at Washington Wizards",
       "date": "2026-12-26T18:00Z",
-      "status": "Halftime",
+      "status": "Final",
       "competitions": [
         {
           "competitors": [
             {
               "team": "Washington Wizards",
-              "score": "64",
+              "score": "123",
               "home_away": "home"
             },
             {
               "team": "Portland Trail Blazers",
-              "score": "56",
+              "score": "113",
               "home_away": "away"
             }
           ],
@@ -103,17 +103,7 @@
                   "text": "Home Bet",
                   "shortText": "Home Bet",
                   "isExternal": true,
-                  "isPremium": false,
-                  "tracking": {
-                    "campaign": "betting-integrations",
-                    "tags": {
-                      "league": "nba",
-                      "sport": "basketball",
-                      "gameId": 401910187,
-                      "betSide": "home",
-                      "betType": "straight"
-                    }
-                  }
+                  "isPremium": false
                 },
                 {
                   "language": "en-US",
@@ -127,17 +117,7 @@
                   "text": "Away Bet",
                   "shortText": "Away Bet",
                   "isExternal": true,
-                  "isPremium": false,
-                  "tracking": {
-                    "campaign": "betting-integrations",
-                    "tags": {
-                      "league": "nba",
-                      "sport": "basketball",
-                      "gameId": 401910187,
-                      "betSide": "away",
-                      "betType": "straight"
-                    }
-                  }
+                  "isPremium": false
                 },
                 {
                   "language": "en-US",
@@ -150,18 +130,7 @@
                   "text": "Home Point Spread",
                   "shortText": "Home Point Spread",
                   "isExternal": true,
-                  "isPremium": false,
-                  "tracking": {
-                    "campaign": "betting-integrations",
-                    "tags": {
-                      "league": "nba",
-                      "sport": "basketball",
-                      "gameId": 401910187,
-                      "betSide": "none",
-                      "betType": "straight",
-                      "betDetails": "Spread:WSH+7.5"
-                    }
-                  }
+                  "isPremium": false
                 },
                 {
                   "language": "en-US",
@@ -174,18 +143,7 @@
                   "text": "Away Point Spread",
                   "shortText": "Away Point Spread",
                   "isExternal": true,
-                  "isPremium": false,
-                  "tracking": {
-                    "campaign": "betting-integrations",
-                    "tags": {
-                      "league": "nba",
-                      "sport": "basketball",
-                      "gameId": 401910187,
-                      "betSide": "none",
-                      "betType": "straight",
-                      "betDetails": "Spread:POR-7.5"
-                    }
-                  }
+                  "isPremium": false
                 },
                 {
                   "language": "en-US",
@@ -198,18 +156,7 @@
                   "text": "Over Odds",
                   "shortText": "Over Odds",
                   "isExternal": true,
-                  "isPremium": false,
-                  "tracking": {
-                    "campaign": "betting-integrations",
-                    "tags": {
-                      "league": "nba",
-                      "sport": "basketball",
-                      "gameId": 401910187,
-                      "betSide": "over",
-                      "betType": "straight",
-                      "betDetails": "Over:221.5"
-                    }
-                  }
+                  "isPremium": false
                 },
                 {
                   "language": "en-US",
@@ -222,18 +169,7 @@
                   "text": "Under Odds",
                   "shortText": "Under Odds",
                   "isExternal": true,
-                  "isPremium": false,
-                  "tracking": {
-                    "campaign": "betting-integrations",
-                    "tags": {
-                      "league": "nba",
-                      "sport": "basketball",
-                      "gameId": 401910187,
-                      "betSide": "under",
-                      "betType": "straight",
-                      "betDetails": "Under:221.5"
-                    }
-                  }
+                  "isPremium": false
                 },
                 {
                   "language": "en-US",
@@ -254,120 +190,18 @@
                 "shortDisplayName": "ML",
                 "home": {
                   "close": {
-                    "odds": "+241",
-                    "link": {
-                      "language": "en-US",
-                      "rel": [
-                        "home",
-                        "desktop",
-                        "bets",
-                        "draftkings"
-                      ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35242987%3Foutcomes%3D0ML87798181_1",
-                      "text": "Home Bet",
-                      "shortText": "Home Bet",
-                      "isExternal": true,
-                      "isPremium": false,
-                      "tracking": {
-                        "campaign": "betting-integrations",
-                        "tags": {
-                          "league": "nba",
-                          "sport": "basketball",
-                          "gameId": 401910187,
-                          "betSide": "home",
-                          "betType": "straight"
-                        }
-                      }
-                    }
+                    "odds": "+241"
                   },
                   "open": {
                     "odds": "+175"
-                  },
-                  "live": {
-                    "odds": "-104",
-                    "link": {
-                      "language": "en-US",
-                      "rel": [
-                        "home",
-                        "desktop",
-                        "bets",
-                        "draftkings---live-odds"
-                      ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35242987%3Foutcomes%3D0ML87819877_1",
-                      "text": "Home Bet",
-                      "shortText": "Home Bet",
-                      "isExternal": true,
-                      "isPremium": false,
-                      "tracking": {
-                        "campaign": "betting-integrations",
-                        "tags": {
-                          "league": "nba",
-                          "sport": "basketball",
-                          "gameId": 401910187,
-                          "betSide": "home",
-                          "betType": "straight"
-                        }
-                      }
-                    }
                   }
                 },
                 "away": {
                   "close": {
-                    "odds": "-296",
-                    "link": {
-                      "language": "en-US",
-                      "rel": [
-                        "away",
-                        "desktop",
-                        "bets",
-                        "draftkings"
-                      ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35242987%3Foutcomes%3D0ML87798181_3",
-                      "text": "Away Bet",
-                      "shortText": "Away Bet",
-                      "isExternal": true,
-                      "isPremium": false,
-                      "tracking": {
-                        "campaign": "betting-integrations",
-                        "tags": {
-                          "league": "nba",
-                          "sport": "basketball",
-                          "gameId": 401910187,
-                          "betSide": "away",
-                          "betType": "straight"
-                        }
-                      }
-                    }
+                    "odds": "-296"
                   },
                   "open": {
                     "odds": "-210"
-                  },
-                  "live": {
-                    "odds": "-124",
-                    "link": {
-                      "language": "en-US",
-                      "rel": [
-                        "away",
-                        "desktop",
-                        "bets",
-                        "draftkings---live-odds"
-                      ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35242987%3Foutcomes%3D0ML87819877_3",
-                      "text": "Away Bet",
-                      "shortText": "Away Bet",
-                      "isExternal": true,
-                      "isPremium": false,
-                      "tracking": {
-                        "campaign": "betting-integrations",
-                        "tags": {
-                          "league": "nba",
-                          "sport": "basketball",
-                          "gameId": 401910187,
-                          "betSide": "away",
-                          "betType": "straight"
-                        }
-                      }
-                    }
                   }
                 }
               },
@@ -377,125 +211,21 @@
                 "home": {
                   "close": {
                     "line": "+7.5",
-                    "odds": "-107",
-                    "link": {
-                      "language": "en-US",
-                      "rel": [
-                        "homeSpread",
-                        "desktop",
-                        "bets"
-                      ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35242987%3Foutcomes%3D0HC87798181P750_1",
-                      "text": "Home Point Spread",
-                      "shortText": "Home Point Spread",
-                      "isExternal": true,
-                      "isPremium": false,
-                      "tracking": {
-                        "campaign": "betting-integrations",
-                        "tags": {
-                          "league": "nba",
-                          "sport": "basketball",
-                          "gameId": 401910187,
-                          "betSide": "none",
-                          "betType": "straight",
-                          "betDetails": "Spread:WSH+7.5"
-                        }
-                      }
-                    }
+                    "odds": "-107"
                   },
                   "open": {
                     "line": "+5.5",
                     "odds": "-114"
-                  },
-                  "live": {
-                    "line": "+1.5",
-                    "odds": "-118",
-                    "link": {
-                      "language": "en-US",
-                      "rel": [
-                        "homeSpread",
-                        "desktop",
-                        "bets"
-                      ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35242987%3Foutcomes%3D0HC87819877P150_1",
-                      "text": "Home Point Spread",
-                      "shortText": "Home Point Spread",
-                      "isExternal": true,
-                      "isPremium": false,
-                      "tracking": {
-                        "campaign": "betting-integrations",
-                        "tags": {
-                          "league": "nba",
-                          "sport": "basketball",
-                          "gameId": 401910187,
-                          "betSide": "none",
-                          "betType": "straight",
-                          "betDetails": "Spread:WSH+1.5"
-                        }
-                      }
-                    }
                   }
                 },
                 "away": {
                   "close": {
                     "line": "-7.5",
-                    "odds": "-113",
-                    "link": {
-                      "language": "en-US",
-                      "rel": [
-                        "awaySpread",
-                        "desktop",
-                        "bets"
-                      ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35242987%3Foutcomes%3D0HC87798181N750_3",
-                      "text": "Away Point Spread",
-                      "shortText": "Away Point Spread",
-                      "isExternal": true,
-                      "isPremium": false,
-                      "tracking": {
-                        "campaign": "betting-integrations",
-                        "tags": {
-                          "league": "nba",
-                          "sport": "basketball",
-                          "gameId": 401910187,
-                          "betSide": "none",
-                          "betType": "straight",
-                          "betDetails": "Spread:POR-7.5"
-                        }
-                      }
-                    }
+                    "odds": "-113"
                   },
                   "open": {
                     "line": "-5.5",
                     "odds": "-106"
-                  },
-                  "live": {
-                    "line": "-1.5",
-                    "odds": "-110",
-                    "link": {
-                      "language": "en-US",
-                      "rel": [
-                        "awaySpread",
-                        "desktop",
-                        "bets"
-                      ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35242987%3Foutcomes%3D0HC87819877N150_3",
-                      "text": "Away Point Spread",
-                      "shortText": "Away Point Spread",
-                      "isExternal": true,
-                      "isPremium": false,
-                      "tracking": {
-                        "campaign": "betting-integrations",
-                        "tags": {
-                          "league": "nba",
-                          "sport": "basketball",
-                          "gameId": 401910187,
-                          "betSide": "none",
-                          "betType": "straight",
-                          "betDetails": "Spread:POR-1.5"
-                        }
-                      }
-                    }
                   }
                 }
               },
@@ -505,139 +235,34 @@
                 "over": {
                   "close": {
                     "line": "o221.5",
-                    "odds": "-112",
-                    "link": {
-                      "language": "en-US",
-                      "rel": [
-                        "over",
-                        "desktop",
-                        "bets"
-                      ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35242987%3Foutcomes%3D0OU87798181O22150_1",
-                      "text": "Over Odds",
-                      "shortText": "Over Odds",
-                      "isExternal": true,
-                      "isPremium": false,
-                      "tracking": {
-                        "campaign": "betting-integrations",
-                        "tags": {
-                          "league": "nba",
-                          "sport": "basketball",
-                          "gameId": 401910187,
-                          "betSide": "over",
-                          "betType": "straight",
-                          "betDetails": "Over:221.5"
-                        }
-                      }
-                    }
+                    "odds": "-112"
                   },
                   "open": {
                     "line": "o223.5",
                     "odds": "-110"
-                  },
-                  "live": {
-                    "line": "o229.5",
-                    "odds": "-111",
-                    "link": {
-                      "language": "en-US",
-                      "rel": [
-                        "over",
-                        "desktop",
-                        "bets"
-                      ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35242987%3Foutcomes%3D0OU87819877O22950_1",
-                      "text": "Over Odds",
-                      "shortText": "Over Odds",
-                      "isExternal": true,
-                      "isPremium": false,
-                      "tracking": {
-                        "campaign": "betting-integrations",
-                        "tags": {
-                          "league": "nba",
-                          "sport": "basketball",
-                          "gameId": 401910187,
-                          "betSide": "over",
-                          "betType": "straight",
-                          "betDetails": "Over:229.5"
-                        }
-                      }
-                    }
                   }
                 },
                 "under": {
                   "close": {
                     "line": "u221.5",
-                    "odds": "-108",
-                    "link": {
-                      "language": "en-US",
-                      "rel": [
-                        "under",
-                        "desktop",
-                        "bets"
-                      ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35242987%3Foutcomes%3D0OU87798181U22150_3",
-                      "text": "Under Odds",
-                      "shortText": "Under Odds",
-                      "isExternal": true,
-                      "isPremium": false,
-                      "tracking": {
-                        "campaign": "betting-integrations",
-                        "tags": {
-                          "league": "nba",
-                          "sport": "basketball",
-                          "gameId": 401910187,
-                          "betSide": "under",
-                          "betType": "straight",
-                          "betDetails": "Under:221.5"
-                        }
-                      }
-                    }
+                    "odds": "-108"
                   },
                   "open": {
                     "line": "u223.5",
                     "odds": "-110"
-                  },
-                  "live": {
-                    "line": "u229.5",
-                    "odds": "-117",
-                    "link": {
-                      "language": "en-US",
-                      "rel": [
-                        "under",
-                        "desktop",
-                        "bets"
-                      ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35242987%3Foutcomes%3D0OU87819877U22950_3",
-                      "text": "Under Odds",
-                      "shortText": "Under Odds",
-                      "isExternal": true,
-                      "isPremium": false,
-                      "tracking": {
-                        "campaign": "betting-integrations",
-                        "tags": {
-                          "league": "nba",
-                          "sport": "basketball",
-                          "gameId": 401910187,
-                          "betSide": "under",
-                          "betType": "straight",
-                          "betDetails": "Under:229.5"
-                        }
-                      }
-                    }
                   }
                 }
               },
               "link": {
+                "text": "See More Odds",
                 "language": "en-US",
                 "rel": [
-                  "odds",
+                  "main",
                   "desktop",
-                  "event"
+                  "bets"
                 ],
-                "href": "https://www.espn.com/nba/odds/_/gameId/401910187",
-                "text": "See More Odds and Props",
-                "shortText": "Odds",
-                "isExternal": false,
+                "href": "https://sportsbook.draftkings.com",
+                "isExternal": true,
                 "isPremium": false
               },
               "header": {
@@ -668,7 +293,7 @@
                   "position": "F",
                   "starts_last5": 5,
                   "recent_appearances": 5,
-                  "recent_minutes": 34.6,
+                  "recent_minutes": 35,
                   "injury_status": null,
                   "started_most_recent": true
                 },
@@ -678,7 +303,7 @@
                   "position": "G",
                   "starts_last5": 5,
                   "recent_appearances": 5,
-                  "recent_minutes": 34.6,
+                  "recent_minutes": 34.2,
                   "injury_status": null,
                   "started_most_recent": true
                 },
@@ -688,17 +313,7 @@
                   "position": "C",
                   "starts_last5": 5,
                   "recent_appearances": 5,
-                  "recent_minutes": 26.6,
-                  "injury_status": null,
-                  "started_most_recent": true
-                },
-                {
-                  "id": "5104155",
-                  "name": "Bilal Coulibaly",
-                  "position": "G",
-                  "starts_last5": 1,
-                  "recent_appearances": 5,
-                  "recent_minutes": 22.4,
+                  "recent_minutes": 29.4,
                   "injury_status": null,
                   "started_most_recent": true
                 },
@@ -706,11 +321,21 @@
                   "id": "5144126",
                   "name": "Will Riley",
                   "position": "G",
-                  "starts_last5": 1,
+                  "starts_last5": 2,
                   "recent_appearances": 5,
-                  "recent_minutes": 26,
+                  "recent_minutes": 28.8,
                   "injury_status": null,
-                  "started_most_recent": false
+                  "started_most_recent": true
+                },
+                {
+                  "id": "5104155",
+                  "name": "Bilal Coulibaly",
+                  "position": "G",
+                  "starts_last5": 2,
+                  "recent_appearances": 5,
+                  "recent_minutes": 21.4,
+                  "injury_status": null,
+                  "started_most_recent": true
                 }
               ],
               "source": "ESPN recent starters + current injury report + ESPN depth chart fallback"
@@ -727,7 +352,7 @@
                   "position": "F",
                   "starts_last5": 5,
                   "recent_appearances": 5,
-                  "recent_minutes": 37.8,
+                  "recent_minutes": 37.2,
                   "injury_status": null,
                   "started_most_recent": true
                 },
@@ -747,7 +372,7 @@
                   "position": "C",
                   "starts_last5": 5,
                   "recent_appearances": 5,
-                  "recent_minutes": 28,
+                  "recent_minutes": 27.4,
                   "injury_status": null,
                   "started_most_recent": true
                 },
@@ -757,17 +382,17 @@
                   "position": "G",
                   "starts_last5": 5,
                   "recent_appearances": 5,
-                  "recent_minutes": 23,
+                  "recent_minutes": 20.6,
                   "injury_status": null,
                   "started_most_recent": true
                 },
                 {
-                  "id": "4683678",
-                  "name": "Scoot Henderson",
+                  "id": "4279888",
+                  "name": "Ja Morant",
                   "position": "G",
-                  "starts_last5": 1,
+                  "starts_last5": 4,
                   "recent_appearances": 5,
-                  "recent_minutes": 29.8,
+                  "recent_minutes": 32,
                   "injury_status": null,
                   "started_most_recent": true
                 }
@@ -827,7 +452,7 @@
                 "favorite": false,
                 "underdog": true,
                 "moneyLine": 180,
-                "spreadOdds": -115,
+                "spreadOdds": -109,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/30?lang=en&region=us"
                 },
@@ -838,7 +463,7 @@
                 "favorite": true,
                 "underdog": false,
                 "moneyLine": -216,
-                "spreadOdds": -106,
+                "spreadOdds": -111,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/1?lang=en&region=us"
                 },
@@ -1078,7 +703,7 @@
                 "home": {
                   "close": {
                     "line": "-5.5",
-                    "odds": "-106",
+                    "odds": "-111",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1112,7 +737,7 @@
                 "away": {
                   "close": {
                     "line": "+5.5",
-                    "odds": "-115",
+                    "odds": "-109",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1996,16 +1621,16 @@
                   }
                 ]
               },
-              "details": "BKN -2.5",
+              "details": "BKN -1.5",
               "overUnder": 223.5,
-              "spread": -2.5,
-              "overOdds": -112,
-              "underOdds": -108,
+              "spread": -1.5,
+              "overOdds": -105,
+              "underOdds": -115,
               "awayTeamOdds": {
                 "favorite": false,
                 "underdog": true,
-                "moneyLine": 114,
-                "spreadOdds": -115,
+                "moneyLine": 105,
+                "spreadOdds": -107,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/3?lang=en&region=us"
                 },
@@ -2015,8 +1640,8 @@
               "homeTeamOdds": {
                 "favorite": true,
                 "underdog": false,
-                "moneyLine": -135,
-                "spreadOdds": -106,
+                "moneyLine": -125,
+                "spreadOdds": -113,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/17?lang=en&region=us"
                 },
@@ -2079,7 +1704,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243021%3Foutcomes%3D0HC87798323N250_1",
+                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243021%3Foutcomes%3D0HC87798323N150_1",
                   "text": "Home Point Spread",
                   "shortText": "Home Point Spread",
                   "isExternal": true,
@@ -2092,7 +1717,7 @@
                       "gameId": 401910190,
                       "betSide": "none",
                       "betType": "straight",
-                      "betDetails": "Spread:BKN-2.5"
+                      "betDetails": "Spread:BKN-1.5"
                     }
                   }
                 },
@@ -2103,7 +1728,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243021%3Foutcomes%3D0HC87798323P250_3",
+                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243021%3Foutcomes%3D0HC87798323P150_3",
                   "text": "Away Point Spread",
                   "shortText": "Away Point Spread",
                   "isExternal": true,
@@ -2116,7 +1741,7 @@
                       "gameId": 401910190,
                       "betSide": "none",
                       "betType": "straight",
-                      "betDetails": "Spread:NO+2.5"
+                      "betDetails": "Spread:NO+1.5"
                     }
                   }
                 },
@@ -2187,7 +1812,7 @@
                 "shortDisplayName": "ML",
                 "home": {
                   "close": {
-                    "odds": "-135",
+                    "odds": "-125",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2219,7 +1844,7 @@
                 },
                 "away": {
                   "close": {
-                    "odds": "+114",
+                    "odds": "+105",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2255,8 +1880,8 @@
                 "shortDisplayName": "Spread",
                 "home": {
                   "close": {
-                    "line": "-2.5",
-                    "odds": "-106",
+                    "line": "-1.5",
+                    "odds": "-113",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2264,7 +1889,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243021%3Foutcomes%3D0HC87798323N250_1",
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243021%3Foutcomes%3D0HC87798323N150_1",
                       "text": "Home Point Spread",
                       "shortText": "Home Point Spread",
                       "isExternal": true,
@@ -2277,7 +1902,7 @@
                           "gameId": 401910190,
                           "betSide": "none",
                           "betType": "straight",
-                          "betDetails": "Spread:BKN-2.5"
+                          "betDetails": "Spread:BKN-1.5"
                         }
                       }
                     }
@@ -2289,8 +1914,8 @@
                 },
                 "away": {
                   "close": {
-                    "line": "+2.5",
-                    "odds": "-115",
+                    "line": "+1.5",
+                    "odds": "-107",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2298,7 +1923,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243021%3Foutcomes%3D0HC87798323P250_3",
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35243021%3Foutcomes%3D0HC87798323P150_3",
                       "text": "Away Point Spread",
                       "shortText": "Away Point Spread",
                       "isExternal": true,
@@ -2311,7 +1936,7 @@
                           "gameId": 401910190,
                           "betSide": "none",
                           "betType": "straight",
-                          "betDetails": "Spread:NO+2.5"
+                          "betDetails": "Spread:NO+1.5"
                         }
                       }
                     }
@@ -2328,7 +1953,7 @@
                 "over": {
                   "close": {
                     "line": "o223.5",
-                    "odds": "-112",
+                    "odds": "-105",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2362,7 +1987,7 @@
                 "under": {
                   "close": {
                     "line": "u223.5",
-                    "odds": "-108",
+                    "odds": "-115",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -3182,7 +2807,7 @@
               "awayTeamOdds": {
                 "favorite": true,
                 "underdog": false,
-                "moneyLine": -185,
+                "moneyLine": -179,
                 "spreadOdds": -108,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/8?lang=en&region=us"
@@ -3193,7 +2818,7 @@
               "homeTeamOdds": {
                 "favorite": false,
                 "underdog": true,
-                "moneyLine": 155,
+                "moneyLine": 150,
                 "spreadOdds": -112,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/4?lang=en&region=us"
@@ -3365,7 +2990,7 @@
                 "shortDisplayName": "ML",
                 "home": {
                   "close": {
-                    "odds": "+155",
+                    "odds": "+150",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -3397,7 +3022,7 @@
                 },
                 "away": {
                   "close": {
-                    "odds": "-185",
+                    "odds": "-179",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -4938,7 +4563,7 @@
           "blocks": {
             "allowedPerGame": 1.7,
             "sampleGames": 10,
-            "rank": 24,
+            "rank": 23,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -4964,7 +4589,7 @@
           "rebounds": {
             "allowedPerGame": 13.4,
             "sampleGames": 10,
-            "rank": 9,
+            "rank": 8,
             "rankCount": 30,
             "tier": "TOUGH"
           },
@@ -4992,7 +4617,7 @@
           "turnovers": {
             "allowedPerGame": 7.9,
             "sampleGames": 10,
-            "rank": 25,
+            "rank": 24,
             "rankCount": 30,
             "tier": "SOFT"
           }
@@ -5004,7 +4629,7 @@
           "points": {
             "allowedPerGame": 49.6,
             "sampleGames": 10,
-            "rank": 6,
+            "rank": 5,
             "rankCount": 30,
             "tier": "TOUGH"
           },
@@ -5126,7 +4751,7 @@
           "blocks": {
             "allowedPerGame": 1.7,
             "sampleGames": 10,
-            "rank": 25,
+            "rank": 24,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -5166,21 +4791,21 @@
           "steals": {
             "allowedPerGame": 5.4,
             "sampleGames": 10,
-            "rank": 30,
+            "rank": 29,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "blocks": {
             "allowedPerGame": 2,
             "sampleGames": 10,
-            "rank": 29,
+            "rank": 28,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "turnovers": {
             "allowedPerGame": 7.4,
             "sampleGames": 10,
-            "rank": 19,
+            "rank": 18,
             "rankCount": 30,
             "tier": "NEUTRAL"
           }
@@ -5199,7 +4824,7 @@
           "rebounds": {
             "allowedPerGame": 13.6,
             "sampleGames": 10,
-            "rank": 10,
+            "rank": 9,
             "rankCount": 30,
             "tier": "TOUGH"
           },
@@ -5239,7 +4864,7 @@
           "points": {
             "allowedPerGame": 58.5,
             "sampleGames": 10,
-            "rank": 22,
+            "rank": 21,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -5293,7 +4918,7 @@
           "rebounds": {
             "allowedPerGame": 18.4,
             "sampleGames": 10,
-            "rank": 30,
+            "rank": 29,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -5307,7 +4932,7 @@
           "steals": {
             "allowedPerGame": 5.2,
             "sampleGames": 10,
-            "rank": 28,
+            "rank": 26,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -5368,7 +4993,7 @@
           "turnovers": {
             "allowedPerGame": 6,
             "sampleGames": 10,
-            "rank": 4,
+            "rank": 3,
             "rankCount": 30,
             "tier": "TOUGH"
           }
@@ -5415,7 +5040,7 @@
           "turnovers": {
             "allowedPerGame": 7.5,
             "sampleGames": 10,
-            "rank": 22,
+            "rank": 21,
             "rankCount": 30,
             "tier": "SOFT"
           }
@@ -5427,7 +5052,7 @@
           "points": {
             "allowedPerGame": 58.8,
             "sampleGames": 10,
-            "rank": 23,
+            "rank": 22,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -5455,7 +5080,7 @@
           "blocks": {
             "allowedPerGame": 1.9,
             "sampleGames": 10,
-            "rank": 28,
+            "rank": 27,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -5502,7 +5127,7 @@
           "blocks": {
             "allowedPerGame": 1.5,
             "sampleGames": 10,
-            "rank": 18,
+            "rank": 19,
             "rankCount": 30,
             "tier": "NEUTRAL"
           },
@@ -5542,21 +5167,21 @@
           "steals": {
             "allowedPerGame": 5.1,
             "sampleGames": 10,
-            "rank": 27,
+            "rank": 25,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "blocks": {
             "allowedPerGame": 1.8,
             "sampleGames": 10,
-            "rank": 27,
+            "rank": 26,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "turnovers": {
             "allowedPerGame": 7.4,
             "sampleGames": 10,
-            "rank": 20,
+            "rank": 19,
             "rankCount": 30,
             "tier": "NEUTRAL"
           }
@@ -5589,16 +5214,16 @@
           "steals": {
             "allowedPerGame": 5.3,
             "sampleGames": 10,
-            "rank": 29,
+            "rank": 27,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "blocks": {
             "allowedPerGame": 1.6,
             "sampleGames": 10,
-            "rank": 20,
+            "rank": 21,
             "rankCount": 30,
-            "tier": "NEUTRAL"
+            "tier": "SOFT"
           },
           "turnovers": {
             "allowedPerGame": 6.7,
@@ -5629,7 +5254,7 @@
           "assists": {
             "allowedPerGame": 17.9,
             "sampleGames": 10,
-            "rank": 28,
+            "rank": 29,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -5643,14 +5268,14 @@
           "blocks": {
             "allowedPerGame": 1.6,
             "sampleGames": 10,
-            "rank": 21,
+            "rank": 22,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "turnovers": {
             "allowedPerGame": 7.6,
             "sampleGames": 10,
-            "rank": 24,
+            "rank": 23,
             "rankCount": 30,
             "tier": "SOFT"
           }
@@ -5690,7 +5315,7 @@
           "blocks": {
             "allowedPerGame": 1.7,
             "sampleGames": 10,
-            "rank": 26,
+            "rank": 25,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -5810,7 +5435,7 @@
           "rebounds": {
             "allowedPerGame": 13.7,
             "sampleGames": 10,
-            "rank": 12,
+            "rank": 11,
             "rankCount": 30,
             "tier": "NEUTRAL"
           },
@@ -5838,7 +5463,7 @@
           "turnovers": {
             "allowedPerGame": 5.9,
             "sampleGames": 10,
-            "rank": 3,
+            "rank": 2,
             "rankCount": 30,
             "tier": "TOUGH"
           }
@@ -5925,14 +5550,14 @@
           "blocks": {
             "allowedPerGame": 1.5,
             "sampleGames": 10,
-            "rank": 19,
+            "rank": 20,
             "rankCount": 30,
             "tier": "NEUTRAL"
           },
           "turnovers": {
             "allowedPerGame": 6,
             "sampleGames": 10,
-            "rank": 5,
+            "rank": 4,
             "rankCount": 30,
             "tier": "TOUGH"
           }
@@ -5979,7 +5604,7 @@
           "turnovers": {
             "allowedPerGame": 7.9,
             "sampleGames": 10,
-            "rank": 26,
+            "rank": 25,
             "rankCount": 30,
             "tier": "SOFT"
           }
@@ -5991,7 +5616,7 @@
           "points": {
             "allowedPerGame": 59,
             "sampleGames": 10,
-            "rank": 24,
+            "rank": 23,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -6033,47 +5658,47 @@
         }
       },
       "Portland Trail Blazers": {
-        "gamesSampled": 33,
+        "gamesSampled": 34,
         "metrics": {
           "points": {
-            "allowedPerGame": 48.8,
+            "allowedPerGame": 50.3,
             "sampleGames": 10,
-            "rank": 4,
+            "rank": 6,
             "rankCount": 30,
             "tier": "TOUGH"
           },
           "rebounds": {
-            "allowedPerGame": 13.2,
+            "allowedPerGame": 14,
             "sampleGames": 10,
-            "rank": 8,
+            "rank": 13,
             "rankCount": 30,
-            "tier": "TOUGH"
+            "tier": "NEUTRAL"
           },
           "assists": {
-            "allowedPerGame": 11.7,
+            "allowedPerGame": 12.7,
             "sampleGames": 10,
-            "rank": 1,
+            "rank": 2,
             "rankCount": 30,
             "tier": "TOUGH"
           },
           "steals": {
-            "allowedPerGame": 5,
+            "allowedPerGame": 5.5,
             "sampleGames": 10,
-            "rank": 26,
+            "rank": 30,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "blocks": {
-            "allowedPerGame": 1.6,
+            "allowedPerGame": 2,
             "sampleGames": 10,
-            "rank": 22,
+            "rank": 29,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "turnovers": {
-            "allowedPerGame": 5.5,
+            "allowedPerGame": 6.3,
             "sampleGames": 10,
-            "rank": 2,
+            "rank": 5,
             "rankCount": 30,
             "tier": "TOUGH"
           }
@@ -6092,14 +5717,14 @@
           "rebounds": {
             "allowedPerGame": 13.6,
             "sampleGames": 10,
-            "rank": 11,
+            "rank": 10,
             "rankCount": 30,
-            "tier": "NEUTRAL"
+            "tier": "TOUGH"
           },
           "assists": {
             "allowedPerGame": 12.5,
             "sampleGames": 10,
-            "rank": 2,
+            "rank": 1,
             "rankCount": 30,
             "tier": "TOUGH"
           },
@@ -6132,7 +5757,7 @@
           "points": {
             "allowedPerGame": 49.2,
             "sampleGames": 10,
-            "rank": 5,
+            "rank": 4,
             "rankCount": 30,
             "tier": "TOUGH"
           },
@@ -6186,7 +5811,7 @@
           "rebounds": {
             "allowedPerGame": 13.8,
             "sampleGames": 10,
-            "rank": 13,
+            "rank": 12,
             "rankCount": 30,
             "tier": "NEUTRAL"
           },
@@ -6214,7 +5839,7 @@
           "turnovers": {
             "allowedPerGame": 7.5,
             "sampleGames": 10,
-            "rank": 23,
+            "rank": 22,
             "rankCount": 30,
             "tier": "SOFT"
           }
@@ -6261,56 +5886,56 @@
           "turnovers": {
             "allowedPerGame": 7.4,
             "sampleGames": 10,
-            "rank": 21,
+            "rank": 20,
             "rankCount": 30,
-            "tier": "SOFT"
+            "tier": "NEUTRAL"
           }
         }
       },
       "Washington Wizards": {
-        "gamesSampled": 35,
+        "gamesSampled": 36,
         "metrics": {
           "points": {
-            "allowedPerGame": 58.1,
+            "allowedPerGame": 59.4,
             "sampleGames": 10,
-            "rank": 21,
+            "rank": 24,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "rebounds": {
-            "allowedPerGame": 18,
+            "allowedPerGame": 19,
             "sampleGames": 10,
-            "rank": 29,
+            "rank": 30,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "assists": {
-            "allowedPerGame": 17.9,
+            "allowedPerGame": 17.5,
             "sampleGames": 10,
-            "rank": 29,
+            "rank": 28,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "steals": {
-            "allowedPerGame": 4.8,
+            "allowedPerGame": 5.3,
             "sampleGames": 10,
-            "rank": 25,
+            "rank": 28,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "blocks": {
-            "allowedPerGame": 1.6,
-            "sampleGames": 10,
-            "rank": 23,
-            "rankCount": 30,
-            "tier": "SOFT"
-          },
-          "turnovers": {
-            "allowedPerGame": 7.2,
+            "allowedPerGame": 1.4,
             "sampleGames": 10,
             "rank": 18,
             "rankCount": 30,
             "tier": "NEUTRAL"
+          },
+          "turnovers": {
+            "allowedPerGame": 7.9,
+            "sampleGames": 10,
+            "rank": 26,
+            "rankCount": 30,
+            "tier": "SOFT"
           }
         }
       }
@@ -6350,7 +5975,7 @@
           "blocks": {
             "allowedPerGame": 1.3,
             "sampleGames": 10,
-            "rank": 2,
+            "rank": 3,
             "rankCount": 30,
             "tier": "TOUGH"
           },
@@ -6376,7 +6001,7 @@
           "rebounds": {
             "allowedPerGame": 20.2,
             "sampleGames": 10,
-            "rank": 26,
+            "rank": 27,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -6397,7 +6022,7 @@
           "blocks": {
             "allowedPerGame": 1.3,
             "sampleGames": 10,
-            "rank": 3,
+            "rank": 4,
             "rankCount": 30,
             "tier": "TOUGH"
           },
@@ -6416,9 +6041,9 @@
           "points": {
             "allowedPerGame": 44,
             "sampleGames": 10,
-            "rank": 20,
+            "rank": 21,
             "rankCount": 30,
-            "tier": "NEUTRAL"
+            "tier": "SOFT"
           },
           "rebounds": {
             "allowedPerGame": 16.5,
@@ -6444,7 +6069,7 @@
           "blocks": {
             "allowedPerGame": 2.3,
             "sampleGames": 10,
-            "rank": 19,
+            "rank": 18,
             "rankCount": 30,
             "tier": "NEUTRAL"
           },
@@ -6491,7 +6116,7 @@
           "blocks": {
             "allowedPerGame": 1.4,
             "sampleGames": 10,
-            "rank": 6,
+            "rank": 7,
             "rankCount": 30,
             "tier": "TOUGH"
           },
@@ -6524,7 +6149,7 @@
           "assists": {
             "allowedPerGame": 9.2,
             "sampleGames": 10,
-            "rank": 26,
+            "rank": 27,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -6545,7 +6170,7 @@
           "turnovers": {
             "allowedPerGame": 5.5,
             "sampleGames": 10,
-            "rank": 23,
+            "rank": 22,
             "rankCount": 30,
             "tier": "SOFT"
           }
@@ -6557,7 +6182,7 @@
           "points": {
             "allowedPerGame": 43.5,
             "sampleGames": 10,
-            "rank": 19,
+            "rank": 20,
             "rankCount": 30,
             "tier": "NEUTRAL"
           },
@@ -6585,7 +6210,7 @@
           "blocks": {
             "allowedPerGame": 1.3,
             "sampleGames": 10,
-            "rank": 4,
+            "rank": 5,
             "rankCount": 30,
             "tier": "TOUGH"
           },
@@ -6961,14 +6586,14 @@
           "blocks": {
             "allowedPerGame": 2.3,
             "sampleGames": 10,
-            "rank": 20,
+            "rank": 19,
             "rankCount": 30,
             "tier": "NEUTRAL"
           },
           "turnovers": {
             "allowedPerGame": 4,
             "sampleGames": 10,
-            "rank": 4,
+            "rank": 5,
             "rankCount": 30,
             "tier": "TOUGH"
           }
@@ -6987,7 +6612,7 @@
           "rebounds": {
             "allowedPerGame": 18.7,
             "sampleGames": 10,
-            "rank": 21,
+            "rank": 22,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -7015,7 +6640,7 @@
           "turnovers": {
             "allowedPerGame": 5.5,
             "sampleGames": 10,
-            "rank": 24,
+            "rank": 23,
             "rankCount": 30,
             "tier": "SOFT"
           }
@@ -7055,14 +6680,14 @@
           "blocks": {
             "allowedPerGame": 1.3,
             "sampleGames": 10,
-            "rank": 5,
+            "rank": 6,
             "rankCount": 30,
             "tier": "TOUGH"
           },
           "turnovers": {
             "allowedPerGame": 4.2,
             "sampleGames": 10,
-            "rank": 5,
+            "rank": 6,
             "rankCount": 30,
             "tier": "TOUGH"
           }
@@ -7081,7 +6706,7 @@
           "rebounds": {
             "allowedPerGame": 20.1,
             "sampleGames": 10,
-            "rank": 25,
+            "rank": 26,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -7102,9 +6727,9 @@
           "blocks": {
             "allowedPerGame": 2.3,
             "sampleGames": 10,
-            "rank": 21,
+            "rank": 20,
             "rankCount": 30,
-            "tier": "SOFT"
+            "tier": "NEUTRAL"
           },
           "turnovers": {
             "allowedPerGame": 5.1,
@@ -7222,7 +6847,7 @@
           "rebounds": {
             "allowedPerGame": 19.7,
             "sampleGames": 10,
-            "rank": 23,
+            "rank": 24,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -7269,7 +6894,7 @@
           "rebounds": {
             "allowedPerGame": 19.7,
             "sampleGames": 10,
-            "rank": 24,
+            "rank": 25,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -7337,7 +6962,7 @@
           "blocks": {
             "allowedPerGame": 2.3,
             "sampleGames": 10,
-            "rank": 22,
+            "rank": 21,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -7391,7 +7016,7 @@
           "turnovers": {
             "allowedPerGame": 5.5,
             "sampleGames": 10,
-            "rank": 25,
+            "rank": 24,
             "rankCount": 30,
             "tier": "SOFT"
           }
@@ -7445,47 +7070,47 @@
         }
       },
       "Portland Trail Blazers": {
-        "gamesSampled": 33,
+        "gamesSampled": 34,
         "metrics": {
           "points": {
-            "allowedPerGame": 45,
+            "allowedPerGame": 42.6,
             "sampleGames": 10,
-            "rank": 22,
+            "rank": 19,
             "rankCount": 30,
-            "tier": "SOFT"
+            "tier": "NEUTRAL"
           },
           "rebounds": {
-            "allowedPerGame": 20.5,
+            "allowedPerGame": 18.4,
             "sampleGames": 10,
-            "rank": 27,
+            "rank": 20,
             "rankCount": 30,
-            "tier": "SOFT"
+            "tier": "NEUTRAL"
           },
           "assists": {
-            "allowedPerGame": 9.4,
+            "allowedPerGame": 9.1,
             "sampleGames": 10,
-            "rank": 27,
+            "rank": 26,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "steals": {
-            "allowedPerGame": 4.8,
+            "allowedPerGame": 4.5,
             "sampleGames": 10,
             "rank": 30,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "blocks": {
-            "allowedPerGame": 2.2,
-            "sampleGames": 10,
-            "rank": 18,
-            "rankCount": 30,
-            "tier": "NEUTRAL"
-          },
-          "turnovers": {
-            "allowedPerGame": 5.4,
+            "allowedPerGame": 2.4,
             "sampleGames": 10,
             "rank": 22,
+            "rankCount": 30,
+            "tier": "SOFT"
+          },
+          "turnovers": {
+            "allowedPerGame": 5.5,
+            "sampleGames": 10,
+            "rank": 25,
             "rankCount": 30,
             "tier": "SOFT"
           }
@@ -7504,7 +7129,7 @@
           "rebounds": {
             "allowedPerGame": 19.5,
             "sampleGames": 10,
-            "rank": 22,
+            "rank": 23,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -7572,7 +7197,7 @@
           "blocks": {
             "allowedPerGame": 1.2,
             "sampleGames": 10,
-            "rank": 1,
+            "rank": 2,
             "rankCount": 30,
             "tier": "TOUGH"
           },
@@ -7591,16 +7216,16 @@
           "points": {
             "allowedPerGame": 44.6,
             "sampleGames": 10,
-            "rank": 21,
+            "rank": 22,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "rebounds": {
             "allowedPerGame": 18.6,
             "sampleGames": 10,
-            "rank": 20,
+            "rank": 21,
             "rankCount": 30,
-            "tier": "NEUTRAL"
+            "tier": "SOFT"
           },
           "assists": {
             "allowedPerGame": 7.9,
@@ -7680,24 +7305,24 @@
         }
       },
       "Washington Wizards": {
-        "gamesSampled": 35,
+        "gamesSampled": 36,
         "metrics": {
           "points": {
-            "allowedPerGame": 30.8,
+            "allowedPerGame": 27.8,
             "sampleGames": 10,
             "rank": 1,
             "rankCount": 30,
             "tier": "TOUGH"
           },
           "rebounds": {
-            "allowedPerGame": 11.5,
+            "allowedPerGame": 10.5,
             "sampleGames": 10,
             "rank": 1,
             "rankCount": 30,
             "tier": "TOUGH"
           },
           "assists": {
-            "allowedPerGame": 5.7,
+            "allowedPerGame": 5.6,
             "sampleGames": 10,
             "rank": 4,
             "rankCount": 30,
@@ -7711,16 +7336,16 @@
             "tier": "NEUTRAL"
           },
           "blocks": {
-            "allowedPerGame": 1.4,
+            "allowedPerGame": 1.1,
             "sampleGames": 10,
-            "rank": 7,
+            "rank": 1,
             "rankCount": 30,
             "tier": "TOUGH"
           },
           "turnovers": {
-            "allowedPerGame": 4.2,
+            "allowedPerGame": 3.9,
             "sampleGames": 10,
-            "rank": 6,
+            "rank": 4,
             "rankCount": 30,
             "tier": "TOUGH"
           }
@@ -7903,7 +7528,7 @@
           "blocks": {
             "allowedPerGame": 1.9,
             "sampleGames": 10,
-            "rank": 24,
+            "rank": 23,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -7957,7 +7582,7 @@
           "turnovers": {
             "allowedPerGame": 2.5,
             "sampleGames": 10,
-            "rank": 25,
+            "rank": 24,
             "rankCount": 30,
             "tier": "SOFT"
           }
@@ -7997,14 +7622,14 @@
           "blocks": {
             "allowedPerGame": 1.5,
             "sampleGames": 10,
-            "rank": 19,
+            "rank": 18,
             "rankCount": 30,
             "tier": "NEUTRAL"
           },
           "turnovers": {
             "allowedPerGame": 2.1,
             "sampleGames": 10,
-            "rank": 18,
+            "rank": 17,
             "rankCount": 30,
             "tier": "NEUTRAL"
           }
@@ -8051,7 +7676,7 @@
           "turnovers": {
             "allowedPerGame": 2.1,
             "sampleGames": 10,
-            "rank": 19,
+            "rank": 18,
             "rankCount": 30,
             "tier": "NEUTRAL"
           }
@@ -8110,7 +7735,7 @@
           "points": {
             "allowedPerGame": 19.5,
             "sampleGames": 10,
-            "rank": 29,
+            "rank": 28,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -8138,7 +7763,7 @@
           "blocks": {
             "allowedPerGame": 1.5,
             "sampleGames": 10,
-            "rank": 20,
+            "rank": 19,
             "rankCount": 30,
             "tier": "NEUTRAL"
           },
@@ -8279,7 +7904,7 @@
           "blocks": {
             "allowedPerGame": 2,
             "sampleGames": 10,
-            "rank": 26,
+            "rank": 25,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -8352,7 +7977,7 @@
           "rebounds": {
             "allowedPerGame": 11.5,
             "sampleGames": 10,
-            "rank": 18,
+            "rank": 17,
             "rankCount": 30,
             "tier": "NEUTRAL"
           },
@@ -8467,7 +8092,7 @@
           "blocks": {
             "allowedPerGame": 1.8,
             "sampleGames": 10,
-            "rank": 23,
+            "rank": 21,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -8507,7 +8132,7 @@
           "steals": {
             "allowedPerGame": 1.4,
             "sampleGames": 10,
-            "rank": 29,
+            "rank": 28,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -8721,7 +8346,7 @@
           "points": {
             "allowedPerGame": 18.6,
             "sampleGames": 10,
-            "rank": 28,
+            "rank": 27,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -8735,7 +8360,7 @@
           "assists": {
             "allowedPerGame": 4.6,
             "sampleGames": 10,
-            "rank": 27,
+            "rank": 28,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -8749,14 +8374,14 @@
           "blocks": {
             "allowedPerGame": 1.9,
             "sampleGames": 10,
-            "rank": 25,
+            "rank": 24,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "turnovers": {
             "allowedPerGame": 2.6,
             "sampleGames": 10,
-            "rank": 26,
+            "rank": 25,
             "rankCount": 30,
             "tier": "SOFT"
           }
@@ -8857,47 +8482,47 @@
         }
       },
       "Portland Trail Blazers": {
-        "gamesSampled": 33,
+        "gamesSampled": 34,
         "metrics": {
           "points": {
-            "allowedPerGame": 18.3,
+            "allowedPerGame": 20.2,
             "sampleGames": 10,
-            "rank": 26,
+            "rank": 29,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "rebounds": {
-            "allowedPerGame": 11.3,
+            "allowedPerGame": 11.7,
             "sampleGames": 10,
-            "rank": 17,
+            "rank": 18,
             "rankCount": 30,
             "tier": "NEUTRAL"
           },
           "assists": {
-            "allowedPerGame": 3,
+            "allowedPerGame": 2.9,
             "sampleGames": 10,
             "rank": 14,
             "rankCount": 30,
             "tier": "NEUTRAL"
           },
           "steals": {
-            "allowedPerGame": 1.3,
+            "allowedPerGame": 1.6,
             "sampleGames": 10,
-            "rank": 28,
+            "rank": 30,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "blocks": {
-            "allowedPerGame": 1.4,
+            "allowedPerGame": 1.8,
             "sampleGames": 10,
-            "rank": 18,
+            "rank": 22,
             "rankCount": 30,
-            "tier": "NEUTRAL"
+            "tier": "SOFT"
           },
           "turnovers": {
-            "allowedPerGame": 2.4,
+            "allowedPerGame": 2.6,
             "sampleGames": 10,
-            "rank": 24,
+            "rank": 26,
             "rankCount": 30,
             "tier": "SOFT"
           }
@@ -8909,7 +8534,7 @@
           "points": {
             "allowedPerGame": 18.4,
             "sampleGames": 10,
-            "rank": 27,
+            "rank": 26,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -8937,7 +8562,7 @@
           "blocks": {
             "allowedPerGame": 2,
             "sampleGames": 10,
-            "rank": 27,
+            "rank": 26,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -9064,23 +8689,23 @@
           "assists": {
             "allowedPerGame": 4.6,
             "sampleGames": 10,
-            "rank": 28,
+            "rank": 29,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "steals": {
             "allowedPerGame": 1.5,
             "sampleGames": 10,
-            "rank": 30,
+            "rank": 29,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "blocks": {
             "allowedPerGame": 1.6,
             "sampleGames": 10,
-            "rank": 22,
+            "rank": 20,
             "rankCount": 30,
-            "tier": "SOFT"
+            "tier": "NEUTRAL"
           },
           "turnovers": {
             "allowedPerGame": 1.9,
@@ -9092,26 +8717,26 @@
         }
       },
       "Washington Wizards": {
-        "gamesSampled": 35,
+        "gamesSampled": 36,
         "metrics": {
           "points": {
-            "allowedPerGame": 23.9,
+            "allowedPerGame": 24.4,
             "sampleGames": 10,
             "rank": 30,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "rebounds": {
-            "allowedPerGame": 15.4,
+            "allowedPerGame": 16.5,
             "sampleGames": 10,
             "rank": 30,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "assists": {
-            "allowedPerGame": 4.7,
+            "allowedPerGame": 4.1,
             "sampleGames": 10,
-            "rank": 29,
+            "rank": 27,
             "rankCount": 30,
             "tier": "SOFT"
           },
@@ -9123,16 +8748,16 @@
             "tier": "NEUTRAL"
           },
           "blocks": {
-            "allowedPerGame": 1.5,
+            "allowedPerGame": 2,
             "sampleGames": 10,
-            "rank": 21,
+            "rank": 27,
             "rankCount": 30,
             "tier": "SOFT"
           },
           "turnovers": {
-            "allowedPerGame": 2,
+            "allowedPerGame": 2.1,
             "sampleGames": 10,
-            "rank": 17,
+            "rank": 19,
             "rankCount": 30,
             "tier": "NEUTRAL"
           }
@@ -9170,7 +8795,7 @@
             "rebounds": {
               "allowedPerGame": 18.7,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -9198,7 +8823,7 @@
             "turnovers": {
               "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -9843,9 +9468,9 @@
             "turnovers": {
               "allowedPerGame": 7.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             }
           }
         }
@@ -11098,7 +10723,7 @@
             "points": {
               "allowedPerGame": 58.8,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -11126,7 +10751,7 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -13205,47 +12830,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "F",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 45,
+              "allowedPerGame": 42.6,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 19,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "rebounds": {
-              "allowedPerGame": 20.5,
+              "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 9.4,
+              "allowedPerGame": 9.1,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 4.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.2,
-              "sampleGames": 10,
-              "rank": 18,
-              "rankCount": 30,
-              "tier": "NEUTRAL"
-            },
-            "turnovers": {
-              "allowedPerGame": 5.4,
+              "allowedPerGame": 2.4,
               "sampleGames": 10,
               "rank": 22,
+              "rankCount": 30,
+              "tier": "SOFT"
+            },
+            "turnovers": {
+              "allowedPerGame": 5.5,
+              "sampleGames": 10,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -14444,7 +14069,7 @@
             "points": {
               "allowedPerGame": 49.6,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -16780,7 +16405,7 @@
             "rebounds": {
               "allowedPerGame": 13.8,
               "sampleGames": 10,
-              "rank": 13,
+              "rank": 12,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -16808,7 +16433,7 @@
             "turnovers": {
               "allowedPerGame": 7.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -17213,47 +16838,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "C",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 18.3,
+              "allowedPerGame": 20.2,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 11.3,
+              "allowedPerGame": 11.7,
               "sampleGames": 10,
-              "rank": 17,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 3,
+              "allowedPerGame": 2.9,
               "sampleGames": 10,
               "rank": 14,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
             "steals": {
-              "allowedPerGame": 1.3,
+              "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.4,
+              "allowedPerGame": 1.8,
               "sampleGames": 10,
-              "rank": 18,
+              "rank": 22,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 2.4,
+              "allowedPerGame": 2.6,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -17891,14 +17516,14 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 20,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
             "turnovers": {
               "allowedPerGame": 6,
               "sampleGames": 10,
-              "rank": 5,
+              "rank": 4,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -18536,7 +18161,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 21,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -21313,9 +20938,9 @@
             "turnovers": {
               "allowedPerGame": 7.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             }
           }
         }
@@ -23108,7 +22733,7 @@
             "rebounds": {
               "allowedPerGame": 13.8,
               "sampleGames": 10,
-              "rank": 13,
+              "rank": 12,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -23136,7 +22761,7 @@
             "turnovers": {
               "allowedPerGame": 7.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -23741,47 +23366,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "F",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 45,
+              "allowedPerGame": 42.6,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 19,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "rebounds": {
-              "allowedPerGame": 20.5,
+              "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 9.4,
+              "allowedPerGame": 9.1,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 4.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.2,
-              "sampleGames": 10,
-              "rank": 18,
-              "rankCount": 30,
-              "tier": "NEUTRAL"
-            },
-            "turnovers": {
-              "allowedPerGame": 5.4,
+              "allowedPerGame": 2.4,
               "sampleGames": 10,
               "rank": 22,
+              "rankCount": 30,
+              "tier": "SOFT"
+            },
+            "turnovers": {
+              "allowedPerGame": 5.5,
+              "sampleGames": 10,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -24555,47 +24180,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "F",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 45,
+              "allowedPerGame": 42.6,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 19,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "rebounds": {
-              "allowedPerGame": 20.5,
+              "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 9.4,
+              "allowedPerGame": 9.1,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 4.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.2,
-              "sampleGames": 10,
-              "rank": 18,
-              "rankCount": 30,
-              "tier": "NEUTRAL"
-            },
-            "turnovers": {
-              "allowedPerGame": 5.4,
+              "allowedPerGame": 2.4,
               "sampleGames": 10,
               "rank": 22,
+              "rankCount": 30,
+              "tier": "SOFT"
+            },
+            "turnovers": {
+              "allowedPerGame": 5.5,
+              "sampleGames": 10,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -25049,7 +24674,7 @@
             "blocks": {
               "allowedPerGame": 1.4,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 7,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -25294,7 +24919,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -27076,7 +26701,7 @@
             "rebounds": {
               "allowedPerGame": 18.7,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -27104,7 +26729,7 @@
             "turnovers": {
               "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -29092,9 +28717,9 @@
             "turnovers": {
               "allowedPerGame": 7.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             }
           }
         }
@@ -29310,7 +28935,7 @@
             "points": {
               "allowedPerGame": 49.6,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -30299,47 +29924,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 48.8,
+              "allowedPerGame": 50.3,
               "sampleGames": 10,
-              "rank": 4,
+              "rank": 6,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "rebounds": {
-              "allowedPerGame": 13.2,
+              "allowedPerGame": 14,
               "sampleGames": 10,
-              "rank": 8,
+              "rank": 13,
               "rankCount": 30,
-              "tier": "TOUGH"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 11.7,
+              "allowedPerGame": 12.7,
               "sampleGames": 10,
-              "rank": 1,
+              "rank": 2,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "steals": {
-              "allowedPerGame": 5,
+              "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
+              "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 5.5,
+              "allowedPerGame": 6.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -30984,9 +30609,9 @@
             "turnovers": {
               "allowedPerGame": 7.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             }
           }
         }
@@ -33185,9 +32810,9 @@
             "turnovers": {
               "allowedPerGame": 7.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             }
           }
         }
@@ -33636,16 +33261,16 @@
             "steals": {
               "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
               "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "turnovers": {
               "allowedPerGame": 6.7,
@@ -33754,26 +33379,26 @@
         "opponent": "Washington Wizards",
         "positionGroup": "C",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 23.9,
+              "allowedPerGame": 24.4,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 15.4,
+              "allowedPerGame": 16.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 4.7,
+              "allowedPerGame": 4.1,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -33785,16 +33410,16 @@
               "tier": "NEUTRAL"
             },
             "blocks": {
-              "allowedPerGame": 1.5,
+              "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 2,
+              "allowedPerGame": 2.1,
               "sampleGames": 10,
-              "rank": 17,
+              "rank": 19,
               "rankCount": 30,
               "tier": "NEUTRAL"
             }
@@ -34880,7 +34505,7 @@
             "rebounds": {
               "allowedPerGame": 18.7,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -34908,7 +34533,7 @@
             "turnovers": {
               "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -35306,7 +34931,7 @@
             "blocks": {
               "allowedPerGame": 1.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 3,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -39747,7 +39372,7 @@
             "points": {
               "allowedPerGame": 49.6,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -40247,47 +39872,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 48.8,
+              "allowedPerGame": 50.3,
               "sampleGames": 10,
-              "rank": 4,
+              "rank": 6,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "rebounds": {
-              "allowedPerGame": 13.2,
+              "allowedPerGame": 14,
               "sampleGames": 10,
-              "rank": 8,
+              "rank": 13,
               "rankCount": 30,
-              "tier": "TOUGH"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 11.7,
+              "allowedPerGame": 12.7,
               "sampleGames": 10,
-              "rank": 1,
+              "rank": 2,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "steals": {
-              "allowedPerGame": 5,
+              "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
+              "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 5.5,
+              "allowedPerGame": 6.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -40904,7 +40529,7 @@
             "rebounds": {
               "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 30,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -40918,7 +40543,7 @@
             "steals": {
               "allowedPerGame": 5.2,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -41570,7 +41195,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -43147,16 +42772,16 @@
             "steals": {
               "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
               "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "turnovers": {
               "allowedPerGame": 6.7,
@@ -43539,7 +43164,7 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 18,
+              "rank": 19,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -44156,7 +43781,7 @@
             "points": {
               "allowedPerGame": 58.8,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -44184,7 +43809,7 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -48996,7 +48621,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -50015,49 +49640,49 @@
         "opponent": "Washington Wizards",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 58.1,
+              "allowedPerGame": 59.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 18,
+              "allowedPerGame": 19,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 17.9,
+              "allowedPerGame": 17.5,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
-              "sampleGames": 10,
-              "rank": 23,
-              "rankCount": 30,
-              "tier": "SOFT"
-            },
-            "turnovers": {
-              "allowedPerGame": 7.2,
+              "allowedPerGame": 1.4,
               "sampleGames": 10,
               "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
+            },
+            "turnovers": {
+              "allowedPerGame": 7.9,
+              "sampleGames": 10,
+              "rank": 26,
+              "rankCount": 30,
+              "tier": "SOFT"
             }
           }
         }
@@ -50413,7 +50038,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -52421,7 +52046,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -53639,7 +53264,7 @@
             "rebounds": {
               "allowedPerGame": 13.6,
               "sampleGames": 10,
-              "rank": 10,
+              "rank": 9,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -54305,7 +53930,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 21,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -56164,7 +55789,7 @@
             "blocks": {
               "allowedPerGame": 1.4,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 7,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -57895,7 +57520,7 @@
             "rebounds": {
               "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 30,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -57909,7 +57534,7 @@
             "steals": {
               "allowedPerGame": 5.2,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -58497,49 +58122,49 @@
         "opponent": "Washington Wizards",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 58.1,
+              "allowedPerGame": 59.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 18,
+              "allowedPerGame": 19,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 17.9,
+              "allowedPerGame": 17.5,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
-              "sampleGames": 10,
-              "rank": 23,
-              "rankCount": 30,
-              "tier": "SOFT"
-            },
-            "turnovers": {
-              "allowedPerGame": 7.2,
+              "allowedPerGame": 1.4,
               "sampleGames": 10,
               "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
+            },
+            "turnovers": {
+              "allowedPerGame": 7.9,
+              "sampleGames": 10,
+              "rank": 26,
+              "rankCount": 30,
+              "tier": "SOFT"
             }
           }
         }
@@ -59680,7 +59305,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -61552,16 +61177,16 @@
             "steals": {
               "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
               "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "turnovers": {
               "allowedPerGame": 6.7,
@@ -62405,7 +62030,7 @@
             "points": {
               "allowedPerGame": 58.8,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -62433,7 +62058,7 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -66724,47 +66349,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "C",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 18.3,
+              "allowedPerGame": 20.2,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 11.3,
+              "allowedPerGame": 11.7,
               "sampleGames": 10,
-              "rank": 17,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 3,
+              "allowedPerGame": 2.9,
               "sampleGames": 10,
               "rank": 14,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
             "steals": {
-              "allowedPerGame": 1.3,
+              "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.4,
+              "allowedPerGame": 1.8,
               "sampleGames": 10,
-              "rank": 18,
+              "rank": 22,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 2.4,
+              "allowedPerGame": 2.6,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -67666,7 +67291,7 @@
             "rebounds": {
               "allowedPerGame": 13.6,
               "sampleGames": 10,
-              "rank": 10,
+              "rank": 9,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -68728,24 +68353,24 @@
         "opponent": "Washington Wizards",
         "positionGroup": "F",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 30.8,
+              "allowedPerGame": 27.8,
               "sampleGames": 10,
               "rank": 1,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "rebounds": {
-              "allowedPerGame": 11.5,
+              "allowedPerGame": 10.5,
               "sampleGames": 10,
               "rank": 1,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "assists": {
-              "allowedPerGame": 5.7,
+              "allowedPerGame": 5.6,
               "sampleGames": 10,
               "rank": 4,
               "rankCount": 30,
@@ -68759,16 +68384,16 @@
               "tier": "NEUTRAL"
             },
             "blocks": {
-              "allowedPerGame": 1.4,
+              "allowedPerGame": 1.1,
               "sampleGames": 10,
-              "rank": 7,
+              "rank": 1,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "turnovers": {
-              "allowedPerGame": 4.2,
+              "allowedPerGame": 3.9,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 4,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -69406,7 +69031,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -71857,7 +71482,7 @@
             "rebounds": {
               "allowedPerGame": 13.8,
               "sampleGames": 10,
-              "rank": 13,
+              "rank": 12,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -71885,7 +71510,7 @@
             "turnovers": {
               "allowedPerGame": 7.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -72502,7 +72127,7 @@
             "rebounds": {
               "allowedPerGame": 13.6,
               "sampleGames": 10,
-              "rank": 10,
+              "rank": 9,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -75605,26 +75230,26 @@
         "opponent": "Washington Wizards",
         "positionGroup": "C",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 23.9,
+              "allowedPerGame": 24.4,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 15.4,
+              "allowedPerGame": 16.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 4.7,
+              "allowedPerGame": 4.1,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -75636,16 +75261,16 @@
               "tier": "NEUTRAL"
             },
             "blocks": {
-              "allowedPerGame": 1.5,
+              "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 2,
+              "allowedPerGame": 2.1,
               "sampleGames": 10,
-              "rank": 17,
+              "rank": 19,
               "rankCount": 30,
               "tier": "NEUTRAL"
             }
@@ -76960,7 +76585,7 @@
             "blocks": {
               "allowedPerGame": 1.4,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 7,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -78764,7 +78389,7 @@
             "assists": {
               "allowedPerGame": 9.2,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -78785,7 +78410,7 @@
             "turnovers": {
               "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -79390,7 +79015,7 @@
             "turnovers": {
               "allowedPerGame": 2.1,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             }
@@ -81431,7 +81056,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -82441,7 +82066,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -83980,47 +83605,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "F",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 45,
+              "allowedPerGame": 42.6,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 19,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "rebounds": {
-              "allowedPerGame": 20.5,
+              "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 9.4,
+              "allowedPerGame": 9.1,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 4.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.2,
-              "sampleGames": 10,
-              "rank": 18,
-              "rankCount": 30,
-              "tier": "NEUTRAL"
-            },
-            "turnovers": {
-              "allowedPerGame": 5.4,
+              "allowedPerGame": 2.4,
               "sampleGames": 10,
               "rank": 22,
+              "rankCount": 30,
+              "tier": "SOFT"
+            },
+            "turnovers": {
+              "allowedPerGame": 5.5,
+              "sampleGames": 10,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -84210,16 +83835,16 @@
             "points": {
               "allowedPerGame": 44.6,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 18.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "assists": {
               "allowedPerGame": 7.9,
@@ -86317,49 +85942,49 @@
         "opponent": "Washington Wizards",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 58.1,
+              "allowedPerGame": 59.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 18,
+              "allowedPerGame": 19,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 17.9,
+              "allowedPerGame": 17.5,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
-              "sampleGames": 10,
-              "rank": 23,
-              "rankCount": 30,
-              "tier": "SOFT"
-            },
-            "turnovers": {
-              "allowedPerGame": 7.2,
+              "allowedPerGame": 1.4,
               "sampleGames": 10,
               "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
+            },
+            "turnovers": {
+              "allowedPerGame": 7.9,
+              "sampleGames": 10,
+              "rank": 26,
+              "rankCount": 30,
+              "tier": "SOFT"
             }
           }
         }
@@ -88976,16 +88601,16 @@
             "steals": {
               "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
               "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "turnovers": {
               "allowedPerGame": 6.7,
@@ -90422,7 +90047,7 @@
             "blocks": {
               "allowedPerGame": 1.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 3,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -90887,7 +90512,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -92121,7 +91746,7 @@
             "blocks": {
               "allowedPerGame": 1.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 3,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -93200,7 +92825,7 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -93316,9 +92941,9 @@
             "points": {
               "allowedPerGame": 44,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 16.5,
@@ -93344,7 +92969,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -94578,14 +94203,14 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 20,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
             "turnovers": {
               "allowedPerGame": 6,
               "sampleGames": 10,
-              "rank": 5,
+              "rank": 4,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -95230,7 +94855,7 @@
             "turnovers": {
               "allowedPerGame": 2.5,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -96105,7 +95730,7 @@
             "points": {
               "allowedPerGame": 58.8,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -96133,7 +95758,7 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -97964,7 +97589,7 @@
             "rebounds": {
               "allowedPerGame": 18.7,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -97992,7 +97617,7 @@
             "turnovers": {
               "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -98630,7 +98255,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -99786,23 +99411,23 @@
             "assists": {
               "allowedPerGame": 4.6,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 30,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
               "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "turnovers": {
               "allowedPerGame": 1.9,
@@ -100417,16 +100042,16 @@
             "points": {
               "allowedPerGame": 44.6,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 18.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "assists": {
               "allowedPerGame": 7.9,
@@ -100556,49 +100181,49 @@
         "opponent": "Washington Wizards",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 58.1,
+              "allowedPerGame": 59.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 18,
+              "allowedPerGame": 19,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 17.9,
+              "allowedPerGame": 17.5,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
-              "sampleGames": 10,
-              "rank": 23,
-              "rankCount": 30,
-              "tier": "SOFT"
-            },
-            "turnovers": {
-              "allowedPerGame": 7.2,
+              "allowedPerGame": 1.4,
               "sampleGames": 10,
               "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
+            },
+            "turnovers": {
+              "allowedPerGame": 7.9,
+              "sampleGames": 10,
+              "rank": 26,
+              "rankCount": 30,
+              "tier": "SOFT"
             }
           }
         }
@@ -101014,14 +100639,14 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 20,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
             "turnovers": {
               "allowedPerGame": 6,
               "sampleGames": 10,
-              "rank": 5,
+              "rank": 4,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -103335,14 +102960,14 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 20,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
             "turnovers": {
               "allowedPerGame": 6,
               "sampleGames": 10,
-              "rank": 5,
+              "rank": 4,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -104987,7 +104612,7 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 18,
+              "rank": 19,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -106642,7 +106267,7 @@
             "points": {
               "allowedPerGame": 18.6,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -106656,7 +106281,7 @@
             "assists": {
               "allowedPerGame": 4.6,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -106670,14 +106295,14 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
               "allowedPerGame": 2.6,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -107911,7 +107536,7 @@
             "turnovers": {
               "allowedPerGame": 2.5,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -108081,7 +107706,7 @@
             "points": {
               "allowedPerGame": 49.6,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -108754,7 +108379,7 @@
             "blocks": {
               "allowedPerGame": 1.4,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 7,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -109312,16 +108937,16 @@
             "steals": {
               "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
               "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "turnovers": {
               "allowedPerGame": 6.7,
@@ -110893,7 +110518,7 @@
             "rebounds": {
               "allowedPerGame": 13.8,
               "sampleGames": 10,
-              "rank": 13,
+              "rank": 12,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -110921,7 +110546,7 @@
             "turnovers": {
               "allowedPerGame": 7.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -111628,7 +111253,7 @@
             "blocks": {
               "allowedPerGame": 1.4,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 7,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -111805,16 +111430,16 @@
             "points": {
               "allowedPerGame": 44.6,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 18.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "assists": {
               "allowedPerGame": 7.9,
@@ -113007,14 +112632,14 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 20,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
             "turnovers": {
               "allowedPerGame": 6,
               "sampleGames": 10,
-              "rank": 5,
+              "rank": 4,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -113631,7 +113256,7 @@
             "rebounds": {
               "allowedPerGame": 13.6,
               "sampleGames": 10,
-              "rank": 10,
+              "rank": 9,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -115182,47 +114807,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 48.8,
+              "allowedPerGame": 50.3,
               "sampleGames": 10,
-              "rank": 4,
+              "rank": 6,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "rebounds": {
-              "allowedPerGame": 13.2,
+              "allowedPerGame": 14,
               "sampleGames": 10,
-              "rank": 8,
+              "rank": 13,
               "rankCount": 30,
-              "tier": "TOUGH"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 11.7,
+              "allowedPerGame": 12.7,
               "sampleGames": 10,
-              "rank": 1,
+              "rank": 2,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "steals": {
-              "allowedPerGame": 5,
+              "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
+              "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 5.5,
+              "allowedPerGame": 6.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -115359,7 +114984,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 21,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -117495,7 +117120,7 @@
             "points": {
               "allowedPerGame": 49.6,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -118905,7 +118530,7 @@
             "rebounds": {
               "allowedPerGame": 13.8,
               "sampleGames": 10,
-              "rank": 13,
+              "rank": 12,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -118933,7 +118558,7 @@
             "turnovers": {
               "allowedPerGame": 7.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -119451,7 +119076,7 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 18,
+              "rank": 19,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -120076,7 +119701,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -120721,7 +120346,7 @@
             "blocks": {
               "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -121352,23 +120977,23 @@
             "assists": {
               "allowedPerGame": 4.6,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 30,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
               "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "turnovers": {
               "allowedPerGame": 1.9,
@@ -123581,7 +123206,7 @@
             "rebounds": {
               "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 30,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -123595,7 +123220,7 @@
             "steals": {
               "allowedPerGame": 5.2,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -124652,49 +124277,49 @@
         "opponent": "Washington Wizards",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 58.1,
+              "allowedPerGame": 59.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 18,
+              "allowedPerGame": 19,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 17.9,
+              "allowedPerGame": 17.5,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
-              "sampleGames": 10,
-              "rank": 23,
-              "rankCount": 30,
-              "tier": "SOFT"
-            },
-            "turnovers": {
-              "allowedPerGame": 7.2,
+              "allowedPerGame": 1.4,
               "sampleGames": 10,
               "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
+            },
+            "turnovers": {
+              "allowedPerGame": 7.9,
+              "sampleGames": 10,
+              "rank": 26,
+              "rankCount": 30,
+              "tier": "SOFT"
             }
           }
         }
@@ -126356,7 +125981,7 @@
             "points": {
               "allowedPerGame": 49.6,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -127430,7 +127055,7 @@
             "points": {
               "allowedPerGame": 59,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -127742,7 +127367,7 @@
             "rebounds": {
               "allowedPerGame": 13.8,
               "sampleGames": 10,
-              "rank": 13,
+              "rank": 12,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -127770,7 +127395,7 @@
             "turnovers": {
               "allowedPerGame": 7.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -129045,7 +128670,7 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -130005,7 +129630,7 @@
             "assists": {
               "allowedPerGame": 9.2,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -130026,7 +129651,7 @@
             "turnovers": {
               "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -130631,24 +130256,24 @@
         "opponent": "Washington Wizards",
         "positionGroup": "F",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 30.8,
+              "allowedPerGame": 27.8,
               "sampleGames": 10,
               "rank": 1,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "rebounds": {
-              "allowedPerGame": 11.5,
+              "allowedPerGame": 10.5,
               "sampleGames": 10,
               "rank": 1,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "assists": {
-              "allowedPerGame": 5.7,
+              "allowedPerGame": 5.6,
               "sampleGames": 10,
               "rank": 4,
               "rankCount": 30,
@@ -130662,16 +130287,16 @@
               "tier": "NEUTRAL"
             },
             "blocks": {
-              "allowedPerGame": 1.4,
+              "allowedPerGame": 1.1,
               "sampleGames": 10,
-              "rank": 7,
+              "rank": 1,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "turnovers": {
-              "allowedPerGame": 4.2,
+              "allowedPerGame": 3.9,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 4,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -130936,47 +130561,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "F",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 45,
+              "allowedPerGame": 42.6,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 19,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "rebounds": {
-              "allowedPerGame": 20.5,
+              "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 9.4,
+              "allowedPerGame": 9.1,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 4.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.2,
-              "sampleGames": 10,
-              "rank": 18,
-              "rankCount": 30,
-              "tier": "NEUTRAL"
-            },
-            "turnovers": {
-              "allowedPerGame": 5.4,
+              "allowedPerGame": 2.4,
               "sampleGames": 10,
               "rank": 22,
+              "rankCount": 30,
+              "tier": "SOFT"
+            },
+            "turnovers": {
+              "allowedPerGame": 5.5,
+              "sampleGames": 10,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -131390,9 +131015,9 @@
             "turnovers": {
               "allowedPerGame": 7.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             }
           }
         }
@@ -131588,7 +131213,7 @@
             "blocks": {
               "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -131725,16 +131350,16 @@
             "points": {
               "allowedPerGame": 44.6,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 18.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "assists": {
               "allowedPerGame": 7.9,
@@ -133023,7 +132648,7 @@
             "rebounds": {
               "allowedPerGame": 13.6,
               "sampleGames": 10,
-              "rank": 10,
+              "rank": 9,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -133668,7 +133293,7 @@
             "rebounds": {
               "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 30,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -133682,7 +133307,7 @@
             "steals": {
               "allowedPerGame": 5.2,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -134776,16 +134401,16 @@
             "steals": {
               "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
               "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "turnovers": {
               "allowedPerGame": 6.7,
@@ -137058,7 +136683,7 @@
             "rebounds": {
               "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 30,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -137072,7 +136697,7 @@
             "steals": {
               "allowedPerGame": 5.2,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -137696,7 +137321,7 @@
             "points": {
               "allowedPerGame": 58.8,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -137724,7 +137349,7 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -139235,7 +138860,7 @@
             "points": {
               "allowedPerGame": 58.8,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -139263,7 +138888,7 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -140080,49 +139705,49 @@
         "opponent": "Washington Wizards",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 58.1,
+              "allowedPerGame": 59.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 18,
+              "allowedPerGame": 19,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 17.9,
+              "allowedPerGame": 17.5,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
-              "sampleGames": 10,
-              "rank": 23,
-              "rankCount": 30,
-              "tier": "SOFT"
-            },
-            "turnovers": {
-              "allowedPerGame": 7.2,
+              "allowedPerGame": 1.4,
               "sampleGames": 10,
               "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
+            },
+            "turnovers": {
+              "allowedPerGame": 7.9,
+              "sampleGames": 10,
+              "rank": 26,
+              "rankCount": 30,
+              "tier": "SOFT"
             }
           }
         }
@@ -141428,9 +141053,9 @@
             "points": {
               "allowedPerGame": 44,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 16.5,
@@ -141456,7 +141081,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -142662,47 +142287,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "F",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 45,
+              "allowedPerGame": 42.6,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 19,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "rebounds": {
-              "allowedPerGame": 20.5,
+              "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 9.4,
+              "allowedPerGame": 9.1,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 4.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.2,
-              "sampleGames": 10,
-              "rank": 18,
-              "rankCount": 30,
-              "tier": "NEUTRAL"
-            },
-            "turnovers": {
-              "allowedPerGame": 5.4,
+              "allowedPerGame": 2.4,
               "sampleGames": 10,
               "rank": 22,
+              "rankCount": 30,
+              "tier": "SOFT"
+            },
+            "turnovers": {
+              "allowedPerGame": 5.5,
+              "sampleGames": 10,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -143309,7 +142934,7 @@
             "blocks": {
               "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -144649,9 +144274,9 @@
             "points": {
               "allowedPerGame": 44,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 16.5,
@@ -144677,7 +144302,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -145731,7 +145356,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 21,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -145909,16 +145534,16 @@
             "steals": {
               "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
               "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "turnovers": {
               "allowedPerGame": 6.7,
@@ -148175,9 +147800,9 @@
             "turnovers": {
               "allowedPerGame": 7.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             }
           }
         }
@@ -151374,7 +150999,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -152019,14 +151644,14 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 20,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
             "turnovers": {
               "allowedPerGame": 6,
               "sampleGames": 10,
-              "rank": 5,
+              "rank": 4,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -152142,7 +151767,7 @@
             "rebounds": {
               "allowedPerGame": 13.8,
               "sampleGames": 10,
-              "rank": 13,
+              "rank": 12,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -152170,7 +151795,7 @@
             "turnovers": {
               "allowedPerGame": 7.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -152709,7 +152334,7 @@
             "points": {
               "allowedPerGame": 58.8,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -152737,7 +152362,7 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -153518,7 +153143,7 @@
             "turnovers": {
               "allowedPerGame": 2.1,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             }
@@ -154123,47 +153748,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "F",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 45,
+              "allowedPerGame": 42.6,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 19,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "rebounds": {
-              "allowedPerGame": 20.5,
+              "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 9.4,
+              "allowedPerGame": 9.1,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 4.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.2,
-              "sampleGames": 10,
-              "rank": 18,
-              "rankCount": 30,
-              "tier": "NEUTRAL"
-            },
-            "turnovers": {
-              "allowedPerGame": 5.4,
+              "allowedPerGame": 2.4,
               "sampleGames": 10,
               "rank": 22,
+              "rankCount": 30,
+              "tier": "SOFT"
+            },
+            "turnovers": {
+              "allowedPerGame": 5.5,
+              "sampleGames": 10,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -156427,9 +156052,9 @@
             "turnovers": {
               "allowedPerGame": 7.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             }
           }
         }
@@ -156737,7 +156362,7 @@
             "points": {
               "allowedPerGame": 58.8,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -156765,7 +156390,7 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -156923,16 +156548,16 @@
             "steals": {
               "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
               "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "turnovers": {
               "allowedPerGame": 6.7,
@@ -157575,7 +157200,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -159062,7 +158687,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -159206,7 +158831,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 21,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -160757,7 +160382,7 @@
             "points": {
               "allowedPerGame": 59,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -161297,47 +160922,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "F",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 45,
+              "allowedPerGame": 42.6,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 19,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "rebounds": {
-              "allowedPerGame": 20.5,
+              "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 9.4,
+              "allowedPerGame": 9.1,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 4.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.2,
-              "sampleGames": 10,
-              "rank": 18,
-              "rankCount": 30,
-              "tier": "NEUTRAL"
-            },
-            "turnovers": {
-              "allowedPerGame": 5.4,
+              "allowedPerGame": 2.4,
               "sampleGames": 10,
               "rank": 22,
+              "rankCount": 30,
+              "tier": "SOFT"
+            },
+            "turnovers": {
+              "allowedPerGame": 5.5,
+              "sampleGames": 10,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -166600,7 +166225,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -169216,7 +168841,7 @@
             "rebounds": {
               "allowedPerGame": 13.6,
               "sampleGames": 10,
-              "rank": 10,
+              "rank": 9,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -170451,14 +170076,14 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 20,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
             "turnovers": {
               "allowedPerGame": 6,
               "sampleGames": 10,
-              "rank": 5,
+              "rank": 4,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -171157,9 +170782,9 @@
             "points": {
               "allowedPerGame": 44,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 16.5,
@@ -171185,7 +170810,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -172080,7 +171705,7 @@
             "points": {
               "allowedPerGame": 59,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -173738,7 +173363,7 @@
             "turnovers": {
               "allowedPerGame": 2.1,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             }
@@ -175670,7 +175295,7 @@
             "points": {
               "allowedPerGame": 59,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -176336,16 +175961,16 @@
             "steals": {
               "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
               "allowedPerGame": 1.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "turnovers": {
               "allowedPerGame": 6.7,
@@ -178242,26 +177867,26 @@
         "opponent": "Washington Wizards",
         "positionGroup": "C",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 23.9,
+              "allowedPerGame": 24.4,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 15.4,
+              "allowedPerGame": 16.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 4.7,
+              "allowedPerGame": 4.1,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -178273,16 +177898,16 @@
               "tier": "NEUTRAL"
             },
             "blocks": {
-              "allowedPerGame": 1.5,
+              "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 2,
+              "allowedPerGame": 2.1,
               "sampleGames": 10,
-              "rank": 17,
+              "rank": 19,
               "rankCount": 30,
               "tier": "NEUTRAL"
             }
@@ -178800,7 +178425,7 @@
             "blocks": {
               "allowedPerGame": 1.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 3,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -178916,9 +178541,9 @@
             "points": {
               "allowedPerGame": 44,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 16.5,
@@ -178944,7 +178569,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -182915,7 +182540,7 @@
             "blocks": {
               "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -185147,7 +184772,7 @@
             "blocks": {
               "allowedPerGame": 1.4,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 7,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -185796,7 +185421,7 @@
             "blocks": {
               "allowedPerGame": 1.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 3,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -188733,7 +188358,7 @@
             "points": {
               "allowedPerGame": 18.6,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -188747,7 +188372,7 @@
             "assists": {
               "allowedPerGame": 4.6,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -188761,14 +188386,14 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
               "allowedPerGame": 2.6,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -190252,7 +189877,7 @@
             "points": {
               "allowedPerGame": 19.5,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -190280,7 +189905,7 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 19,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -190804,7 +190429,7 @@
             "rebounds": {
               "allowedPerGame": 18.7,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -190832,7 +190457,7 @@
             "turnovers": {
               "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -196027,16 +195652,16 @@
             "points": {
               "allowedPerGame": 44.6,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 18.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "assists": {
               "allowedPerGame": 7.9,
@@ -196932,7 +196557,7 @@
             "rebounds": {
               "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 30,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -196946,7 +196571,7 @@
             "steals": {
               "allowedPerGame": 5.2,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -199317,7 +198942,7 @@
             "blocks": {
               "allowedPerGame": 1.4,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 7,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -202431,16 +202056,16 @@
             "points": {
               "allowedPerGame": 44.6,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 18.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "assists": {
               "allowedPerGame": 7.9,
@@ -203268,7 +202893,7 @@
             "rebounds": {
               "allowedPerGame": 13.6,
               "sampleGames": 10,
-              "rank": 10,
+              "rank": 9,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -204774,7 +204399,7 @@
             "assists": {
               "allowedPerGame": 9.2,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -204795,7 +204420,7 @@
             "turnovers": {
               "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -209048,9 +208673,9 @@
             "turnovers": {
               "allowedPerGame": 7.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             }
           }
         }
@@ -210091,7 +209716,7 @@
             "blocks": {
               "allowedPerGame": 1.4,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 7,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -211783,7 +211408,7 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 18,
+              "rank": 19,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -211927,7 +211552,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 21,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -212459,26 +212084,26 @@
         "opponent": "Washington Wizards",
         "positionGroup": "C",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 23.9,
+              "allowedPerGame": 24.4,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 15.4,
+              "allowedPerGame": 16.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 4.7,
+              "allowedPerGame": 4.1,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -212490,16 +212115,16 @@
               "tier": "NEUTRAL"
             },
             "blocks": {
-              "allowedPerGame": 1.5,
+              "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 2,
+              "allowedPerGame": 2.1,
               "sampleGames": 10,
-              "rank": 17,
+              "rank": 19,
               "rankCount": 30,
               "tier": "NEUTRAL"
             }
@@ -213701,7 +213326,7 @@
             "assists": {
               "allowedPerGame": 9.2,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -213722,7 +213347,7 @@
             "turnovers": {
               "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -214360,7 +213985,7 @@
             "blocks": {
               "allowedPerGame": 1.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 3,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -218852,9 +218477,9 @@
             "points": {
               "allowedPerGame": 44,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 16.5,
@@ -218880,7 +218505,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -221804,49 +221429,49 @@
         "opponent": "Washington Wizards",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 58.1,
+              "allowedPerGame": 59.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 18,
+              "allowedPerGame": 19,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 17.9,
+              "allowedPerGame": 17.5,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
-              "sampleGames": 10,
-              "rank": 23,
-              "rankCount": 30,
-              "tier": "SOFT"
-            },
-            "turnovers": {
-              "allowedPerGame": 7.2,
+              "allowedPerGame": 1.4,
               "sampleGames": 10,
               "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
+            },
+            "turnovers": {
+              "allowedPerGame": 7.9,
+              "sampleGames": 10,
+              "rank": 26,
+              "rankCount": 30,
+              "tier": "SOFT"
             }
           }
         }
@@ -222482,7 +222107,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 21,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -223027,7 +222652,7 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 18,
+              "rank": 19,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -223732,49 +223357,49 @@
         "opponent": "Washington Wizards",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 58.1,
+              "allowedPerGame": 59.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 18,
+              "allowedPerGame": 19,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 17.9,
+              "allowedPerGame": 17.5,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
-              "sampleGames": 10,
-              "rank": 23,
-              "rankCount": 30,
-              "tier": "SOFT"
-            },
-            "turnovers": {
-              "allowedPerGame": 7.2,
+              "allowedPerGame": 1.4,
               "sampleGames": 10,
               "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
+            },
+            "turnovers": {
+              "allowedPerGame": 7.9,
+              "sampleGames": 10,
+              "rank": 26,
+              "rankCount": 30,
+              "tier": "SOFT"
             }
           }
         }
@@ -224465,49 +224090,49 @@
         "opponent": "Washington Wizards",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 58.1,
+              "allowedPerGame": 59.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 18,
+              "allowedPerGame": 19,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 17.9,
+              "allowedPerGame": 17.5,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
-              "sampleGames": 10,
-              "rank": 23,
-              "rankCount": 30,
-              "tier": "SOFT"
-            },
-            "turnovers": {
-              "allowedPerGame": 7.2,
+              "allowedPerGame": 1.4,
               "sampleGames": 10,
               "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
+            },
+            "turnovers": {
+              "allowedPerGame": 7.9,
+              "sampleGames": 10,
+              "rank": 26,
+              "rankCount": 30,
+              "tier": "SOFT"
             }
           }
         }
@@ -225552,7 +225177,7 @@
             "blocks": {
               "allowedPerGame": 1.7,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -227865,7 +227490,7 @@
             "points": {
               "allowedPerGame": 58.8,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -227893,7 +227518,7 @@
             "blocks": {
               "allowedPerGame": 1.9,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -228545,9 +228170,9 @@
             "turnovers": {
               "allowedPerGame": 7.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             }
           }
         }
@@ -230560,7 +230185,7 @@
             "assists": {
               "allowedPerGame": 9.2,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -230581,7 +230206,7 @@
             "turnovers": {
               "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -231396,7 +231021,7 @@
             "points": {
               "allowedPerGame": 49.6,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -233015,7 +232640,7 @@
             "blocks": {
               "allowedPerGame": 1.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 3,
               "rankCount": 30,
               "tier": "TOUGH"
             },
@@ -234834,7 +234459,7 @@
             "assists": {
               "allowedPerGame": 9.2,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -234855,7 +234480,7 @@
             "turnovers": {
               "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 23,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -235320,24 +234945,24 @@
         "opponent": "Washington Wizards",
         "positionGroup": "F",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 30.8,
+              "allowedPerGame": 27.8,
               "sampleGames": 10,
               "rank": 1,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "rebounds": {
-              "allowedPerGame": 11.5,
+              "allowedPerGame": 10.5,
               "sampleGames": 10,
               "rank": 1,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "assists": {
-              "allowedPerGame": 5.7,
+              "allowedPerGame": 5.6,
               "sampleGames": 10,
               "rank": 4,
               "rankCount": 30,
@@ -235351,16 +234976,16 @@
               "tier": "NEUTRAL"
             },
             "blocks": {
-              "allowedPerGame": 1.4,
+              "allowedPerGame": 1.1,
               "sampleGames": 10,
-              "rank": 7,
+              "rank": 1,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "turnovers": {
-              "allowedPerGame": 4.2,
+              "allowedPerGame": 3.9,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 4,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -235965,47 +235590,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 48.8,
+              "allowedPerGame": 50.3,
               "sampleGames": 10,
-              "rank": 4,
+              "rank": 6,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "rebounds": {
-              "allowedPerGame": 13.2,
+              "allowedPerGame": 14,
               "sampleGames": 10,
-              "rank": 8,
+              "rank": 13,
               "rankCount": 30,
-              "tier": "TOUGH"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 11.7,
+              "allowedPerGame": 12.7,
               "sampleGames": 10,
-              "rank": 1,
+              "rank": 2,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "steals": {
-              "allowedPerGame": 5,
+              "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
+              "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 5.5,
+              "allowedPerGame": 6.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -236643,7 +236268,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 21,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -237224,47 +236849,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 48.8,
+              "allowedPerGame": 50.3,
               "sampleGames": 10,
-              "rank": 4,
+              "rank": 6,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "rebounds": {
-              "allowedPerGame": 13.2,
+              "allowedPerGame": 14,
               "sampleGames": 10,
-              "rank": 8,
+              "rank": 13,
               "rankCount": 30,
-              "tier": "TOUGH"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 11.7,
+              "allowedPerGame": 12.7,
               "sampleGames": 10,
-              "rank": 1,
+              "rank": 2,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "steals": {
-              "allowedPerGame": 5,
+              "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
+              "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 5.5,
+              "allowedPerGame": 6.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -237881,7 +237506,7 @@
             "rebounds": {
               "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 30,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -237895,7 +237520,7 @@
             "steals": {
               "allowedPerGame": 5.2,
               "sampleGames": 10,
-              "rank": 28,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -238514,47 +238139,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 48.8,
+              "allowedPerGame": 50.3,
               "sampleGames": 10,
-              "rank": 4,
+              "rank": 6,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "rebounds": {
-              "allowedPerGame": 13.2,
+              "allowedPerGame": 14,
               "sampleGames": 10,
-              "rank": 8,
+              "rank": 13,
               "rankCount": 30,
-              "tier": "TOUGH"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 11.7,
+              "allowedPerGame": 12.7,
               "sampleGames": 10,
-              "rank": 1,
+              "rank": 2,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "steals": {
-              "allowedPerGame": 5,
+              "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
+              "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 5.5,
+              "allowedPerGame": 6.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -238924,9 +238549,9 @@
             "points": {
               "allowedPerGame": 44,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 16.5,
@@ -238952,7 +238577,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -241172,16 +240797,16 @@
             "points": {
               "allowedPerGame": 44.6,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 18.6,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "assists": {
               "allowedPerGame": 7.9,
@@ -241812,47 +241437,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "F",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 45,
+              "allowedPerGame": 42.6,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 19,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "rebounds": {
-              "allowedPerGame": 20.5,
+              "allowedPerGame": 18.4,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 9.4,
+              "allowedPerGame": 9.1,
               "sampleGames": 10,
-              "rank": 27,
+              "rank": 26,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 4.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 2.2,
-              "sampleGames": 10,
-              "rank": 18,
-              "rankCount": 30,
-              "tier": "NEUTRAL"
-            },
-            "turnovers": {
-              "allowedPerGame": 5.4,
+              "allowedPerGame": 2.4,
               "sampleGames": 10,
               "rank": 22,
+              "rankCount": 30,
+              "tier": "SOFT"
+            },
+            "turnovers": {
+              "allowedPerGame": 5.5,
+              "sampleGames": 10,
+              "rank": 25,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -241989,7 +241614,7 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 18,
+              "rank": 19,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -244106,14 +243731,14 @@
             "blocks": {
               "allowedPerGame": 1.5,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 20,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
             "turnovers": {
               "allowedPerGame": 6,
               "sampleGames": 10,
-              "rank": 5,
+              "rank": 4,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -244278,9 +243903,9 @@
             "turnovers": {
               "allowedPerGame": 7.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 20,
               "rankCount": 30,
-              "tier": "SOFT"
+              "tier": "NEUTRAL"
             }
           }
         }
@@ -246270,7 +245895,7 @@
             "turnovers": {
               "allowedPerGame": 2.5,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -246963,49 +246588,49 @@
         "opponent": "Washington Wizards",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 58.1,
+              "allowedPerGame": 59.4,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 24,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 18,
+              "allowedPerGame": 19,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 17.9,
+              "allowedPerGame": 17.5,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "steals": {
-              "allowedPerGame": 4.8,
+              "allowedPerGame": 5.3,
               "sampleGames": 10,
-              "rank": 25,
+              "rank": 28,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
-              "sampleGames": 10,
-              "rank": 23,
-              "rankCount": 30,
-              "tier": "SOFT"
-            },
-            "turnovers": {
-              "allowedPerGame": 7.2,
+              "allowedPerGame": 1.4,
               "sampleGames": 10,
               "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
+            },
+            "turnovers": {
+              "allowedPerGame": 7.9,
+              "sampleGames": 10,
+              "rank": 26,
+              "rankCount": 30,
+              "tier": "SOFT"
             }
           }
         }
@@ -248519,7 +248144,7 @@
             "points": {
               "allowedPerGame": 59,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -250393,47 +250018,47 @@
         "opponent": "Portland Trail Blazers",
         "positionGroup": "G",
         "dvp": {
-          "gamesSampled": 33,
+          "gamesSampled": 34,
           "metrics": {
             "points": {
-              "allowedPerGame": 48.8,
+              "allowedPerGame": 50.3,
               "sampleGames": 10,
-              "rank": 4,
+              "rank": 6,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "rebounds": {
-              "allowedPerGame": 13.2,
+              "allowedPerGame": 14,
               "sampleGames": 10,
-              "rank": 8,
+              "rank": 13,
               "rankCount": 30,
-              "tier": "TOUGH"
+              "tier": "NEUTRAL"
             },
             "assists": {
-              "allowedPerGame": 11.7,
+              "allowedPerGame": 12.7,
               "sampleGames": 10,
-              "rank": 1,
+              "rank": 2,
               "rankCount": 30,
               "tier": "TOUGH"
             },
             "steals": {
-              "allowedPerGame": 5,
+              "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 26,
+              "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "blocks": {
-              "allowedPerGame": 1.6,
+              "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 22,
+              "rank": 29,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 5.5,
+              "allowedPerGame": 6.3,
               "sampleGames": 10,
-              "rank": 2,
+              "rank": 5,
               "rankCount": 30,
               "tier": "TOUGH"
             }
@@ -251038,26 +250663,26 @@
         "opponent": "Washington Wizards",
         "positionGroup": "C",
         "dvp": {
-          "gamesSampled": 35,
+          "gamesSampled": 36,
           "metrics": {
             "points": {
-              "allowedPerGame": 23.9,
+              "allowedPerGame": 24.4,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "rebounds": {
-              "allowedPerGame": 15.4,
+              "allowedPerGame": 16.5,
               "sampleGames": 10,
               "rank": 30,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "assists": {
-              "allowedPerGame": 4.7,
+              "allowedPerGame": 4.1,
               "sampleGames": 10,
-              "rank": 29,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -251069,16 +250694,16 @@
               "tier": "NEUTRAL"
             },
             "blocks": {
-              "allowedPerGame": 1.5,
+              "allowedPerGame": 2,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 27,
               "rankCount": 30,
               "tier": "SOFT"
             },
             "turnovers": {
-              "allowedPerGame": 2,
+              "allowedPerGame": 2.1,
               "sampleGames": 10,
-              "rank": 17,
+              "rank": 19,
               "rankCount": 30,
               "tier": "NEUTRAL"
             }
@@ -255367,7 +254992,7 @@
             "rebounds": {
               "allowedPerGame": 18.7,
               "sampleGames": 10,
-              "rank": 21,
+              "rank": 22,
               "rankCount": 30,
               "tier": "SOFT"
             },
@@ -255395,7 +255020,7 @@
             "turnovers": {
               "allowedPerGame": 5.5,
               "sampleGames": 10,
-              "rank": 24,
+              "rank": 23,
               "rankCount": 30,
               "tier": "SOFT"
             }
@@ -256234,9 +255859,9 @@
             "points": {
               "allowedPerGame": 44,
               "sampleGames": 10,
-              "rank": 20,
+              "rank": 21,
               "rankCount": 30,
-              "tier": "NEUTRAL"
+              "tier": "SOFT"
             },
             "rebounds": {
               "allowedPerGame": 16.5,
@@ -256262,7 +255887,7 @@
             "blocks": {
               "allowedPerGame": 2.3,
               "sampleGames": 10,
-              "rank": 19,
+              "rank": 18,
               "rankCount": 30,
               "tier": "NEUTRAL"
             },
@@ -256907,7 +256532,7 @@
             "blocks": {
               "allowedPerGame": 1.4,
               "sampleGames": 10,
-              "rank": 6,
+              "rank": 7,
               "rankCount": 30,
               "tier": "TOUGH"
             },
