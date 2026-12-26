@@ -690,6 +690,36 @@ export default function App(){
   </section>
   <section className="pm-player-hero pm-player-banner" style={{"--team-accent":teamAccent}}><div className="pm-avatar pm-player-photo"><span className="pm-photo-fallback">#{jerseyNumber||"—"}</span><img src={`https://a.espncdn.com/i/headshots/nba/players/full/${player.player_id}.png`} alt={`${player.player} portrait`} onError={e=>{e.currentTarget.style.display="none";e.currentTarget.parentElement.classList.add("photo-missing");}}/></div><div className="pm-player-identity"><div className="eyebrow">PLAYER PROFILE / 2026–27</div><h2>{player.player}</h2><p>{player.team} · {player.position||"NBA"} · {player.games_played||0} games {opponent?"· vs "+opponent:""}</p><div className="pm-banner-meta"><span>#{jerseyNumber||"—"} JERSEY</span><span>{teamAbbr}</span><span>{opponent?"VS "+(abbr||"OPP"):"NO GAME"}</span></div></div><div className="pm-banner-team"><img src={`https://a.espncdn.com/i/teamlogos/nba/500/${String(teamAbbr).toLowerCase()}.png`} alt={`${player.team} logo`} onError={e=>{e.currentTarget.style.display="none";}}/><b>{teamAbbr}</b></div></section>
   
+  <section className="pm-scout-report" style={{background:"#f3f5f7",color:"#172435",border:"1px solid #d9e0e8",borderRadius:14,padding:14,marginBottom:12}}>
+   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+    <div><div style={{fontSize:11,fontWeight:800,color:"#52647b",letterSpacing:1}}>PLAYER SCOUTING REPORT</div><h3 style={{margin:"4px 0",color:"#172435"}}>{player.player} · {selectedProfileMarket.label}</h3></div>
+    <span style={{fontSize:12,fontWeight:700,color:"#315b8a"}}>{opponent?"VS "+opponent:"NO UPCOMING MATCHUP"}</span>
+   </div>
+   <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8,margin:"12px 0"}}>
+    {[["L10 BASELINE",projection===null?"—":formatMarketValue(projection)],["FANDUEL LINE",researchLine===null?"—":researchLine],["PRICE",researchOdds==null?"—":Number(researchOdds)>0?"+"+researchOdds:String(researchOdds)]].map(([label,value])=><div key={label} style={{background:"#fff",borderRadius:8,padding:9,border:"1px solid #dce2e9"}}><div style={{fontSize:10,color:"#52647b",fontWeight:700}}>{label}</div><strong style={{fontSize:21,color:"#172435"}}>{value}</strong></div>)}
+   </div>
+   {h10&&<div style={{fontSize:13,fontWeight:700,marginBottom:6}}>Over {researchLine}: {h10.hits} of {h10.count} decided games (L10){h10.pushes?" · "+h10.pushes+" pushes":""}</div>}
+   {(()=>{
+    const rows=marketRows.slice(0,10).reverse(); if(!rows.length)return <p style={{color:"#52647b"}}>No recorded games for this market.</p>;
+    const vals=rows.map(g=>marketValue(g)),peak=Math.max(1,...vals,researchLine??0);
+    return <div style={{background:"#fff",border:"1px solid #dce2e9",borderRadius:9,padding:"10px 8px"}}>
+     <div style={{fontSize:12,fontWeight:700,color:"#34465d",marginBottom:8}}>LAST {rows.length} GAMES · {selectedProfileMarket.unit}</div>
+     <div style={{position:"relative",height:120,display:"flex",alignItems:"end",gap:4}}>
+      {researchLine!==null&&<div style={{position:"absolute",bottom:(researchLine/peak*100)+"%",left:0,right:0,borderTop:"2px dashed #b58927",zIndex:2,pointerEvents:"none"}}/>}
+      {rows.map((g,i)=>{const v=vals[i],hit=researchLine!==null&&v>researchLine;return <div key={i} title={String(g.opponent||"Opponent")+" · "+v} style={{flex:1,minWidth:0,height:Math.max(3,v/peak*100)+"%",background:researchLine===null?"#6885a4":hit?"#16875e":"#9aa5b2",borderRadius:"4px 4px 0 0",position:"relative",display:"flex",alignItems:"end",justifyContent:"center"}}><span style={{fontSize:10,color:"#fff",fontWeight:800,paddingBottom:3}}>{v}</span></div>})}
+     </div>
+     <div style={{display:"flex",gap:4,marginTop:4}}>{rows.map((g,i)=><span key={i} style={{flex:1,minWidth:0,textAlign:"center",fontSize:9,color:"#52647b",overflow:"hidden"}}>{String(g.opponent||"").slice(0,3).toUpperCase()}</span>)}</div>
+    </div>;
+   })()}
+   <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8,marginTop:10}}>
+    {[["SEASON",marketRows.length],["LAST 5",5],["LAST 10",10]].map(([label,n])=>{const rows=marketRows.slice(0,n);const v=rows.length?rows.reduce((a,g)=>a+marketValue(g),0)/rows.length:null;return <div key={label} style={{background:"#fff",padding:8,borderRadius:8}}><div style={{fontSize:10,color:"#52647b",fontWeight:700}}>{label} AVG</div><b style={{fontSize:18,color:"#172435"}}>{v===null?"—":formatMarketValue(v)}</b></div>})}
+   </div>
+   {researchLine!==null&&projection!==null&&<div style={{display:"grid",gap:6,marginTop:10}}>
+    <div style={{background:"#e5f2eb",borderRadius:8,padding:9,color:"#176342",fontSize:13}}><b>Case for</b> · {h10?.hits??0} overs in {h10?.count??0} decided recent games.</div>
+    <div style={{background:"#f8e9e7",borderRadius:8,padding:9,color:"#923d37",fontSize:13}}><b>Case against</b> · {h10?.count? h10.count-h10.hits:0} unders in the same sample. {projection<researchLine?"L10 baseline is below the line.":""}</div>
+   </div>}
+   <div style={{fontSize:11,color:"#52647b",marginTop:8}}>L10 baseline is a historical average, not a predictive projection.</div>
+  </section>
   <PlayerDvpSummary player={player} opponent={opponent} positionDefenseRows={positionDefenseRows} hasPositionEvidence={playerHasPositionEvidence} dvpPosition={playerDvpPosition} market={profileMarket} line={researchLine} marketValues={marketRows.map(marketValue)}/>
   <section className="pm-panel pm-zones-profile-panel">
    <div className="pm-section-head"><div><span className="eyebrow">PLAYER LOCATION INTELLIGENCE</span><h3>Shots · Assists · Rebounds</h3></div></div>
