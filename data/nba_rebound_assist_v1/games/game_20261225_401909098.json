@@ -1,0 +1,3442 @@
+{
+  "game_id": "401909098",
+  "game_date": "2026-12-25",
+  "source": "ESPN NBA Site API v2",
+  "events": [
+    {
+      "event_id": "401909098:2:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 2,
+      "period": 1,
+      "clock": "11:47",
+      "player_id": "4251",
+      "player_name": "Paul George",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "6475",
+        "shooter_name": "Klay Thompson",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 130.0,
+          "y": 210.0
+        },
+        "shot_event_index": 1
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Paul George defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:4:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 4,
+      "period": 1,
+      "clock": "11:35",
+      "player_id": "3078576",
+      "player_name": "Derrick White",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4251",
+        "shooter_name": "Paul George",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -120.0,
+          "y": 140.0
+        },
+        "shot_event_index": 3
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick White offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:5:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 5,
+      "period": 1,
+      "clock": "11:27",
+      "player_id": "4683689",
+      "player_name": "Jordan Walsh",
+      "teammate_id": "4251",
+      "teammate_name": "Paul George",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -250.0,
+        "y": 0.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Paul George makes 24-foot three point jumper (Jordan Walsh assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:6:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 6,
+      "period": 1,
+      "clock": "11:10",
+      "player_id": "6475",
+      "player_name": "Klay Thompson",
+      "teammate_id": "4601025",
+      "teammate_name": "Pelle Larsson",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": 10.0,
+        "y": 60.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Pelle Larsson makes 6-foot driving floating jump shot (Klay Thompson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:8:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 8,
+      "period": 1,
+      "clock": "10:59",
+      "player_id": "4601025",
+      "player_name": "Pelle Larsson",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4251",
+        "shooter_name": "Paul George",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -180.0,
+          "y": 170.0
+        },
+        "shot_event_index": 7
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Pelle Larsson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:11:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 11,
+      "period": 1,
+      "clock": "10:49",
+      "player_id": "4066261",
+      "player_name": "Bam Adebayo",
+      "teammate_id": "3032977",
+      "teammate_name": "Giannis Antetokounmpo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": -150.0,
+        "y": 200.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Giannis Antetokounmpo makes 25-foot three point jumper (Bam Adebayo assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:12:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 12,
+      "period": 1,
+      "clock": "10:34",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "teammate_id": "4683689",
+      "teammate_name": "Jordan Walsh",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -230.0,
+        "y": -10.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jordan Walsh makes 23-foot three point jumper (Jayson Tatum assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:17:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 17,
+      "period": 1,
+      "clock": "9:52",
+      "player_id": "3032977",
+      "player_name": "Giannis Antetokounmpo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "3032977",
+        "shooter_name": "Giannis Antetokounmpo",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 30.0
+        },
+        "shot_event_index": 16
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Giannis Antetokounmpo offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:19:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 19,
+      "period": 1,
+      "clock": "9:49",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3032977",
+        "shooter_name": "Giannis Antetokounmpo",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 20.0,
+          "y": 40.0
+        },
+        "shot_event_index": 18
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jayson Tatum defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:22:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 22,
+      "period": 1,
+      "clock": "9:26",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "6475",
+        "shooter_name": "Klay Thompson",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 20.0
+        },
+        "shot_event_index": 21
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jayson Tatum defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:24:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 24,
+      "period": 1,
+      "clock": "9:14",
+      "player_id": "4683689",
+      "player_name": "Jordan Walsh",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4683689",
+        "shooter_name": "Jordan Walsh",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 0.0
+        },
+        "shot_event_index": 23
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jordan Walsh offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:29:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 29,
+      "period": 1,
+      "clock": "9:11",
+      "player_id": "6475",
+      "player_name": "Klay Thompson",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Klay Thompson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:31:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 31,
+      "period": 1,
+      "clock": "8:58",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4278053",
+        "shooter_name": "Davion Mitchell",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": -20.0
+        },
+        "shot_event_index": 30
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jayson Tatum defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:32:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 32,
+      "period": 1,
+      "clock": "8:40",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "teammate_id": "4683689",
+      "teammate_name": "Jordan Walsh",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 230.0,
+        "y": -10.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jordan Walsh makes 23-foot three point jumper (Jayson Tatum assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:34:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 34,
+      "period": 1,
+      "clock": "8:23",
+      "player_id": "3078576",
+      "player_name": "Derrick White",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3032977",
+        "shooter_name": "Giannis Antetokounmpo",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -20.0,
+          "y": 250.0
+        },
+        "shot_event_index": 33
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick White defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:36:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 36,
+      "period": 1,
+      "clock": "8:07",
+      "player_id": "3032977",
+      "player_name": "Giannis Antetokounmpo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4251",
+        "shooter_name": "Paul George",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 60.0,
+          "y": -10.0
+        },
+        "shot_event_index": 35
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Giannis Antetokounmpo defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:39:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 39,
+      "period": 1,
+      "clock": "7:56",
+      "player_id": "4066261",
+      "player_name": "Bam Adebayo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4251",
+        "shooter_name": "Paul George",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 10.0
+        },
+        "shot_event_index": 38
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bam Adebayo defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:41:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 41,
+      "period": 1,
+      "clock": "7:46",
+      "player_id": "4278053",
+      "player_name": "Davion Mitchell",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4066261",
+        "shooter_name": "Bam Adebayo",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 0.0,
+          "y": 260.0
+        },
+        "shot_event_index": 40
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Davion Mitchell offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:42:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 42,
+      "period": 1,
+      "clock": "7:37",
+      "player_id": "6475",
+      "player_name": "Klay Thompson",
+      "teammate_id": "4066261",
+      "teammate_name": "Bam Adebayo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": 10.0,
+        "y": 60.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bam Adebayo makes 6-foot driving floating jump shot (Klay Thompson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:44:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 44,
+      "period": 1,
+      "clock": "7:18",
+      "player_id": "4683689",
+      "player_name": "Jordan Walsh",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3078576",
+        "shooter_name": "Derrick White",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -20.0,
+          "y": 290.0
+        },
+        "shot_event_index": 43
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jordan Walsh offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:46:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 46,
+      "period": 1,
+      "clock": "7:12",
+      "player_id": "3032977",
+      "player_name": "Giannis Antetokounmpo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4683689",
+        "shooter_name": "Jordan Walsh",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 210.0,
+          "y": 130.0
+        },
+        "shot_event_index": 45
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Giannis Antetokounmpo defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:48:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 48,
+      "period": 1,
+      "clock": "6:57",
+      "player_id": "4683689",
+      "player_name": "Jordan Walsh",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4066261",
+        "shooter_name": "Bam Adebayo",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 10.0
+        },
+        "shot_event_index": 47
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jordan Walsh defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:49:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 49,
+      "period": 1,
+      "clock": "6:48",
+      "player_id": "3078576",
+      "player_name": "Derrick White",
+      "teammate_id": "4397424",
+      "teammate_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -240.0,
+        "y": 30.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Neemias Queta makes 24-foot three point jumper (Derrick White assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:55:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 55,
+      "period": 1,
+      "clock": "6:29",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3064482",
+        "shooter_name": "Bobby Portis",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 110.0,
+          "y": 80.0
+        },
+        "shot_event_index": 54
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jayson Tatum defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:64:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 64,
+      "period": 1,
+      "clock": "5:44",
+      "player_id": "5107157",
+      "player_name": "Ryan Conwell",
+      "teammate_id": "6475",
+      "teammate_name": "Klay Thompson",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": 140.0,
+        "y": 130.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Klay Thompson makes 19-foot pullup jump shot (Ryan Conwell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:67:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 67,
+      "period": 1,
+      "clock": "5:00",
+      "player_id": "4065804",
+      "player_name": "Sam Hauser",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3032977",
+        "shooter_name": "Giannis Antetokounmpo",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 150.0,
+          "y": 30.0
+        },
+        "shot_event_index": 66
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Sam Hauser defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:72:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 72,
+      "period": 1,
+      "clock": "4:29",
+      "player_id": "6475",
+      "player_name": "Klay Thompson",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4065648",
+        "shooter_name": "Jayson Tatum",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -30.0,
+          "y": 20.0
+        },
+        "shot_event_index": 71
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Klay Thompson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:74:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 74,
+      "period": 1,
+      "clock": "4:21",
+      "player_id": "5107157",
+      "player_name": "Ryan Conwell",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "6475",
+        "shooter_name": "Klay Thompson",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 110.0,
+          "y": 50.0
+        },
+        "shot_event_index": 73
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ryan Conwell offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:75:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 75,
+      "period": 1,
+      "clock": "4:16",
+      "player_id": "5107157",
+      "player_name": "Ryan Conwell",
+      "teammate_id": "3059319",
+      "teammate_name": "Andrew Wiggins",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": 180.0,
+        "y": 170.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Andrew Wiggins makes 25-foot three point jumper (Ryan Conwell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:77:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 77,
+      "period": 1,
+      "clock": "3:58",
+      "player_id": "3064482",
+      "player_name": "Bobby Portis",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "5175647",
+        "shooter_name": "Hugo Gonzalez",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 30.0
+        },
+        "shot_event_index": 76
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bobby Portis defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:79:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 79,
+      "period": 1,
+      "clock": "3:21",
+      "player_id": "4351852",
+      "player_name": "Mitchell Robinson",
+      "teammate_id": "4066354",
+      "teammate_name": "Payton Pritchard",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -180.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Payton Pritchard makes 27-foot three point jumper (Mitchell Robinson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:82:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 82,
+      "period": 1,
+      "clock": "2:53",
+      "player_id": "4066354",
+      "player_name": "Payton Pritchard",
+      "teammate_id": "4065648",
+      "teammate_name": "Jayson Tatum",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 60.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jayson Tatum makes 25-foot three point jumper (Payton Pritchard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:83:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 83,
+      "period": 1,
+      "clock": "2:39",
+      "player_id": "4066993",
+      "player_name": "Dru Smith",
+      "teammate_id": "3032977",
+      "teammate_name": "Giannis Antetokounmpo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": 10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Giannis Antetokounmpo makes driving layup (Dru Smith assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:92:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 92,
+      "period": 1,
+      "clock": "1:42",
+      "player_id": "4593841",
+      "player_name": "Baylor Scheierman",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "5107157",
+        "shooter_name": "Ryan Conwell",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -200.0,
+          "y": 150.0
+        },
+        "shot_event_index": 91
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baylor Scheierman defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:94:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 94,
+      "period": 1,
+      "clock": "1:29",
+      "player_id": "4351852",
+      "player_name": "Mitchell Robinson",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4065648",
+        "shooter_name": "Jayson Tatum",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 160.0,
+          "y": 20.0
+        },
+        "shot_event_index": 93
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Mitchell Robinson offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:98:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 98,
+      "period": 1,
+      "clock": "1:11",
+      "player_id": "5107157",
+      "player_name": "Ryan Conwell",
+      "teammate_id": "3059319",
+      "teammate_name": "Andrew Wiggins",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Andrew Wiggins makes running layup (Ryan Conwell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:101:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 101,
+      "period": 1,
+      "clock": "41.8",
+      "player_id": "4593841",
+      "player_name": "Baylor Scheierman",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3064482",
+        "shooter_name": "Bobby Portis",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -20.0,
+          "y": 250.0
+        },
+        "shot_event_index": 100
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baylor Scheierman defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:102:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 102,
+      "period": 1,
+      "clock": "32.9",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "teammate_id": "4065804",
+      "teammate_name": "Sam Hauser",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -200.0,
+        "y": 160.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Sam Hauser makes 26-foot three point jumper (Jayson Tatum assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:103:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 103,
+      "period": 1,
+      "clock": "19.0",
+      "player_id": "4066993",
+      "player_name": "Dru Smith",
+      "teammate_id": "5107157",
+      "teammate_name": "Ryan Conwell",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": -220.0,
+        "y": -10.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ryan Conwell makes 22-foot three point jumper (Dru Smith assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:104:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 104,
+      "period": 1,
+      "clock": "3.8",
+      "player_id": "4066354",
+      "player_name": "Payton Pritchard",
+      "teammate_id": "4065648",
+      "teammate_name": "Jayson Tatum",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -70.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jayson Tatum makes 26-foot three point jumper (Payton Pritchard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:110:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 110,
+      "period": 2,
+      "clock": "11:41",
+      "player_id": "4397424",
+      "player_name": "Neemias Queta",
+      "teammate_id": "4066354",
+      "teammate_name": "Payton Pritchard",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -10.0,
+        "y": 180.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Payton Pritchard makes 18-foot pullup jump shot (Neemias Queta assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:112:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 112,
+      "period": 2,
+      "clock": "11:17",
+      "player_id": "4397424",
+      "player_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4066261",
+        "shooter_name": "Bam Adebayo",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 40.0,
+          "y": 90.0
+        },
+        "shot_event_index": 111
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Neemias Queta defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:113:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 113,
+      "period": 2,
+      "clock": "11:03",
+      "player_id": "4397424",
+      "player_name": "Neemias Queta",
+      "teammate_id": "3078576",
+      "teammate_name": "Derrick White",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 40.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Derrick White makes driving layup (Neemias Queta assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:115:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 115,
+      "period": 2,
+      "clock": "10:47",
+      "player_id": "3078576",
+      "player_name": "Derrick White",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3059319",
+        "shooter_name": "Andrew Wiggins",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -70.0,
+          "y": 240.0
+        },
+        "shot_event_index": 114
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick White defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:120:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 120,
+      "period": 2,
+      "clock": "10:25",
+      "player_id": "4278053",
+      "player_name": "Davion Mitchell",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4251",
+        "shooter_name": "Paul George",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -150.0,
+          "y": 210.0
+        },
+        "shot_event_index": 119
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Davion Mitchell defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:122:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 122,
+      "period": 2,
+      "clock": "10:13",
+      "player_id": "4397424",
+      "player_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4997528",
+        "shooter_name": "Nikola Jovic",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 10.0
+        },
+        "shot_event_index": 121
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Neemias Queta defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:129:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 129,
+      "period": 2,
+      "clock": "9:28",
+      "player_id": "4066261",
+      "player_name": "Bam Adebayo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "5107157",
+        "shooter_name": "Ryan Conwell",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 120.0,
+          "y": 240.0
+        },
+        "shot_event_index": 128
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bam Adebayo offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:131:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 131,
+      "period": 2,
+      "clock": "9:16",
+      "player_id": "4593841",
+      "player_name": "Baylor Scheierman",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4066261",
+        "shooter_name": "Bam Adebayo",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": -20.0
+        },
+        "shot_event_index": 130
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baylor Scheierman defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:135:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 135,
+      "period": 2,
+      "clock": "9:09",
+      "player_id": "4066261",
+      "player_name": "Bam Adebayo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bam Adebayo defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:139:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 139,
+      "period": 2,
+      "clock": "8:42",
+      "player_id": "5107157",
+      "player_name": "Ryan Conwell",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "3078576",
+        "shooter_name": "Derrick White",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 30.0,
+          "y": 10.0
+        },
+        "shot_event_index": 138
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ryan Conwell defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:144:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 144,
+      "period": 2,
+      "clock": "8:36",
+      "player_id": "4397424",
+      "player_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Neemias Queta defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:145:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 145,
+      "period": 2,
+      "clock": "8:21",
+      "player_id": "4066354",
+      "player_name": "Payton Pritchard",
+      "teammate_id": "4397424",
+      "teammate_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 0.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Neemias Queta makes 1-foot alley oop dunk (Payton Pritchard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:150:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 150,
+      "period": 2,
+      "clock": "7:44",
+      "player_id": "4066261",
+      "player_name": "Bam Adebayo",
+      "teammate_id": "4278053",
+      "teammate_name": "Davion Mitchell",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": -100.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Davion Mitchell makes 24-foot three pointer (Bam Adebayo assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:153:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 153,
+      "period": 2,
+      "clock": "7:09",
+      "player_id": "4278053",
+      "player_name": "Davion Mitchell",
+      "teammate_id": "4066261",
+      "teammate_name": "Bam Adebayo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": 30.0,
+        "y": 130.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bam Adebayo makes 14-foot jumper (Davion Mitchell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:155:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 155,
+      "period": 2,
+      "clock": "6:52",
+      "player_id": "4066261",
+      "player_name": "Bam Adebayo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4066354",
+        "shooter_name": "Payton Pritchard",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 90.0,
+          "y": 270.0
+        },
+        "shot_event_index": 154
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bam Adebayo defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:157:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 157,
+      "period": 2,
+      "clock": "6:45",
+      "player_id": "3059319",
+      "player_name": "Andrew Wiggins",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "5107157",
+        "shooter_name": "Ryan Conwell",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 50.0
+        },
+        "shot_event_index": 156
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Andrew Wiggins offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:173:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 173,
+      "period": 2,
+      "clock": "5:20",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "teammate_id": "4066354",
+      "teammate_name": "Payton Pritchard",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -60.0,
+        "y": 310.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Payton Pritchard makes 32-foot three point jumper (Jayson Tatum assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:175:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 175,
+      "period": 2,
+      "clock": "5:01",
+      "player_id": "4351852",
+      "player_name": "Mitchell Robinson",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "5107157",
+        "shooter_name": "Ryan Conwell",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 180.0,
+          "y": 210.0
+        },
+        "shot_event_index": 174
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Mitchell Robinson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:176:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 176,
+      "period": 2,
+      "clock": "4:56",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "teammate_id": "4683689",
+      "teammate_name": "Jordan Walsh",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jordan Walsh makes 1-foot running dunk (Jayson Tatum assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:191:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 191,
+      "period": 2,
+      "clock": "3:53",
+      "player_id": "3078576",
+      "player_name": "Derrick White",
+      "teammate_id": "4065648",
+      "teammate_name": "Jayson Tatum",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 110.0,
+        "y": 0.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jayson Tatum makes 11-foot two point shot (Derrick White assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:193:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 193,
+      "period": 2,
+      "clock": "3:31",
+      "player_id": "4683689",
+      "player_name": "Jordan Walsh",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4601025",
+        "shooter_name": "Pelle Larsson",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 120.0,
+          "y": 10.0
+        },
+        "shot_event_index": 192
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jordan Walsh defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:195:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 195,
+      "period": 2,
+      "clock": "3:19",
+      "player_id": "4683689",
+      "player_name": "Jordan Walsh",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4065648",
+        "shooter_name": "Jayson Tatum",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 210.0,
+          "y": 150.0
+        },
+        "shot_event_index": 194
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jordan Walsh offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:203:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 203,
+      "period": 2,
+      "clock": "2:43",
+      "player_id": "4066261",
+      "player_name": "Bam Adebayo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4683689",
+        "shooter_name": "Jordan Walsh",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -10.0
+        },
+        "shot_event_index": 202
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bam Adebayo defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:206:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 206,
+      "period": 2,
+      "clock": "2:02",
+      "player_id": "4278053",
+      "player_name": "Davion Mitchell",
+      "teammate_id": "4066261",
+      "teammate_name": "Bam Adebayo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": -90.0,
+        "y": 20.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bam Adebayo makes 9-foot driving floating jump shot (Davion Mitchell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:219:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 219,
+      "period": 2,
+      "clock": "57.0",
+      "player_id": "4683689",
+      "player_name": "Jordan Walsh",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4066261",
+        "shooter_name": "Bam Adebayo",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 70.0,
+          "y": 20.0
+        },
+        "shot_event_index": 218
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jordan Walsh defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:224:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 224,
+      "period": 2,
+      "clock": "18.7",
+      "player_id": "4397424",
+      "player_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "6475",
+        "shooter_name": "Klay Thompson",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 70.0,
+          "y": 40.0
+        },
+        "shot_event_index": 223
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Neemias Queta defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:230:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 230,
+      "period": 3,
+      "clock": "11:48",
+      "player_id": "4683689",
+      "player_name": "Jordan Walsh",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4251",
+        "shooter_name": "Paul George",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 140.0,
+          "y": 210.0
+        },
+        "shot_event_index": 229
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jordan Walsh offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:232:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 232,
+      "period": 3,
+      "clock": "11:34",
+      "player_id": "4251",
+      "player_name": "Paul George",
+      "teammate_id": "4397424",
+      "teammate_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 20.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Neemias Queta makes 3-foot layup (Paul George assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:234:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 234,
+      "period": 3,
+      "clock": "11:17",
+      "player_id": "4397424",
+      "player_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3032977",
+        "shooter_name": "Giannis Antetokounmpo",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 50.0,
+          "y": 0.0
+        },
+        "shot_event_index": 233
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Neemias Queta defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:236:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 236,
+      "period": 3,
+      "clock": "10:57",
+      "player_id": "4066261",
+      "player_name": "Bam Adebayo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "3078576",
+        "shooter_name": "Derrick White",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 90.0,
+          "y": 10.0
+        },
+        "shot_event_index": 235
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bam Adebayo defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:238:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 238,
+      "period": 3,
+      "clock": "10:48",
+      "player_id": "4397424",
+      "player_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "6475",
+        "shooter_name": "Klay Thompson",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -10.0
+        },
+        "shot_event_index": 237
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Neemias Queta defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:242:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 242,
+      "period": 3,
+      "clock": "10:22",
+      "player_id": "3032977",
+      "player_name": "Giannis Antetokounmpo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4065648",
+        "shooter_name": "Jayson Tatum",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -80.0,
+          "y": 220.0
+        },
+        "shot_event_index": 241
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Giannis Antetokounmpo defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:244:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 244,
+      "period": 3,
+      "clock": "10:09",
+      "player_id": "3078576",
+      "player_name": "Derrick White",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4278053",
+        "shooter_name": "Davion Mitchell",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 160.0,
+          "y": 190.0
+        },
+        "shot_event_index": 243
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick White defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:249:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 249,
+      "period": 3,
+      "clock": "9:45",
+      "player_id": "4397424",
+      "player_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "6475",
+        "shooter_name": "Klay Thompson",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -190.0,
+          "y": 170.0
+        },
+        "shot_event_index": 248
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Neemias Queta defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:251:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 251,
+      "period": 3,
+      "clock": "9:22",
+      "player_id": "3032977",
+      "player_name": "Giannis Antetokounmpo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4251",
+        "shooter_name": "Paul George",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -150.0,
+          "y": 30.0
+        },
+        "shot_event_index": 250
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Giannis Antetokounmpo defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:254:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 254,
+      "period": 3,
+      "clock": "9:04",
+      "player_id": "4251",
+      "player_name": "Paul George",
+      "teammate_id": "4397424",
+      "teammate_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 30.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Neemias Queta makes 3-foot layup (Paul George assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:257:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 257,
+      "period": 3,
+      "clock": "8:46",
+      "player_id": "4251",
+      "player_name": "Paul George",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3032977",
+        "shooter_name": "Giannis Antetokounmpo",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 60.0,
+          "y": 130.0
+        },
+        "shot_event_index": 256
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Paul George defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:262:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 262,
+      "period": 3,
+      "clock": "8:18",
+      "player_id": "4397424",
+      "player_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4278053",
+        "shooter_name": "Davion Mitchell",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -160.0,
+          "y": 190.0
+        },
+        "shot_event_index": 261
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Neemias Queta defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:264:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 264,
+      "period": 3,
+      "clock": "8:01",
+      "player_id": "4278053",
+      "player_name": "Davion Mitchell",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4065648",
+        "shooter_name": "Jayson Tatum",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 130.0
+        },
+        "shot_event_index": 263
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Davion Mitchell defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:278:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 278,
+      "period": 3,
+      "clock": "7:06",
+      "player_id": "4351852",
+      "player_name": "Mitchell Robinson",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4066261",
+        "shooter_name": "Bam Adebayo",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 20.0
+        },
+        "shot_event_index": 277
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Mitchell Robinson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:285:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 285,
+      "period": 3,
+      "clock": "6:51",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "teammate_id": "4251",
+      "teammate_name": "Paul George",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 200.0,
+        "y": 130.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Paul George makes 24-foot three point jumper (Jayson Tatum assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:289:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 289,
+      "period": 3,
+      "clock": "6:36",
+      "player_id": "3032977",
+      "player_name": "Giannis Antetokounmpo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "5175647",
+        "shooter_name": "Hugo Gonzalez",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 40.0,
+          "y": 10.0
+        },
+        "shot_event_index": 288
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Giannis Antetokounmpo defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:291:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 291,
+      "period": 3,
+      "clock": "6:15",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "teammate_id": "5175647",
+      "teammate_name": "Hugo Gonzalez",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 250.0,
+        "y": 40.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Hugo Gonzalez makes 25-foot three point jumper (Jayson Tatum assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:293:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 293,
+      "period": 3,
+      "clock": "5:51",
+      "player_id": "4066261",
+      "player_name": "Bam Adebayo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4066993",
+        "shooter_name": "Dru Smith",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -90.0,
+          "y": 270.0
+        },
+        "shot_event_index": 292
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bam Adebayo offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:295:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 295,
+      "period": 3,
+      "clock": "5:48",
+      "player_id": "4351852",
+      "player_name": "Mitchell Robinson",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4066261",
+        "shooter_name": "Bam Adebayo",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 294
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Mitchell Robinson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:296:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 296,
+      "period": 3,
+      "clock": "5:41",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "teammate_id": "4066354",
+      "teammate_name": "Payton Pritchard",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -160.0,
+        "y": 170.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Payton Pritchard makes 24-foot three point jumper (Jayson Tatum assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:311:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 311,
+      "period": 3,
+      "clock": "4:21",
+      "player_id": "4065648",
+      "player_name": "Jayson Tatum",
+      "teammate_id": "4397424",
+      "teammate_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Neemias Queta makes layup (Jayson Tatum assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:313:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 313,
+      "period": 3,
+      "clock": "4:01",
+      "player_id": "4251",
+      "player_name": "Paul George",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3059319",
+        "shooter_name": "Andrew Wiggins",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 180.0,
+          "y": 10.0
+        },
+        "shot_event_index": 312
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Paul George defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:314:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 314,
+      "period": 3,
+      "clock": "3:44",
+      "player_id": "4397424",
+      "player_name": "Neemias Queta",
+      "teammate_id": "4065648",
+      "teammate_name": "Jayson Tatum",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -10.0,
+        "y": 260.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jayson Tatum makes 26-foot three point step back jumpshot (Neemias Queta assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:316:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 316,
+      "period": 3,
+      "clock": "3:27",
+      "player_id": "3059319",
+      "player_name": "Andrew Wiggins",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "3064482",
+        "shooter_name": "Bobby Portis",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 110.0,
+          "y": 240.0
+        },
+        "shot_event_index": 315
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Andrew Wiggins offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:318:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 318,
+      "period": 3,
+      "clock": "3:20",
+      "player_id": "3032977",
+      "player_name": "Giannis Antetokounmpo",
+      "teammate_id": "4431772",
+      "teammate_name": "Myron Gardner",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": -120.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Myron Gardner makes 27-foot three point jumper (Giannis Antetokounmpo assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:322:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 322,
+      "period": 3,
+      "clock": "2:48",
+      "player_id": "4397424",
+      "player_name": "Neemias Queta",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4066354",
+        "shooter_name": "Payton Pritchard",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 110.0,
+          "y": 270.0
+        },
+        "shot_event_index": 321
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Neemias Queta offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:326:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 326,
+      "period": 3,
+      "clock": "2:15",
+      "player_id": "3032977",
+      "player_name": "Giannis Antetokounmpo",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4065648",
+        "shooter_name": "Jayson Tatum",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 90.0,
+          "y": 250.0
+        },
+        "shot_event_index": 325
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Giannis Antetokounmpo defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:332:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 332,
+      "period": 3,
+      "clock": "1:05",
+      "player_id": "5107157",
+      "player_name": "Ryan Conwell",
+      "teammate_id": "4997528",
+      "teammate_name": "Nikola Jovic",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": -230.0,
+        "y": 110.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jovic makes 25-foot three point jumper (Ryan Conwell assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:334:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 334,
+      "period": 3,
+      "clock": "39.5",
+      "player_id": "4066993",
+      "player_name": "Dru Smith",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4065804",
+        "shooter_name": "Sam Hauser",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -170.0,
+          "y": 240.0
+        },
+        "shot_event_index": 333
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dru Smith defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:336:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 336,
+      "period": 3,
+      "clock": "23.2",
+      "player_id": "4066993",
+      "player_name": "Dru Smith",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "5107157",
+        "shooter_name": "Ryan Conwell",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -40.0,
+          "y": 260.0
+        },
+        "shot_event_index": 335
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dru Smith offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:347:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 347,
+      "period": 4,
+      "clock": "11:28",
+      "player_id": "4066354",
+      "player_name": "Payton Pritchard",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4593841",
+        "shooter_name": "Baylor Scheierman",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -220.0,
+          "y": -10.0
+        },
+        "shot_event_index": 346
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Payton Pritchard offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:350:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 350,
+      "period": 4,
+      "clock": "10:59",
+      "player_id": "3078576",
+      "player_name": "Derrick White",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4066993",
+        "shooter_name": "Dru Smith",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 60.0,
+          "y": 10.0
+        },
+        "shot_event_index": 349
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick White defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:353:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 353,
+      "period": 4,
+      "clock": "10:21",
+      "player_id": "4066354",
+      "player_name": "Payton Pritchard",
+      "teammate_id": "3078576",
+      "teammate_name": "Derrick White",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 230.0,
+        "y": 0.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Derrick White makes 23-foot three point jumper (Payton Pritchard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:355:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 355,
+      "period": 4,
+      "clock": "10:08",
+      "player_id": "4593841",
+      "player_name": "Baylor Scheierman",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3064482",
+        "shooter_name": "Bobby Portis",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -30.0,
+          "y": 240.0
+        },
+        "shot_event_index": 354
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baylor Scheierman defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:356:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 356,
+      "period": 4,
+      "clock": "9:58",
+      "player_id": "4593841",
+      "player_name": "Baylor Scheierman",
+      "teammate_id": "3078576",
+      "teammate_name": "Derrick White",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 40.0,
+        "y": -20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Derrick White makes 4-foot layup (Baylor Scheierman assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:361:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 361,
+      "period": 4,
+      "clock": "9:37",
+      "player_id": "3078576",
+      "player_name": "Derrick White",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4066993",
+        "shooter_name": "Dru Smith",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": -30.0
+        },
+        "shot_event_index": 360
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick White defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:363:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 363,
+      "period": 4,
+      "clock": "9:15",
+      "player_id": "4997528",
+      "player_name": "Nikola Jovic",
+      "teammate_id": "3064482",
+      "teammate_name": "Bobby Portis",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": -240.0,
+        "y": 0.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bobby Portis makes 24-foot three point jumper (Nikola Jovic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:364:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 364,
+      "period": 4,
+      "clock": "8:51",
+      "player_id": "4066354",
+      "player_name": "Payton Pritchard",
+      "teammate_id": "4593841",
+      "teammate_name": "Baylor Scheierman",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -50.0,
+        "y": 0.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Baylor Scheierman makes 5-foot pullup jump shot (Payton Pritchard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:365:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 365,
+      "period": 4,
+      "clock": "8:40",
+      "player_id": "3064482",
+      "player_name": "Bobby Portis",
+      "teammate_id": "3059319",
+      "teammate_name": "Andrew Wiggins",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": 140.0,
+        "y": 80.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Andrew Wiggins makes 16-foot pullup jump shot (Bobby Portis assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:367:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 367,
+      "period": 4,
+      "clock": "8:17",
+      "player_id": "3064482",
+      "player_name": "Bobby Portis",
+      "teammate_id": "2528210",
+      "teammate_name": "Tim Hardaway Jr.",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": -120.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tim Hardaway Jr. makes 26-foot three point jumper (Bobby Portis assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:375:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 375,
+      "period": 4,
+      "clock": "7:21",
+      "player_id": "4351852",
+      "player_name": "Mitchell Robinson",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4593841",
+        "shooter_name": "Baylor Scheierman",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 100.0,
+          "y": 170.0
+        },
+        "shot_event_index": 374
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Mitchell Robinson offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:377:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 377,
+      "period": 4,
+      "clock": "7:21",
+      "player_id": "4351852",
+      "player_name": "Mitchell Robinson",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4351852",
+        "shooter_name": "Mitchell Robinson",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 376
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Mitchell Robinson offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:382:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 382,
+      "period": 4,
+      "clock": "7:08",
+      "player_id": "4066354",
+      "player_name": "Payton Pritchard",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4066993",
+        "shooter_name": "Dru Smith",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 30.0
+        },
+        "shot_event_index": 381
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Payton Pritchard defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:384:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 384,
+      "period": 4,
+      "clock": "7:01",
+      "player_id": "3059319",
+      "player_name": "Andrew Wiggins",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4683689",
+        "shooter_name": "Jordan Walsh",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -200.0,
+          "y": -10.0
+        },
+        "shot_event_index": 383
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Andrew Wiggins defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:385:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 385,
+      "period": 4,
+      "clock": "6:56",
+      "player_id": "4997528",
+      "player_name": "Nikola Jovic",
+      "teammate_id": "2528210",
+      "teammate_name": "Tim Hardaway Jr.",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": 230.0,
+        "y": 0.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tim Hardaway Jr. makes 22-foot running jump shot (Nikola Jovic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:386:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 386,
+      "period": 4,
+      "clock": "6:39",
+      "player_id": "4066354",
+      "player_name": "Payton Pritchard",
+      "teammate_id": "4593841",
+      "teammate_name": "Baylor Scheierman",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 110.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Baylor Scheierman makes 26-foot three point jumper (Payton Pritchard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:392:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 392,
+      "period": 4,
+      "clock": "6:29",
+      "player_id": "4066993",
+      "player_name": "Dru Smith",
+      "teammate_id": "3064482",
+      "teammate_name": "Bobby Portis",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": -200.0,
+        "y": 150.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bobby Portis makes 25-foot three point jumper (Dru Smith assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:394:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 394,
+      "period": 4,
+      "clock": "6:17",
+      "player_id": "4066993",
+      "player_name": "Dru Smith",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4593841",
+        "shooter_name": "Baylor Scheierman",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 180.0,
+          "y": 190.0
+        },
+        "shot_event_index": 393
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dru Smith defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:396:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 396,
+      "period": 4,
+      "clock": "6:11",
+      "player_id": "4277951",
+      "player_name": "Luka Garza",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "2528210",
+        "shooter_name": "Tim Hardaway Jr.",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 150.0,
+          "y": 210.0
+        },
+        "shot_event_index": 395
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Luka Garza defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:398:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 398,
+      "period": 4,
+      "clock": "6:00",
+      "player_id": "4397251",
+      "player_name": "Ron Harper Jr.",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4593841",
+        "shooter_name": "Baylor Scheierman",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 10.0
+        },
+        "shot_event_index": 397
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ron Harper Jr. offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:400:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 400,
+      "period": 4,
+      "clock": "5:58",
+      "player_id": "4277951",
+      "player_name": "Luka Garza",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4397251",
+        "shooter_name": "Ron Harper Jr.",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 399
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Luka Garza offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:403:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 403,
+      "period": 4,
+      "clock": "5:45",
+      "player_id": "5106283",
+      "player_name": "Dillon Mitchell",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3064482",
+        "shooter_name": "Bobby Portis",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 180.0,
+          "y": 190.0
+        },
+        "shot_event_index": 402
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dillon Mitchell defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:404:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 404,
+      "period": 4,
+      "clock": "5:26",
+      "player_id": "4277951",
+      "player_name": "Luka Garza",
+      "teammate_id": "4593841",
+      "teammate_name": "Baylor Scheierman",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 50.0,
+        "y": 330.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Baylor Scheierman makes 34-foot three point jumper (Luka Garza assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:406:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 406,
+      "period": 4,
+      "clock": "5:03",
+      "player_id": "5106283",
+      "player_name": "Dillon Mitchell",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3064482",
+        "shooter_name": "Bobby Portis",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -170.0,
+          "y": 170.0
+        },
+        "shot_event_index": 405
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dillon Mitchell defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:407:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 407,
+      "period": 4,
+      "clock": "4:55",
+      "player_id": "4397251",
+      "player_name": "Ron Harper Jr.",
+      "teammate_id": "4593841",
+      "teammate_name": "Baylor Scheierman",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -230.0,
+        "y": 80.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Baylor Scheierman makes 24-foot three point jumper (Ron Harper Jr. assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:413:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 413,
+      "period": 4,
+      "clock": "4:38",
+      "player_id": "5142621",
+      "player_name": "Chris Cenac Jr.",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Chris Cenac Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:416:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 416,
+      "period": 4,
+      "clock": "4:02",
+      "player_id": "5106283",
+      "player_name": "Dillon Mitchell",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "2528210",
+        "shooter_name": "Tim Hardaway Jr.",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 20.0,
+          "y": 240.0
+        },
+        "shot_event_index": 415
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dillon Mitchell defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:418:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 418,
+      "period": 4,
+      "clock": "3:54",
+      "player_id": "3064482",
+      "player_name": "Bobby Portis",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4397251",
+        "shooter_name": "Ron Harper Jr.",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 160.0,
+          "y": 220.0
+        },
+        "shot_event_index": 417
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bobby Portis defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:420:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 420,
+      "period": 4,
+      "clock": "3:48",
+      "player_id": "4066993",
+      "player_name": "Dru Smith",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "4997528",
+        "shooter_name": "Nikola Jovic",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 419
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dru Smith offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:429:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 429,
+      "period": 4,
+      "clock": "3:30",
+      "player_id": "4277951",
+      "player_name": "Luka Garza",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4277951",
+        "shooter_name": "Luka Garza",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 0.0,
+          "y": 70.0
+        },
+        "shot_event_index": 428
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Luka Garza offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:437:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 437,
+      "period": 4,
+      "clock": "2:40",
+      "player_id": "4277951",
+      "player_name": "Luka Garza",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "5142621",
+        "shooter_name": "Chris Cenac Jr.",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": 20.0
+        },
+        "shot_event_index": 436
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Luka Garza offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:441:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 441,
+      "period": 4,
+      "clock": "2:40",
+      "player_id": "4278076",
+      "player_name": "Nick Richards",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nick Richards defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:444:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 444,
+      "period": 4,
+      "clock": "2:13",
+      "player_id": "4431772",
+      "player_name": "Myron Gardner",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "3195",
+        "shooter_name": "Mike Conley",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -150.0,
+          "y": 200.0
+        },
+        "shot_event_index": 443
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Myron Gardner defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:446:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 446,
+      "period": 4,
+      "clock": "2:02",
+      "player_id": "3195",
+      "player_name": "Mike Conley",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "2528210",
+        "shooter_name": "Tim Hardaway Jr.",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": -10.0
+        },
+        "shot_event_index": 445
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Mike Conley defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:447:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 447,
+      "period": 4,
+      "clock": "1:53",
+      "player_id": "3195",
+      "player_name": "Mike Conley",
+      "teammate_id": "4277951",
+      "teammate_name": "Luka Garza",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": 100.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Luka Garza makes 26-foot three point jumper (Mike Conley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:448:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 448,
+      "period": 4,
+      "clock": "1:43",
+      "player_id": "4066993",
+      "player_name": "Dru Smith",
+      "teammate_id": "4431772",
+      "teammate_name": "Myron Gardner",
+      "team": "MIA",
+      "opponent": "BOS",
+      "context_location": {
+        "x": -160.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Myron Gardner makes 25-foot three point step back jumpshot (Dru Smith assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:449:assist",
+      "event_type": "assist",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 449,
+      "period": 4,
+      "clock": "1:27",
+      "player_id": "3195",
+      "player_name": "Mike Conley",
+      "teammate_id": "4277951",
+      "teammate_name": "Luka Garza",
+      "team": "BOS",
+      "opponent": "MIA",
+      "context_location": {
+        "x": -20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Luka Garza makes 2-foot driving dunk (Mike Conley assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:451:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 451,
+      "period": 4,
+      "clock": "1:17",
+      "player_id": "5142621",
+      "player_name": "Chris Cenac Jr.",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "3899664",
+        "shooter_name": "Simone Fontecchio",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 10.0,
+          "y": 240.0
+        },
+        "shot_event_index": 450
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Chris Cenac Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:453:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 453,
+      "period": 4,
+      "clock": "1:07",
+      "player_id": "3899664",
+      "player_name": "Simone Fontecchio",
+      "team": "MIA",
+      "opponent": "BOS",
+      "missed_shot_context": {
+        "shooter_id": "5142621",
+        "shooter_name": "Chris Cenac Jr.",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": -10.0
+        },
+        "shot_event_index": 452
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Simone Fontecchio defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909098:455:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909098",
+      "game_date": "2026-12-25",
+      "event_index": 455,
+      "period": 4,
+      "clock": "1:02",
+      "player_id": "4277951",
+      "player_name": "Luka Garza",
+      "team": "BOS",
+      "opponent": "MIA",
+      "missed_shot_context": {
+        "shooter_id": "4431772",
+        "shooter_name": "Myron Gardner",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -200.0,
+          "y": 160.0
+        },
+        "shot_event_index": 454
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Luka Garza defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    }
+  ]
+}

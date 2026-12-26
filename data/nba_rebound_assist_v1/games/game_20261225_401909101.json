@@ -1,0 +1,3640 @@
+{
+  "game_id": "401909101",
+  "game_date": "2026-12-25",
+  "source": "ESPN NBA Site API v2",
+  "events": [
+    {
+      "event_id": "401909101:2:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 2,
+      "period": 1,
+      "clock": "11:36",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "teammate_id": "4997536",
+      "teammate_name": "Gui Santos",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 240.0,
+        "y": -10.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Gui Santos makes 24-foot three point jumper (Yaxel Lendeborg assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:5:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 5,
+      "period": 1,
+      "clock": "11:03",
+      "player_id": "4997536",
+      "player_name": "Gui Santos",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "6589",
+        "shooter_name": "Draymond Green",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 10.0,
+          "y": 250.0
+        },
+        "shot_event_index": 4
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gui Santos offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:8:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 8,
+      "period": 1,
+      "clock": "10:40",
+      "player_id": "4709138",
+      "player_name": "Brandin Podziemski",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3138196",
+        "shooter_name": "Cameron Johnson",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 30.0
+        },
+        "shot_event_index": 7
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brandin Podziemski defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:9:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 9,
+      "period": 1,
+      "clock": "10:32",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "teammate_id": "3975",
+      "teammate_name": "Stephen Curry",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 150.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Stephen Curry makes 28-foot three point jumper (Yaxel Lendeborg assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:13:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 13,
+      "period": 1,
+      "clock": "10:09",
+      "player_id": "6589",
+      "player_name": "Draymond Green",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Draymond Green defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:15:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 15,
+      "period": 1,
+      "clock": "9:47",
+      "player_id": "6589",
+      "player_name": "Draymond Green",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3975",
+        "shooter_name": "Stephen Curry",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 210.0,
+          "y": 150.0
+        },
+        "shot_event_index": 14
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Draymond Green offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:17:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 17,
+      "period": 1,
+      "clock": "9:42",
+      "player_id": "3936099",
+      "player_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "4709138",
+        "shooter_name": "Brandin Podziemski",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -110.0,
+          "y": 240.0
+        },
+        "shot_event_index": 16
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick Jones Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:19:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 19,
+      "period": 1,
+      "clock": "9:32",
+      "player_id": "3975",
+      "player_name": "Stephen Curry",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936099",
+        "shooter_name": "Derrick Jones Jr.",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 0.0,
+          "y": 120.0
+        },
+        "shot_event_index": 18
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Stephen Curry defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:24:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 24,
+      "period": 1,
+      "clock": "8:54",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "4709138",
+        "shooter_name": "Brandin Podziemski",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -90.0,
+          "y": 30.0
+        },
+        "shot_event_index": 23
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:28:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 28,
+      "period": 1,
+      "clock": "8:35",
+      "player_id": "3213",
+      "player_name": "Al Horford",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4431767",
+        "shooter_name": "Christian Braun",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 60.0,
+          "y": 20.0
+        },
+        "shot_event_index": 27
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Al Horford defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:32:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 32,
+      "period": 1,
+      "clock": "8:18",
+      "player_id": "3213",
+      "player_name": "Al Horford",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3138196",
+        "shooter_name": "Cameron Johnson",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": 10.0
+        },
+        "shot_event_index": 31
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Al Horford defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:39:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 39,
+      "period": 1,
+      "clock": "7:56",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -110.0,
+          "y": 220.0
+        },
+        "shot_event_index": 38
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:42:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 42,
+      "period": 1,
+      "clock": "7:25",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "2990969",
+        "shooter_name": "Georges Niang",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 100.0,
+          "y": 240.0
+        },
+        "shot_event_index": 41
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:44:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 44,
+      "period": 1,
+      "clock": "7:09",
+      "player_id": "3213",
+      "player_name": "Al Horford",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4431767",
+        "shooter_name": "Christian Braun",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 50.0,
+          "y": 20.0
+        },
+        "shot_event_index": 43
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Al Horford defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:55:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 55,
+      "period": 1,
+      "clock": "6:21",
+      "player_id": "3936099",
+      "player_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 0.0
+        },
+        "shot_event_index": 54
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick Jones Jr. offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:58:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 58,
+      "period": 1,
+      "clock": "6:12",
+      "player_id": "3975",
+      "player_name": "Stephen Curry",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3112335",
+        "shooter_name": "Nikola Jokic",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -180.0,
+          "y": 70.0
+        },
+        "shot_event_index": 57
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Stephen Curry defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:59:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 59,
+      "period": 1,
+      "clock": "6:08",
+      "player_id": "4897262",
+      "player_name": "Will Richard",
+      "teammate_id": "2990969",
+      "teammate_name": "Georges Niang",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 0.0,
+        "y": 80.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Georges Niang makes 8-foot running pullup jump shot (Will Richard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:61:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 61,
+      "period": 1,
+      "clock": "5:55",
+      "player_id": "3936099",
+      "player_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "4431767",
+        "shooter_name": "Christian Braun",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -30.0,
+          "y": 40.0
+        },
+        "shot_event_index": 60
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick Jones Jr. offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:65:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 65,
+      "period": 1,
+      "clock": "5:54",
+      "player_id": "4397886",
+      "player_name": "Charles Bassey",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Charles Bassey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:69:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 69,
+      "period": 1,
+      "clock": "5:30",
+      "player_id": "2990969",
+      "player_name": "Georges Niang",
+      "teammate_id": "4397886",
+      "teammate_name": "Charles Bassey",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 60.0,
+        "y": 150.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Charles Bassey makes 16-foot jumper (Georges Niang assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:70:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 70,
+      "period": 1,
+      "clock": "5:17",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3936299",
+      "teammate_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -30.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamal Murray makes 25-foot three pointer (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:71:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 71,
+      "period": 1,
+      "clock": "5:05",
+      "player_id": "3975",
+      "player_name": "Stephen Curry",
+      "teammate_id": "2990969",
+      "teammate_name": "Georges Niang",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -50.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Georges Niang makes driving layup (Stephen Curry assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:74:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 74,
+      "period": 1,
+      "clock": "4:41",
+      "player_id": "4897262",
+      "player_name": "Will Richard",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3134903",
+        "shooter_name": "Gary Payton II",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": 40.0
+        },
+        "shot_event_index": 73
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Will Richard offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:76:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 76,
+      "period": 1,
+      "clock": "4:38",
+      "player_id": "3134903",
+      "player_name": "Gary Payton II",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4897262",
+        "shooter_name": "Will Richard",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 75
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gary Payton II offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:77:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 77,
+      "period": 1,
+      "clock": "4:36",
+      "player_id": "3134903",
+      "player_name": "Gary Payton II",
+      "teammate_id": "3975",
+      "teammate_name": "Stephen Curry",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -240.0,
+        "y": 30.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Stephen Curry makes 24-foot three point jumper (Gary Payton II assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:78:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 78,
+      "period": 1,
+      "clock": "4:30",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "4432181",
+      "teammate_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 50.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Julian Strawther makes 5-foot layup (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:82:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 82,
+      "period": 1,
+      "clock": "4:09",
+      "player_id": "4397886",
+      "player_name": "Charles Bassey",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "2990969",
+        "shooter_name": "Georges Niang",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -200.0,
+          "y": 160.0
+        },
+        "shot_event_index": 81
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Charles Bassey offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:84:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 84,
+      "period": 1,
+      "clock": "3:53",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "4397886",
+        "shooter_name": "Charles Bassey",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 83
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:85:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 85,
+      "period": 1,
+      "clock": "3:47",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "4432181",
+      "teammate_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -90.0,
+        "y": 40.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Julian Strawther makes 10-foot two point shot (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:99:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 99,
+      "period": 1,
+      "clock": "3:08",
+      "player_id": "4709138",
+      "player_name": "Brandin Podziemski",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4709138",
+        "shooter_name": "Brandin Podziemski",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -120.0,
+          "y": 30.0
+        },
+        "shot_event_index": 98
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brandin Podziemski offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:101:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 101,
+      "period": 1,
+      "clock": "3:01",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "4397040",
+        "shooter_name": "Brandon Williams",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": 10.0
+        },
+        "shot_event_index": 100
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:102:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 102,
+      "period": 1,
+      "clock": "2:53",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3936299",
+      "teammate_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -40.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamal Murray makes 5-foot two point shot (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:103:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 103,
+      "period": 1,
+      "clock": "2:43",
+      "player_id": "4397040",
+      "player_name": "Brandon Williams",
+      "teammate_id": "4709138",
+      "teammate_name": "Brandin Podziemski",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 170.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brandin Podziemski makes 25-foot three point jumper (Brandon Williams assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:108:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 108,
+      "period": 1,
+      "clock": "2:22",
+      "player_id": "4397040",
+      "player_name": "Brandon Williams",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 70.0,
+          "y": 110.0
+        },
+        "shot_event_index": 107
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brandon Williams defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:111:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 111,
+      "period": 1,
+      "clock": "1:52",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 70.0
+        },
+        "shot_event_index": 110
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Yaxel Lendeborg defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:113:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 113,
+      "period": 1,
+      "clock": "1:38",
+      "player_id": "4997536",
+      "player_name": "Gui Santos",
+      "teammate_id": "5175737",
+      "teammate_name": "Yaxel Lendeborg",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 140.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Yaxel Lendeborg makes 25-foot three point jumper (Gui Santos assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:115:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 115,
+      "period": 1,
+      "clock": "1:23",
+      "player_id": "4397040",
+      "player_name": "Brandon Williams",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "2991139",
+        "shooter_name": "Kris Dunn",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -220.0,
+          "y": 120.0
+        },
+        "shot_event_index": 114
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brandon Williams defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:117:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 117,
+      "period": 1,
+      "clock": "1:04",
+      "player_id": "4709138",
+      "player_name": "Brandin Podziemski",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4397040",
+        "shooter_name": "Brandon Williams",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -50.0,
+          "y": 30.0
+        },
+        "shot_event_index": 116
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brandin Podziemski offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:119:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 119,
+      "period": 1,
+      "clock": "57.7",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "4997536",
+        "shooter_name": "Gui Santos",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 80.0,
+          "y": 270.0
+        },
+        "shot_event_index": 118
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Johnson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:146:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 146,
+      "period": 2,
+      "clock": "11:41",
+      "player_id": "3134903",
+      "player_name": "Gary Payton II",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3975",
+        "shooter_name": "Stephen Curry",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -100.0,
+          "y": 230.0
+        },
+        "shot_event_index": 145
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gary Payton II offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:148:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 148,
+      "period": 2,
+      "clock": "11:32",
+      "player_id": "4565698",
+      "player_name": "Bryce Hopkins",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3975",
+        "shooter_name": "Stephen Curry",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 100.0,
+          "y": 240.0
+        },
+        "shot_event_index": 147
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bryce Hopkins defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:149:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 149,
+      "period": 2,
+      "clock": "11:12",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "teammate_id": "4565698",
+      "teammate_name": "Bryce Hopkins",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -10.0,
+        "y": 60.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bryce Hopkins makes 6-foot driving floating jump shot (Cameron Johnson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:151:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 151,
+      "period": 2,
+      "clock": "10:55",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "6589",
+        "shooter_name": "Draymond Green",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 20.0
+        },
+        "shot_event_index": 150
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jamal Murray defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:153:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 153,
+      "period": 2,
+      "clock": "10:42",
+      "player_id": "4565698",
+      "player_name": "Bryce Hopkins",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 120.0,
+          "y": 20.0
+        },
+        "shot_event_index": 152
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bryce Hopkins offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:154:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 154,
+      "period": 2,
+      "clock": "10:39",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "teammate_id": "3936299",
+      "teammate_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 230.0,
+        "y": 70.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamal Murray makes 24-foot three point jumper (Cameron Johnson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:155:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 155,
+      "period": 2,
+      "clock": "10:17",
+      "player_id": "4897262",
+      "player_name": "Will Richard",
+      "teammate_id": "2990969",
+      "teammate_name": "Georges Niang",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -230.0,
+        "y": 10.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Georges Niang makes 23-foot three point jumper (Will Richard assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:159:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 159,
+      "period": 2,
+      "clock": "9:51",
+      "player_id": "3134903",
+      "player_name": "Gary Payton II",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -30.0,
+          "y": 70.0
+        },
+        "shot_event_index": 158
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gary Payton II defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:160:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 160,
+      "period": 2,
+      "clock": "9:41",
+      "player_id": "2990969",
+      "player_name": "Georges Niang",
+      "teammate_id": "3134903",
+      "teammate_name": "Gary Payton II",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -50.0,
+        "y": 10.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Gary Payton II makes alley oop layup (Georges Niang assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:163:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 163,
+      "period": 2,
+      "clock": "9:16",
+      "player_id": "4565698",
+      "player_name": "Bryce Hopkins",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 30.0,
+          "y": 240.0
+        },
+        "shot_event_index": 162
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bryce Hopkins offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:165:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 165,
+      "period": 2,
+      "clock": "9:11",
+      "player_id": "4565698",
+      "player_name": "Bryce Hopkins",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "2991139",
+        "shooter_name": "Kris Dunn",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -110.0,
+          "y": 210.0
+        },
+        "shot_event_index": 164
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bryce Hopkins offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:170:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 170,
+      "period": 2,
+      "clock": "8:53",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "4565698",
+      "teammate_name": "Bryce Hopkins",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -30.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bryce Hopkins makes running layup (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:173:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 173,
+      "period": 2,
+      "clock": "8:20",
+      "player_id": "4277848",
+      "player_name": "Marvin Bagley III",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -160.0,
+        "y": 50.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes 16-foot pullup jump shot (Marvin Bagley III assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:183:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 183,
+      "period": 2,
+      "clock": "7:44",
+      "player_id": "3213",
+      "player_name": "Al Horford",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4277848",
+        "shooter_name": "Marvin Bagley III",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 182
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Al Horford defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:190:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 190,
+      "period": 2,
+      "clock": "6:45",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4997536",
+        "shooter_name": "Gui Santos",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -70.0,
+          "y": 30.0
+        },
+        "shot_event_index": 189
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Yaxel Lendeborg offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:195:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 195,
+      "period": 2,
+      "clock": "6:23",
+      "player_id": "4397040",
+      "player_name": "Brandon Williams",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -120.0,
+          "y": 140.0
+        },
+        "shot_event_index": 194
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brandon Williams defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:196:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 196,
+      "period": 2,
+      "clock": "6:06",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "teammate_id": "4997536",
+      "teammate_name": "Gui Santos",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 20.0,
+        "y": 80.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Gui Santos makes 9-foot driving floating jump shot (Yaxel Lendeborg assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:198:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 198,
+      "period": 2,
+      "clock": "5:46",
+      "player_id": "4277848",
+      "player_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -30.0,
+          "y": 70.0
+        },
+        "shot_event_index": 197
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marvin Bagley III offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:205:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 205,
+      "period": 2,
+      "clock": "5:21",
+      "player_id": "4432181",
+      "player_name": "Julian Strawther",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 90.0,
+        "y": 140.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes 17-foot jumper (Julian Strawther assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:206:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 206,
+      "period": 2,
+      "clock": "5:06",
+      "player_id": "4397040",
+      "player_name": "Brandon Williams",
+      "teammate_id": "4709138",
+      "teammate_name": "Brandin Podziemski",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 230.0,
+        "y": 20.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brandin Podziemski makes 22-foot three point jumper (Brandon Williams assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:208:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 208,
+      "period": 2,
+      "clock": "4:42",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936099",
+        "shooter_name": "Derrick Jones Jr.",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -10.0,
+          "y": 60.0
+        },
+        "shot_event_index": 207
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:217:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 217,
+      "period": 2,
+      "clock": "4:14",
+      "player_id": "4997536",
+      "player_name": "Gui Santos",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -60.0,
+          "y": 120.0
+        },
+        "shot_event_index": 216
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gui Santos defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:218:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 218,
+      "period": 2,
+      "clock": "4:00",
+      "player_id": "4997536",
+      "player_name": "Gui Santos",
+      "teammate_id": "3213",
+      "teammate_name": "Al Horford",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -80.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Al Horford makes 27-foot three point jumper (Gui Santos assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:219:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 219,
+      "period": 2,
+      "clock": "3:45",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "4432181",
+      "teammate_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -150.0,
+        "y": 200.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Julian Strawther makes 25-foot three point jumper (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:220:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 220,
+      "period": 2,
+      "clock": "3:35",
+      "player_id": "4709138",
+      "player_name": "Brandin Podziemski",
+      "teammate_id": "4397040",
+      "teammate_name": "Brandon Williams",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 40.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brandon Williams makes driving layup (Brandin Podziemski assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:221:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 221,
+      "period": 2,
+      "clock": "3:19",
+      "player_id": "4432181",
+      "player_name": "Julian Strawther",
+      "teammate_id": "4431767",
+      "teammate_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 40.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Christian Braun makes 25-foot three point jumper (Julian Strawther assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:223:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 223,
+      "period": 2,
+      "clock": "3:00",
+      "player_id": "4432181",
+      "player_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "4709138",
+        "shooter_name": "Brandin Podziemski",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 100.0,
+          "y": 250.0
+        },
+        "shot_event_index": 222
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Julian Strawther defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:225:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 225,
+      "period": 2,
+      "clock": "2:47",
+      "player_id": "4709138",
+      "player_name": "Brandin Podziemski",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 110.0,
+          "y": 210.0
+        },
+        "shot_event_index": 224
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brandin Podziemski defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:228:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 228,
+      "period": 2,
+      "clock": "2:05",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936099",
+        "shooter_name": "Derrick Jones Jr.",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 30.0,
+          "y": 70.0
+        },
+        "shot_event_index": 227
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Yaxel Lendeborg defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:230:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 230,
+      "period": 2,
+      "clock": "1:59",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4397040",
+        "shooter_name": "Brandon Williams",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -50.0,
+          "y": 30.0
+        },
+        "shot_event_index": 229
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Yaxel Lendeborg offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:232:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 232,
+      "period": 2,
+      "clock": "1:44",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "4431767",
+      "teammate_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -50.0,
+        "y": 10.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Christian Braun makes driving layup (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:244:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 244,
+      "period": 2,
+      "clock": "1:09",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3936099",
+      "teammate_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 230.0,
+        "y": 10.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Derrick Jones Jr. makes 23-foot three point jumper (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:252:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 252,
+      "period": 2,
+      "clock": "28.1",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3112335",
+        "shooter_name": "Nikola Jokic",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 0.0,
+          "y": 250.0
+        },
+        "shot_event_index": 251
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kris Dunn offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:253:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 253,
+      "period": 2,
+      "clock": "12.5",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 10.0,
+        "y": 70.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes 7-foot driving floating jump shot (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:260:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 260,
+      "period": 3,
+      "clock": "11:40",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "6589",
+        "shooter_name": "Draymond Green",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": 0.0
+        },
+        "shot_event_index": 259
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Christian Braun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:262:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 262,
+      "period": 3,
+      "clock": "11:20",
+      "player_id": "6589",
+      "player_name": "Draymond Green",
+      "teammate_id": "5175737",
+      "teammate_name": "Yaxel Lendeborg",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Yaxel Lendeborg makes 1-foot dunk (Draymond Green assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:263:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 263,
+      "period": 3,
+      "clock": "11:04",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "4431767",
+      "teammate_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 20.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Christian Braun makes driving layup (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:269:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 269,
+      "period": 3,
+      "clock": "10:31",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "5175737",
+        "shooter_name": "Yaxel Lendeborg",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 140.0,
+          "y": 200.0
+        },
+        "shot_event_index": 268
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:270:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 270,
+      "period": 3,
+      "clock": "10:21",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "4431767",
+      "teammate_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -10.0,
+        "y": 70.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Christian Braun makes 8-foot driving floating jump shot (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:272:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 272,
+      "period": 3,
+      "clock": "10:01",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3975",
+        "shooter_name": "Stephen Curry",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 20.0
+        },
+        "shot_event_index": 271
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:273:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 273,
+      "period": 3,
+      "clock": "9:55",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 40.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes running layup (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:276:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 276,
+      "period": 3,
+      "clock": "9:28",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -60.0,
+          "y": 30.0
+        },
+        "shot_event_index": 275
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:278:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 278,
+      "period": 3,
+      "clock": "9:27",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3112335",
+        "shooter_name": "Nikola Jokic",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 277
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:281:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 281,
+      "period": 3,
+      "clock": "9:13",
+      "player_id": "4997536",
+      "player_name": "Gui Santos",
+      "teammate_id": "6589",
+      "teammate_name": "Draymond Green",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 40.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Draymond Green makes 5-foot layup (Gui Santos assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:285:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 285,
+      "period": 3,
+      "clock": "8:57",
+      "player_id": "3936099",
+      "player_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 40.0
+        },
+        "shot_event_index": 284
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick Jones Jr. offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:287:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 287,
+      "period": 3,
+      "clock": "8:56",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936099",
+        "shooter_name": "Derrick Jones Jr.",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": -20.0
+        },
+        "shot_event_index": 286
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:292:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 292,
+      "period": 3,
+      "clock": "8:55",
+      "player_id": "4997536",
+      "player_name": "Gui Santos",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gui Santos defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:303:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 303,
+      "period": 3,
+      "clock": "7:49",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "4897262",
+        "shooter_name": "Will Richard",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 130.0,
+          "y": 50.0
+        },
+        "shot_event_index": 302
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:309:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 309,
+      "period": 3,
+      "clock": "7:23",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "2990969",
+        "shooter_name": "Georges Niang",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -200.0,
+          "y": 160.0
+        },
+        "shot_event_index": 308
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Christian Braun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:312:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 312,
+      "period": 3,
+      "clock": "6:56",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 0.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes running layup (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:316:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 316,
+      "period": 3,
+      "clock": "6:39",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3975",
+        "shooter_name": "Stephen Curry",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 80.0,
+          "y": 240.0
+        },
+        "shot_event_index": 315
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Johnson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:317:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 317,
+      "period": 3,
+      "clock": "6:27",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -30.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes 4-foot layup (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:328:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 328,
+      "period": 3,
+      "clock": "5:50",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "teammate_id": "4709138",
+      "teammate_name": "Brandin Podziemski",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 80.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brandin Podziemski makes 8-foot two point shot (Yaxel Lendeborg assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:330:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 330,
+      "period": 3,
+      "clock": "5:42",
+      "player_id": "3213",
+      "player_name": "Al Horford",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -80.0,
+          "y": 240.0
+        },
+        "shot_event_index": 329
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Al Horford defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:335:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 335,
+      "period": 3,
+      "clock": "5:38",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Christian Braun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:340:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 340,
+      "period": 3,
+      "clock": "5:07",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4997536",
+        "shooter_name": "Gui Santos",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 70.0,
+          "y": 10.0
+        },
+        "shot_event_index": 339
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Yaxel Lendeborg offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:342:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 342,
+      "period": 3,
+      "clock": "5:03",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3213",
+        "shooter_name": "Al Horford",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 90.0,
+          "y": 240.0
+        },
+        "shot_event_index": 341
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jamal Murray defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:344:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 344,
+      "period": 3,
+      "clock": "4:51",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3112335",
+        "shooter_name": "Nikola Jokic",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": 30.0
+        },
+        "shot_event_index": 343
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jamal Murray offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:346:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 346,
+      "period": 3,
+      "clock": "4:46",
+      "player_id": "4997536",
+      "player_name": "Gui Santos",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 40.0,
+          "y": 260.0
+        },
+        "shot_event_index": 345
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gui Santos defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:347:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 347,
+      "period": 3,
+      "clock": "4:30",
+      "player_id": "4397040",
+      "player_name": "Brandon Williams",
+      "teammate_id": "5175737",
+      "teammate_name": "Yaxel Lendeborg",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -10.0,
+        "y": 50.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Yaxel Lendeborg makes 6-foot two point shot (Brandon Williams assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:350:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 350,
+      "period": 3,
+      "clock": "4:12",
+      "player_id": "4432181",
+      "player_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "4997536",
+        "shooter_name": "Gui Santos",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 30.0,
+          "y": 0.0
+        },
+        "shot_event_index": 349
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Julian Strawther defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:353:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 353,
+      "period": 3,
+      "clock": "3:46",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3936299",
+      "teammate_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -190.0,
+        "y": 160.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamal Murray makes 25-foot running pullup jump shot (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:358:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 358,
+      "period": 3,
+      "clock": "3:26",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:364:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 364,
+      "period": 3,
+      "clock": "2:56",
+      "player_id": "4432181",
+      "player_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3213",
+        "shooter_name": "Al Horford",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": -10.0
+        },
+        "shot_event_index": 363
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Julian Strawther defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:368:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 368,
+      "period": 3,
+      "clock": "2:23",
+      "player_id": "3213",
+      "player_name": "Al Horford",
+      "teammate_id": "4709138",
+      "teammate_name": "Brandin Podziemski",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -110.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brandin Podziemski makes 25-foot three point jumper (Al Horford assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:370:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 370,
+      "period": 3,
+      "clock": "2:09",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3138196",
+        "shooter_name": "Cameron Johnson",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -180.0,
+          "y": 170.0
+        },
+        "shot_event_index": 369
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Yaxel Lendeborg defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:371:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 371,
+      "period": 3,
+      "clock": "1:59",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "teammate_id": "4997536",
+      "teammate_name": "Gui Santos",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 10.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Gui Santos makes driving layup (Yaxel Lendeborg assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:373:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 373,
+      "period": 3,
+      "clock": "1:38",
+      "player_id": "4997536",
+      "player_name": "Gui Santos",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 110.0,
+          "y": 250.0
+        },
+        "shot_event_index": 372
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gui Santos defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:374:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 374,
+      "period": 3,
+      "clock": "1:18",
+      "player_id": "3213",
+      "player_name": "Al Horford",
+      "teammate_id": "4997536",
+      "teammate_name": "Gui Santos",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 30.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Gui Santos makes 5-foot layup (Al Horford assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:377:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 377,
+      "period": 3,
+      "clock": "1:18",
+      "player_id": "4565698",
+      "player_name": "Bryce Hopkins",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bryce Hopkins defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:378:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 378,
+      "period": 3,
+      "clock": "1:02",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 40.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes driving layup (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:379:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 379,
+      "period": 3,
+      "clock": "46.4",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "teammate_id": "3213",
+      "teammate_name": "Al Horford",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 220.0,
+        "y": 110.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Al Horford makes 25-foot three point jumper (Yaxel Lendeborg assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:380:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 380,
+      "period": 3,
+      "clock": "32.9",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "4432181",
+      "teammate_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 150.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Julian Strawther makes 25-foot three point jumper (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:396:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 396,
+      "period": 4,
+      "clock": "11:37",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "teammate_id": "4432181",
+      "teammate_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -80.0,
+        "y": 50.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Julian Strawther makes 9-foot two point shot (Kris Dunn assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:401:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 401,
+      "period": 4,
+      "clock": "11:15",
+      "player_id": "3936099",
+      "player_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -210.0,
+          "y": 140.0
+        },
+        "shot_event_index": 400
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick Jones Jr. offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:402:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 402,
+      "period": 4,
+      "clock": "11:06",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "4277848",
+      "teammate_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Marvin Bagley III makes alley oop layup (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:406:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 406,
+      "period": 4,
+      "clock": "10:33",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "4277848",
+      "teammate_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -30.0,
+        "y": 50.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Marvin Bagley III makes 6-foot driving floating jump shot (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:411:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 411,
+      "period": 4,
+      "clock": "10:08",
+      "player_id": "4277848",
+      "player_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3134903",
+        "shooter_name": "Gary Payton II",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 80.0,
+          "y": 0.0
+        },
+        "shot_event_index": 410
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marvin Bagley III defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:412:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 412,
+      "period": 4,
+      "clock": "10:01",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "teammate_id": "3936099",
+      "teammate_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 0.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Derrick Jones Jr. makes 1-foot running dunk (Kris Dunn assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:415:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 415,
+      "period": 4,
+      "clock": "9:37",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -200.0,
+          "y": 160.0
+        },
+        "shot_event_index": 414
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Yaxel Lendeborg defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:418:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 418,
+      "period": 4,
+      "clock": "9:20",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "teammate_id": "3134903",
+      "teammate_name": "Gary Payton II",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Gary Payton II makes 2-foot layup (Yaxel Lendeborg assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:420:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 420,
+      "period": 4,
+      "clock": "8:52",
+      "player_id": "3975",
+      "player_name": "Stephen Curry",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -190.0,
+          "y": 150.0
+        },
+        "shot_event_index": 419
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Stephen Curry defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:426:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 426,
+      "period": 4,
+      "clock": "8:06",
+      "player_id": "3134903",
+      "player_name": "Gary Payton II",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "5175737",
+        "shooter_name": "Yaxel Lendeborg",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 150.0,
+          "y": 200.0
+        },
+        "shot_event_index": 425
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gary Payton II offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:428:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 428,
+      "period": 4,
+      "clock": "7:54",
+      "player_id": "3134903",
+      "player_name": "Gary Payton II",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3975",
+        "shooter_name": "Stephen Curry",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 20.0,
+          "y": 50.0
+        },
+        "shot_event_index": 427
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gary Payton II offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:430:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 430,
+      "period": 4,
+      "clock": "7:41",
+      "player_id": "4897262",
+      "player_name": "Will Richard",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "6589",
+        "shooter_name": "Draymond Green",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 50.0,
+          "y": 50.0
+        },
+        "shot_event_index": 429
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Will Richard offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:434:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 434,
+      "period": 4,
+      "clock": "7:25",
+      "player_id": "4277848",
+      "player_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "6589",
+        "shooter_name": "Draymond Green",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 20.0
+        },
+        "shot_event_index": 433
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marvin Bagley III defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:438:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 438,
+      "period": 4,
+      "clock": "6:52",
+      "player_id": "6589",
+      "player_name": "Draymond Green",
+      "teammate_id": "3975",
+      "teammate_name": "Stephen Curry",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -60.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Stephen Curry makes 26-foot three point jumper (Draymond Green assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:443:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 443,
+      "period": 4,
+      "clock": "6:37",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "teammate_id": "4431767",
+      "teammate_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 50.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Christian Braun makes 5-foot layup (Kris Dunn assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:446:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 446,
+      "period": 4,
+      "clock": "6:06",
+      "player_id": "3975",
+      "player_name": "Stephen Curry",
+      "teammate_id": "3213",
+      "teammate_name": "Al Horford",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 70.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Al Horford makes 7-foot two point shot (Stephen Curry assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:447:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 447,
+      "period": 4,
+      "clock": "5:55",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": 160.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes 26-foot three point jumper (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:455:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 455,
+      "period": 4,
+      "clock": "5:09",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "GS",
+      "context_location": {
+        "x": -50.0,
+        "y": 110.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes 12-foot step back jumpshot (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:461:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 461,
+      "period": 4,
+      "clock": "4:45",
+      "player_id": "5175737",
+      "player_name": "Yaxel Lendeborg",
+      "teammate_id": "4997536",
+      "teammate_name": "Gui Santos",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -60.0,
+        "y": 20.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Gui Santos makes 6-foot two point shot (Yaxel Lendeborg assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:463:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 463,
+      "period": 4,
+      "clock": "4:20",
+      "player_id": "4997536",
+      "player_name": "Gui Santos",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936099",
+        "shooter_name": "Derrick Jones Jr.",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 20.0
+        },
+        "shot_event_index": 462
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gui Santos defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:466:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 466,
+      "period": 4,
+      "clock": "4:07",
+      "player_id": "4709138",
+      "player_name": "Brandin Podziemski",
+      "teammate_id": "3213",
+      "teammate_name": "Al Horford",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 60.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Al Horford makes 6-foot floating jump shot (Brandin Podziemski assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:468:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 468,
+      "period": 4,
+      "clock": "3:39",
+      "player_id": "3936099",
+      "player_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 80.0,
+          "y": 100.0
+        },
+        "shot_event_index": 467
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick Jones Jr. offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:470:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 470,
+      "period": 4,
+      "clock": "3:37",
+      "player_id": "3936099",
+      "player_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936099",
+        "shooter_name": "Derrick Jones Jr.",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 469
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick Jones Jr. offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:473:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 473,
+      "period": 4,
+      "clock": "3:18",
+      "player_id": "4397040",
+      "player_name": "Brandon Williams",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "5175737",
+        "shooter_name": "Yaxel Lendeborg",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 70.0
+        },
+        "shot_event_index": 472
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brandon Williams offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:475:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 475,
+      "period": 4,
+      "clock": "3:13",
+      "player_id": "3213",
+      "player_name": "Al Horford",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "5175737",
+        "shooter_name": "Yaxel Lendeborg",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 40.0,
+          "y": 30.0
+        },
+        "shot_event_index": 474
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Al Horford offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:480:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 480,
+      "period": 4,
+      "clock": "2:56",
+      "player_id": "3213",
+      "player_name": "Al Horford",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3138196",
+        "shooter_name": "Cameron Johnson",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 210.0,
+          "y": 140.0
+        },
+        "shot_event_index": 479
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Al Horford defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:484:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 484,
+      "period": 4,
+      "clock": "2:08",
+      "player_id": "3936099",
+      "player_name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "4997536",
+        "shooter_name": "Gui Santos",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 0.0
+        },
+        "shot_event_index": 483
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Derrick Jones Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:486:assist",
+      "event_type": "assist",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 486,
+      "period": 4,
+      "clock": "1:51",
+      "player_id": "4709138",
+      "player_name": "Brandin Podziemski",
+      "teammate_id": "5175737",
+      "teammate_name": "Yaxel Lendeborg",
+      "team": "GS",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 60.0,
+        "y": 10.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Yaxel Lendeborg makes driving layup (Brandin Podziemski assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:490:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 490,
+      "period": 4,
+      "clock": "1:06",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "4431767",
+        "shooter_name": "Christian Braun",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 180.0,
+          "y": 180.0
+        },
+        "shot_event_index": 489
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:492:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 492,
+      "period": 4,
+      "clock": "50.2",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -100.0,
+          "y": 250.0
+        },
+        "shot_event_index": 491
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Johnson offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:494:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 494,
+      "period": 4,
+      "clock": "34.8",
+      "player_id": "4709138",
+      "player_name": "Brandin Podziemski",
+      "team": "GS",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3112335",
+        "shooter_name": "Nikola Jokic",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": 70.0
+        },
+        "shot_event_index": 493
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brandin Podziemski defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:496:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 496,
+      "period": 4,
+      "clock": "27.8",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3975",
+        "shooter_name": "Stephen Curry",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -130.0,
+          "y": 230.0
+        },
+        "shot_event_index": 495
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Johnson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909101:499:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909101",
+      "game_date": "2026-12-25",
+      "event_index": 499,
+      "period": 4,
+      "clock": "0.4",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "GS",
+      "missed_shot_context": {
+        "shooter_id": "3975",
+        "shooter_name": "Stephen Curry",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -80.0,
+          "y": 400.0
+        },
+        "shot_event_index": 498
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Johnson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    }
+  ]
+}

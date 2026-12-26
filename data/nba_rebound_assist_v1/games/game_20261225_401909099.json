@@ -1,0 +1,3536 @@
+{
+  "game_id": "401909099",
+  "game_date": "2026-12-25",
+  "source": "ESPN NBA Site API v2",
+  "events": [
+    {
+      "event_id": "401909099:2:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 2,
+      "period": 1,
+      "clock": "11:40",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 140.0,
+          "y": 210.0
+        },
+        "shot_event_index": 1
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Brown offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:7:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 7,
+      "period": 1,
+      "clock": "10:37",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "teammate_id": "3907498",
+      "teammate_name": "Matisse Thybulle",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -20.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Matisse Thybulle makes 2-foot reverse layup (Walker Kessler assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:16:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 16,
+      "period": 1,
+      "clock": "9:32",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "teammate_id": "4431678",
+      "teammate_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -10.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tyrese Maxey makes 4-foot driving floating jump shot (LeBron James assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:23:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 23,
+      "period": 1,
+      "clock": "8:57",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4397014",
+      "teammate_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -160.0,
+        "y": 200.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Quentin Grimes makes 26-foot three pointer (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:32:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 32,
+      "period": 1,
+      "clock": "7:56",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:38:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 38,
+      "period": 1,
+      "clock": "7:34",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -20.0,
+          "y": 120.0
+        },
+        "shot_event_index": 37
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:39:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 39,
+      "period": 1,
+      "clock": "7:17",
+      "player_id": "4592691",
+      "player_name": "Jake LaRavia",
+      "teammate_id": "3907498",
+      "teammate_name": "Matisse Thybulle",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 230.0,
+        "y": 30.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Matisse Thybulle makes 23-foot three point jumper (Jake LaRavia assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:40:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 40,
+      "period": 1,
+      "clock": "7:02",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "teammate_id": "4431678",
+      "teammate_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -10.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tyrese Maxey makes 2-foot driving dunk (Dean Wade assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:41:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 41,
+      "period": 1,
+      "clock": "6:52",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4397014",
+      "teammate_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 190.0,
+        "y": 170.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Quentin Grimes makes 26-foot three point jumper (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:52:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 52,
+      "period": 1,
+      "clock": "5:51",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4592691",
+        "shooter_name": "Jake LaRavia",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 120.0,
+          "y": 220.0
+        },
+        "shot_event_index": 51
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Austin Reaves offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:54:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 54,
+      "period": 1,
+      "clock": "5:47",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4066457",
+        "shooter_name": "Austin Reaves",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 30.0
+        },
+        "shot_event_index": 53
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LeBron James defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:61:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 61,
+      "period": 1,
+      "clock": "5:24",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4066457",
+        "shooter_name": "Austin Reaves",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 10.0
+        },
+        "shot_event_index": 60
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LeBron James defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:66:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 66,
+      "period": 1,
+      "clock": "5:12",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -190.0,
+          "y": 190.0
+        },
+        "shot_event_index": 65
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LeBron James offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:68:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 68,
+      "period": 1,
+      "clock": "5:02",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "2581018",
+        "shooter_name": "Kentavious Caldwell-Pope",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 110.0,
+          "y": 220.0
+        },
+        "shot_event_index": 67
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Brown offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:70:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 70,
+      "period": 1,
+      "clock": "4:59",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 20.0
+        },
+        "shot_event_index": 69
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:83:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 83,
+      "period": 1,
+      "clock": "3:17",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4277811",
+      "teammate_name": "Collin Sexton",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -240.0,
+        "y": -20.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Sexton makes 24-foot three point jumper (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:84:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 84,
+      "period": 1,
+      "clock": "3:02",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "teammate_id": "4431678",
+      "teammate_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 100.0,
+        "y": 130.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tyrese Maxey makes 16-foot fade away jump shot (VJ Edgecombe assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:85:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 85,
+      "period": 1,
+      "clock": "2:47",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4277811",
+      "teammate_name": "Collin Sexton",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 140.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Sexton makes 26-foot three point jumper (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:87:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 87,
+      "period": 1,
+      "clock": "2:29",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -30.0,
+          "y": 60.0
+        },
+        "shot_event_index": 86
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "VJ Edgecombe offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:90:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 90,
+      "period": 1,
+      "clock": "2:18",
+      "player_id": "4433137",
+      "player_name": "Ziaire Williams",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4066457",
+        "shooter_name": "Austin Reaves",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 20.0,
+          "y": 260.0
+        },
+        "shot_event_index": 89
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ziaire Williams offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:92:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 92,
+      "period": 1,
+      "clock": "2:12",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4433137",
+        "shooter_name": "Ziaire Williams",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 130.0,
+          "y": 210.0
+        },
+        "shot_event_index": 91
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Collin Sexton offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:95:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 95,
+      "period": 1,
+      "clock": "1:59",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "4433137",
+      "teammate_name": "Ziaire Williams",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -20.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ziaire Williams makes 3-foot driving floating jump shot (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:99:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 99,
+      "period": 1,
+      "clock": "1:32",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "teammate_id": "4278580",
+      "teammate_name": "Sandro Mamukelashvili",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Sandro Mamukelashvili makes 2-foot dunk (Collin Sexton assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:107:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 107,
+      "period": 1,
+      "clock": "49.6",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -20.0,
+          "y": 120.0
+        },
+        "shot_event_index": 106
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Quentin Grimes defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:109:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 109,
+      "period": 1,
+      "clock": "36.3",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "teammate_id": "5124612",
+      "teammate_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -20.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "VJ Edgecombe makes driving layup (Tyrese Maxey assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:111:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 111,
+      "period": 1,
+      "clock": "29.7",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4433137",
+        "shooter_name": "Ziaire Williams",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 10.0
+        },
+        "shot_event_index": 110
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dean Wade defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:117:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 117,
+      "period": 1,
+      "clock": "9.1",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "teammate_id": "4433137",
+      "teammate_name": "Ziaire Williams",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ziaire Williams makes 1-foot alley oop dunk (Collin Sexton assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:119:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 119,
+      "period": 1,
+      "clock": "1.0",
+      "player_id": "4870562",
+      "player_name": "Dominick Barlow",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 20.0
+        },
+        "shot_event_index": 118
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dominick Barlow offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:121:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 121,
+      "period": 1,
+      "clock": "0.1",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4870562",
+        "shooter_name": "Dominick Barlow",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 120
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Collin Sexton defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:130:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 130,
+      "period": 2,
+      "clock": "11:39",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "5060631",
+        "shooter_name": "Adou Thiero",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 110.0
+        },
+        "shot_event_index": 129
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Austin Reaves offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:132:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 132,
+      "period": 2,
+      "clock": "11:32",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4066457",
+        "shooter_name": "Austin Reaves",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -30.0,
+          "y": 10.0
+        },
+        "shot_event_index": 131
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:137:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 137,
+      "period": 2,
+      "clock": "10:54",
+      "player_id": "4870562",
+      "player_name": "Dominick Barlow",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "5060631",
+        "shooter_name": "Adou Thiero",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 20.0
+        },
+        "shot_event_index": 136
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dominick Barlow defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:139:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 139,
+      "period": 2,
+      "clock": "10:49",
+      "player_id": "2581018",
+      "player_name": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4870562",
+        "shooter_name": "Dominick Barlow",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 20.0
+        },
+        "shot_event_index": 138
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kentavious Caldwell-Pope offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:140:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 140,
+      "period": 2,
+      "clock": "10:43",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "teammate_id": "2581018",
+      "teammate_name": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -230.0,
+        "y": 100.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kentavious Caldwell-Pope makes 24-foot three point jumper (LeBron James assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:141:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 141,
+      "period": 2,
+      "clock": "10:28",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "4066457",
+      "teammate_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -130.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Austin Reaves makes 25-foot three pointer (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:143:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 143,
+      "period": 2,
+      "clock": "10:03",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "teammate_id": "1966",
+      "teammate_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 230.0,
+        "y": 50.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LeBron James makes 23-foot three point jumper (Tyrese Maxey assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:151:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 151,
+      "period": 2,
+      "clock": "9:31",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4433136",
+        "shooter_name": "Walker Kessler",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 20.0
+        },
+        "shot_event_index": 150
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Austin Reaves offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:153:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 153,
+      "period": 2,
+      "clock": "9:25",
+      "player_id": "4870562",
+      "player_name": "Dominick Barlow",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4397014",
+        "shooter_name": "Quentin Grimes",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 10.0
+        },
+        "shot_event_index": 152
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dominick Barlow defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:154:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 154,
+      "period": 2,
+      "clock": "9:20",
+      "player_id": "4351851",
+      "player_name": "Anfernee Simons",
+      "teammate_id": "1966",
+      "teammate_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 130.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LeBron James makes 25-foot running jump shot (Anfernee Simons assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:160:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 160,
+      "period": 2,
+      "clock": "8:56",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "teammate_id": "4870562",
+      "teammate_name": "Dominick Barlow",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 10.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Dominick Barlow makes 3-foot two point shot (LeBron James assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:164:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 164,
+      "period": 2,
+      "clock": "8:16",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "1966",
+        "shooter_name": "LeBron James",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 140.0
+        },
+        "shot_event_index": 163
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:166:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 166,
+      "period": 2,
+      "clock": "8:04",
+      "player_id": "4592691",
+      "player_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4433137",
+        "shooter_name": "Ziaire Williams",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -160.0,
+          "y": 180.0
+        },
+        "shot_event_index": 165
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jake LaRavia offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:168:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 168,
+      "period": 2,
+      "clock": "7:57",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4066457",
+        "shooter_name": "Austin Reaves",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 10.0
+        },
+        "shot_event_index": 167
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:171:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 171,
+      "period": 2,
+      "clock": "7:33",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "2581018",
+        "shooter_name": "Kentavious Caldwell-Pope",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 190.0,
+          "y": 180.0
+        },
+        "shot_event_index": 170
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:173:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 173,
+      "period": 2,
+      "clock": "7:18",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4433137",
+        "shooter_name": "Ziaire Williams",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 20.0
+        },
+        "shot_event_index": 172
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LeBron James defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:176:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 176,
+      "period": 2,
+      "clock": "6:50",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4066457",
+        "shooter_name": "Austin Reaves",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 10.0,
+          "y": 40.0
+        },
+        "shot_event_index": 175
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:179:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 179,
+      "period": 2,
+      "clock": "6:32",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 20.0,
+          "y": 40.0
+        },
+        "shot_event_index": 178
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:181:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 181,
+      "period": 2,
+      "clock": "6:15",
+      "player_id": "4351851",
+      "player_name": "Anfernee Simons",
+      "teammate_id": "1966",
+      "teammate_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LeBron James makes 1-foot running dunk (Anfernee Simons assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:192:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 192,
+      "period": 2,
+      "clock": "6:09",
+      "player_id": "2581018",
+      "player_name": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kentavious Caldwell-Pope defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:198:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 198,
+      "period": 2,
+      "clock": "5:26",
+      "player_id": "4278580",
+      "player_name": "Sandro Mamukelashvili",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -10.0,
+          "y": 380.0
+        },
+        "shot_event_index": 197
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Sandro Mamukelashvili defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:208:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 208,
+      "period": 2,
+      "clock": "4:42",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4397014",
+        "shooter_name": "Quentin Grimes",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -180.0,
+          "y": 170.0
+        },
+        "shot_event_index": 207
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Collin Sexton offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:210:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 210,
+      "period": 2,
+      "clock": "4:36",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4433137",
+        "shooter_name": "Ziaire Williams",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": -10.0
+        },
+        "shot_event_index": 209
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Brown defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:211:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 211,
+      "period": 2,
+      "clock": "4:29",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "teammate_id": "4431678",
+      "teammate_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 20.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tyrese Maxey makes driving layup (Jaylen Brown assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:216:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 216,
+      "period": 2,
+      "clock": "4:19",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4277811",
+        "shooter_name": "Collin Sexton",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 20.0
+        },
+        "shot_event_index": 215
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tyrese Maxey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:218:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 218,
+      "period": 2,
+      "clock": "3:57",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "4277811",
+      "teammate_name": "Collin Sexton",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 120.0,
+        "y": 10.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Collin Sexton makes 12-foot jumper (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:220:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 220,
+      "period": 2,
+      "clock": "3:34",
+      "player_id": "5105637",
+      "player_name": "Adem Bona",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "5124612",
+        "shooter_name": "VJ Edgecombe",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 250.0,
+          "y": 30.0
+        },
+        "shot_event_index": 219
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Adem Bona offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:224:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 224,
+      "period": 2,
+      "clock": "3:34",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:226:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 226,
+      "period": 2,
+      "clock": "3:08",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "teammate_id": "5124612",
+      "teammate_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "VJ Edgecombe makes 2-foot running dunk (Tyrese Maxey assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:228:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 228,
+      "period": 2,
+      "clock": "2:52",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4592691",
+        "shooter_name": "Jake LaRavia",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": 40.0
+        },
+        "shot_event_index": 227
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dean Wade defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:234:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 234,
+      "period": 2,
+      "clock": "2:36",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "4592691",
+      "teammate_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 210.0,
+        "y": 130.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jake LaRavia makes 24-foot three point jumper (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:241:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 241,
+      "period": 2,
+      "clock": "2:07",
+      "player_id": "4592691",
+      "player_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4397014",
+        "shooter_name": "Quentin Grimes",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -20.0,
+          "y": 120.0
+        },
+        "shot_event_index": 240
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jake LaRavia offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:247:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 247,
+      "period": 2,
+      "clock": "1:48",
+      "player_id": "4592691",
+      "player_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -190.0,
+          "y": 170.0
+        },
+        "shot_event_index": 246
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jake LaRavia defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:249:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 249,
+      "period": 2,
+      "clock": "1:36",
+      "player_id": "4592691",
+      "player_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "3907498",
+        "shooter_name": "Matisse Thybulle",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -200.0,
+          "y": 170.0
+        },
+        "shot_event_index": 248
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jake LaRavia offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:251:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 251,
+      "period": 2,
+      "clock": "1:29",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4066457",
+        "shooter_name": "Austin Reaves",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -30.0,
+          "y": 40.0
+        },
+        "shot_event_index": 250
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Quentin Grimes offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:255:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 255,
+      "period": 2,
+      "clock": "1:07",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 20.0
+        },
+        "shot_event_index": 254
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "VJ Edgecombe offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:256:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 256,
+      "period": 2,
+      "clock": "1:02",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "teammate_id": "5105637",
+      "teammate_name": "Adem Bona",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Adem Bona makes 2-foot dunk (VJ Edgecombe assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:259:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 259,
+      "period": 2,
+      "clock": "45.9",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4592691",
+        "shooter_name": "Jake LaRavia",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 30.0
+        },
+        "shot_event_index": 258
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:261:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 261,
+      "period": 2,
+      "clock": "43.1",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4433136",
+        "shooter_name": "Walker Kessler",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 260
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:263:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 263,
+      "period": 2,
+      "clock": "43.1",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4433136",
+        "shooter_name": "Walker Kessler",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 262
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:267:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 267,
+      "period": 2,
+      "clock": "43.1",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LeBron James defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:270:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 270,
+      "period": 2,
+      "clock": "3.1",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4397014",
+        "shooter_name": "Quentin Grimes",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -130.0,
+          "y": 220.0
+        },
+        "shot_event_index": 269
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "VJ Edgecombe defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:277:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 277,
+      "period": 3,
+      "clock": "10:56",
+      "player_id": "4397014",
+      "player_name": "Quentin Grimes",
+      "teammate_id": "3907498",
+      "teammate_name": "Matisse Thybulle",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 110.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Matisse Thybulle makes 25-foot three point jumper (Quentin Grimes assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:278:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 278,
+      "period": 3,
+      "clock": "10:34",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "teammate_id": "4431678",
+      "teammate_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 190.0,
+        "y": 170.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tyrese Maxey makes 26-foot three point jumper (VJ Edgecombe assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:281:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 281,
+      "period": 3,
+      "clock": "9:56",
+      "player_id": "3907498",
+      "player_name": "Matisse Thybulle",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "5105637",
+        "shooter_name": "Adem Bona",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 30.0,
+          "y": 30.0
+        },
+        "shot_event_index": 280
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Matisse Thybulle defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:288:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 288,
+      "period": 3,
+      "clock": "9:29",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 10.0,
+          "y": 130.0
+        },
+        "shot_event_index": 287
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "VJ Edgecombe offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:290:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 290,
+      "period": 3,
+      "clock": "9:19",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "5124612",
+        "shooter_name": "VJ Edgecombe",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -170.0,
+          "y": 200.0
+        },
+        "shot_event_index": 289
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Austin Reaves defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:292:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 292,
+      "period": 3,
+      "clock": "9:08",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4397014",
+        "shooter_name": "Quentin Grimes",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -20.0,
+          "y": 260.0
+        },
+        "shot_event_index": 291
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tyrese Maxey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:294:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 294,
+      "period": 3,
+      "clock": "8:54",
+      "player_id": "5105637",
+      "player_name": "Adem Bona",
+      "teammate_id": "4431678",
+      "teammate_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 200.0,
+        "y": 40.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tyrese Maxey makes 19-foot pullup jump shot (Adem Bona assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:299:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 299,
+      "period": 3,
+      "clock": "8:20",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 150.0,
+          "y": -30.0
+        },
+        "shot_event_index": 298
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Austin Reaves defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:306:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 306,
+      "period": 3,
+      "clock": "7:44",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "3907498",
+      "teammate_name": "Matisse Thybulle",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -190.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Matisse Thybulle makes 27-foot three point jumper (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:310:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 310,
+      "period": 3,
+      "clock": "7:20",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "teammate_id": "4397014",
+      "teammate_name": "Quentin Grimes",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -10.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Quentin Grimes makes 3-foot dunk (Austin Reaves assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:312:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 312,
+      "period": 3,
+      "clock": "6:57",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "1966",
+        "shooter_name": "LeBron James",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": 90.0
+        },
+        "shot_event_index": 311
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Austin Reaves defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:319:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 319,
+      "period": 3,
+      "clock": "6:03",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "teammate_id": "4431678",
+      "teammate_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tyrese Maxey makes driving layup (VJ Edgecombe assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:327:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 327,
+      "period": 3,
+      "clock": "5:38",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4592691",
+        "shooter_name": "Jake LaRavia",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": 10.0
+        },
+        "shot_event_index": 326
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tyrese Maxey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:328:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 328,
+      "period": 3,
+      "clock": "5:34",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "teammate_id": "5124612",
+      "teammate_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 20.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "VJ Edgecombe makes running layup (LeBron James assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:335:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 335,
+      "period": 3,
+      "clock": "5:03",
+      "player_id": "4592691",
+      "player_name": "Jake LaRavia",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "1966",
+        "shooter_name": "LeBron James",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 20.0
+        },
+        "shot_event_index": 334
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jake LaRavia defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:337:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 337,
+      "period": 3,
+      "clock": "4:56",
+      "player_id": "5105637",
+      "player_name": "Adem Bona",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4592691",
+        "shooter_name": "Jake LaRavia",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -40.0,
+          "y": 260.0
+        },
+        "shot_event_index": 336
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Adem Bona defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:350:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 350,
+      "period": 3,
+      "clock": "4:05",
+      "player_id": "2581018",
+      "player_name": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kentavious Caldwell-Pope defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:355:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 355,
+      "period": 3,
+      "clock": "3:04",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "teammate_id": "2581018",
+      "teammate_name": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 230.0,
+        "y": -20.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kentavious Caldwell-Pope makes 23-foot three point jumper (Jaylen Brown assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:357:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 357,
+      "period": 3,
+      "clock": "2:43",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4277811",
+        "shooter_name": "Collin Sexton",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 140.0,
+          "y": 220.0
+        },
+        "shot_event_index": 356
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "VJ Edgecombe defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:359:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 359,
+      "period": 3,
+      "clock": "2:25",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "teammate_id": "4278580",
+      "teammate_name": "Sandro Mamukelashvili",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -10.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Sandro Mamukelashvili makes 4-foot two point shot (Collin Sexton assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:361:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 361,
+      "period": 3,
+      "clock": "2:08",
+      "player_id": "4870562",
+      "player_name": "Dominick Barlow",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -40.0,
+          "y": 0.0
+        },
+        "shot_event_index": 360
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dominick Barlow offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:369:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 369,
+      "period": 3,
+      "clock": "2:01",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LeBron James defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:372:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 372,
+      "period": 3,
+      "clock": "1:17",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4277811",
+        "shooter_name": "Collin Sexton",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 60.0,
+          "y": 110.0
+        },
+        "shot_event_index": 371
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LeBron James defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:374:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 374,
+      "period": 3,
+      "clock": "1:08",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "2581018",
+        "shooter_name": "Kentavious Caldwell-Pope",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 220.0,
+          "y": 110.0
+        },
+        "shot_event_index": 373
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Collin Sexton defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:377:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 377,
+      "period": 3,
+      "clock": "37.2",
+      "player_id": "4433137",
+      "player_name": "Ziaire Williams",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "2581018",
+        "shooter_name": "Kentavious Caldwell-Pope",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -170.0,
+          "y": 180.0
+        },
+        "shot_event_index": 376
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ziaire Williams defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:378:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 378,
+      "period": 3,
+      "clock": "31.3",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "teammate_id": "4278580",
+      "teammate_name": "Sandro Mamukelashvili",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 150.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Sandro Mamukelashvili makes 26-foot three point jumper (Collin Sexton assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:381:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 381,
+      "period": 3,
+      "clock": "2.4",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4277811",
+        "shooter_name": "Collin Sexton",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -70.0,
+          "y": 70.0
+        },
+        "shot_event_index": 380
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dean Wade defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:390:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 390,
+      "period": 4,
+      "clock": "11:39",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "teammate_id": "3912848",
+      "teammate_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 10.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Dean Wade makes 3-foot two point shot (LeBron James assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:394:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 394,
+      "period": 4,
+      "clock": "10:23",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "teammate_id": "4351851",
+      "teammate_name": "Anfernee Simons",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 240.0,
+        "y": -10.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Anfernee Simons makes 24-foot three point jumper (Dean Wade assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:401:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 401,
+      "period": 4,
+      "clock": "9:35",
+      "player_id": "4066457",
+      "player_name": "Austin Reaves",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4870562",
+        "shooter_name": "Dominick Barlow",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 20.0
+        },
+        "shot_event_index": 400
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Austin Reaves defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:403:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 403,
+      "period": 4,
+      "clock": "9:26",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4066457",
+        "shooter_name": "Austin Reaves",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -150.0,
+          "y": 200.0
+        },
+        "shot_event_index": 402
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LeBron James defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:405:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 405,
+      "period": 4,
+      "clock": "9:13",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "1966",
+        "shooter_name": "LeBron James",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -90.0,
+          "y": 130.0
+        },
+        "shot_event_index": 404
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:407:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 407,
+      "period": 4,
+      "clock": "9:02",
+      "player_id": "4433136",
+      "player_name": "Walker Kessler",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4066457",
+        "shooter_name": "Austin Reaves",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 30.0
+        },
+        "shot_event_index": 406
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Walker Kessler offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:411:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 411,
+      "period": 4,
+      "clock": "9:02",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Dean Wade defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:412:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 412,
+      "period": 4,
+      "clock": "8:44",
+      "player_id": "4351851",
+      "player_name": "Anfernee Simons",
+      "teammate_id": "3912848",
+      "teammate_name": "Dean Wade",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 130.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Dean Wade makes 28-foot three point jumper (Anfernee Simons assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:414:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 414,
+      "period": 4,
+      "clock": "8:28",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "3907498",
+        "shooter_name": "Matisse Thybulle",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 190.0,
+          "y": 180.0
+        },
+        "shot_event_index": 413
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LeBron James defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:418:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 418,
+      "period": 4,
+      "clock": "8:09",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "teammate_id": "1966",
+      "teammate_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -70.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LeBron James makes 7-foot driving floating jump shot (Tyrese Maxey assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:420:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 420,
+      "period": 4,
+      "clock": "7:46",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "teammate_id": "4870562",
+      "teammate_name": "Dominick Barlow",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Dominick Barlow makes 2-foot running dunk (LeBron James assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:424:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 424,
+      "period": 4,
+      "clock": "7:17",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4592691",
+        "shooter_name": "Jake LaRavia",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -30.0,
+          "y": 260.0
+        },
+        "shot_event_index": 423
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LeBron James defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:426:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 426,
+      "period": 4,
+      "clock": "7:10",
+      "player_id": "4278077",
+      "player_name": "Jarred Vanderbilt",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -170.0,
+          "y": 190.0
+        },
+        "shot_event_index": 425
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jarred Vanderbilt defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:428:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 428,
+      "period": 4,
+      "clock": "6:54",
+      "player_id": "3907498",
+      "player_name": "Matisse Thybulle",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4066457",
+        "shooter_name": "Austin Reaves",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -160.0,
+          "y": 210.0
+        },
+        "shot_event_index": 427
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Matisse Thybulle offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:430:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 430,
+      "period": 4,
+      "clock": "6:49",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "3907498",
+        "shooter_name": "Matisse Thybulle",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 170.0,
+          "y": 200.0
+        },
+        "shot_event_index": 429
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LeBron James defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:431:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 431,
+      "period": 4,
+      "clock": "6:44",
+      "player_id": "3912848",
+      "player_name": "Dean Wade",
+      "teammate_id": "4431678",
+      "teammate_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tyrese Maxey makes 1-foot running dunk (Dean Wade assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:433:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 433,
+      "period": 4,
+      "clock": "6:28",
+      "player_id": "1966",
+      "player_name": "LeBron James",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4397014",
+        "shooter_name": "Quentin Grimes",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -140.0,
+          "y": 100.0
+        },
+        "shot_event_index": 432
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LeBron James defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:435:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 435,
+      "period": 4,
+      "clock": "6:01",
+      "player_id": "4278077",
+      "player_name": "Jarred Vanderbilt",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "1966",
+        "shooter_name": "LeBron James",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -90.0,
+          "y": 130.0
+        },
+        "shot_event_index": 434
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jarred Vanderbilt defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:437:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 437,
+      "period": 4,
+      "clock": "5:49",
+      "player_id": "4278077",
+      "player_name": "Jarred Vanderbilt",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4397014",
+        "shooter_name": "Quentin Grimes",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -170.0,
+          "y": 210.0
+        },
+        "shot_event_index": 436
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jarred Vanderbilt offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:446:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 446,
+      "period": 4,
+      "clock": "5:32",
+      "player_id": "5060631",
+      "player_name": "Adou Thiero",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4431678",
+        "shooter_name": "Tyrese Maxey",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 100.0,
+          "y": 230.0
+        },
+        "shot_event_index": 445
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Adou Thiero defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:448:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 448,
+      "period": 4,
+      "clock": "5:11",
+      "player_id": "4351851",
+      "player_name": "Anfernee Simons",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "5113969",
+        "shooter_name": "Cameron Carr",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -170.0,
+          "y": 180.0
+        },
+        "shot_event_index": 447
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Anfernee Simons defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:449:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 449,
+      "period": 4,
+      "clock": "5:03",
+      "player_id": "3917376",
+      "player_name": "Jaylen Brown",
+      "teammate_id": "4351851",
+      "teammate_name": "Anfernee Simons",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 60.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Anfernee Simons makes 26-foot three point jumper (Jaylen Brown assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:451:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 451,
+      "period": 4,
+      "clock": "4:44",
+      "player_id": "4431678",
+      "player_name": "Tyrese Maxey",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "5113969",
+        "shooter_name": "Cameron Carr",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -100.0,
+          "y": 120.0
+        },
+        "shot_event_index": 450
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tyrese Maxey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:458:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 458,
+      "period": 4,
+      "clock": "4:26",
+      "player_id": "4278077",
+      "player_name": "Jarred Vanderbilt",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "1966",
+        "shooter_name": "LeBron James",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -160.0,
+          "y": 0.0
+        },
+        "shot_event_index": 457
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jarred Vanderbilt defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:460:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 460,
+      "period": 4,
+      "clock": "4:09",
+      "player_id": "5124612",
+      "player_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4278077",
+        "shooter_name": "Jarred Vanderbilt",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": 30.0
+        },
+        "shot_event_index": 459
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "VJ Edgecombe defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:462:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 462,
+      "period": 4,
+      "clock": "3:51",
+      "player_id": "4432446",
+      "player_name": "Jabari Walker",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "3917376",
+        "shooter_name": "Jaylen Brown",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 40.0
+        },
+        "shot_event_index": 461
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jabari Walker offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:463:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 463,
+      "period": 4,
+      "clock": "3:48",
+      "player_id": "4432446",
+      "player_name": "Jabari Walker",
+      "teammate_id": "5124612",
+      "teammate_name": "VJ Edgecombe",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": -180.0,
+        "y": 170.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "VJ Edgecombe makes 25-foot three point jumper (Jabari Walker assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:464:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 464,
+      "period": 4,
+      "clock": "3:32",
+      "player_id": "4868423",
+      "player_name": "Jaden Hardy",
+      "teammate_id": "4278077",
+      "teammate_name": "Jarred Vanderbilt",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -10.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jarred Vanderbilt makes 3-foot dunk (Jaden Hardy assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:470:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 470,
+      "period": 4,
+      "clock": "3:11",
+      "player_id": "4278077",
+      "player_name": "Jarred Vanderbilt",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4873090",
+        "shooter_name": "Labaron Philon Jr.",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 30.0
+        },
+        "shot_event_index": 469
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jarred Vanderbilt defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:471:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 471,
+      "period": 4,
+      "clock": "2:57",
+      "player_id": "4277811",
+      "player_name": "Collin Sexton",
+      "teammate_id": "4683774",
+      "teammate_name": "Bronny James",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": 10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bronny James makes driving layup (Collin Sexton assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:473:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 473,
+      "period": 4,
+      "clock": "2:45",
+      "player_id": "3904625",
+      "player_name": "Tacko Fall",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4351851",
+        "shooter_name": "Anfernee Simons",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 190.0,
+          "y": 170.0
+        },
+        "shot_event_index": 472
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tacko Fall offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:475:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 475,
+      "period": 4,
+      "clock": "2:40",
+      "player_id": "4683774",
+      "player_name": "Bronny James",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4711297",
+        "shooter_name": "Justin Edwards",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 110.0,
+          "y": 220.0
+        },
+        "shot_event_index": 474
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bronny James defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:478:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 478,
+      "period": 4,
+      "clock": "2:23",
+      "player_id": "5113969",
+      "player_name": "Cameron Carr",
+      "teammate_id": "4683774",
+      "teammate_name": "Bronny James",
+      "team": "LAL",
+      "opponent": "PHI",
+      "context_location": {
+        "x": -20.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Bronny James makes 4-foot driving floating jump shot (Cameron Carr assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:481:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 481,
+      "period": 4,
+      "clock": "2:06",
+      "player_id": "4711297",
+      "player_name": "Justin Edwards",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4277811",
+        "shooter_name": "Collin Sexton",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": 20.0
+        },
+        "shot_event_index": 480
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Justin Edwards defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:482:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 482,
+      "period": 4,
+      "clock": "2:00",
+      "player_id": "4873090",
+      "player_name": "Labaron Philon Jr.",
+      "teammate_id": "4351851",
+      "teammate_name": "Anfernee Simons",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 220.0,
+        "y": 120.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Anfernee Simons makes 25-foot running jump shot (Labaron Philon Jr. assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:484:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 484,
+      "period": 4,
+      "clock": "1:46",
+      "player_id": "5113969",
+      "player_name": "Cameron Carr",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "4868423",
+        "shooter_name": "Jaden Hardy",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -140.0,
+          "y": 230.0
+        },
+        "shot_event_index": 483
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Carr offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:486:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 486,
+      "period": 4,
+      "clock": "1:46",
+      "player_id": "4278077",
+      "player_name": "Jarred Vanderbilt",
+      "team": "LAL",
+      "opponent": "PHI",
+      "missed_shot_context": {
+        "shooter_id": "5113969",
+        "shooter_name": "Cameron Carr",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 485
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jarred Vanderbilt offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:492:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 492,
+      "period": 4,
+      "clock": "1:26",
+      "player_id": "4432446",
+      "player_name": "Jabari Walker",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4278077",
+        "shooter_name": "Jarred Vanderbilt",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 30.0
+        },
+        "shot_event_index": 491
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jabari Walker defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:493:assist",
+      "event_type": "assist",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 493,
+      "period": 4,
+      "clock": "1:20",
+      "player_id": "4351851",
+      "player_name": "Anfernee Simons",
+      "teammate_id": "3904625",
+      "teammate_name": "Tacko Fall",
+      "team": "PHI",
+      "opponent": "LAL",
+      "context_location": {
+        "x": 0.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Tacko Fall makes 2-foot dunk (Anfernee Simons assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:501:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 501,
+      "period": 4,
+      "clock": "49.1",
+      "player_id": "3904625",
+      "player_name": "Tacko Fall",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4432446",
+        "shooter_name": "Jabari Walker",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 170.0,
+          "y": 170.0
+        },
+        "shot_event_index": 500
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tacko Fall offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:506:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 506,
+      "period": 4,
+      "clock": "39.2",
+      "player_id": "4432446",
+      "player_name": "Jabari Walker",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4277811",
+        "shooter_name": "Collin Sexton",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 50.0
+        },
+        "shot_event_index": 505
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jabari Walker defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401909099:508:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401909099",
+      "game_date": "2026-12-25",
+      "event_index": 508,
+      "period": 4,
+      "clock": "18.8",
+      "player_id": "3904625",
+      "player_name": "Tacko Fall",
+      "team": "PHI",
+      "opponent": "LAL",
+      "missed_shot_context": {
+        "shooter_id": "4873090",
+        "shooter_name": "Labaron Philon Jr.",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 30.0
+        },
+        "shot_event_index": 507
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Tacko Fall offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    }
+  ]
+}
