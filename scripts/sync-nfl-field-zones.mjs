@@ -66,6 +66,18 @@ export function aggregateDefense(rows) {
   return {teams,league};
 }
 
+export function aggregateRushDefense(rows) {
+  const teams={},league={};
+  for(const r of rows) {
+    if(!['REG','POST'].includes(r.season_type)||r.play_type==='no_play'||r.two_point_attempt==='1'||r.rush_attempt!=='1'||r.qb_kneel==='1'||!r.rusher_player_id||!r.defteam) continue;
+    if(!['left','middle','right'].includes(r.run_location)||!['end','tackle','guard'].includes(r.run_gap)||r.rushing_yards===''||r.rushing_yards==null||!Number.isFinite(Number(r.rushing_yards)))continue;
+    const zone=r.run_location+'_'+r.run_gap;
+    const add=obj=>{const v=obj[zone]??={targets:0,yards:0};v.targets++;v.yards+=Number(r.rushing_yards)};
+    add(teams[r.defteam]??={});add(league);
+  }
+  return {teams,league};
+}
+
 async function main() {
   const year=Number(process.env.NFL_SEASON || new Date().getUTCFullYear());
   if (!Number.isInteger(year) || year<2000 || year>2100) throw Error('Invalid season');
@@ -80,6 +92,6 @@ async function main() {
   const players=aggregate(rows);
   if (!Object.keys(players).length) throw Error('No field-zone data; retaining previous snapshot');
   await mkdir('public/data',{recursive:true});
-  await writeFile('public/data/nfl-field-zones.json',JSON.stringify({meta:{season:year,source:'nflverse',updatedAt:new Date().toISOString()},players,defense:aggregateDefense(rows)}));
+  await writeFile('public/data/nfl-field-zones.json',JSON.stringify({meta:{season:year,source:'nflverse',updatedAt:new Date().toISOString()},players,defense:aggregateDefense(rows),rushDefense:aggregateRushDefense(rows)}));
 }
 if (process.argv[1] && import.meta.url === new URL('file://'+process.argv[1]).href) await main();
