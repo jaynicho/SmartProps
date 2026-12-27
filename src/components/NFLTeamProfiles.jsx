@@ -1,3 +1,4 @@
+import NFLScoutingSheet from "./NFLScoutingSheet.jsx";
 import NFLFieldZones from "./NFLFieldZones.jsx";
 import { useEffect, useMemo, useState } from "react";
 import AskAnything from "./AskAnything.jsx";
@@ -400,6 +401,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           {!opponentTeam ? "Opponent is not available for the selected player." : !similarStat ? "This market is not included in the similar-player dataset." : similarSourceData ? "No qualifying prior performances for this matchup and market." : "Similar-player data is loading."}
         </div>}
       </div>
+      {["WR","TE","RB","FB"].includes(player.position)&&opponentTeam&&<NFLScoutingSheet key={"scout-"+player.playerId} name={player.player} team={selectedTeam?.abbreviation} opponent={opponentTeam?.abbreviation}/>}
       <NFLFieldZones key={player.playerId} player={player} teamAbbreviation={selectedTeam?.abbreviation} />
       <div className="nfl-opportunity-share" style={{...sectionCard,padding:10,minWidth:0,boxSizing:"border-box"}}>
         <div style={{fontWeight:950,color:"#075985",fontSize:18}}>Opportunity Share</div>
