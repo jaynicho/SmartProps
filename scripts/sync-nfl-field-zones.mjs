@@ -48,6 +48,24 @@ export function aggregate(rows) {
   return players;
 }
 
+// Defensive receiving zones: targets and receiving yards allowed, not inferred coverage assignments.
+export function aggregateDefense(rows) {
+  const teams = {}, league = {};
+  const num = v => v !== '' && v != null && Number.isFinite(Number(v)) ? Number(v) : null;
+  for (const r of rows) {
+    if (!['REG','POST'].includes(r.season_type) || r.play_type === 'no_play' || r.two_point_attempt === '1' ||
+        r.pass_attempt !== '1' || r.sack === '1' || r.qb_spike === '1' || !r.receiver_player_id || !r.defteam) continue;
+    const depth = num(r.air_yards), lane = r.pass_location;
+    if (depth === null || !['left','middle','right'].includes(lane)) continue;
+    const zone = (depth < 0 ? 'behind' : depth < 10 ? 'short' : depth < 20 ? 'intermediate' : 'deep') + '_' + lane;
+    const yards = r.complete_pass === '1' ? num(r.receiving_yards ?? r.passing_yards) : r.incomplete_pass === '1' || r.interception === '1' ? 0 : null;
+    if (yards === null) continue;
+    const add = obj => { const v = obj[zone] ??= {targets:0,yards:0}; v.targets++; v.yards += yards; };
+    add(teams[r.defteam] ??= {}); add(league);
+  }
+  return {teams,league};
+}
+
 async function main() {
   const year=Number(process.env.NFL_SEASON || new Date().getUTCFullYear());
   if (!Number.isInteger(year) || year<2000 || year>2100) throw Error('Invalid season');
@@ -62,6 +80,6 @@ async function main() {
   const players=aggregate(rows);
   if (!Object.keys(players).length) throw Error('No field-zone data; retaining previous snapshot');
   await mkdir('public/data',{recursive:true});
-  await writeFile('public/data/nfl-field-zones.json',JSON.stringify({meta:{season:year,source:'nflverse',updatedAt:new Date().toISOString()},players}));
+  await writeFile('public/data/nfl-field-zones.json',JSON.stringify({meta:{season:year,source:'nflverse',updatedAt:new Date().toISOString()},players,defense:aggregateDefense(rows)}));
 }
 if (process.argv[1] && import.meta.url === new URL('file://'+process.argv[1]).href) await main();
