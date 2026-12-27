@@ -125,7 +125,7 @@ function summarizeGames(games) {
   return result;
 }
 
-export function buildNFLAnalytics(games, meta = {}, slateGames = []) {
+export function buildNFLAnalytics(games, meta = {}, slateGames = [], prior = {}) {
   // Derive per-game opportunity shares from ESPN box-score counts, then average the last three games.
   // WR/TE: player targets divided by all recorded team targets. RB/FB: player carries + receptions divided by team carries + receptions.
   const teamGameTotals = new Map();
@@ -356,7 +356,7 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
     gameOddsUpdatedAt: new Date().toISOString(),
     currentRosterPlayerIds: [...currentRosterPlayerIds],
     currentRosterUpdatedAt: new Date().toISOString()
-  }, slateGames);
+  }, slateGames, prior);
   if (data.players.length < 10 || data.meta.completedGames < 5) throw new Error("NFL analytics validation failed: insufficient player/game coverage. Existing output was preserved.");
   await fs.mkdir(path.dirname(output), { recursive: true });
   const temp = output + ".tmp";
