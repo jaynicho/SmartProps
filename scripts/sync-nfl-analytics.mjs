@@ -126,6 +126,7 @@ function summarizeGames(games) {
 }
 
 export function buildNFLAnalytics(games, meta = {}, slateGames = [], prior = {}) {
+  const season = Number(meta.season ?? YEAR);
   // Derive per-game opportunity shares from ESPN box-score counts, then average the last three games.
   // WR/TE: player targets divided by all recorded team targets. RB/FB: player carries + receptions divided by team carries + receptions.
   const teamGameTotals = new Map();
