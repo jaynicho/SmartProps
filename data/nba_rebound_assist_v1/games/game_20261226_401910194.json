@@ -1,0 +1,3556 @@
+{
+  "game_id": "401910194",
+  "game_date": "2026-12-26",
+  "source": "ESPN NBA Site API v2",
+  "events": [
+    {
+      "event_id": "401910194:4:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 4,
+      "period": 1,
+      "clock": "11:49",
+      "player_id": "4594326",
+      "player_name": "Kris Murray",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kris Murray defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:6:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 6,
+      "period": 1,
+      "clock": "11:29",
+      "player_id": "3064290",
+      "player_name": "Aaron Gordon",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4594326",
+        "shooter_name": "Kris Murray",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -220.0,
+          "y": -10.0
+        },
+        "shot_event_index": 5
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Aaron Gordon defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:8:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 8,
+      "period": 1,
+      "clock": "11:18",
+      "player_id": "4594326",
+      "player_name": "Kris Murray",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3064290",
+        "shooter_name": "Aaron Gordon",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 7
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kris Murray defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:13:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 13,
+      "period": 1,
+      "clock": "11:05",
+      "player_id": "3064290",
+      "player_name": "Aaron Gordon",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "5108024",
+        "shooter_name": "Yanic Konan Niederhauser",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 0.0
+        },
+        "shot_event_index": 12
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Aaron Gordon offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:15:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 15,
+      "period": 1,
+      "clock": "11:01",
+      "player_id": "5108024",
+      "player_name": "Yanic Konan Niederhauser",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "5254165",
+        "shooter_name": "Keaton Wagler",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 60.0,
+          "y": 230.0
+        },
+        "shot_event_index": 14
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Yanic Konan Niederhauser offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:16:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 16,
+      "period": 1,
+      "clock": "10:59",
+      "player_id": "5108024",
+      "player_name": "Yanic Konan Niederhauser",
+      "teammate_id": "3064290",
+      "teammate_name": "Aaron Gordon",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Aaron Gordon makes layup (Yanic Konan Niederhauser assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:18:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 18,
+      "period": 1,
+      "clock": "10:45",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "5112087",
+        "shooter_name": "Jaylen Wells",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": 70.0
+        },
+        "shot_event_index": 17
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cam Spencer offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:19:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 19,
+      "period": 1,
+      "clock": "10:42",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "teammate_id": "4903027",
+      "teammate_name": "Cedric Coward",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -10.0,
+        "y": 250.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cedric Coward makes 25-foot three point jumper (Cam Spencer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:20:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 20,
+      "period": 1,
+      "clock": "10:29",
+      "player_id": "5254165",
+      "player_name": "Keaton Wagler",
+      "teammate_id": "5108024",
+      "teammate_name": "Yanic Konan Niederhauser",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": 70.0,
+        "y": 120.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Yanic Konan Niederhauser makes 14-foot jumper (Keaton Wagler assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:25:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 25,
+      "period": 1,
+      "clock": "9:48",
+      "player_id": "4594326",
+      "player_name": "Kris Murray",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "5254165",
+        "shooter_name": "Keaton Wagler",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -10.0,
+          "y": 260.0
+        },
+        "shot_event_index": 24
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kris Murray defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:26:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 26,
+      "period": 1,
+      "clock": "9:32",
+      "player_id": "4594326",
+      "player_name": "Kris Murray",
+      "teammate_id": "4903027",
+      "teammate_name": "Cedric Coward",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -230.0,
+        "y": 0.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cedric Coward makes 22-foot three point jumper (Kris Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:31:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 31,
+      "period": 1,
+      "clock": "8:57",
+      "player_id": "4594326",
+      "player_name": "Kris Murray",
+      "teammate_id": "4433083",
+      "teammate_name": "Cam Spencer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -200.0,
+        "y": 160.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cam Spencer makes 26-foot three point jumper (Kris Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:33:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 33,
+      "period": 1,
+      "clock": "8:38",
+      "player_id": "5254165",
+      "player_name": "Keaton Wagler",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "3913176",
+        "shooter_name": "Brandon Ingram",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 100.0,
+          "y": 100.0
+        },
+        "shot_event_index": 32
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Keaton Wagler offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:37:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 37,
+      "period": 1,
+      "clock": "7:45",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "teammate_id": "4594326",
+      "teammate_name": "Kris Murray",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kris Murray makes running dunk (Cam Spencer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:44:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 44,
+      "period": 1,
+      "clock": "7:26",
+      "player_id": "5041935",
+      "player_name": "Cameron Boozer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3064290",
+        "shooter_name": "Aaron Gordon",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 180.0,
+          "y": 160.0
+        },
+        "shot_event_index": 43
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Boozer defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:52:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 52,
+      "period": 1,
+      "clock": "6:43",
+      "player_id": "5075626",
+      "player_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4433083",
+        "shooter_name": "Cam Spencer",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 70.0,
+          "y": 250.0
+        },
+        "shot_event_index": 51
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baba Miller defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:54:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 54,
+      "period": 1,
+      "clock": "6:25",
+      "player_id": "3064290",
+      "player_name": "Aaron Gordon",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "3913176",
+        "shooter_name": "Brandon Ingram",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": 20.0
+        },
+        "shot_event_index": 53
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Aaron Gordon offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:56:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 56,
+      "period": 1,
+      "clock": "6:23",
+      "player_id": "3064290",
+      "player_name": "Aaron Gordon",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "3064290",
+        "shooter_name": "Aaron Gordon",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 55
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Aaron Gordon offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:58:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 58,
+      "period": 1,
+      "clock": "6:22",
+      "player_id": "5112087",
+      "player_name": "Jaylen Wells",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3064290",
+        "shooter_name": "Aaron Gordon",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 57
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Wells defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:66:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 66,
+      "period": 1,
+      "clock": "5:55",
+      "player_id": "4903027",
+      "player_name": "Cedric Coward",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4065778",
+        "shooter_name": "Max Strus",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 90.0,
+          "y": 250.0
+        },
+        "shot_event_index": 65
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cedric Coward defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:68:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 68,
+      "period": 1,
+      "clock": "5:35",
+      "player_id": "4065778",
+      "player_name": "Max Strus",
+      "teammate_id": "3448",
+      "teammate_name": "Brook Lopez",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": 180.0,
+        "y": 170.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brook Lopez makes 25-foot three point jumper (Max Strus assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:70:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 70,
+      "period": 1,
+      "clock": "5:20",
+      "player_id": "5075626",
+      "player_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4431785",
+        "shooter_name": "Scotty Pippen Jr.",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -10.0,
+          "y": 250.0
+        },
+        "shot_event_index": 69
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baba Miller defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:72:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 72,
+      "period": 1,
+      "clock": "5:07",
+      "player_id": "5041935",
+      "player_name": "Cameron Boozer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3913176",
+        "shooter_name": "Brandon Ingram",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 130.0
+        },
+        "shot_event_index": 71
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Boozer defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:74:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 74,
+      "period": 1,
+      "clock": "5:00",
+      "player_id": "5075626",
+      "player_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4903027",
+        "shooter_name": "Cedric Coward",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -220.0,
+          "y": 90.0
+        },
+        "shot_event_index": 73
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baba Miller defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:76:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 76,
+      "period": 1,
+      "clock": "4:49",
+      "player_id": "5041935",
+      "player_name": "Cameron Boozer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3448",
+        "shooter_name": "Brook Lopez",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 190.0,
+          "y": 180.0
+        },
+        "shot_event_index": 75
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Boozer defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:77:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 77,
+      "period": 1,
+      "clock": "4:37",
+      "player_id": "4903027",
+      "player_name": "Cedric Coward",
+      "teammate_id": "5041935",
+      "teammate_name": "Cameron Boozer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -100.0,
+        "y": 220.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Boozer makes 24-foot three point jumper (Cedric Coward assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:79:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 79,
+      "period": 1,
+      "clock": "4:08",
+      "player_id": "3913176",
+      "player_name": "Brandon Ingram",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "3913176",
+        "shooter_name": "Brandon Ingram",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 50.0,
+          "y": 10.0
+        },
+        "shot_event_index": 78
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brandon Ingram offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:81:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 81,
+      "period": 1,
+      "clock": "4:06",
+      "player_id": "4781746",
+      "player_name": "Javon Small",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3913176",
+        "shooter_name": "Brandon Ingram",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 80
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Javon Small defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:82:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 82,
+      "period": 1,
+      "clock": "4:01",
+      "player_id": "4903027",
+      "player_name": "Cedric Coward",
+      "teammate_id": "4431785",
+      "teammate_name": "Scotty Pippen Jr.",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Scotty Pippen Jr. makes two point shot (Cedric Coward assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:84:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 84,
+      "period": 1,
+      "clock": "3:42",
+      "player_id": "4903027",
+      "player_name": "Cedric Coward",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4702352",
+        "shooter_name": "Kobe Sanders",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 220.0,
+          "y": 80.0
+        },
+        "shot_event_index": 83
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cedric Coward defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:86:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 86,
+      "period": 1,
+      "clock": "3:34",
+      "player_id": "4065778",
+      "player_name": "Max Strus",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4431785",
+        "shooter_name": "Scotty Pippen Jr.",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -30.0,
+          "y": 0.0
+        },
+        "shot_event_index": 85
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Max Strus defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:97:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 97,
+      "period": 1,
+      "clock": "3:03",
+      "player_id": "4398390",
+      "player_name": "Jalen Pickett",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4903027",
+        "shooter_name": "Cedric Coward",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 150.0,
+          "y": 200.0
+        },
+        "shot_event_index": 96
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jalen Pickett defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:104:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 104,
+      "period": 1,
+      "clock": "2:04",
+      "player_id": "4398390",
+      "player_name": "Jalen Pickett",
+      "teammate_id": "5106258",
+      "teammate_name": "Gradey Dick",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Gradey Dick makes 1-foot running dunk (Jalen Pickett assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:106:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 106,
+      "period": 1,
+      "clock": "1:53",
+      "player_id": "3448",
+      "player_name": "Brook Lopez",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4781746",
+        "shooter_name": "Javon Small",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 20.0,
+          "y": 240.0
+        },
+        "shot_event_index": 105
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brook Lopez defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:111:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 111,
+      "period": 1,
+      "clock": "1:34",
+      "player_id": "4431785",
+      "player_name": "Scotty Pippen Jr.",
+      "teammate_id": "4433083",
+      "teammate_name": "Cam Spencer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": 140.0,
+        "y": 120.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cam Spencer makes 19-foot pullup jump shot (Scotty Pippen Jr. assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:113:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 113,
+      "period": 1,
+      "clock": "1:22",
+      "player_id": "4431785",
+      "player_name": "Scotty Pippen Jr.",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4398390",
+        "shooter_name": "Jalen Pickett",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -50.0,
+          "y": 180.0
+        },
+        "shot_event_index": 112
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Scotty Pippen Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:115:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 115,
+      "period": 1,
+      "clock": "1:09",
+      "player_id": "4398390",
+      "player_name": "Jalen Pickett",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4594326",
+        "shooter_name": "Kris Murray",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": -20.0
+        },
+        "shot_event_index": 114
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jalen Pickett defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:117:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 117,
+      "period": 1,
+      "clock": "58.3",
+      "player_id": "4702352",
+      "player_name": "Kobe Sanders",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "3448",
+        "shooter_name": "Brook Lopez",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 190.0,
+          "y": 160.0
+        },
+        "shot_event_index": 116
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kobe Sanders offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:121:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 121,
+      "period": 1,
+      "clock": "34.3",
+      "player_id": "4684806",
+      "player_name": "Taylor Hendricks",
+      "teammate_id": "4431785",
+      "teammate_name": "Scotty Pippen Jr.",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Scotty Pippen Jr. makes 1-foot layup (Taylor Hendricks assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:123:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 123,
+      "period": 1,
+      "clock": "12.0",
+      "player_id": "3448",
+      "player_name": "Brook Lopez",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "3448",
+        "shooter_name": "Brook Lopez",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 122
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Brook Lopez offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:125:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 125,
+      "period": 1,
+      "clock": "5.1",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3448",
+        "shooter_name": "Brook Lopez",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 120.0,
+          "y": 50.0
+        },
+        "shot_event_index": 124
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cam Spencer defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:135:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 135,
+      "period": 2,
+      "clock": "11:39",
+      "player_id": "2991070",
+      "player_name": "Jerami Grant",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jerami Grant defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:139:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 139,
+      "period": 2,
+      "clock": "11:19",
+      "player_id": "2991070",
+      "player_name": "Jerami Grant",
+      "teammate_id": "4431785",
+      "teammate_name": "Scotty Pippen Jr.",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -150.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Scotty Pippen Jr. makes 24-foot three point jumper (Jerami Grant assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:140:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 140,
+      "period": 2,
+      "clock": "10:54",
+      "player_id": "4702352",
+      "player_name": "Kobe Sanders",
+      "teammate_id": "4065778",
+      "teammate_name": "Max Strus",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Max Strus makes dunk (Kobe Sanders assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:141:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 141,
+      "period": 2,
+      "clock": "10:43",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "teammate_id": "4600663",
+      "teammate_name": "Zach Edey",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Zach Edey makes alley oop dunk (Cam Spencer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:145:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 145,
+      "period": 2,
+      "clock": "10:28",
+      "player_id": "2991070",
+      "player_name": "Jerami Grant",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "5106258",
+        "shooter_name": "Gradey Dick",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": 10.0
+        },
+        "shot_event_index": 144
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jerami Grant defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:146:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 146,
+      "period": 2,
+      "clock": "10:24",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "teammate_id": "4431785",
+      "teammate_name": "Scotty Pippen Jr.",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Scotty Pippen Jr. makes running layup (Cam Spencer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:154:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 154,
+      "period": 2,
+      "clock": "9:22",
+      "player_id": "2991070",
+      "player_name": "Jerami Grant",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3448",
+        "shooter_name": "Brook Lopez",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 40.0,
+          "y": 260.0
+        },
+        "shot_event_index": 153
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jerami Grant defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:158:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 158,
+      "period": 2,
+      "clock": "9:00",
+      "player_id": "5108024",
+      "player_name": "Yanic Konan Niederhauser",
+      "teammate_id": "3913176",
+      "teammate_name": "Brandon Ingram",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": -20.0,
+        "y": 100.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brandon Ingram makes 10-foot pullup jump shot (Yanic Konan Niederhauser assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:169:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 169,
+      "period": 2,
+      "clock": "8:25",
+      "player_id": "4065778",
+      "player_name": "Max Strus",
+      "teammate_id": "5075626",
+      "teammate_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Baba Miller makes dunk (Max Strus assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:190:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 190,
+      "period": 2,
+      "clock": "7:21",
+      "player_id": "5108024",
+      "player_name": "Yanic Konan Niederhauser",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "5041935",
+        "shooter_name": "Cameron Boozer",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 120.0,
+          "y": 230.0
+        },
+        "shot_event_index": 189
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Yanic Konan Niederhauser defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:197:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 197,
+      "period": 2,
+      "clock": "6:40",
+      "player_id": "3064290",
+      "player_name": "Aaron Gordon",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4684806",
+        "shooter_name": "Taylor Hendricks",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": -20.0
+        },
+        "shot_event_index": 196
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Aaron Gordon defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:203:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 203,
+      "period": 2,
+      "clock": "5:57",
+      "player_id": "3064290",
+      "player_name": "Aaron Gordon",
+      "teammate_id": "5075626",
+      "teammate_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Baba Miller makes driving dunk (Aaron Gordon assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:204:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 204,
+      "period": 2,
+      "clock": "5:45",
+      "player_id": "4781746",
+      "player_name": "Javon Small",
+      "teammate_id": "4684806",
+      "teammate_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -20.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Taylor Hendricks makes driving layup (Javon Small assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:210:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 210,
+      "period": 2,
+      "clock": "5:30",
+      "player_id": "4781746",
+      "player_name": "Javon Small",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3064290",
+        "shooter_name": "Aaron Gordon",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": -10.0
+        },
+        "shot_event_index": 209
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Javon Small defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:211:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 211,
+      "period": 2,
+      "clock": "5:24",
+      "player_id": "5112087",
+      "player_name": "Jaylen Wells",
+      "teammate_id": "4781746",
+      "teammate_name": "Javon Small",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -140.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Javon Small makes 24-foot three point jumper (Jaylen Wells assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:212:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 212,
+      "period": 2,
+      "clock": "5:05",
+      "player_id": "3064290",
+      "player_name": "Aaron Gordon",
+      "teammate_id": "4398390",
+      "teammate_name": "Jalen Pickett",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": 60.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jalen Pickett makes 24-foot three point jumper (Aaron Gordon assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:214:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 214,
+      "period": 2,
+      "clock": "4:48",
+      "player_id": "4903027",
+      "player_name": "Cedric Coward",
+      "teammate_id": "4684806",
+      "teammate_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Taylor Hendricks makes driving layup (Cedric Coward assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:219:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 219,
+      "period": 2,
+      "clock": "4:25",
+      "player_id": "4903027",
+      "player_name": "Cedric Coward",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4398390",
+        "shooter_name": "Jalen Pickett",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 190.0,
+          "y": 150.0
+        },
+        "shot_event_index": 218
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cedric Coward defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:227:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 227,
+      "period": 2,
+      "clock": "3:35",
+      "player_id": "4594326",
+      "player_name": "Kris Murray",
+      "teammate_id": "5112087",
+      "teammate_name": "Jaylen Wells",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -50.0,
+        "y": 100.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaylen Wells makes 11-foot pullup jump shot (Kris Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:229:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 229,
+      "period": 2,
+      "clock": "3:05",
+      "player_id": "5112087",
+      "player_name": "Jaylen Wells",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3913176",
+        "shooter_name": "Brandon Ingram",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": -10.0
+        },
+        "shot_event_index": 228
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Wells defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:230:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 230,
+      "period": 2,
+      "clock": "2:52",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "teammate_id": "4432810",
+      "teammate_name": "Isaiah Stewart",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Isaiah Stewart makes layup (Cam Spencer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:234:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 234,
+      "period": 2,
+      "clock": "2:31",
+      "player_id": "5075626",
+      "player_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4903027",
+        "shooter_name": "Cedric Coward",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -30.0,
+          "y": -10.0
+        },
+        "shot_event_index": 233
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baba Miller defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:235:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 235,
+      "period": 2,
+      "clock": "2:23",
+      "player_id": "4398390",
+      "player_name": "Jalen Pickett",
+      "teammate_id": "3448",
+      "teammate_name": "Brook Lopez",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": 10.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brook Lopez makes 2-foot two point shot (Jalen Pickett assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:237:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 237,
+      "period": 2,
+      "clock": "2:10",
+      "player_id": "5075626",
+      "player_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4432810",
+        "shooter_name": "Isaiah Stewart",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 40.0,
+          "y": 240.0
+        },
+        "shot_event_index": 236
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baba Miller defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:241:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 241,
+      "period": 2,
+      "clock": "1:39",
+      "player_id": "5112087",
+      "player_name": "Jaylen Wells",
+      "teammate_id": "4903027",
+      "teammate_name": "Cedric Coward",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -20.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cedric Coward makes 4-foot driving floating jump shot (Jaylen Wells assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:242:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 242,
+      "period": 2,
+      "clock": "1:27",
+      "player_id": "4398390",
+      "player_name": "Jalen Pickett",
+      "teammate_id": "5075626",
+      "teammate_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": -30.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Baba Miller makes 5-foot driving floating jump shot (Jalen Pickett assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:247:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 247,
+      "period": 2,
+      "clock": "59.6",
+      "player_id": "4903027",
+      "player_name": "Cedric Coward",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3448",
+        "shooter_name": "Brook Lopez",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 170.0,
+          "y": 170.0
+        },
+        "shot_event_index": 246
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cedric Coward defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:253:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 253,
+      "period": 2,
+      "clock": "4.5",
+      "player_id": "4398390",
+      "player_name": "Jalen Pickett",
+      "teammate_id": "3448",
+      "teammate_name": "Brook Lopez",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": 120.0,
+        "y": 30.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brook Lopez makes 12-foot two point shot (Jalen Pickett assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:263:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 263,
+      "period": 3,
+      "clock": "11:06",
+      "player_id": "5075626",
+      "player_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4600663",
+        "shooter_name": "Zach Edey",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 10.0,
+          "y": 60.0
+        },
+        "shot_event_index": 262
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baba Miller defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:265:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 265,
+      "period": 3,
+      "clock": "10:56",
+      "player_id": "5075626",
+      "player_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "5075626",
+        "shooter_name": "Baba Miller",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 40.0,
+          "y": 20.0
+        },
+        "shot_event_index": 264
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baba Miller offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:268:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 268,
+      "period": 3,
+      "clock": "10:35",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "teammate_id": "4600663",
+      "teammate_name": "Zach Edey",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -30.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Zach Edey makes 5-foot two point shot (Cam Spencer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:277:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 277,
+      "period": 3,
+      "clock": "9:40",
+      "player_id": "4600663",
+      "player_name": "Zach Edey",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4594326",
+        "shooter_name": "Kris Murray",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 0.0
+        },
+        "shot_event_index": 276
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zach Edey offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:284:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 284,
+      "period": 3,
+      "clock": "9:05",
+      "player_id": "5254165",
+      "player_name": "Keaton Wagler",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4433083",
+        "shooter_name": "Cam Spencer",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -90.0,
+          "y": 260.0
+        },
+        "shot_event_index": 283
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Keaton Wagler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:286:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 286,
+      "period": 3,
+      "clock": "8:53",
+      "player_id": "5254165",
+      "player_name": "Keaton Wagler",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "5254165",
+        "shooter_name": "Keaton Wagler",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -30.0,
+          "y": 0.0
+        },
+        "shot_event_index": 285
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Keaton Wagler offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:292:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 292,
+      "period": 3,
+      "clock": "8:38",
+      "player_id": "5075626",
+      "player_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4903027",
+        "shooter_name": "Cedric Coward",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 60.0,
+          "y": 230.0
+        },
+        "shot_event_index": 291
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baba Miller defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:295:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 295,
+      "period": 3,
+      "clock": "8:18",
+      "player_id": "4903027",
+      "player_name": "Cedric Coward",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3448",
+        "shooter_name": "Brook Lopez",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 130.0,
+          "y": 230.0
+        },
+        "shot_event_index": 294
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cedric Coward defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:297:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 297,
+      "period": 3,
+      "clock": "8:02",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "teammate_id": "4600663",
+      "teammate_name": "Zach Edey",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -10.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Zach Edey makes 3-foot two point shot (Cam Spencer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:301:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 301,
+      "period": 3,
+      "clock": "7:39",
+      "player_id": "5041935",
+      "player_name": "Cameron Boozer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Boozer defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:306:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 306,
+      "period": 3,
+      "clock": "7:23",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "5041935",
+        "shooter_name": "Cameron Boozer",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 10.0
+        },
+        "shot_event_index": 305
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cam Spencer offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:308:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 308,
+      "period": 3,
+      "clock": "7:15",
+      "player_id": "3064290",
+      "player_name": "Aaron Gordon",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "5041935",
+        "shooter_name": "Cameron Boozer",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 50.0,
+          "y": 30.0
+        },
+        "shot_event_index": 307
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Aaron Gordon defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:311:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 311,
+      "period": 3,
+      "clock": "6:51",
+      "player_id": "5254165",
+      "player_name": "Keaton Wagler",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "5041935",
+        "shooter_name": "Cameron Boozer",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 30.0
+        },
+        "shot_event_index": 310
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Keaton Wagler defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:312:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 312,
+      "period": 3,
+      "clock": "6:40",
+      "player_id": "3064290",
+      "player_name": "Aaron Gordon",
+      "teammate_id": "3913176",
+      "teammate_name": "Brandon Ingram",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": -230.0,
+        "y": -30.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brandon Ingram makes 23-foot three point jumper (Aaron Gordon assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:314:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 314,
+      "period": 3,
+      "clock": "6:19",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "teammate_id": "4432810",
+      "teammate_name": "Isaiah Stewart",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Isaiah Stewart makes 1-foot dunk (Cam Spencer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:316:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 316,
+      "period": 3,
+      "clock": "5:58",
+      "player_id": "4431785",
+      "player_name": "Scotty Pippen Jr.",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "3064290",
+        "shooter_name": "Aaron Gordon",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 60.0
+        },
+        "shot_event_index": 315
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Scotty Pippen Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:326:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 326,
+      "period": 3,
+      "clock": "5:28",
+      "player_id": "5075626",
+      "player_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4781746",
+        "shooter_name": "Javon Small",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -160.0,
+          "y": 180.0
+        },
+        "shot_event_index": 325
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baba Miller defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:334:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 334,
+      "period": 3,
+      "clock": "4:40",
+      "player_id": "4432810",
+      "player_name": "Isaiah Stewart",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4903027",
+        "shooter_name": "Cedric Coward",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 160.0,
+          "y": 180.0
+        },
+        "shot_event_index": 333
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Isaiah Stewart offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:336:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 336,
+      "period": 3,
+      "clock": "4:32",
+      "player_id": "5108024",
+      "player_name": "Yanic Konan Niederhauser",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "5041935",
+        "shooter_name": "Cameron Boozer",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 0.0
+        },
+        "shot_event_index": 335
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Yanic Konan Niederhauser defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:338:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 338,
+      "period": 3,
+      "clock": "4:22",
+      "player_id": "5108024",
+      "player_name": "Yanic Konan Niederhauser",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "3913176",
+        "shooter_name": "Brandon Ingram",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -10.0,
+          "y": 90.0
+        },
+        "shot_event_index": 337
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Yanic Konan Niederhauser offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:340:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 340,
+      "period": 3,
+      "clock": "4:06",
+      "player_id": "4903027",
+      "player_name": "Cedric Coward",
+      "teammate_id": "5041935",
+      "teammate_name": "Cameron Boozer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": 20.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Boozer makes 5-foot two point shot (Cedric Coward assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:349:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 349,
+      "period": 3,
+      "clock": "3:39",
+      "player_id": "5108024",
+      "player_name": "Yanic Konan Niederhauser",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4684806",
+        "shooter_name": "Taylor Hendricks",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 140.0,
+          "y": 190.0
+        },
+        "shot_event_index": 348
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Yanic Konan Niederhauser defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:350:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 350,
+      "period": 3,
+      "clock": "3:34",
+      "player_id": "4702352",
+      "player_name": "Kobe Sanders",
+      "teammate_id": "3913176",
+      "teammate_name": "Brandon Ingram",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": 80.0,
+        "y": 230.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Brandon Ingram makes 25-foot three point jumper (Kobe Sanders assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:351:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 351,
+      "period": 3,
+      "clock": "3:23",
+      "player_id": "4781746",
+      "player_name": "Javon Small",
+      "teammate_id": "4903027",
+      "teammate_name": "Cedric Coward",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -30.0,
+        "y": 100.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cedric Coward makes 10-foot pullup jump shot (Javon Small assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:356:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 356,
+      "period": 3,
+      "clock": "2:58",
+      "player_id": "4781746",
+      "player_name": "Javon Small",
+      "teammate_id": "4684806",
+      "teammate_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Taylor Hendricks makes alley oop layup (Javon Small assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:362:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 362,
+      "period": 3,
+      "clock": "2:33",
+      "player_id": "5041935",
+      "player_name": "Cameron Boozer",
+      "teammate_id": "4684806",
+      "teammate_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": 20.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Taylor Hendricks makes 4-foot driving floating jump shot (Cameron Boozer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:381:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 381,
+      "period": 3,
+      "clock": "1:14",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "teammate_id": "4684806",
+      "teammate_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": 0.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Taylor Hendricks makes 3-foot two point shot (Cam Spencer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:382:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 382,
+      "period": 3,
+      "clock": "56.2",
+      "player_id": "4398390",
+      "player_name": "Jalen Pickett",
+      "teammate_id": "4702352",
+      "teammate_name": "Kobe Sanders",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": -130.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kobe Sanders makes 25-foot three point jumper (Jalen Pickett assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:385:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 385,
+      "period": 3,
+      "clock": "10.4",
+      "player_id": "4684806",
+      "player_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4702352",
+        "shooter_name": "Kobe Sanders",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 180.0,
+          "y": 0.0
+        },
+        "shot_event_index": 384
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Taylor Hendricks defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:386:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 386,
+      "period": 3,
+      "clock": "2.1",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "teammate_id": "4684806",
+      "teammate_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Taylor Hendricks makes 1-foot dunk (Cam Spencer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:394:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 394,
+      "period": 4,
+      "clock": "11:45",
+      "player_id": "4431785",
+      "player_name": "Scotty Pippen Jr.",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Scotty Pippen Jr. defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:396:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 396,
+      "period": 4,
+      "clock": "11:30",
+      "player_id": "4398390",
+      "player_name": "Jalen Pickett",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4600663",
+        "shooter_name": "Zach Edey",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 20.0
+        },
+        "shot_event_index": 395
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jalen Pickett defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:401:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 401,
+      "period": 4,
+      "clock": "10:48",
+      "player_id": "4065778",
+      "player_name": "Max Strus",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4433083",
+        "shooter_name": "Cam Spencer",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 40.0,
+          "y": 20.0
+        },
+        "shot_event_index": 400
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Max Strus defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:403:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 403,
+      "period": 4,
+      "clock": "10:40",
+      "player_id": "5106258",
+      "player_name": "Gradey Dick",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "5075626",
+        "shooter_name": "Baba Miller",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -160.0,
+          "y": 180.0
+        },
+        "shot_event_index": 402
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gradey Dick offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:405:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 405,
+      "period": 4,
+      "clock": "10:38",
+      "player_id": "4600663",
+      "player_name": "Zach Edey",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "5106258",
+        "shooter_name": "Gradey Dick",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 404
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zach Edey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:406:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 406,
+      "period": 4,
+      "clock": "10:31",
+      "player_id": "2991070",
+      "player_name": "Jerami Grant",
+      "teammate_id": "4433083",
+      "teammate_name": "Cam Spencer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": 110.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cam Spencer makes 24-foot three point jumper (Jerami Grant assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:408:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 408,
+      "period": 4,
+      "clock": "10:11",
+      "player_id": "4600663",
+      "player_name": "Zach Edey",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4065778",
+        "shooter_name": "Max Strus",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": -20.0
+        },
+        "shot_event_index": 407
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zach Edey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:411:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 411,
+      "period": 4,
+      "clock": "9:46",
+      "player_id": "4065778",
+      "player_name": "Max Strus",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4433083",
+        "shooter_name": "Cam Spencer",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 90.0,
+          "y": 100.0
+        },
+        "shot_event_index": 410
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Max Strus defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:413:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 413,
+      "period": 4,
+      "clock": "9:36",
+      "player_id": "4600663",
+      "player_name": "Zach Edey",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "5075626",
+        "shooter_name": "Baba Miller",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 40.0,
+          "y": 10.0
+        },
+        "shot_event_index": 412
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zach Edey defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:415:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 415,
+      "period": 4,
+      "clock": "9:29",
+      "player_id": "5075626",
+      "player_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4433083",
+        "shooter_name": "Cam Spencer",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 40.0,
+          "y": 240.0
+        },
+        "shot_event_index": 414
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Baba Miller defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:417:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 417,
+      "period": 4,
+      "clock": "9:19",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "5075626",
+        "shooter_name": "Baba Miller",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 30.0,
+          "y": 30.0
+        },
+        "shot_event_index": 416
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cam Spencer defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:424:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 424,
+      "period": 4,
+      "clock": "8:34",
+      "player_id": "4702352",
+      "player_name": "Kobe Sanders",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4431785",
+        "shooter_name": "Scotty Pippen Jr.",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -10.0,
+          "y": 110.0
+        },
+        "shot_event_index": 423
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kobe Sanders defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:426:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 426,
+      "period": 4,
+      "clock": "8:21",
+      "player_id": "4433083",
+      "player_name": "Cam Spencer",
+      "teammate_id": "4431785",
+      "teammate_name": "Scotty Pippen Jr.",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Scotty Pippen Jr. makes running layup (Cam Spencer assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:427:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 427,
+      "period": 4,
+      "clock": "8:04",
+      "player_id": "4845363",
+      "player_name": "Cam Christie",
+      "teammate_id": "5075626",
+      "teammate_name": "Baba Miller",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": -110.0,
+        "y": 210.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Baba Miller makes 24-foot three point jumper (Cam Christie assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:436:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 436,
+      "period": 4,
+      "clock": "7:22",
+      "player_id": "4684806",
+      "player_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4702352",
+        "shooter_name": "Kobe Sanders",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 110.0,
+          "y": 0.0
+        },
+        "shot_event_index": 435
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Taylor Hendricks defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:440:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 440,
+      "period": 4,
+      "clock": "7:02",
+      "player_id": "5106258",
+      "player_name": "Gradey Dick",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4903027",
+        "shooter_name": "Cedric Coward",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 30.0
+        },
+        "shot_event_index": 439
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gradey Dick defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:443:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 443,
+      "period": 4,
+      "clock": "6:51",
+      "player_id": "5106258",
+      "player_name": "Gradey Dick",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4903027",
+        "shooter_name": "Cedric Coward",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 442
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gradey Dick defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:445:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 445,
+      "period": 4,
+      "clock": "6:41",
+      "player_id": "2991070",
+      "player_name": "Jerami Grant",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4845363",
+        "shooter_name": "Cam Christie",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -140.0,
+          "y": -20.0
+        },
+        "shot_event_index": 444
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jerami Grant defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:449:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 449,
+      "period": 4,
+      "clock": "6:31",
+      "player_id": "4903027",
+      "player_name": "Cedric Coward",
+      "teammate_id": "4684806",
+      "teammate_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -10.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Taylor Hendricks makes 3-foot two point shot (Cedric Coward assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:451:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 451,
+      "period": 4,
+      "clock": "6:08",
+      "player_id": "5041935",
+      "player_name": "Cameron Boozer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4845363",
+        "shooter_name": "Cam Christie",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -220.0,
+          "y": 80.0
+        },
+        "shot_event_index": 450
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Boozer defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:454:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 454,
+      "period": 4,
+      "clock": "5:57",
+      "player_id": "5106258",
+      "player_name": "Gradey Dick",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "5106258",
+        "shooter_name": "Gradey Dick",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -190.0,
+          "y": 180.0
+        },
+        "shot_event_index": 453
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gradey Dick offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:455:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 455,
+      "period": 4,
+      "clock": "5:53",
+      "player_id": "5106258",
+      "player_name": "Gradey Dick",
+      "teammate_id": "4845363",
+      "teammate_name": "Cam Christie",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": 0.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cam Christie makes 3-foot floating jump shot (Gradey Dick assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:456:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 456,
+      "period": 4,
+      "clock": "5:36",
+      "player_id": "4781746",
+      "player_name": "Javon Small",
+      "teammate_id": "4684806",
+      "teammate_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -40.0,
+        "y": 10.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Taylor Hendricks makes 3-foot layup (Javon Small assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:458:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 458,
+      "period": 4,
+      "clock": "5:21",
+      "player_id": "4903027",
+      "player_name": "Cedric Coward",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4398390",
+        "shooter_name": "Jalen Pickett",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -170.0,
+          "y": 160.0
+        },
+        "shot_event_index": 457
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cedric Coward defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:459:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 459,
+      "period": 4,
+      "clock": "5:10",
+      "player_id": "4903027",
+      "player_name": "Cedric Coward",
+      "teammate_id": "4684806",
+      "teammate_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "context_location": {
+        "x": -50.0,
+        "y": 0.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Taylor Hendricks makes 4-foot two point shot (Cedric Coward assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:461:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 461,
+      "period": 4,
+      "clock": "4:49",
+      "player_id": "4431690",
+      "player_name": "Zeke Nnaji",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4845363",
+        "shooter_name": "Cam Christie",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 110.0,
+          "y": 220.0
+        },
+        "shot_event_index": 460
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zeke Nnaji offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:464:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 464,
+      "period": 4,
+      "clock": "4:27",
+      "player_id": "5106258",
+      "player_name": "Gradey Dick",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4903027",
+        "shooter_name": "Cedric Coward",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -220.0,
+          "y": 110.0
+        },
+        "shot_event_index": 463
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gradey Dick defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:465:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 465,
+      "period": 4,
+      "clock": "4:22",
+      "player_id": "5106258",
+      "player_name": "Gradey Dick",
+      "teammate_id": "5105832",
+      "teammate_name": "Nick Martinelli",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nick Martinelli makes running layup (Gradey Dick assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:467:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 467,
+      "period": 4,
+      "clock": "4:09",
+      "player_id": "5106258",
+      "player_name": "Gradey Dick",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4684806",
+        "shooter_name": "Taylor Hendricks",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 70.0,
+          "y": 30.0
+        },
+        "shot_event_index": 466
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Gradey Dick defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:469:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 469,
+      "period": 4,
+      "clock": "4:03",
+      "player_id": "5041935",
+      "player_name": "Cameron Boozer",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4431690",
+        "shooter_name": "Zeke Nnaji",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 20.0
+        },
+        "shot_event_index": 468
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Boozer defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:474:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 474,
+      "period": 4,
+      "clock": "3:55",
+      "player_id": "4431690",
+      "player_name": "Zeke Nnaji",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zeke Nnaji defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:475:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 475,
+      "period": 4,
+      "clock": "3:37",
+      "player_id": "4398390",
+      "player_name": "Jalen Pickett",
+      "teammate_id": "5106258",
+      "teammate_name": "Gradey Dick",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": -20.0,
+        "y": 30.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Gradey Dick makes 4-foot two point shot (Jalen Pickett assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:482:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 482,
+      "period": 4,
+      "clock": "3:09",
+      "player_id": "5112087",
+      "player_name": "Jaylen Wells",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "5105832",
+        "shooter_name": "Nick Martinelli",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 160.0,
+          "y": 200.0
+        },
+        "shot_event_index": 481
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Wells defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:484:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 484,
+      "period": 4,
+      "clock": "3:03",
+      "player_id": "4684806",
+      "player_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "5112087",
+        "shooter_name": "Jaylen Wells",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 10.0
+        },
+        "shot_event_index": 483
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Taylor Hendricks offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:486:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 486,
+      "period": 4,
+      "clock": "3:01",
+      "player_id": "5112087",
+      "player_name": "Jaylen Wells",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "4684806",
+        "shooter_name": "Taylor Hendricks",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 485
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Wells offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:489:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 489,
+      "period": 4,
+      "clock": "2:38",
+      "player_id": "5112087",
+      "player_name": "Jaylen Wells",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": {
+        "shooter_id": "5106258",
+        "shooter_name": "Gradey Dick",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 70.0,
+          "y": 230.0
+        },
+        "shot_event_index": 488
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaylen Wells defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:498:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 498,
+      "period": 4,
+      "clock": "2:07",
+      "player_id": "4684806",
+      "player_name": "Taylor Hendricks",
+      "team": "MEM",
+      "opponent": "LAC",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Taylor Hendricks defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:500:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 500,
+      "period": 4,
+      "clock": "1:46",
+      "player_id": "5105832",
+      "player_name": "Nick Martinelli",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4595400",
+        "shooter_name": "Olivier-Maxence Prosper",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 40.0,
+          "y": 240.0
+        },
+        "shot_event_index": 499
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nick Martinelli defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:502:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 502,
+      "period": 4,
+      "clock": "1:32",
+      "player_id": "4845363",
+      "player_name": "Cam Christie",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4431690",
+        "shooter_name": "Zeke Nnaji",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 70.0,
+          "y": 250.0
+        },
+        "shot_event_index": 501
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cam Christie offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:504:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 504,
+      "period": 4,
+      "clock": "1:28",
+      "player_id": "5105832",
+      "player_name": "Nick Martinelli",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "5105832",
+        "shooter_name": "Nick Martinelli",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 70.0,
+          "y": 20.0
+        },
+        "shot_event_index": 503
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nick Martinelli offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:507:assist",
+      "event_type": "assist",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 507,
+      "period": 4,
+      "clock": "57.3",
+      "player_id": "4398390",
+      "player_name": "Jalen Pickett",
+      "teammate_id": "5106258",
+      "teammate_name": "Gradey Dick",
+      "team": "LAC",
+      "opponent": "MEM",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Gradey Dick makes two point shot (Jalen Pickett assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910194:509:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910194",
+      "game_date": "2026-12-26",
+      "event_index": 509,
+      "period": 4,
+      "clock": "35.4",
+      "player_id": "4431690",
+      "player_name": "Zeke Nnaji",
+      "team": "LAC",
+      "opponent": "MEM",
+      "missed_shot_context": {
+        "shooter_id": "4684806",
+        "shooter_name": "Taylor Hendricks",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 508
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zeke Nnaji defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    }
+  ]
+}
