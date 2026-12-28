@@ -3344,3 +3344,36 @@
   #root .sp-app .sp-bottom-nav button small{pointer-events:none;}
   #root .sp-app .sp-main{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;}
 }
+
+/* Responsive workspace: desktop, tablet and phone. Shared data and routes. */
+@media (min-width:1024px) {
+  #root .sp-app .sp-layout{display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;align-items:start}
+  #root .sp-app .sp-sidebar{display:flex!important;position:sticky;top:0;height:calc(100vh - 70px);overflow-y:auto}
+  #root .sp-app .sp-bottom-nav{display:none!important}
+  #root .sp-app .sp-main{width:100%;max-width:1800px;min-width:0;padding:24px clamp(20px,2vw,36px) 32px!important}
+  #root .sp-app .pm-profile-columns{display:grid!important;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)!important;align-items:start}
+  #root .sp-app .pm-profile-main,#root .sp-app .pm-profile-side{width:100%!important;min-width:0!important}
+  #root .sp-app .pm-profile-side{grid-row:auto!important}
+  #root .sp-app .pm-game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #root .sp-app .pm-player-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #root .sp-app .pm-profile-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media (min-width:1440px){
+  #root .sp-app .pm-player-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media (min-width:801px) and (max-width:1023px){
+  #root .sp-app .sp-layout{display:grid!important;grid-template-columns:170px minmax(0,1fr)!important}
+  #root .sp-app .sp-sidebar{display:flex!important;position:sticky;top:0;height:calc(100vh - 70px);overflow-y:auto;padding:12px 6px}
+  #root .sp-app .sp-bottom-nav{display:none!important}
+  #root .sp-app .sp-main{padding:16px!important;min-width:0}
+  #root .sp-app .pm-profile-columns{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:800px){
+  #root .sp-app .sp-layout{display:block!important}
+  #root .sp-app .sp-sidebar{display:none!important}
+  #root .sp-app .sp-main{width:100%;min-width:0;padding:12px 10px calc(78px + env(safe-area-inset-bottom,0px))!important}
+  #root .sp-app .pm-profile-columns{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+  #root .sp-app .pm-profile-main,#root .sp-app .pm-profile-side{min-width:0!important;width:100%!important}
+  #root .sp-app .pm-profile-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #root .sp-app .pm-player-grid,#root .sp-app .pm-game-grid{grid-template-columns:minmax(0,1fr)!important}
+}
