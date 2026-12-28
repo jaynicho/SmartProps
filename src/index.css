@@ -3377,3 +3377,21 @@
   #root .sp-app .pm-profile-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   #root .sp-app .pm-player-grid,#root .sp-app .pm-game-grid{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* Desktop workspace: profile analysis and contextual insights */
+@media (min-width:1024px){
+ #root .sp-app .sp-desktop-profile{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:20px;align-items:start}
+ #root .sp-app .sp-profile-analysis,#root .sp-app .sp-profile-insights{display:flex;flex-direction:column;gap:16px;min-width:0}
+ #root .sp-app .sp-profile-analysis > *,#root .sp-app .sp-profile-insights > *{min-width:0;margin:0!important}
+ #root .sp-app .sp-profile-insights .pm-unified-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #root .sp-app .sp-profile-insights .pm-unified-controls{display:flex;flex-direction:column;align-items:stretch}
+ #root .sp-app .sp-profile-insights .pm-unified-dvpgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #root .sp-app .sp-layout{gap:20px;padding:0 20px;max-width:1900px;margin:0 auto;box-sizing:border-box}
+ #root .sp-app .sp-sidebar{border-radius:14px;align-self:start}
+ #root .sp-app .sp-main{padding:16px 0 32px!important}
+ #root .sp-app .sp-game-ticker{max-width:1860px;margin-left:auto;margin-right:auto}
+ #root .sp-app .pm-profile-crumb{margin-bottom:16px}
+}
+@media (max-width:1023px){
+ #root .sp-app .sp-desktop-profile,#root .sp-app .sp-profile-analysis,#root .sp-app .sp-profile-insights{display:contents}
+}
