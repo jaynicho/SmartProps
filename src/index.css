@@ -3395,3 +3395,29 @@
 @media (max-width:1023px){
  #root .sp-app .sp-desktop-profile,#root .sp-app .sp-profile-analysis,#root .sp-app .sp-profile-insights{display:contents}
 }
+
+/* Automatic workspace layouts: viewport-driven, no device toggle. */
+@media (min-width:1024px) {
+ #root .sp-app .pm-home .pm-player-grid,
+ #root .sp-app .nfl-research-list {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+ #root .sp-app .pm-home .pm-player-card,
+ #root .sp-app .nfl-research-card {min-width:0}
+ #root .sp-app .nfl-game-grid {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+ #root .sp-app .sp-ask-layout {display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+ #root .sp-app .sp-ask-layout > * {min-width:0}
+ #root .sp-app .sp-main .pm-game-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #root .sp-app .sp-main .pm-game-grid > * {min-width:0}
+}
+@media (min-width:1440px) {
+ #root .sp-app .pm-home .pm-player-grid,
+ #root .sp-app .nfl-research-list {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media (max-width:1023px) {
+ #root .sp-app .sp-ask-layout {display:flex!important;flex-direction:column!important}
+ #root .sp-app .sp-ask-layout > * {width:100%;min-width:0}
+}
+@media (max-width:800px) {
+ #root .sp-app .nfl-game-grid,
+ #root .sp-app .nfl-research-list,
+ #root .sp-app .pm-home .pm-player-grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+}
