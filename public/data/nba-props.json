@@ -3,8 +3,8 @@
   "meta": {
     "sport": "NBA",
     "source": "ESPN public Web API v3 + ESPN position-defense aggregation",
-    "sourceUpdatedAt": "2026-12-28T21:39:13.406Z",
-    "sourceAgeHours": 0.16,
+    "sourceUpdatedAt": "2026-12-28T22:25:05.820Z",
+    "sourceAgeHours": 0.43,
     "season": 2027,
     "playerCount": 530,
     "gameLogCount": 9384,
@@ -20,7 +20,7 @@
       ],
       "minimumAmericanOdds": -200
     },
-    "contentHash": "05d8d7a85d4865ec068b154231ac2016f198f803c3778a430755e96b56ecd21f"
+    "contentHash": "b23f24a9828a777171682021425a178c713557e1f939dee2f1b35cd9c57bac5c"
   },
   "schedule": [
     {
@@ -72,7 +72,7 @@
                 "favorite": false,
                 "underdog": true,
                 "moneyLine": 150,
-                "spreadOdds": -112,
+                "spreadOdds": -116,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/3?lang=en&region=us"
                 },
@@ -83,7 +83,7 @@
                 "favorite": true,
                 "underdog": false,
                 "moneyLine": -179,
-                "spreadOdds": -108,
+                "spreadOdds": -104,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/28?lang=en&region=us"
                 },
@@ -323,7 +323,7 @@
                 "home": {
                   "close": {
                     "line": "-4.5",
-                    "odds": "-108",
+                    "odds": "-104",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -357,7 +357,7 @@
                 "away": {
                   "close": {
                     "line": "+4.5",
-                    "odds": "-112",
+                    "odds": "-116",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1830,16 +1830,16 @@
                   }
                 ]
               },
-              "details": "DEN -5.5",
+              "details": "DEN -6.5",
               "overUnder": 230.5,
-              "spread": -5.5,
+              "spread": -6.5,
               "overOdds": -105,
               "underOdds": -115,
               "awayTeamOdds": {
                 "favorite": false,
                 "underdog": true,
                 "moneyLine": 189,
-                "spreadOdds": -106,
+                "spreadOdds": -116,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/16?lang=en&region=us"
                 },
@@ -1850,7 +1850,7 @@
                 "favorite": true,
                 "underdog": false,
                 "moneyLine": -228,
-                "spreadOdds": -114,
+                "spreadOdds": -104,
                 "team": {
                   "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/7?lang=en&region=us"
                 },
@@ -1913,7 +1913,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35253450%3Foutcomes%3D0HC87820717N550_1",
+                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35253450%3Foutcomes%3D0HC87820717N650_1",
                   "text": "Home Point Spread",
                   "shortText": "Home Point Spread",
                   "isExternal": true,
@@ -1926,7 +1926,7 @@
                       "gameId": 401910210,
                       "betSide": "none",
                       "betType": "straight",
-                      "betDetails": "Spread:DEN-5.5"
+                      "betDetails": "Spread:DEN-6.5"
                     }
                   }
                 },
@@ -1937,7 +1937,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35253450%3Foutcomes%3D0HC87820717P550_3",
+                  "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35253450%3Foutcomes%3D0HC87820717P650_3",
                   "text": "Away Point Spread",
                   "shortText": "Away Point Spread",
                   "isExternal": true,
@@ -1950,7 +1950,7 @@
                       "gameId": 401910210,
                       "betSide": "none",
                       "betType": "straight",
-                      "betDetails": "Spread:MIN+5.5"
+                      "betDetails": "Spread:MIN+6.5"
                     }
                   }
                 },
@@ -2089,8 +2089,8 @@
                 "shortDisplayName": "Spread",
                 "home": {
                   "close": {
-                    "line": "-5.5",
-                    "odds": "-114",
+                    "line": "-6.5",
+                    "odds": "-104",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2098,7 +2098,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35253450%3Foutcomes%3D0HC87820717N550_1",
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35253450%3Foutcomes%3D0HC87820717N650_1",
                       "text": "Home Point Spread",
                       "shortText": "Home Point Spread",
                       "isExternal": true,
@@ -2111,7 +2111,7 @@
                           "gameId": 401910210,
                           "betSide": "none",
                           "betType": "straight",
-                          "betDetails": "Spread:DEN-5.5"
+                          "betDetails": "Spread:DEN-6.5"
                         }
                       }
                     }
@@ -2123,8 +2123,8 @@
                 },
                 "away": {
                   "close": {
-                    "line": "+5.5",
-                    "odds": "-106",
+                    "line": "+6.5",
+                    "odds": "-116",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -2132,7 +2132,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35253450%3Foutcomes%3D0HC87820717P550_3",
+                      "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35253450%3Foutcomes%3D0HC87820717P650_3",
                       "text": "Away Point Spread",
                       "shortText": "Away Point Spread",
                       "isExternal": true,
@@ -2145,7 +2145,7 @@
                           "gameId": 401910210,
                           "betSide": "none",
                           "betType": "straight",
-                          "betDetails": "Spread:MIN+5.5"
+                          "betDetails": "Spread:MIN+6.5"
                         }
                       }
                     }
