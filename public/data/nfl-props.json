@@ -3,78 +3,15 @@
   "meta": {
     "sport": "NFL",
     "source": "ESPN public scoreboard",
-    "syncedAt": "2026-12-28T21:54:55.311Z",
+    "syncedAt": "2026-12-29T02:06:13.514Z",
     "daysRequested": 7,
     "gameCount": 16,
-    "teamCount": 30,
+    "teamCount": 32,
     "propLinesStatus": "unavailable",
     "note": "Schedule/opponent data only. No verified NFL player prop or sportsbook odds feed is connected; no lines are generated.",
-    "contentHash": "7b63c6d81a337425bccb1ec64b02c03231fc1b3d8e06bd51fe7808da202d9eb6"
+    "contentHash": "b03daf86ac430bfa3fcfba93f1ac2510305ef9cd4657e9495204bba7c7335b38"
   },
   "games": [
-    {
-      "id": "401873155",
-      "name": "New York Giants at Detroit Lions",
-      "date": "2026-12-29T01:15Z",
-      "status": "Mon, December 28th at 8:15 PM EST",
-      "completed": false,
-      "competitors": [
-        {
-          "team": {
-            "id": "8",
-            "name": "Detroit Lions",
-            "abbreviation": "DET"
-          },
-          "homeAway": "home",
-          "score": "0",
-          "records": [
-            {
-              "name": "overall",
-              "abbreviation": "Any",
-              "type": "total",
-              "summary": "11-3"
-            },
-            {
-              "name": "Home",
-              "type": "home",
-              "summary": "7-1"
-            },
-            {
-              "name": "Road",
-              "type": "road",
-              "summary": "4-2"
-            }
-          ]
-        },
-        {
-          "team": {
-            "id": "19",
-            "name": "New York Giants",
-            "abbreviation": "NYG"
-          },
-          "homeAway": "away",
-          "score": "0",
-          "records": [
-            {
-              "name": "overall",
-              "abbreviation": "Any",
-              "type": "total",
-              "summary": "8-5-1"
-            },
-            {
-              "name": "Home",
-              "type": "home",
-              "summary": "5-3"
-            },
-            {
-              "name": "Road",
-              "type": "road",
-              "summary": "3-2-1"
-            }
-          ]
-        }
-      ]
-    },
     {
       "id": "401873156",
       "name": "Baltimore Ravens at Cincinnati Bengals",
@@ -1019,43 +956,74 @@
           ]
         }
       ]
+    },
+    {
+      "id": "401873171",
+      "name": "Houston Texans at Green Bay Packers",
+      "date": "2027-01-05T01:15Z",
+      "status": "Mon, January 4th at 8:15 PM EST",
+      "completed": false,
+      "competitors": [
+        {
+          "team": {
+            "id": "9",
+            "name": "Green Bay Packers",
+            "abbreviation": "GB"
+          },
+          "homeAway": "home",
+          "score": "0",
+          "records": [
+            {
+              "name": "overall",
+              "abbreviation": "Any",
+              "type": "total",
+              "summary": "8-7"
+            },
+            {
+              "name": "Home",
+              "type": "home",
+              "summary": "4-3"
+            },
+            {
+              "name": "Road",
+              "type": "road",
+              "summary": "4-4"
+            }
+          ]
+        },
+        {
+          "team": {
+            "id": "34",
+            "name": "Houston Texans",
+            "abbreviation": "HOU"
+          },
+          "homeAway": "away",
+          "score": "0",
+          "records": [
+            {
+              "name": "overall",
+              "abbreviation": "Any",
+              "type": "total",
+              "summary": "6-9"
+            },
+            {
+              "name": "Home",
+              "type": "home",
+              "summary": "2-5"
+            },
+            {
+              "name": "Road",
+              "type": "road",
+              "summary": "4-4"
+            }
+          ]
+        }
+      ]
     }
   ],
   "teams": [
     {
       "team": {
-        "id": "8",
-        "name": "Detroit Lions",
-        "abbreviation": "DET"
-      },
-      "opponent": {
-        "id": "3",
-        "name": "Chicago Bears",
-        "abbreviation": "CHI"
-      },
-      "gameId": "401873169",
-      "gameDate": "2027-01-03T21:25Z",
-      "homeAway": "away",
-      "status": "Sun, January 3rd at 4:25 PM EST"
-    },
-    {
-      "team": {
-        "id": "19",
-        "name": "New York Giants",
-        "abbreviation": "NYG"
-      },
-      "opponent": {
-        "id": "6",
-        "name": "Dallas Cowboys",
-        "abbreviation": "DAL"
-      },
-      "gameId": "401873165",
-      "gameDate": "2027-01-03T18:00Z",
-      "homeAway": "away",
-      "status": "Sun, January 3rd at 1:00 PM EST"
-    },
-    {
-      "team": {
         "id": "4",
         "name": "Cincinnati Bengals",
         "abbreviation": "CIN"
@@ -1228,6 +1196,22 @@
       "gameId": "401873165",
       "gameDate": "2027-01-03T18:00Z",
       "homeAway": "home",
+      "status": "Sun, January 3rd at 1:00 PM EST"
+    },
+    {
+      "team": {
+        "id": "19",
+        "name": "New York Giants",
+        "abbreviation": "NYG"
+      },
+      "opponent": {
+        "id": "6",
+        "name": "Dallas Cowboys",
+        "abbreviation": "DAL"
+      },
+      "gameId": "401873165",
+      "gameDate": "2027-01-03T18:00Z",
+      "homeAway": "away",
       "status": "Sun, January 3rd at 1:00 PM EST"
     },
     {
@@ -1440,6 +1424,22 @@
     },
     {
       "team": {
+        "id": "8",
+        "name": "Detroit Lions",
+        "abbreviation": "DET"
+      },
+      "opponent": {
+        "id": "3",
+        "name": "Chicago Bears",
+        "abbreviation": "CHI"
+      },
+      "gameId": "401873169",
+      "gameDate": "2027-01-03T21:25Z",
+      "homeAway": "away",
+      "status": "Sun, January 3rd at 4:25 PM EST"
+    },
+    {
+      "team": {
         "id": "25",
         "name": "San Francisco 49ers",
         "abbreviation": "SF"
@@ -1501,6 +1501,38 @@
       "gameDate": "2027-01-04T01:20Z",
       "homeAway": "away",
       "status": "Sun, January 3rd at 8:20 PM EST"
+    },
+    {
+      "team": {
+        "id": "9",
+        "name": "Green Bay Packers",
+        "abbreviation": "GB"
+      },
+      "opponent": {
+        "id": "34",
+        "name": "Houston Texans",
+        "abbreviation": "HOU"
+      },
+      "gameId": "401873171",
+      "gameDate": "2027-01-05T01:15Z",
+      "homeAway": "home",
+      "status": "Mon, January 4th at 8:15 PM EST"
+    },
+    {
+      "team": {
+        "id": "34",
+        "name": "Houston Texans",
+        "abbreviation": "HOU"
+      },
+      "opponent": {
+        "id": "9",
+        "name": "Green Bay Packers",
+        "abbreviation": "GB"
+      },
+      "gameId": "401873171",
+      "gameDate": "2027-01-05T01:15Z",
+      "homeAway": "away",
+      "status": "Mon, January 4th at 8:15 PM EST"
     }
   ]
 }
