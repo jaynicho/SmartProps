@@ -121,8 +121,8 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
       {teamRows.map(r=><article className="sim-prop-card" key={r.key} style={{border:"1px solid #dbe3ed",borderRadius:12,padding:14,marginBottom:10}}>
        <div style={{display:"flex",justifyContent:"space-between",gap:8,flexWrap:"wrap",alignItems:"center"}}><button className="btn ghost" onClick={()=>onSelectPlayer?.(r.playerId)}>{r.player} ↗</button><b>OVER {r.line} {r.market} · FD {fmt(r.odds)}</b></div>
        <p className="subtle" style={{margin:"5px 0 10px"}}>{r.weaknessLabel||"Matchup context unavailable"}</p>
-       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:10}}>
-        {[[ "SIM OVER",pct(r.sim.p) ],[ "BREAK-EVEN",pct(r.sim.implied) ],[ "EDGE",r.sim.edge.toFixed(1)+" pp" ],[ "FAIR ODDS",r.sim.fair ],[ "L10 HIT",r.windows?.[10]?.pct==null?"—":r.windows[10].pct+"%" ],[ "SAMPLE",r.sim.sample+" games" ]].map(([k,v])=><div key={k}><small className="subtle">{k}</small><div style={{fontWeight:800}}>{v}</div></div>)}
+       <div className="sim-prob-track" aria-label={"Estimated over probability "+pct(r.sim.p)}><span style={{width:Math.max(0,Math.min(100,r.sim.p*100))+"%"}}/></div><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:10}}>
+        {[[ "OVER PROB",pct(r.sim.p) ],[ "BREAK-EVEN",pct(r.sim.implied) ],[ "EDGE",r.sim.edge.toFixed(1)+" pp" ],[ "FAIR ODDS",r.sim.fair ],[ "L10 HIT",r.windows?.[10]?.pct==null?"—":r.windows[10].pct+"%" ],[ "SAMPLE",r.sim.sample+" games" ]].map(([k,v])=><div key={k}><small className="subtle">{k}</small><div style={{fontWeight:800}}>{v}</div></div>)}
        </div>
        <p className="subtle" style={{margin:"9px 0 0"}}>{r.sim.sample<10?"Small sample — lower confidence. ":""}DvP: {r.defense?.rank?"#"+r.defense.rank+"/30 · "+r.defense.position:"unverified"} · L10 avg {r.l10Average?.toFixed(1)??"—"} · Season avg {r.seasonAverage?.toFixed(1)??"—"}</p>
        <CustomLine line={r.line} market={r.market} games={r.customGames} simulate={simulate} odds={r.odds}/>
