@@ -3512,3 +3512,7 @@
  #root .sp-pro-workspace .pm-unified-research .pm-unified-dvpgrid {grid-template-columns:1fr}
  #root .sp-pro-workspace .pm-unified-research .pm-chart-sample-card {flex:1 1 27%;min-width:0}
 }
+
+/* Selected matchup: two offense/defense cards on desktop, stacked on phones */
+#root .sp-pro-workspace .sp-matchup-sides {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:700px){#root .sp-pro-workspace .sp-matchup-sides {grid-template-columns:1fr}}
