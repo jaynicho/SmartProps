@@ -62,13 +62,13 @@ export default function UnifiedPlayerResearch({chartRange:chartRangeProp,onChart
   </div>
 </section>;
  return <section className="pm-panel pm-unified-research">
-  <div className="pm-panel-head"><div><span className="eyebrow">UNIFIED PLAYER RESEARCH</span><h3>{player.player} · Game log & matchup</h3></div><span className="pm-panel-meta">{player.team} · {player.position||"POSITION N/A"}</span></div>
+  <div className="pm-panel-head"><div><span className="eyebrow">PLAYER RESEARCH</span><h3>{player.player} · Game log & matchup</h3></div><span className="pm-panel-meta">{player.team} · {player.position||"POSITION N/A"}</span></div>
   <div className="pm-unified-kpis">
-   <div><small>SEASON AVG</small><b>{fmt(player.season_averages?.[market]??avg(games))}</b></div><div><small>L5 AVG MIN</small><b>{fmt(mins(games.slice(0,5)))}</b></div><div><small>L10 AVG MIN</small><b>{fmt(mins(games.slice(0,10)))}</b></div><div><small>SEASON MPG</small><b>{fmt(player.season_averages?.minutes??mins(games))}</b></div>
+   <div><small>SEASON AVG</small><b>{fmt(player.season_averages?.[market]??avg(allGames))}</b></div><div><small>L5 AVG MIN</small><b>{fmt(mins(allGames.slice(0,5)))}</b></div><div><small>L10 AVG MIN</small><b>{fmt(mins(allGames.slice(0,10)))}</b></div><div><small>SEASON MPG</small><b>{fmt(player.season_averages?.minutes??mins(allGames))}</b></div>
   </div>
 
   <div className="pm-unified-controls">
-   <div className="pm-unified-line"><small>FANDUEL MARKET</small>{num(line)===null?<><b>Not listed in live odds feed</b><span>FanDuel has not supplied a current quote for this market. Hit rates use the L10 average reference until a line is entered.</span></>:<><b>{Number(line).toFixed(1)+" OVER"}</b><span>{odds===undefined||odds===null||odds===""?"Price not supplied":Number(odds)>0?"+"+odds:String(odds)}</span></>}</div>
+   <div className="pm-unified-line"><small>FANDUEL MARKET</small>{num(line)===null?<><b>No current quote</b><span>Hit rates use the L10 average reference until a line is entered.</span></>:<><b>{Number(line).toFixed(1)+" OVER"}</b><span>{odds===undefined||odds===null||odds===""?"Price not supplied":Number(odds)>0?"+"+odds:String(odds)}</span></>}</div>
    <label className="pm-unified-custom-line">YOUR LINE<input className="input" type="number" inputMode="decimal" step="0.5" min="0" value={manualLine} placeholder="Set comparison line" onChange={e=>setManualLine(e.target.value)}/><button type="button" className="pm-unified-reset" onClick={()=>setManualLine(line==null?"":String(line))} disabled={line==null||String(line)===manualLine}>Use FanDuel line</button></label>
   </div>
   <AskAnything key={String(player.player_id)} roster={roster} season={seasonProfiles} odds={oddsFeed} positionDefenseRows={positionDefenseRows} teamDefenseRows={teamDefenseRows} playerPositions={playerPositions} games={slateGames} injuries={injuries} dataUpdatedAt={dataUpdatedAt} contextPlayer={{name:player.player,team:player.team,id:player.player_id}} compact onSelectPlayer={onSelectPlayer}/>
