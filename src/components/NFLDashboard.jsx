@@ -115,7 +115,13 @@ export default function NFLDashboard({ view = "home" } = {}) {
     } catch (e) { setError(e.message || "NFL data could not be loaded."); }
     finally { setLoading(false); }
   }
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+    const timer = window.setInterval(() => { if (document.visibilityState === "visible") load(); }, 15 * 60 * 1000);
+    const onVisible = () => { if (document.visibilityState === "visible") load(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", onVisible); };
+  }, []);
 
   const allGames = data?.slateGames || [];
   const today = dateKey(new Date().toISOString());
