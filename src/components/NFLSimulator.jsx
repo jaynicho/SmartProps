@@ -15,7 +15,7 @@ function simulate(games,market,line,odds){
  if(!hits&&!misses)return null;const p=hits/(hits+misses),o=Number(odds),implied=o>0?100/(o+100):Math.abs(o)/(Math.abs(o)+100);
  return {p,implied,edge:(p-implied)*100,fair:fair(p),sample:values.length,hits,misses,pushes};
 }
-const normalizeStatus=value=>String(value||"").trim().toUpperCase().replace(/[_-]+/g," ").replace(/\\s+/g," ");
+const normalizeStatus=value=>String(value||"").trim().toUpperCase().replace(/[_-]+/g," ").replace(/\s+/g," ");
 const VERIFIED_ACTIVE=new Set(["ACTIVE","HEALTHY","AVAILABLE"]);
 const teamLogo=abbr=>`https://a.espncdn.com/i/teamlogos/nfl/500/${String(abbr||"").toLowerCase()}.png`;
 export default function NFLSimulator(){
