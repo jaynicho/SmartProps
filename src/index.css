@@ -3485,3 +3485,30 @@
  #root .sp-pro-workspace .sp-datebar {padding:8px 10px!important}
  #root .sp-pro-workspace .sp-main {padding-top:12px!important}
 }
+
+/* Player research: readable, responsive profile panels */
+#root .sp-pro-workspace .pm-unified-research {min-width:0; padding:18px; border-radius:16px}
+#root .sp-pro-workspace .pm-unified-research .pm-panel-head {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#root .sp-pro-workspace .pm-unified-research .pm-panel-head h3 {font-size:clamp(20px,2.5vw,30px);line-height:1.2;letter-spacing:-.035em;margin:5px 0;color:#17243b}
+#root .sp-pro-workspace .pm-unified-research .pm-unified-kpis,
+#root .sp-pro-workspace .pm-unified-research .pm-unified-dvpgrid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+#root .sp-pro-workspace .pm-unified-research .pm-unified-kpis > div,
+#root .sp-pro-workspace .pm-unified-research .pm-unified-dvpgrid > div {background:#f5f8fc!important;border:1px solid #dce5f0!important;border-radius:12px;padding:12px;min-width:0}
+#root .sp-pro-workspace .pm-unified-research .pm-unified-kpis b,
+#root .sp-pro-workspace .pm-unified-research .pm-unified-dvpgrid b {color:#17243b!important;font-size:22px;font-variant-numeric:tabular-nums}
+#root .sp-pro-workspace .pm-unified-research .pm-unified-kpis small,
+#root .sp-pro-workspace .pm-unified-research .pm-unified-dvpgrid small {color:#52647b!important;white-space:normal}
+#root .sp-pro-workspace .pm-unified-research .pm-unified-dvpgrid {grid-template-columns:repeat(3,minmax(0,1fr))}
+#root .sp-pro-workspace .pm-unified-research .pm-chart-market-tabs,
+#root .sp-pro-workspace .pm-unified-research .pm-unified-hitrow {display:flex;gap:7px;flex-wrap:wrap}
+#root .sp-pro-workspace .pm-unified-research .pm-chart-market-tabs button,
+#root .sp-pro-workspace .pm-unified-research .pm-chart-sample-card {background:#f5f8fc!important;border:1px solid #dce5f0!important;color:#334155!important;border-radius:9px}
+#root .sp-pro-workspace .pm-unified-research .pm-chart-market-tabs button.active,
+#root .sp-pro-workspace .pm-unified-research .pm-chart-sample-card.active {background:#e5eeff!important;border-color:#7ca6f8!important;color:#1d4ed8!important}
+#root .sp-pro-workspace .pm-unified-research .pm-unified-chart-scroll {max-width:100%;overflow-x:auto}
+@media(max-width:600px){
+ #root .sp-pro-workspace .pm-unified-research {padding:12px}
+ #root .sp-pro-workspace .pm-unified-research .pm-unified-kpis {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #root .sp-pro-workspace .pm-unified-research .pm-unified-dvpgrid {grid-template-columns:1fr}
+ #root .sp-pro-workspace .pm-unified-research .pm-chart-sample-card {flex:1 1 27%;min-width:0}
+}
