@@ -92,7 +92,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
    const selected=activeTeams[group.name]||group.teams[0];
    const teamRows=group.rows.filter(r=>r.team===selected&&((activeMarkets[group.name]||"All")==="All"||r.market===(activeMarkets[group.name]||"All")));
    return <section key={group.name} style={{marginTop:16,border:"1px solid #dbe3ed",borderRadius:14,overflow:"hidden"}}>
-    <button className="btn ghost" style={{width:"100%",display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center",gap:14,padding:13,borderRadius:0,background:"#f1f5f9",color:"#172b4d"}} aria-expanded={!!openGames[group.name]} onClick={()=>setOpenGames(v=>({...v,[group.name]:!v[group.name]}))}>
+    <button className="btn ghost sim-matchup-header" style={{width:"100%",display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center",gap:14,padding:13,borderRadius:0,background:"#f1f5f9",color:"#172b4d"}} aria-expanded={!!openGames[group.name]} onClick={()=>setOpenGames(v=>({...v,[group.name]:!v[group.name]}))}>
      <span style={{display:"flex",alignItems:"center",gap:7,fontWeight:900}}>
       <img src={teamLogo(group.awayAbbr)} alt={group.away+" logo"} style={{width:38,height:38,objectFit:"contain"}} onError={e=>{e.currentTarget.style.visibility="hidden"}}/>
       <span>{group.awayAbbr||group.away}</span>
@@ -109,7 +109,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
      <div role="tablist" aria-label={group.name+" team props"} style={{display:"flex",gap:8,padding:12,borderTop:"1px solid var(--border,#475569)"}}>
       {group.teams.map(team=>{
        const active=selected===team,abbr=roster?.find(p=>p.team===team)?.team_abbreviation||"";
-       return <button key={team} role="tab" aria-selected={active} className={"btn "+(active?"primary":"ghost")} onClick={()=>setActiveTeams(v=>({...v,[group.name]:team}))} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,flex:1,minWidth:0}}>
+       return <button key={team} role="tab" aria-selected={active} className={"btn sim-team-tab "+(active?"primary":"ghost")} onClick={()=>setActiveTeams(v=>({...v,[group.name]:team}))} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,flex:1,minWidth:0}}>
         <img src={teamLogo(abbr)} alt="" style={{width:25,height:25,objectFit:"contain"}} onError={e=>{e.currentTarget.style.visibility="hidden"}}/><span>{team}</span>
        </button>;
       })}
@@ -118,7 +118,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
       <div role="tablist" aria-label={selected+" prop markets"} style={{display:"flex",gap:8,flexWrap:"wrap",margin:"4px 0 12px"}}>{["All","points","rebounds","assists","threes"].map(m=><button key={m} role="tab" aria-selected={(activeMarkets[group.name]||"All")===m} className={"btn "+((activeMarkets[group.name]||"All")===m?"primary":"ghost")} onClick={()=>setActiveMarkets(v=>({...v,[group.name]:m}))}>{m==="All"?"All props":m[0].toUpperCase()+m.slice(1)}</button>)}</div>
       <div style={{fontWeight:900,margin:"4px 0 10px"}}>{selected} player prop simulations <span className="subtle">· {teamRows.length}</span></div>
       {!teamRows.length&&<div className="empty">No qualifying player simulations for this team with the selected filters.</div>}
-      {teamRows.map(r=><article key={r.key} style={{border:"1px solid #dbe3ed",borderRadius:12,padding:14,marginBottom:10}}>
+      {teamRows.map(r=><article className="sim-prop-card" key={r.key} style={{border:"1px solid #dbe3ed",borderRadius:12,padding:14,marginBottom:10}}>
        <div style={{display:"flex",justifyContent:"space-between",gap:8,flexWrap:"wrap",alignItems:"center"}}><button className="btn ghost" onClick={()=>onSelectPlayer?.(r.playerId)}>{r.player} ↗</button><b>OVER {r.line} {r.market} · FD {fmt(r.odds)}</b></div>
        <p className="subtle" style={{margin:"5px 0 10px"}}>{r.weaknessLabel||"Matchup context unavailable"}</p>
        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(105px,1fr))",gap:10}}>
