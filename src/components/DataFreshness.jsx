@@ -16,7 +16,9 @@ function describe(source, data) {
   if (!raw) return { status: "missing", age: "No timestamp", time: "Not available" };
   const date = new Date(raw);
   if (Number.isNaN(date.getTime())) return { status: "missing", age: "Invalid timestamp", time: "Not available" };
-  const age = Math.max(0, Date.now() - date.getTime());
+  const delta = Date.now() - date.getTime();
+  if (delta < -5 * 60 * 1000) return { status: "missing", age: "Future timestamp", time: "Check feed clock" };
+  const age = Math.max(0, delta);
   return {
     status: age > source.staleAfter ? "stale" : "fresh",
     age: ageLabel(age),
@@ -53,7 +55,7 @@ export default function DataFreshness({ nba, odds, playerZoneProfiles, zoneDefen
         <strong>{row.age}</strong>
         <small>{row.status === "missing" ? row.time : row.time + " · " + row.cadence + (row.coverage ? " · " + row.coverage : "")}</small>
         {row.status === "stale" && <em>Older than expected</em>}
-        {row.status === "missing" && <em>Feed unavailable</em>}
+        {row.status === "missing" && <em>{row.age === "Future timestamp" ? "Invalid feed clock" : "Feed unavailable"}</em>}
         {row.coverageLimited && <em>Coverage limited — fewer than 5 player profiles or team defenses cached</em>}
       </div>)}
     </div>
