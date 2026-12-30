@@ -3529,3 +3529,12 @@
 #root .sp-pro-workspace .sp-nfl-matchup .nfl-softspot-panel {background:#f5f8fc;border:1px solid #dce4ee;border-radius:12px}
 #root .sp-pro-workspace .sp-nfl-matchup .nfl-market-head {color:#64748b}
 @media(max-width:600px){#root .sp-pro-workspace .sp-nfl-matchup {padding:10px} #root .sp-pro-workspace .sp-nfl-matchup .nfl-card-team-slot {padding:9px}}
+
+/* Simulator matchup and prop cards */
+.sim-matchup-header { border: 0 !important; border-bottom: 1px solid #dbe3ed !important; min-height: 76px; transition: background .15s ease; }
+.sim-matchup-header:hover { background: #e4edf8 !important; }
+.sim-matchup-header:focus-visible,.sim-team-tab:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
+.sim-team-tab { flex: 1; min-width: 0; white-space: normal; }
+.sim-prop-card { background: #fff; color: #172b4d; box-shadow: 0 2px 8px rgba(30,55,90,.05); }
+.sim-prop-card .subtle { color: #52657d; }
+@media (max-width: 600px) { .sim-matchup-header { gap: 8px !important; padding: 10px !important; } .sim-prop-card { padding: 10px !important; } }
