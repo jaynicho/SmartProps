@@ -1,22 +1,23 @@
 const number = value => value === null || value === undefined || value === "" ? null : Number.isFinite(Number(value)) ? Number(value) : null;
 
 export function getStatValue(game, statKey) {
-  const pts = number(game?.points ?? game?.pts) ?? 0;
-  const reb = number(game?.rebounds ?? game?.reb) ?? 0;
-  const ast = number(game?.assists ?? game?.ast) ?? 0;
-  const stl = number(game?.steals ?? game?.stl) ?? 0;
-  const blk = number(game?.blocks ?? game?.blk) ?? 0;
-  const threes = number(game?.threes ?? game?.fg3m ?? game?.tpm) ?? 0;
+  const pts = number(game?.points ?? game?.pts);
+  const reb = number(game?.rebounds ?? game?.reb);
+  const ast = number(game?.assists ?? game?.ast);
+  const stl = number(game?.steals ?? game?.stl);
+  const blk = number(game?.blocks ?? game?.blk);
+  const threes = number(game?.threes ?? game?.fg3m ?? game?.tpm);
+  const sum = (...parts) => parts.some(value => value === null) ? null : parts.reduce((a, b) => a + b, 0);
   const values = {
     points: pts, pts, rebounds: reb, reb, assists: ast, ast,
     steals: stl, stl, blocks: blk, blk, threes, fg3m: threes,
-    pts_reb: pts + reb, pr: pts + reb,
-    pts_ast: pts + ast, pa: pts + ast,
-    reb_ast: reb + ast, ra: reb + ast,
-    pts_reb_ast: pts + reb + ast, pra: pts + reb + ast,
-    stl_blk: stl + blk
+    pts_reb: sum(pts, reb), pr: sum(pts, reb),
+    pts_ast: sum(pts, ast), pa: sum(pts, ast),
+    reb_ast: sum(reb, ast), ra: sum(reb, ast),
+    pts_reb_ast: sum(pts, reb, ast), pra: sum(pts, reb, ast),
+    stl_blk: sum(stl, blk)
   };
-  return number(values[statKey] ?? game?.[statKey]);
+  return number(Object.prototype.hasOwnProperty.call(values, statKey) ? values[statKey] : game?.[statKey]);
 }
 
 export function calcHitRate(games, statKey, line, mode = "over") {
