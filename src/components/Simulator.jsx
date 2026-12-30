@@ -26,6 +26,7 @@ const teamKey=value=>String(value||"").toLowerCase().normalize("NFKD").replace(/
 const teamLogo=(abbr)=>`https://a.espncdn.com/i/teamlogos/nba/500/${logoCode(abbr)}.png`;
 export default function Simulator({odds,games=[],roster,season,positionDefense,playerPositions,shotcharts,injuries,onSelectPlayer}){
  const [openGames,setOpenGames]=useState({}),[activeTeams,setActiveTeams]=useState({}),[activeMarkets,setActiveMarkets]=useState({});
+ const [search,setSearch]=useState("");
  const result=useMemo(()=>{
   // The scoreboard feed is already the app's selected daily slate. Use it
   // as the authoritative date boundary and match odds by team pair. Odds
@@ -72,10 +73,10 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
   const name=x=>x?.team?.displayName||x?.team?.name||x?.displayName||x?.name||"";
   return name(a)&&name(h)?name(a)+" @ "+name(h):"";
  }).filter(Boolean))];
- const filtered=rows;
+ const filtered=rows.filter(r=>!search.trim()||String(r.player||"").toLowerCase().includes(search.trim().toLowerCase()));
  const groups=matchups.map(name=>{
   const matchupRows=filtered.filter(r=>teamKey(r.matchup)===teamKey(name));
-  const teams=[...new Set(rows.filter(r=>r.matchup===name).map(r=>r.team).filter(Boolean))];
+  const teams=[...new Set(filtered.filter(r=>r.matchup===name).map(r=>r.team).filter(Boolean))];
   const parts=name.split(" @ ");
   const away=parts[0]||teams[0]||"Away",home=parts[1]||teams[1]||"Home";
   const abbr=team=>roster?.find(p=>p.team===team)?.team_abbreviation||"";
@@ -85,9 +86,9 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
   return {name,rows:matchupRows,teams:[away,home],away,home,awayAbbr:abbr(away),homeAbbr:abbr(home),time};
  });
  const pct=x=>(x*100).toFixed(1)+"%";
- return <><div className="hero simulator-hero"><div><div className="eyebrow">NBA · DATA-DRIVEN RESEARCH</div><h2>Player Prop Simulator</h2></div></div><section className="panel" style={{padding:16}}>
+ return <><div className="hero simulator-hero"><div><div className="eyebrow">NBA · DATA-DRIVEN RESEARCH</div><h2>Player Prop Simulator</h2></div></div><section className="panel" style={{padding:16}}><label style={{display:"block",marginBottom:12}}>Search player<input type="search" placeholder="Search player..." value={search} onChange={e=>setSearch(e.target.value)} style={{display:"block",width:"100%",padding:10,marginTop:5,border:"1px solid #cbd5e1",borderRadius:8,background:"#fff",color:"#172b4d"}}/></label>
   {!groups.length&&<div className="empty">No qualifying simulations are available yet.<div style={{marginTop:10,fontSize:12,lineHeight:1.7,textAlign:"left"}}>Today’s scheduled games: {diagnostic.scheduleGames}<br/>FanDuel events loaded: {diagnostic.oddsEvents}<br/>Events matching today’s games: {diagnostic.matchedEvents}<br/>Verified prop rows found: {diagnostic.boardRows}<br/>Players matched to game logs: {diagnostic.matchedPlayers}<br/>Players with 3+ market games: {diagnostic.usableLogs}<br/>Completed simulations: {diagnostic.simulatedRows}</div></div>}
-  {groups.map(group=>{
+  {groups.filter(g=>!search.trim()||g.rows.length>0).map(group=>{
    const selected=activeTeams[group.name]||group.teams[0];
    const teamRows=group.rows.filter(r=>r.team===selected&&((activeMarkets[group.name]||"All")==="All"||r.market===(activeMarkets[group.name]||"All")));
    return <section key={group.name} style={{marginTop:16,border:"1px solid #dbe3ed",borderRadius:14,overflow:"hidden"}}>
