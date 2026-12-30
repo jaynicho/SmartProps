@@ -31,24 +31,25 @@ export default function NFLTeamSoftSpots({ team, opponent, data, injuryData }) {
     return POSITIONS.map(position => {
       const group = (data?.defenses || []).filter(row => row.position === position);
       const ranked = group.map(row => ({ ...row, pprAllowed: pprAllowed(row, position) })).filter(row => Number.isFinite(row.pprAllowed));
-      ranked.sort((a, b) => b.pprAllowed - a.pprAllowed);
+      ranked.sort((a, b) => a.pprAllowed - b.pprAllowed || String(a.teamId).localeCompare(String(b.teamId)));
       const own = ranked.find(row => String(row.teamId) === teamId);
       if (!own) return null;
       const rank = ranked.findIndex(row => String(row.teamId) === teamId) + 1;
       const sample = num(own.windows?.Season?.gamesPlayed) ?? num(own.gamesPlayed);
       return { position, rank, total: ranked.length, ppr: own.pprAllowed, sample };
-    }).filter(Boolean).sort((a, b) => a.rank - b.rank);
+    }).filter(Boolean).sort((a, b) => b.rank - a.rank);
   }, [data, teamId]);
 
-  const notable = softSpots.filter(item => item.rank <= 10).slice(0, 2);
+  const notable = softSpots.filter(item => item.rank >= 21 && item.total === 32).slice(0, 2);
   const shown = notable.length ? notable : softSpots.slice(0, 2);
 
   return <section className="nfl-softspot-panel" aria-label={`${team?.name || "Team"} defensive soft spots`}>
-    <div className="nfl-softspot-heading"><span>KEY DvP SOFT SPOTS</span><small>{team?.abbreviation || team?.name || "TEAM"} DEFENSE</small></div>
+    <div className="nfl-softspot-heading"><span>DEFENSIVE MATCHUP</span><small>{team?.abbreviation || team?.name || "TEAM"} DEFENSE</small></div>
     {shown.length ? <div className="nfl-softspot-copy">
       {shown.map(item => <p key={item.position}>
-        <b>{item.position} vs {team?.abbreviation || team?.name}:</b> {item.rank <= 10 ? `ranked #${item.rank} softest of ${item.total} defenses` : `ranked ${item.rank} of ${item.total} in points allowed`} — approximately <b>{fmt(item.ppr)} PPR points allowed per game</b> ({item.sample ?? "—"} game sample). {opponent?.abbreviation || opponent?.name || "Opposing"} {item.position}s are the position group to investigate.
+        <b>{item.position} vs {team?.abbreviation || team?.name}:</b> {item.rank <= 10 ? `ranked #${item.rank} of ${item.total} defenses (soft)` : `ranked #${item.rank} of ${item.total} in points allowed`} — approximately <b>{fmt(item.ppr)} PPR points allowed per game</b> ({item.sample ?? "—"} game sample). {opponent?.abbreviation || opponent?.name || "Opposing"} {item.position}s
       </p>)}
     </div> : <p className="nfl-softspot-muted">Position-based defensive data is not available for this team yet.</p>}
+    {shown.length > 0 && <div className="nfl-softspot-foot">Season PPR allowed · #1 toughest · #21–32 soft</div>}
   </section>;
 }
