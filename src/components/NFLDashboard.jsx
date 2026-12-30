@@ -220,9 +220,9 @@ export default function NFLDashboard({ view = "home" } = {}) {
             const defenseRows = (data?.defenses || []).filter(row =>
               row.position === player.position && Number.isFinite(Number(row[item.key]))
             );
-            const ordered = defenseRows.slice().sort((a,b) => Number(b[item.key])-Number(a[item.key]));
+            const ordered = defenseRows.slice().sort((a,b) => Number(a[item.key])-Number(b[item.key]));
             const rank = ordered.findIndex(row => String(row.teamId) === String(defense.id)) + 1;
-            if (!rank || rank > 10) continue;
+            if (ordered.length !== 32 || rank < 21) continue;
             softMatchups++;
             const l5 = player.windows?.L5?.[item.key], season = player.season?.[item.key];
             const games = player.windows?.L5?.gamesPlayed || 0;
@@ -240,7 +240,7 @@ export default function NFLDashboard({ view = "home" } = {}) {
       if (!availabilityFeedFresh || !rosterFeedFresh || explicitlyAvailable === 0) {
         reason = "Unverified injury status: no current-roster player has a fresh, explicit Active / Healthy / Available confirmation.";
       } else if (softMatchups === 0) {
-        reason = "No soft defensive matchup: no verified-available player faces a top-10 soft defense for an eligible market.";
+        reason = "No soft defensive matchup: no verified-available player faces a soft defense for an eligible market.";
       } else if (roleQualified === 0) {
         reason = "Insufficient recent usage: soft defensive matchups exist, but no player meets the L5 game-sample, production and role-volume requirements.";
       }
@@ -266,7 +266,7 @@ export default function NFLDashboard({ view = "home" } = {}) {
           const markets = player.position === "RB" || player.position === "FB" ? MARKETS : MARKETS.filter(item => item.key !== "rushingYards");
           for (const item of markets) {
             const defenseRows = (data.defenses || []).filter(row => row.position === player.position && Number.isFinite(Number(row[item.key])));
-            const ordered = defenseRows.slice().sort((a,b) => Number(b[item.key])-Number(a[item.key]));
+            const ordered = defenseRows.slice().sort((a,b) => Number(a[item.key])-Number(b[item.key]));
             const allowance = ordered.find(row => String(row.teamId) === String(defense.id));
             if (!allowance) continue;
             const rank = ordered.findIndex(row => String(row.teamId) === String(defense.id)) + 1;
@@ -308,14 +308,14 @@ export default function NFLDashboard({ view = "home" } = {}) {
               ? snapSharePct >= 55 || touchSharePct >= 20 || touches >= 12 || derivedTouches >= 12
               : targetSharePct >= 18 || routeParticipationPct >= 70;
             const environmentPass = isBack || (game.startingQbVerified === true && game.weatherVerified === true && game.weatherRisk !== true);
-            const qualified = rank <= 10 && roleMetricAvailable && rolePass && environmentPass;
-            const missReason = rank > 10 ? "DvP #" + (33 - rank) + "/32" :
+            const qualified = ordered.length === 32 && rank >= 21 && roleMetricAvailable && rolePass && environmentPass;
+            const missReason = ordered.length !== 32 ? "Incomplete defense sample" : rank < 21 ? "DvP #" + rank + "/32" :
               !roleMetricAvailable ? "L3 share N/A" :
               !rolePass ? "Low L3 role share" :
               !environmentPass ? "Starting QB / weather risk not verified" : "";
             const hasL3Data = Number.isFinite(snapSharePct) || Number.isFinite(targetSharePct) || Number.isFinite(routeParticipationPct) || Number.isFinite(touchSharePct);
             const volumeScore = isBack ? Math.max(0, Math.min(1, touchesPerGame / 18)) : Math.max(0, Math.min(1, safeNumber(targetsPerGame) / 8));
-            const dvpPct = Math.max(0, Math.min(1, (32 - rank) / 31));
+            const dvpPct = Math.max(0, Math.min(1, (rank - 1) / 31));
             const l5Form = player.windows?.L5?.[item.key + "HitRate"] != null
               ? Math.max(0, Math.min(1, Number(player.windows.L5[item.key + "HitRate"])))
               : Math.max(0, Math.min(1, (Number(l5) || 0) / 70));
@@ -423,7 +423,7 @@ if (selectedProfileTeamId && view !== "props") return <div className="nfl-dashbo
               <div className="nfl-market-team"><div style={{display:"flex",alignItems:"center",gap:9}}><div><button type="button" className="nfl-team-open-profile" style={{textDecoration:"underline",textDecorationThickness:"1px",textUnderlineOffset:"3px"}} onClick={()=>{setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}>{team.name|| (isAway?"Away":"Home")}</button><small>{isAway?"AWAY":"HOME"}{(isAway?projection?.awayPoints:projection?.homePoints) != null ? " · PROJ " + (isAway?projection.awayPoints:projection.homePoints) : ""}</small></div></div><strong>{isAway?(markets?.awaySpread??"—"):(markets?.homeSpread??"—")}</strong><strong>{isAway?(markets?.awayMoneyline??"—"):(markets?.homeMoneyline??"—")}</strong><strong>{markets?.total?(isAway?"O ":"U ")+markets.total:"—"}</strong></div>
               <div className="nfl-card-team-slot">
                 <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b>{row?.qualified?<span className="nfl-tier-qualified">QUALIFIED</span>:<span className="nfl-tier-best">BEST AVAILABLE</span>}</div>
-                {row?<div className="nfl-card-lead" role="button" tabIndex={0} aria-label={`Analyze ${row.player} ${row.market} over`} onClick={()=>{try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}} style={{cursor:"pointer"}}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{33-row.defenseRank}/32 {row.defenseRank<=10?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{row.l3Share!==null&&<small>{row.l3ShareLabel} {row.l3Share.toFixed(1)}%</small>}{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}<small style={{fontWeight:800,color:"#0369a1",marginTop:4}}>TAP TO ANALYZE THIS PLAY →</small></div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible player with a verified FanDuel pregame Over line and odds. No pick will be shown."}</div>}
+                {row?<div className="nfl-card-lead" role="button" tabIndex={0} aria-label={`Analyze ${row.player} ${row.market} over`} onClick={()=>{try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}} style={{cursor:"pointer"}}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{row.defenseRank}/32 {row.defenseRank>=21?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{row.l3Share!==null&&<small>{row.l3ShareLabel} {row.l3Share.toFixed(1)}%</small>}{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}<small style={{fontWeight:800,color:"#0369a1",marginTop:4}}>TAP TO ANALYZE THIS PLAY →</small></div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible player with a verified FanDuel pregame Over line and odds. No pick will be shown."}</div>}
               </div>
               {row&&["WR","TE","RB","FB"].includes(row.position)&&<NFLScoutingSheet name={row.player} position={row.position} team={team.abbreviation} opponent={(index===0?home:away).abbreviation} compact/>}
               <NFLTeamSoftSpots team={team} opponent={index===0?home:away} data={data} injuryData={injuryData} />
@@ -454,7 +454,7 @@ if (selectedProfileTeamId && view !== "props") return <div className="nfl-dashbo
     </section>}
 
     <section className="nfl-section">
-      <div className="nfl-section-head"><div><div className="eyebrow">DVP + PLAYER FORM</div><h3>Best DvP value on today's slate</h3></div><span className="nfl-count">Softest 10 defenses only</span></div>
+      <div className="nfl-section-head"><div><div className="eyebrow">DVP + PLAYER FORM</div><h3>Best DvP value on today's slate</h3></div><span className="nfl-count">Softest 12 defenses only</span></div>
       <p className="nfl-intro">Only current-roster players with recent game and role evidence plus an explicit ESPN Active, Healthy or Available status are eligible. Missing or unrecognized availability is treated as unverified and excluded. OUT, doubtful, questionable, injured-reserve, PUP, suspended and inactive players are excluded. A matchup is not promoted as a bet unless a current FanDuel line and price are verified.</p>
       {visibleMatchupResearch.length ? <div className="nfl-research-list">{visibleMatchupResearch.slice(0,24).map((row,index)=><article className="nfl-research-card" key={row.gameId+"-"+row.playerId+"-"+row.marketKey}>
         <div className="nfl-research-top"><b>#{index+1} · {row.player}</b><span>{row.position} · {row.team} vs {row.opponent}</span></div>
