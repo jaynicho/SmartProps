@@ -11,7 +11,9 @@ export function buildInjuryImpact({ player, roster = [], season = [], injuries =
   const injuryRows = (injuries || []).flatMap(group => (group.injuries || []).map(item => ({
     item, team: group.team?.displayName || group.team?.name || group.team_name || group.team || ""
   })));
-  const own = injuryRows.find(row => norm(row.item.athlete?.displayName) === targetName)?.item || null;
+  const own = injuryRows.find(row => targetName && team &&
+    normalizeDvpTeam(row.team) === normalizeDvpTeam(team) &&
+    norm(row.item.athlete?.displayName) === targetName)?.item || null;
   const absences = injuryRows.filter(row =>
     normalizeDvpTeam(row.team) === normalizeDvpTeam(team) &&
     statusRisk(row.item.status) &&
@@ -24,6 +26,8 @@ export function buildInjuryImpact({ player, roster = [], season = [], injuries =
     const peers = roster.filter(p =>
       normalizeDvpTeam(p.team) === normalizeDvpTeam(team) &&
       p.id !== absentRoster?.id &&
+      !injuryRows.some(row => normalizeDvpTeam(row.team) === normalizeDvpTeam(team) &&
+        norm(row.item.athlete?.displayName) === norm(p.name) && statusRisk(row.item.status)) &&
       absentPos && String(p.position || "").toUpperCase() === absentPos
     ).map(p => {
       const profile = season.find(s => norm(s.player) === norm(p.name));
