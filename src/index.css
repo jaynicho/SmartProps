@@ -3516,3 +3516,16 @@
 /* Selected matchup: two offense/defense cards on desktop, stacked on phones */
 #root .sp-pro-workspace .sp-matchup-sides {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:700px){#root .sp-pro-workspace .sp-matchup-sides {grid-template-columns:1fr}}
+
+/* NFL matchup cards: shared light research workspace */
+#root .sp-pro-workspace .sp-nfl-matchup {min-width:0;padding:16px;border:1px solid #dce4ee!important;border-radius:16px!important;background:#fff!important;color:#17263c!important}
+#root .sp-pro-workspace .sp-nfl-matchup .nfl-game-meta {color:#52647b;font-size:12px;font-weight:700}
+#root .sp-pro-workspace .sp-nfl-matchup .nfl-matchup-title {padding:12px 0;border-bottom:1px solid #dce4ee}
+#root .sp-pro-workspace .sp-nfl-matchup .nfl-team-open-profile {color:#1d4ed8}
+#root .sp-pro-workspace .sp-nfl-matchup .nfl-card-team-slot {background:#f5f8fc;border:1px solid #dce4ee;border-radius:12px;padding:12px;margin:10px 0}
+#root .sp-pro-workspace .sp-nfl-matchup .nfl-card-team-heading {color:#17263c;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#root .sp-pro-workspace .sp-nfl-matchup .nfl-card-lead {color:#17263c;background:#fff;border:1px solid #dce4ee;border-radius:10px;padding:12px}
+#root .sp-pro-workspace .sp-nfl-matchup .nfl-card-lead:focus-visible {outline:2px solid #2563eb;outline-offset:2px}
+#root .sp-pro-workspace .sp-nfl-matchup .nfl-softspot-panel {background:#f5f8fc;border:1px solid #dce4ee;border-radius:12px}
+#root .sp-pro-workspace .sp-nfl-matchup .nfl-market-head {color:#64748b}
+@media(max-width:600px){#root .sp-pro-workspace .sp-nfl-matchup {padding:10px} #root .sp-pro-workspace .sp-nfl-matchup .nfl-card-team-slot {padding:9px}}
