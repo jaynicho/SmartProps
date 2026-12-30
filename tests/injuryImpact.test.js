@@ -29,3 +29,26 @@ test("missing logs do not manufacture a minutes projection", () => {
   assert.equal(result.teammateAbsences[0].candidates[0].avgMinutesL5,null);
   assert.equal(result.teammateAbsences[0].candidates[0].evidence,"limited_or_missing_game_logs");
 });
+
+test("injury status is scoped to the player's team and risky peers are excluded", () => {
+  const result = buildInjuryImpact({
+    player: {name:"Player A",team:"Boston Celtics"},
+    roster: [
+      {id:"1",name:"Player A",team:"Boston Celtics",position:"G"},
+      {id:"2",name:"Absent Guard",team:"Boston Celtics",position:"G"},
+      {id:"3",name:"Risky Guard",team:"Boston Celtics",position:"G"},
+      {id:"4",name:"Healthy Guard",team:"Boston Celtics",position:"G"}
+    ],
+    injuries: [
+      {team:"New York Knicks",injuries:[{status:"Out",athlete:{displayName:"Player A"}}]},
+      {team:"Boston Celtics",injuries:[
+        {status:"Out",athlete:{displayName:"Absent Guard"}},
+        {status:"Questionable",athlete:{displayName:"Risky Guard"}}
+      ]}
+    ]
+  });
+  assert.equal(result.ownInjury,null);
+  const candidates = result.teammateAbsences.find(row=>row.absent==="Absent Guard").candidates;
+  assert.equal(candidates.some(p=>p.name==="Risky Guard"),false);
+  assert.equal(candidates.some(p=>p.name==="Healthy Guard"),true);
+});
