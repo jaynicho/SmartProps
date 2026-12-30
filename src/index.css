@@ -3421,3 +3421,67 @@
  #root .sp-app .nfl-research-list,
  #root .sp-app .pm-home .pm-player-grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
 }
+
+/* Shared professional workspace: one visual system for both leagues. */
+#root .sp-pro-workspace {
+ --sp-surface:#fff; --sp-canvas:#f3f6fa; --sp-ink:#17263c;
+ --sp-muted:#64748b; --sp-line:#dce4ee; --sp-blue:#2563eb;
+ background:var(--sp-canvas)!important; color:var(--sp-ink)!important;
+}
+#root .sp-pro-workspace .sp-topbar {
+ background:#fff!important; color:var(--sp-ink)!important;
+ border-bottom:1px solid var(--sp-line)!important;
+ box-shadow:0 1px 3px #14243b0a!important;
+}
+#root .sp-pro-workspace .sp-brand-mark {
+ background:#2563eb!important; color:white!important; border-radius:10px!important;
+}
+#root .sp-pro-workspace .sp-datebar {
+ background:#fff!important; border-bottom:1px solid var(--sp-line)!important;
+ color:var(--sp-ink)!important; padding:10px 16px!important;
+}
+#root .sp-pro-workspace .sp-sport-switch {
+ background:#edf2f8!important; border:1px solid var(--sp-line);
+}
+#root .sp-pro-workspace .sp-sport-switch button[aria-pressed="true"] {
+ background:#2563eb!important; color:white!important;
+}
+#root .sp-pro-workspace .sp-sport-switch button[aria-pressed="false"] {
+ color:#475569!important;
+}
+#root .sp-pro-workspace .sp-sidebar {
+ background:#fff!important; border:1px solid var(--sp-line)!important;
+ box-shadow:0 2px 8px #14243b08!important;
+}
+#root .sp-pro-workspace .sp-nav-item {color:#475569!important;border-radius:8px!important}
+#root .sp-pro-workspace .sp-nav-item.active {
+ background:#e8f0ff!important; color:#1d4ed8!important; font-weight:750!important;
+}
+#root .sp-pro-workspace .sp-main {color:var(--sp-ink)!important}
+#root .sp-pro-workspace .panel,
+#root .sp-pro-workspace .nfl-section,
+#root .sp-pro-workspace .nfl-research-card,
+#root .sp-pro-workspace .pm-player-card,
+#root .sp-pro-workspace .pm-game-card,
+#root .sp-pro-workspace .nfl-game-card {
+ background:var(--sp-surface)!important; border:1px solid var(--sp-line)!important;
+ border-radius:12px!important; box-shadow:0 2px 8px #14243b08!important;
+}
+#root .sp-pro-workspace .hero,
+#root .sp-pro-workspace .nfl-section-head {
+ color:var(--sp-ink)!important;
+}
+#root .sp-pro-workspace .sp-bottom-nav {
+ background:#fff!important; border-top:1px solid var(--sp-line)!important;
+ box-shadow:0 -2px 12px #14243b0d!important;
+}
+#root .sp-pro-workspace .sp-bottom-nav button {color:#64748b!important}
+#root .sp-pro-workspace .sp-bottom-nav button.active {color:#2563eb!important}
+#root .sp-pro-workspace .sp-game-ticker button {
+ background:#fff!important; border:1px solid var(--sp-line)!important;
+ color:var(--sp-ink)!important; border-radius:10px!important;
+}
+@media(max-width:800px){
+ #root .sp-pro-workspace .sp-datebar {padding:8px 10px!important}
+ #root .sp-pro-workspace .sp-main {padding-top:12px!important}
+}
