@@ -3699,3 +3699,15 @@
 .sp-player-injury{display:grid;gap:5px;padding:13px 15px;border:1px solid #efd9c7;border-radius:12px;background:#fffaf5;color:#94633f}.sp-player-injury b{font-size:9px;letter-spacing:.08em}.sp-player-injury span{font-size:11px}.sp-player-switch-player{display:grid;gap:10px}.sp-player-switch-player>b{color:#294a69;font-size:12px}.sp-player-switch-player>div{display:flex;flex-wrap:wrap;gap:7px}.sp-player-switch-player button{padding:7px 9px;border:1px solid #e0e7ef;border-radius:8px;background:#f8fafc;color:#355572;font-size:9px}.sp-player-switch-player button span{margin-left:4px;color:#8b9aaa}
 @media(max-width:900px){.sp-player-analysis-grid{grid-template-columns:1fr}.sp-player-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.sp-player-hero{align-items:flex-start;gap:12px;padding:15px}.sp-player-photo-v2{flex-basis:76px;width:76px;height:86px}.sp-player-team-mark{min-width:40px}.sp-player-team-mark img{width:37px;height:37px}.sp-player-identity-v2 h1{font-size:22px}.sp-player-identity-v2 p{font-size:10px}.sp-player-tags span{font-size:7px}.sp-player-switch{grid-template-columns:1fr 1fr}.sp-player-switch label{display:none}.sp-player-switch select{width:100%}.sp-player-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-player-metrics>div:last-child{grid-column:span 2}.sp-player-section-title{align-items:flex-start}.sp-player-section-title h2{font-size:18px}.sp-player-hit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-player-evidence,.sp-player-panel{padding:12px}.sp-player-back span{font-size:7px}}
+
+
+/* Compact NBA home: remove oversized intro and redundant metric tiles. */
+.sp-home-v2{gap:15px}
+.sp-home-welcome-compact{align-items:center;padding:12px 16px;border-radius:13px;box-shadow:none;background:#fff}
+.sp-home-welcome-compact h1{margin:2px 0 0;font-size:21px;letter-spacing:-.03em}
+.sp-home-date-inline{color:#6e8298;font-size:11px;font-weight:750;white-space:nowrap}
+.sp-home-date-inline i{padding:0 3px;color:#a0adba;font-style:normal}
+.sp-home-welcome-compact .sp-v2-kicker{font-size:8px;letter-spacing:.1em}
+.sp-home-section{gap:9px}
+.sp-v2-section-head h2{margin:1px 0;font-size:19px}
+@media(max-width:600px){.sp-home-v2{gap:12px}.sp-home-welcome-compact{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px}.sp-home-welcome-compact h1{font-size:18px}.sp-home-date-inline{font-size:10px}.sp-v2-section-head h2{font-size:17px}}
