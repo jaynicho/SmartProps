@@ -237,3 +237,34 @@
   .fg-home .fg-performance { grid-template-columns: minmax(0, 1fr) 30%; }
   .fg-home .fg-plot { height: 52px; }
 }
+
+/* Mobile home: one 8px gutter, no nested inset. */
+@media (max-width: 600px) {
+  .fg-home.sp-nfl-home-v2 {
+    width:100%; max-width:none; padding-inline:8px !important;
+  }
+  .fg-home .sp-research-workspace,
+  .fg-home .fg-centre,
+  .fg-home .nfl-section[aria-label="NFL player research"] {
+    width:100%; max-width:none; margin-inline:0 !important;
+    padding-inline:0 !important; box-sizing:border-box;
+  }
+  .fg-home .fg-match, .fg-home .fg-prop, .fg-home .fg-info,
+  .fg-home .fg-props, .fg-home .fg-team-tabs, .fg-home .fg-section-title {
+    width:100%; min-width:0; box-sizing:border-box;
+  }
+  .fg-home .fg-prop, .fg-home .fg-match { padding:8px; }
+  .fg-home .fg-section-title {
+    display:flex; align-items:center; justify-content:space-between;
+    gap:6px; flex-wrap:wrap;
+  }
+  .fg-home .fg-section-title label {
+    display:inline-flex; flex:0 0 auto; align-items:center;
+    gap:5px; margin-left:auto; white-space:nowrap; cursor:pointer;
+  }
+  .fg-home .fg-section-title input {
+    order:0; flex:0 0 24px; width:24px; height:13px;
+    margin:0; position:relative;
+  }
+  .fg-home .fg-props { display:grid; gap:8px; }
+}
