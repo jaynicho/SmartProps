@@ -393,7 +393,7 @@ if (selectedProfileTeamId && view !== "props") return <div className="nfl-dashbo
           </div>
         </section>)}
       </div>
-      {displayedGames.length ? <div className="nfl-game-grid">{displayedGames.map(game=>{
+      {displayedGames.length ? <div className="nfl-game-grid sp-v2-game-grid">{displayedGames.map(game=>{
         const away=game.awayTeam||{},home=game.homeTeam||{},markets=game.odds||null,projection=game.projection||null;
         const gameRows=matchupResearch.filter(row=>String(row.gameId)===String(game.id));
         const gameLeads=[away,home].map(team=>{
@@ -418,7 +418,7 @@ if (selectedProfileTeamId && view !== "props") return <div className="nfl-dashbo
           return eligiblePool.slice().sort((a,b)=>b.fallbackScore-a.fallbackScore ||
             (b.touchesPerGame||b.targetsPerGame||0)-(a.touchesPerGame||a.targetsPerGame||0))[0];
         }).filter(Boolean);
-        return <article className="nfl-game-card nfl-matchup-card sp-nfl-matchup" key={game.id}>
+        return <article className="nfl-game-card nfl-matchup-card sp-nfl-matchup sp-v2-game-card" key={game.id}>
           <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
           <div className="nfl-matchup-title"><b style={{display:"flex",alignItems:"center",gap:8}}><button type="button" className="nfl-team-open-profile" onClick={()=>{setSelectedProfileTeamId(String(away.id));window.scrollTo({top:0,behavior:"instant"});}}>{teamLogoUrl(away)&&<img src={teamLogoUrl(away)} alt="" style={{width:64,height:64,minWidth:64,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{away.abbreviation||away.name||"AWAY"}</button><span>@</span><button type="button" className="nfl-team-open-profile" onClick={()=>{setSelectedProfileTeamId(String(home.id));window.scrollTo({top:0,behavior:"instant"});}}>{teamLogoUrl(home)&&<img src={teamLogoUrl(home)} alt="" style={{width:64,height:64,minWidth:64,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{home.abbreviation||home.name||"HOME"}</button></b><small>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</small></div>
           <div className="nfl-market-head"><span>TEAM / PROJ</span><span>SPREAD</span><span>ML</span><span>TOTAL</span></div>
