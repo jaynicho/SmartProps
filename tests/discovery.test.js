@@ -173,10 +173,13 @@ test("live discovery board preserves #1 tough versus #30 soft DvP direction and 
     ...makePositionDefense("PG", "Team B", 1, 0),
     ...makePositionDefense("PF", "Team A", 30, 0),
   ];
+  const balancedSeasonPlayers = seasonPlayers.map(player =>
+    player.player === "Beta Forward" ? { ...player, rebounds_l10: 10 } : player
+  );
   const board = buildDiscoveryBoard({
     odds: lines,
     roster,
-    seasonPlayers,
+    seasonPlayers: balancedSeasonPlayers,
     positionDefense: rankRows,
     playerPositions,
   });
