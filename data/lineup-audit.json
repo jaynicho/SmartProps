@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-31T17:59:49.983823+00:00",
+  "generatedAt": "2026-12-31T18:45:58.917755+00:00",
   "slateDate": "2026-12-31",
   "summary": {
     "gamesTotal": 9,
-    "gamesConfirmed": 0,
-    "gamesPending": 9,
+    "gamesConfirmed": 1,
+    "gamesPending": 8,
     "gamesErrored": 0
   },
   "games": [
@@ -12,25 +12,37 @@
       "matchKey": "2026-12-31_SA@CHA",
       "espnGameId": "401910226",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "CHA",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Moussa Diabate",
+          "Brandon Miller",
+          "Naz Reid",
+          "Dennis Schroder",
+          "Grayson Allen"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "SA",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Julian Champagnie",
+          "Victor Wembanyama",
+          "Devin Vassell",
+          "Stephon Castle",
+          "Dylan Harper"
+        ],
+        "error": null
       }
     },
     {
