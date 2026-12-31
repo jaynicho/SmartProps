@@ -37,7 +37,7 @@ jobs:
         run: python scripts/refresh_nba_dvp.py
       - name: Commit updated snapshot
         run: |
-          git add data/nba.json data/nba_dvp_games.json
+          git add data/nba.json data/nba_dvp_games.json data/lineup-audit.json
           if git diff --cached --quiet; then
             echo "No data changes."
             exit 0
