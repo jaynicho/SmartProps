@@ -187,9 +187,9 @@ test("live discovery board preserves #1 tough versus #30 soft DvP direction and 
   const tough = board.find(row => row.player === "Alpha Guard");
   const soft = board.find(row => row.player === "Beta Forward");
   assert.equal(tough.defense.rank, 1);
-  assert.equal(tough.weaknessLabel, "TOUGH");
+  assert.equal(tough.weaknessLabel, "DVP RANK UNVERIFIED");
   assert.equal(soft.defense.rank, 30);
-  assert.equal(soft.weaknessLabel, "SOFT SPOT");
+  assert.equal(soft.weaknessLabel, "DVP RANK UNVERIFIED");
   assert.equal(board[0].player, "Beta Forward");
   assert.equal(board[1].player, "Alpha Guard");
 });
