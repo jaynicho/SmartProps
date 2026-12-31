@@ -82,15 +82,25 @@ export default function NFLGameCentre({data,injuryData,groups,game,filter,setFil
   </>}
   <section className="fg-dvp-summary" aria-label="DVP and soft spots summary">
    <div className="fg-dvp-heading"><span>DVP &amp; SOFT SPOTS SUMMARY</span><small>BALTIMORE @ CINCINNATI</small></div>
-   <div className="fg-dvp-grid">
-    <article><b>BAL TEs vs CIN</b><strong className="fg-dvp-rank">#1 SOFT SPOT</strong><p>Cincinnati allows 73.8 receiving yards per game to tight ends — the most in the NFL.</p><small>Play angle: BAL tight ends Isaiah Likely / Mark Andrews Over receiving yards or receptions.</small></article>
-    <article><b>CIN WRs vs BAL</b><strong className="fg-dvp-rank">SOFT SPOT</strong><p>Baltimore allows 162 receiving yards per game to wide receivers, 7th-most.</p><small>Play angle: Pass-heavy funnel for Tee Higgins and Ja’Marr Chase Over receiving yards.</small></article>
-    <article><b>Both QBs · Pass-game edge</b><strong className="fg-dvp-rank">PASS FUNNEL</strong><p>Cincinnati allows 246 passing yards per game; Baltimore allows 244. Both rank among the NFL’s most generous pass defenses.</p><small>Play angle: Over passing yards for either quarterback.</small></article>
-    <article><b>RBs · Caution</b><strong className="fg-dvp-tough">TOUGH MATCHUP</strong><p>Baltimore allows 82 rushing yards per game; Cincinnati allows 89.</p><small>Play angle: Straight rushing-yard Overs carry more risk than passing and receiving props.</small></article>
+   <div className="fg-dvp-team">
+    <div className="fg-dvp-team-heading"><b>BALTIMORE RAVENS</b><span>OFFENSE vs CINCINNATI DEFENSE</span></div>
+    <div className="fg-dvp-grid">
+     <article><b>TEs vs CIN</b><strong className="fg-dvp-rank">#1 SOFT SPOT</strong><p>Cincinnati allows 73.8 receiving yards per game to tight ends — the most in the NFL.</p><small>Play angle: Isaiah Likely / Mark Andrews Over receiving yards or receptions.</small></article>
+     <article><b>QB passing vs CIN</b><strong className="fg-dvp-rank">PASSING EDGE</strong><p>Cincinnati allows 246 passing yards per game, creating a favorable passing-yard matchup.</p><small>Play angle: Baltimore quarterback passing yards Over.</small></article>
+     <article><b>RBs vs CIN</b><strong className="fg-dvp-tough">TOUGH MATCHUP</strong><p>Cincinnati allows 89 rushing yards per game.</p><small>Play angle: Be cautious with Baltimore running-back rushing-yard Overs.</small></article>
+    </div>
+   </div>
+   <div className="fg-dvp-team">
+    <div className="fg-dvp-team-heading"><b>CINCINNATI BENGALS</b><span>OFFENSE vs BALTIMORE DEFENSE</span></div>
+    <div className="fg-dvp-grid">
+     <article><b>WRs vs BAL</b><strong className="fg-dvp-rank">SOFT SPOT</strong><p>Baltimore allows 162 receiving yards per game to wide receivers, 7th-most in the NFL.</p><small>Play angle: Tee Higgins / Ja’Marr Chase Over receiving yards.</small></article>
+     <article><b>QB passing vs BAL</b><strong className="fg-dvp-rank">PASSING EDGE</strong><p>Baltimore allows 244 passing yards per game, among the league’s most generous pass defenses.</p><small>Play angle: Cincinnati quarterback passing yards Over.</small></article>
+     <article><b>RBs vs BAL</b><strong className="fg-dvp-tough">TOUGH MATCHUP</strong><p>Baltimore allows 82 rushing yards per game.</p><small>Play angle: Be cautious with Cincinnati running-back rushing-yard Overs.</small></article>
+    </div>
    </div>
    <div className="fg-dvp-filters" role="group" aria-label="Filter best value picks">
     {[["all","All Picks"],["bal-te","BAL TEs vs CIN"],["cin-wr","CIN WRs vs BAL"],["qb","QB Pass Funnel"],["rb","RB Caution"]].map(([key,label])=><button type="button" key={key} aria-pressed={softFilter===key} onClick={()=>setSoftFilter(key)}>{label}</button>)}
    </div>
-  </section>
+  </section>>
  </section>
 }
