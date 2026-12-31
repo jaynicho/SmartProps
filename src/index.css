@@ -3733,3 +3733,14 @@
 .sp-research-card-action:hover{background:#bae6fd}
 .nfl-research-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
 @media(max-width:600px){.sp-research-card{padding:12px}.sp-research-card-head strong{font-size:16px}.sp-research-card-metrics{gap:6px}.sp-research-card-action{min-height:42px}}
+
+/* Six-item mobile navigation and compact global sport switch. */
+.sp-datebar-nfl{justify-content:center}
+.sp-datebar-nfl>b{display:none}
+.sp-datebar-nfl .sp-sport-switch{width:100%;max-width:520px;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sp-datebar-nfl .sp-sport-switch button{width:100%}
+.sp-top-actions .sp-refresh{width:36px;height:36px;min-width:36px;display:grid;place-items:center;padding:0}
+.sp-bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+.sp-bottom-nav button{min-width:0;padding-left:2px;padding-right:2px}
+.sp-bottom-nav button small{font-size:9px;white-space:nowrap}
+@media(max-width:380px){.sp-bottom-nav button small{font-size:8px}.sp-bottom-nav button span{font-size:15px}}
