@@ -157,8 +157,9 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const rankedDefense = defenseRows.slice().sort((a,b)=>Number(b[activeMarket])-Number(a[activeMarket]));
   const opponentDefense = rankedDefense.find(r=>String(r.teamId)===String(opponentTeam?.id));
   const defenseRank = opponentDefense ? rankedDefense.findIndex(r=>r.teamId===opponentDefense.teamId)+1 : null;
-  const event = (propData?.events||[]).find(e=>String(e.gameId)===String(upcomingGame?.id));
-  const fdLine = (event?.outcomes||[]).find(o=>o.market===activeMarket&&(normalizeId(o.playerId)===normalizeId(player?.playerId)||normalize(o.player)===normalize(player?.player))&&String(o.side||"").toLowerCase()==="over" && o.line!=null && Number.isFinite(Number(o.line)) && o.odds!=null && Number.isFinite(Number(o.odds)) && Number(o.odds)>=-200 && Number(o.odds)!==0) || null;
+  const lineMatchesPlayer = o => o.market===activeMarket && (normalizeId(o.playerId)===normalizeId(player?.playerId) || normalize(o.player)===normalize(player?.player)) && String(o.side||"Over").toLowerCase()==="over" && o.line!=null && Number.isFinite(Number(o.line));
+  const event = (propData?.events||[]).find(e=>String(e.gameId)===String(upcomingGame?.id)) || (propData?.events||[]).find(e=>(e.outcomes||[]).some(lineMatchesPlayer));
+  const fdLine = (event?.outcomes||[]).find(lineMatchesPlayer) || null;
   const withCombined = g => {
     const valid = v => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v));
     return {...g, rushReceivingYards:valid(g.rushingYards)&&valid(g.receivingYards)?Number(g.rushingYards)+Number(g.receivingYards):null};
