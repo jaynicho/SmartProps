@@ -36,13 +36,32 @@ function Card({row,open}){
   <button className="fg-analyze" onClick={open}>→ Tap to Analyze This Play</button>
  </article>
 }
+// Older snapshots lack week metadata. Use the first regular-season game as the Thursday week anchor.
+function gameWeek(game, data) {
+ const explicit = game?.week ?? data?.meta?.week ?? data?.week;
+ if (Number(explicit) > 0) return Number(explicit);
+ const dates = (data?.slateGames || []).map(g => Date.parse(g.date)).filter(Number.isFinite);
+ const current = Date.parse(game?.date);
+ if (!dates.length || !Number.isFinite(current)) return null;
+ const day = 86400000, first = Math.min(...dates);
+ const torontoDay = t => {
+   const parts = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Toronto", year:"numeric", month:"numeric", day:"numeric"}).formatToParts(new Date(t));
+   const get = type => Number(parts.find(p => p.type === type)?.value);
+   return Date.UTC(get("year"), get("month")-1, get("day"));
+ };
+ const start = torontoDay(first);
+ const thursday = start - ((new Date(start).getUTCDay()+3)%7)*day;
+ const week = Math.floor((torontoDay(current)-thursday)/(7*day))+1;
+ return week >= 1 && week <= 18 ? week : null;
+}
 export default function NFLGameCentre({data,injuryData,groups,game,filter,setFilter,selectedId,setSelectedId,teamView,setTeamView,rows,weather,stadiums,pricedOnly,setPricedOnly,openProfile,openTeam}){
  const away=game?.awayTeam||{},home=game?.homeTeam||{},m=game?.odds||null;
  const implied=side=>num(m?.total)!==null&&num(m?.awaySpread)!==null?(Number(m.total)+(side==="away"?-Number(m.awaySpread):Number(m.awaySpread)))/2:null;
  const w=game?weather[String(game.id)]:null,stad=stadiums[game?.venue];
+ const week=gameWeek(game,data);
  const options=[["Both","Both Teams"],[away.abbreviation||"Away",(away.name||"Away").split(" ").pop()+" ("+(away.abbreviation||"AWAY")+")"],[home.abbreviation||"Home",(home.name||"Home").split(" ").pop()+" ("+(home.abbreviation||"HOME")+")"],["Intel","Matchup Intel"]];
  return <section className="fg-centre">
-  <div className="fg-heading"><span className="fg-heading-icon">🏈</span><strong>NFL Game Centre</strong>{(game?.week??data?.meta?.week??data?.week)!=null&&<span>WEEK {game?.week??data?.meta?.week??data?.week}</span>}</div>
+  <div className="fg-heading"><span className="fg-heading-icon">🏈</span><strong>NFL Game Centre</strong>{week!=null&&<span>WEEK {week}</span>}</div>
   <div className="fg-tabs">{[["Today","Today"],["Next","Upcoming"]].map(([k,l])=><button key={k} className={filter===k?"active":""} onClick={()=>setFilter(k)}><CalendarDays size={13}/>{l}</button>)}</div>
   {groups.filter(g=>filter!=="Today"||g.games.length>1).map(g=><div className="fg-group" key={g.label}><div className="fg-date">{g.label}</div><div className="fg-games">{g.games.map(x=><button key={x.id} className={String(x.id)===String(selectedId)?"active":""} onClick={()=>{setSelectedId(String(x.id));setTeamView("Both")}}><Logo team={x.awayTeam}/>{x.awayTeam?.abbreviation} @ <Logo team={x.homeTeam}/>{x.homeTeam?.abbreviation}</button>)}</div></div>)}
   {!game?<p className="fg-empty">No {filter==="Today"?"games today":"upcoming games"} in the current schedule.</p>:<>
