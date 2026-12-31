@@ -208,3 +208,32 @@
 .fg-home .fg-analyze{background:#f0f2f5;color:#263244;border:1px solid #d4d9df;border-radius:5px;padding:5px;font-size:10px!important;margin-top:4px}
 .fg-home .nfl-section[aria-label="NFL player research"]{padding:4px 8px 8px;background:#f3f5f8}
 @media(max-width:360px){.fg-home .fg-team-tabs button{font-size:8px;padding:4px 3px}.fg-home .fg-line{font-size:14px}.fg-home .fg-line small{font-size:9px}}
+
+/* Let the NFL home content use the available viewport, without a fixed phone-width gutter. */
+.fg-home .sp-research-workspace,
+.fg-home .fg-centre,
+.fg-home .nfl-section[aria-label="NFL player research"] {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  box-sizing: border-box;
+}
+.fg-home .fg-centre {
+  padding-inline: clamp(8px, 2.5vw, 20px);
+}
+.fg-home .fg-match,
+.fg-home .fg-prop,
+.fg-home .fg-info,
+.fg-home .fg-props,
+.fg-home .fg-team-tabs,
+.fg-home .fg-section-title {
+  width: 100%;
+  box-sizing: border-box;
+}
+.fg-home .nfl-section[aria-label="NFL player research"] {
+  padding-inline: clamp(8px, 2.5vw, 20px) !important;
+}
+@media (min-width: 700px) {
+  .fg-home .fg-performance { grid-template-columns: minmax(0, 1fr) 30%; }
+  .fg-home .fg-plot { height: 52px; }
+}
