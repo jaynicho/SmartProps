@@ -63,6 +63,18 @@ export default function UnifiedPlayerResearch({chartRange:chartRangeProp,onChart
 </section>;
  return <section className="pm-panel pm-unified-research">
   <div className="pm-panel-head"><div><span className="eyebrow">PLAYER RESEARCH</span><h3>{player.player} · Game log & matchup</h3></div><span className="pm-panel-meta">{player.team} · {player.position||"POSITION N/A"}</span></div>
+  {String(player.sport||"").toUpperCase()!=="NFL" && <div className="pm-unified-dvp" style={{marginBottom:12,background:"#f1f5f9",color:"#172b4d",border:"1px solid #cbd5e1",borderRadius:12,padding:12}}>
+   <div style={{fontSize:11,fontWeight:700,color:"#2459a6",letterSpacing:1}}>NBA SCOUTING REPORT</div>
+   <div style={{fontSize:20,fontWeight:800,margin:"4px 0"}}>{player.player}</div>
+   <div style={{fontSize:13,marginBottom:10}}>{player.team} · {player.position||"Position unavailable"} · {opponent?"vs "+opponent:"Opponent unavailable"}</div>
+   <div className="pm-unified-hitrow">
+    <div className="pm-chart-sample-card"><small>FANDUEL LINE</small><b>{num(line)===null?"—":line}</b><span>{selected.label}</span></div>
+    <div className="pm-chart-sample-card"><small>OVER PRICE</small><b>{odds==null||odds===""?"—":String(odds)}</b><span>FanDuel</span></div>
+    <div className="pm-chart-sample-card"><small>L10 AVG</small><b>{fmt(avg(allGames.slice(0,10)))}</b><span>Recent form</span></div>
+    <div className="pm-chart-sample-card"><small>L10 OVER</small><b>{num(line)!==null&&h10?.pct!=null?h10.pct+"%":"—"}</b><span>At selected line</span></div>
+   </div>
+   {num(line)!==null && avg(allGames.slice(0,10))!==null && <p style={{fontSize:13,marginBottom:0}}>Recent average is {Math.abs(avg(allGames.slice(0,10))-num(line)).toFixed(1)} {avg(allGames.slice(0,10))>=num(line)?"above":"below"} the FanDuel line.</p>}
+  </div>}
   <div className="pm-unified-kpis">
    <div><small>SEASON AVG</small><b>{fmt(player.season_averages?.[market]??avg(allGames))}</b></div><div><small>L5 AVG MIN</small><b>{fmt(mins(allGames.slice(0,5)))}</b></div><div><small>L10 AVG MIN</small><b>{fmt(mins(allGames.slice(0,10)))}</b></div><div><small>SEASON MPG</small><b>{fmt(player.season_averages?.minutes??mins(allGames))}</b></div>
   </div>
