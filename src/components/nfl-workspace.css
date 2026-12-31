@@ -48,3 +48,43 @@
 .sp-nfl-home-v2 .nfl-team-prop-group{padding:8px!important}
 .sp-nfl-home-v2 .nfl-game-picker button{padding:5px 3px!important;gap:3px!important}
 }
+
+/* Compact NFL matchup cards and verified opportunity metrics. */
+.sp-nfl-home-v2 .nfl-game-meta{gap:8px;padding:0 2px;font-size:11px}
+.sp-nfl-home-v2 .nfl-matchup-title{margin:6px 0 9px;padding:9px 7px}
+.sp-nfl-home-v2 .nfl-matchup-title img{width:42px!important;height:42px!important;min-width:42px!important}
+.sp-nfl-home-v2 .nfl-matchup-team-toggle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.sp-nfl-home-v2 .nfl-matchup-team-toggle button{min-width:0;padding:8px 5px;border:1px solid #d7e1ec;border-radius:8px;background:#f8fafc;color:#52677d;font-size:10px;font-weight:850}
+.sp-nfl-home-v2 .nfl-matchup-team-toggle button[aria-pressed=true]{border-color:#4387c2;background:#eaf3ff;color:#205f96}
+.sp-nfl-home-v2 .nfl-studio-teams{gap:8px}
+.sp-nfl-home-v2 .nfl-team-prop-group{padding:8px;margin:6px 0}
+.sp-nfl-home-v2 .nfl-market-head,.sp-nfl-home-v2 .nfl-market-team{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,.55fr));gap:4px}
+.sp-nfl-home-v2 .nfl-market-head{font-size:8px}
+.sp-nfl-home-v2 .nfl-market-team strong{font-size:11px}
+.sp-nfl-home-v2 .nfl-card-team-heading{margin:8px 0 5px}
+.sp-nfl-home-v2 .nfl-card-lead{gap:6px;padding:10px;border-radius:10px}
+.sp-nfl-home-v2 .nfl-card-lead>b{font-size:15px}
+.sp-nfl-home-v2 .nfl-card-lead>span{font-size:9px}
+.sp-nfl-home-v2 .nfl-prop-line{display:inline-flex;align-self:start;padding:5px 8px;border:1px solid #d7e7f6;border-radius:999px;background:#eff6ff;font-size:10px}
+.sp-nfl-home-v2 .nfl-dvp-badge{display:inline-flex;align-self:start;padding:4px 7px;border-radius:999px;font-size:8px;font-weight:900}
+.sp-nfl-home-v2 .nfl-dvp-badge[data-tier="soft"]{background:#e4f5e9;color:#167344}
+.sp-nfl-home-v2 .nfl-dvp-badge[data-tier="neutral"]{background:#fff4d6;color:#95620c}
+.sp-nfl-home-v2 .nfl-dvp-badge[data-tier="tough"]{background:#fde8e7;color:#b33b36}
+.sp-nfl-home-v2 .nfl-opportunity-averages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.sp-nfl-home-v2 .nfl-opportunity-averages>span{padding:6px;border-radius:7px;background:#f3f7fb}
+.sp-nfl-home-v2 .nfl-opportunity-averages small{display:block;color:#8293a5;font-size:7px;font-weight:900}
+.sp-nfl-home-v2 .nfl-opportunity-averages b{display:block;margin-top:2px;color:#244c70;font-size:13px}
+.sp-nfl-home-v2 .nfl-hit-chart{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sp-nfl-home-v2 .nfl-hit-summary b{display:block;color:#27754b;font-size:11px}
+.sp-nfl-home-v2 .nfl-hit-summary small{display:block;color:#8a9aaa;font-size:7px}
+.sp-nfl-home-v2 .nfl-hit-bars{display:flex;gap:4px;align-items:center}
+.sp-nfl-home-v2 .nfl-hit-bars span{width:18px;height:7px;border-radius:5px;background:#d8dee6}
+.sp-nfl-home-v2 .nfl-hit-bars span[data-hit="hit"]{background:#22a06b}
+.sp-nfl-home-v2 .nfl-hit-bars span[data-hit="miss"]{background:#d85b57}
+.sp-nfl-home-v2 .nfl-usage-row{color:#647b91;font-size:8px}
+.sp-nfl-home-v2 .nfl-weather-strip{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:8px 0 9px;padding:8px 10px;border:1px solid #e1e8ef;border-radius:9px;background:#f6f8fa;color:#52677d;font-size:9px}
+.sp-nfl-home-v2 .nfl-weather-roof{font-weight:850;color:#365d7e}
+.sp-nfl-home-v2 .nfl-weather-strip span{white-space:nowrap}
+.sp-nfl-home-v2 .nfl-game-card,.sp-nfl-home-v2 .nfl-game-card *{min-width:0}
+.sp-nfl-home-v2{overflow-x:clip}
+@media(max-width:600px){.sp-nfl-home-v2 .nfl-matchup-title img{width:34px!important;height:34px!important;min-width:34px!important}.sp-nfl-home-v2 .nfl-studio-teams{grid-template-columns:minmax(0,1fr)}.sp-nfl-home-v2 .nfl-weather-strip{gap:5px 8px;font-size:8px}.sp-nfl-home-v2 .nfl-hit-bars span{width:15px}}
