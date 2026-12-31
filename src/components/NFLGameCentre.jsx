@@ -1,5 +1,5 @@
 import React from "react";
-import { ChevronRight, CalendarDays, CloudSun, Users, Mail } from "lucide-react";
+import { CalendarDays, CloudSun, Users, Mail } from "lucide-react";
 import NFLTeamSoftSpots from "./NFLTeamSoftSpots.jsx";
 import "./nfl-game-centre.css";
 
