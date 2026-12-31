@@ -44,13 +44,26 @@ export function resolveTeamLineup({
   const state = String(currentEvent?.status?.type?.state || "").toLowerCase();
   const liveOrFinal = state === "in" || state === "post" || Boolean(currentEvent?.status?.type?.completed);
   const currentLineup = lineupForTeam(currentEvent, team, teamId);
-  // A live game must never fall back to a pregame projected lineup.
-  const raw = currentLineup || (!liveOrFinal ? lineupForTeam(scheduledEvent, team, teamId) : null);
+  const scheduledLineup = lineupForTeam(scheduledEvent, team, teamId);
+  const isConfirmed = row => String(row?.status || "").toLowerCase() === "confirmed"
+    && (row?.confirmed || []).length === 5;
+
+  // The live scoreboard often omits lineups. The scheduled snapshot is also
+  // populated from ESPN's event-summary boxscore, which records the actual
+  // five starters. Reuse that boxscore-confirmed five during live play, but
+  // never promote a pregame projection to confirmed.
+  let raw;
+  if (liveOrFinal) {
+    raw = isConfirmed(currentLineup) ? currentLineup
+      : isConfirmed(scheduledLineup) ? scheduledLineup : null;
+  } else {
+    raw = currentLineup || scheduledLineup;
+  }
   if (!raw) return { ...empty, reason: liveOrFinal
-    ? "Game is live; no confirmed starting five is available from the live feed."
+    ? "Game is live; ESPN has not returned a confirmed starting five in its boxscore yet."
     : "Lineup data has not been collected for this game." };
 
-  const confirmed = String(raw.status || "").toLowerCase() === "confirmed";
+  const confirmed = isConfirmed(raw);
   if (liveOrFinal && !confirmed) {
     return { ...empty, reason: "Game is live; projected starters are not treated as confirmed." };
   }
@@ -93,7 +106,10 @@ export function resolveTeamLineup({
     .map(injury => String(injury.athlete?.id || injury.player_id || "")).filter(Boolean));
   const blockedNames = new Set(teamInjuries.filter(unavailable)
     .map(injury => normalize(injury.athlete?.displayName || injury.athlete?.fullName || injury.name)).filter(Boolean));
-  if (matched.some(player => blockedIds.has(String(player.id || player.player_id || "")) || blockedNames.has(normalize(player.name)))) {
+  // Once ESPN's boxscore confirms a player actually started, that evidence
+  // outranks a stale pregame injury designation. Injury filtering remains
+  // mandatory for projected pregame lineups.
+  if (!confirmed && matched.some(player => blockedIds.has(String(player.id || player.player_id || "")) || blockedNames.has(normalize(player.name)))) {
     return { ...empty, reason: "A listed starter is marked unavailable; the lineup is withheld pending correction." };
   }
 
