@@ -55,7 +55,7 @@ const normalizeId = value => String(value||"").replace(/^espn:/,"").replace(/\D/
 const metricCard = {background:"#eef2f6",border:"1px solid #cbd5e1",borderRadius:10,padding:"12px",minWidth:0,color:"#1e293b"};
 const sectionCard = {background:"#f1f5f9",border:"1px solid #cbd5e1",borderRadius:12,padding:14,color:"#1e293b",marginTop:14};
 
-export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId,onSelectTeam,onBackToMatchups,standalone=false}) {
+export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId,onSelectTeam,onBackToMatchups,selectedGameId,standalone=false}) {
   const teamId = selectedTeamId || "";
   const setTeamId = onSelectTeam || (()=>{});
   const [playerId,setPlayerId] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-player")||"";}catch{return "";}});
@@ -98,7 +98,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const allSlateGames = data?.slateGames || [];
   const selectedTeam = allSlateGames.flatMap(g=>[g.awayTeam,g.homeTeam]).find(t=>String(t?.id)===String(teamId)) || teams.find(t=>String(t.id)===String(teamId)) || null;
   const teamName = selectedTeam?.name || "";
-  const selectedMatchup = allSlateGames.find(g=>!g.completed&&(String(g.awayTeam?.id)===String(teamId)||String(g.homeTeam?.id)===String(teamId))) || allSlateGames.find(g=>String(g.awayTeam?.id)===String(teamId)||String(g.homeTeam?.id)===String(teamId));
+  const selectedMatchup = allSlateGames.find(g=>String(g.id)===String(selectedGameId)&&(String(g.awayTeam?.id)===String(teamId)||String(g.homeTeam?.id)===String(teamId))) || allSlateGames.find(g=>!g.completed&&(String(g.awayTeam?.id)===String(teamId)||String(g.homeTeam?.id)===String(teamId))) || allSlateGames.find(g=>String(g.awayTeam?.id)===String(teamId)||String(g.homeTeam?.id)===String(teamId));
   const opposingTeam = selectedMatchup ? (String(selectedMatchup.awayTeam?.id)===String(teamId)?selectedMatchup.homeTeam:selectedMatchup.awayTeam) : null;
   const isHome = String(selectedMatchup?.homeTeam?.id)===String(teamId);
   const currentRosterIds = new Set(data?.meta?.currentRosterPlayerIds || []);
@@ -139,7 +139,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const opponentDefense = rankedDefense.find(r=>String(r.teamId)===String(opponentTeam?.id));
   const defenseRank = opponentDefense ? rankedDefense.findIndex(r=>r.teamId===opponentDefense.teamId)+1 : null;
   const event = (propData?.events||[]).find(e=>String(e.gameId)===String(upcomingGame?.id));
-  const fdLine = (event?.outcomes||[]).find(o=>o.market===activeMarket&&(normalizeId(o.playerId)===normalizeId(player?.playerId)||normalize(o.player)===normalize(player?.player))&&String(o.side||"Over").toLowerCase()==="over") || null;
+  const fdLine = (event?.outcomes||[]).find(o=>o.market===activeMarket&&(normalizeId(o.playerId)===normalizeId(player?.playerId)||normalize(o.player)===normalize(player?.player))&&String(o.side||"").toLowerCase()==="over" && o.line!=null && Number.isFinite(Number(o.line)) && o.odds!=null && Number.isFinite(Number(o.odds)) && Number(o.odds)>=-200 && Number(o.odds)!==0) || null;
   const withCombined = g => {
     const valid = v => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v));
     return {...g, rushReceivingYards:valid(g.rushingYards)&&valid(g.receivingYards)?Number(g.rushingYards)+Number(g.receivingYards):null};
