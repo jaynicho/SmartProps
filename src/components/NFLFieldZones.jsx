@@ -35,22 +35,22 @@ export default function NFLFieldZones({player,teamAbbreviation}) {
   const sum=Object.values(actualCounts).reduce((a,b)=>a+b,0), peak=Math.max(0,...Object.values(actualCounts));
   const shade=n=>!n||!peak?"#e2e8f0":n/peak>=0.67?"#86efac":n/peak>=0.34?"#fde047":"#fca5a5";
   const rows=active==="rushing"?[["end","End"],["tackle","Tackle"],["guard","Guard"],["unknown","Other"]]:bands;
-  const btn=(v,label,current,set)=><button key={v} type="button" onClick={()=>set(v)} aria-pressed={current===v} style={{border:0,borderRadius:7,padding:"7px 10px",fontSize:12,fontWeight:800,background:current===v?"#0369a1":"#e2e8f0",color:current===v?"white":"#334155"}}>{label}</button>;
-  return <section className="ti-field-zones" style={{marginTop:14,padding:14,border:"1px solid #cbd5e1",borderRadius:12,background:"#f8fafc",color:"#0f172a"}}>
-    <div style={{fontWeight:900,fontSize:18,color:"#075985"}}>{["RB","FB"].includes(player?.position)?"RUSHING SCOUTING & FIELD ZONES":"RECEIVING SCOUTING & FIELD ZONES"}</div>
-    <div style={{fontSize:12,color:"#475569",margin:"3px 0 9px"}}>{player?.player} · {data?.meta?.season||""}</div>
+  const btn=(v,label,current,set)=><button key={v} type="button" onClick={()=>set(v)} aria-pressed={current===v} style={{border:"1px solid #52657c",borderRadius:7,padding:"7px 10px",fontSize:12,fontWeight:800,background:current===v?"#0879b9":"#263b54",color:"#ffffff"}}>{label}</button>;
+  return <section className="ti-field-zones" style={{marginTop:14,padding:14,border:"1px solid #52657c",borderRadius:12,background:"#142238",color:"#f4f7ff"}}>
+    <div style={{fontWeight:900,fontSize:18,color:"#ffffff"}}>{["RB","FB"].includes(player?.position)?"RUSHING SCOUTING & FIELD ZONES":"RECEIVING SCOUTING & FIELD ZONES"}</div>
+    <div style={{fontSize:12,color:"#c5d2e2",margin:"3px 0 9px"}}>{player?.player} · {data?.meta?.season||""}</div>
     <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:8}}>{kinds.map(k=>btn(k,k[0].toUpperCase()+k.slice(1),active,setKind))}{["Season","L20"].map(w=>btn(w,w,window,setWindow))}</div>
     {!data?<div style={{fontSize:13}}>{failed?"Field-zone data is not available yet.":"Loading field zones…"}</div>:!sum?<div style={{fontSize:13}}>No verified {active} locations available for this player.</div>:<>
       <div style={{fontSize:12,marginBottom:8}}>{sum} recorded {active==="rushing"?"carries":"attempts"} · {selected.length} games</div>
-      <div style={{background:"#e5e7eb",padding:8,borderRadius:10,border:"2px solid #cbd5e1"}}>
-        <div style={{textAlign:"center",color:"#334155",fontSize:10,fontWeight:800,marginBottom:5}}>↑ OFFENSE DIRECTION</div>
+      <div style={{background:"#20334a",padding:8,borderRadius:10,border:"2px solid #52657c"}}>
+        <div style={{textAlign:"center",color:"#e8f0fa",fontSize:10,fontWeight:800,marginBottom:5}}>↑ OFFENSE DIRECTION</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:4}}>
-          {lanes.map(l=><div key={l} style={{textAlign:"center",color:"#334155",fontSize:11,fontWeight:800}}>{l.toUpperCase()}</div>)}
+          {lanes.map(l=><div key={l} style={{textAlign:"center",color:"#e8f0fa",fontSize:11,fontWeight:800}}>{l.toUpperCase()}</div>)}
           {rows.map(([band,label])=>lanes.map(l=>{const n=(active==="rushing"?actualCounts[l+"_"+band]:actualCounts[band+"_"+l])||0;return <div key={band+l} style={{background:shade(n),borderRadius:5,minHeight:54,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",color:"#111827",textShadow:"none",fontWeight:800}}><span style={{fontSize:10}}>{label}</span><span style={{fontSize:16}}>{n}</span><span style={{fontSize:10}}>{Math.round(n/sum*100)}%</span></div>;}))}
         </div>
       </div>
       <div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:11,marginTop:8}}>{[["#dc2626","Low"],["#eab308","Medium"],["#16a34a","High"]].map(([c,t])=><span key={t}><span style={{display:"inline-block",width:10,height:10,borderRadius:2,background:c,marginRight:4}}/>{t} frequency</span>)}</div>
-      <div style={{fontSize:11,color:"#64748b",marginTop:6}}>Relative to the busiest zone. Direction is from the offense's perspective; not exact field coordinates.</div>
+      <div style={{fontSize:11,color:"#c5d2e2",marginTop:6}}>Relative to the busiest zone. Direction is from the offense's perspective; not exact field coordinates.</div>
     </>}
   </section>;
 }
