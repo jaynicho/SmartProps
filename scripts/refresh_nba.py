@@ -48,6 +48,45 @@ def fetch_nba_daily_lineups(day):
 def clean_team_key(value):
     return "".join(ch for ch in str(value or "").lower() if ch.isalnum())
 
+
+def canonical_tricode(value):
+    """Return a stable uppercase team code from a code or team label."""
+    text = str(value or "").strip()
+    key = clean_team_key(text)
+    aliases = {
+        "atlanta": "ATL", "atlantahawks": "ATL",
+        "boston": "BOS", "bostonceltics": "BOS",
+        "brooklyn": "BKN", "brooklynnets": "BKN",
+        "charlotte": "CHA", "charlottehornets": "CHA",
+        "chicago": "CHI", "chicagobulls": "CHI",
+        "cleveland": "CLE", "clevelandcavaliers": "CLE",
+        "dallas": "DAL", "dallasmavericks": "DAL",
+        "denver": "DEN", "denvernuggets": "DEN",
+        "detroit": "DET", "detroitpistons": "DET",
+        "goldenstate": "GSW", "goldenstatewarriors": "GSW",
+        "houston": "HOU", "houstonrockets": "HOU",
+        "indiana": "IND", "indianapacers": "IND",
+        "la": "LAC", "laclippers": "LAC", "losangelesclippers": "LAC",
+        "lalakers": "LAL", "losangeleslakers": "LAL",
+        "memphis": "MEM", "memphisgrizzlies": "MEM",
+        "miami": "MIA", "miamiheat": "MIA",
+        "milwaukee": "MIL", "milwaukeebucks": "MIL",
+        "minnesota": "MIN", "minnesotatimberwolves": "MIN",
+        "neworleans": "NOP", "neworleanspelicans": "NOP",
+        "newyork": "NYK", "newyorkknicks": "NYK",
+        "oklahomacity": "OKC", "oklahomacitythunder": "OKC",
+        "orlando": "ORL", "orlandomagic": "ORL",
+        "philadelphia": "PHI", "philadelphia76ers": "PHI",
+        "phoenix": "PHX", "phoenixsuns": "PHX",
+        "portland": "POR", "portlandtrailblazers": "POR",
+        "sacramento": "SAC", "sacramentokings": "SAC",
+        "sanantonio": "SAS", "sanantoniospurs": "SAS",
+        "toronto": "TOR", "torontoraptors": "TOR",
+        "utah": "UTA", "utahjazz": "UTA",
+        "washington": "WAS", "washingtonwizards": "WAS",
+    }
+    return aliases.get(key, text.upper())
+
 def daily_lineup_teams(payload):
     """Normalize NBA daily-lineup file team records."""
     root = payload.get("resultSets", payload) if isinstance(payload, dict) else {}
