@@ -89,7 +89,7 @@ const weatherDescription = code => code == null ? "Conditions unavailable" :
   [95,96,99].includes(code) ? "Thunderstorms" : "Variable";
 
 
-export default function NFLDashboard({ view = "home" } = {}) {
+export default function NFLDashboard({ view = "home", onNavigate } = {}) {
   const [data, setData] = useState(null), [propData, setPropData] = useState(null), [injuryData, setInjuryData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
   const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [defensePosition, setDefensePosition] = useState("RB"), [market, setMarket] = useState("rushingYards"), [defenseSort, setDefenseSort] = useState("TOUGHEST");
   const [filter, setFilter] = useState("Today");
@@ -377,7 +377,17 @@ export default function NFLDashboard({ view = "home" } = {}) {
 if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <div className="nfl-dashboard nfl-team-profile-page"><NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} selectedTeamId={selectedProfileTeamId} onSelectTeam={setSelectedProfileTeamId} standalone onBackToMatchups={()=>{setResearchProfileOpen(false);setSelectedProfileTeamId("");try{localStorage.removeItem("smartprops-nfl-team");localStorage.removeItem("smartprops-nfl-player");}catch{}}} /></div>;
 
   return <div className="nfl-dashboard sp-nfl-home-v2 sp-home-v2">
-    {view !== "props" && <header className="sp-home-welcome sp-home-welcome-compact"><div><span className="sp-v2-kicker">SMARTPROPS / NFL</span><h1>{effectiveFilter==="Next"?"Upcoming games":"Today's games"}</h1></div><span className="sp-home-date-inline">{dateFmt(new Date().toISOString())} <i>·</i> {visibleGames.length} games</span></header>}
+    {view !== "props" && <section style={{background:"linear-gradient(120deg,#10243c,#164e78)",borderRadius:18,padding:"22px 18px",color:"#fff",margin:"12px 0 16px"}}>
+      <div style={{fontSize:11,letterSpacing:".14em",fontWeight:800,color:"#b9d9f4"}}>SMARTPROPS / NFL</div>
+      <h1 style={{fontSize:"clamp(28px,6vw,44px)",lineHeight:1.08,margin:"9px 0",color:"#fff"}}>NFL Research Center</h1>
+      <p style={{margin:"0 0 16px",color:"#dbeafe",fontSize:15}}>Explore matchups, player usage and defensive allowances.</p>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
+        {[["Matchups",visibleGames.length],["Player markets",matchupResearch.length],["Qualified",matchupResearch.filter(r=>r.qualified).length],["Priced markets",matchupResearch.filter(r=>hasVerifiedFanDuelLine(r.fanDuelLine)).length]].map(([label,value])=><div key={label} style={{background:"#ffffff16",border:"1px solid #ffffff30",borderRadius:12,padding:12}}><div style={{fontSize:11,color:"#c5dff5",fontWeight:700}}>{label.toUpperCase()}</div><strong style={{fontSize:25,color:"#fff"}}>{value}</strong></div>)}
+      </div>
+      <div style={{display:"flex",flexWrap:"wrap",gap:8,marginTop:14}}>
+        {onNavigate&&[["Player Props","Explore player props"],["Simulator","Open simulator"],["Ask AI","Ask AI"]].map(([route,label])=><button type="button" key={route} onClick={()=>onNavigate(route)} style={{border:"1px solid #a7c9e5",background:"#fff",color:"#153b61",borderRadius:9,padding:"10px 13px",fontWeight:800}}>{label} →</button>)}
+      </div>
+    </section>}
     {view !== "props" && <section className="nfl-section sp-nfl-schedule-section sp-home-section">
       <div className="nfl-section-head sp-v2-section-head"><div><span className="sp-v2-kicker">LIVE & UPCOMING</span><h2>Game centre</h2></div><span className="sp-v2-count">{visibleGames.length} MATCHUPS</span></div>
       <div className="nfl-filters">
