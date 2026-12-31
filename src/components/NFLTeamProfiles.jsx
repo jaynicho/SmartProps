@@ -334,7 +334,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           const rank=defenseRank;
           const total=rankedDefense.length;
           const matchupLabel=statLabel(activeMarket).toLowerCase();
-          const rankText=rank&&total?rank<=10?`one of the ${rank} most generous defenses`:rank>=23?`one of the ${total-rank+1} toughest defenses`:`ranked ${rank} of ${total} in allowance`:"unranked for this market";
+          const rankText=rank&&total?rank<=10?`one of the ${rank} toughest defenses`:rank>=21?`one of the ${total-rank+1} most generous defenses`:`ranked ${rank} of ${total} in allowance`:"unranked for this market";
           const edgeText=seasonAvg!==null&&line!==null
             ? seasonAvg>line?`Season production is ${(seasonAvg-line).toFixed(1)} above the FanDuel line.`:seasonAvg<line?`Season production is ${(line-seasonAvg).toFixed(1)} below the FanDuel line.`:"Season average is level with the FanDuel line."
             : "FanDuel line or season average unavailable.";
