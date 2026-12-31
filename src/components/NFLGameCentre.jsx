@@ -1,0 +1,59 @@
+import React from "react";
+import NFLTeamSoftSpots from "./NFLTeamSoftSpots.jsx";
+import "./nfl-game-centre.css";
+
+const logo=t=>t?.abbreviation ? "https://a.espncdn.com/i/teamlogos/nfl/500/"+t.abbreviation.toLowerCase()+".png" : "";
+const num=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))?Number(v):null;
+const fmt=v=>num(v)===null?"—":Number(v).toFixed(1).replace(/\\.0$/,"");
+const hits=(a,l)=>a.length?Math.round(a.filter(v=>v>l).length/a.length*100):null;
+const date=v=>v?new Date(v).toLocaleDateString("en-CA",{timeZone:"America/Toronto",weekday:"short",month:"short",day:"numeric"}):"";
+const time=v=>v?new Date(v).toLocaleTimeString("en-CA",{timeZone:"America/Toronto",hour:"numeric",minute:"2-digit"})+" ET":"Time TBA";
+const colors={BAL:"#241773",CIN:"#FB4F14",BUF:"#00338D",KC:"#E31837",DET:"#0076B6",PHI:"#004C54",SF:"#AA0000",GB:"#203731",DAL:"#003594",CHI:"#0B162A",NYJ:"#125740",NE:"#002244",MIA:"#008E97",PIT:"#8B6500",CLE:"#311D00",HOU:"#03202F",IND:"#002C5F",JAX:"#006778",LAC:"#0080C6",LAR:"#003594",LV:"#555",DEN:"#FB4F14",MIN:"#4F2683",ATL:"#A71930",CAR:"#0085CA",NO:"#876A35",TB:"#D50A0A",TEN:"#0C2340",ARI:"#97233F",SEA:"#002244",NYG:"#0B2265",WAS:"#5A1414"};
+const initials=n=>String(n||"").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+function Logo({team}){return logo(team)?<img className="fg-logo" src={logo(team)} alt="" />:null}
+function Card({row,open}){
+ const line=num(row.fanDuelLine?.line), odds=num(row.fanDuelLine?.odds);
+ const values=(row.recentGameValues||[]).map(num).filter(v=>v!==null);
+ const recent=values.slice(0,5).reverse(), max=Math.max(1,line||0,...recent)*1.12;
+ const rank=row.defenseRank, tier=rank>=21?"soft":rank>=11?"neutral":"tough";
+ const pct5=hits(values.slice(0,5),line),pct10=hits(values.slice(0,10),line),season=hits(values,line);
+ const rb=["RB","FB"].includes(row.position);
+ return <article className="fg-prop">
+  <div className="fg-player"><div className="fg-avatar">{initials(row.player)}<img src={"https://a.espncdn.com/i/headshots/nfl/players/full/"+row.playerId+".png"} alt="" onError={e=>{e.currentTarget.style.display="none"}} /></div>
+  <div className="fg-identity"><strong>{row.player}</strong><small>{rb?"RB":row.position} · <b style={{color:colors[row.team]||"#334155"}}>{row.team}</b> vs {row.opponent}</small><span className={"fg-dvp "+tier}>DvP #{rank}/32 · {tier==="soft"?"SOFT":tier==="neutral"?"MODERATE":"TOUGH"}</span></div>
+  <span className="fg-market">{row.market}</span></div>
+  <div className="fg-line">OVER {fmt(line)} <small>{odds>0?"+":""}{odds} FanDuel</small></div>
+  <div className="fg-hits">{[[pct5,"L5"],[pct10,"L10"],[season,"Season"]].map(([p,label])=>p!==null&&<span key={label} className={p>=60?"good":""}>{p}% {label}</span>)}</div>
+  {recent.length>0&&<div className="fg-chart" role="img" aria-label={"Recent games: "+recent.join(", ")+". Line "+line}>
+   <div className="fg-plot"><div className="fg-threshold" style={{bottom:(line/max*100)+"%"}}/><span className="fg-threshold-label" style={{bottom:(line/max*100)+"%"}}>LINE {fmt(line)}</span>
+   {recent.map((v,i)=><div className="fg-column" key={i}><div className={"fg-bar "+(v>line?"hit":"miss")} style={{height:Math.max(2,v/max*100)+"%"}} /></div>)}</div>
+   <div className="fg-values">{recent.map((v,i)=><span key={i}>{fmt(v)}</span>)}</div>
+  </div>}
+  <div className="fg-usage">{rb?<>{num(row.l3Share)!==null&&<span>{fmt(row.l3Share)}% Touch Share</span>}{num(row.touchesPerGame)!==null&&<span>{fmt(row.touchesPerGame)} Touches/G</span>}{num(row.carriesPerGame)!==null&&<span>{fmt(row.carriesPerGame)} Rush/G</span>}</>:<>{num(row.l3Share)!==null&&<span>{fmt(row.l3Share)}% Target Share</span>}{num(row.targetsPerGame)!==null&&<span>{fmt(row.targetsPerGame)} Tgts/G</span>}{num(row.receptionsPerGame)!==null&&<span>{fmt(row.receptionsPerGame)} Rec/G</span>}</>}</div>
+  <button className="fg-analyze" onClick={open}>→ Tap to Analyze This Play</button>
+ </article>
+}
+export default function NFLGameCentre({data,injuryData,groups,game,filter,setFilter,selectedId,setSelectedId,teamView,setTeamView,rows,weather,stadiums,pricedOnly,setPricedOnly,openProfile,openTeam}){
+ const away=game?.awayTeam||{},home=game?.homeTeam||{},m=game?.odds||null;
+ const implied=side=>num(m?.total)!==null&&num(m?.awaySpread)!==null?(Number(m.total)+(side==="away"?-Number(m.awaySpread):Number(m.awaySpread)))/2:null;
+ const w=game?weather[String(game.id)]:null,stad=stadiums[game?.venue];
+ const options=[["Both","Both Teams"],[away.abbreviation||"Away",(away.name||"Away").split(" ").pop()+" ("+(away.abbreviation||"AWAY")+")"],[home.abbreviation||"Home",(home.name||"Home").split(" ").pop()+" ("+(home.abbreviation||"HOME")+")"],["Intel","Matchup Intel"]];
+ return <section className="fg-centre">
+  <div className="fg-heading"><strong>🏈 NFL Game Centre</strong>{(game?.week??data?.meta?.week??data?.week)!=null&&<span>WEEK {game?.week??data?.meta?.week??data?.week}</span>}</div>
+  <div className="fg-tabs">{[["Today","Today"],["Next","Upcoming"]].map(([k,l])=><button key={k} className={filter===k?"active":""} onClick={()=>setFilter(k)}>{l}</button>)}</div>
+  {groups.map(g=><div className="fg-group" key={g.label}><div className="fg-date">{g.label}</div><div className="fg-games">{g.games.map(x=><button key={x.id} className={String(x.id)===String(selectedId)?"active":""} onClick={()=>{setSelectedId(String(x.id));setTeamView("Both")}}><Logo team={x.awayTeam}/>{x.awayTeam?.abbreviation} @ <Logo team={x.homeTeam}/>{x.homeTeam?.abbreviation}</button>)}</div></div>)}
+  {!game?<p className="fg-empty">No {filter==="Today"?"games today":"upcoming games"} in the current schedule.</p>:<>
+  <div className="fg-info"><b>{time(game.date)} · {date(game.date)}</b><span>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</span><small>{stad?.roof||"Roof unavailable"}{w&&!w.error&&num(w.temperature)!==null?" · "+Math.round(w.temperature)+"°C":""}{w&&!w.error&&num(w.wind)!==null?" · "+Math.round(w.wind)+" km/h wind":""}{w&&!w.error&&num(w.precipChance)!==null?" · "+Math.round(w.precipChance)+"% rain":""}</small></div>
+  <div className="fg-match">
+   <div className="fg-versus">{[[away,"Away"],[home,"Home"]].map(([t,side],i)=><React.Fragment key={side}>{i===1&&<span className="fg-at">@</span>}<button className="fg-team" onClick={()=>openTeam(t)}><Logo team={t}/><small>{t.location||""}</small><strong style={{color:colors[t.abbreviation]||"#172638"}}>{t.name||t.abbreviation}</strong><small>{side}</small></button></React.Fragment>)}</div>
+   <div className="fg-odds"><div className="fg-odds-head"><span>TEAM</span><span>SPREAD</span><span>ML</span><span>TOTAL</span><span>IMPLIED</span></div>
+   {[[away,true],[home,false]].map(([t,a])=><div className="fg-odds-row" key={a?"a":"h"}><b style={{color:colors[t.abbreviation]||"#172638"}}>{t.abbreviation}</b><span>{(a?m?.awaySpread:m?.homeSpread)??"—"}</span><span>{(a?m?.awayMoneyline:m?.homeMoneyline)??"—"}</span><span>{num(m?.total)!==null?(a?"O ":"U ")+m.total:"—"}</span><b>{fmt(implied(a?"away":"home"))}</b></div>)}</div>
+  </div>
+  <div className="fg-tabs fg-team-tabs">{options.map(([k,l])=><button key={k} className={teamView===k?"active":""} onClick={()=>setTeamView(k)}>{l}</button>)}</div>
+  <div className="fg-section-title"><strong>PRIMARY OPPORTUNITIES · BEST VALUE PROPS</strong><label><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel lines only</label></div>
+  {teamView==="Intel"?<div className="fg-intel">{[[away,home],[home,away]].map(([t,o])=><div key={t.id}><b>{t.abbreviation} defensive matchup</b><NFLTeamSoftSpots team={t} opponent={o} data={data} injuryData={injuryData}/></div>)}</div>:
+   <div className="fg-props">{rows.filter(r=>teamView==="Both"||r.team===teamView).map(r=><Card key={r.playerId+"-"+r.marketKey} row={r} open={()=>openProfile(r,r.team===(away.abbreviation||away.name)?away:home)}/>)}
+   {!rows.some(r=>teamView==="Both"||r.team===teamView)&&<p className="fg-empty">No eligible verified FanDuel Over at -200 or better is available.</p>}</div>}
+  </>}
+ </section>
+}
