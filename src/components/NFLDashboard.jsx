@@ -520,7 +520,24 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
       <div className="nfl-section-head"><div><div className="eyebrow">MATCHUP RESEARCH & PROPS SEARCH</div><h3>{view==="props"?"Player evidence board":"Player markets"}</h3></div></div>
       {(() => {
         const teams = [...new Set(visibleMatchupResearch.map(r=>r.team))].sort();
-        const filtered = visibleMatchupResearch.filter(r =>
+        const featuredPlayerIds = new Set(visibleGames.flatMap(game => {
+          const gameRows = matchupResearch.filter(row => String(row.gameId) === String(game.id));
+          return [game.awayTeam, game.homeTeam].flatMap(team => {
+            const rows = gameRows.filter(row =>
+              row.team === (team?.abbreviation || team?.name) &&
+              ["receivingYards","receptions","rushingYards"].includes(row.marketKey) &&
+              hasVerifiedFanDuelLine(row.fanDuelLine) && (row.qualified || row.fallbackEligible)
+            ).slice().sort((a,b) => Number(b.qualified)-Number(a.qualified) || b.fallbackScore-a.fallbackScore);
+            const seen = new Set();
+            return rows.filter(row => {
+              const id = String(row.playerId);
+              if (seen.has(id)) return false;
+              seen.add(id);
+              return true;
+            }).slice(0,4).map(row => String(row.playerId));
+          });
+        }));
+        const filtered = visibleMatchupResearch.filter(r => !featuredPlayerIds.has(String(r.playerId)) &&
           (researchGame==="All matchups" || String(r.gameId)===researchGame) &&
           (researchMarket==="All markets" || r.marketKey===researchMarket) &&
           (researchTeam==="All teams" || r.team===researchTeam) &&
