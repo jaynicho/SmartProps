@@ -14,6 +14,8 @@ import json
 import time
 import urllib.request
 
+from nba_live_boxscore import find_nba_game, confirmed_starters_by_tricode
+
 
 # Daily free-data snapshot consumed by the SmartProp NBA dashboard.
 BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
@@ -172,14 +174,26 @@ for name, url in {
             # ESPN's free game summary exposes pickcenter odds (spread, total,
             # moneyline and provider). Fetch one summary per scheduled game.
             # A missing odds array stays empty; never synthesize betting lines.
+            # The NBA CDN scoreboard supplies the official NBA game ID needed
+            # for its live boxscore endpoint. Match on both team tricodes.
+            nba_live_scoreboard = {}
+            nba_live_scoreboard_error = None
+            try:
+                nba_live_scoreboard = fetch(
+                    "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
+                )
+            except Exception as exc:
+                nba_live_scoreboard_error = str(exc)[:180]
+
             def get_game_odds(event):
                 event_id = str(event.get("id") or "")
                 if not event_id:
-                    return event_id, [], {}, "Missing ESPN event id"
+                    return event_id, [], {}, None, "Missing ESPN event id"
                 try:
                     summary = fetch(f"{BASE}/summary?event={event_id}")
                     picks = summary.get("pickcenter") or summary.get("odds") or []
                     confirmed = {}
+                    source = None
                     for group in (summary.get("boxscore") or {}).get("players", []):
                         team = group.get("team") or {}
                         team_id = str(team.get("id") or "")
@@ -197,18 +211,44 @@ for name, url in {
                                     found[pid] = {"id": pid, "name": athlete.get("displayName") or athlete.get("fullName") or "Unknown", "position": (athlete.get("position") or {}).get("abbreviation") if isinstance(athlete.get("position"), dict) else athlete.get("position")}
                         if len(found) == 5:
                             confirmed[team_id] = list(found.values())
-                    return event_id, picks if isinstance(picks, list) else [], confirmed, None
-                except Exception as exc:
-                    return event_id, [], {}, str(exc)[:180]
+                    if confirmed:
+                        source = "ESPN game summary boxscore"
 
-            odds_by_event, confirmed_by_event, odds_errors = {}, {}, []
+                    # During live/final games, use the NBA's own live boxscore.
+                    # It exposes the explicit starter flag and is independent of
+                    # ESPN's summary schema.
+                    state = str((event.get("status") or {}).get("type", {}).get("state") or "").lower()
+                    if state in ("in", "post"):
+                        nba_game = find_nba_game(nba_live_scoreboard, event)
+                        if nba_game and nba_game.get("gameId"):
+                            live_box = fetch(
+                                "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_"
+                                + str(nba_game["gameId"]) + ".json"
+                            )
+                            nba_starters = confirmed_starters_by_tricode(live_box)
+                            competitions = event.get("competitions", [])
+                            competitors = competitions[0].get("competitors", []) if competitions else []
+                            for competitor in competitors:
+                                team = competitor.get("team") or {}
+                                tricode = str(team.get("abbreviation") or "").upper()
+                                team_id = str(competitor.get("id") or team.get("id") or "")
+                                if tricode in nba_starters and team_id:
+                                    confirmed[team_id] = nba_starters[tricode]
+                            if nba_starters:
+                                source = "NBA official live boxscore"
+                    return event_id, picks if isinstance(picks, list) else [], confirmed, source, None
+                except Exception as exc:
+                    return event_id, [], {}, None, str(exc)[:180]
+
+            odds_by_event, confirmed_by_event, confirmed_source_by_event, odds_errors = {}, {}, {}, []
             if events:
                 with ThreadPoolExecutor(max_workers=6) as pool:
                     futures = [pool.submit(get_game_odds, event) for event in events]
                     for future in as_completed(futures):
-                        event_id, picks, confirmed, error = future.result()
+                        event_id, picks, confirmed, source, error = future.result()
                         odds_by_event[event_id] = picks
                         confirmed_by_event[event_id] = confirmed
+                        confirmed_source_by_event[event_id] = source
                         if error:
                             odds_errors.append({"event_id": event_id, "error": error})
 
@@ -242,7 +282,7 @@ for name, url in {
                             "status": "Confirmed" if len(confirmed_by_event.get(str(event.get("id") or ""), {}).get(str(c.get("id") or c.get("team", {}).get("id") or ""), [])) == 5 else "Not announced",
                             "confirmed": confirmed_by_event.get(str(event.get("id") or ""), {}).get(str(c.get("id") or c.get("team", {}).get("id") or ""), []),
                             "expected": [],
-                            "source": "ESPN game summary boxscore",
+                            "source": confirmed_source_by_event.get(str(event.get("id") or "")) or "ESPN game summary boxscore",
                         } for c in comp.get("competitors", [])]
                     } for comp in event.get("competitions", [])]
                 } for event in events],

@@ -1,0 +1,31 @@
+import unittest
+from scripts.nba_live_boxscore import find_nba_game, confirmed_starters_by_tricode
+
+class NbaLiveBoxscoreTests(unittest.TestCase):
+    def setUp(self):
+        self.event = {"competitions": [{"competitors": [
+            {"team": {"abbreviation": "WAS"}}, {"team": {"abbreviation": "TOR"}}
+        ]}]}
+        self.game = {"gameId": "0022600472", "homeTeam": {"teamTricode": "TOR"}, "awayTeam": {"teamTricode": "WAS"}}
+
+    def test_matches_game_using_both_team_codes_not_order(self):
+        self.assertEqual(find_nba_game({"scoreboard": {"games": [self.game]}}, self.event)["gameId"], "0022600472")
+
+    def test_does_not_match_wrong_game(self):
+        wrong = {"gameId": "wrong", "homeTeam": {"teamTricode": "BOS"}, "awayTeam": {"teamTricode": "WAS"}}
+        self.assertIsNone(find_nba_game({"scoreboard": {"games": [wrong]}}, self.event))
+
+    def test_extracts_only_five_explicit_starters(self):
+        players = [{"personId": str(i), "name": f"Player {i}", "position": "G", "starter": "1"} for i in range(5)]
+        players.append({"personId": "6", "name": "Bench", "starter": "0"})
+        result = confirmed_starters_by_tricode({"game": {"homeTeam": {"teamTricode": "TOR", "players": players},
+            "awayTeam": {"teamTricode": "WAS", "players": []}}})
+        self.assertEqual(len(result["TOR"]), 5)
+        self.assertNotIn("WAS", result)
+
+    def test_incomplete_starters_are_not_confirmed(self):
+        players = [{"personId": str(i), "name": f"Player {i}", "starter": True} for i in range(4)]
+        self.assertEqual(confirmed_starters_by_tricode({"game": {"homeTeam": {"teamTricode": "TOR", "players": players}}}), {})
+
+if __name__ == "__main__":
+    unittest.main()
