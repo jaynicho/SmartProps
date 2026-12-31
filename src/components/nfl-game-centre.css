@@ -29,3 +29,46 @@
 .fg-analyze{display:block;width:100%;border:0;border-radius:10px;background:#f1f4f8;color:#2563eb;padding:10px;font-size:13px!important;font-weight:650!important;margin-top:10px}
 .fg-empty{font-size:13px;color:var(--muted);margin:4px 0}.fg-intel{display:grid;gap:10px}.fg-intel>div{background:white;border:1px solid var(--border);border-radius:12px;padding:12px}
 @media(max-width:400px){.fg-centre{padding:10px}.fg-match,.fg-prop{padding:12px}.fg-player{gap:7px}.fg-market{font-size:9px}.fg-odds-head,.fg-odds-row{font-size:10px}.fg-odds-head{font-size:8px}}
+
+/* NFL home: one flat, mobile-first surface; no nested section frames. */
+.fg-home .sp-research-workspace{max-width:400px;margin:0 auto;background:#fff;border-radius:22px;overflow:hidden}
+.fg-home .fg-centre{background:#fff;border:0;border-radius:0;padding:12px;gap:12px}
+.fg-home .fg-heading strong{font-size:19px;letter-spacing:-.035em}
+.fg-home .fg-heading>span{background:#eaf1ff;color:#2457b9;border-radius:7px}
+.fg-home .fg-tabs:not(.fg-team-tabs){display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef1f5;padding:3px;border-radius:12px}
+.fg-home .fg-tabs:not(.fg-team-tabs) button{border-radius:9px;background:transparent;color:#64748b}
+.fg-home .fg-tabs:not(.fg-team-tabs) button.active{background:#fff;color:#1755bd;box-shadow:0 1px 4px #182b491c}
+.fg-home .fg-info{background:#f5f7fa;border-radius:12px;padding:10px 12px;gap:3px}
+.fg-home .fg-match{padding:12px;border-radius:15px;box-shadow:0 2px 8px #152b450a}
+.fg-home .fg-team strong{font-size:15px;letter-spacing:-.02em}
+.fg-home .fg-team .fg-logo{width:48px;height:48px}
+.fg-home .fg-odds-head,.fg-home .fg-odds-row{grid-template-columns:.7fr 1fr .8fr .9fr 1fr;gap:3px}
+.fg-home .fg-odds-head{font-size:9px}
+.fg-home .fg-odds-row{padding:5px 0;font-size:12px}
+.fg-home .fg-team-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.fg-home .fg-team-tabs button{border:1px solid #e1e6ee;border-radius:9px;background:#f6f8fb;color:#475569;padding:8px 3px;font-size:11px}
+.fg-home .fg-team-tabs button.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.fg-home .fg-section-title{align-items:center;gap:6px}
+.fg-home .fg-section-title strong{font-size:12px;letter-spacing:.04em}
+.fg-home .fg-section-title label{font-size:10px;gap:3px}
+.fg-home .fg-props{gap:10px}
+.fg-home .fg-prop{border:1px solid #e1e6ee;border-radius:15px;padding:12px;box-shadow:0 2px 7px #152b450b}
+.fg-home .fg-player{gap:8px;flex-wrap:nowrap}
+.fg-home .fg-avatar{width:38px;height:38px}
+.fg-home .fg-identity{min-width:0;gap:3px}
+.fg-home .fg-identity strong{font-size:16px;line-height:1.2}
+.fg-home .fg-identity small{font-size:11px}
+.fg-home .fg-market{font-size:9px;padding:4px 6px}
+.fg-home .fg-line{margin:9px 0 6px;font-size:20px}
+.fg-home .fg-hits{gap:4px}
+.fg-home .fg-hits span{font-size:10px;padding:4px 6px}
+.fg-home .fg-chart{margin:9px 0 4px}
+.fg-home .fg-plot{height:64px;gap:10px}
+.fg-home .fg-bar{max-width:32px}
+.fg-home .fg-usage{font-size:11px;gap:4px;margin:6px 0}
+.fg-home .fg-analyze{margin-top:7px;padding:7px;background:#f1f5ff}
+.fg-home .nfl-section{border:0;background:transparent;box-shadow:none;margin:0;padding:0 12px 12px}
+.fg-home .nfl-research-controls{display:grid;gap:8px}
+.fg-home .nfl-research-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.fg-home .nfl-research-count{font-size:11px;color:#64748b}
+@media(min-width:440px){.fg-home .sp-research-workspace{border:1px solid #e1e6ee;box-shadow:0 8px 30px #152b4512}}
