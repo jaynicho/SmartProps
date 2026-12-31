@@ -1,4 +1,5 @@
 import React from "react";
+import { ChevronDown, ChevronRight, CalendarDays, CloudSun, Users, Mail } from "lucide-react";
 import NFLTeamSoftSpots from "./NFLTeamSoftSpots.jsx";
 import "./nfl-game-centre.css";
 
@@ -20,16 +21,17 @@ function Card({row,open}){
  const hitLabel=(n,p)=>{const sample=values.slice(0,n);return p===null?"":`${p}% (${sample.filter(v=>v>line).length}/${sample.length} L${n})`;};
  const rb=["RB","FB"].includes(row.position);
  return <article className="fg-prop">
-  <div className="fg-player"><div className="fg-avatar">{initials(row.player)}</div>
-  <div className="fg-identity"><strong>{row.player}</strong><small>{rb?"RB":row.position} · <b style={{color:colors[row.team]||"#334155"}}>{row.team}</b> vs {row.opponent}</small><span className={"fg-dvp "+tier}>DvP #{rank}/32 · {tier==="soft"?"SOFT MATCHUP":tier==="neutral"?"MODERATE":"TOUGH"}</span></div>
+  <div className="fg-player"><div className="fg-avatar">{initials(row.player)}{row.playerId && <img alt="" src={`https://a.espncdn.com/i/headshots/nfl/players/full/${encodeURIComponent(row.playerId)}.png`} onError={e=>{e.currentTarget.style.display="none"}}/>}</div>
+  <div className="fg-identity"><strong>{row.player}</strong><small>{rb?"RB":row.position} · <b style={{color:colors[row.team]||"#334155"}}>{row.team}</b> vs {row.opponent}</small><span className={"fg-dvp "+tier}>DvP #{rank}/32 · {tier==="soft"?"SOFT MATCHUP (A-)":tier==="neutral"?"MODERATE (B)":"TOUGH"}</span></div>
   <span className="fg-market">{row.market}</span></div>
-  <div className="fg-line">OVER {fmt(line)} <small>{odds>0?"+":""}{odds} FanDuel</small></div>
+  <div className="fg-performance"><div className="fg-performance-copy">  <div className="fg-line">OVER {fmt(line)} <small>{odds>0?"+":""}{odds} FanDuel</small></div>
   <div className="fg-hits">{[[pct5,hitLabel(5,pct5)],[pct10,hitLabel(10,pct10)],[season,season===null?"":`${season}% Season`]].map(([p,label])=>p!==null&&<span key={label} className={p>=60?"good":""}>{label}</span>)}</div>
-  {recent.length>0&&<div className="fg-chart" role="img" aria-label={"Recent games: "+recent.join(", ")+". Line "+line}>
+</div>  {recent.length>0&&<div className="fg-chart" role="img" aria-label={"Recent games: "+recent.join(", ")+". Line "+line}>
    <div className="fg-plot"><div className="fg-threshold" style={{bottom:(line/max*100)+"%"}}/><span className="fg-threshold-label" style={{bottom:(line/max*100)+"%"}}>LINE {fmt(line)}</span>
    {recent.map((v,i)=><div className="fg-column" key={i}><div className={"fg-bar "+(v>line?"hit":"miss")} style={{height:Math.max(2,v/max*100)+"%"}} /></div>)}</div>
    <div className="fg-values">{recent.map((v,i)=><span key={i}>{fmt(v)}</span>)}</div>
   </div>}
+</div>
   <div className="fg-usage">{rb?<>{num(row.l3Share)!==null&&<span>{fmt(row.l3Share)}% Touch Share</span>}{num(row.touchesPerGame)!==null&&<span>{fmt(row.touchesPerGame)} Touches/G</span>}{num(row.carriesPerGame)!==null&&<span>{fmt(row.carriesPerGame)} Rush/G</span>}</>:<>{num(row.l3Share)!==null&&<span>{fmt(row.l3Share)}% Target Share</span>}{num(row.targetsPerGame)!==null&&<span>{fmt(row.targetsPerGame)} Tgts/G</span>}{num(row.receptionsPerGame)!==null&&<span>{fmt(row.receptionsPerGame)} Rec/G</span>}</>}</div>
   <button className="fg-analyze" onClick={open}>→ Tap to Analyze This Play</button>
  </article>
@@ -40,17 +42,17 @@ export default function NFLGameCentre({data,injuryData,groups,game,filter,setFil
  const w=game?weather[String(game.id)]:null,stad=stadiums[game?.venue];
  const options=[["Both","Both Teams"],[away.abbreviation||"Away",(away.name||"Away").split(" ").pop()+" ("+(away.abbreviation||"AWAY")+")"],[home.abbreviation||"Home",(home.name||"Home").split(" ").pop()+" ("+(home.abbreviation||"HOME")+")"],["Intel","Matchup Intel"]];
  return <section className="fg-centre">
-  <div className="fg-heading"><span className="fg-heading-icon">N</span><strong>NFL Game Centre</strong>{(game?.week??data?.meta?.week??data?.week)!=null&&<span>WEEK {game?.week??data?.meta?.week??data?.week}</span>}</div>
-  <div className="fg-tabs">{[["Today","Today"],["Next","Upcoming"]].map(([k,l])=><button key={k} className={filter===k?"active":""} onClick={()=>setFilter(k)}>{l}</button>)}</div>
+  <div className="fg-heading"><span className="fg-heading-icon">🏈</span><strong>NFL Game Centre</strong>{(game?.week??data?.meta?.week??data?.week)!=null&&<span>WEEK {game?.week??data?.meta?.week??data?.week}</span>}<ChevronDown size={15} className="fg-heading-chevron"/></div>
+  <div className="fg-tabs">{[["Today","Today"],["Next","Upcoming"]].map(([k,l])=><button key={k} className={filter===k?"active":""} onClick={()=>setFilter(k)}><CalendarDays size={13}/>{l}</button>)}</div>
   {groups.filter(g=>filter!=="Today"||g.games.length>1).map(g=><div className="fg-group" key={g.label}><div className="fg-date">{g.label}</div><div className="fg-games">{g.games.map(x=><button key={x.id} className={String(x.id)===String(selectedId)?"active":""} onClick={()=>{setSelectedId(String(x.id));setTeamView("Both")}}><Logo team={x.awayTeam}/>{x.awayTeam?.abbreviation} @ <Logo team={x.homeTeam}/>{x.homeTeam?.abbreviation}</button>)}</div></div>)}
   {!game?<p className="fg-empty">No {filter==="Today"?"games today":"upcoming games"} in the current schedule.</p>:<>
-  <div className="fg-info"><b>{time(game.date)} · {date(game.date)}{game.venue?" · "+game.venue:""}{game.broadcast?.length?<> · <em>{game.broadcast.join(", ")}</em></>:""}</b><small>{stad?.roof||"Roof unavailable"}{w&&!w.error&&num(w.temperature)!==null?" · "+Math.round(w.temperature)+"°C":""}{w&&!w.error&&num(w.wind)!==null?" · "+Math.round(w.wind/1.609344)+" mph":""}{w&&!w.error&&num(w.precipChance)!==null?" · "+Math.round(w.precipChance)+"% rain":""}</small></div>
+  <div className="fg-info"><div className="fg-info-logos"><Logo team={away}/><span>@</span><Logo team={home}/></div><div><b>{time(game.date)} · {date(game.date)}{game.venue?" · "+game.venue:""}{game.broadcast?.length?<> · <em>{game.broadcast.join(", ")}</em></>:""}</b><small>{stad?.roof||"Roof unavailable"}{w&&!w.error&&num(w.temperature)!==null?" · "+Math.round(w.temperature)+"°C":""}{w&&!w.error&&num(w.wind)!==null?" · "+Math.round(w.wind/1.609344)+" mph":""}{w&&!w.error&&num(w.precipChance)!==null?" · "+Math.round(w.precipChance)+"% rain":""}</small></div><ChevronRight size={15}/></div>
   <div className="fg-match">
    <div className="fg-versus">{[[away,"Away"],[home,"Home"]].map(([t,side],i)=><React.Fragment key={side}>{i===1&&<span className="fg-at">@</span>}<button className="fg-team" onClick={()=>openTeam(t)}><Logo team={t}/><small>{t.location||""}</small><strong style={{color:colors[t.abbreviation]||"#172638"}}>{t.name||t.abbreviation}</strong><small>{side}</small></button></React.Fragment>)}</div>
    <div className="fg-odds"><div className="fg-odds-head"><span>TEAM</span><span>SPREAD</span><span>ML</span><span>TOTAL</span><span>IMPLIED</span></div>
    {[[away,true],[home,false]].map(([t,a])=><div className="fg-odds-row" key={a?"a":"h"}><b style={{color:colors[t.abbreviation]||"#172638"}}>{t.abbreviation}</b><span>{(a?m?.awaySpread:m?.homeSpread)??"—"}{(a?m?.awaySpreadOdds:m?.homeSpreadOdds)!=null?" ("+(a?m?.awaySpreadOdds:m?.homeSpreadOdds)+")":""}</span><span>{(a?m?.awayMoneyline:m?.homeMoneyline)??"—"}</span><span>{num(m?.total)!==null?(a?"O ":"U ")+m.total:"—"}</span><b>{fmt(implied(a?"away":"home"))}{implied(a?"away":"home")!==null?" PTS":""}</b></div>)}</div>
   </div>
-  <div className="fg-tabs fg-team-tabs">{options.map(([k,l])=><button key={k} className={teamView===k?"active":""} onClick={()=>setTeamView(k)}>{l}</button>)}</div>
+  <div className="fg-tabs fg-team-tabs">{options.map(([k,l])=><button key={k} className={teamView===k?"active":""} onClick={()=>setTeamView(k)}>{k==="Both"?<Users size={12}/>:k==="Intel"?<Mail size={12}/>:<Logo team={k===away.abbreviation?away:home}/>}{l}</button>)}</div>
   <div className="fg-section-title"><strong>PRIMARY OPPORTUNITIES · BEST VALUE PROPS</strong><label><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel Lines Only</label></div>
   {teamView==="Intel"?<div className="fg-intel">{[[away,home],[home,away]].map(([t,o])=><div key={t.id}><b>{t.abbreviation} defensive matchup</b><NFLTeamSoftSpots team={t} opponent={o} data={data} injuryData={injuryData}/></div>)}</div>:
    <div className="fg-props">{rows.filter(r=>teamView==="Both"||r.team===teamView).map(r=><Card key={r.playerId+"-"+r.marketKey} row={r} open={()=>openProfile(r,r.team===(away.abbreviation||away.name)?away:home)}/>)}

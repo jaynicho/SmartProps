@@ -726,6 +726,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
         ).slice().sort((a,b)=>researchSort==="L5 production" ? (b.l5??-Infinity)-(a.l5??-Infinity) : researchSort==="Defensive rank" ? b.defenseRank-a.defenseRank : Number(b.qualified)-Number(a.qualified)||b.fallbackScore-a.fallbackScore);
         return <>
           <div className="nfl-research-controls">
+            {view==="home" && <strong className="nfl-search-heading">MATCHUP RESEARCH &amp; PROPS SEARCH</strong>}
             <div className="nfl-research-matchup-selector" style={{display:view==="home"?"none":"grid",gap:8}}>
             <div style={{fontSize:11,fontWeight:800,letterSpacing:".09em",color:"#475569"}}>MATCHUP SELECTOR</div>
             <div style={{display:"flex",flexWrap:"wrap",gap:7}}>
@@ -741,7 +742,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
                 ["Market",researchMarket,setResearchMarket,["All markets",...MARKETS.map(m=>m.key)]],
                 ["Team",researchTeam,setResearchTeam,["All teams",...teams]],
                 ["Sort",researchSort,setResearchSort,["Matchup","L5 production","Defensive rank"]]
-              ].map(([label,value,set,options])=><label key={label} style={{display:"grid",gap:4,fontSize:13,fontWeight:700}}>{label}<select value={value} onChange={e=>set(e.target.value)} style={{minWidth:0,width:"100%",padding:9,border:"1px solid #94a3b8",borderRadius:8,background:"#fff",color:"#0f172a",fontSize:14}}>{options.map(o=><option key={o} value={o}>{MARKETS.find(m=>m.key===o)?.label||o}</option>)}</select></label>)}
+              ].map(([label,value,set,options])=><label key={label} style={{display:"grid",gap:4,fontSize:13,fontWeight:700}}>{view==="home"?"":label}<select aria-label={label} value={value} onChange={e=>set(e.target.value)} style={{minWidth:0,width:"100%",padding:9,border:"1px solid #94a3b8",borderRadius:8,background:"#fff",color:"#0f172a",fontSize:14}}>{options.map(o=><option key={o} value={o}>{view==="home"&&label==="Sort"&&o==="Matchup"?"Sort: Best Value":MARKETS.find(m=>m.key===o)?.label||o}</option>)}</select></label>)}
             </div>
             {view!=="home"&&<label className="nfl-search-verified"><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel lines only</label>}
             <div className="nfl-research-count"><small>{view==="home"?visibleMatchupResearch.filter(r=>String(r.gameId)===String(selectedGameId)&&(!pricedOnly||hasVerifiedFanDuelLine(r.fanDuelLine))).length:filtered.length} active player markets · {effectiveFilter==="Next"?"Upcoming":"Today"}</small><button type="button" onClick={()=>{setQuery("");setResearchGame("All matchups");setPosition("All skill positions");setResearchMarket("All markets");setResearchTeam("All teams");setResearchSort("Matchup");setPricedOnly(true);}}>Reset</button></div>
