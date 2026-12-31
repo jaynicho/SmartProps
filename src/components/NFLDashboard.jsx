@@ -543,6 +543,34 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
         .sp-nfl-home-v2 .nfl-pro-player-identity>b{font-size:15px!important}
         .sp-nfl-home-v2 .nfl-pro-line-pill{font-size:18px!important}
       }
+      /* Single-layer NFL cards: remove the nested matchup shell and let each content card breathe. */
+      .sp-nfl-home-v2{background:#f4f6f9!important;padding-inline:8px!important;box-sizing:border-box!important}
+      .sp-nfl-home-v2 .nfl-section{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:12px 0 18px!important}
+      .sp-nfl-home-v2 .nfl-game-grid{padding:0!important;margin:0!important}
+      .sp-nfl-home-v2 .nfl-game-card{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0 0 14px!important;overflow:visible!important}
+      .sp-nfl-home-v2 .nfl-game-meta{padding:0 2px 6px!important;margin:0!important}
+      .sp-nfl-home-v2 .nfl-matchup-title{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:5px!important;margin:0 0 8px!important;padding:8px 10px!important;background:#fff!important;border:1px solid #d8e0e9!important;border-radius:10px!important;box-shadow:0 1px 2px #172b4308!important}
+      .sp-nfl-home-v2 .nfl-matchup-title>b{flex:1 1 100%!important;min-width:0!important}
+      .sp-nfl-home-v2 .nfl-matchup-title .nfl-weather-strip{flex:1 1 100%!important;margin:0!important;padding:6px 2px 0!important;border:0!important;border-top:1px solid #edf0f3!important;border-radius:0!important;background:transparent!important;justify-content:center!important}
+      .sp-nfl-home-v2 .nfl-market-table{margin:0 0 8px!important;padding:8px 10px!important;background:#fff!important;border:1px solid #d8e0e9!important;border-radius:10px!important;box-shadow:0 1px 2px #172b4308!important}
+      .sp-nfl-home-v2 .nfl-matchup-team-toggle{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin:8px 0!important}
+      .sp-nfl-home-v2 .nfl-matchup-team-toggle button{min-width:0!important;min-height:34px!important;padding:6px 5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:10px!important;line-height:1.1!important}
+      .sp-nfl-home-v2 .nfl-primary-opportunities-heading{margin:10px 0 7px!important;padding:0 2px!important;background:transparent!important;border:0!important}
+      .sp-nfl-home-v2 .nfl-pro-opportunity{margin:7px 0!important;padding:10px!important;background:#fff!important;border:1px solid #d8e0e9!important;border-radius:10px!important;box-shadow:0 1px 2px #172b4308!important}
+      .sp-nfl-home-v2 .nfl-detail{margin:7px 0 0!important;background:#fff!important;border:1px solid #d8e0e9!important;border-radius:9px!important}
+      .sp-nfl-home-v2 .nfl-search-verified{display:flex!important;align-items:center!important;gap:7px!important;padding:0 2px!important;font-size:12px!important;font-weight:700!important;color:#40516a!important;white-space:nowrap!important}
+      .sp-nfl-home-v2 .nfl-search-verified input{display:inline-block!important;flex:0 0 14px!important;width:14px!important;height:14px!important;margin:0!important;accent-color:#2868df!important}
+      .sp-nfl-home-v2 .nfl-research-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px!important;padding:0!important;margin:0!important}
+      .sp-nfl-home-v2 .nfl-research-list .sp-research-card{display:grid!important;gap:6px!important;padding:10px!important;margin:0!important;background:#fff!important;border:1px solid #d8e0e9!important;border-radius:10px!important;box-shadow:0 1px 2px #172b4308!important;min-width:0!important}
+      .sp-nfl-home-v2 .nfl-research-list .sp-research-card-metrics>div{border:0!important;border-radius:6px!important;background:#f5f7fa!important;padding:6px!important}
+      .sp-nfl-home-v2 .nfl-research-list .sp-research-card-action{border:0!important;border-radius:6px!important;background:#f1f5f9!important}
+      @media(max-width:600px){
+        .sp-nfl-home-v2{padding-inline:8px!important}
+        .sp-nfl-home-v2 .nfl-section{padding:0!important}
+        .sp-nfl-home-v2 .nfl-matchup-team-toggle button{font-size:10px!important}
+        .sp-nfl-home-v2 .nfl-pro-opportunity{padding:9px!important}
+        .sp-nfl-home-v2 .nfl-research-list .sp-research-card{padding:9px!important}
+      }
     `}</style>
     {view !== "props" && <section className="nfl-section sp-nfl-schedule-section sp-home-section">
       <div className="nfl-section-head sp-v2-section-head nfl-game-centre-head"><div><span className="sp-v2-kicker">NFL GAME DAY</span><h2>NFL Game Centre</h2></div>{(displayedGames[0]?.week ?? data?.meta?.week ?? data?.week) != null && <span className="nfl-week-pill">WEEK {displayedGames[0]?.week ?? data?.meta?.week ?? data?.week}</span>}</div>
@@ -606,7 +634,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
           </div>
           <div className="nfl-market-table"><div className="nfl-market-head"><span>TEAM</span><span>SPREAD</span><span>ML</span><span>TOTAL</span><span>IMPLIED</span></div>{[[away,true,awayImplied],[home,false,homeImplied]].map(([club,isAway,implied])=><div className="nfl-market-team" key={club.id}><b>{club.abbreviation||club.name}</b><span>{isAway?(markets?.awaySpread??"—"):(markets?.homeSpread??"—")}</span><span>{isAway?(markets?.awayMoneyline??"—"):(markets?.homeMoneyline??"—")}</span><span>{markets?.total?(isAway?"O ":"U ")+markets.total:"—"}</span><strong>{fmt(implied)} PTS</strong></div>)}</div>
           <div className="nfl-matchup-team-toggle" role="group" aria-label="Matchup filters">{[{key:"Both",label:"Both Teams"},{key:away.abbreviation||"Away",label:(away.name||"Away").split(" ").slice(-1)[0]+" ("+(away.abbreviation||"—")+")"},{key:home.abbreviation||"Home",label:(home.name||"Home").split(" ").slice(-1)[0]+" ("+(home.abbreviation||"—")+")"},{key:"Intel",label:"Matchup Intel"}].map(option=><button type="button" key={option.key} title={option.label} aria-pressed={matchupTeamView===option.key} onClick={()=>setMatchupTeamView(option.key)}>{option.label}</button>)}</div>
-          <div className="nfl-card-team-heading nfl-primary-opportunities-heading"><b>PRIMARY OPPORTUNITIES · BEST VALUE PROPS</b><label className="nfl-verified-toggle"><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel only</label></div>
+          <div className="nfl-card-team-heading nfl-primary-opportunities-heading"><b>PRIMARY OPPORTUNITIES · BEST VALUE PROPS</b><label className="nfl-verified-toggle"><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel lines only</label></div>
           <div className="nfl-studio-teams">
           {[away,home].map((team,index)=>{
             if(matchupTeamView==="Intel" || (matchupTeamView!=="Both" && matchupTeamView!==(index===0?(away.abbreviation||"Away"):(home.abbreviation||"Home")))) return null;
@@ -637,7 +665,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
 </div>
       <div style={{display:"flex",gap:8,marginBottom:12}}>{["Today","Next"].map(value=><button type="button" key={value} aria-pressed={effectiveFilter===value} onClick={()=>setFilter(value)} style={{padding:"9px 15px",borderRadius:8,border:"1px solid #cbd5e1",background:effectiveFilter===value?"#dbeafe":"#fff",color:"#1e40af",fontWeight:700}}>{value==="Next"?"Upcoming":"Today"}</button>)}</div>
     </>}
-    <section className="nfl-section" aria-label="NFL player research" style={view==="props"?{background:"#f1f5f9",border:"1px solid #cbd5e1",borderRadius:16,padding:14}:undefined}>
+    <section className="nfl-section" aria-label="NFL player research">
       <div className="nfl-section-head"><div><div className="eyebrow">MATCHUP RESEARCH & PROPS SEARCH</div><h3>{view==="props"?"Player evidence board":"Player markets"}</h3></div></div>
       {(() => {
         const teams = [...new Set(visibleMatchupResearch.map(r=>r.team))].sort();
