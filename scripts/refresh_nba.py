@@ -14,7 +14,7 @@ import json
 import time
 import urllib.request
 
-from nba_live_boxscore import find_nba_game, confirmed_starters_by_tricode
+from nba_live_boxscore import find_nba_game, confirmed_starters_by_tricode, canonical_tricode
 
 
 # Daily free-data snapshot consumed by the SmartProp NBA dashboard.
@@ -192,7 +192,7 @@ for name, url in {
                 competitions = event.get("competitions", [])
                 competitors = competitions[0].get("competitors", []) if competitions else []
                 event_codes = {
-                    str((row.get("team") or {}).get("abbreviation") or "").upper()
+                    canonical_tricode((row.get("team") or {}).get("abbreviation"))
                     for row in competitors
                 }
                 is_tor_was = event_codes == {"TOR", "WAS"}
@@ -241,7 +241,7 @@ for name, url in {
                             code_matches = []
                             for candidate in scoreboard_games:
                                 candidate_codes = {
-                                    str((candidate.get(side) or {}).get("teamTricode") or "").upper()
+                                    canonical_tricode((candidate.get(side) or {}).get("teamTricode"))
                                     for side in ("homeTeam", "awayTeam")
                                 }
                                 if candidate_codes == {"TOR", "WAS"}:
@@ -265,7 +265,7 @@ for name, url in {
                                 )
                             for competitor in competitors:
                                 team = competitor.get("team") or {}
-                                tricode = str(team.get("abbreviation") or "").upper()
+                                tricode = canonical_tricode(team.get("abbreviation"))
                                 team_id = str(competitor.get("id") or team.get("id") or "")
                                 if tricode in nba_starters and team_id:
                                     confirmed[team_id] = nba_starters[tricode]
