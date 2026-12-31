@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-31T22:54:10.584796+00:00",
+  "generatedAt": "2026-12-31T23:35:32.322200+00:00",
   "slateDate": "2026-12-31",
   "summary": {
     "gamesTotal": 9,
-    "gamesConfirmed": 5,
-    "gamesPending": 4,
+    "gamesConfirmed": 6,
+    "gamesPending": 3,
     "gamesErrored": 0
   },
   "games": [
@@ -160,7 +160,7 @@
       "matchKey": "2026-12-31_DEN@MIN",
       "espnGameId": "401910230",
       "nbaGameId": null,
-      "gameStatus": "in",
+      "gameStatus": "post",
       "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
@@ -197,25 +197,37 @@
       "matchKey": "2026-12-31_BKN@SAC",
       "espnGameId": "401910231",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "SAC",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Domantas Sabonis",
+          "Precious Achiuwa",
+          "Keegan Murray",
+          "Zach LaVine",
+          "Darius Acuff Jr."
+        ],
+        "error": null
       },
       "away": {
         "tricode": "BKN",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Julius Randle",
+          "Trey Murphy III",
+          "Danny Wolf",
+          "Day'Ron Sharpe",
+          "Mikel Brown Jr."
+        ],
+        "error": null
       }
     },
     {
