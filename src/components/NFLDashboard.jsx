@@ -14,8 +14,8 @@ const MARKETS = [
 ];
 const SKILL = ["RB", "FB", "WR", "TE"];
 const fmt = value => value === null || value === undefined || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1);
-const impliedTeamPoints = (total, awaySpread, side) => { const t=Number(total), spread=Number(awaySpread); if(!Number.isFinite(t)||!Number.isFinite(spread)) return null; return (t+(side==="away"?-spread:spread))/2; };
-const marketGameValues = (games,key) => (games||[]).slice().sort((a,b)=>String(b.gameDate||"").localeCompare(String(a.gameDate||""))).slice(0,5).map(g=>Number(g?.[key])).filter(Number.isFinite);
+const impliedTeamPoints = (total, awaySpread, side) => { if(total===null||total===undefined||total===""||awaySpread===null||awaySpread===undefined||awaySpread==="") return null; const t=Number(total), spread=Number(awaySpread); if(!Number.isFinite(t)||!Number.isFinite(spread)) return null; return (t+(side==="away"?-spread:spread))/2; };
+const marketGameValues = (games,key) => (games||[]).slice().sort((a,b)=>String(b.gameDate||"").localeCompare(String(a.gameDate||""))).slice(0,5).filter(g=>g?.[key]!==null&&g?.[key]!==undefined&&g?.[key]!=="").map(g=>Number(g[key])).filter(Number.isFinite);
 const dateKey = value => value ? new Date(value).toLocaleDateString("en-CA", { timeZone: "America/Toronto" }) : "";
 const dateFmt = value => value ? new Date(value).toLocaleDateString("en-CA", { timeZone: "America/Toronto", weekday: "short", month: "short", day: "numeric" }) : "—";
 const timeFmt = value => value ? new Date(value).toLocaleTimeString("en-CA", { timeZone: "America/Toronto", hour: "numeric", minute: "2-digit" }) + " ET" : "Time TBA";
