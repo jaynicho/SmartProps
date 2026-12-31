@@ -427,9 +427,15 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
               const home=game.homeTeam?.abbreviation||game.homeTeam?.name||"Home";
               const active=String(selectedGameId)===String(game.id);
               return <button type="button" role="tab" aria-label={`${away} at ${home}`} title={`${away} at ${home}`} aria-selected={active} key={game.id} onClick={()=>setSelectedGameId(String(game.id))} style={{minWidth:0,minHeight:48,padding:"7px 12px",display:"flex",alignItems:"center",justifyContent:"center",gap:10,borderRadius:10,border:active?"2px solid #0284c7":"1px solid #94a3b8",background:active?"#e8f0ff":"#ffffff",color:active?"#1d4ed8":"#334155",fontWeight:900,fontSize:11,textAlign:"center",boxShadow:active?"0 0 0 2px rgba(2,132,199,.18)":"0 1px 2px rgba(15,23,42,.12)"}}>
-                <img src={teamLogoUrl(game.awayTeam)} alt={away} style={{width:32,height:32,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>
+                <span style={{display:"grid",justifyItems:"center",gap:2,minWidth:0}}>
+                  <img src={teamLogoUrl(game.awayTeam)} alt="" style={{width:34,height:34,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>
+                  <span>{away}</span>
+                </span>
                 <span style={{fontSize:10,opacity:.75}}>@</span>
-                <img src={teamLogoUrl(game.homeTeam)} alt={home} style={{width:32,height:32,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>
+                <span style={{display:"grid",justifyItems:"center",gap:2,minWidth:0}}>
+                  <img src={teamLogoUrl(game.homeTeam)} alt="" style={{width:34,height:34,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>
+                  <span>{home}</span>
+                </span>
               </button>;
             })}
           </div>
