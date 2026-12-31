@@ -55,7 +55,6 @@ function gameWeek(game, data) {
  return week >= 1 && week <= 18 ? week : null;
 }
 export default function NFLGameCentre({data,injuryData,groups,game,filter,setFilter,selectedId,setSelectedId,teamView,setTeamView,rows,weather,stadiums,pricedOnly,setPricedOnly,openProfile,openTeam}){
- const [softFilter,setSoftFilter]=React.useState("all");
  const away=game?.awayTeam||{},home=game?.homeTeam||{},m=game?.odds||null;
  const implied=side=>num(m?.total)!==null&&num(m?.awaySpread)!==null?(Number(m.total)+(side==="away"?-Number(m.awaySpread):Number(m.awaySpread)))/2:null;
  const w=game?weather[String(game.id)]:null,stad=stadiums[game?.venue];
@@ -77,30 +76,28 @@ export default function NFLGameCentre({data,injuryData,groups,game,filter,setFil
   <div className="fg-section-title"><strong>PRIMARY OPPORTUNITIES · BEST VALUE PROPS</strong><label><span>Verified FanDuel Lines Only</span><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/></label></div>
 
   {teamView==="Intel"?<div className="fg-intel">{[[away,home],[home,away]].map(([t,o])=><div key={t.id}><b>{t.abbreviation} defensive matchup</b><NFLTeamSoftSpots team={t} opponent={o} data={data} injuryData={injuryData}/></div>)}</div>:
-   <div className="fg-props">{rows.filter(r=>(teamView==="Both"||r.team===teamView) && (softFilter==="all" || (softFilter==="bal-te"&&r.team==="BAL"&&r.position==="TE") || (softFilter==="cin-wr"&&r.team==="CIN"&&r.position==="WR") || (softFilter==="qb"&&r.position==="QB") || (softFilter==="rb"&&["RB","FB"].includes(r.position)))).map(r=><Card key={r.playerId+"-"+r.marketKey} row={r} open={()=>openProfile(r,r.team===(away.abbreviation||away.name)?away:home)}/>)}
-   {!rows.some(r=>(teamView==="Both"||r.team===teamView) && (softFilter==="all" || (softFilter==="bal-te"&&r.team==="BAL"&&r.position==="TE") || (softFilter==="cin-wr"&&r.team==="CIN"&&r.position==="WR") || (softFilter==="qb"&&r.position==="QB") || (softFilter==="rb"&&["RB","FB"].includes(r.position))))&&<p className="fg-empty">No eligible picks match this soft-spot filter.</p>}</div>}
+   <div className="fg-props">{rows.filter(r=>(teamView==="Both"||r.team===teamView)).map(r=><Card key={r.playerId+"-"+r.marketKey} row={r} open={()=>openProfile(r,r.team===(away.abbreviation||away.name)?away:home)}/>)}
+   {!rows.some(r=>(teamView==="Both"||r.team===teamView))&&<p className="fg-empty">No eligible picks match this soft-spot filter.</p>}</div>}
   </>}
   <section className="fg-dvp-summary" aria-label="DVP and soft spots summary">
    <div className="fg-dvp-heading"><span>DVP &amp; SOFT SPOTS SUMMARY</span><small>BALTIMORE @ CINCINNATI</small></div>
    <div className="fg-dvp-team">
     <div className="fg-dvp-team-heading"><b>BALTIMORE RAVENS</b><span>OFFENSE vs CINCINNATI DEFENSE</span></div>
     <div className="fg-dvp-grid">
-     <article><b>TEs vs CIN</b><strong className="fg-dvp-rank">#1 SOFT SPOT</strong><p>Cincinnati allows 73.8 receiving yards per game to tight ends — the most in the NFL.</p><small>Play angle: Isaiah Likely / Mark Andrews Over receiving yards or receptions.</small></article>
-     <article><b>QB passing vs CIN</b><strong className="fg-dvp-rank">PASSING EDGE</strong><p>Cincinnati allows 246 passing yards per game, creating a favorable passing-yard matchup.</p><small>Play angle: Baltimore quarterback passing yards Over.</small></article>
-     <article><b>RBs vs CIN</b><strong className="fg-dvp-tough">TOUGH MATCHUP</strong><p>Cincinnati allows 89 rushing yards per game.</p><small>Play angle: Be cautious with Baltimore running-back rushing-yard Overs.</small></article>
+     <article className="fg-dvp-good"><b>TEs vs CIN</b><strong className="fg-dvp-rank">#1 SOFT SPOT</strong><p>Cincinnati allows 73.8 receiving yards per game to tight ends — the most in the NFL.</p><small>Play angle: Isaiah Likely / Mark Andrews Over receiving yards or receptions.</small></article>
+     <article className="fg-dvp-watch"><b>QB passing vs CIN</b><strong className="fg-dvp-rank">PASSING EDGE</strong><p>Cincinnati allows 246 passing yards per game, creating a favorable passing-yard matchup.</p><small>Play angle: Baltimore quarterback passing yards Over.</small></article>
+     <article className="fg-dvp-risk"><b>RBs vs CIN</b><strong className="fg-dvp-tough">TOUGH MATCHUP</strong><p>Cincinnati allows 89 rushing yards per game.</p><small>Play angle: Be cautious with Baltimore running-back rushing-yard Overs.</small></article>
     </div>
    </div>
    <div className="fg-dvp-team">
     <div className="fg-dvp-team-heading"><b>CINCINNATI BENGALS</b><span>OFFENSE vs BALTIMORE DEFENSE</span></div>
     <div className="fg-dvp-grid">
-     <article><b>WRs vs BAL</b><strong className="fg-dvp-rank">SOFT SPOT</strong><p>Baltimore allows 162 receiving yards per game to wide receivers, 7th-most in the NFL.</p><small>Play angle: Tee Higgins / Ja’Marr Chase Over receiving yards.</small></article>
-     <article><b>QB passing vs BAL</b><strong className="fg-dvp-rank">PASSING EDGE</strong><p>Baltimore allows 244 passing yards per game, among the league’s most generous pass defenses.</p><small>Play angle: Cincinnati quarterback passing yards Over.</small></article>
-     <article><b>RBs vs BAL</b><strong className="fg-dvp-tough">TOUGH MATCHUP</strong><p>Baltimore allows 82 rushing yards per game.</p><small>Play angle: Be cautious with Cincinnati running-back rushing-yard Overs.</small></article>
+     <article className="fg-dvp-good"><b>WRs vs BAL</b><strong className="fg-dvp-rank">SOFT SPOT</strong><p>Baltimore allows 162 receiving yards per game to wide receivers, 7th-most in the NFL.</p><small>Play angle: Tee Higgins / Ja’Marr Chase Over receiving yards.</small></article>
+     <article className="fg-dvp-watch"><b>QB passing vs BAL</b><strong className="fg-dvp-rank">PASSING EDGE</strong><p>Baltimore allows 244 passing yards per game, among the league’s most generous pass defenses.</p><small>Play angle: Cincinnati quarterback passing yards Over.</small></article>
+     <article className="fg-dvp-risk"><b>RBs vs BAL</b><strong className="fg-dvp-tough">TOUGH MATCHUP</strong><p>Baltimore allows 82 rushing yards per game.</p><small>Play angle: Be cautious with Cincinnati running-back rushing-yard Overs.</small></article>
     </div>
    </div>
-   <div className="fg-dvp-filters" role="group" aria-label="Filter best value picks">
-    {[["all","All Picks"],["bal-te","BAL TEs vs CIN"],["cin-wr","CIN WRs vs BAL"],["qb","QB Pass Funnel"],["rb","RB Caution"]].map(([key,label])=><button type="button" key={key} aria-pressed={softFilter===key} onClick={()=>setSoftFilter(key)}>{label}</button>)}
-   </div>
+
   </section>>
  </section>
 }
