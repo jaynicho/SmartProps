@@ -3540,3 +3540,67 @@
 @media (max-width: 600px) { .sim-matchup-header { gap: 8px !important; padding: 10px !important; } .sim-prop-card { padding: 10px !important; } }
 
 .sim-prob-track{height:6px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin:8px 0 12px}.sim-prob-track>span{display:block;height:100%;background:#2563eb;border-radius:8px}
+
+
+/* Final shared light-theme controls and typography across NBA + NFL. */
+#root .sp-pro-workspace .eyebrow,
+#root .sp-pro-workspace .sp-eyebrow {color:#2563eb!important}
+#root .sp-pro-workspace .subtle,
+#root .sp-pro-workspace .muted,
+#root .sp-pro-workspace .sp-muted {color:#64748b!important}
+#root .sp-pro-workspace .btn {
+ color:#334155!important;background:#fff!important;border:1px solid #d6e0ec!important;
+ border-radius:9px!important;font-weight:700!important;box-shadow:none!important;
+}
+#root .sp-pro-workspace .btn:hover {background:#f1f6ff!important;border-color:#93b4ed!important;color:#1d4ed8!important}
+#root .sp-pro-workspace .btn.primary,
+#root .sp-pro-workspace .btn[aria-pressed="true"],
+#root .sp-pro-workspace .btn[aria-selected="true"] {
+ color:#fff!important;background:#2563eb!important;border-color:#2563eb!important;
+}
+#root .sp-pro-workspace .btn:focus-visible,
+#root .sp-pro-workspace button:focus-visible,
+#root .sp-pro-workspace input:focus-visible,
+#root .sp-pro-workspace select:focus-visible {
+ outline:2px solid #2563eb!important;outline-offset:2px!important;
+}
+#root .sp-pro-workspace input,
+#root .sp-pro-workspace select,
+#root .sp-pro-workspace textarea {
+ color:#17263c!important;background:#fff!important;border:1px solid #cbd5e1!important;
+ border-radius:9px!important;min-height:40px;
+}
+#root .sp-pro-workspace input::placeholder,
+#root .sp-pro-workspace textarea::placeholder {color:#94a3b8!important}
+#root .sp-pro-workspace .empty,
+#root .sp-pro-workspace .note-box {
+ color:#475569!important;background:#f8fafc!important;border-color:#dbe4ef!important;
+}
+#root .sp-pro-workspace .tag,
+#root .sp-pro-workspace .pill {
+ color:#475569!important;background:#f8fafc!important;border-color:#dbe4ef!important;
+}
+#root .sp-pro-workspace .good {color:#166534!important}
+#root .sp-pro-workspace .warn-text {color:#92400e!important}
+#root .sp-pro-workspace table {color:#334155!important}
+#root .sp-pro-workspace th {
+ color:#475569!important;background:#f1f5f9!important;border-bottom:1px solid #dbe4ef!important;
+}
+#root .sp-pro-workspace td {color:#334155!important;border-top:1px solid #e2e8f0!important}
+#root .sp-pro-workspace tr:hover td {background:#f8fafc!important}
+#root .sp-pro-workspace .table-wrap {border-color:#dbe4ef!important}
+#root .sp-pro-workspace .sp-main {min-width:0;overflow-x:clip}
+#root .sp-pro-workspace .sp-main > * {min-width:0;max-width:100%}
+@media(max-width:800px){
+ #root .sp-pro-workspace .sp-layout {padding-left:10px!important;padding-right:10px!important}
+ #root .sp-pro-workspace .sp-main {padding-left:0!important;padding-right:0!important}
+ #root .sp-pro-workspace .panel {padding:12px!important}
+ #root .sp-pro-workspace .sp-bottom-nav {padding-bottom:env(safe-area-inset-bottom,0px)!important}
+ #root .sp-pro-workspace .sp-bottom-nav button {min-width:0;flex:1}
+ #root .sp-pro-workspace .sp-bottom-nav small {font-size:10px}
+ #root .sp-pro-workspace .hero {align-items:flex-start;flex-direction:column;gap:8px}
+ #root .sp-pro-workspace .hero h2 {font-size:clamp(23px,6vw,30px)}
+}
+@media(min-width:801px){
+ #root .sp-pro-workspace .sp-main {max-width:100%;padding-left:4px;padding-right:4px}
+}
