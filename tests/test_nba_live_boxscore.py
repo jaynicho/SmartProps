@@ -1,5 +1,5 @@
 import unittest
-from scripts.nba_live_boxscore import find_nba_game, confirmed_starters_by_tricode
+from scripts.nba_live_boxscore import find_nba_game, confirmed_starters_by_tricode, canonical_tricode
 
 class NbaLiveBoxscoreTests(unittest.TestCase):
     def setUp(self):
@@ -14,6 +14,13 @@ class NbaLiveBoxscoreTests(unittest.TestCase):
     def test_does_not_match_wrong_game(self):
         wrong = {"gameId": "wrong", "homeTeam": {"teamTricode": "BOS"}, "awayTeam": {"teamTricode": "WAS"}}
         self.assertIsNone(find_nba_game({"scoreboard": {"games": [wrong]}}, self.event))
+
+    def test_normalizes_espn_wsh_to_nba_was(self):
+        event = {"competitions": [{"competitors": [
+            {"team": {"abbreviation": "TOR"}}, {"team": {"abbreviation": "WSH"}}
+        ]}]}
+        self.assertEqual(canonical_tricode("WSH"), "WAS")
+        self.assertEqual(find_nba_game({"scoreboard": {"games": [self.game]}}, event)["gameId"], "0022600472")
 
     def test_matches_utc_rollover_to_eastern_game_date(self):
         event = {**self.event, "date": "2026-12-31T00:30:00Z"}
