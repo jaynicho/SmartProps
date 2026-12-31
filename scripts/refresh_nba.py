@@ -1181,7 +1181,90 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
                 "source=", lineup.get("source"),
             )
 
+# Compact per-game audit sidecar. This stays small and is intentionally
+# separate from the full NBA snapshot so individual matchups can be verified
+# without downloading the 60+ MB data/nba.json artifact.
+def audit_team(tricode, lineup, source_error=None):
+    confirmed = (lineup or {}).get("confirmed") or []
+    valid = (lineup or {}).get("status") == "Confirmed" and len(confirmed) == 5
+    return {
+        "tricode": tricode,
+        "starterCount": len(confirmed),
+        "status": "Confirmed" if valid else "Missing",
+        "starters": [p.get("name") or "Unknown" for p in confirmed],
+        "error": None if valid else (source_error or "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"),
+    }
+
+audit_games = []
+for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
+    competitions = event.get("competitions", [])
+    if not competitions:
+        continue
+    competition = competitions[0]
+    competitors = competition.get("competitors", [])
+    if len(competitors) != 2:
+        continue
+    by_side = {str(c.get("homeAway") or "").lower(): c for c in competitors}
+    home_comp = by_side.get("home")
+    away_comp = by_side.get("away")
+    if not home_comp or not away_comp:
+        continue
+    def tricode_for(competitor):
+        team = competitor.get("team") or {}
+        return str(team.get("abbreviation") or team.get("shortDisplayName") or "").upper()
+    home_code, away_code = tricode_for(home_comp), tricode_for(away_comp)
+    lineups = {str(row.get("team_id") or ""): row for row in competition.get("lineups", [])}
+    home_id = str(home_comp.get("id") or (home_comp.get("team") or {}).get("id") or "")
+    away_id = str(away_comp.get("id") or (away_comp.get("team") or {}).get("id") or "")
+    home_lineup, away_lineup = lineups.get(home_id, {}), lineups.get(away_id, {})
+    raw_date = event.get("date") or ""
+    try:
+        local_date = datetime.fromisoformat(raw_date.replace("Z", "+00:00")).astimezone(ZoneInfo("America/Toronto")).date().isoformat()
+    except (TypeError, ValueError):
+        local_date = LOCAL_NOW.date().isoformat()
+    state = str((event.get("status") or {}).get("type", {}).get("state") or "").lower()
+    nba_game = find_nba_game(nba_live_scoreboard, event) if state in ("in", "post") else None
+    nba_game_id = str((nba_game or {}).get("gameId") or "") or None
+    source = confirmed_source_by_event.get(str(event.get("id") or ""))
+    if source == "NBA official live boxscore":
+        source_used = "nba_live_boxscore"
+    elif source == "ESPN game summary boxscore":
+        source_used = "espn_summary"
+    else:
+        source_used = None
+    fallback_tried = ["espn_summary"]
+    if state in ("in", "post"):
+        fallback_tried.append("nba_live_boxscore")
+    event_error = next((row.get("error") for row in odds_errors if row.get("event_id") == str(event.get("id") or "")), None)
+    home_audit = audit_team(home_code, home_lineup, event_error)
+    away_audit = audit_team(away_code, away_lineup, event_error)
+    gate_passed = home_audit["starterCount"] == 5 and away_audit["starterCount"] == 5
+    audit_games.append({
+        "matchKey": f"{local_date}_{away_code}@{home_code}",
+        "espnGameId": str(event.get("id") or "") or None,
+        "nbaGameId": nba_game_id,
+        "gameStatus": state or str((event.get("status") or {}).get("type", {}).get("detail") or "unknown"),
+        "lineupGatePassed": gate_passed,
+        "sourceUsed": source_used,
+        "fallbackTried": fallback_tried,
+        "home": home_audit,
+        "away": away_audit,
+    })
+
+audit_summary = {
+    "gamesTotal": len(audit_games),
+    "gamesConfirmed": sum(1 for game in audit_games if game["lineupGatePassed"]),
+    "gamesPending": sum(1 for game in audit_games if not game["lineupGatePassed"]),
+    "gamesErrored": sum(1 for game in audit_games if (game["home"]["error"] or game["away"]["error"]) and any("HTTP" in str(x.get("error") or "") for x in odds_errors)),
+}
 Path("data").mkdir(exist_ok=True)
+Path("data/lineup-audit.json").write_text(json.dumps({
+    "generatedAt": NOW.isoformat(),
+    "slateDate": LOCAL_NOW.date().isoformat(),
+    "summary": audit_summary,
+    "games": audit_games,
+}, indent=2), encoding="utf-8")
+print("Wrote data/lineup-audit.json:", json.dumps(audit_summary, sort_keys=True))
 Path("data/nba.json").write_text(json.dumps(snapshot, indent=2), encoding="utf-8")
 print("Wrote data/nba.json")
 
