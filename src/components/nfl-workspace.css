@@ -35,3 +35,16 @@
 .sp-nfl-home-v2 .nfl-game-picker img{width:26px!important;height:26px!important}
 .nfl-team-profile-page .nfl-roster-player-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* Shared workspace design tokens: Game Centre */
+.sp-nfl-home-v2 .nfl-game-meta,.sp-nfl-home-v2 .nfl-market-head{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#64748b}
+.sp-nfl-home-v2 .nfl-prop-line,.sp-nfl-home-v2 .nfl-card-lead>b{font-weight:900;font-variant-numeric:tabular-nums}
+.sp-nfl-home-v2 .nfl-rank-pill,.sp-nfl-home-v2 .nfl-scheduled,.sp-nfl-home-v2 .nfl-live{border-radius:999px;padding:3px 8px}
+.sp-nfl-home-v2 .nfl-game-picker{grid-template-columns:repeat(auto-fit,minmax(min(100%,94px),1fr))}
+.sp-nfl-home-v2 .nfl-game-picker button{min-width:0;max-width:100%;border-radius:12px!important}
+@media(max-width:600px){
+.sp-nfl-home-v2,.sp-nfl-home-v2 .nfl-section,.sp-nfl-home-v2 .nfl-game-grid{min-width:0;max-width:100%}
+.sp-nfl-home-v2 .sp-nfl-schedule-section{padding:10px!important}
+.sp-nfl-home-v2 .nfl-team-prop-group{padding:8px!important}
+.sp-nfl-home-v2 .nfl-game-picker button{padding:5px 3px!important;gap:3px!important}
+}
