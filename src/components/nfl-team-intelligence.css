@@ -261,3 +261,46 @@ body:has(#nfl-team-profiles){background:#0b1422!important;color:#edf4ff!importan
 #nfl-team-profiles .ti-field-zones button{border:1px solid #71849c!important}
 #nfl-team-profiles .ti-field-zones button[aria-pressed=true]{background:#0879b9!important;color:#fff!important}
 #nfl-team-profiles .ti-field-zones button[aria-pressed=false]{background:#263b54!important;color:#f4f7ff!important}
+
+
+/* Final visibility pass: chart and market must remain visible on mobile. */
+#nfl-team-profiles #nfl-player-profile .ti-performance,
+#nfl-team-profiles #nfl-player-profile .nfl-performance-chart-card,
+#nfl-team-profiles #nfl-player-profile .nfl-performance-chart-wrap {
+  display:block!important; visibility:visible!important; opacity:1!important;
+  width:100%!important; max-width:100%!important; min-width:0!important;
+  height:auto!important; max-height:none!important; overflow:visible!important;
+}
+#nfl-team-profiles #nfl-player-profile .nfl-performance-chart {
+  display:block!important; visibility:visible!important; opacity:1!important;
+  width:100%!important; max-width:100%!important; min-width:0!important;
+  height:auto!important; overflow:visible!important;
+}
+#nfl-team-profiles #nfl-player-profile .nfl-chart-controls {
+  display:grid!important; visibility:visible!important; opacity:1!important;
+}
+#nfl-team-profiles #nfl-player-profile .nfl-chart-market,
+#nfl-team-profiles #nfl-player-profile .nfl-chart-line {
+  display:block!important; background:#1a2b40!important;
+  border:1px solid #50647d!important; color:#f4f7ff!important;
+}
+#nfl-team-profiles #nfl-player-profile .nfl-chart-market *,
+#nfl-team-profiles #nfl-player-profile .nfl-chart-line {
+  color:#f4f7ff!important;
+}
+#nfl-team-profiles #nfl-player-profile .ti-performance :is(div,p,span,small,b,strong,label,h1,h2,h3,h4) {
+  color:#edf4ff!important;
+}
+#nfl-team-profiles #nfl-player-profile .ti-performance button {
+  color:#f4f7ff!important;
+}
+#nfl-team-profiles #nfl-player-profile .nfl-performance-chart text {
+  fill:#eaf2fc!important;
+}
+#nfl-team-profiles #nfl-player-profile .nfl-performance-chart .nfl-bar-value {
+  fill:#ffffff!important;
+}
+#nfl-team-profiles #nfl-player-profile .ti-performance input {
+  background:#0b1422!important; color:#ffffff!important;
+  border:1px solid #60758e!important;
+}
