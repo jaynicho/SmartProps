@@ -1331,7 +1331,16 @@ for event in scoreboard_events:
     except (TypeError, ValueError):
         local_date = LOCAL_NOW.date().isoformat()
     state = str((event.get("status") or {}).get("type", {}).get("state") or "").lower()
-    nba_game = find_nba_game(nba_live_scoreboard, event) if state in ("in", "post") else None
+    match_event = {
+        **event,
+        "competitions": [{
+            "competitors": [
+                {"team": {"abbreviation": home_code}},
+                {"team": {"abbreviation": away_code}},
+            ],
+        }],
+    }
+    nba_game = find_nba_game(nba_live_scoreboard, match_event) if state in ("in", "post") else None
     nba_game_id = str((nba_game or {}).get("gameId") or "") or None
     source = confirmed_source_by_event.get(str(event.get("id") or ""))
     if source == "NBA official live boxscore":
