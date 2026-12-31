@@ -1,3 +1,4 @@
+import {WorkspaceHeader} from "./SportWorkspace";
 import NFLScoutingSheet from "./NFLScoutingSheet.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Activity, Shield, Clock3, Radio, RefreshCw } from "lucide-react";
@@ -459,6 +460,7 @@ if (selectedProfileTeamId && view !== "props") return <div className="nfl-dashbo
       })}</div> : <div className="nfl-empty">{effectiveFilter==="Today"?"No NFL game is scheduled today in the current slate feed.":"No upcoming NFL games are available in the current schedule snapshot."}</div>}
     </section>}
 
+    {view==="props"&&<WorkspaceHeader sport="NFL" title="Player Props"/>}
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">DVP + PLAYER FORM</div><h3>Best DvP value on today's slate</h3></div><span className="nfl-count">Softest 12 defenses only</span></div>
       <p className="nfl-intro">Only current-roster players with recent game and role evidence plus an explicit ESPN Active, Healthy or Available status are eligible. Missing or unrecognized availability is treated as unverified and excluded. OUT, doubtful, questionable, injured-reserve, PUP, suspended and inactive players are excluded. A matchup is not promoted as a bet unless a current FanDuel line and price are verified.</p>
