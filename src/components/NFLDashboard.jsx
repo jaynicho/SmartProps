@@ -89,7 +89,7 @@ const weatherDescription = code => code == null ? "Conditions unavailable" :
   [95,96,99].includes(code) ? "Thunderstorms" : "Variable";
 
 
-export default function NFLDashboard({ view = "home" } = {}) {
+export default function NFLDashboard({ view = "home", onNavigate } = {}) {
   const [data, setData] = useState(null), [propData, setPropData] = useState(null), [injuryData, setInjuryData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
   const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [defensePosition, setDefensePosition] = useState("RB"), [market, setMarket] = useState("rushingYards"), [defenseSort, setDefenseSort] = useState("TOUGHEST");
   const [filter, setFilter] = useState("Today");
@@ -377,7 +377,17 @@ export default function NFLDashboard({ view = "home" } = {}) {
 if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <div className="nfl-dashboard nfl-team-profile-page"><NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} selectedTeamId={selectedProfileTeamId} onSelectTeam={setSelectedProfileTeamId} standalone onBackToMatchups={()=>{setResearchProfileOpen(false);setSelectedProfileTeamId("");try{localStorage.removeItem("smartprops-nfl-team");localStorage.removeItem("smartprops-nfl-player");}catch{}}} /></div>;
 
   return <div className="nfl-dashboard sp-nfl-home-v2 sp-home-v2">
-    {view !== "props" && <header className="sp-home-welcome sp-home-welcome-compact"><div><span className="sp-v2-kicker">SMARTPROPS / NFL</span><h1>{effectiveFilter==="Next"?"Upcoming games":"Today's games"}</h1></div><span className="sp-home-date-inline">{dateFmt(new Date().toISOString())} <i>·</i> {visibleGames.length} games</span></header>}
+    {view !== "props" && <section style={{background:"linear-gradient(120deg,#10243c,#164e78)",borderRadius:18,padding:"22px 18px",color:"#fff",margin:"12px 0 16px"}}>
+      <div style={{fontSize:11,letterSpacing:".14em",fontWeight:800,color:"#b9d9f4"}}>SMARTPROPS / NFL</div>
+      <h1 style={{fontSize:"clamp(28px,6vw,44px)",lineHeight:1.08,margin:"9px 0",color:"#fff"}}>NFL Research Center</h1>
+      <p style={{margin:"0 0 16px",color:"#dbeafe",fontSize:15}}>Explore matchups, player usage and defensive allowances.</p>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
+        {[["Matchups",visibleGames.length],["Player markets",matchupResearch.length],["Qualified",matchupResearch.filter(r=>r.qualified).length],["Priced markets",matchupResearch.filter(r=>hasVerifiedFanDuelLine(r.fanDuelLine)).length]].map(([label,value])=><div key={label} style={{background:"#ffffff16",border:"1px solid #ffffff30",borderRadius:12,padding:12}}><div style={{fontSize:11,color:"#c5dff5",fontWeight:700}}>{label.toUpperCase()}</div><strong style={{fontSize:25,color:"#fff"}}>{value}</strong></div>)}
+      </div>
+      <div style={{display:"flex",flexWrap:"wrap",gap:8,marginTop:14}}>
+        {onNavigate&&[["Player Props","Explore player props"],["Simulator","Open simulator"],["Ask AI","Ask AI"]].map(([route,label])=><button type="button" key={route} onClick={()=>onNavigate(route)} style={{border:"1px solid #a7c9e5",background:"#fff",color:"#153b61",borderRadius:9,padding:"10px 13px",fontWeight:800}}>{label} →</button>)}
+      </div>
+    </section>}
     {view !== "props" && <section className="nfl-section sp-nfl-schedule-section sp-home-section">
       <div className="nfl-section-head sp-v2-section-head"><div><span className="sp-v2-kicker">LIVE & UPCOMING</span><h2>Game centre</h2></div><span className="sp-v2-count">{visibleGames.length} MATCHUPS</span></div>
       <div className="nfl-filters">
@@ -471,14 +481,9 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
 <div style={{fontSize:11,fontWeight:800,letterSpacing:".16em",color:"#b9d8ff"}}>SMARTPROPS / NFL · RESEARCH DESK</div>
 <h1 style={{fontSize:"clamp(25px,5vw,38px)",lineHeight:1.1,margin:"8px 0",color:"#fff"}}>Player prop research</h1>
 <p style={{fontSize:14,margin:"8px 0 0",color:"#dbeafe"}}>Matchups, defensive edges and player usage in one workspace.</p></header>
-      <div className="nfl-research-overview" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10,margin:"12px 0 18px"}}>
-        {[
-          ["Matchups",visibleGames.length],
-          ["Players",new Set(visibleMatchupResearch.map(r=>r.playerId)).size],
-          ["Qualified",visibleMatchupResearch.filter(r=>r.qualified).length],
-          ["Priced markets",visibleMatchupResearch.filter(r=>hasVerifiedFanDuelLine(r.fanDuelLine)).length]
-        ].map(([label,value])=><div key={label} style={{background:"#fff",border:"1px solid #dbe3ee",borderRadius:12,padding:"12px 10px",color:"#0f172a"}}><div style={{fontSize:11,fontWeight:700,color:"#475569",textTransform:"uppercase",letterSpacing:".04em"}}>{label}</div><strong style={{fontSize:25,color:"#1d4ed8"}}>{value}</strong></div>)}
-      </div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10,margin:"12px 0 18px"}}>
+{[["Matchups",visibleGames.length],["Players",new Set(visibleMatchupResearch.map(r=>r.playerId)).size],["Qualified",visibleMatchupResearch.filter(r=>r.qualified).length],["Priced markets",visibleMatchupResearch.filter(r=>hasVerifiedFanDuelLine(r.fanDuelLine)).length]].map(([label,value])=><div key={label} style={{background:"#fff",border:"1px solid #dbe3ee",borderLeft:"4px solid #2563eb",borderRadius:12,padding:14,color:"#0f172a",boxShadow:"0 2px 8px #0f172a0a"}}><div style={{fontSize:12,fontWeight:700,color:"#475569"}}>{label.toUpperCase()}</div><strong style={{fontSize:30,color:"#174e9b"}}>{value}</strong></div>)}
+</div>
       <div style={{display:"flex",gap:8,marginBottom:12}}>{["Today","Next"].map(value=><button type="button" key={value} aria-pressed={effectiveFilter===value} onClick={()=>setFilter(value)} style={{padding:"9px 15px",borderRadius:8,border:"1px solid #cbd5e1",background:effectiveFilter===value?"#dbeafe":"#fff",color:"#1e40af",fontWeight:700}}>{value==="Next"?"Upcoming":"Today"}</button>)}</div>
     </>}
     <section className="nfl-section" aria-label="NFL player research" style={view==="props"?{background:"#f1f5f9",border:"1px solid #cbd5e1",borderRadius:16,padding:14}:undefined}>
