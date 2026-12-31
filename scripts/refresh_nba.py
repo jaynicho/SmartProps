@@ -1240,18 +1240,36 @@ def audit_team(tricode, lineup, source_error=None):
     }
 
 audit_games = []
-for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
+audit_skip_counts = defaultdict(int)
+audit_skip_samples = []
+scoreboard_events = snapshot.get("feeds", {}).get("scoreboard", {}).get("events", [])
+for event in scoreboard_events:
     competitions = event.get("competitions", [])
     if not competitions:
+        audit_skip_counts["no_competitions"] += 1
+        if len(audit_skip_samples) < 5:
+            audit_skip_samples.append({"event_id": event.get("id"), "reason": "no_competitions", "event_keys": list(event.keys())})
         continue
     competition = competitions[0]
     competitors = competition.get("competitors", [])
     if len(competitors) != 2:
+        audit_skip_counts["competitor_count_not_two"] += 1
+        if len(audit_skip_samples) < 5:
+            audit_skip_samples.append({"event_id": event.get("id"), "reason": "competitor_count_not_two", "competitor_count": len(competitors), "competition_keys": list(competition.keys())})
         continue
-    by_side = {str(c.get("homeAway") or "").lower(): c for c in competitors}
+    by_side = {str(c.get("homeAway") or "").strip().lower(): c for c in competitors}
     home_comp = by_side.get("home")
     away_comp = by_side.get("away")
     if not home_comp or not away_comp:
+        audit_skip_counts["missing_home_away_markers"] += 1
+        if len(audit_skip_samples) < 5:
+            audit_skip_samples.append({
+                "event_id": event.get("id"),
+                "reason": "missing_home_away_markers",
+                "homeAway_values": [c.get("homeAway") for c in competitors],
+                "competitor_keys": [list(c.keys()) for c in competitors],
+                "teams": [(c.get("team") or {}).get("abbreviation") for c in competitors],
+            })
         continue
     def tricode_for(competitor):
         team = competitor.get("team") or {}
@@ -1295,6 +1313,13 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
         "away": away_audit,
     })
 
+print(
+    "LINEUP AUDIT INPUT:",
+    "scoreboard_events=", len(scoreboard_events),
+    "games_built=", len(audit_games),
+    "skip_counts=", json.dumps(dict(audit_skip_counts), sort_keys=True),
+    "skip_samples=", json.dumps(audit_skip_samples, sort_keys=True),
+)
 audit_summary = {
     "gamesTotal": len(audit_games),
     "gamesConfirmed": sum(1 for game in audit_games if game["lineupGatePassed"]),
