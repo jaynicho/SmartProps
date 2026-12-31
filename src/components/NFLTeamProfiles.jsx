@@ -1,11 +1,24 @@
-import NFLScoutingSheet from "./NFLScoutingSheet.jsx";
 import NFLFieldZones from "./NFLFieldZones.jsx";
 import { useEffect, useMemo, useState } from "react";
 import AskAnything from "./AskAnything.jsx";
+import "./nfl-team-intelligence.css";
 
 const POSITIONS = ["QB","RB","FB","WR","TE"];
 const fmt = v => v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? "—" : Number(v).toFixed(1);
 const teamLogoUrl = team => { const abbr = String(team?.abbreviation || team?.shortDisplayName || "").toLowerCase(); return abbr ? `https://a.espncdn.com/i/teamlogos/nfl/500/${abbr}.png` : ""; };
+const NFL_TEAM_THEMES = {
+  ari:["#97233F","#000000","#FFB612"],atl:["#A71930","#000000","#A5ACAF"],bal:["#241773","#000000","#9E7C0C"],
+  buf:["#00338D","#C60C30","#FFFFFF"],car:["#0085CA","#101820","#BFC0BF"],chi:["#0B162A","#C83803","#FFFFFF"],
+  cin:["#FB4F14","#000000","#FFFFFF"],cle:["#311D00","#FF3C00","#FFFFFF"],dal:["#003594","#869397","#FFFFFF"],
+  den:["#FB4F14","#002244","#FFFFFF"],det:["#0076B6","#B0B7BC","#FFFFFF"],gb:["#203731","#FFB612","#FFFFFF"],
+  hou:["#03202F","#A71930","#FFFFFF"],ind:["#002C5F","#A2AAAD","#FFFFFF"],jax:["#006778","#D7A22A","#FFFFFF"],
+  kc:["#E31837","#FFB81C","#FFFFFF"],lv:["#000000","#A5ACAF","#FFFFFF"],lac:["#0080C6","#FFC20E","#FFFFFF"],
+  lar:["#003594","#FFA300","#FFFFFF"],mia:["#008E97","#FC4C02","#FFFFFF"],min:["#4F2683","#FFC62F","#FFFFFF"],
+  ne:["#002244","#C60C30","#B0B7BC"],no:["#D3BC8D","#101820","#FFFFFF"],nyg:["#0B2265","#A71930","#FFFFFF"],
+  nyj:["#125740","#000000","#FFFFFF"],phi:["#004C54","#A5ACAF","#FFFFFF"],pit:["#FFB612","#101820","#FFFFFF"],
+  sf:["#AA0000","#B3995D","#FFFFFF"],sea:["#002244","#69BE28","#A5ACAF"],tb:["#D50A0A","#34302B","#B1BABF"],
+  ten:["#0C2340","#4B92DB","#C8102E"],wsh:["#5A1414","#FFB612","#FFFFFF"]
+};
 const NFL_LOGO_ABBR = {
   arizona:"ari",cardinals:"ari",atlanta:"atl",falcons:"atl",baltimore:"bal",ravens:"bal",buffalo:"buf",bills:"buf",
   carolina:"car",panthers:"car",chicago:"chi",bears:"chi",cincinnati:"cin",bengals:"cin",cleveland:"cle",browns:"cle",
@@ -60,9 +73,9 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const setTeamId = onSelectTeam || (()=>{});
   const [playerId,setPlayerId] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-player")||"";}catch{return "";}});
   useEffect(()=>{try{localStorage.setItem("smartprops-nfl-team",teamId);localStorage.setItem("smartprops-nfl-player",playerId);}catch{}},[teamId,playerId]);
-  const [market,setMarket] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-market")||"";}catch{return "";}});
+  const [market,setMarket] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-market")||"rushingYards";}catch{return "";}});
   const [chartWindow,setChartWindow] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-chart-window")||"L10";}catch{return "L10";}});
-  const [activePosition,setActivePosition] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-position")||"QB";}catch{return "QB";}});
+  const [activePosition,setActivePosition] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-position")||"RB";}catch{return "QB";}});
   useEffect(()=>{try{localStorage.setItem("smartprops-nfl-market",market);localStorage.setItem("smartprops-nfl-chart-window",chartWindow);localStorage.setItem("smartprops-nfl-position",activePosition);}catch{}},[market,chartWindow,activePosition]);
   const [manualLine,setManualLine] = useState("");
   const [shareMetric,setShareMetric] = useState("rushingAttempts");
@@ -298,8 +311,8 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       .nfl-team-profile-compact .nfl-roster-player-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
       .nfl-team-profile-compact .nfl-roster-player { min-height:106px; padding:10px!important; }
     }
-  `}</style><section id="nfl-team-profiles" className="nfl-section nfl-team-profiles nfl-team-profile-compact" style={standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:undefined}>
-    {standalone&&selectedTeam&&<div className="sp-nfl-team-hero"><div className="sp-nfl-team-hero-kicker">SMARTPROPS · TEAM INTELLIGENCE</div><div className="sp-nfl-team-hero-main">{teamLogoUrl(selectedTeam)&&<img src={teamLogoUrl(selectedTeam)} alt="" onError={e=>{e.currentTarget.style.display="none";}}/>}<div><h2>{teamName}</h2><p>Roster availability · player performance · matchup evidence</p></div></div><div className="sp-nfl-team-hero-meta"><span>{roster.length} tracked players</span><span>{selectedMatchup? "Matchup: "+(opposingTeam?.abbreviation||opposingTeam?.name):"No active matchup selected"}</span><span>{rosterFeedFresh?"Roster feed current":"Roster feed unverified"}</span></div></div>}
+  `}</style><section id="nfl-team-profiles" data-team={(selectedTeam?.abbreviation||"").toLowerCase()} className="nfl-section nfl-team-profiles nfl-team-profile-compact" style={{"--team-primary":(NFL_TEAM_THEMES[(selectedTeam?.abbreviation||"").toLowerCase()]||["#35BCE9","#172639","#FFFFFF"])[0],"--team-secondary":(NFL_TEAM_THEMES[(selectedTeam?.abbreviation||"").toLowerCase()]||["#35BCE9","#172639","#FFFFFF"])[1],"--team-accent":(NFL_TEAM_THEMES[(selectedTeam?.abbreviation||"").toLowerCase()]||["#35BCE9","#172639","#FFFFFF"])[2],...(standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:{})}}>
+    {standalone&&selectedTeam&&<div className="sp-nfl-team-hero"><div className="sp-nfl-team-hero-kicker">SMARTPROPS · TEAM INTELLIGENCE</div><div className="sp-nfl-team-hero-main">{teamLogoUrl(selectedTeam)&&<img src={teamLogoUrl(selectedTeam)} alt="" onError={e=>{e.currentTarget.style.display="none";}}/>}<div><h2>{selectedTeam?.name||teamName}</h2><p>vs {opposingTeam?.name||opposingTeam?.abbreviation||"Opponent"} · {selectedMatchup?.week?`Week ${selectedMatchup.week}`:"NFL matchup"}</p><button type="button" className="nfl-team-hero-back" onClick={onBackToMatchups}>Back to Matchups</button></div>{opposingTeam&&teamLogoUrl(opposingTeam)&&<img className="nfl-team-hero-opponent" src={teamLogoUrl(opposingTeam)} alt="" onError={e=>{e.currentTarget.style.display="none";}}/>}</div><div className="sp-nfl-team-hero-meta"><span>{roster.length} tracked players</span><span>{rosterFeedFresh?"● ACTIVE DATA":"● UNVERIFIED DATA"}</span></div></div>}
     <div className="nfl-section-head"><div><div className="eyebrow">{standalone&&selectedTeam?"NFL TEAM PROFILE":"SLATE TEAMS"}</div><h3>{standalone&&selectedTeam?teamName:"Explore team rosters"}</h3></div>{standalone&&selectedTeam?<button type="button" className="nfl-profile-back" onClick={onBackToMatchups}>Back to matchups</button>:<span className="nfl-count">{teams.length} teams playing</span>}</div>
     {!standalone&&teams.length ? <div className="nfl-team-profile-grid">{teams.map(team=>{
       const count=(data?.players||[]).filter(p=>String(p.teamId||p.games?.[0]?.teamId||"")===String(team.id)&&POSITIONS.includes(p.position)).length;
@@ -444,7 +457,6 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           {!opponentTeam ? "Opponent is not available for the selected player." : !similarStat ? "This market is not included in the similar-player dataset." : similarSourceData ? "No qualifying prior performances for this matchup and market." : "Similar-player data is loading."}
         </div>}
       </div>
-      {["WR","TE","RB","FB"].includes(player.position)&&opponentTeam&&<NFLScoutingSheet key={"scout-"+player.playerId} position={player.position} name={player.player} team={selectedTeam?.abbreviation} opponent={opponentTeam?.abbreviation}/>}
       <NFLFieldZones key={player.playerId} player={player} teamAbbreviation={selectedTeam?.abbreviation} />
       <div className="nfl-opportunity-share" style={{...sectionCard,padding:10,minWidth:0,boxSizing:"border-box"}}>
         <div style={{fontWeight:950,color:"#075985",fontSize:18}}>Opportunity Share</div>
