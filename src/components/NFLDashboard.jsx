@@ -735,7 +735,6 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
                 <img src={teamLogoUrl(g.awayTeam)} alt="" width="23" height="23" style={{objectFit:"contain"}}/>{g.awayTeam?.abbreviation} @ {g.homeTeam?.abbreviation}<img src={teamLogoUrl(g.homeTeam)} alt="" width="23" height="23" style={{objectFit:"contain"}}/>
               </button>)}
             </div></div>
-            <label className="nfl-toolbar-search"><Search size={17} aria-hidden="true"/><input aria-label="Search player, team or opponent" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search player, team or opponent..."/></label>
             {view!=="home"&&<label className="nfl-search-verified"><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel lines only</label>}
 
           </div>
