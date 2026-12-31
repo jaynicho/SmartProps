@@ -75,6 +75,11 @@ export default function NFLGameCentre({data,injuryData,groups,game,filter,setFil
   <div className="fg-tabs fg-team-tabs">{options.map(([k,l])=><button key={k} className={teamView===k?"active":""} onClick={()=>setTeamView(k)}>{k==="Both"?<Users size={12}/>:k==="Intel"?<Mail size={12}/>:<Logo team={k===away.abbreviation?away:home}/>}{l}</button>)}</div>
 
   <div className="fg-section-title"><strong>PRIMARY OPPORTUNITIES · BEST VALUE PROPS</strong><label><span>Verified FanDuel Lines Only</span><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/></label></div>
+
+  {teamView==="Intel"?<div className="fg-intel">{[[away,home],[home,away]].map(([t,o])=><div key={t.id}><b>{t.abbreviation} defensive matchup</b><NFLTeamSoftSpots team={t} opponent={o} data={data} injuryData={injuryData}/></div>)}</div>:
+   <div className="fg-props">{rows.filter(r=>(teamView==="Both"||r.team===teamView) && (softFilter==="all" || (softFilter==="bal-te"&&r.team==="BAL"&&r.position==="TE") || (softFilter==="cin-wr"&&r.team==="CIN"&&r.position==="WR") || (softFilter==="qb"&&r.position==="QB") || (softFilter==="rb"&&["RB","FB"].includes(r.position)))).map(r=><Card key={r.playerId+"-"+r.marketKey} row={r} open={()=>openProfile(r,r.team===(away.abbreviation||away.name)?away:home)}/>)}
+   {!rows.some(r=>(teamView==="Both"||r.team===teamView) && (softFilter==="all" || (softFilter==="bal-te"&&r.team==="BAL"&&r.position==="TE") || (softFilter==="cin-wr"&&r.team==="CIN"&&r.position==="WR") || (softFilter==="qb"&&r.position==="QB") || (softFilter==="rb"&&["RB","FB"].includes(r.position))))&&<p className="fg-empty">No eligible picks match this soft-spot filter.</p>}</div>}
+  </>}
   <section className="fg-dvp-summary" aria-label="DVP and soft spots summary">
    <div className="fg-dvp-heading"><span>DVP &amp; SOFT SPOTS SUMMARY</span><small>BALTIMORE @ CINCINNATI</small></div>
    <div className="fg-dvp-grid">
@@ -87,9 +92,5 @@ export default function NFLGameCentre({data,injuryData,groups,game,filter,setFil
     {[["all","All Picks"],["bal-te","BAL TEs vs CIN"],["cin-wr","CIN WRs vs BAL"],["qb","QB Pass Funnel"],["rb","RB Caution"]].map(([key,label])=><button type="button" key={key} aria-pressed={softFilter===key} onClick={()=>setSoftFilter(key)}>{label}</button>)}
    </div>
   </section>
-  {teamView==="Intel"?<div className="fg-intel">{[[away,home],[home,away]].map(([t,o])=><div key={t.id}><b>{t.abbreviation} defensive matchup</b><NFLTeamSoftSpots team={t} opponent={o} data={data} injuryData={injuryData}/></div>)}</div>:
-   <div className="fg-props">{rows.filter(r=>(teamView==="Both"||r.team===teamView) && (softFilter==="all" || (softFilter==="bal-te"&&r.team==="BAL"&&r.position==="TE") || (softFilter==="cin-wr"&&r.team==="CIN"&&r.position==="WR") || (softFilter==="qb"&&r.position==="QB") || (softFilter==="rb"&&["RB","FB"].includes(r.position)))).map(r=><Card key={r.playerId+"-"+r.marketKey} row={r} open={()=>openProfile(r,r.team===(away.abbreviation||away.name)?away:home)}/>)}
-   {!rows.some(r=>(teamView==="Both"||r.team===teamView) && (softFilter==="all" || (softFilter==="bal-te"&&r.team==="BAL"&&r.position==="TE") || (softFilter==="cin-wr"&&r.team==="CIN"&&r.position==="WR") || (softFilter==="qb"&&r.position==="QB") || (softFilter==="rb"&&["RB","FB"].includes(r.position))))&&<p className="fg-empty">No eligible picks match this soft-spot filter.</p>}</div>}
-  </>}
  </section>
 }
