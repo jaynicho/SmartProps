@@ -9,6 +9,12 @@ def _truthy(value):
     return value is True or str(value).strip().lower() in {"1", "true", "yes"}
 
 
+def canonical_tricode(value):
+    """Normalize known ESPN/NBA abbreviation differences."""
+    code = str(value or "").strip().upper()
+    return {"WSH": "WAS"}.get(code, code)
+
+
 def find_nba_game(scoreboard_payload, espn_event):
     """Match an NBA CDN scoreboard game to an ESPN event by both team tricodes."""
     scoreboard = scoreboard_payload.get("scoreboard", {}) if isinstance(scoreboard_payload, dict) else {}
@@ -29,8 +35,8 @@ def find_nba_game(scoreboard_payload, espn_event):
             return None
 
     for game in games:
-        home = str((game.get("homeTeam") or {}).get("teamTricode") or "").upper()
-        away = str((game.get("awayTeam") or {}).get("teamTricode") or "").upper()
+        home = canonical_tricode((game.get("homeTeam") or {}).get("teamTricode"))
+        away = canonical_tricode((game.get("awayTeam") or {}).get("teamTricode"))
         if {home, away} != espn_codes or not game.get("gameId"):
             continue
 
