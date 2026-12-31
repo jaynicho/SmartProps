@@ -14,7 +14,7 @@ function Logo({team}){return logo(team)?<img className="fg-logo" src={logo(team)
 function Card({row,open}){
  const line=num(row.fanDuelLine?.line), odds=num(row.fanDuelLine?.odds);
  const values=(row.recentGameValues||[]).map(num).filter(v=>v!==null);
- const recent=values.slice(0,5).reverse(), max=Math.max(1,line||0,...recent)*1.12;
+ const recent=values.slice(0,5).reverse(), max=Math.max(1,line||0,...recent)*1.05;
  const rank=row.defenseRank, tier=rank>=21?"soft":rank>=11?"neutral":"tough";
  const pct5=hits(values.slice(0,5),line),pct10=hits(values.slice(0,10),line),season=hits(values,line);
  const hitLabel=(n,p)=>{const sample=values.slice(0,n);return p===null?"":`${p}% (${sample.filter(v=>v>line).length}/${sample.length} L${n})`;};
@@ -40,11 +40,11 @@ export default function NFLGameCentre({data,injuryData,groups,game,filter,setFil
  const w=game?weather[String(game.id)]:null,stad=stadiums[game?.venue];
  const options=[["Both","Both Teams"],[away.abbreviation||"Away",(away.name||"Away").split(" ").pop()+" ("+(away.abbreviation||"AWAY")+")"],[home.abbreviation||"Home",(home.name||"Home").split(" ").pop()+" ("+(home.abbreviation||"HOME")+")"],["Intel","Matchup Intel"]];
  return <section className="fg-centre">
-  <div className="fg-heading"><strong>🏈 NFL Game Centre</strong>{(game?.week??data?.meta?.week??data?.week)!=null&&<span>WEEK {game?.week??data?.meta?.week??data?.week}</span>}</div>
+  <div className="fg-heading"><span className="fg-heading-icon">N</span><strong>NFL Game Centre</strong>{(game?.week??data?.meta?.week??data?.week)!=null&&<span>WEEK {game?.week??data?.meta?.week??data?.week}</span>}</div>
   <div className="fg-tabs">{[["Today","Today"],["Next","Upcoming"]].map(([k,l])=><button key={k} className={filter===k?"active":""} onClick={()=>setFilter(k)}>{l}</button>)}</div>
-  {groups.map(g=><div className="fg-group" key={g.label}><div className="fg-date">{g.label}</div><div className="fg-games">{g.games.map(x=><button key={x.id} className={String(x.id)===String(selectedId)?"active":""} onClick={()=>{setSelectedId(String(x.id));setTeamView("Both")}}><Logo team={x.awayTeam}/>{x.awayTeam?.abbreviation} @ <Logo team={x.homeTeam}/>{x.homeTeam?.abbreviation}</button>)}</div></div>)}
+  {groups.filter(g=>filter!=="Today"||g.games.length>1).map(g=><div className="fg-group" key={g.label}><div className="fg-date">{g.label}</div><div className="fg-games">{g.games.map(x=><button key={x.id} className={String(x.id)===String(selectedId)?"active":""} onClick={()=>{setSelectedId(String(x.id));setTeamView("Both")}}><Logo team={x.awayTeam}/>{x.awayTeam?.abbreviation} @ <Logo team={x.homeTeam}/>{x.homeTeam?.abbreviation}</button>)}</div></div>)}
   {!game?<p className="fg-empty">No {filter==="Today"?"games today":"upcoming games"} in the current schedule.</p>:<>
-  <div className="fg-info"><b>{time(game.date)} · {date(game.date)}</b><span>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</span><small>{stad?.roof||"Roof unavailable"}{w&&!w.error&&num(w.temperature)!==null?" · "+Math.round(w.temperature)+"°C":""}{w&&!w.error&&num(w.wind)!==null?" · "+Math.round(w.wind/1.609344)+" mph":""}{w&&!w.error&&num(w.precipChance)!==null?" · "+Math.round(w.precipChance)+"% rain":""}</small></div>
+  <div className="fg-info"><b>{time(game.date)} · {date(game.date)}{game.venue?" · "+game.venue:""}{game.broadcast?.length?<> · <em>{game.broadcast.join(", ")}</em></>:""}</b><small>{stad?.roof||"Roof unavailable"}{w&&!w.error&&num(w.temperature)!==null?" · "+Math.round(w.temperature)+"°C":""}{w&&!w.error&&num(w.wind)!==null?" · "+Math.round(w.wind/1.609344)+" mph":""}{w&&!w.error&&num(w.precipChance)!==null?" · "+Math.round(w.precipChance)+"% rain":""}</small></div>
   <div className="fg-match">
    <div className="fg-versus">{[[away,"Away"],[home,"Home"]].map(([t,side],i)=><React.Fragment key={side}>{i===1&&<span className="fg-at">@</span>}<button className="fg-team" onClick={()=>openTeam(t)}><Logo team={t}/><small>{t.location||""}</small><strong style={{color:colors[t.abbreviation]||"#172638"}}>{t.name||t.abbreviation}</strong><small>{side}</small></button></React.Fragment>)}</div>
    <div className="fg-odds"><div className="fg-odds-head"><span>TEAM</span><span>SPREAD</span><span>ML</span><span>TOTAL</span><span>IMPLIED</span></div>
