@@ -146,3 +146,26 @@
   .sp-nfl-home-v2 .nfl-pro-hit-rates b{font-size:9px;padding:4px 6px}
   .sp-nfl-home-v2 .nfl-research-list .sp-research-card-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Compact research toolbar */
+.nfl-compact-research .nfl-research-controls{display:flex!important;flex-direction:column!important;gap:8px!important;padding:12px!important;min-width:0}
+.nfl-compact-research .nfl-toolbar-heading{font-size:12px!important;font-weight:600!important;letter-spacing:.07em!important;color:#475569!important;line-height:1.3}
+.nfl-compact-research .nfl-toolbar-search{display:flex!important;align-items:center;gap:8px;height:40px;box-sizing:border-box;border:1px solid #e2e8f0;border-radius:8px;background:#fff;padding:0 10px;color:#64748b}
+.nfl-compact-research .nfl-toolbar-search input{border:0!important;outline:none;background:transparent!important;min-width:0;width:100%;height:100%;padding:0!important;font-size:14px!important;color:#0f172a}
+.nfl-compact-research .nfl-toolbar-search:focus-within{border-color:#2563eb;box-shadow:0 0 0 2px #2563eb22}
+.nfl-compact-research .nfl-toolbar-chips{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:2px 0;scrollbar-width:thin}
+.nfl-compact-research .nfl-toolbar-chip{flex:0 0 auto;position:relative}
+.nfl-compact-research .nfl-toolbar-chip summary{display:flex;align-items:center;gap:5px;list-style:none;cursor:pointer;height:32px;box-sizing:border-box;padding:0 9px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#334155;font-size:12px;font-weight:600}
+.nfl-compact-research .nfl-toolbar-chip summary::-webkit-details-marker{display:none}
+.nfl-compact-research .nfl-toolbar-chip summary svg{color:#64748b;flex-shrink:0}
+.nfl-compact-research .nfl-toolbar-chip[open] summary{border-color:#2563eb;background:#eff6ff}
+.nfl-compact-research .nfl-toolbar-options{position:fixed;z-index:1000;display:flex;flex-wrap:wrap;gap:4px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px;box-shadow:0 4px 12px #0002;max-width:90vw}
+.nfl-compact-research .nfl-toolbar-options button{padding:7px 10px;border:1px solid #e2e8f0;border-radius:6px;background:white;color:#334155;font-size:12px}
+.nfl-compact-research .nfl-toolbar-options button[aria-pressed=true]{background:#dbeafe;color:#1d4ed8}
+.nfl-compact-research .nfl-toolbar-status{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important}
+.nfl-compact-research .nfl-toolbar-status small{font-size:12px!important;color:#64748b!important}
+.nfl-compact-research .nfl-toolbar-status button{background:none!important;border:0!important;color:#2563eb!important;font-size:12px!important;font-weight:600!important;padding:5px 2px!important;cursor:pointer}
+
+.nfl-compact-research .nfl-toolbar-chip{display:flex;align-items:center;gap:5px;height:32px;padding:0 9px;position:relative;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#334155;font-size:12px;font-weight:600;cursor:pointer}
+.nfl-compact-research .nfl-toolbar-chip select{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0;cursor:pointer;font-size:16px!important}
+.nfl-compact-research .nfl-toolbar-chip:focus-within{outline:2px solid #2563eb}
