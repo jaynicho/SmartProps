@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-31T20:56:44.143486+00:00",
+  "generatedAt": "2026-12-31T21:37:13.612109+00:00",
   "slateDate": "2026-12-31",
   "summary": {
     "gamesTotal": 9,
-    "gamesConfirmed": 4,
-    "gamesPending": 5,
+    "gamesConfirmed": 5,
+    "gamesPending": 4,
     "gamesErrored": 0
   },
   "games": [
@@ -160,25 +160,37 @@
       "matchKey": "2026-12-31_DEN@MIN",
       "espnGameId": "401910230",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "MIN",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Jaden McDaniels",
+          "Cody Williams",
+          "Rudy Gobert",
+          "Ayo Dosunmu",
+          "LaMelo Ball"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "DEN",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Cameron Johnson",
+          "Nikola Jokic",
+          "Kris Dunn",
+          "Jamal Murray",
+          "Christian Braun"
+        ],
+        "error": null
       }
     },
     {
