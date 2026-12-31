@@ -461,7 +461,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
       .sp-nfl-home-v2 .nfl-pro-chart-bars span{display:block;flex:1;max-width:17px;min-height:3px;border-radius:2px 2px 0 0;background:#cbd5e1}
       .sp-nfl-home-v2 .nfl-pro-chart-bars span[data-hit="hit"]{background:#35ad79}
       .sp-nfl-home-v2 .nfl-pro-chart-bars span[data-hit="miss"]{background:#d95b58}
-      .sp-nfl-home-v2 .nfl-pro-chart-line{position:absolute;left:0;right:0;border-top:1px dashed #25384d;z-index:2;pointer-events:none}
+      .sp-nfl-home-v2 .nfl-pro-chart-line{position:absolute!important;left:0;right:0;flex:none!important;width:auto!important;height:0!important;max-width:none!important;border-top:1px dashed #64748b;z-index:3;pointer-events:none}
       .sp-nfl-home-v2 .nfl-pro-usage{display:flex;flex-wrap:wrap;gap:4px 8px;color:#5f6e80;font-size:9px}
       .sp-nfl-home-v2 .nfl-pro-analyze{width:100%;padding:6px 8px;border:1px solid #d5dce5;border-radius:6px;background:#f6f8fa;color:#27384b;font-size:9px;font-weight:850;text-align:center}
       .sp-nfl-home-v2 .nfl-detail{margin:6px 0 0;border:1px solid #e0e5eb;border-radius:8px;background:#fff;padding:7px}
@@ -522,10 +522,10 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
       .sp-nfl-home-v2 .nfl-pro-line-pill small{font-size:9px!important}
       .sp-nfl-home-v2 .nfl-pro-hit-rates b{font-size:8px!important}
       
-      .sp-nfl-home-v2 .nfl-pro-chart{height:56px!important;min-width:104px!important;padding:3px 2px 12px!important;overflow:visible!important;border-bottom:0!important}
-      .sp-nfl-home-v2 .nfl-pro-chart-bars{position:relative;height:100%!important;display:flex!important;align-items:stretch!important;justify-content:space-around!important;gap:5px!important;border-bottom:1px solid #d7dde5}
+      .sp-nfl-home-v2 .nfl-pro-chart{height:68px!important;min-width:112px!important;padding:4px 4px 14px!important;overflow:visible!important;border-bottom:0!important}
+      .sp-nfl-home-v2 .nfl-pro-chart-bars{position:relative;height:100%!important;display:flex!important;align-items:stretch!important;justify-content:space-between!important;gap:7px!important;border-bottom:1px solid #d7dde5}
       .sp-nfl-home-v2 .nfl-pro-chart-column{position:relative;display:flex;flex:1 1 0;min-width:0;height:100%;align-items:center;justify-content:flex-end}
-      .sp-nfl-home-v2 .nfl-pro-chart-bar{display:block!important;flex:0 0 auto;width:100%;max-width:17px;min-height:3px;border-radius:2px 2px 0 0;background:#35ad79}
+      .sp-nfl-home-v2 .nfl-pro-chart-bar{display:block!important;flex:0 0 auto!important;width:68%!important;max-width:20px;min-height:6px!important;border-radius:4px 4px 0 0;background:#35ad79}
       .sp-nfl-home-v2 .nfl-pro-chart-bar[data-hit="miss"]{background:#d95b58}
       .sp-nfl-home-v2 .nfl-pro-chart-column small{position:absolute;bottom:-12px;left:0;right:0;text-align:center;font-size:8px;line-height:10px;color:#536173;font-weight:600}
       .sp-nfl-home-v2 .nfl-pro-chart-line{position:absolute;left:0;right:0;border-top:1px dashed #25384d;z-index:2;pointer-events:none}
@@ -585,7 +585,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
         const gameLeads=[away,home].map(team=>topLeads.filter(row=>row._teamId===String(team.id)));
         return <article className="nfl-game-card nfl-matchup-card sp-nfl-matchup sp-v2-game-card" key={game.id}>
           <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)} · {game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</span></div>
-          <div className="nfl-matchup-title"><b style={{display:"flex",alignItems:"center",gap:8}}><button type="button" className="nfl-team-open-profile" style={{color:teamColor(away.abbreviation)}} onClick={()=>{setSelectedProfileTeamId(String(away.id));window.scrollTo({top:0,behavior:"instant"});}}>{teamLogoUrl(away)&&<img src={teamLogoUrl(away)} alt="" style={{width:64,height:64,minWidth:64,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{away.abbreviation||away.name||"AWAY"}</button><span>@</span><button type="button" className="nfl-team-open-profile" style={{color:teamColor(home.abbreviation)}} onClick={()=>{setSelectedProfileTeamId(String(home.id));window.scrollTo({top:0,behavior:"instant"});}}>{teamLogoUrl(home)&&<img src={teamLogoUrl(home)} alt="" style={{width:64,height:64,minWidth:64,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{home.abbreviation||home.name||"HOME"}</button></b></div>
+          <div className="nfl-matchup-title"><b style={{display:"flex",alignItems:"center",gap:8}}><button type="button" className="nfl-team-open-profile" style={{color:teamColor(away.abbreviation)}} onClick={()=>{setSelectedProfileTeamId(String(away.id));window.scrollTo({top:0,behavior:"instant"});}}>{teamLogoUrl(away)&&<img src={teamLogoUrl(away)} alt="" style={{width:64,height:64,minWidth:64,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{away.abbreviation||away.name||"AWAY"}</button><span>@</span><button type="button" className="nfl-team-open-profile" style={{color:teamColor(home.abbreviation)}} onClick={()=>{setSelectedProfileTeamId(String(home.id));window.scrollTo({top:0,behavior:"instant"});}}>{teamLogoUrl(home)&&<img src={teamLogoUrl(home)} alt="" style={{width:64,height:64,minWidth:64,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{home.abbreviation||home.name||"HOME"}</button></b>
           {(() => {
             const stadium = STADIUMS[game.venue];
             const weather = weatherByGame[String(game.id)];
@@ -603,8 +603,9 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
               
             </div>;
           })()}
+          </div>
           <div className="nfl-market-table"><div className="nfl-market-head"><span>TEAM</span><span>SPREAD</span><span>ML</span><span>TOTAL</span><span>IMPLIED</span></div>{[[away,true,awayImplied],[home,false,homeImplied]].map(([club,isAway,implied])=><div className="nfl-market-team" key={club.id}><b>{club.abbreviation||club.name}</b><span>{isAway?(markets?.awaySpread??"—"):(markets?.homeSpread??"—")}</span><span>{isAway?(markets?.awayMoneyline??"—"):(markets?.homeMoneyline??"—")}</span><span>{markets?.total?(isAway?"O ":"U ")+markets.total:"—"}</span><strong>{fmt(implied)} PTS</strong></div>)}</div>
-          <div className="nfl-matchup-team-toggle" role="group" aria-label="Matchup filters">{[{key:"Both",label:"Both Teams"},{key:away.abbreviation||"Away",label:(away.name||"Away")+" ("+(away.abbreviation||"—")+")"},{key:home.abbreviation||"Home",label:(home.name||"Home")+" ("+(home.abbreviation||"—")+")"},{key:"Intel",label:"Matchup Intel"}].map(option=><button type="button" key={option.key} aria-pressed={matchupTeamView===option.key} onClick={()=>setMatchupTeamView(option.key)}>{option.label}</button>)}</div>
+          <div className="nfl-matchup-team-toggle" role="group" aria-label="Matchup filters">{[{key:"Both",label:"Both Teams"},{key:away.abbreviation||"Away",label:(away.name||"Away").split(" ").slice(-1)[0]+" ("+(away.abbreviation||"—")+")"},{key:home.abbreviation||"Home",label:(home.name||"Home").split(" ").slice(-1)[0]+" ("+(home.abbreviation||"—")+")"},{key:"Intel",label:"Matchup Intel"}].map(option=><button type="button" key={option.key} title={option.label} aria-pressed={matchupTeamView===option.key} onClick={()=>setMatchupTeamView(option.key)}>{option.label}</button>)}</div>
           <div className="nfl-card-team-heading nfl-primary-opportunities-heading"><b>PRIMARY OPPORTUNITIES · BEST VALUE PROPS</b><label className="nfl-verified-toggle"><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel only</label></div>
           <div className="nfl-studio-teams">
           {[away,home].map((team,index)=>{
