@@ -1,5 +1,5 @@
 import "./nfl-workspace.css";
-import {ResearchCard} from "./SportWorkspace";
+import {ResearchCard, WorkspaceHeader, WorkspaceTabs, ResearchWorkspace} from "./SportWorkspace";
 import NFLScoutingSheet from "./NFLScoutingSheet.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Activity, Shield, Clock3, Radio, RefreshCw } from "lucide-react";
@@ -382,10 +382,8 @@ export default function NFLDashboard({ view = "home", onNavigate } = {}) {
 if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <div className="nfl-dashboard nfl-team-profile-page"><NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} selectedTeamId={selectedProfileTeamId} selectedGameId={selectedGameId} onSelectTeam={setSelectedProfileTeamId} standalone onBackToMatchups={()=>{setResearchProfileOpen(false);setSelectedProfileTeamId("");try{localStorage.removeItem("smartprops-nfl-team");localStorage.removeItem("smartprops-nfl-player");}catch{}}} /></div>;
 
   return <div className="nfl-dashboard sp-nfl-home-v2 sp-home-v2">
-    {view !== "props" && <header className="nfl-studio-header">
-      <div><div className="nfl-studio-kicker">SMARTPROPS / NFL</div><h1>NFL research centre</h1><p>Matchups, team rosters and player intelligence.</p></div>
-      <div className="nfl-studio-actions">{onNavigate&&[["Player Props","Player research"],["Simulator","Simulator"],["Ask AI","Ask AI"]].map(([route,label])=><button type="button" key={route} onClick={()=>onNavigate(route)}>{label} ↗</button>)}</div>
-    </header>}
+    {view !== "props" && <WorkspaceHeader sport="NFL" title="NFL Game Centre"/>}
+    <ResearchWorkspace sport="NFL">
     <style>{`
       .sp-nfl-home-v2 .nfl-studio-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px;margin:12px 0 18px;background:linear-gradient(120deg,#eaf3ff,#f8fafc);border:1px solid #c9d9ed;border-radius:18px;color:#102b4e}
       .nfl-studio-kicker{font-size:11px;letter-spacing:.14em;font-weight:800;color:#35679d}
@@ -423,9 +421,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
     `}</style>
     {view !== "props" && <section className="nfl-section sp-nfl-schedule-section sp-home-section">
       <div className="nfl-section-head sp-v2-section-head"><div><span className="sp-v2-kicker">NFL GAME DAY</span><h2>Matchups</h2></div><span className="sp-v2-count">{visibleGames.length} MATCHUPS</span></div>
-      <div className="nfl-filters">
-        {["Today","Next"].map(value=><button key={value} className={effectiveFilter===value?"active":""} onClick={()=>setFilter(value)}>{value==="Today"?"Today":"Upcoming"}</button>)}
-      </div>
+      <WorkspaceTabs label="NFL schedule" items={[{key:"Today",label:"Today"},{key:"Next",label:"Upcoming"}]} value={effectiveFilter} onChange={setFilter}/>
       <div style={{display:"grid",gap:12,padding:"8px 0 12px"}}>
         {gameTimeGroups.map(group=><section key={group.label} style={{minWidth:0}}>
           <div style={{fontSize:11,fontWeight:900,letterSpacing:".07em",color:"#475569",margin:"0 0 7px",textTransform:"uppercase"}}>{group.label}</div>
@@ -563,5 +559,6 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
       <div className="nfl-defence-controls" style={{display:"grid",gap:12,margin:"12px 0 14px"}}><div><div style={{fontSize:11,fontWeight:900,letterSpacing:".08em",color:"#64748b",marginBottom:7}}>POSITION</div><div role="tablist" aria-label="Defensive allowance position" style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:7}}>{["QB","RB","WR","TE"].map(value=><button type="button" role="tab" aria-selected={defensePosition===value} key={value} onClick={()=>{setDefensePosition(value);setMarket(value==="QB"?"passingYards":value==="RB"?"rushingYards":"receivingYards");}} style={{minWidth:0,padding:"10px 6px",borderRadius:9,border:defensePosition===value?"2px solid #0284c7":"1px solid #cbd5e1",background:defensePosition===value?"#dbeafe":"#f1f5f9",color:"#075985",fontWeight:900,fontSize:13}}>{value}</button>)}</div></div><div><div style={{fontSize:11,fontWeight:900,letterSpacing:".08em",color:"#64748b",marginBottom:7}}>PROP</div><div role="tablist" aria-label="Defensive allowance prop" style={{display:"flex",flexWrap:"wrap",gap:7}}>{defenseMarkets.map(item=><button type="button" role="tab" aria-selected={market===item.key} key={item.key} onClick={()=>setMarket(item.key)} style={{padding:"9px 12px",borderRadius:9,border:market===item.key?"2px solid #0284c7":"1px solid #cbd5e1",background:market===item.key?"#dbeafe":"#f1f5f9",color:"#075985",fontWeight:850,fontSize:12}}>{item.label}</button>)}</div></div></div>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,flexWrap:"wrap",margin:"0 0 10px"}}><div style={{fontSize:11,fontWeight:900,letterSpacing:".06em",color:"#64748b"}}>SHOW FIRST</div><div role="group" aria-label="Sort defensive allowances" style={{display:"flex",gap:7,flexWrap:"wrap"}}>{[{value:"TOUGHEST",label:"TOUGH FIRST"},{value:"SOFTEST",label:"SOFT FIRST"}].map(item=><button type="button" key={item.value} aria-pressed={defenseSort===item.value} onClick={()=>setDefenseSort(item.value)} style={{padding:"9px 12px",borderRadius:9,border:defenseSort===item.value?"2px solid #0284c7":"1px solid #cbd5e1",background:defenseSort===item.value?"#dbeafe":"#f1f5f9",color:"#075985",fontWeight:900,fontSize:11}}>{item.label}</button>)}</div></div><div className="nfl-evidence" style={{margin:"0 0 10px"}}>#1–#10 tough · #11–#20 neutral · #21–#32 soft</div><div className="table-wrap nfl-defensive-allowances"><table><thead><tr><th>Defense</th><th>Position</th><th>GP</th><th>{marketInfo.label} allowed / G</th><th>DvP rank</th></tr></thead><tbody>{rankedDefenses.map(row=><tr key={row.teamId+"-"+row.position}><td className="player-name">{row.team}</td><td>{row.position}</td><td>{row.gamesPlayed}</td><td>{fmt(row[market])}</td><td><span className="nfl-rank-pill">#{row.defenseRank}/{row.total} · {row.tier}</span></td></tr>)}</tbody></table>{!rankedDefenses.length&&<div className="nfl-empty">No verified defensive allowance sample is available for this position and market.</div>}</div>
     </section>}
+    </ResearchWorkspace>
   </div>;
 }
