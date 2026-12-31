@@ -55,6 +55,7 @@ function gameWeek(game, data) {
  return week >= 1 && week <= 18 ? week : null;
 }
 export default function NFLGameCentre({data,injuryData,groups,game,filter,setFilter,selectedId,setSelectedId,teamView,setTeamView,rows,weather,stadiums,pricedOnly,setPricedOnly,openProfile,openTeam}){
+ const [softFilter,setSoftFilter]=React.useState("all");
  const away=game?.awayTeam||{},home=game?.homeTeam||{},m=game?.odds||null;
  const implied=side=>num(m?.total)!==null&&num(m?.awaySpread)!==null?(Number(m.total)+(side==="away"?-Number(m.awaySpread):Number(m.awaySpread)))/2:null;
  const w=game?weather[String(game.id)]:null,stad=stadiums[game?.venue];
@@ -72,10 +73,22 @@ export default function NFLGameCentre({data,injuryData,groups,game,filter,setFil
    {[[away,true],[home,false]].map(([t,a])=><div className="fg-odds-row" key={a?"a":"h"}><b style={{color:colors[t.abbreviation]||"#172638"}}>{t.abbreviation}</b><span>{(a?m?.awaySpread:m?.homeSpread)??"—"}{(a?m?.awaySpreadOdds:m?.homeSpreadOdds)!=null?" ("+(a?m?.awaySpreadOdds:m?.homeSpreadOdds)+")":""}</span><span>{(a?m?.awayMoneyline:m?.homeMoneyline)??"—"}</span><span>{num(m?.total)!==null?(a?"O ":"U ")+m.total:"—"}</span><b>{fmt(implied(a?"away":"home"))}{implied(a?"away":"home")!==null?" PTS":""}</b></div>)}</div>
   </div>
   <div className="fg-tabs fg-team-tabs">{options.map(([k,l])=><button key={k} className={teamView===k?"active":""} onClick={()=>setTeamView(k)}>{k==="Both"?<Users size={12}/>:k==="Intel"?<Mail size={12}/>:<Logo team={k===away.abbreviation?away:home}/>}{l}</button>)}</div>
+  <section className="fg-dvp-summary" aria-label="DVP and soft spots summary">
+   <div className="fg-dvp-heading"><span>DVP &amp; SOFT SPOTS SUMMARY</span><small>BALTIMORE @ CINCINNATI</small></div>
+   <div className="fg-dvp-grid">
+    <article><b>BAL TEs vs CIN</b><strong className="fg-dvp-rank">#1 SOFT SPOT</strong><p>Cincinnati allows 73.8 receiving yards per game to tight ends — the most in the NFL.</p><small>Play angle: BAL tight ends Isaiah Likely / Mark Andrews Over receiving yards or receptions.</small></article>
+    <article><b>CIN WRs vs BAL</b><strong className="fg-dvp-rank">SOFT SPOT</strong><p>Baltimore allows 162 receiving yards per game to wide receivers, 7th-most.</p><small>Play angle: Pass-heavy funnel for Tee Higgins and Ja’Marr Chase Over receiving yards.</small></article>
+    <article><b>Both QBs · Pass-game edge</b><strong className="fg-dvp-rank">PASS FUNNEL</strong><p>Cincinnati allows 246 passing yards per game; Baltimore allows 244. Both rank among the NFL’s most generous pass defenses.</p><small>Play angle: Over passing yards for either quarterback.</small></article>
+    <article><b>RBs · Caution</b><strong className="fg-dvp-tough">TOUGH MATCHUP</strong><p>Baltimore allows 82 rushing yards per game; Cincinnati allows 89.</p><small>Play angle: Straight rushing-yard Overs carry more risk than passing and receiving props.</small></article>
+   </div>
+   <div className="fg-dvp-filters" role="group" aria-label="Filter best value picks">
+    {[["all","All Picks"],["bal-te","BAL TEs vs CIN"],["cin-wr","CIN WRs vs BAL"],["qb","QB Pass Funnel"],["rb","RB Caution"]].map(([key,label])=><button type="button" key={key} aria-pressed={softFilter===key} onClick={()=>setSoftFilter(key)}>{label}</button>)}
+   </div>
+  </section>
   <div className="fg-section-title"><strong>PRIMARY OPPORTUNITIES · BEST VALUE PROPS</strong><label><span>Verified FanDuel Lines Only</span><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/></label></div>
   {teamView==="Intel"?<div className="fg-intel">{[[away,home],[home,away]].map(([t,o])=><div key={t.id}><b>{t.abbreviation} defensive matchup</b><NFLTeamSoftSpots team={t} opponent={o} data={data} injuryData={injuryData}/></div>)}</div>:
-   <div className="fg-props">{rows.filter(r=>teamView==="Both"||r.team===teamView).map(r=><Card key={r.playerId+"-"+r.marketKey} row={r} open={()=>openProfile(r,r.team===(away.abbreviation||away.name)?away:home)}/>)}
-   {!rows.some(r=>teamView==="Both"||r.team===teamView)&&<p className="fg-empty">No eligible verified FanDuel Over at -200 or better is available.</p>}</div>}
+   <div className="fg-props">{rows.filter(r=>(teamView==="Both"||r.team===teamView) && (softFilter==="all" || (softFilter==="bal-te"&&r.team==="BAL"&&r.position==="TE") || (softFilter==="cin-wr"&&r.team==="CIN"&&r.position==="WR") || (softFilter==="qb"&&r.position==="QB") || (softFilter==="rb"&&["RB","FB"].includes(r.position)))).map(r=><Card key={r.playerId+"-"+r.marketKey} row={r} open={()=>openProfile(r,r.team===(away.abbreviation||away.name)?away:home)}/>)}
+   {!rows.some(r=>(teamView==="Both"||r.team===teamView) && (softFilter==="all" || (softFilter==="bal-te"&&r.team==="BAL"&&r.position==="TE") || (softFilter==="cin-wr"&&r.team==="CIN"&&r.position==="WR") || (softFilter==="qb"&&r.position==="QB") || (softFilter==="rb"&&["RB","FB"].includes(r.position))))&&<p className="fg-empty">No eligible picks match this soft-spot filter.</p>}</div>}
   </>}
  </section>
 }
