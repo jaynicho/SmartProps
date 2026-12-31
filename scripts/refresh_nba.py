@@ -315,6 +315,8 @@ for name, url in {
                                 source = "NBA official live boxscore"
                     return event_id, picks if isinstance(picks, list) else [], confirmed, source, None
                 except Exception as exc:
+                    if is_tor_was:
+                        print("TOR/WAS ESPN SUMMARY ERROR:", repr(exc)[:500])
                     return event_id, [], {}, None, str(exc)[:180]
 
             odds_by_event, confirmed_by_event, confirmed_source_by_event, odds_errors = {}, {}, {}, []
