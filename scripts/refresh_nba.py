@@ -33,6 +33,19 @@ def fetch(url):
     with urllib.request.urlopen(request, timeout=25) as response:
         return json.loads(response.read().decode("utf-8"))
 
+def fetch_nba_live(url):
+    # NBA's CDN rejects the default urllib identity from GitHub Actions.
+    # Use normal browser request headers for its public live scoreboard/boxscore.
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Origin": "https://www.nba.com",
+        "Referer": "https://www.nba.com/",
+    })
+    with urllib.request.urlopen(request, timeout=25) as response:
+        return json.loads(response.read().decode("utf-8"))
+
 def fetch_nba_daily_lineups(day):
     """Best-effort official NBA daily lineup feed; never treat projections as confirmed."""
     url = f"https://stats.nba.com/js/data/leaders/00_daily_lineups_{day}.json"
@@ -179,7 +192,7 @@ for name, url in {
             nba_live_scoreboard = {}
             nba_live_scoreboard_error = None
             try:
-                nba_live_scoreboard = fetch(
+                nba_live_scoreboard = fetch_nba_live(
                     "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
                 )
             except Exception as exc:
@@ -252,7 +265,7 @@ for name, url in {
                                     })
                             print("TOR/WAS NBA SCOREBOARD MATCH:", "matched=", bool(nba_game), "candidates=", code_matches[:3])
                         if nba_game and nba_game.get("gameId"):
-                            live_box = fetch(
+                            live_box = fetch_nba_live(
                                 "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_"
                                 + str(nba_game["gameId"]) + ".json"
                             )
