@@ -20,8 +20,8 @@ function Card({row,open}){
  const hitLabel=(n,p)=>{const sample=values.slice(0,n);return p===null?"":`${p}% (${sample.filter(v=>v>line).length}/${sample.length} L${n})`;};
  const rb=["RB","FB"].includes(row.position);
  return <article className="fg-prop">
-  <div className="fg-player"><div className="fg-avatar">{initials(row.player)}<img src={"https://a.espncdn.com/i/headshots/nfl/players/full/"+row.playerId+".png"} alt="" onError={e=>{e.currentTarget.style.display="none"}} /></div>
-  <div className="fg-identity"><strong>{row.player}</strong><small>{rb?"RB":row.position} · <b style={{color:colors[row.team]||"#334155"}}>{row.team}</b> vs {row.opponent}</small><span className={"fg-dvp "+tier}>DvP #{rank}/32 · {tier==="soft"?"SOFT MATCHUP":tier==="neutral"?"SOLID":"MODERATE"}</span></div>
+  <div className="fg-player"><div className="fg-avatar">{initials(row.player)}</div>
+  <div className="fg-identity"><strong>{row.player}</strong><small>{rb?"RB":row.position} · <b style={{color:colors[row.team]||"#334155"}}>{row.team}</b> vs {row.opponent}</small><span className={"fg-dvp "+tier}>DvP #{rank}/32 · {tier==="soft"?"SOFT MATCHUP":tier==="neutral"?"MODERATE":"TOUGH"}</span></div>
   <span className="fg-market">{row.market}</span></div>
   <div className="fg-line">OVER {fmt(line)} <small>{odds>0?"+":""}{odds} FanDuel</small></div>
   <div className="fg-hits">{[[pct5,hitLabel(5,pct5)],[pct10,hitLabel(10,pct10)],[season,season===null?"":`${season}% Season`]].map(([p,label])=>p!==null&&<span key={label} className={p>=60?"good":""}>{label}</span>)}</div>
@@ -48,10 +48,10 @@ export default function NFLGameCentre({data,injuryData,groups,game,filter,setFil
   <div className="fg-match">
    <div className="fg-versus">{[[away,"Away"],[home,"Home"]].map(([t,side],i)=><React.Fragment key={side}>{i===1&&<span className="fg-at">@</span>}<button className="fg-team" onClick={()=>openTeam(t)}><Logo team={t}/><small>{t.location||""}</small><strong style={{color:colors[t.abbreviation]||"#172638"}}>{t.name||t.abbreviation}</strong><small>{side}</small></button></React.Fragment>)}</div>
    <div className="fg-odds"><div className="fg-odds-head"><span>TEAM</span><span>SPREAD</span><span>ML</span><span>TOTAL</span><span>IMPLIED</span></div>
-   {[[away,true],[home,false]].map(([t,a])=><div className="fg-odds-row" key={a?"a":"h"}><b style={{color:colors[t.abbreviation]||"#172638"}}>{t.abbreviation}</b><span>{(a?m?.awaySpread:m?.homeSpread)??"—"}</span><span>{(a?m?.awayMoneyline:m?.homeMoneyline)??"—"}</span><span>{num(m?.total)!==null?(a?"O ":"U ")+m.total:"—"}</span><b>{fmt(implied(a?"away":"home"))}</b></div>)}</div>
+   {[[away,true],[home,false]].map(([t,a])=><div className="fg-odds-row" key={a?"a":"h"}><b style={{color:colors[t.abbreviation]||"#172638"}}>{t.abbreviation}</b><span>{(a?m?.awaySpread:m?.homeSpread)??"—"}{(a?m?.awaySpreadOdds:m?.homeSpreadOdds)!=null?" ("+(a?m?.awaySpreadOdds:m?.homeSpreadOdds)+")":""}</span><span>{(a?m?.awayMoneyline:m?.homeMoneyline)??"—"}</span><span>{num(m?.total)!==null?(a?"O ":"U ")+m.total:"—"}</span><b>{fmt(implied(a?"away":"home"))}{implied(a?"away":"home")!==null?" PTS":""}</b></div>)}</div>
   </div>
   <div className="fg-tabs fg-team-tabs">{options.map(([k,l])=><button key={k} className={teamView===k?"active":""} onClick={()=>setTeamView(k)}>{l}</button>)}</div>
-  <div className="fg-section-title"><strong>PRIMARY OPPORTUNITIES</strong><label><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel Lines Only</label></div>
+  <div className="fg-section-title"><strong>PRIMARY OPPORTUNITIES · BEST VALUE PROPS</strong><label><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel Lines Only</label></div>
   {teamView==="Intel"?<div className="fg-intel">{[[away,home],[home,away]].map(([t,o])=><div key={t.id}><b>{t.abbreviation} defensive matchup</b><NFLTeamSoftSpots team={t} opponent={o} data={data} injuryData={injuryData}/></div>)}</div>:
    <div className="fg-props">{rows.filter(r=>teamView==="Both"||r.team===teamView).map(r=><Card key={r.playerId+"-"+r.marketKey} row={r} open={()=>openProfile(r,r.team===(away.abbreviation||away.name)?away:home)}/>)}
    {!rows.some(r=>teamView==="Both"||r.team===teamView)&&<p className="fg-empty">No eligible verified FanDuel Over at -200 or better is available.</p>}</div>}
