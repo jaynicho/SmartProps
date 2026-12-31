@@ -268,3 +268,19 @@
   }
   .fg-home .fg-props { display:grid; gap:8px; }
 }
+
+/* Slightly larger mobile content, retaining the single 8px gutter. */
+@media(max-width:600px){
+ .fg-home .fg-centre {gap:10px}
+ .fg-home .fg-match,.fg-home .fg-prop {padding:10px}
+ .fg-home .fg-heading strong {font-size:16px}
+ .fg-home .fg-identity strong {font-size:15px}
+ .fg-home .fg-identity small,.fg-home .fg-dvp,.fg-home .fg-market {font-size:11px}
+ .fg-home .fg-line {font-size:19px}
+ .fg-home .fg-line small,.fg-home .fg-hits span,.fg-home .fg-usage,.fg-home .fg-analyze {font-size:11px!important}
+ .fg-home .fg-section-title strong,.fg-home .fg-section-title label {font-size:11px}
+ .fg-home .fg-team-tabs button {font-size:10px;padding:5px 4px}
+ .fg-home .fg-plot {height:38px}
+ .fg-home .fg-values {font-size:9px}
+ .fg-home .fg-info b {font-size:11px}
+}
