@@ -64,3 +64,14 @@
 .sp-nfl-home-v2 .nfl-pro-chart-line{position:absolute!important;left:0!important;right:0!important;flex:none!important;width:auto!important;height:0!important;max-width:none!important;border-top:1px dashed #64748b!important;opacity:.75;z-index:3!important;pointer-events:none!important}
 .sp-nfl-home-v2 .nfl-pro-chart-column small{position:absolute!important;bottom:-13px!important;left:0!important;right:0!important;text-align:center!important;font-size:8px!important;line-height:10px!important}
 @media(max-width:360px){.sp-nfl-home-v2 .nfl-pro-main-row{grid-template-columns:minmax(0,1fr) 108px!important;gap:6px!important}.sp-nfl-home-v2 .nfl-pro-chart{min-width:108px!important}.sp-nfl-home-v2 .nfl-matchup-title .nfl-team-open-profile{font-size:12px!important}.sp-nfl-home-v2 .nfl-matchup-title img{width:34px!important;height:34px!important;min-width:34px!important}}
+
+
+/* Shared NFL single-border card treatment; component-scoped details are mirrored in NFLDashboard. */
+.sp-nfl-home-v2{background:#f4f6f9;padding-inline:8px;box-sizing:border-box}
+.sp-nfl-home-v2 .nfl-section{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+.sp-nfl-home-v2 .nfl-game-card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible}
+.sp-nfl-home-v2 .nfl-matchup-title,.sp-nfl-home-v2 .nfl-market-table,.sp-nfl-home-v2 .nfl-pro-opportunity,.sp-nfl-home-v2 .nfl-research-list .sp-research-card{background:#fff;border:1px solid #d8e0e9;border-radius:10px;box-shadow:0 1px 2px #172b4308}
+.sp-nfl-home-v2 .nfl-matchup-team-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sp-nfl-home-v2 .nfl-matchup-team-toggle button{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sp-nfl-home-v2 .nfl-search-verified{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;white-space:nowrap}
+@media(max-width:600px){.sp-nfl-home-v2{padding-inline:8px}.sp-nfl-home-v2 .nfl-section{padding:0}}
