@@ -1,5 +1,6 @@
 import NFLScoutingSheet from "./NFLScoutingSheet.jsx";
 import NFLFieldZones from "./NFLFieldZones.jsx";
+import NFLTeamSoftSpots from "./NFLTeamSoftSpots.jsx";
 import { useEffect, useMemo, useState } from "react";
 import AskAnything from "./AskAnything.jsx";
 
@@ -264,8 +265,6 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       .nfl-team-profile-compact .nfl-similar-table th:nth-child(5), .nfl-team-profile-compact .nfl-similar-table td:nth-child(5) { width:13%; }
       .nfl-team-profile-compact .nfl-similar-table th:nth-child(6), .nfl-team-profile-compact .nfl-similar-table td:nth-child(6) { width:30%; white-space:nowrap!important; padding-right:7px!important; text-align:right!important; }
     }
-    .nfl-team-profile-compact .sp-research-card { min-width:0; background:#fff; border-color:#dce6f0; color:#142b43; }
-    .nfl-team-profile-compact .sp-research-card p { color:#52677d; }
     .sp-nfl-team-hero { padding:clamp(16px,3vw,26px); margin:4px 0 18px; border-radius:20px; color:#10243a; background:linear-gradient(125deg,#f2f8ff 0%,#ffffff 65%,#eaf4fc 100%); border:1px solid #dce8f3; box-shadow:0 10px 30px rgba(15,35,60,.055); }
     .sp-nfl-team-hero-kicker { font-size:10px; font-weight:950; letter-spacing:.14em; color:#1478bd; }
     .sp-nfl-team-hero-main { display:flex; align-items:center; gap:14px; margin-top:10px; min-width:0; }
@@ -315,6 +314,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       
       <WorkspaceTabs label="Roster position and availability" items={positionTabs.map(position=>({key:position,label:position+" · "+positionCount(position)}))} value={activePosition} onChange={position=>{setActivePosition(position);setPlayerId("");setMarket("");setManualLine("");}} />
       <label style={{display:"grid",gap:5,margin:"12px 0",fontSize:12,fontWeight:800,color:"#334155"}}>Search roster<input value={rosterSearch} onChange={event=>setRosterSearch(event.target.value)} placeholder="Search player name" style={{width:"100%",minWidth:0,padding:11,border:"1px solid #cbd5e1",borderRadius:9,background:"#fff",color:"#0f172a",fontSize:16}}/></label>
+      {opposingTeam&&<NFLTeamSoftSpots team={opposingTeam} opponent={selectedTeam} data={data} injuryData={injuryData}/>}
       <div className="nfl-availability-legend" style={{display:"flex",flexWrap:"wrap",gap:8,margin:"8px 0 12px",fontSize:12,color:"#334155"}}>
         <span>Availability: <b style={{color:"#166534"}}>● ACTIVE</b></span><span><b style={{color:"#b91c1c"}}>● OUT / INACTIVE</b></span><span><b style={{color:"#a16207"}}>● QUESTIONABLE / DOUBTFUL</b></span><span><b style={{color:"#475569"}}>● UNVERIFIED</b></span>
       </div>
