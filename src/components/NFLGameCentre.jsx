@@ -1,5 +1,5 @@
 import React from "react";
-import { ChevronDown, ChevronRight, CalendarDays, CloudSun, Users, Mail } from "lucide-react";
+import { CalendarDays, CloudSun, Users, Mail } from "lucide-react";
 import NFLTeamSoftSpots from "./NFLTeamSoftSpots.jsx";
 import "./nfl-game-centre.css";
 
@@ -42,7 +42,7 @@ export default function NFLGameCentre({data,injuryData,groups,game,filter,setFil
  const w=game?weather[String(game.id)]:null,stad=stadiums[game?.venue];
  const options=[["Both","Both Teams"],[away.abbreviation||"Away",(away.name||"Away").split(" ").pop()+" ("+(away.abbreviation||"AWAY")+")"],[home.abbreviation||"Home",(home.name||"Home").split(" ").pop()+" ("+(home.abbreviation||"HOME")+")"],["Intel","Matchup Intel"]];
  return <section className="fg-centre">
-  <div className="fg-heading"><span className="fg-heading-icon">🏈</span><strong>NFL Game Centre</strong>{(game?.week??data?.meta?.week??data?.week)!=null&&<span>WEEK {game?.week??data?.meta?.week??data?.week}</span>}<ChevronDown size={15} className="fg-heading-chevron"/></div>
+  <div className="fg-heading"><span className="fg-heading-icon">🏈</span><strong>NFL Game Centre</strong>{(game?.week??data?.meta?.week??data?.week)!=null&&<span>WEEK {game?.week??data?.meta?.week??data?.week}</span>}</div>
   <div className="fg-tabs">{[["Today","Today"],["Next","Upcoming"]].map(([k,l])=><button key={k} className={filter===k?"active":""} onClick={()=>setFilter(k)}><CalendarDays size={13}/>{l}</button>)}</div>
   {groups.filter(g=>filter!=="Today"||g.games.length>1).map(g=><div className="fg-group" key={g.label}><div className="fg-date">{g.label}</div><div className="fg-games">{g.games.map(x=><button key={x.id} className={String(x.id)===String(selectedId)?"active":""} onClick={()=>{setSelectedId(String(x.id));setTeamView("Both")}}><Logo team={x.awayTeam}/>{x.awayTeam?.abbreviation} @ <Logo team={x.homeTeam}/>{x.homeTeam?.abbreviation}</button>)}</div></div>)}
   {!game?<p className="fg-empty">No {filter==="Today"?"games today":"upcoming games"} in the current schedule.</p>:<>
