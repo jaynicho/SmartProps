@@ -1,0 +1,48 @@
+"""Pure helpers for matching official NBA live boxscores to ESPN events."""
+from __future__ import annotations
+
+
+def _truthy(value):
+    return value is True or str(value).strip().lower() in {"1", "true", "yes"}
+
+
+def find_nba_game(scoreboard_payload, espn_event):
+    """Match an NBA CDN scoreboard game to an ESPN event by both team tricodes."""
+    scoreboard = scoreboard_payload.get("scoreboard", {}) if isinstance(scoreboard_payload, dict) else {}
+    games = scoreboard.get("games", []) if isinstance(scoreboard, dict) else []
+    competitions = espn_event.get("competitions", []) if isinstance(espn_event, dict) else []
+    competitors = competitions[0].get("competitors", []) if competitions else []
+    espn_codes = {str((row.get("team") or {}).get("abbreviation") or "").upper() for row in competitors}
+    espn_codes.discard("")
+    if len(espn_codes) != 2:
+        return None
+    for game in games:
+        home = str((game.get("homeTeam") or {}).get("teamTricode") or "").upper()
+        away = str((game.get("awayTeam") or {}).get("teamTricode") or "").upper()
+        if {home, away} == espn_codes and game.get("gameId"):
+            return game
+    return None
+
+
+def confirmed_starters_by_tricode(boxscore_payload):
+    """Return exactly-five, explicitly marked starters from an NBA live boxscore."""
+    game = boxscore_payload.get("game", {}) if isinstance(boxscore_payload, dict) else {}
+    result = {}
+    for side in ("homeTeam", "awayTeam"):
+        team = game.get(side) or {}
+        tricode = str(team.get("teamTricode") or "").upper()
+        players = team.get("players") or []
+        if not tricode or not isinstance(players, list):
+            continue
+        starters = []
+        for player in players:
+            if not isinstance(player, dict) or not _truthy(player.get("starter")):
+                continue
+            person_id = str(player.get("personId") or player.get("id") or "")
+            name = player.get("name") or player.get("nameI")
+            if person_id and name:
+                starters.append({"id": person_id, "name": name, "position": player.get("position") or ""})
+        unique = {row["id"]: row for row in starters}
+        if len(unique) == 5:
+            result[tricode] = list(unique.values())
+    return result
