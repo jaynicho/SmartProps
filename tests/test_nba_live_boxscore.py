@@ -1,5 +1,5 @@
 import unittest
-from scripts.nba_live_boxscore import find_nba_game, confirmed_starters_by_tricode, canonical_tricode
+from scripts.nba_live_boxscore import find_nba_game, confirmed_starters_by_tricode, canonical_tricode, confirmed_starters_from_espn_summary
 
 class NbaLiveBoxscoreTests(unittest.TestCase):
     def setUp(self):
@@ -43,6 +43,45 @@ class NbaLiveBoxscoreTests(unittest.TestCase):
     def test_incomplete_starters_are_not_confirmed(self):
         players = [{"personId": str(i), "name": f"Player {i}", "starter": True} for i in range(4)]
         self.assertEqual(confirmed_starters_by_tricode({"game": {"homeTeam": {"teamTricode": "TOR", "players": players}}}), {})
+
+    def test_espn_starter_flag_counts_even_if_player_later_inactive(self):
+        athletes = [
+            {"athlete": {"id": str(i), "displayName": f"Starter {i}", "position": {"abbreviation": "G"}},
+             "starter": True, "active": i != 4}
+            for i in range(5)
+        ]
+        payload = {"boxscore": {"players": [{
+            "team": {"id": "28", "displayName": "Toronto Raptors"},
+            "statistics": [{"athletes": athletes}],
+        }]}}
+        result = confirmed_starters_from_espn_summary(payload)
+        self.assertEqual(len(result["28"]), 5)
+        self.assertEqual(result["28"][4]["name"], "Starter 4")
+
+    def test_espn_rejects_more_than_five_starter_flags(self):
+        athletes = [
+            {"athlete": {"id": str(i), "displayName": f"Starter {i}"},
+             "starter": True}
+            for i in range(6)
+        ]
+        payload = {"boxscore": {"players": [{
+            "team": {"id": "28"},
+            "statistics": [{"athletes": athletes}],
+        }]}}
+        self.assertEqual(confirmed_starters_from_espn_summary(payload), {})
+
+    def test_espn_rejects_duplicate_starter_ids(self):
+        athletes = [
+            {"athlete": {"id": str(i), "displayName": f"Starter {i}"},
+             "starter": True}
+            for i in range(4)
+        ]
+        athletes.append({"athlete": {"id": "0", "displayName": "Duplicate"}, "starter": True})
+        payload = {"boxscore": {"players": [{
+            "team": {"id": "28"},
+            "statistics": [{"athletes": athletes}],
+        }]}}
+        self.assertEqual(confirmed_starters_from_espn_summary(payload), {})
 
     def test_six_starters_are_not_confirmed(self):
         players = [{"personId": str(i), "name": f"Player {i}", "starter": True} for i in range(6)]

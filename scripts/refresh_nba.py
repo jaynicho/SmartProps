@@ -14,7 +14,7 @@ import json
 import time
 import urllib.request
 
-from nba_live_boxscore import find_nba_game, confirmed_starters_by_tricode, canonical_tricode
+from nba_live_boxscore import confirmed_starters_from_espn_summary
 
 
 # Daily free-data snapshot consumed by the SmartProp NBA dashboard.
@@ -30,19 +30,6 @@ except Exception:
 def fetch(url):
     # ESPN's public endpoints generally work best without a browser User-Agent.
     request = urllib.request.Request(url)
-    with urllib.request.urlopen(request, timeout=25) as response:
-        return json.loads(response.read().decode("utf-8"))
-
-def fetch_nba_live(url):
-    # NBA's CDN rejects the default urllib identity from GitHub Actions.
-    # Use normal browser request headers for its public live scoreboard/boxscore.
-    request = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "application/json, text/plain, */*",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Origin": "https://www.nba.com",
-        "Referer": "https://www.nba.com/",
-    })
     with urllib.request.urlopen(request, timeout=25) as response:
         return json.loads(response.read().decode("utf-8"))
 
@@ -187,136 +174,17 @@ for name, url in {
             # ESPN's free game summary exposes pickcenter odds (spread, total,
             # moneyline and provider). Fetch one summary per scheduled game.
             # A missing odds array stays empty; never synthesize betting lines.
-            # The NBA CDN scoreboard supplies the official NBA game ID needed
-            # for its live boxscore endpoint. Match on both team tricodes.
-            nba_live_scoreboard = {}
-            nba_live_scoreboard_error = None
-            try:
-                nba_live_scoreboard = fetch_nba_live(
-                    "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
-                )
-            except Exception as exc:
-                nba_live_scoreboard_error = str(exc)[:180]
-
             def get_game_odds(event):
                 event_id = str(event.get("id") or "")
                 if not event_id:
                     return event_id, [], {}, None, "Missing ESPN event id"
-                competitions = event.get("competitions", [])
-                competitors = competitions[0].get("competitors", []) if competitions else []
-                event_codes = {
-                    canonical_tricode((row.get("team") or {}).get("abbreviation"))
-                    for row in competitors
-                }
-                is_tor_was = event_codes == {"TOR", "WAS"}
-                if is_tor_was:
-                    print(
-                        "TOR/WAS LIVE SOURCE CHECK:",
-                        "event_id=", event_id,
-                        "event_date=", event.get("date"),
-                        "state=", (event.get("status") or {}).get("type", {}).get("state"),
-                        "nba_scoreboard_error=", nba_live_scoreboard_error,
-                        "nba_scoreboard_game_count=", len((nba_live_scoreboard.get("scoreboard") or {}).get("games", [])),
-                    )
                 try:
                     summary = fetch(f"{BASE}/summary?event={event_id}")
                     picks = summary.get("pickcenter") or summary.get("odds") or []
-                    confirmed = {}
-                    if is_tor_was:
-                        box = summary.get("boxscore") or {}
-                        groups = box.get("players") or []
-                        shape = []
-                        for group in groups:
-                            cats = group.get("statistics") or []
-                            sample_rows = [
-                                row for category in cats
-                                for row in (category.get("athletes") or [])
-                            ][:3]
-                            shape.append({
-                                "team_id": (group.get("team") or {}).get("id"),
-                                "team_name": (group.get("team") or {}).get("displayName"),
-                                "group_keys": list(group.keys()),
-                                "category_count": len(cats),
-                                "sample_rows": [{
-                                    "row_keys": list(row.keys()),
-                                    "starter": row.get("starter"),
-                                    "active": row.get("active"),
-                                    "athlete": (row.get("athlete") or {}).get("displayName"),
-                                    "athlete_keys": list((row.get("athlete") or {}).keys()),
-                                } for row in sample_rows],
-                            })
-                        print("TOR/WAS ESPN BOXSCORE SHAPE:", json.dumps({
-                            "summary_keys": list(summary.keys()),
-                            "boxscore_keys": list(box.keys()),
-                            "player_group_count": len(groups),
-                            "groups": shape,
-                        })[:9000])
-                    source = None
-                    for group in (summary.get("boxscore") or {}).get("players", []):
-                        team = group.get("team") or {}
-                        team_id = str(team.get("id") or "")
-                        if not team_id:
-                            continue
-                        found = {}
-                        for category in group.get("statistics", []):
-                            for row in category.get("athletes", []):
-                                athlete = row.get("athlete") or {}
-                                pid = str(athlete.get("id") or "")
-                                if not pid:
-                                    continue
-                                starter = row.get("starter") is True or str(row.get("starter", "")).lower() in ("1", "true", "yes")
-                                if starter and row.get("active") is not False:
-                                    found[pid] = {"id": pid, "name": athlete.get("displayName") or athlete.get("fullName") or "Unknown", "position": (athlete.get("position") or {}).get("abbreviation") if isinstance(athlete.get("position"), dict) else athlete.get("position")}
-                        if len(found) == 5:
-                            confirmed[team_id] = list(found.values())
-                    if confirmed:
-                        source = "ESPN game summary boxscore"
-
-                    # During live/final games, use the NBA's own live boxscore.
-                    # It exposes the explicit starter flag and is independent of
-                    # ESPN's summary schema.
-                    state = str((event.get("status") or {}).get("type", {}).get("state") or "").lower()
-                    if state in ("in", "post"):
-                        nba_game = find_nba_game(nba_live_scoreboard, event)
-                        if is_tor_was:
-                            scoreboard_games = (nba_live_scoreboard.get("scoreboard") or {}).get("games", [])
-                            code_matches = []
-                            for candidate in scoreboard_games:
-                                candidate_codes = {
-                                    canonical_tricode((candidate.get(side) or {}).get("teamTricode"))
-                                    for side in ("homeTeam", "awayTeam")
-                                }
-                                if candidate_codes == {"TOR", "WAS"}:
-                                    code_matches.append({
-                                        "gameId": candidate.get("gameId"),
-                                        "gameDateEst": candidate.get("gameDateEst"),
-                                        "gameTimeUTC": candidate.get("gameTimeUTC"),
-                                    })
-                            print("TOR/WAS NBA SCOREBOARD MATCH:", "matched=", bool(nba_game), "candidates=", code_matches[:3])
-                        if nba_game and nba_game.get("gameId"):
-                            live_box = fetch_nba_live(
-                                "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_"
-                                + str(nba_game["gameId"]) + ".json"
-                            )
-                            nba_starters = confirmed_starters_by_tricode(live_box)
-                            if is_tor_was:
-                                print(
-                                    "TOR/WAS NBA BOXSCORE STARTERS:",
-                                    "gameId=", nba_game.get("gameId"),
-                                    "team_counts=", {code: len(players) for code, players in nba_starters.items()},
-                                )
-                            for competitor in competitors:
-                                team = competitor.get("team") or {}
-                                tricode = canonical_tricode(team.get("abbreviation"))
-                                team_id = str(competitor.get("id") or team.get("id") or "")
-                                if tricode in nba_starters and team_id:
-                                    confirmed[team_id] = nba_starters[tricode]
-                            if nba_starters:
-                                source = "NBA official live boxscore"
+                    confirmed = confirmed_starters_from_espn_summary(summary)
+                    source = "ESPN game summary boxscore starter flags" if confirmed else None
                     return event_id, picks if isinstance(picks, list) else [], confirmed, source, None
                 except Exception as exc:
-                    if is_tor_was:
-                        print("TOR/WAS ESPN SUMMARY ERROR:", repr(exc)[:500])
                     return event_id, [], {}, None, str(exc)[:180]
 
             odds_by_event, confirmed_by_event, confirmed_source_by_event, odds_errors = {}, {}, {}, []

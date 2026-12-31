@@ -85,3 +85,40 @@ def confirmed_starters_by_tricode(boxscore_payload):
         if len(unique) == 5:
             result[tricode] = list(unique.values())
     return result
+
+
+def confirmed_starters_from_espn_summary(summary_payload):
+    """Return exact-five ESPN boxscore starters using the explicit starter flag.
+
+    Do not filter on the separate active flag: a player can have started and
+    later become inactive (for example, after leaving the game injured).
+    """
+    boxscore = summary_payload.get("boxscore", {}) if isinstance(summary_payload, dict) else {}
+    result = {}
+    for group in boxscore.get("players", []) if isinstance(boxscore, dict) else []:
+        team = group.get("team") or {}
+        team_id = str(team.get("id") or "")
+        if not team_id:
+            continue
+        starters = []
+        for category in group.get("statistics", []) or []:
+            for row in category.get("athletes", []) or []:
+                if not _truthy(row.get("starter")):
+                    continue
+                athlete = row.get("athlete") or {}
+                person_id = str(athlete.get("id") or "")
+                name = athlete.get("displayName") or athlete.get("fullName")
+                if not person_id or not name:
+                    continue
+                position = athlete.get("position") or {}
+                if isinstance(position, dict):
+                    position = position.get("abbreviation") or position.get("name") or ""
+                starters.append({
+                    "id": person_id,
+                    "name": name,
+                    "position": position,
+                })
+        unique = {row["id"]: row for row in starters}
+        if len(starters) == 5 and len(unique) == 5:
+            result[team_id] = list(unique.values())
+    return result
