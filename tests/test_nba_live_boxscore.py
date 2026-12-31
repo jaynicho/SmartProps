@@ -15,6 +15,16 @@ class NbaLiveBoxscoreTests(unittest.TestCase):
         wrong = {"gameId": "wrong", "homeTeam": {"teamTricode": "BOS"}, "awayTeam": {"teamTricode": "WAS"}}
         self.assertIsNone(find_nba_game({"scoreboard": {"games": [wrong]}}, self.event))
 
+    def test_matches_utc_rollover_to_eastern_game_date(self):
+        event = {**self.event, "date": "2026-12-31T00:30:00Z"}
+        game = {**self.game, "gameDateEst": "2026-12-30"}
+        self.assertEqual(find_nba_game({"scoreboard": {"games": [game]}}, event)["gameId"], "0022600472")
+
+    def test_rejects_same_teams_on_a_different_eastern_date(self):
+        event = {**self.event, "date": "2026-12-31T00:30:00Z"}
+        game = {**self.game, "gameDateEst": "2026-12-31"}
+        self.assertIsNone(find_nba_game({"scoreboard": {"games": [game]}}, event))
+
     def test_extracts_only_five_explicit_starters(self):
         players = [{"personId": str(i), "name": f"Player {i}", "position": "G", "starter": "1"} for i in range(5)]
         players.append({"personId": "6", "name": "Bench", "starter": "0"})
