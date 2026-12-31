@@ -1094,6 +1094,8 @@ for team in snapshot.get("feeds", {}).get("teams", {}).get("teams", []):
         "on_slate": bool(lineup),
         "lineup_status": (lineup or {}).get("status"),
         "selected_count": len(selected),
+        "confirmed_count": len(lineup.get("confirmed") or []) if lineup and lineup.get("status") == "Confirmed" else 0,
+        "expected_count": len(lineup.get("expected") or []) if lineup else 0,
         "unresolved_slots": max(0, 5 - len(selected)) if lineup else None,
         "duplicate_ids": duplicate_ids,
         "duplicate_names": duplicate_names,
@@ -1109,8 +1111,36 @@ snapshot["feeds"]["lineup_audit"] = {
     "teams": lineup_audit,
     "note": "All-team roster, recent rotation, injury eligibility and scheduled-lineup audit. Expected lineups are projections, not confirmations.",
 }
-print("NBA lineup audit:", sum(1 for row in lineup_audit if row["selected_count"] == 5), "/", sum(1 for row in lineup_audit if row["on_slate"]), "slate teams complete;", len(lineup_audit), "teams scanned")
+print(
+    "NBA lineup audit:",
+    sum(1 for row in lineup_audit if row["confirmed_count"] == 5 and not row["duplicate_ids"] and not row["duplicate_names"]),
+    "/", sum(1 for row in lineup_audit if row["on_slate"]),
+    "slate teams with confirmed fives;",
+    len(lineup_audit), "teams scanned",
+)
 
+# Emit an explicit TOR/WAS payload audit to the Actions log so a successful
+# refresh cannot be mistaken for proof that a live boxscore supplied both fives.
+for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
+    competitions = event.get("competitions", [])
+    competitors = competitions[0].get("competitors", []) if competitions else []
+    codes = {
+        str((row.get("team") or {}).get("abbreviation") or "").upper()
+        for row in competitors
+    }
+    if codes == {"TOR", "WAS"}:
+        for lineup in (competitions[0].get("lineups", []) if competitions else []):
+            confirmed = lineup.get("confirmed") or []
+            expected = lineup.get("expected") or []
+            print(
+                "LIVE STARTER PAYLOAD:",
+                "event=", event.get("id"),
+                "team=", lineup.get("team"),
+                "status=", lineup.get("status"),
+                "confirmed_count=", len(confirmed),
+                "expected_count=", len(expected),
+                "source=", lineup.get("source"),
+            )
 
 Path("data").mkdir(exist_ok=True)
 Path("data/nba.json").write_text(json.dumps(snapshot, indent=2), encoding="utf-8")

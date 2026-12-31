@@ -6,7 +6,10 @@ async function getJson(path,{fresh=false}={}){
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),30000);
  try{
-  const r=await fetch(urlFor(path)+(fresh?"?v="+Date.now():""),{cache:fresh?"no-store":"default",signal:controller.signal});
+  // NBA lineups are published as a static GitHub Pages snapshot. Always
+  // bypass the browser cache and add a cache-busting URL so a prior
+  // LINEUP NOT POSTED payload cannot survive a successful data refresh.
+  const r=await fetch(urlFor(path)+"?v="+Date.now(),{cache:"no-store",signal:controller.signal});
   if(!r.ok)throw new Error(path+" returned HTTP "+r.status);
   return await r.json();
  }finally{clearTimeout(timer);}
