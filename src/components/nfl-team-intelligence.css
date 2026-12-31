@@ -69,3 +69,8 @@ body:has(.nfl-team-profile-page){background:#0b1422!important;color:#edf4ff!impo
 .nfl-team-profile-page .nfl-opportunity-share .nfl-share-mobile-list>div{grid-template-columns:minmax(0,1fr) 46px!important}
 .nfl-team-profile-page .nfl-opportunity-share .nfl-share-mobile-list>div>div:last-child{font-size:9px!important}
 @media(max-width:430px){.nfl-team-profile-page{padding:6px!important}.nfl-team-profile-page .sp-nfl-team-hero{min-height:88px}.nfl-team-profile-page .nfl-roster-player{flex-basis:68px!important;min-width:68px!important}.nfl-team-profile-page #nfl-player-profile{padding:9px!important}}
+
+.nfl-team-profile-page .sp-nfl-team-hero-main>.nfl-team-hero-opponent{position:absolute!important;right:12px;top:18px;width:42px!important;height:42px!important;opacity:.9;z-index:2}
+.nfl-team-profile-page .sp-nfl-team-hero-main>div{padding-right:42px}
+.nfl-team-profile-page .nfl-team-hero-back{margin-top:3px}
+.nfl-team-profile-page .nfl-team-hero-back button{font-size:8px!important}
