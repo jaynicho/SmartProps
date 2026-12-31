@@ -144,3 +144,29 @@ body:has(.nfl-team-profile-page){background:#0b1422!important;color:#edf4ff!impo
 #nfl-team-profiles .nfl-share-mobile-list>div>div:nth-child(3){display:none!important}
 #nfl-team-profiles .nfl-share-mobile-list>div{border-bottom:1px solid #34475d!important}
 @media(min-width:601px){#nfl-team-profiles .nfl-roster-player-grid{display:flex!important}}
+
+
+/* Dark-mode player research polish: preserve the existing data/layout and strengthen contrast. */
+#nfl-team-profiles,.nfl-team-profile-page{--ti-bg:#0b111e;--ti-panel:#111827;--ti-panel-raised:#172235;--ti-panel-soft:#1b2638;--ti-line:#29364a;--ti-text:#f4f6fb;--ti-muted:#a3afc2;--ti-orange:var(--team-primary,#fb4f14);--ti-accent:var(--team-primary,#fb4f14);background:var(--ti-bg)!important;color:var(--ti-text)!important;color-scheme:dark;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#nfl-team-profiles *,.nfl-team-profile-page *{box-sizing:border-box}
+#nfl-team-profiles .sp-nfl-team-hero{border:1px solid color-mix(in srgb,var(--team-primary,#fb4f14) 72%,#29364a)!important;background:linear-gradient(112deg,#111827 0%,color-mix(in srgb,var(--team-primary,#fb4f14) 20%,#111827) 100%)!important}
+#nfl-team-profiles .nfl-opponent-tabs button[aria-selected=true],#nfl-team-profiles .nfl-position-tabs button[aria-selected=true],#nfl-team-profiles .nfl-roster-player.active{border-color:var(--team-primary,#fb4f14)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--team-primary,#fb4f14) 35%,transparent)!important}
+#nfl-team-profiles #nfl-player-profile,#nfl-team-profiles .ti-performance,#nfl-team-profiles .nfl-performance-chart-card,#nfl-team-profiles .nfl-similar-players,#nfl-team-profiles .nfl-opportunity-share,#nfl-team-profiles .ti-field-zones{background:#111827!important;border:1px solid #29364a!important;color:#f4f6fb!important;border-radius:11px!important;box-shadow:none!important}
+#nfl-team-profiles #nfl-player-profile>div:first-child{background:linear-gradient(110deg,color-mix(in srgb,var(--team-primary,#fb4f14) 24%,#111827),#111827 76%)!important}
+#nfl-team-profiles #nfl-player-profile>div:nth-child(2){background:#332719!important;border:1px solid #8b642c!important;color:#ffd18b!important}
+#nfl-team-profiles #nfl-player-profile [style*="background: rgb(248, 250, 252)"],#nfl-team-profiles #nfl-player-profile [style*="background: rgb(238, 242, 246)"],#nfl-team-profiles #nfl-player-profile [style*="background: rgb(255, 255, 255)"]{background:#172235!important;color:#f4f6fb!important;border-color:#29364a!important}
+#nfl-team-profiles #nfl-player-profile [style*="color: rgb(15, 23, 42)"],#nfl-team-profiles #nfl-player-profile [style*="color: rgb(31, 41, 55)"],#nfl-team-profiles #nfl-player-profile [style*="color: rgb(51, 65, 85)"],#nfl-team-profiles #nfl-player-profile [style*="color: rgb(71, 85, 105)"]{color:#a3afc2!important}
+#nfl-team-profiles #nfl-player-profile .ti-section-heading,#nfl-team-profiles #nfl-player-profile .ti-performance>div:first-child,#nfl-team-profiles .nfl-similar-players>div:first-child>div:first-child>div:first-child,#nfl-team-profiles .nfl-opportunity-share>div:first-child,#nfl-team-profiles .ti-field-zones>div:first-child{color:#f4f6fb!important}
+#nfl-team-profiles .ti-market-banner{background:#202b3d!important;border:1px solid color-mix(in srgb,var(--team-primary,#fb4f14) 55%,#29364a)!important;color:#fff!important}
+#nfl-team-profiles .ti-performance button,#nfl-team-profiles .nfl-performance-chart-card button{background:#1b2638!important;border:1px solid #35445a!important;color:#dce5f1!important}
+#nfl-team-profiles .ti-performance button[aria-pressed=true],#nfl-team-profiles .nfl-performance-chart-card button[aria-pressed=true]{background:color-mix(in srgb,var(--team-primary,#fb4f14) 22%,#111827)!important;border-color:var(--team-primary,#fb4f14)!important;color:#fff!important}
+#nfl-team-profiles .nfl-similar-table table{width:100%!important;table-layout:fixed!important}
+#nfl-team-profiles .nfl-similar-table th,#nfl-team-profiles .nfl-similar-table td{overflow-wrap:anywhere!important;word-break:normal!important}
+#nfl-team-profiles .nfl-share-mobile-list>div{background:#172235!important;border-color:#29364a!important}
+#nfl-team-profiles .nfl-share-mobile-list>div>div:nth-child(2){color:#f4f6fb!important}
+#nfl-team-profiles .nfl-share-mobile-list>div>div:nth-child(2)>div{background:#29364a!important}
+#nfl-team-profiles .nfl-share-mobile-list>div>div:nth-child(2)>div>div{background:var(--team-primary,#fb4f14)!important}
+#nfl-team-profiles .nfl-roster-player,#nfl-team-profiles .nfl-position-tabs button,#nfl-team-profiles .nfl-opponent-tabs button{background:#172235!important;color:#e8edf5!important}
+#nfl-team-profiles .nfl-roster-player.active{background:color-mix(in srgb,var(--team-primary,#fb4f14) 20%,#111827)!important}
+#nfl-team-profiles .nfl-roster-player small,#nfl-team-profiles .nfl-position-tabs button span,#nfl-team-profiles .nfl-availability-legend{color:#a3afc2!important}
+@media(max-width:430px){#nfl-team-profiles,.nfl-team-profile-page{padding:6px!important;overflow-x:clip!important}#nfl-team-profiles #nfl-player-profile,#nfl-team-profiles #nfl-player-profile>div,#nfl-team-profiles .nfl-similar-players,#nfl-team-profiles .ti-field-zones,#nfl-team-profiles .nfl-opportunity-share{min-width:0!important;max-width:100%!important}#nfl-team-profiles .nfl-similar-table{max-width:100%!important;overflow:hidden!important}#nfl-team-profiles .nfl-similar-table table{font-size:8px!important}#nfl-team-profiles #nfl-player-profile [style*="grid-template-columns"]{min-width:0!important}}
