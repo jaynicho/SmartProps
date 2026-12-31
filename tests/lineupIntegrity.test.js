@@ -51,3 +51,30 @@ test("valid pregame expected lineup is retained as expected, never confirmed", (
   assert.equal(result.confirmed.length, 0);
   assert.equal(result.expected.length, 5);
 });
+
+test("live game uses confirmed ESPN boxscore lineup from scheduled snapshot when live scoreboard omits lineups", () => {
+  const result = resolveTeamLineup({
+    ...base, currentEvent: event("in", []), scheduledEvent: event("pre", [lineup("Confirmed")])
+  });
+  assert.equal(result.status, "Confirmed");
+  assert.deepEqual(result.confirmed.map(p => p.name), roster.map(p => p.name));
+});
+
+test("live boxscore-confirmed starters override stale pregame injury designation", () => {
+  const injuryItems = [{ team: { id: "TOR", displayName: "Toronto Raptors" }, injuries: [
+    { status: "Out", athlete: { id: "1", displayName: "A One" } }
+  ] }];
+  const result = resolveTeamLineup({
+    ...base, injuryItems, currentEvent: event("in", []), scheduledEvent: event("pre", [lineup("Confirmed")])
+  });
+  assert.equal(result.status, "Confirmed");
+  assert.equal(result.confirmed.length, 5);
+});
+
+test("live game still rejects scheduled expected-only projections", () => {
+  const result = resolveTeamLineup({
+    ...base, currentEvent: event("in", []), scheduledEvent: event("pre", [lineup("Expected")])
+  });
+  assert.equal(result.status, "Not announced");
+  assert.match(result.reason, /confirmed starting five/i);
+});
