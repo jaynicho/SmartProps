@@ -4,7 +4,7 @@ import "./nfl-game-centre.css";
 
 const logo=t=>t?.abbreviation ? "https://a.espncdn.com/i/teamlogos/nfl/500/"+t.abbreviation.toLowerCase()+".png" : "";
 const num=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))?Number(v):null;
-const fmt=v=>num(v)===null?"—":Number(v).toFixed(1).replace(/\\.0$/,"");
+const fmt=v=>num(v)===null?"—":String(Number(Number(v).toFixed(1)));
 const hits=(a,l)=>a.length?Math.round(a.filter(v=>v>l).length/a.length*100):null;
 const date=v=>v?new Date(v).toLocaleDateString("en-CA",{timeZone:"America/Toronto",weekday:"short",month:"short",day:"numeric"}):"";
 const time=v=>v?new Date(v).toLocaleTimeString("en-CA",{timeZone:"America/Toronto",hour:"numeric",minute:"2-digit"})+" ET":"Time TBA";
