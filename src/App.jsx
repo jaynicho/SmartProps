@@ -181,7 +181,13 @@ export default function App(){
    };
    const teamLineup=team=>{
     const teamId=roster.find(p=>p.team===team)?.team_id;
-    const raw=(e.competitions?.[0]?.lineups||[]).find(x=>(teamId&&String(x.team_id)===String(teamId))||x.team===team);
+    // The browser's live scoreboard does not consistently include lineups.
+    // Join the scheduled snapshot event (which contains the collector's
+    // summary/boxscore lineup data) to the live event by ESPN event ID.
+    const scheduledEvent=(feeds.scoreboard?.events||[]).find(x=>String(x.id)===String(e.id));
+    const lineupRecords=[...(scheduledEvent?.competitions||[]),...(e.competitions||[])].flatMap(c=>c.lineups||[]);
+    const raw=lineupRecords.find(x=>teamId&&String(x.team_id)===String(teamId))
+      ||lineupRecords.find(x=>String(x.team||"").trim().toLowerCase()===String(team).trim().toLowerCase());
     const empty={status:"Not announced",confirmed:[],expected:[]};
     const age=Date.now()-Date.parse(snapshot?.updated_at||"");
     if(!raw)return {...empty,reason:"Lineup data has not been collected for this game."};
