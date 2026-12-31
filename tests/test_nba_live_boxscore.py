@@ -37,5 +37,14 @@ class NbaLiveBoxscoreTests(unittest.TestCase):
         players = [{"personId": str(i), "name": f"Player {i}", "starter": True} for i in range(4)]
         self.assertEqual(confirmed_starters_by_tricode({"game": {"homeTeam": {"teamTricode": "TOR", "players": players}}}), {})
 
+    def test_six_starters_are_not_confirmed(self):
+        players = [{"personId": str(i), "name": f"Player {i}", "starter": True} for i in range(6)]
+        self.assertEqual(confirmed_starters_by_tricode({"game": {"homeTeam": {"teamTricode": "TOR", "players": players}}}), {})
+
+    def test_duplicate_player_ids_do_not_count_as_five(self):
+        players = [{"personId": str(i), "name": f"Player {i}", "starter": True} for i in range(4)]
+        players.append({"personId": "0", "name": "Duplicate", "starter": True})
+        self.assertEqual(confirmed_starters_by_tricode({"game": {"homeTeam": {"teamTricode": "TOR", "players": players}}}), {})
+
 if __name__ == "__main__":
     unittest.main()
