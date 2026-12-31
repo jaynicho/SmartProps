@@ -24,7 +24,7 @@ const normalizeInjuryStatus = value => String(value || "").trim().toUpperCase().
 const normalizePlayerName = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g,"");
 const normalizeProviderPlayerId = value => String(value || "").replace(/\D/g,"");
 const findFanDuelOutcome = (outcomes, player, marketKey) => {
-  const candidates = (outcomes || []).filter(outcome => outcome.market === marketKey);
+  const candidates = (outcomes || []).filter(outcome => outcome.market === marketKey && hasVerifiedFanDuelLine(outcome));
   const playerId = normalizeProviderPlayerId(player.playerId);
   if (playerId) {
     const byId = candidates.find(outcome => normalizeProviderPlayerId(outcome.playerId) === playerId && normalizeProviderPlayerId(outcome.playerId));
@@ -35,9 +35,9 @@ const findFanDuelOutcome = (outcomes, player, marketKey) => {
 };
 const VERIFIED_AVAILABLE_STATUSES = new Set(["ACTIVE","HEALTHY","AVAILABLE"]);
 const isVerifiedAvailable = status => VERIFIED_AVAILABLE_STATUSES.has(status);
-const hasVerifiedFanDuelLine = line => Boolean(line && String(line.side || "Over").toLowerCase() === "over" &&
+const hasVerifiedFanDuelLine = line => Boolean(line && String(line.side || "").toLowerCase() === "over" &&
   line.line !== null && line.line !== undefined && Number.isFinite(Number(line.line)) &&
-  line.odds !== null && line.odds !== undefined && Number.isFinite(Number(line.odds)));
+  line.odds !== null && line.odds !== undefined && Number.isFinite(Number(line.odds)) && Number(line.odds) >= -200 && Number(line.odds) !== 0);
 
 const teamLogoUrl = team => { const abbr = String(team?.abbreviation || team?.shortDisplayName || "").toLowerCase(); return abbr ? `https://a.espncdn.com/i/teamlogos/nfl/500/${abbr}.png` : ""; };
 
@@ -93,13 +93,13 @@ const weatherDescription = code => code == null ? "Conditions unavailable" :
 export default function NFLDashboard({ view = "home", onNavigate } = {}) {
   const [data, setData] = useState(null), [propData, setPropData] = useState(null), [injuryData, setInjuryData] = useState(null), [error, setError] = useState(""), [loading, setLoading] = useState(true);
   const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [defensePosition, setDefensePosition] = useState("RB"), [market, setMarket] = useState("rushingYards"), [defenseSort, setDefenseSort] = useState("TOUGHEST");
-  const [filter, setFilter] = useState("Today");
+  const [filter, setFilter] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-game-filter")||"Today";}catch{return "Today";}});
   const [researchGame, setResearchGame] = useState("All matchups");
   const [researchMarket, setResearchMarket] = useState("All markets");
   const [researchTeam, setResearchTeam] = useState("All teams");
   const [researchSort, setResearchSort] = useState("Matchup");
   const [pricedOnly, setPricedOnly] = useState(false);
-  const [selectedGameId, setSelectedGameId] = useState("");
+  const [selectedGameId, setSelectedGameId] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-game")||"";}catch{return "";}});
   const [researchProfileOpen, setResearchProfileOpen] = useState(false);
   const [selectedProfileTeamId, setSelectedProfileTeamId] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-team")||"";}catch{return "";}});
 
@@ -142,6 +142,10 @@ export default function NFLDashboard({ view = "home", onNavigate } = {}) {
       setSelectedGameId(visibleGames[0] ? String(visibleGames[0].id) : "");
     }
   }, [filter, visibleGames.map(game => String(game.id)).join("|")]);
+  useEffect(() => {
+    if (!selectedGameId) return;
+    try { localStorage.setItem("smartprops-nfl-game",selectedGameId); localStorage.setItem("smartprops-nfl-game-filter",filter); } catch {}
+  }, [selectedGameId, filter]);
   const displayedGames = visibleGames.filter(game => String(game.id) === String(selectedGameId));
   const gameTimeGroups = visibleGames.reduce((groups, game) => {
     const label = `${dateFmt(game.date)} · ${timeFmt(game.date)}`;
@@ -168,7 +172,7 @@ export default function NFLDashboard({ view = "home", onNavigate } = {}) {
           latitude:String(stadium.lat), longitude:String(stadium.lon),
           hourly:"temperature_2m,apparent_temperature,precipitation_probability,rain,snowfall,weather_code,wind_speed_10m,wind_gusts_10m",
           temperature_unit:"celsius", wind_speed_unit:"kmh", precipitation_unit:"mm",
-          timezone:"auto", forecast_days:"16"
+          timezone:"GMT", forecast_days:"16"
         });
         const response = await fetch("https://api.open-meteo.com/v1/forecast?"+params.toString());
         if (!response.ok) throw new Error("Weather service unavailable");
@@ -177,7 +181,7 @@ export default function NFLDashboard({ view = "home", onNavigate } = {}) {
         const kickoff = Date.parse(game.date);
         let index = -1, closest = Infinity;
         times.forEach((time,i) => {
-          const distance = Math.abs(Date.parse(time) - kickoff);
+          const distance = Math.abs(Date.parse(time + "Z") - kickoff);
           if (distance < closest) { closest = distance; index = i; }
         });
         if (index < 0 || closest > 90 * 60 * 1000) throw new Error("Forecast time unavailable");
@@ -277,7 +281,7 @@ export default function NFLDashboard({ view = "home", onNavigate } = {}) {
           // A missing or unfamiliar injury status is not proof that a player is healthy.
           // Only an explicit ESPN Active/Healthy/Available status may enter matchup recommendations.
           if (!injuryStatus || BLOCKED_INJURY_STATUSES.has(injuryStatus) || !isVerifiedAvailable(injuryStatus)) continue;
-          const markets = player.position === "RB" || player.position === "FB" ? MARKETS : MARKETS.filter(item => item.key !== "rushingYards");
+          const markets = player.position === "RB" || player.position === "FB" ? MARKETS.filter(item=>item.key!=="passingYards") : MARKETS.filter(item => item.key === "receivingYards" || item.key === "receptions");
           for (const item of markets) {
             const defenseRows = (data.defenses || []).filter(row => row.position === player.position && Number.isFinite(Number(row[item.key])));
             const ordered = defenseRows.slice().sort((a,b) => Number(a[item.key])-Number(b[item.key]));
@@ -375,7 +379,7 @@ export default function NFLDashboard({ view = "home", onNavigate } = {}) {
   if (loading && !data) return <div className="empty">Loading NFL schedule and player analytics…</div>;
   if (!data) return <section className="panel"><div className="eyebrow">NFL DATA</div><h2>NFL dashboard</h2><div className="note-box">{error || "NFL analytics are not available."}</div><button className="btn" onClick={load}><RefreshCw size={14}/> Retry</button></section>;
 
-if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <div className="nfl-dashboard nfl-team-profile-page"><NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} selectedTeamId={selectedProfileTeamId} onSelectTeam={setSelectedProfileTeamId} standalone onBackToMatchups={()=>{setResearchProfileOpen(false);setSelectedProfileTeamId("");try{localStorage.removeItem("smartprops-nfl-team");localStorage.removeItem("smartprops-nfl-player");}catch{}}} /></div>;
+if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <div className="nfl-dashboard nfl-team-profile-page"><NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} selectedTeamId={selectedProfileTeamId} selectedGameId={selectedGameId} onSelectTeam={setSelectedProfileTeamId} standalone onBackToMatchups={()=>{setResearchProfileOpen(false);setSelectedProfileTeamId("");try{localStorage.removeItem("smartprops-nfl-team");localStorage.removeItem("smartprops-nfl-player");}catch{}}} /></div>;
 
   return <div className="nfl-dashboard sp-nfl-home-v2 sp-home-v2">
     {view !== "props" && <header className="nfl-studio-header">
@@ -407,10 +411,14 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
       .sp-nfl-home-v2 .nfl-game-meta{display:flex;justify-content:space-between;align-items:center;color:#34536e;font-weight:750;font-size:12px}
       .sp-nfl-home-v2 .nfl-matchup-title b{justify-content:center}
       .sp-nfl-home-v2 .nfl-matchup-title small{display:block;text-align:center;margin-top:6px}
-      .sp-nfl-home-v2 .nfl-game-picker button{transition:background .15s,border-color .15s}
+      .sp-nfl-home-v2 .nfl-game-picker button{transition:background .15s,border-color .15s;min-height:48px;touch-action:manipulation}
+      .sp-nfl-home-v2,.sp-nfl-home-v2 *{box-sizing:border-box}
+      .sp-nfl-home-v2 .nfl-section,.sp-nfl-home-v2 .nfl-game-card,.sp-nfl-home-v2 .nfl-game-grid{min-width:0;max-width:100%}
+      .sp-nfl-home-v2 .nfl-team-open-profile{min-height:44px;touch-action:manipulation}
+      @media(max-width:600px){.sp-nfl-home-v2 .nfl-game-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-nfl-home-v2 .nfl-game-picker button{padding:6px 4px!important;gap:5px!important}.sp-nfl-home-v2 .nfl-market-head,.sp-nfl-home-v2 .nfl-market-team{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,.5fr))}.sp-nfl-home-v2 .nfl-market-team strong{overflow-wrap:anywhere}.sp-nfl-home-v2 .nfl-section{padding-left:8px;padding-right:8px}}
       .sp-nfl-home-v2 .nfl-section-head h2{color:#102b4e}
       @media(max-width:700px){.sp-nfl-home-v2 .nfl-studio-teams{grid-template-columns:minmax(0,1fr);gap:2px}}
-      .sp-nfl-home-v2 .nfl-game-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:7px}
+      .sp-nfl-home-v2 .nfl-game-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));gap:7px}
       @media(max-width:600px){.sp-nfl-home-v2 .nfl-game-card{padding:9px}.nfl-studio-header{padding:15px}.sp-nfl-home-v2 .nfl-team-prop-group{padding:8px}}
     `}</style>
     {view !== "props" && <section className="nfl-section sp-nfl-schedule-section sp-home-section">
@@ -478,7 +486,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
               <div className="nfl-market-team"><div style={{display:"flex",alignItems:"center",gap:9}}><div><button type="button" className="nfl-team-open-profile" style={{textDecoration:"underline",textDecorationThickness:"1px",textUnderlineOffset:"3px"}} onClick={()=>{setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}>{team.name|| (isAway?"Away":"Home")}</button><small>{isAway?"AWAY":"HOME"}{(isAway?projection?.awayPoints:projection?.homePoints) != null ? " · PROJ " + (isAway?projection.awayPoints:projection.homePoints) : ""}</small></div></div><strong>{isAway?(markets?.awaySpread??"—"):(markets?.homeSpread??"—")}</strong><strong>{isAway?(markets?.awayMoneyline??"—"):(markets?.homeMoneyline??"—")}</strong><strong>{markets?.total?(isAway?"O ":"U ")+markets.total:"—"}</strong></div>
               <div className="nfl-card-team-slot">
                 <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b>{row?.qualified?<span className="nfl-tier-qualified">QUALIFIED</span>:<span className="nfl-tier-best">BEST AVAILABLE</span>}</div>
-                {row?<div className="nfl-card-lead" role="button" tabIndex={0} aria-label={`Analyze ${row.player} ${row.market} over`} onClick={()=>{try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}} style={{cursor:"pointer"}}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{row.defenseRank}/32 {row.defenseRank>=21?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{row.l3Share!==null&&<small>{row.l3ShareLabel} {row.l3Share.toFixed(1)}%</small>}{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}<small style={{fontWeight:800,color:"#0369a1",marginTop:4}}>TAP TO ANALYZE THIS PLAY →</small></div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible player with a verified FanDuel pregame Over line and odds. No pick will be shown."}</div>}
+                {row?<div className="nfl-card-lead" role="button" tabIndex={0} aria-label={`Analyze ${row.player} ${row.market} over`} onClick={()=>{try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}} style={{cursor:"pointer"}}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{row.defenseRank}/32 {row.defenseRank>=21?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{row.l3Share!==null&&<small>{row.l3ShareLabel} {row.l3Share.toFixed(1)}%</small>}{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}<small style={{fontWeight:800,color:"#0369a1",marginTop:4}}>TAP TO ANALYZE THIS PLAY →</small></div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible FanDuel Over at -200 or better is available."}</div>}
               </div>
               {row&&["WR","TE","RB","FB"].includes(row.position)&&<details className="nfl-detail"><summary>Receiving zones & scouting</summary><NFLScoutingSheet name={row.player} position={row.position} team={team.abbreviation} opponent={(index===0?home:away).abbreviation} compact/></details>}
               <details className="nfl-detail"><summary>Defensive matchup · {((index===0?home:away).abbreviation)||"Opponent"}</summary><NFLTeamSoftSpots team={team} opponent={index===0?home:away} data={data} injuryData={injuryData} /></details>
@@ -553,7 +561,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
             <label style={{display:"flex",alignItems:"center",gap:8,fontSize:13}}><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel lines only</label>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}><small>{filtered.length} player markets · {effectiveFilter==="Next"?"Upcoming":"Today"}</small><button type="button" onClick={()=>{setQuery("");setResearchGame("All matchups");setPosition("All skill positions");setResearchMarket("All markets");setResearchTeam("All teams");setResearchSort("Matchup");setPricedOnly(false);}}>Reset filters</button></div>
           </div>
-          {filtered.length ? <div className="nfl-research-list" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,310px),1fr))",gap:12,alignItems:"start"}}>{filtered.slice(0,48).map((row,index)=><ResearchCard key={row.gameId+"-"+row.playerId+"-"+row.marketKey} sport="NFL" title={row.player} subtitle={row.position+" · "+row.team+" vs "+row.opponent+" · "+row.market} tag={row.qualified?"QUALIFIED":"RESEARCH"} metrics={[{label:"DEFENSE VS POSITION",value:"#"+row.defenseRank+"/32",detail:fmt(row.defenseAllowed)+" allowed / game"},{label:"L5 "+row.market.toUpperCase(),value:fmt(row.l5),detail:row.l5Games+" games"},{label:"SEASON AVG",value:fmt(row.season),detail:"L10 "+fmt(row.l10)},{label:"FANDUEL LINE / ODDS",value:row.fanDuelLine?String(row.fanDuelLine.line)+" · "+(Number(row.fanDuelLine.odds)>0?"+":"")+row.fanDuelLine.odds:"—",detail:row.fanDuelLine?"Over · source snapshot":"No verified line"}]} evidence={row.opponent+" ranks #"+row.defenseRank+" of 32 for "+row.market.toLowerCase()+" allowed to "+row.position+". L5 usage: "+fmt(row.usageAvg)+" "+(row.usageKey==="rushingAttempts"?"carries":"targets")+" per game."} onAction={()=>{try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));}catch{} const team=visibleGames.flatMap(g=>[g.awayTeam,g.homeTeam]).find(t=>t&&(t.abbreviation===row.team||t.name===row.team));if(team){try{localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setResearchProfileOpen(true);setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}}/>)}</div> : <div className="nfl-empty">No matching research. Adjust filters or check the latest availability feed.</div>}
+          {filtered.length ? <div className="nfl-research-list" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,310px),1fr))",gap:12,alignItems:"start"}}>{filtered.slice(0,48).map((row,index)=><ResearchCard key={row.gameId+"-"+row.playerId+"-"+row.marketKey} sport="NFL" title={row.player} subtitle={row.position+" · "+row.team+" vs "+row.opponent+" · "+row.market} tag={row.qualified?"QUALIFIED":"RESEARCH"} metrics={[{label:"DEFENSE VS POSITION",value:"#"+row.defenseRank+"/32",detail:fmt(row.defenseAllowed)+" allowed / game"},{label:"L5 "+row.market.toUpperCase(),value:fmt(row.l5),detail:row.l5Games+" games"},{label:"SEASON AVG",value:fmt(row.season),detail:"L10 "+fmt(row.l10)},{label:"FANDUEL LINE / ODDS",value:row.fanDuelLine?String(row.fanDuelLine.line)+" · "+(Number(row.fanDuelLine.odds)>0?"+":"")+row.fanDuelLine.odds:"—",detail:row.fanDuelLine?"Over · source snapshot":"No eligible line (Over, -200 or better)"}]} evidence={row.opponent+" ranks #"+row.defenseRank+" of 32 for "+row.market.toLowerCase()+" allowed to "+row.position+". L5 usage: "+fmt(row.usageAvg)+" "+(row.usageKey==="rushingAttempts"?"carries":"targets")+" per game."} onAction={()=>{try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));}catch{} const team=visibleGames.flatMap(g=>[g.awayTeam,g.homeTeam]).find(t=>t&&(t.abbreviation===row.team||t.name===row.team));if(team){try{localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setResearchProfileOpen(true);setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}}/>)}</div> : <div className="nfl-empty">No matching research. Adjust filters or check the latest availability feed.</div>}
           {filtered.length>48&&<small>Showing the first 48 of {filtered.length} markets. Narrow filters to see more.</small>}
         </>;
       })()}
