@@ -14,7 +14,7 @@ import json
 import time
 import urllib.request
 
-from nba_live_boxscore import confirmed_starters_from_espn_summary, find_nba_game
+from nba_live_boxscore import confirmed_starters_from_espn_summary
 
 
 # Daily free-data snapshot consumed by the SmartProp NBA dashboard.
@@ -1254,7 +1254,8 @@ for event in scoreboard_events:
             ],
         }],
     }
-    nba_game = find_nba_game(nba_live_scoreboard, match_event) if state in ("in", "post") else None
+    # This audit uses the confirmed ESPN snapshot; no NBA live scoreboard is fetched here.
+    nba_game = None
     nba_game_id = str((nba_game or {}).get("gameId") or "") or None
     source = confirmed_source_by_event.get(str(event.get("id") or ""))
     if source == "NBA official live boxscore":
@@ -1264,8 +1265,6 @@ for event in scoreboard_events:
     else:
         source_used = None
     fallback_tried = ["espn_summary"]
-    if state in ("in", "post"):
-        fallback_tried.append("nba_live_boxscore")
     event_error = next((row.get("error") for row in odds_errors if row.get("event_id") == str(event.get("id") or "")), None)
     home_audit = audit_team(home_code, home_lineup, event_error)
     away_audit = audit_team(away_code, away_lineup, event_error)
