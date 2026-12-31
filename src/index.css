@@ -3711,3 +3711,10 @@
 .sp-home-section{gap:9px}
 .sp-v2-section-head h2{margin:1px 0;font-size:19px}
 @media(max-width:600px){.sp-home-v2{gap:12px}.sp-home-welcome-compact{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px}.sp-home-welcome-compact h1{font-size:18px}.sp-home-date-inline{font-size:10px}.sp-v2-section-head h2{font-size:17px}}
+
+/* Shared sport workspace: simulator and research controls */
+.sp-shared-matchup{margin:16px 0;border:1px solid #dce5ef;border-radius:14px;overflow:hidden;background:#fff;color:#18334f}
+.sp-shared-matchup-head{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:12px;border:0;background:#f1f5f9;color:#18334f;cursor:pointer;font-weight:700;flex-wrap:wrap}
+.sp-shared-matchup-head span{display:flex;align-items:center;gap:6px}.sp-shared-matchup-head img{width:36px;height:36px;object-fit:contain}.sp-shared-matchup-head small{color:#475569}
+.sp-shared-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px}.sp-shared-tabs button{flex:1 1 auto;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:8px;padding:9px 12px;font-weight:600;cursor:pointer}.sp-shared-tabs button[aria-selected=true]{background:#dbeafe;border-color:#2563eb;color:#1d4ed8}.sp-shared-body{padding:12px;min-width:0}.sp-shared-body .sim-prop-card{background:#fff;color:#18334f}
+@media(max-width:600px){.sp-shared-matchup-head{gap:7px;padding:9px}.sp-shared-matchup-head img{width:28px;height:28px}.sp-shared-tabs{gap:5px;padding:6px 8px}.sp-shared-tabs button{font-size:12px;padding:8px}.sp-shared-body{padding:8px}}
