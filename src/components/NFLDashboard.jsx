@@ -696,7 +696,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
       <div style={{display:"flex",gap:8,marginBottom:12}}>{["Today","Next"].map(value=><button type="button" key={value} aria-pressed={effectiveFilter===value} onClick={()=>setFilter(value)} style={{padding:"9px 15px",borderRadius:8,border:"1px solid #cbd5e1",background:effectiveFilter===value?"#dbeafe":"#fff",color:"#1e40af",fontWeight:700}}>{value==="Next"?"Upcoming":"Today"}</button>)}</div>
     </>}
     <section className="nfl-section" aria-label="NFL player research">
-      {view!=="home"&&<div className="nfl-section-head"><div><div className="eyebrow">MATCHUP RESEARCH & PROPS SEARCH</div><h3>Player evidence board</h3></div></div>}
+      {<div className="nfl-section-head"><div><div className="eyebrow">MATCHUP RESEARCH & PROPS SEARCH</div>{view!=="home"&&<h3>Player evidence board</h3>}</div></div>}
       {(() => {
         const teams = [...new Set(visibleMatchupResearch.map(r=>r.team))].sort();
         const featuredPlayerIds = new Set(visibleGames.flatMap(game => {
