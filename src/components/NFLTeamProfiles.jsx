@@ -2,6 +2,7 @@ import NFLScoutingSheet from "./NFLScoutingSheet.jsx";
 import NFLFieldZones from "./NFLFieldZones.jsx";
 import { useEffect, useMemo, useState } from "react";
 import AskAnything from "./AskAnything.jsx";
+import "./nfl-team-intelligence.css";
 
 const POSITIONS = ["QB","RB","FB","WR","TE"];
 const fmt = v => v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? "—" : Number(v).toFixed(1);
@@ -299,7 +300,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       .nfl-team-profile-compact .nfl-roster-player { min-height:106px; padding:10px!important; }
     }
   `}</style><section id="nfl-team-profiles" className="nfl-section nfl-team-profiles nfl-team-profile-compact" style={standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:undefined}>
-    {standalone&&selectedTeam&&<div className="sp-nfl-team-hero"><div className="sp-nfl-team-hero-kicker">SMARTPROPS · TEAM INTELLIGENCE</div><div className="sp-nfl-team-hero-main">{teamLogoUrl(selectedTeam)&&<img src={teamLogoUrl(selectedTeam)} alt="" onError={e=>{e.currentTarget.style.display="none";}}/>}<div><h2>{teamName}</h2><p>Roster availability · player performance · matchup evidence</p></div></div><div className="sp-nfl-team-hero-meta"><span>{roster.length} tracked players</span><span>{selectedMatchup? "Matchup: "+(opposingTeam?.abbreviation||opposingTeam?.name):"No active matchup selected"}</span><span>{rosterFeedFresh?"Roster feed current":"Roster feed unverified"}</span></div></div>}
+    {standalone&&selectedTeam&&<div className="sp-nfl-team-hero"><div className="sp-nfl-team-hero-kicker">SMARTPROPS · TEAM INTELLIGENCE</div><div className="sp-nfl-team-hero-main">{teamLogoUrl(selectedTeam)&&<img src={teamLogoUrl(selectedTeam)} alt="" onError={e=>{e.currentTarget.style.display="none";}}/>}<div><h2>{selectedTeam?.name||teamName}</h2><p>vs {opposingTeam?.name||opposingTeam?.abbreviation||"Opponent"} · {selectedMatchup?.week?`Week ${selectedMatchup.week}`:"NFL matchup"}</p><button type="button" className="nfl-team-hero-back" onClick={onBackToMatchups}>Back to Matchups</button></div>{opposingTeam&&teamLogoUrl(opposingTeam)&&<img className="nfl-team-hero-opponent" src={teamLogoUrl(opposingTeam)} alt="" onError={e=>{e.currentTarget.style.display="none";}}/>}</div><div className="sp-nfl-team-hero-meta"><span>{roster.length} tracked players</span><span>{rosterFeedFresh?"● ACTIVE DATA":"● UNVERIFIED DATA"}</span></div></div>}
     <div className="nfl-section-head"><div><div className="eyebrow">{standalone&&selectedTeam?"NFL TEAM PROFILE":"SLATE TEAMS"}</div><h3>{standalone&&selectedTeam?teamName:"Explore team rosters"}</h3></div>{standalone&&selectedTeam?<button type="button" className="nfl-profile-back" onClick={onBackToMatchups}>Back to matchups</button>:<span className="nfl-count">{teams.length} teams playing</span>}</div>
     {!standalone&&teams.length ? <div className="nfl-team-profile-grid">{teams.map(team=>{
       const count=(data?.players||[]).filter(p=>String(p.teamId||p.games?.[0]?.teamId||"")===String(team.id)&&POSITIONS.includes(p.position)).length;
