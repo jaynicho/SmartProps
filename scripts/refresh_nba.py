@@ -1124,11 +1124,15 @@ print(
 for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
     competitions = event.get("competitions", [])
     competitors = competitions[0].get("competitors", []) if competitions else []
-    codes = {
-        str((row.get("team") or {}).get("abbreviation") or "").upper()
-        for row in competitors
-    }
-    if codes == {"TOR", "WAS"}:
+    team_labels = set()
+    for row in competitors:
+        raw_team = row.get("team")
+        if isinstance(raw_team, dict):
+            label = raw_team.get("abbreviation") or raw_team.get("displayName") or raw_team.get("name") or ""
+        else:
+            label = raw_team or row.get("team_abbreviation") or ""
+        team_labels.add(str(label).strip().casefold())
+    if team_labels == {"toronto raptors", "washington wizards"} or team_labels == {"tor", "was"}:
         for lineup in (competitions[0].get("lineups", []) if competitions else []):
             confirmed = lineup.get("confirmed") or []
             expected = lineup.get("expected") or []
