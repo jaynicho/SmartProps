@@ -10,3 +10,6 @@
 .nfl-team-profile-page #nfl-player-profile{background:#fff!important;border-radius:18px!important;box-shadow:0 5px 20px #163b6310!important}
 .nfl-team-profile-page .nfl-position-tabs button[aria-selected=true]{background:#1e5b91!important;color:white!important;border-color:#1e5b91!important}
 @media(max-width:600px){.nfl-team-profile-page .nfl-roster-player-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Defensive avatar fallback: hidden until the remote headshot fails. */
+.nfl-pro-avatar-fallback{display:none;place-items:center}
