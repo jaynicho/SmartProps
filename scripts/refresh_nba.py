@@ -1330,7 +1330,14 @@ for event in scoreboard_events:
         local_date = datetime.fromisoformat(raw_date.replace("Z", "+00:00")).astimezone(ZoneInfo("America/Toronto")).date().isoformat()
     except (TypeError, ValueError):
         local_date = LOCAL_NOW.date().isoformat()
-    state = str((event.get("status") or {}).get("type", {}).get("state") or "").lower()
+    raw_status = event.get("status")
+    if isinstance(raw_status, dict):
+        state = str((raw_status.get("type") or {}).get("state") or "").lower()
+        status_detail = str((raw_status.get("type") or {}).get("detail") or "")
+    else:
+        status_detail = str(raw_status or "")
+        normalized_status = status_detail.strip().lower()
+        state = "in" if any(token in normalized_status for token in ("in progress", "live", "halftime", "quarter")) else ("post" if any(token in normalized_status for token in ("final", "complete")) else "pre")
     match_event = {
         **event,
         "competitions": [{
@@ -1360,7 +1367,7 @@ for event in scoreboard_events:
         "matchKey": f"{local_date}_{away_code}@{home_code}",
         "espnGameId": str(event.get("id") or "") or None,
         "nbaGameId": nba_game_id,
-        "gameStatus": state or str((event.get("status") or {}).get("type", {}).get("detail") or "unknown"),
+        "gameStatus": state or status_detail or "unknown",
         "lineupGatePassed": gate_passed,
         "sourceUsed": source_used,
         "fallbackTried": fallback_tried,
