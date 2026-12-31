@@ -193,7 +193,7 @@ export function buildDiscoveryBoard({ odds, roster = [], seasonPlayers = [], pos
       const historicalRate = windows[10].count >= 5 ? windows[10].pct : null;
       const priceGap = historicalRate === null ? null : Number((historicalRate - impliedProbability).toFixed(1));
       const tier = defense ? dvpTier(defense.rank, defense.rankCount) : "unranked";
-      const weaknessLabel = tier === "soft" ? "SOFT SPOT" : tier === "neutral" ? "NEUTRAL" : tier === "tough" ? "TOUGH" : "DVP RANK UNVERIFIED";
+      const weaknessLabel = !assessment.defenseVerified ? "DVP RANK UNVERIFIED" : tier === "soft" ? "SOFT SPOT" : tier === "neutral" ? "NEUTRAL" : tier === "tough" ? "TOUGH" : "DVP RANK UNVERIFIED";
       const reasons = [];
       if (defense && dvpTier(defense.rank, defense.rankCount) !== "unranked") reasons.push(`${opponent} ranks #${defense.rank}/30 (${defense.tier}) for ${defense.position} ${market} allowed (${defense.allowed.toFixed(1)} per game; ${defense.sample} qualifying games).`);
       else if (defense) reasons.push(`${opponent} allows ${defense.allowed.toFixed(1)} ${market} per game to ${defense.position}, but the DvP rank is pending (${defense.rankCount ?? 0}/30 teams meet the sample requirement).`);
