@@ -521,7 +521,16 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
       .sp-nfl-home-v2 .nfl-pro-line-pill{font-size:18px!important}
       .sp-nfl-home-v2 .nfl-pro-line-pill small{font-size:9px!important}
       .sp-nfl-home-v2 .nfl-pro-hit-rates b{font-size:8px!important}
-      .sp-nfl-home-v2 .nfl-pro-chart{height:45px!important}
+      
+      .sp-nfl-home-v2 .nfl-pro-chart{height:56px!important;min-width:104px!important;padding:3px 2px 12px!important;overflow:visible!important;border-bottom:0!important}
+      .sp-nfl-home-v2 .nfl-pro-chart-bars{position:relative;height:100%!important;display:flex!important;align-items:stretch!important;justify-content:space-around!important;gap:5px!important;border-bottom:1px solid #d7dde5}
+      .sp-nfl-home-v2 .nfl-pro-chart-column{position:relative;display:flex;flex:1 1 0;min-width:0;height:100%;align-items:center;justify-content:flex-end}
+      .sp-nfl-home-v2 .nfl-pro-chart-bar{display:block!important;flex:0 0 auto;width:100%;max-width:17px;min-height:3px;border-radius:2px 2px 0 0;background:#35ad79}
+      .sp-nfl-home-v2 .nfl-pro-chart-bar[data-hit="miss"]{background:#d95b58}
+      .sp-nfl-home-v2 .nfl-pro-chart-column small{position:absolute;bottom:-12px;left:0;right:0;text-align:center;font-size:8px;line-height:10px;color:#536173;font-weight:600}
+      .sp-nfl-home-v2 .nfl-pro-chart-line{position:absolute;left:0;right:0;border-top:1px dashed #25384d;z-index:2;pointer-events:none}
+      .sp-nfl-home-v2 .nfl-pro-player-identity small .nfl-team-color-name{font-weight:850}
+
       .sp-nfl-home-v2 .nfl-pro-usage{font-size:9px!important;gap:4px 8px!important}
       .sp-nfl-home-v2 .nfl-pro-analyze{min-height:25px!important;font-size:10px!important}
       .sp-nfl-home-v2 .nfl-section[aria-label="NFL player research"] .nfl-section-head h3{display:none}
