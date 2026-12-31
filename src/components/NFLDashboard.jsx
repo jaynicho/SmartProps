@@ -695,7 +695,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
 </div>
       <div style={{display:"flex",gap:8,marginBottom:12}}>{["Today","Next"].map(value=><button type="button" key={value} aria-pressed={effectiveFilter===value} onClick={()=>setFilter(value)} style={{padding:"9px 15px",borderRadius:8,border:"1px solid #cbd5e1",background:effectiveFilter===value?"#dbeafe":"#fff",color:"#1e40af",fontWeight:700}}>{value==="Next"?"Upcoming":"Today"}</button>)}</div>
     </>}
-    <section className="nfl-section nfl-compact-research" aria-label="NFL player research">
+    {view!=="home"&&<section className="nfl-section nfl-compact-research" aria-label="NFL player research">
       
       {(() => {
         const teams = [...new Set(visibleMatchupResearch.map(r=>r.team))].sort();
@@ -758,7 +758,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
         const reason = gameDiagnostics.get(String(game.id))?.reason;
         return reason ? <div className="nfl-empty" key={game.id}><b>{game.awayTeam?.abbreviation || game.awayTeam?.name} @ {game.homeTeam?.abbreviation || game.homeTeam?.name}</b><br/>{reason}</div> : null;
       })}</div>}
-    </section>
+    </section>}
 
     {view==="props"&&<section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">DEFENSIVE ALLOWANCES</div><h3>Position matchup rankings</h3></div><Shield size={18}/></div>

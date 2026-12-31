@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { CalendarDays, CloudSun, Users, Mail } from "lucide-react";
 import NFLTeamSoftSpots from "./NFLTeamSoftSpots.jsx";
 import "./nfl-game-centre.css";
@@ -55,6 +55,8 @@ function gameWeek(game, data) {
  return week >= 1 && week <= 18 ? week : null;
 }
 export default function NFLGameCentre({data,injuryData,groups,game,filter,setFilter,selectedId,setSelectedId,teamView,setTeamView,rows,weather,stadiums,pricedOnly,setPricedOnly,openProfile,openTeam}){
+ const [softFilter,setSoftFilter]=useState("");
+ React.useEffect(()=>{setSoftFilter("");},[selectedId]);
  const away=game?.awayTeam||{},home=game?.homeTeam||{},m=game?.odds||null;
  const implied=side=>num(m?.total)!==null&&num(m?.awaySpread)!==null?(Number(m.total)+(side==="away"?-Number(m.awaySpread):Number(m.awaySpread)))/2:null;
  const w=game?weather[String(game.id)]:null,stad=stadiums[game?.venue];
@@ -66,16 +68,30 @@ export default function NFLGameCentre({data,injuryData,groups,game,filter,setFil
   {groups.filter(g=>filter!=="Today"||g.games.length>1).map(g=><div className="fg-group" key={g.label}><div className="fg-date">{g.label}</div><div className="fg-games">{g.games.map(x=><button key={x.id} className={String(x.id)===String(selectedId)?"active":""} onClick={()=>{setSelectedId(String(x.id));setTeamView("Both")}}><Logo team={x.awayTeam}/>{x.awayTeam?.abbreviation} @ <Logo team={x.homeTeam}/>{x.homeTeam?.abbreviation}</button>)}</div></div>)}
   {!game?<p className="fg-empty">No {filter==="Today"?"games today":"upcoming games"} in the current schedule.</p>:<>
   <div className="fg-info"><div className="fg-info-logos"><Logo team={away}/><span>@</span><Logo team={home}/></div><div><b>{time(game.date)} · {date(game.date)}{game.venue?" · "+game.venue:""}{game.broadcast?.length?<> · <em>{game.broadcast.join(", ")}</em></>:""}</b><small>{stad?.roof||"Roof unavailable"}{w&&!w.error&&num(w.temperature)!==null?" · "+Math.round(w.temperature)+"°C":""}{w&&!w.error&&num(w.wind)!==null?" · "+Math.round(w.wind/1.609344)+" mph":""}{w&&!w.error&&num(w.precipChance)!==null?" · "+Math.round(w.precipChance)+"% rain":""}</small></div></div>
-  <div className="fg-match">
-   <div className="fg-versus">{[[away,"Away"],[home,"Home"]].map(([t,side],i)=><React.Fragment key={side}>{i===1&&<span className="fg-at">@</span>}<button className="fg-team" onClick={()=>openTeam(t)}><Logo team={t}/><small>{t.location||""}</small><strong style={{color:colors[t.abbreviation]||"#172638"}}>{t.name||t.abbreviation}</strong><small>{side}</small></button></React.Fragment>)}</div>
-   <div className="fg-odds"><div className="fg-odds-head"><span>TEAM</span><span>SPREAD</span><span>ML</span><span>TOTAL</span><span>IMPLIED</span></div>
-   {[[away,true],[home,false]].map(([t,a])=><div className="fg-odds-row" key={a?"a":"h"}><b style={{color:colors[t.abbreviation]||"#172638"}}>{t.abbreviation}</b><span>{(a?m?.awaySpread:m?.homeSpread)??"—"}{(a?m?.awaySpreadOdds:m?.homeSpreadOdds)!=null?" ("+(a?m?.awaySpreadOdds:m?.homeSpreadOdds)+")":""}</span><span>{(a?m?.awayMoneyline:m?.homeMoneyline)??"—"}</span><span>{num(m?.total)!==null?(a?"O ":"U ")+m.total:"—"}</span><b>{fmt(implied(a?"away":"home"))}{implied(a?"away":"home")!==null?" PTS":""}</b></div>)}</div>
+  <div className="fg-soft">
+   <strong>DVP SOFT SPOTS</strong>
+   <div className="fg-soft-pills">
+    <button className={!softFilter?"active":""} onClick={()=>{setSoftFilter("");setTeamView("Both");}}>All</button>
+    {[...new Map(rows.filter(r=>Number(r.defenseRank)>=21).map(r=>[r.opponent+"|"+r.position,r])).entries()].sort((a,b)=>b[1].defenseRank-a[1].defenseRank).map(([key,r])=><button key={key} className={softFilter===key?"active":""} onClick={()=>{setTeamView("Both");setSoftFilter(softFilter===key?"":key);}}>{r.opponent} vs {r.position} · #{r.defenseRank} Soft</button>)}
+   </div>
   </div>
-  <div className="fg-tabs fg-team-tabs">{options.map(([k,l])=><button key={k} className={teamView===k?"active":""} onClick={()=>setTeamView(k)}>{k==="Both"?<Users size={12}/>:k==="Intel"?<Mail size={12}/>:<Logo team={k===away.abbreviation?away:home}/>}{l}</button>)}</div>
-  <div className="fg-section-title"><strong>PRIMARY OPPORTUNITIES · BEST VALUE PROPS</strong><label><span>Verified FanDuel Lines Only</span><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/></label></div>
+  <div className="fg-section-title"><strong>BEST VALUE PICKS</strong><label className="fg-verified"><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/><span>Verified FanDuel Lines Only</span></label></div>
   {teamView==="Intel"?<div className="fg-intel">{[[away,home],[home,away]].map(([t,o])=><div key={t.id}><b>{t.abbreviation} defensive matchup</b><NFLTeamSoftSpots team={t} opponent={o} data={data} injuryData={injuryData}/></div>)}</div>:
-   <div className="fg-props">{rows.filter(r=>teamView==="Both"||r.team===teamView).map(r=><Card key={r.playerId+"-"+r.marketKey} row={r} open={()=>openProfile(r,r.team===(away.abbreviation||away.name)?away:home)}/>)}
-   {!rows.some(r=>teamView==="Both"||r.team===teamView)&&<p className="fg-empty">No eligible verified FanDuel Over at -200 or better is available.</p>}</div>}
+   <div className="fg-props">{rows.filter(r=>(teamView==="Both"||r.team===teamView)&&(!softFilter||r.opponent+"|"+r.position===softFilter)).map(r=><Card key={r.playerId+"-"+r.marketKey} row={r} open={()=>openProfile(r,r.team===(away.abbreviation||away.name)?away:home)}/>)}
+   {!rows.some(r=>(teamView==="Both"||r.team===teamView)&&(!softFilter||r.opponent+"|"+r.position===softFilter))&&<p className="fg-empty">No eligible verified FanDuel Over at -200 or better is available.</p>}</div>}
   </>}
- </section>
+ <style>{`
+ .fg-centre{width:100%;min-width:0;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+ .fg-centre .fg-soft{margin:10px 0 8px;min-width:0}
+ .fg-soft>strong,.fg-centre .fg-section-title>strong{font-size:13px;font-weight:850;letter-spacing:.045em}
+ .fg-soft-pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 0 2px}
+ .fg-soft-pills button{flex:none;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#334155;font-size:11px;font-weight:700;padding:6px 10px;white-space:nowrap}
+ .fg-soft-pills button.active{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
+ .fg-centre .fg-section-title{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:8px 0}
+ .fg-verified{display:inline-flex!important;align-items:center;gap:5px;white-space:nowrap;border:1px solid #cbd5e1;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:650;background:#f8fafc;color:#334155}
+ .fg-verified input{margin:0;width:13px;height:13px;accent-color:#2563eb}
+ .fg-centre .fg-info{padding:6px 8px!important;margin:5px 0!important}
+ .fg-centre .fg-props{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .fg-centre .fg-prop{margin:0!important;min-width:0}
+ `}</style></section>
 }
