@@ -10,3 +10,16 @@
 .nfl-team-profile-page #nfl-player-profile{background:#fff!important;border-radius:18px!important;box-shadow:0 5px 20px #163b6310!important}
 .nfl-team-profile-page .nfl-position-tabs button[aria-selected=true]{background:#1e5b91!important;color:white!important;border-color:#1e5b91!important}
 @media(max-width:600px){.nfl-team-profile-page .nfl-roster-player-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Defensive avatar fallback: hidden until the remote headshot fails. */
+.nfl-pro-avatar-fallback{display:none;place-items:center}
+/* NFL Game Centre five-game comparison chart */
+.sp-nfl-home-v2 .nfl-pro-chart{height:56px!important;min-width:104px!important;padding:3px 2px 12px!important;overflow:visible!important;border-bottom:0!important}
+.sp-nfl-home-v2 .nfl-pro-chart-bars{position:relative;height:100%!important;display:flex!important;align-items:stretch!important;justify-content:space-around!important;gap:5px!important;border-bottom:1px solid #d7dde5}
+.sp-nfl-home-v2 .nfl-pro-chart-column{position:relative;display:flex;flex:1 1 0;min-width:0;height:100%;align-items:center;justify-content:flex-end}
+.sp-nfl-home-v2 .nfl-pro-chart-bar{display:block!important;flex:0 0 auto;width:100%;max-width:17px;min-height:3px;border-radius:2px 2px 0 0;background:#35ad79}
+.sp-nfl-home-v2 .nfl-pro-chart-bar[data-hit="miss"]{background:#d95b58}
+.sp-nfl-home-v2 .nfl-pro-chart-column small{position:absolute;bottom:-12px;left:0;right:0;text-align:center;font-size:8px;line-height:10px;color:#536173;font-weight:600}
+.sp-nfl-home-v2 .nfl-pro-chart-line{position:absolute;left:0;right:0;border-top:1px dashed #25384d;z-index:2;pointer-events:none}
+.sp-nfl-home-v2 .nfl-pro-player-identity small .nfl-team-color-name{font-weight:850}
+
