@@ -465,7 +465,18 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
       })}</div> : <div className="nfl-empty">{effectiveFilter==="Today"?"No NFL game is scheduled today in the current slate feed.":"No upcoming NFL games are available in the current schedule snapshot."}</div>}
     </section>}
 
-    {view==="props"&&<WorkspaceHeader sport="NFL" title="NFL Research"/>}
+    {view==="props"&&<>
+      <WorkspaceHeader sport="NFL" title="NFL Research"/>
+      <div className="nfl-research-overview" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(100px,1fr))",gap:8,margin:"12px 0 18px"}}>
+        {[
+          ["Matchups",visibleGames.length],
+          ["Players",new Set(visibleMatchupResearch.map(r=>r.playerId)).size],
+          ["Qualified",visibleMatchupResearch.filter(r=>r.qualified).length],
+          ["Priced markets",visibleMatchupResearch.filter(r=>hasVerifiedFanDuelLine(r.fanDuelLine)).length]
+        ].map(([label,value])=><div key={label} style={{background:"#fff",border:"1px solid #dbe3ee",borderRadius:12,padding:"12px 10px",color:"#0f172a"}}><div style={{fontSize:11,fontWeight:700,color:"#475569",textTransform:"uppercase",letterSpacing:".04em"}}>{label}</div><strong style={{fontSize:25,color:"#1d4ed8"}}>{value}</strong></div>)}
+      </div>
+      <div style={{display:"flex",gap:8,marginBottom:12}}>{["Today","Next"].map(value=><button type="button" key={value} aria-pressed={effectiveFilter===value} onClick={()=>setFilter(value)} style={{padding:"9px 15px",borderRadius:8,border:"1px solid #cbd5e1",background:effectiveFilter===value?"#dbeafe":"#fff",color:"#1e40af",fontWeight:700}}>{value==="Next"?"Upcoming":"Today"}</button>)}</div>
+    </>}
     <section className="nfl-section" aria-label="NFL player research">
       <div className="nfl-section-head"><div><div className="eyebrow">PLAYER OPPORTUNITIES</div><h3>Matchup research</h3></div></div>
       {(() => {
@@ -501,7 +512,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
       })}</div>}
     </section>
 
-    {view !== "props" && <section className="nfl-section">
+    {<section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">DEFENSIVE ALLOWANCES</div><h3>Position matchup rankings</h3></div><Shield size={18}/></div>
       <div className="nfl-defence-controls" style={{display:"grid",gap:12,margin:"12px 0 14px"}}><div><div style={{fontSize:11,fontWeight:900,letterSpacing:".08em",color:"#64748b",marginBottom:7}}>POSITION</div><div role="tablist" aria-label="Defensive allowance position" style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:7}}>{["QB","RB","WR","TE"].map(value=><button type="button" role="tab" aria-selected={defensePosition===value} key={value} onClick={()=>{setDefensePosition(value);setMarket(value==="QB"?"passingYards":value==="RB"?"rushingYards":"receivingYards");}} style={{minWidth:0,padding:"10px 6px",borderRadius:9,border:defensePosition===value?"2px solid #0284c7":"1px solid #cbd5e1",background:defensePosition===value?"#dbeafe":"#f1f5f9",color:"#075985",fontWeight:900,fontSize:13}}>{value}</button>)}</div></div><div><div style={{fontSize:11,fontWeight:900,letterSpacing:".08em",color:"#64748b",marginBottom:7}}>PROP</div><div role="tablist" aria-label="Defensive allowance prop" style={{display:"flex",flexWrap:"wrap",gap:7}}>{defenseMarkets.map(item=><button type="button" role="tab" aria-selected={market===item.key} key={item.key} onClick={()=>setMarket(item.key)} style={{padding:"9px 12px",borderRadius:9,border:market===item.key?"2px solid #0284c7":"1px solid #cbd5e1",background:market===item.key?"#dbeafe":"#f1f5f9",color:"#075985",fontWeight:850,fontSize:12}}>{item.label}</button>)}</div></div></div>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,flexWrap:"wrap",margin:"0 0 10px"}}><div style={{fontSize:11,fontWeight:900,letterSpacing:".06em",color:"#64748b"}}>SHOW FIRST</div><div role="group" aria-label="Sort defensive allowances" style={{display:"flex",gap:7,flexWrap:"wrap"}}>{[{value:"TOUGHEST",label:"TOUGH FIRST"},{value:"SOFTEST",label:"SOFT FIRST"}].map(item=><button type="button" key={item.value} aria-pressed={defenseSort===item.value} onClick={()=>setDefenseSort(item.value)} style={{padding:"9px 12px",borderRadius:9,border:defenseSort===item.value?"2px solid #0284c7":"1px solid #cbd5e1",background:defenseSort===item.value?"#dbeafe":"#f1f5f9",color:"#075985",fontWeight:900,fontSize:11}}>{item.label}</button>)}</div></div><div className="nfl-evidence" style={{margin:"0 0 10px"}}>#1–#10 tough · #11–#20 neutral · #21–#32 soft</div><div className="table-wrap nfl-defensive-allowances"><table><thead><tr><th>Defense</th><th>Position</th><th>GP</th><th>{marketInfo.label} allowed / G</th><th>DvP rank</th></tr></thead><tbody>{rankedDefenses.map(row=><tr key={row.teamId+"-"+row.position}><td className="player-name">{row.team}</td><td>{row.position}</td><td>{row.gamesPlayed}</td><td>{fmt(row[market])}</td><td><span className="nfl-rank-pill">#{row.defenseRank}/{row.total} · {row.tier}</span></td></tr>)}</tbody></table>{!rankedDefenses.length&&<div className="nfl-empty">No verified defensive allowance sample is available for this position and market.</div>}</div>
