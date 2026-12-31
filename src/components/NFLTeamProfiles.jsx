@@ -61,9 +61,9 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const setTeamId = onSelectTeam || (()=>{});
   const [playerId,setPlayerId] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-player")||"";}catch{return "";}});
   useEffect(()=>{try{localStorage.setItem("smartprops-nfl-team",teamId);localStorage.setItem("smartprops-nfl-player",playerId);}catch{}},[teamId,playerId]);
-  const [market,setMarket] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-market")||"";}catch{return "";}});
+  const [market,setMarket] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-market")||"rushingYards";}catch{return "";}});
   const [chartWindow,setChartWindow] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-chart-window")||"L10";}catch{return "L10";}});
-  const [activePosition,setActivePosition] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-position")||"QB";}catch{return "QB";}});
+  const [activePosition,setActivePosition] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-position")||"RB";}catch{return "QB";}});
   useEffect(()=>{try{localStorage.setItem("smartprops-nfl-market",market);localStorage.setItem("smartprops-nfl-chart-window",chartWindow);localStorage.setItem("smartprops-nfl-position",activePosition);}catch{}},[market,chartWindow,activePosition]);
   const [manualLine,setManualLine] = useState("");
   const [shareMetric,setShareMetric] = useState("rushingAttempts");
