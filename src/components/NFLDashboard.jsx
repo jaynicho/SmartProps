@@ -504,9 +504,9 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
 
     {view==="props"&&<>
       <header style={{background:"linear-gradient(115deg,#102747,#164d82)",color:"#fff",borderRadius:18,padding:"22px 18px",margin:"12px 0 16px",boxShadow:"0 8px 22px #10274720"}}>
-<div style={{fontSize:11,fontWeight:800,letterSpacing:".16em",color:"#b9d8ff"}}>SMARTPROPS / NFL · RESEARCH DESK</div>
-<h1 style={{fontSize:"clamp(25px,5vw,38px)",lineHeight:1.1,margin:"8px 0",color:"#fff"}}>Player prop research</h1>
-<p style={{fontSize:14,margin:"8px 0 0",color:"#dbeafe"}}>Matchups, defensive edges and player usage in one workspace.</p></header>
+<div className="nfl-studio-kicker">SMARTPROPS / NFL · RESEARCH DESK</div>
+<h1>Player prop research</h1>
+<p>Compare player usage, defensive matchups and verified markets.</p></header>
       <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10,margin:"12px 0 18px"}}>
 {[["Matchups",visibleGames.length],["Players",new Set(visibleMatchupResearch.map(r=>r.playerId)).size],["Qualified",visibleMatchupResearch.filter(r=>r.qualified).length],["Priced markets",visibleMatchupResearch.filter(r=>hasVerifiedFanDuelLine(r.fanDuelLine)).length]].map(([label,value])=><div key={label} style={{background:"#fff",border:"1px solid #dbe3ee",borderLeft:"4px solid #2563eb",borderRadius:12,padding:14,color:"#0f172a",boxShadow:"0 2px 8px #0f172a0a"}}><div style={{fontSize:12,fontWeight:700,color:"#475569"}}>{label.toUpperCase()}</div><strong style={{fontSize:30,color:"#174e9b"}}>{value}</strong></div>)}
 </div>
