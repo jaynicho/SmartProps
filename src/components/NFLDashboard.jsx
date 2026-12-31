@@ -665,7 +665,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
 </div>
       <div style={{display:"flex",gap:8,marginBottom:12}}>{["Today","Next"].map(value=><button type="button" key={value} aria-pressed={effectiveFilter===value} onClick={()=>setFilter(value)} style={{padding:"9px 15px",borderRadius:8,border:"1px solid #cbd5e1",background:effectiveFilter===value?"#dbeafe":"#fff",color:"#1e40af",fontWeight:700}}>{value==="Next"?"Upcoming":"Today"}</button>)}</div>
     </>}
-    <section className="nfl-section" aria-label="NFL player research" style={view==="props"?{background:"transparent",border:0,borderRadius:0,padding:0}:undefined}>
+    <section className="nfl-section" aria-label="NFL player research">
       <div className="nfl-section-head"><div><div className="eyebrow">MATCHUP RESEARCH & PROPS SEARCH</div><h3>{view==="props"?"Player evidence board":"Player markets"}</h3></div></div>
       {(() => {
         const teams = [...new Set(visibleMatchupResearch.map(r=>r.team))].sort();
