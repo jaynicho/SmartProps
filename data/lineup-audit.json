@@ -1,233 +1,236 @@
 {
-  "generatedAt": "2026-12-31T04:29:32.456892+00:00",
-  "slateDate": "2026-12-30",
+  "generatedAt": "2026-12-31T05:28:58.942468+00:00",
+  "slateDate": "2026-12-31",
   "summary": {
-    "gamesTotal": 6,
-    "gamesConfirmed": 6,
-    "gamesPending": 0,
+    "gamesTotal": 9,
+    "gamesConfirmed": 0,
+    "gamesPending": 9,
     "gamesErrored": 0
   },
   "games": [
     {
-      "matchKey": "2026-12-30_NO@DET",
-      "espnGameId": "401910220",
+      "matchKey": "2026-12-31_SA@CHA",
+      "espnGameId": "401910226",
       "nbaGameId": null,
-      "gameStatus": "post",
-      "lineupGatePassed": true,
+      "gameStatus": "pre",
+      "lineupGatePassed": false,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
-        "tricode": "DET",
-        "starterCount": 5,
-        "status": "Confirmed",
-        "starters": [
-          "Duncan Robinson",
-          "Jalen Duren",
-          "Isaiah Joe",
-          "Ausar Thompson",
-          "Daniss Jenkins"
-        ],
-        "error": null
+        "tricode": "CHA",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
       },
       "away": {
+        "tricode": "SA",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+      }
+    },
+    {
+      "matchKey": "2026-12-31_MIL@ATL",
+      "espnGameId": "401910227",
+      "nbaGameId": null,
+      "gameStatus": "pre",
+      "lineupGatePassed": false,
+      "sourceUsed": null,
+      "fallbackTried": [
+        "espn_summary"
+      ],
+      "home": {
+        "tricode": "ATL",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+      },
+      "away": {
+        "tricode": "MIL",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+      }
+    },
+    {
+      "matchKey": "2026-12-31_LAC@CLE",
+      "espnGameId": "401910228",
+      "nbaGameId": null,
+      "gameStatus": "pre",
+      "lineupGatePassed": false,
+      "sourceUsed": null,
+      "fallbackTried": [
+        "espn_summary"
+      ],
+      "home": {
+        "tricode": "CLE",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+      },
+      "away": {
+        "tricode": "LAC",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+      }
+    },
+    {
+      "matchKey": "2026-12-31_ORL@IND",
+      "espnGameId": "401910229",
+      "nbaGameId": null,
+      "gameStatus": "pre",
+      "lineupGatePassed": false,
+      "sourceUsed": null,
+      "fallbackTried": [
+        "espn_summary"
+      ],
+      "home": {
+        "tricode": "IND",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+      },
+      "away": {
+        "tricode": "ORL",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+      }
+    },
+    {
+      "matchKey": "2026-12-31_DEN@MIN",
+      "espnGameId": "401910230",
+      "nbaGameId": null,
+      "gameStatus": "pre",
+      "lineupGatePassed": false,
+      "sourceUsed": null,
+      "fallbackTried": [
+        "espn_summary"
+      ],
+      "home": {
+        "tricode": "MIN",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+      },
+      "away": {
+        "tricode": "DEN",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+      }
+    },
+    {
+      "matchKey": "2026-12-31_BKN@SAC",
+      "espnGameId": "401910231",
+      "nbaGameId": null,
+      "gameStatus": "pre",
+      "lineupGatePassed": false,
+      "sourceUsed": null,
+      "fallbackTried": [
+        "espn_summary"
+      ],
+      "home": {
+        "tricode": "SAC",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+      },
+      "away": {
+        "tricode": "BKN",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+      }
+    },
+    {
+      "matchKey": "2026-12-31_LAL@NO",
+      "espnGameId": "401910232",
+      "nbaGameId": null,
+      "gameStatus": "pre",
+      "lineupGatePassed": false,
+      "sourceUsed": null,
+      "fallbackTried": [
+        "espn_summary"
+      ],
+      "home": {
         "tricode": "NO",
-        "starterCount": 5,
-        "status": "Confirmed",
-        "starters": [
-          "Zion Williamson",
-          "DeAndre Jordan",
-          "Jalen Green",
-          "Bryce McGowens",
-          "Jeremiah Fears"
-        ],
-        "error": null
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+      },
+      "away": {
+        "tricode": "LAL",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
       }
     },
     {
-      "matchKey": "2026-12-30_WSH@TOR",
-      "espnGameId": "401910221",
+      "matchKey": "2026-12-31_MIA@OKC",
+      "espnGameId": "401910233",
       "nbaGameId": null,
-      "gameStatus": "post",
-      "lineupGatePassed": true,
+      "gameStatus": "pre",
+      "lineupGatePassed": false,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
-        "tricode": "TOR",
-        "starterCount": 5,
-        "status": "Confirmed",
-        "starters": [
-          "RJ Barrett",
-          "Collin Murray-Boyles",
-          "Jakob Poeltl",
-          "Jamal Shead",
-          "Ja'Kobe Walter"
-        ],
-        "error": null
+        "tricode": "OKC",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
       },
       "away": {
-        "tricode": "WSH",
-        "starterCount": 5,
-        "status": "Confirmed",
-        "starters": [
-          "AJ Dybantsa",
-          "Alex Sarr",
-          "Trae Young",
-          "Bilal Coulibaly",
-          "Tre Johnson"
-        ],
-        "error": null
+        "tricode": "MIA",
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
       }
     },
     {
-      "matchKey": "2026-12-30_BOS@CHI",
-      "espnGameId": "401910222",
+      "matchKey": "2026-12-31_NY@PHX",
+      "espnGameId": "401910234",
       "nbaGameId": null,
-      "gameStatus": "post",
-      "lineupGatePassed": true,
-      "sourceUsed": null,
-      "fallbackTried": [
-        "espn_summary"
-      ],
-      "home": {
-        "tricode": "CHI",
-        "starterCount": 5,
-        "status": "Confirmed",
-        "starters": [
-          "Isaac Okoro",
-          "Matas Buzelis",
-          "Nic Claxton",
-          "Norman Powell",
-          "Josh Giddey"
-        ],
-        "error": null
-      },
-      "away": {
-        "tricode": "BOS",
-        "starterCount": 5,
-        "status": "Confirmed",
-        "starters": [
-          "Paul George",
-          "Jayson Tatum",
-          "Neemias Queta",
-          "Derrick White",
-          "Jordan Walsh"
-        ],
-        "error": null
-      }
-    },
-    {
-      "matchKey": "2026-12-30_PHI@PHX",
-      "espnGameId": "401910223",
-      "nbaGameId": null,
-      "gameStatus": "in",
-      "lineupGatePassed": true,
+      "gameStatus": "pre",
+      "lineupGatePassed": false,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "PHX",
-        "starterCount": 5,
-        "status": "Confirmed",
-        "starters": [
-          "Miles Bridges",
-          "Ryan Dunn",
-          "Khaman Maluach",
-          "Devin Booker",
-          "Dejounte Murray"
-        ],
-        "error": null
-      },
-      "away": {
-        "tricode": "PHI",
-        "starterCount": 5,
-        "status": "Confirmed",
-        "starters": [
-          "Dominick Barlow",
-          "Adem Bona",
-          "Jaylen Brown",
-          "Tyrese Maxey",
-          "VJ Edgecombe"
-        ],
-        "error": null
-      }
-    },
-    {
-      "matchKey": "2026-12-30_NY@UTA",
-      "espnGameId": "401910224",
-      "nbaGameId": null,
-      "gameStatus": "in",
-      "lineupGatePassed": true,
-      "sourceUsed": null,
-      "fallbackTried": [
-        "espn_summary"
-      ],
-      "home": {
-        "tricode": "UTA",
-        "starterCount": 5,
-        "status": "Confirmed",
-        "starters": [
-          "Lauri Markkanen",
-          "Jaren Jackson Jr.",
-          "Svi Mykhailiuk",
-          "Keyonte George",
-          "Ace Bailey"
-        ],
-        "error": null
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
       },
       "away": {
         "tricode": "NY",
-        "starterCount": 5,
-        "status": "Confirmed",
-        "starters": [
-          "OG Anunoby",
-          "Karl-Anthony Towns",
-          "Josh Hart",
-          "Mikal Bridges",
-          "Jalen Brunson"
-        ],
-        "error": null
-      }
-    },
-    {
-      "matchKey": "2026-12-30_HOU@GS",
-      "espnGameId": "401910225",
-      "nbaGameId": null,
-      "gameStatus": "in",
-      "lineupGatePassed": true,
-      "sourceUsed": null,
-      "fallbackTried": [
-        "espn_summary"
-      ],
-      "home": {
-        "tricode": "GS",
-        "starterCount": 5,
-        "status": "Confirmed",
-        "starters": [
-          "Malevy Leons",
-          "Gui Santos",
-          "Yaxel Lendeborg",
-          "Charles Bassey",
-          "Brandin Podziemski"
-        ],
-        "error": null
-      },
-      "away": {
-        "tricode": "HOU",
-        "starterCount": 5,
-        "status": "Confirmed",
-        "starters": [
-          "Jabari Smith Jr.",
-          "Alperen Sengun",
-          "Marcus Smart",
-          "Amen Thompson",
-          "Reed Sheppard"
-        ],
-        "error": null
+        "starterCount": 0,
+        "status": "Missing",
+        "starters": [],
+        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
       }
     }
   ]
