@@ -602,9 +602,8 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
                 </>}
               
             </div>;
-          })()
+          })()}
           </div>
-}
           <div className="nfl-market-table"><div className="nfl-market-head"><span>TEAM</span><span>SPREAD</span><span>ML</span><span>TOTAL</span><span>IMPLIED</span></div>{[[away,true,awayImplied],[home,false,homeImplied]].map(([club,isAway,implied])=><div className="nfl-market-team" key={club.id}><b>{club.abbreviation||club.name}</b><span>{isAway?(markets?.awaySpread??"—"):(markets?.homeSpread??"—")}</span><span>{isAway?(markets?.awayMoneyline??"—"):(markets?.homeMoneyline??"—")}</span><span>{markets?.total?(isAway?"O ":"U ")+markets.total:"—"}</span><strong>{fmt(implied)} PTS</strong></div>)}</div>
           <div className="nfl-matchup-team-toggle" role="group" aria-label="Matchup filters">{[{key:"Both",label:"Both Teams"},{key:away.abbreviation||"Away",label:(away.name||"Away").split(" ").slice(-1)[0]+" ("+(away.abbreviation||"—")+")"},{key:home.abbreviation||"Home",label:(home.name||"Home").split(" ").slice(-1)[0]+" ("+(home.abbreviation||"—")+")"},{key:"Intel",label:"Matchup Intel"}].map(option=><button type="button" key={option.key} title={option.label} aria-pressed={matchupTeamView===option.key} onClick={()=>setMatchupTeamView(option.key)}>{option.label}</button>)}</div>
           <div className="nfl-card-team-heading nfl-primary-opportunities-heading"><b>PRIMARY OPPORTUNITIES · BEST VALUE PROPS</b><label className="nfl-verified-toggle"><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel only</label></div>
