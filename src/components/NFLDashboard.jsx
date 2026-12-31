@@ -734,7 +734,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
                 <img src={teamLogoUrl(g.awayTeam)} alt="" width="23" height="23" style={{objectFit:"contain"}}/>{g.awayTeam?.abbreviation} @ {g.homeTeam?.abbreviation}<img src={teamLogoUrl(g.homeTeam)} alt="" width="23" height="23" style={{objectFit:"contain"}}/>
               </button>)}
             </div></div>
-            <label style={{display:"grid",gap:4,fontWeight:700,fontSize:13}}>Search player or team<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Player, team or opponent" style={{padding:10,border:"1px solid #94a3b8",borderRadius:8,background:"#fff",color:"#0f172a",fontSize:16}}/></label>
+            <label style={{display:"grid",gap:4,fontWeight:700,fontSize:13}}>{view==="home"?"":"Search player or team"}<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search player, team or opponent..." style={{padding:10,border:"1px solid #94a3b8",borderRadius:8,background:"#fff",color:"#0f172a",fontSize:16}}/></label>
             <div className="nfl-research-filters">
               {[
                 ["Position",position,setPosition,["All skill positions",...SKILL]],
