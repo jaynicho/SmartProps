@@ -158,8 +158,13 @@ export default function App(){
    const projectionSpread=homeSpread??(awaySpread==null?null:-awaySpread);
    const homeProj=validTotal&&projectionSpread!==null?((total-projectionSpread)/2).toFixed(1):null;
    const awayProj=validTotal&&projectionSpread!==null?((total+projectionSpread)/2).toFixed(1):null;
+   const liveOrFinal=scoreState==="in"||scoreState==="post"||scoreCompleted;
    const bestFor=(team,opponent)=>{
     const lineup=teamLineup(team);
+    const opposingLineup=teamLineup(opponent);
+    // A live starter edge is a matchup-level claim: withhold it unless both
+    // teams have independently passed the exact-five confirmed-lineup gate.
+    if(liveOrFinal&&(lineup.status!=="Confirmed"||opposingLineup.status!=="Confirmed"))return null;
     const starters=lineup.status==="Confirmed"?lineup.confirmed||[]:lineup.status==="Expected"?lineup.expected||[]:[];
     const starterIds=new Set(starters.map(p=>String(p.id||p.player_id||"")).filter(Boolean));
     const starterNames=new Set(starters.map(p=>String(p.name||"").trim().toLowerCase()).filter(Boolean));
