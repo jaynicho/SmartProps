@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-31T19:28:52.726824+00:00",
+  "generatedAt": "2026-12-31T20:12:41.836557+00:00",
   "slateDate": "2026-12-31",
   "summary": {
     "gamesTotal": 9,
-    "gamesConfirmed": 1,
-    "gamesPending": 8,
+    "gamesConfirmed": 4,
+    "gamesPending": 5,
     "gamesErrored": 0
   },
   "games": [
@@ -49,75 +49,111 @@
       "matchKey": "2026-12-31_MIL@ATL",
       "espnGameId": "401910227",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "ATL",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Onyeka Okongwu",
+          "Nickeil Alexander-Walker",
+          "Luguentz Dort",
+          "Dyson Daniels",
+          "Kingston Flemings"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "MIL",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Pete Nance",
+          "Kel'el Ware",
+          "Tyler Herro",
+          "AJ Green",
+          "Brayden Burries"
+        ],
+        "error": null
       }
     },
     {
       "matchKey": "2026-12-31_LAC@CLE",
       "espnGameId": "401910228",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "CLE",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Jarrett Allen",
+          "Evan Mobley",
+          "James Harden",
+          "Donovan Mitchell",
+          "Sam Merrill"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "LAC",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Aaron Gordon",
+          "Brandon Ingram",
+          "Brook Lopez",
+          "Darius Garland",
+          "Kobe Sanders"
+        ],
+        "error": null
       }
     },
     {
       "matchKey": "2026-12-31_ORL@IND",
       "espnGameId": "401910229",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "IND",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Pascal Siakam",
+          "Ivica Zubac",
+          "Kelly Oubre Jr.",
+          "Andrew Nembhard",
+          "Aaron Nesmith"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "ORL",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Tristan da Silva",
+          "Nikola Vucevic",
+          "Wendell Carter Jr.",
+          "Desmond Bane",
+          "Jalen Suggs"
+        ],
+        "error": null
       }
     },
     {
