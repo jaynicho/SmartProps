@@ -1,3 +1,4 @@
+import {WorkspaceHeader,SimulatorMatchup} from "./SportWorkspace";
 import CustomLine from "./CustomLine";
 import React,{useMemo,useState} from "react";
 import {buildDiscoveryBoard} from "../lib/discovery.js";
@@ -86,37 +87,12 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
   return {name,rows:matchupRows,teams:[away,home],away,home,awayAbbr:abbr(away),homeAbbr:abbr(home),time};
  });
  const pct=x=>(x*100).toFixed(1)+"%";
- return <><div className="hero simulator-hero"><div><div className="eyebrow">NBA · DATA-DRIVEN RESEARCH</div><h2>Player Prop Simulator</h2></div></div><section className="panel" style={{padding:16}}><label style={{display:"block",marginBottom:12}}>Search player<input type="search" placeholder="Search player..." value={search} onChange={e=>setSearch(e.target.value)} style={{display:"block",width:"100%",padding:10,marginTop:5,border:"1px solid #cbd5e1",borderRadius:8,background:"#fff",color:"#172b4d"}}/></label>
+ return <><WorkspaceHeader sport="NBA" title="Player Prop Simulator"/><section className="panel" style={{padding:16}}><label style={{display:"block",marginBottom:12}}>Search player<input type="search" placeholder="Search player..." value={search} onChange={e=>setSearch(e.target.value)} style={{display:"block",width:"100%",padding:10,marginTop:5,border:"1px solid #cbd5e1",borderRadius:8,background:"#fff",color:"#172b4d"}}/></label>
   {!groups.length&&<div className="empty">No qualifying simulations are available yet.<div style={{marginTop:10,fontSize:12,lineHeight:1.7,textAlign:"left"}}>Today’s scheduled games: {diagnostic.scheduleGames}<br/>FanDuel events loaded: {diagnostic.oddsEvents}<br/>Events matching today’s games: {diagnostic.matchedEvents}<br/>Verified prop rows found: {diagnostic.boardRows}<br/>Players matched to game logs: {diagnostic.matchedPlayers}<br/>Players with 3+ market games: {diagnostic.usableLogs}<br/>Completed simulations: {diagnostic.simulatedRows}</div></div>}
   {groups.filter(g=>!search.trim()||g.rows.length>0).map(group=>{
    const selected=activeTeams[group.name]||group.teams[0];
    const teamRows=group.rows.filter(r=>r.team===selected&&((activeMarkets[group.name]||"All")==="All"||r.market===(activeMarkets[group.name]||"All")));
-   return <section key={group.name} style={{marginTop:16,border:"1px solid #dbe3ed",borderRadius:14,overflow:"hidden"}}>
-    <button className="btn ghost sim-matchup-header" style={{width:"100%",display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center",gap:14,padding:13,borderRadius:0,background:"#f1f5f9",color:"#172b4d"}} aria-expanded={!!openGames[group.name]} onClick={()=>setOpenGames(v=>({...v,[group.name]:!v[group.name]}))}>
-     <span style={{display:"flex",alignItems:"center",gap:7,fontWeight:900}}>
-      <img src={teamLogo(group.awayAbbr)} alt={group.away+" logo"} style={{width:38,height:38,objectFit:"contain"}} onError={e=>{e.currentTarget.style.visibility="hidden"}}/>
-      <span>{group.awayAbbr||group.away}</span>
-     </span>
-     <b style={{fontSize:12,letterSpacing:".08em"}}>VS</b>
-     <span style={{display:"flex",alignItems:"center",gap:7,fontWeight:900}}>
-      <span>{group.homeAbbr||group.home}</span>
-      <img src={teamLogo(group.homeAbbr)} alt={group.home+" logo"} style={{width:38,height:38,objectFit:"contain"}} onError={e=>{e.currentTarget.style.visibility="hidden"}}/>
-     </span>
-     <span className="subtle" style={{marginLeft:6}}>{openGames[group.name]?"CLOSE":"OPEN"}</span><span style={{flexBasis:"100%",textAlign:"center",fontSize:13,fontWeight:600}}>{group.time}</span>
-    </button>
-
-    {openGames[group.name]&&<>
-     <div role="tablist" aria-label={group.name+" team props"} style={{display:"flex",gap:8,padding:12,borderTop:"1px solid var(--border,#475569)"}}>
-      {group.teams.map(team=>{
-       const active=selected===team,abbr=roster?.find(p=>p.team===team)?.team_abbreviation||"";
-       return <button key={team} role="tab" aria-selected={active} className={"btn sim-team-tab "+(active?"primary":"ghost")} onClick={()=>setActiveTeams(v=>({...v,[group.name]:team}))} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,flex:1,minWidth:0}}>
-        <img src={teamLogo(abbr)} alt="" style={{width:25,height:25,objectFit:"contain"}} onError={e=>{e.currentTarget.style.visibility="hidden"}}/><span>{team}</span>
-       </button>;
-      })}
-     </div>
-     <div style={{padding:"4px 12px 12px"}}>
-      <div role="tablist" aria-label={selected+" prop markets"} style={{display:"flex",gap:8,flexWrap:"wrap",margin:"4px 0 12px"}}>{["All","points","rebounds","assists","threes"].map(m=><button key={m} role="tab" aria-selected={(activeMarkets[group.name]||"All")===m} className={"btn "+((activeMarkets[group.name]||"All")===m?"primary":"ghost")} onClick={()=>setActiveMarkets(v=>({...v,[group.name]:m}))}>{m==="All"?"All props":m[0].toUpperCase()+m.slice(1)}</button>)}</div>
-      <div style={{fontWeight:900,margin:"4px 0 10px"}}>{selected} player prop simulations <span className="subtle">· {teamRows.length}</span></div>
+   return <SimulatorMatchup key={group.name} sport="NBA" name={group.name} away={group.away} home={group.home} awayAbbr={group.awayAbbr} homeAbbr={group.homeAbbr} logo={teamLogo} open={!!openGames[group.name]} onToggle={()=>setOpenGames(v=>({...v,[group.name]:!v[group.name]}))} selected={selected} teams={group.teams} onTeam={t=>setActiveTeams(v=>({...v,[group.name]:t}))} market={activeMarkets[group.name]||"All"} onMarket={m=>setActiveMarkets(v=>({...v,[group.name]:m}))}><div style={{fontWeight:900,margin:"4px 0 10px"}}>{selected} player prop simulations <span className="subtle">· {teamRows.length}</span></div>
       {!teamRows.length&&<div className="empty">No qualifying player simulations for this team with the selected filters.</div>}
       {teamRows.map(r=><article className="sim-prop-card" key={r.key} style={{border:"1px solid #dbe3ed",borderRadius:12,padding:14,marginBottom:10}}>
        <div style={{display:"flex",justifyContent:"space-between",gap:8,flexWrap:"wrap",alignItems:"center"}}><button className="btn ghost" onClick={()=>onSelectPlayer?.(r.playerId)}>{r.player} ↗</button><b>OVER {r.line} {r.market} · FD {fmt(r.odds)}</b></div>
@@ -127,9 +103,7 @@ export default function Simulator({odds,games=[],roster,season,positionDefense,p
        <p className="subtle" style={{margin:"9px 0 0"}}>{r.sim.sample<10?"Small sample — lower confidence. ":""}DvP: {r.defense?.rank?"#"+r.defense.rank+"/30 · "+r.defense.position:"unverified"} · L10 avg {r.l10Average?.toFixed(1)??"—"} · Season avg {r.seasonAverage?.toFixed(1)??"—"}</p>
        <CustomLine line={r.line} market={r.market} games={r.customGames} simulate={simulate} odds={r.odds}/>
       </article>)}
-     </div>
-    </>}
-   </section>;
+   </SimulatorMatchup>;
   })}
  </section></>;
 }
