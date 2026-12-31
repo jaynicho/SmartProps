@@ -36,7 +36,7 @@ export default function NFLFieldZones({player,teamAbbreviation}) {
   const shade=n=>!n||!peak?"#e2e8f0":n/peak>=0.67?"#86efac":n/peak>=0.34?"#fde047":"#fca5a5";
   const rows=active==="rushing"?[["end","End"],["tackle","Tackle"],["guard","Guard"],["unknown","Other"]]:bands;
   const btn=(v,label,current,set)=><button key={v} type="button" onClick={()=>set(v)} aria-pressed={current===v} style={{border:0,borderRadius:7,padding:"7px 10px",fontSize:12,fontWeight:800,background:current===v?"#0369a1":"#e2e8f0",color:current===v?"white":"#334155"}}>{label}</button>;
-  return <section style={{marginTop:14,padding:14,border:"1px solid #cbd5e1",borderRadius:12,background:"#f8fafc",color:"#0f172a"}}>
+  return <section className="ti-field-zones" style={{marginTop:14,padding:14,border:"1px solid #cbd5e1",borderRadius:12,background:"#f8fafc",color:"#0f172a"}}>
     <div style={{fontWeight:900,fontSize:18,color:"#075985"}}>{["RB","FB"].includes(player?.position)?"RUSHING SCOUTING & FIELD ZONES":"RECEIVING SCOUTING & FIELD ZONES"}</div>
     <div style={{fontSize:12,color:"#475569",margin:"3px 0 9px"}}>{player?.player} · {data?.meta?.season||""}</div>
     <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:8}}>{kinds.map(k=>btn(k,k[0].toUpperCase()+k.slice(1),active,setKind))}{["Season","L20"].map(w=>btn(w,w,window,setWindow))}</div>
