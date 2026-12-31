@@ -3,6 +3,7 @@ import NFLFieldZones from "./NFLFieldZones.jsx";
 import NFLTeamSoftSpots from "./NFLTeamSoftSpots.jsx";
 import { useEffect, useMemo, useState } from "react";
 import AskAnything from "./AskAnything.jsx";
+import { WorkspaceHeader, WorkspaceTabs, ResearchCard } from "./SportWorkspace.jsx";
 
 const POSITIONS = ["QB","RB","FB","WR","TE"];
 const fmt = v => v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? "—" : Number(v).toFixed(1);
@@ -299,7 +300,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       .nfl-team-profile-compact .nfl-roster-player-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
       .nfl-team-profile-compact .nfl-roster-player { min-height:106px; padding:10px!important; }
     }
-  `}</style><section id="nfl-team-profiles" className="nfl-section nfl-team-profiles nfl-team-profile-compact" style={standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:undefined}>
+  `}</style>{standalone&&selectedTeam&&<WorkspaceHeader sport="NFL" title={teamName+" Team Profile"}/>}<section id="nfl-team-profiles" className="nfl-section nfl-team-profiles nfl-team-profile-compact" style={standalone?{maxWidth:1100,margin:"0 auto",width:"100%"}:undefined}>
     {standalone&&selectedTeam&&<div className="sp-nfl-team-hero"><div className="sp-nfl-team-hero-kicker">SMARTPROPS · TEAM INTELLIGENCE</div><div className="sp-nfl-team-hero-main">{teamLogoUrl(selectedTeam)&&<img src={teamLogoUrl(selectedTeam)} alt="" onError={e=>{e.currentTarget.style.display="none";}}/>}<div><h2>{teamName}</h2><p>Roster availability · player performance · matchup evidence</p></div></div><div className="sp-nfl-team-hero-meta"><span>{roster.length} tracked players</span><span>{selectedMatchup? "Matchup: "+(opposingTeam?.abbreviation||opposingTeam?.name):"No active matchup selected"}</span><span>{rosterFeedFresh?"Roster feed current":"Roster feed unverified"}</span></div></div>}
     <div className="nfl-section-head"><div><div className="eyebrow">{standalone&&selectedTeam?"NFL TEAM PROFILE":"SLATE TEAMS"}</div><h3>{standalone&&selectedTeam?teamName:"Explore team rosters"}</h3></div>{standalone&&selectedTeam?<button type="button" className="nfl-profile-back" onClick={onBackToMatchups}>Back to matchups</button>:<span className="nfl-count">{teams.length} teams playing</span>}</div>
     {!standalone&&teams.length ? <div className="nfl-team-profile-grid">{teams.map(team=>{
