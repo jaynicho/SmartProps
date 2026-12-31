@@ -515,13 +515,14 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
         const awayImplied=impliedTeamPoints(markets?.total,markets?.awaySpread,"away");
         const homeImplied=impliedTeamPoints(markets?.total,markets?.awaySpread,"home");
         const gameRows=matchupResearch.filter(row=>String(row.gameId)===String(game.id));
-        // One primary eligible player per skill group; never promote an unqualified pool.
-        const gameLeads=[away,home].map(team=>{
+        // Show the three strongest distinct verified opportunities across both teams.
+        const rankedLeads=[away,home].flatMap(team=>{
           const teamRows=gameRows.filter(row=>row.team===(team.abbreviation||team.name) && ["receivingYards","receptions","rushingYards"].includes(row.marketKey) && hasVerifiedFanDuelLine(row.fanDuelLine) && (row.qualified || row.fallbackEligible));
-          const ranked=teamRows.slice().sort((a,b)=>Number(b.qualified)-Number(a.qualified) || b.fallbackScore-a.fallbackScore);
-          const seenPlayers=new Set();
-          return ranked.filter(row=>{const id=String(row.playerId);if(seenPlayers.has(id))return false;seenPlayers.add(id);return true;}).slice(0,4);
-        });
+          return teamRows.map(row=>({...row,_teamId:String(team.id)}));
+        }).sort((a,b)=>Number(b.qualified)-Number(a.qualified) || Number(b.fallbackScore||0)-Number(a.fallbackScore||0));
+        const seenLeadPlayers=new Set();
+        const topLeads=rankedLeads.filter(row=>{const id=String(row.playerId);if(seenLeadPlayers.has(id))return false;seenLeadPlayers.add(id);return true;}).slice(0,3);
+        const gameLeads=[away,home].map(team=>topLeads.filter(row=>row._teamId===String(team.id)));
         return <article className="nfl-game-card nfl-matchup-card sp-nfl-matchup sp-v2-game-card" key={game.id}>
           <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)} · {game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</span></div>
           <div className="nfl-matchup-title"><b style={{display:"flex",alignItems:"center",gap:8}}><button type="button" className="nfl-team-open-profile" onClick={()=>{setSelectedProfileTeamId(String(away.id));window.scrollTo({top:0,behavior:"instant"});}}>{teamLogoUrl(away)&&<img src={teamLogoUrl(away)} alt="" style={{width:64,height:64,minWidth:64,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{away.abbreviation||away.name||"AWAY"}</button><span>@</span><button type="button" className="nfl-team-open-profile" onClick={()=>{setSelectedProfileTeamId(String(home.id));window.scrollTo({top:0,behavior:"instant"});}}>{teamLogoUrl(home)&&<img src={teamLogoUrl(home)} alt="" style={{width:64,height:64,minWidth:64,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{home.abbreviation||home.name||"HOME"}</button></b></div>
