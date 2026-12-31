@@ -222,6 +222,35 @@ for name, url in {
                     summary = fetch(f"{BASE}/summary?event={event_id}")
                     picks = summary.get("pickcenter") or summary.get("odds") or []
                     confirmed = {}
+                    if is_tor_was:
+                        box = summary.get("boxscore") or {}
+                        groups = box.get("players") or []
+                        shape = []
+                        for group in groups:
+                            cats = group.get("statistics") or []
+                            sample_rows = [
+                                row for category in cats
+                                for row in (category.get("athletes") or [])
+                            ][:3]
+                            shape.append({
+                                "team_id": (group.get("team") or {}).get("id"),
+                                "team_name": (group.get("team") or {}).get("displayName"),
+                                "group_keys": list(group.keys()),
+                                "category_count": len(cats),
+                                "sample_rows": [{
+                                    "row_keys": list(row.keys()),
+                                    "starter": row.get("starter"),
+                                    "active": row.get("active"),
+                                    "athlete": (row.get("athlete") or {}).get("displayName"),
+                                    "athlete_keys": list((row.get("athlete") or {}).keys()),
+                                } for row in sample_rows],
+                            })
+                        print("TOR/WAS ESPN BOXSCORE SHAPE:", json.dumps({
+                            "summary_keys": list(summary.keys()),
+                            "boxscore_keys": list(box.keys()),
+                            "player_group_count": len(groups),
+                            "groups": shape,
+                        })[:9000])
                     source = None
                     for group in (summary.get("boxscore") or {}).get("players", []):
                         team = group.get("team") or {}
