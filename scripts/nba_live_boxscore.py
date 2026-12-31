@@ -21,7 +21,7 @@ def find_nba_game(scoreboard_payload, espn_event):
     games = scoreboard.get("games", []) if isinstance(scoreboard, dict) else []
     competitions = espn_event.get("competitions", []) if isinstance(espn_event, dict) else []
     competitors = competitions[0].get("competitors", []) if competitions else []
-    espn_codes = {str((row.get("team") or {}).get("abbreviation") or "").upper() for row in competitors}
+    espn_codes = {canonical_tricode((row.get("team") or {}).get("abbreviation")) for row in competitors}
     espn_codes.discard("")
     if len(espn_codes) != 2:
         return None
