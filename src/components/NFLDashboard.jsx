@@ -377,17 +377,41 @@ export default function NFLDashboard({ view = "home", onNavigate } = {}) {
 if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <div className="nfl-dashboard nfl-team-profile-page"><NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} selectedTeamId={selectedProfileTeamId} onSelectTeam={setSelectedProfileTeamId} standalone onBackToMatchups={()=>{setResearchProfileOpen(false);setSelectedProfileTeamId("");try{localStorage.removeItem("smartprops-nfl-team");localStorage.removeItem("smartprops-nfl-player");}catch{}}} /></div>;
 
   return <div className="nfl-dashboard sp-nfl-home-v2 sp-home-v2">
-    {view !== "props" && <section style={{background:"linear-gradient(120deg,#10243c,#164e78)",borderRadius:18,padding:"22px 18px",color:"#fff",margin:"12px 0 16px"}}>
-      <div style={{fontSize:11,letterSpacing:".14em",fontWeight:800,color:"#b9d9f4"}}>SMARTPROPS / NFL</div>
-      <h1 style={{fontSize:"clamp(28px,6vw,44px)",lineHeight:1.08,margin:"9px 0",color:"#fff"}}>NFL Research Center</h1>
-      <p style={{margin:"0 0 16px",color:"#dbeafe",fontSize:15}}>Explore matchups, player usage and defensive allowances.</p>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
-        {[["Matchups",visibleGames.length],["Player markets",matchupResearch.length],["Qualified",matchupResearch.filter(r=>r.qualified).length],["Priced markets",matchupResearch.filter(r=>hasVerifiedFanDuelLine(r.fanDuelLine)).length]].map(([label,value])=><div key={label} style={{background:"#ffffff16",border:"1px solid #ffffff30",borderRadius:12,padding:12}}><div style={{fontSize:11,color:"#c5dff5",fontWeight:700}}>{label.toUpperCase()}</div><strong style={{fontSize:25,color:"#fff"}}>{value}</strong></div>)}
-      </div>
-      <div style={{display:"flex",flexWrap:"wrap",gap:8,marginTop:14}}>
-        {onNavigate&&[["Player Props","Explore player props"],["Simulator","Open simulator"],["Ask AI","Ask AI"]].map(([route,label])=><button type="button" key={route} onClick={()=>onNavigate(route)} style={{border:"1px solid #a7c9e5",background:"#fff",color:"#153b61",borderRadius:9,padding:"10px 13px",fontWeight:800}}>{label} →</button>)}
-      </div>
-    </section>}
+    {view !== "props" && <header className="nfl-studio-header">
+      <div><div className="nfl-studio-kicker">SMARTPROPS / NFL</div><h1>Matchup studio</h1><p>Schedule, player markets and defensive intelligence.</p></div>
+      <div className="nfl-studio-actions">{onNavigate&&[["Player Props","Player research"],["Simulator","Simulator"],["Ask AI","Ask AI"]].map(([route,label])=><button type="button" key={route} onClick={()=>onNavigate(route)}>{label} ↗</button>)}</div>
+    </header>}
+    <style>{`
+      .sp-nfl-home-v2 .nfl-studio-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px;margin:12px 0 18px;background:linear-gradient(120deg,#eaf3ff,#f8fafc);border:1px solid #c9d9ed;border-radius:18px;color:#102b4e}
+      .nfl-studio-kicker{font-size:11px;letter-spacing:.14em;font-weight:800;color:#35679d}
+      .nfl-studio-header h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:5px 0;color:#102b4e}
+      .nfl-studio-header p{margin:4px 0;color:#405a75;font-size:14px}
+      .nfl-studio-actions{display:flex;flex-wrap:wrap;gap:8px}
+      .nfl-studio-actions button{background:white;border:1px solid #c5d5e8;border-radius:9px;color:#17477d;font-weight:700;padding:9px 12px}
+      .sp-nfl-home-v2 .nfl-game-card{border:1px solid #cbd9e9;border-radius:16px;background:#fff;overflow:hidden;padding:14px;box-shadow:0 4px 16px #163b6310}
+      .sp-nfl-home-v2 .nfl-matchup-title{background:linear-gradient(110deg,#edf4ff,#f8fafc);border:1px solid #dbe5f1;border-radius:12px;padding:12px;margin:8px 0 12px}
+      .sp-nfl-home-v2 .nfl-team-prop-group{border:1px solid #d8e2ee;border-radius:12px;background:#f8fafc;padding:10px;margin:10px 0;min-width:0}
+      .sp-nfl-home-v2 .nfl-card-lead{background:#fff;border:1px solid #cbdced;border-radius:10px;padding:12px;display:grid;gap:5px;color:#183452}
+      .sp-nfl-home-v2 .nfl-card-lead>b{font-size:19px;color:#102b4e}
+      .sp-nfl-home-v2 .nfl-prop-line{font-size:16px;font-weight:800;color:#1656a0}
+      .sp-nfl-home-v2 .nfl-detail{margin:9px 0 0;border:1px solid #d6e1ed;border-radius:9px;background:white;padding:9px;min-width:0}
+      .sp-nfl-home-v2 .nfl-detail summary{cursor:pointer;font-weight:750;color:#23517f;font-size:13px}
+      .sp-nfl-home-v2 .nfl-detail[open] summary{margin-bottom:10px}
+      .sp-nfl-home-v2 .nfl-market-head,.sp-nfl-home-v2 .nfl-market-team{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(42px,.5fr));gap:5px;align-items:center}
+      .sp-nfl-home-v2 .nfl-market-head{font-size:10px;color:#52677d;font-weight:800}
+      .sp-nfl-home-v2 .nfl-market-team strong{font-size:13px;text-align:center;color:#173f69}
+      .sp-nfl-home-v2 .nfl-game-grid{display:block}
+      .sp-nfl-home-v2 .nfl-studio-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+      .sp-nfl-home-v2 .nfl-card-team-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:10px 0 6px}
+      .sp-nfl-home-v2 .nfl-game-meta{display:flex;justify-content:space-between;align-items:center;color:#34536e;font-weight:750;font-size:12px}
+      .sp-nfl-home-v2 .nfl-matchup-title b{justify-content:center}
+      .sp-nfl-home-v2 .nfl-matchup-title small{display:block;text-align:center;margin-top:6px}
+      .sp-nfl-home-v2 .nfl-game-picker button{transition:background .15s,border-color .15s}
+      .sp-nfl-home-v2 .nfl-section-head h2{color:#102b4e}
+      @media(max-width:700px){.sp-nfl-home-v2 .nfl-studio-teams{grid-template-columns:minmax(0,1fr);gap:2px}}
+      .sp-nfl-home-v2 .nfl-game-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:7px}
+      @media(max-width:600px){.sp-nfl-home-v2 .nfl-game-card{padding:9px}.nfl-studio-header{padding:15px}.sp-nfl-home-v2 .nfl-team-prop-group{padding:8px}}
+    `}</style>
     {view !== "props" && <section className="nfl-section sp-nfl-schedule-section sp-home-section">
       <div className="nfl-section-head sp-v2-section-head"><div><span className="sp-v2-kicker">LIVE & UPCOMING</span><h2>Game centre</h2></div><span className="sp-v2-count">{visibleGames.length} MATCHUPS</span></div>
       <div className="nfl-filters">
@@ -396,12 +420,12 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
       <div style={{display:"grid",gap:12,padding:"8px 0 12px"}}>
         {gameTimeGroups.map(group=><section key={group.label} style={{minWidth:0}}>
           <div style={{fontSize:11,fontWeight:900,letterSpacing:".07em",color:"#475569",margin:"0 0 7px",textTransform:"uppercase"}}>{group.label}</div>
-          <div role="tablist" aria-label={`NFL games at ${group.label}`} style={{display:"flex",gap:8,overflowX:"auto",padding:"1px 1px 5px",scrollbarWidth:"thin"}}>
+          <div role="tablist" aria-label={`NFL games at ${group.label}`} className="nfl-game-picker">
             {group.games.map(game=>{
               const away=game.awayTeam?.abbreviation||game.awayTeam?.name||"Away";
               const home=game.homeTeam?.abbreviation||game.homeTeam?.name||"Home";
               const active=String(selectedGameId)===String(game.id);
-              return <button type="button" role="tab" aria-label={`${away} at ${home}`} title={`${away} at ${home}`} aria-selected={active} key={game.id} onClick={()=>setSelectedGameId(String(game.id))} style={{flex:"0 0 auto",minWidth:104,minHeight:48,padding:"7px 12px",display:"flex",alignItems:"center",justifyContent:"center",gap:10,borderRadius:10,border:active?"2px solid #0284c7":"1px solid #94a3b8",background:active?"#e8f0ff":"#ffffff",color:active?"#1d4ed8":"#334155",fontWeight:900,fontSize:11,textAlign:"center",boxShadow:active?"0 0 0 2px rgba(2,132,199,.18)":"0 1px 2px rgba(15,23,42,.12)"}}>
+              return <button type="button" role="tab" aria-label={`${away} at ${home}`} title={`${away} at ${home}`} aria-selected={active} key={game.id} onClick={()=>setSelectedGameId(String(game.id))} style={{minWidth:0,minHeight:48,padding:"7px 12px",display:"flex",alignItems:"center",justifyContent:"center",gap:10,borderRadius:10,border:active?"2px solid #0284c7":"1px solid #94a3b8",background:active?"#e8f0ff":"#ffffff",color:active?"#1d4ed8":"#334155",fontWeight:900,fontSize:11,textAlign:"center",boxShadow:active?"0 0 0 2px rgba(2,132,199,.18)":"0 1px 2px rgba(15,23,42,.12)"}}>
                 <img src={teamLogoUrl(game.awayTeam)} alt={away} style={{width:32,height:32,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>
                 <span style={{fontSize:10,opacity:.75}}>@</span>
                 <img src={teamLogoUrl(game.homeTeam)} alt={home} style={{width:32,height:32,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>
@@ -438,20 +462,22 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
         return <article className="nfl-game-card nfl-matchup-card sp-nfl-matchup sp-v2-game-card" key={game.id}>
           <div className="nfl-game-meta"><span>{timeFmt(game.date)} · {dateFmt(game.date)}</span><span className={game.statusState==="in"?"nfl-live":game.completed?"":"nfl-scheduled"}>{game.statusState==="in"?<Radio size={11}/>:null}{latestStatus(game)}</span></div>
           <div className="nfl-matchup-title"><b style={{display:"flex",alignItems:"center",gap:8}}><button type="button" className="nfl-team-open-profile" onClick={()=>{setSelectedProfileTeamId(String(away.id));window.scrollTo({top:0,behavior:"instant"});}}>{teamLogoUrl(away)&&<img src={teamLogoUrl(away)} alt="" style={{width:64,height:64,minWidth:64,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{away.abbreviation||away.name||"AWAY"}</button><span>@</span><button type="button" className="nfl-team-open-profile" onClick={()=>{setSelectedProfileTeamId(String(home.id));window.scrollTo({top:0,behavior:"instant"});}}>{teamLogoUrl(home)&&<img src={teamLogoUrl(home)} alt="" style={{width:64,height:64,minWidth:64,objectFit:"contain"}} onError={e=>{e.currentTarget.style.display="none";}}/>}{home.abbreviation||home.name||"HOME"}</button></b><small>{game.venue||"Venue unavailable"}{game.broadcast?.length?" · "+game.broadcast.join(", "):""}</small></div>
-          <div className="nfl-market-head"><span>TEAM / PROJ</span><span>SPREAD</span><span>ML</span><span>TOTAL</span></div>
+          <div className="nfl-studio-teams">
           {[away,home].map((team,index)=>{
             const row=gameLeads.find(item=>item.team===(team.abbreviation||team.name));
             const isAway=index===0;
             return <div className="nfl-team-prop-group" key={team.id||team.abbreviation||team.name}>
+              <div className="nfl-market-head"><span>TEAM / PROJ</span><span>SPREAD</span><span>ML</span><span>TOTAL</span></div>
               <div className="nfl-market-team"><div style={{display:"flex",alignItems:"center",gap:9}}><div><button type="button" className="nfl-team-open-profile" style={{textDecoration:"underline",textDecorationThickness:"1px",textUnderlineOffset:"3px"}} onClick={()=>{setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}>{team.name|| (isAway?"Away":"Home")}</button><small>{isAway?"AWAY":"HOME"}{(isAway?projection?.awayPoints:projection?.homePoints) != null ? " · PROJ " + (isAway?projection.awayPoints:projection.homePoints) : ""}</small></div></div><strong>{isAway?(markets?.awaySpread??"—"):(markets?.homeSpread??"—")}</strong><strong>{isAway?(markets?.awayMoneyline??"—"):(markets?.homeMoneyline??"—")}</strong><strong>{markets?.total?(isAway?"O ":"U ")+markets.total:"—"}</strong></div>
               <div className="nfl-card-team-slot">
                 <div className="nfl-card-team-heading"><b>{team.abbreviation||team.name||"TEAM"}</b>{row?.qualified?<span className="nfl-tier-qualified">QUALIFIED</span>:<span className="nfl-tier-best">BEST AVAILABLE</span>}</div>
                 {row?<div className="nfl-card-lead" role="button" tabIndex={0} aria-label={`Analyze ${row.player} ${row.market} over`} onClick={()=>{try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}} style={{cursor:"pointer"}}><b>{row.player}</b><span>{row.position} · {row.market.toUpperCase()} · DvP #{row.defenseRank}/32 {row.defenseRank>=21?"soft":"not soft"}</span><small className="nfl-prop-line">{row.fanDuelLine ? `OVER ${row.fanDuelLine.line} · ${Number(row.fanDuelLine.odds)>0?"+":""}${row.fanDuelLine.odds} FanDuel` : "FanDuel Over line / odds unavailable"}</small><small>L5 {fmt(row.l5)} · L10 {fmt(row.l10)} · Season {fmt(row.season)} · {row.position==="RB"||row.position==="FB"?fmt(row.touchesPerGame)+" touches/g":fmt(row.targetsPerGame)+" targets/g"}</small>{row.l3Share!==null&&<small>{row.l3ShareLabel} {row.l3Share.toFixed(1)}%</small>}{!row.qualified&&<small className="nfl-tier-reason">{row.missReason}</small>}<small style={{fontWeight:800,color:"#0369a1",marginTop:4}}>TAP TO ANALYZE THIS PLAY →</small></div>:<div className="nfl-card-unavailable">{row?"No qualified player for this team.":"No eligible player with a verified FanDuel pregame Over line and odds. No pick will be shown."}</div>}
               </div>
-              {row&&["WR","TE","RB","FB"].includes(row.position)&&<NFLScoutingSheet name={row.player} position={row.position} team={team.abbreviation} opponent={(index===0?home:away).abbreviation} compact/>}
-              <NFLTeamSoftSpots team={team} opponent={index===0?home:away} data={data} injuryData={injuryData} />
+              {row&&["WR","TE","RB","FB"].includes(row.position)&&<details className="nfl-detail"><summary>Receiving zones & scouting</summary><NFLScoutingSheet name={row.player} position={row.position} team={team.abbreviation} opponent={(index===0?home:away).abbreviation} compact/></details>}
+              <details className="nfl-detail"><summary>Defensive matchup · {((index===0?home:away).abbreviation)||"Opponent"}</summary><NFLTeamSoftSpots team={team} opponent={index===0?home:away} data={data} injuryData={injuryData} /></details>
             </div>;
           })}
+          </div>
           {(() => {
             const stadium = STADIUMS[game.venue];
             const weather = weatherByGame[String(game.id)];
@@ -478,9 +504,9 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
 
     {view==="props"&&<>
       <header style={{background:"linear-gradient(115deg,#102747,#164d82)",color:"#fff",borderRadius:18,padding:"22px 18px",margin:"12px 0 16px",boxShadow:"0 8px 22px #10274720"}}>
-<div style={{fontSize:11,fontWeight:800,letterSpacing:".16em",color:"#b9d8ff"}}>SMARTPROPS / NFL · RESEARCH DESK</div>
-<h1 style={{fontSize:"clamp(25px,5vw,38px)",lineHeight:1.1,margin:"8px 0",color:"#fff"}}>Player prop research</h1>
-<p style={{fontSize:14,margin:"8px 0 0",color:"#dbeafe"}}>Matchups, defensive edges and player usage in one workspace.</p></header>
+<div className="nfl-studio-kicker">SMARTPROPS / NFL · RESEARCH DESK</div>
+<h1>Player prop research</h1>
+<p>Compare player usage, defensive matchups and verified markets.</p></header>
       <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10,margin:"12px 0 18px"}}>
 {[["Matchups",visibleGames.length],["Players",new Set(visibleMatchupResearch.map(r=>r.playerId)).size],["Qualified",visibleMatchupResearch.filter(r=>r.qualified).length],["Priced markets",visibleMatchupResearch.filter(r=>hasVerifiedFanDuelLine(r.fanDuelLine)).length]].map(([label,value])=><div key={label} style={{background:"#fff",border:"1px solid #dbe3ee",borderLeft:"4px solid #2563eb",borderRadius:12,padding:14,color:"#0f172a",boxShadow:"0 2px 8px #0f172a0a"}}><div style={{fontSize:12,fontWeight:700,color:"#475569"}}>{label.toUpperCase()}</div><strong style={{fontSize:30,color:"#174e9b"}}>{value}</strong></div>)}
 </div>
