@@ -189,6 +189,22 @@ for name, url in {
                 event_id = str(event.get("id") or "")
                 if not event_id:
                     return event_id, [], {}, None, "Missing ESPN event id"
+                competitions = event.get("competitions", [])
+                competitors = competitions[0].get("competitors", []) if competitions else []
+                event_codes = {
+                    str((row.get("team") or {}).get("abbreviation") or "").upper()
+                    for row in competitors
+                }
+                is_tor_was = event_codes == {"TOR", "WAS"}
+                if is_tor_was:
+                    print(
+                        "TOR/WAS LIVE SOURCE CHECK:",
+                        "event_id=", event_id,
+                        "event_date=", event.get("date"),
+                        "state=", (event.get("status") or {}).get("type", {}).get("state"),
+                        "nba_scoreboard_error=", nba_live_scoreboard_error,
+                        "nba_scoreboard_game_count=", len((nba_live_scoreboard.get("scoreboard") or {}).get("games", [])),
+                    )
                 try:
                     summary = fetch(f"{BASE}/summary?event={event_id}")
                     picks = summary.get("pickcenter") or summary.get("odds") or []
@@ -220,14 +236,33 @@ for name, url in {
                     state = str((event.get("status") or {}).get("type", {}).get("state") or "").lower()
                     if state in ("in", "post"):
                         nba_game = find_nba_game(nba_live_scoreboard, event)
+                        if is_tor_was:
+                            scoreboard_games = (nba_live_scoreboard.get("scoreboard") or {}).get("games", [])
+                            code_matches = []
+                            for candidate in scoreboard_games:
+                                candidate_codes = {
+                                    str((candidate.get(side) or {}).get("teamTricode") or "").upper()
+                                    for side in ("homeTeam", "awayTeam")
+                                }
+                                if candidate_codes == {"TOR", "WAS"}:
+                                    code_matches.append({
+                                        "gameId": candidate.get("gameId"),
+                                        "gameDateEst": candidate.get("gameDateEst"),
+                                        "gameTimeUTC": candidate.get("gameTimeUTC"),
+                                    })
+                            print("TOR/WAS NBA SCOREBOARD MATCH:", "matched=", bool(nba_game), "candidates=", code_matches[:3])
                         if nba_game and nba_game.get("gameId"):
                             live_box = fetch(
                                 "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_"
                                 + str(nba_game["gameId"]) + ".json"
                             )
                             nba_starters = confirmed_starters_by_tricode(live_box)
-                            competitions = event.get("competitions", [])
-                            competitors = competitions[0].get("competitors", []) if competitions else []
+                            if is_tor_was:
+                                print(
+                                    "TOR/WAS NBA BOXSCORE STARTERS:",
+                                    "gameId=", nba_game.get("gameId"),
+                                    "team_counts=", {code: len(players) for code, players in nba_starters.items()},
+                                )
                             for competitor in competitors:
                                 team = competitor.get("team") or {}
                                 tricode = str(team.get("abbreviation") or "").upper()
