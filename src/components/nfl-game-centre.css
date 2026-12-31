@@ -284,3 +284,28 @@
  .fg-home .fg-values {font-size:9px}
  .fg-home .fg-info b {font-size:11px}
 }
+
+/* Slight mobile scale-up, keeping the 8px outer gutter. */
+@media(max-width:600px){
+ .fg-home .fg-centre{gap:12px}
+ .fg-home .fg-match,.fg-home .fg-prop{padding:12px}
+ .fg-home .fg-heading strong{font-size:18px}
+ .fg-home .fg-team strong{font-size:14px}
+ .fg-home .fg-identity strong{font-size:17px}
+ .fg-home .fg-identity small,.fg-home .fg-dvp,.fg-home .fg-market{font-size:12px}
+ .fg-home .fg-line{font-size:21px}
+ .fg-home .fg-line small,.fg-home .fg-hits span,.fg-home .fg-usage,.fg-home .fg-analyze{font-size:12px!important}
+ .fg-home .fg-plot{height:46px}
+ .fg-home .fg-values{font-size:10px}
+ .fg-home .fg-info b{font-size:12px}
+ .fg-home .fg-props{gap:10px}
+ .fg-home .fg-player{grid-template-columns:42px minmax(0,1fr) auto}
+ .fg-home .fg-avatar{width:42px;height:42px}
+ .fg-home .fg-odds-row{font-size:11px}
+ .fg-home .fg-team-tabs button{font-size:11px}
+}
+@media(max-width:360px){
+ .fg-home .fg-player{grid-template-columns:34px minmax(0,1fr) auto}
+ .fg-home .fg-avatar{width:34px;height:34px}
+ .fg-home .fg-match,.fg-home .fg-prop{padding:9px}
+}
