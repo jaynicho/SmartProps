@@ -3,7 +3,7 @@ import "./nfl-workspace.css";
 import {ResearchCard, WorkspaceTabs, ResearchWorkspace} from "./SportWorkspace";
 import NFLScoutingSheet from "./NFLScoutingSheet.jsx";
 import { Fragment, useEffect, useMemo, useState } from "react";
-import { Activity, Shield, Clock3, Radio, RefreshCw } from "lucide-react";
+import { Activity, Shield, Clock3, Radio, RefreshCw, Search, ChevronDown, SlidersHorizontal, Target, Users, ArrowDownWideNarrow } from "lucide-react";
 import NFLTeamProfiles from "./NFLTeamProfiles.jsx";
 import NFLTeamSoftSpots from "./NFLTeamSoftSpots.jsx";
 
@@ -695,8 +695,8 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
 </div>
       <div style={{display:"flex",gap:8,marginBottom:12}}>{["Today","Next"].map(value=><button type="button" key={value} aria-pressed={effectiveFilter===value} onClick={()=>setFilter(value)} style={{padding:"9px 15px",borderRadius:8,border:"1px solid #cbd5e1",background:effectiveFilter===value?"#dbeafe":"#fff",color:"#1e40af",fontWeight:700}}>{value==="Next"?"Upcoming":"Today"}</button>)}</div>
     </>}
-    <section className="nfl-section" aria-label="NFL player research">
-      {<div className="nfl-section-head"><div><div className="eyebrow">MATCHUP RESEARCH & PROPS SEARCH</div>{view!=="home"&&<h3>Player evidence board</h3>}</div></div>}
+    <section className="nfl-section nfl-compact-research" aria-label="NFL player research">
+      
       {(() => {
         const teams = [...new Set(visibleMatchupResearch.map(r=>r.team))].sort();
         const featuredPlayerIds = new Set(visibleGames.flatMap(game => {
@@ -726,7 +726,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
         ).slice().sort((a,b)=>researchSort==="L5 production" ? (b.l5??-Infinity)-(a.l5??-Infinity) : researchSort==="Defensive rank" ? b.defenseRank-a.defenseRank : Number(b.qualified)-Number(a.qualified)||b.fallbackScore-a.fallbackScore);
         return <>
           <div className="nfl-research-controls">
-            {view==="home" && <strong className="nfl-search-heading">MATCHUP RESEARCH &amp; PROPS SEARCH</strong>}
+            <strong className="nfl-toolbar-heading">MATCHUP RESEARCH &amp; PROPS SEARCH</strong>
             <div className="nfl-research-matchup-selector" style={{display:view==="home"?"none":"grid",gap:8}}>
             <div style={{fontSize:11,fontWeight:800,letterSpacing:".09em",color:"#475569"}}>MATCHUP SELECTOR</div>
             <div style={{display:"flex",flexWrap:"wrap",gap:7}}>
@@ -735,17 +735,20 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
                 <img src={teamLogoUrl(g.awayTeam)} alt="" width="23" height="23" style={{objectFit:"contain"}}/>{g.awayTeam?.abbreviation} @ {g.homeTeam?.abbreviation}<img src={teamLogoUrl(g.homeTeam)} alt="" width="23" height="23" style={{objectFit:"contain"}}/>
               </button>)}
             </div></div>
-            <label style={{display:"grid",gap:4,fontWeight:700,fontSize:13}}>{view==="home"?"":"Search player or team"}<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search player, team or opponent..." style={{padding:10,border:"1px solid #94a3b8",borderRadius:8,background:"#fff",color:"#0f172a",fontSize:16}}/></label>
-            <div className="nfl-research-filters">
+            <label className="nfl-toolbar-search"><Search size={17} aria-hidden="true"/><input aria-label="Search player, team or opponent" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search player, team or opponent..."/></label>
+            <div className="nfl-toolbar-chips">
               {[
-                ["Position",position,setPosition,["All skill positions",...SKILL]],
-                ["Market",researchMarket,setResearchMarket,["All markets",...MARKETS.map(m=>m.key)]],
-                ["Team",researchTeam,setResearchTeam,["All teams",...teams]],
-                ["Sort",researchSort,setResearchSort,["Matchup","L5 production","Defensive rank"]]
-              ].map(([label,value,set,options])=><label key={label} style={{display:"grid",gap:4,fontSize:13,fontWeight:700}}>{view==="home"?"":label}<select aria-label={label} value={value} onChange={e=>set(e.target.value)} style={{minWidth:0,width:"100%",padding:9,border:"1px solid #94a3b8",borderRadius:8,background:"#fff",color:"#0f172a",fontSize:14}}>{options.map(o=><option key={o} value={o}>{view==="home"&&label==="Sort"&&o==="Matchup"?"Sort: Best Value":MARKETS.find(m=>m.key===o)?.label||o}</option>)}</select></label>)}
+                ["Position",position,setPosition,["All skill positions",...SKILL],SlidersHorizontal],
+                ["Market",researchMarket,setResearchMarket,["All markets",...MARKETS.map(m=>m.key)],Target],
+                ["Team",researchTeam,setResearchTeam,["All teams",...teams],Users],
+                ["Sort",researchSort,setResearchSort,["Matchup","L5 production","Defensive rank"],ArrowDownWideNarrow]
+              ].map(([label,value,set,options,Icon])=>{
+                const display = o => label==="Position"&&o==="All skill positions"?"All Skill":label==="Market"&&o==="All markets"?"All Markets":label==="Team"&&o==="All teams"?"All Teams":label==="Sort"?"Sort: "+(o==="Matchup"?"Best Value":o):MARKETS.find(m=>m.key===o)?.label||o;
+                return <details key={label} className="nfl-toolbar-chip"><summary aria-label={label+": "+display(value)}><Icon size={13}/>{display(value)}<ChevronDown size={12}/></summary><div className="nfl-toolbar-options">{options.map(o=><button key={o} type="button" aria-pressed={value===o} onClick={e=>{set(o);e.currentTarget.closest("details").open=false;}}>{display(o)}</button>)}</div></details>;
+              })}
             </div>
             {view!=="home"&&<label className="nfl-search-verified"><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel lines only</label>}
-            <div className="nfl-research-count"><small>{view==="home"?visibleMatchupResearch.filter(r=>String(r.gameId)===String(selectedGameId)&&(!pricedOnly||hasVerifiedFanDuelLine(r.fanDuelLine))).length:filtered.length} active player markets · {effectiveFilter==="Next"?"Upcoming":"Today"}</small><button type="button" onClick={()=>{setQuery("");setResearchGame("All matchups");setPosition("All skill positions");setResearchMarket("All markets");setResearchTeam("All teams");setResearchSort("Matchup");setPricedOnly(true);}}>Reset</button></div>
+            <div className="nfl-research-count nfl-toolbar-status"><small>{view==="home"?visibleMatchupResearch.filter(r=>String(r.gameId)===String(selectedGameId)&&(!pricedOnly||hasVerifiedFanDuelLine(r.fanDuelLine))).length:filtered.length} active player markets · {effectiveFilter==="Next"?"Upcoming":"Today"}</small><button type="button" onClick={()=>{setQuery("");setResearchGame("All matchups");setPosition("All skill positions");setResearchMarket("All markets");setResearchTeam("All teams");setResearchSort("Matchup");setPricedOnly(true);}}>Reset</button></div>
           </div>
           {view!=="home" && (filtered.length ? <div className="nfl-research-list" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,310px),1fr))",gap:12,alignItems:"start"}}>{filtered.slice(0,48).map((row,index)=><ResearchCard key={row.gameId+"-"+row.playerId+"-"+row.marketKey} sport="NFL" title={row.player} subtitle={row.position+" · "+row.team+" vs "+row.opponent+" · "+row.market} tag={row.qualified?"QUALIFIED":"RESEARCH"} metrics={[{label:"DEFENSE VS POSITION",value:"#"+row.defenseRank+"/32",detail:fmt(row.defenseAllowed)+" allowed / game"},{label:"L5 "+row.market.toUpperCase(),value:fmt(row.l5),detail:row.l5Games+" games"},{label:"SEASON AVG",value:fmt(row.season),detail:"L10 "+fmt(row.l10)},{label:"FANDUEL LINE / ODDS",value:row.fanDuelLine?String(row.fanDuelLine.line)+" · "+(Number(row.fanDuelLine.odds)>0?"+":"")+row.fanDuelLine.odds:"—",detail:row.fanDuelLine?"Over · source snapshot":"No eligible line (Over, -200 or better)"}]} evidence={row.opponent+" ranks #"+row.defenseRank+" of 32 for "+row.market.toLowerCase()+" allowed to "+row.position+". L5 usage: "+fmt(row.usageAvg)+" "+(row.usageKey==="rushingAttempts"?"carries":"targets")+" per game."} onAction={()=>{try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-market",row.marketKey);}catch{} const team=visibleGames.flatMap(g=>[g.awayTeam,g.homeTeam]).find(t=>t&&(t.abbreviation===row.team||t.name===row.team));if(team){try{localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setResearchProfileOpen(true);setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}}/>)}</div> : <div className="nfl-empty">No matching research. Adjust filters or check the latest availability feed.</div>)}
           {view!=="home"&&filtered.length>48&&<small>Showing the first 48 of {filtered.length} markets. Narrow filters to see more.</small>}
