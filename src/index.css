@@ -3718,3 +3718,18 @@
 .sp-shared-matchup-head span{display:flex;align-items:center;gap:6px}.sp-shared-matchup-head img{width:36px;height:36px;object-fit:contain}.sp-shared-matchup-head small{color:#475569}
 .sp-shared-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px}.sp-shared-tabs button{flex:1 1 auto;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:8px;padding:9px 12px;font-weight:600;cursor:pointer}.sp-shared-tabs button[aria-selected=true]{background:#dbeafe;border-color:#2563eb;color:#1d4ed8}.sp-shared-body{padding:12px;min-width:0}.sp-shared-body .sim-prop-card{background:#fff;color:#18334f}
 @media(max-width:600px){.sp-shared-matchup-head{gap:7px;padding:9px}.sp-shared-matchup-head img{width:28px;height:28px}.sp-shared-tabs{gap:5px;padding:6px 8px}.sp-shared-tabs button{font-size:12px;padding:8px}.sp-shared-body{padding:8px}}
+
+/* Shared NBA / NFL research cards */
+.sp-research-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:16px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;color:#172b45;box-shadow:0 2px 8px #1e3a5f0a}
+.sp-research-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sp-research-card-head strong{display:block;font-size:18px;color:#12365c}
+.sp-research-card-head small,.sp-research-card-metrics small{display:block;color:#475569;font-size:12px}
+.sp-research-card-head>span{font-size:11px;font-weight:700;color:#075985;background:#e0f2fe;padding:5px 8px;border-radius:8px}
+.sp-research-card-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sp-research-card-metrics>div{background:#f1f5f9;border-radius:9px;padding:9px;overflow-wrap:anywhere}
+.sp-research-card-metrics b{display:block;color:#075985;font-size:16px}
+.sp-research-card p{margin:0;color:#334155;font-size:14px;line-height:1.5}
+.sp-research-card-action{margin-top:auto;background:#e0f2fe;color:#075985;border:1px solid #bae6fd;border-radius:9px;padding:10px 12px;font-weight:700;text-align:left;cursor:pointer}
+.sp-research-card-action:hover{background:#bae6fd}
+.nfl-research-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+@media(max-width:600px){.sp-research-card{padding:12px}.sp-research-card-head strong{font-size:16px}.sp-research-card-metrics{gap:6px}.sp-research-card-action{min-height:42px}}

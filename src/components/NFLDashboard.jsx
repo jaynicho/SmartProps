@@ -1,4 +1,4 @@
-import {WorkspaceHeader} from "./SportWorkspace";
+import {WorkspaceHeader, ResearchCard} from "./SportWorkspace";
 import NFLScoutingSheet from "./NFLScoutingSheet.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Activity, Shield, Clock3, Radio, RefreshCw } from "lucide-react";
@@ -464,16 +464,7 @@ if (selectedProfileTeamId && view !== "props") return <div className="nfl-dashbo
     <section className="nfl-section">
       <div className="nfl-section-head"><div><div className="eyebrow">DVP + PLAYER FORM</div><h3>Best DvP value on today's slate</h3></div><span className="nfl-count">Softest 12 defenses only</span></div>
       <p className="nfl-intro">Only current-roster players with recent game and role evidence plus an explicit ESPN Active, Healthy or Available status are eligible. Missing or unrecognized availability is treated as unverified and excluded. OUT, doubtful, questionable, injured-reserve, PUP, suspended and inactive players are excluded. A matchup is not promoted as a bet unless a current FanDuel line and price are verified.</p>
-      {visibleMatchupResearch.length ? <div className="nfl-research-list">{visibleMatchupResearch.slice(0,24).map((row,index)=><article className="nfl-research-card" key={row.gameId+"-"+row.playerId+"-"+row.marketKey}>
-        <div className="nfl-research-top"><b>#{index+1} · {row.player}</b><span>{row.position} · {row.team} vs {row.opponent}</span></div>
-        <div className="nfl-metrics">
-          <div><small>DvP SOFT RANK</small><strong>#{row.defenseRank}/32</strong><em>{fmt(row.defenseAllowed)} allowed / game</em></div>
-          <div><small>L5 {row.market.toUpperCase()}</small><strong>{fmt(row.l5)}</strong><em>{row.l5Games} games</em></div>
-          <div><small>SEASON AVG</small><strong>{fmt(row.season)}</strong><em>L10 {fmt(row.l10)}</em></div>
-          <div><small>FANDUEL LINE / ODDS</small><strong className={row.fanDuelLine ? "" : "nfl-price-pending"}>{row.fanDuelLine ? String(row.fanDuelLine.line) + " · " + (Number(row.fanDuelLine.odds)>0?"+":"") + row.fanDuelLine.odds : "Not verified"}</strong><em>{row.fanDuelLine ? "FanDuel · current main line" : "No matching current FanDuel main line"}</em></div>
-        </div>
-        <div className="nfl-evidence">Evidence: {row.opponent} ranks #{row.defenseRank} softest against {row.position} for {row.market.toLowerCase()} in this season sample. Compare L5 {fmt(row.l5)} with season {fmt(row.season)}. Recent role volume: {fmt(row.usageAvg)} {row.usageKey === "rushingAttempts" ? "carries" : "targets"} per game over L5. This is a research lead, not a qualified bet without a verified line and price.</div>
-      </article>)}</div> : <div className="nfl-empty">"No available player matchup has enough verified roster, availability and matchup data."</div>}
+      {visibleMatchupResearch.length ? <div className="nfl-research-list">{visibleMatchupResearch.slice(0,24).map((row,index)=><ResearchCard key={row.gameId+"-"+row.playerId+"-"+row.marketKey} sport="NFL" title={row.player} subtitle={row.position+" · "+row.team+" vs "+row.opponent} tag={"#"+(index+1)} metrics={[{label:"DvP SOFT RANK",value:"#"+row.defenseRank+"/32",detail:fmt(row.defenseAllowed)+" allowed / game"},{label:"L5 "+row.market.toUpperCase(),value:fmt(row.l5),detail:row.l5Games+" games"},{label:"SEASON AVG",value:fmt(row.season),detail:"L10 "+fmt(row.l10)},{label:"FANDUEL LINE / ODDS",value:row.fanDuelLine?String(row.fanDuelLine.line)+" · "+(Number(row.fanDuelLine.odds)>0?"+":"")+row.fanDuelLine.odds:"Not verified",detail:row.fanDuelLine?"FanDuel · current main line":"No matching current main line"}]} evidence={row.opponent+" ranks #"+row.defenseRank+" softest against "+row.position+" for "+row.market.toLowerCase()+". Recent role volume: "+fmt(row.usageAvg)+" "+(row.usageKey==="rushingAttempts"?"carries":"targets")+" per game over L5."} onAction={()=>{try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));}catch{} const team=visibleGames.flatMap(g=>[g.awayTeam,g.homeTeam]).find(t=>t&&(t.abbreviation===row.team||t.name===row.team));if(team){try{localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});}}}/>)}</div> : <div className="nfl-empty">"No available player matchup has enough verified roster, availability and matchup data."</div>}
       {!matchupResearch.length && <div className="nfl-research-list">{visibleGames.map(game => {
         const reason = gameDiagnostics.get(String(game.id))?.reason;
         return reason ? <div className="nfl-empty" key={game.id}><b>{game.awayTeam?.abbreviation || game.awayTeam?.name} @ {game.homeTeam?.abbreviation || game.homeTeam?.name}</b><br/>{reason}</div> : null;

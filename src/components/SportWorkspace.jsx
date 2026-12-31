@@ -7,3 +7,12 @@ return <section className="sp-shared-matchup"><button type="button" className="s
 
 export function ResearchWorkspace({sport,children}){return <div className="sp-research-workspace" data-sport={sport}>{children}</div>}
 export function WorkspaceTabs({label,items,value,onChange}){return <div className="sp-shared-tabs" role="tablist" aria-label={label}>{items.map(item=><button type="button" role="tab" key={item.key} aria-selected={value===item.key} onClick={()=>onChange(item.key)}>{item.label}</button>)}</div>}
+
+export function ResearchCard({sport,title,subtitle,tag,metrics=[],evidence,actionLabel,onAction}){
+ return <article className="sp-research-card" data-sport={sport}>
+  <div className="sp-research-card-head"><div><strong>{title}</strong><small>{subtitle}</small></div>{tag&&<span>{tag}</span>}</div>
+  <div className="sp-research-card-metrics">{metrics.map((m,i)=><div key={i}><small>{m.label}</small><b>{m.value??"—"}</b>{m.detail&&<small>{m.detail}</small>}</div>)}</div>
+  {evidence&&<p>{evidence}</p>}
+  {onAction&&<button type="button" className="sp-research-card-action" onClick={onAction}>{actionLabel||"Open player research"} →</button>}
+ </article>;
+}
