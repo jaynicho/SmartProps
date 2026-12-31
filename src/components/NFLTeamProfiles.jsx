@@ -308,7 +308,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       </div>
       {!rosterFeedFresh&&<div className="nfl-empty" style={{marginBottom:10}}>Current roster feed is stale or unavailable. Player list cannot be fully verified against today's roster.</div>}
       <div className="nfl-roster-player-grid">{visibleRoster.map(p=>{const status=playerAvailability(p);return <button type="button" key={p.playerId} className={"nfl-roster-player"+(String(playerId)===String(p.playerId)?" active":"")} onClick={()=>{setPlayerId(String(p.playerId));setMarket("");setManualLine("");}}>
-        <span>{p.position}</span><b>{p.player}</b><small>{p.season?.gamesPlayed||0} GP · L5 {fmt(p.windows?.L5?.[p.position==="QB"?"passingYards":p.position==="RB"||p.position==="FB"?"rushingYards":"receivingYards"])}</small>
+        {playerPhotoUrl(p)&&<img src={playerPhotoUrl(p)} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none";}}/>}<span>{p.position}</span><b>{p.player}</b><small>{p.season?.gamesPlayed||0} GP · L5 {fmt(p.windows?.L5?.[p.position==="QB"?"passingYards":p.position==="RB"||p.position==="FB"?"rushingYards":"receivingYards"])}</small>
         <strong style={{display:"inline-flex",alignItems:"center",gap:5,marginTop:6,fontSize:10,fontWeight:900,color:status.kind==="active"?"#166534":status.kind==="out"?"#b91c1c":status.kind==="warning"?"#a16207":"#475569"}}>{status.kind==="active"?"✓":status.kind==="out"?"✕":status.kind==="warning"?"⚠":"●"} {status.label}</strong>
       </button>})}</div>
       {!roster.length&&<div className="nfl-empty">No player records are currently available for this team.</div>}
@@ -334,7 +334,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           const rank=defenseRank;
           const total=rankedDefense.length;
           const matchupLabel=statLabel(activeMarket).toLowerCase();
-          const rankText=rank&&total?rank<=10?`one of the ${rank} most generous defenses`:rank>=23?`one of the ${total-rank+1} toughest defenses`:`ranked ${rank} of ${total} in allowance`:"unranked for this market";
+          const rankText=rank&&total?rank<=10?`one of the ${rank} toughest defenses`:rank>=21?`one of the ${total-rank+1} most generous defenses`:`ranked ${rank} of ${total} in allowance`:"unranked for this market";
           const edgeText=seasonAvg!==null&&line!==null
             ? seasonAvg>line?`Season production is ${(seasonAvg-line).toFixed(1)} above the FanDuel line.`:seasonAvg<line?`Season production is ${(line-seasonAvg).toFixed(1)} below the FanDuel line.`:"Season average is level with the FanDuel line."
             : "FanDuel line or season average unavailable.";

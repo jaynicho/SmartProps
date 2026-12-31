@@ -1,3 +1,4 @@
+import "./nfl-workspace.css";
 import {ResearchCard} from "./SportWorkspace";
 import NFLScoutingSheet from "./NFLScoutingSheet.jsx";
 import { useEffect, useMemo, useState } from "react";
@@ -378,7 +379,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
 
   return <div className="nfl-dashboard sp-nfl-home-v2 sp-home-v2">
     {view !== "props" && <header className="nfl-studio-header">
-      <div><div className="nfl-studio-kicker">SMARTPROPS / NFL</div><h1>Matchup studio</h1><p>Schedule, player markets and defensive intelligence.</p></div>
+      <div><div className="nfl-studio-kicker">SMARTPROPS / NFL</div><h1>NFL research centre</h1><p>Matchups, team rosters and player intelligence.</p></div>
       <div className="nfl-studio-actions">{onNavigate&&[["Player Props","Player research"],["Simulator","Simulator"],["Ask AI","Ask AI"]].map(([route,label])=><button type="button" key={route} onClick={()=>onNavigate(route)}>{label} ↗</button>)}</div>
     </header>}
     <style>{`
@@ -413,7 +414,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
       @media(max-width:600px){.sp-nfl-home-v2 .nfl-game-card{padding:9px}.nfl-studio-header{padding:15px}.sp-nfl-home-v2 .nfl-team-prop-group{padding:8px}}
     `}</style>
     {view !== "props" && <section className="nfl-section sp-nfl-schedule-section sp-home-section">
-      <div className="nfl-section-head sp-v2-section-head"><div><span className="sp-v2-kicker">LIVE & UPCOMING</span><h2>Game centre</h2></div><span className="sp-v2-count">{visibleGames.length} MATCHUPS</span></div>
+      <div className="nfl-section-head sp-v2-section-head"><div><span className="sp-v2-kicker">NFL GAME DAY</span><h2>Matchups</h2></div><span className="sp-v2-count">{visibleGames.length} MATCHUPS</span></div>
       <div className="nfl-filters">
         {["Today","Next"].map(value=><button key={value} className={effectiveFilter===value?"active":""} onClick={()=>setFilter(value)}>{value==="Today"?"Today":"Upcoming"}</button>)}
       </div>

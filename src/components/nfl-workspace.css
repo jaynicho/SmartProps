@@ -1,0 +1,37 @@
+
+/* NFL workspace: matchup, roster and player research */
+.sp-nfl-home-v2 .nfl-studio-header{background:linear-gradient(115deg,#102b50,#185b91 65%,#dbeafe)!important;color:white!important;border:0!important;padding:26px!important;position:relative;overflow:hidden}
+.sp-nfl-home-v2 .nfl-studio-header h1,.sp-nfl-home-v2 .nfl-studio-header p,.sp-nfl-home-v2 .nfl-studio-kicker{color:#fff!important}
+.sp-nfl-home-v2 .nfl-studio-header h1{letter-spacing:-.045em;font-size:clamp(32px,6vw,52px)!important}
+.sp-nfl-home-v2 .nfl-studio-actions button{background:#fff!important;color:#17477d!important;border:0!important;box-shadow:0 2px 8px #102b5022}
+.sp-nfl-home-v2 .sp-nfl-schedule-section{background:#f0f5fa!important;border:1px solid #d5e2ef!important;border-radius:20px!important;padding:16px!important}
+.sp-nfl-home-v2 .nfl-section-head h2,.sp-nfl-home-v2 .nfl-section-head h3{letter-spacing:-.035em;color:#122d4b}
+.sp-nfl-home-v2 .nfl-game-picker button{min-height:58px!important;border-radius:14px!important}
+.sp-nfl-home-v2 .nfl-game-picker button[aria-selected=true]{background:#dbeafe!important;border-color:#2563eb!important;box-shadow:0 0 0 2px #bfdbfe!important}
+.sp-nfl-home-v2 .nfl-game-card{border:1px solid #cbdced!important;border-radius:22px!important;background:#fff!important;padding:16px!important;box-shadow:0 8px 24px #163b6312!important}
+.sp-nfl-home-v2 .nfl-matchup-title{background:linear-gradient(110deg,#e6f1fc,#f8fbff)!important;border:0!important;border-radius:16px!important;padding:18px 8px!important}
+.sp-nfl-home-v2 .nfl-matchup-title>b{justify-content:space-evenly!important}
+.sp-nfl-home-v2 .nfl-team-open-profile{cursor:pointer;color:#123a63;font-weight:850}
+.sp-nfl-home-v2 .nfl-team-prop-group{background:#f2f6fb!important;border:1px solid #d5e2ef!important;border-radius:16px!important;padding:14px!important}
+.sp-nfl-home-v2 .nfl-card-lead{border:1px solid #c9dced!important;border-left:4px solid #2877bc!important;border-radius:13px!important;box-shadow:0 3px 12px #183b5b0c}
+.sp-nfl-home-v2 .nfl-detail{border-radius:12px!important;background:#fff!important}
+.sp-nfl-home-v2 .nfl-market-head{color:#46617d!important}
+.nfl-team-profile-page .sp-nfl-team-hero{background:linear-gradient(115deg,#102b50,#205e90)!important;color:white!important;border:0!important}
+.nfl-team-profile-page .sp-nfl-team-hero h2,.nfl-team-profile-page .sp-nfl-team-hero p,.nfl-team-profile-page .sp-nfl-team-hero-kicker{color:white!important}
+.nfl-team-profile-page .sp-nfl-team-hero-meta span{background:#ffffff26!important;color:white!important}
+.nfl-team-profile-page .nfl-roster-player-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;gap:10px!important}
+.nfl-team-profile-page .nfl-roster-player{border:1px solid #cfdeec!important;background:#fff!important;border-radius:15px!important;box-shadow:0 3px 10px #173a5b0a!important;text-align:left!important;padding:12px!important;min-width:0!important}
+.nfl-team-profile-page .nfl-roster-player.active{border:2px solid #2877bc!important;background:#eaf3ff!important}
+.nfl-team-profile-page .nfl-roster-player img{width:62px;height:52px;object-fit:contain;object-position:center bottom;align-self:center;background:#eaf1f8;border-radius:10px}
+.nfl-team-profile-page .nfl-roster-player b{font-size:15px;color:#123a63}
+.nfl-team-profile-page #nfl-player-profile{background:#fff!important;border-radius:18px!important;box-shadow:0 5px 20px #163b6310!important}
+.nfl-team-profile-page .nfl-position-tabs button[aria-selected=true]{background:#1e5b91!important;color:white!important;border-color:#1e5b91!important}
+@media(max-width:600px){
+.sp-nfl-home-v2 .nfl-studio-header{padding:18px!important}
+.sp-nfl-home-v2 .sp-nfl-schedule-section{padding:9px!important}
+.sp-nfl-home-v2 .nfl-game-card{padding:9px!important}
+.sp-nfl-home-v2 .nfl-game-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.sp-nfl-home-v2 .nfl-game-picker button{padding:4px!important;gap:3px!important}
+.sp-nfl-home-v2 .nfl-game-picker img{width:26px!important;height:26px!important}
+.nfl-team-profile-page .nfl-roster-player-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
