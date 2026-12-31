@@ -146,3 +146,37 @@
   .sp-nfl-home-v2 .nfl-pro-hit-rates b{font-size:9px;padding:4px 6px}
   .sp-nfl-home-v2 .nfl-research-list .sp-research-card-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Restore semantic layout groups; only the matchup and individual content cards carry borders. */
+.sp-nfl-home-v2 .nfl-studio-teams{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:10px!important;
+  min-width:0!important;
+}
+.sp-nfl-home-v2 .nfl-team-prop-group,
+.sp-nfl-home-v2 .nfl-card-team-slot{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:8px!important;
+  min-width:0!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.sp-nfl-home-v2 .nfl-pro-opportunity{
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  border:1px solid #d9e1ea!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:0 1px 2px rgba(20,40,65,.045)!important;
+}
+.sp-nfl-home-v2 .nfl-detail{
+  margin:0!important;
+}
