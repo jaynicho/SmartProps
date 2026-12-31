@@ -165,3 +165,7 @@
 .nfl-compact-research .nfl-toolbar-status{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important}
 .nfl-compact-research .nfl-toolbar-status small{font-size:12px!important;color:#64748b!important}
 .nfl-compact-research .nfl-toolbar-status button{background:none!important;border:0!important;color:#2563eb!important;font-size:12px!important;font-weight:600!important;padding:5px 2px!important;cursor:pointer}
+
+.nfl-compact-research .nfl-toolbar-chip{display:flex;align-items:center;gap:5px;height:32px;padding:0 9px;position:relative;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#334155;font-size:12px;font-weight:600;cursor:pointer}
+.nfl-compact-research .nfl-toolbar-chip select{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0;cursor:pointer;font-size:16px!important}
+.nfl-compact-research .nfl-toolbar-chip:focus-within{outline:2px solid #2563eb}
