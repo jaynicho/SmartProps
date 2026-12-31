@@ -481,14 +481,9 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
 <div style={{fontSize:11,fontWeight:800,letterSpacing:".16em",color:"#b9d8ff"}}>SMARTPROPS / NFL · RESEARCH DESK</div>
 <h1 style={{fontSize:"clamp(25px,5vw,38px)",lineHeight:1.1,margin:"8px 0",color:"#fff"}}>Player prop research</h1>
 <p style={{fontSize:14,margin:"8px 0 0",color:"#dbeafe"}}>Matchups, defensive edges and player usage in one workspace.</p></header>
-      <div className="nfl-research-overview" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10,margin:"12px 0 18px"}}>
-        {[
-          ["Matchups",visibleGames.length],
-          ["Players",new Set(visibleMatchupResearch.map(r=>r.playerId)).size],
-          ["Qualified",visibleMatchupResearch.filter(r=>r.qualified).length],
-          ["Priced markets",visibleMatchupResearch.filter(r=>hasVerifiedFanDuelLine(r.fanDuelLine)).length]
-        ].map(([label,value])=><div key={label} style={{background:"#fff",border:"1px solid #dbe3ee",borderRadius:12,padding:"12px 10px",color:"#0f172a"}}><div style={{fontSize:11,fontWeight:700,color:"#475569",textTransform:"uppercase",letterSpacing:".04em"}}>{label}</div><strong style={{fontSize:25,color:"#1d4ed8"}}>{value}</strong></div>)}
-      </div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10,margin:"12px 0 18px"}}>
+{[["Matchups",visibleGames.length],["Players",new Set(visibleMatchupResearch.map(r=>r.playerId)).size],["Qualified",visibleMatchupResearch.filter(r=>r.qualified).length],["Priced markets",visibleMatchupResearch.filter(r=>hasVerifiedFanDuelLine(r.fanDuelLine)).length]].map(([label,value])=><div key={label} style={{background:"#fff",border:"1px solid #dbe3ee",borderLeft:"4px solid #2563eb",borderRadius:12,padding:14,color:"#0f172a",boxShadow:"0 2px 8px #0f172a0a"}}><div style={{fontSize:12,fontWeight:700,color:"#475569"}}>{label.toUpperCase()}</div><strong style={{fontSize:30,color:"#174e9b"}}>{value}</strong></div>)}
+</div>
       <div style={{display:"flex",gap:8,marginBottom:12}}>{["Today","Next"].map(value=><button type="button" key={value} aria-pressed={effectiveFilter===value} onClick={()=>setFilter(value)} style={{padding:"9px 15px",borderRadius:8,border:"1px solid #cbd5e1",background:effectiveFilter===value?"#dbeafe":"#fff",color:"#1e40af",fontWeight:700}}>{value==="Next"?"Upcoming":"Today"}</button>)}</div>
     </>}
     <section className="nfl-section" aria-label="NFL player research" style={view==="props"?{background:"#f1f5f9",border:"1px solid #cbd5e1",borderRadius:16,padding:14}:undefined}>
