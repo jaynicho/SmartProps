@@ -37,7 +37,7 @@ export default function NFLFieldZones({player,teamAbbreviation}) {
   const rows=active==="rushing"?[["end","End"],["tackle","Tackle"],["guard","Guard"],["unknown","Other"]]:bands;
   const btn=(v,label,current,set)=><button key={v} type="button" onClick={()=>set(v)} aria-pressed={current===v} style={{border:0,borderRadius:7,padding:"7px 10px",fontSize:12,fontWeight:800,background:current===v?"#0369a1":"#e2e8f0",color:current===v?"white":"#334155"}}>{label}</button>;
   return <section style={{marginTop:14,padding:14,border:"1px solid #cbd5e1",borderRadius:12,background:"#f8fafc",color:"#0f172a"}}>
-    <div style={{fontWeight:900,fontSize:18,color:"#075985"}}>NFL Field Zones</div>
+    <div style={{fontWeight:900,fontSize:18,color:"#075985"}}>{["RB","FB"].includes(player?.position)?"RUSHING SCOUTING & FIELD ZONES":"RECEIVING SCOUTING & FIELD ZONES"}</div>
     <div style={{fontSize:12,color:"#475569",margin:"3px 0 9px"}}>{player?.player} · {data?.meta?.season||""}</div>
     <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:8}}>{kinds.map(k=>btn(k,k[0].toUpperCase()+k.slice(1),active,setKind))}{["Season","L20"].map(w=>btn(w,w,window,setWindow))}</div>
     {!data?<div style={{fontSize:13}}>{failed?"Field-zone data is not available yet.":"Loading field zones…"}</div>:!sum?<div style={{fontSize:13}}>No verified {active} locations available for this player.</div>:<>
