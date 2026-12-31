@@ -94,7 +94,7 @@ export default function NFLDashboard({ view = "home" } = {}) {
   const [query, setQuery] = useState(""), [position, setPosition] = useState("All skill positions"), [defensePosition, setDefensePosition] = useState("RB"), [market, setMarket] = useState("rushingYards"), [defenseSort, setDefenseSort] = useState("TOUGHEST");
   const [filter, setFilter] = useState("Today");
   const [selectedGameId, setSelectedGameId] = useState("");
-  const [selectedProfileTeamId, setSelectedProfileTeamId] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-team")||"";}catch{return "";}});
+  const [selectedProfileTeamId, setSelectedProfileTeamId] = useState(()=>{if(view==="props")return "";try{return localStorage.getItem("smartprops-nfl-team")||"";}catch{return "";}});
 
   const [weatherByGame, setWeatherByGame] = useState({});
 
@@ -368,7 +368,7 @@ export default function NFLDashboard({ view = "home" } = {}) {
   if (loading && !data) return <div className="empty">Loading NFL schedule and player analytics…</div>;
   if (!data) return <section className="panel"><div className="eyebrow">NFL DATA</div><h2>NFL dashboard</h2><div className="note-box">{error || "NFL analytics are not available."}</div><button className="btn" onClick={load}><RefreshCw size={14}/> Retry</button></section>;
 
-if (selectedProfileTeamId && view !== "props") return <div className="nfl-dashboard nfl-team-profile-page"><NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} selectedTeamId={selectedProfileTeamId} onSelectTeam={setSelectedProfileTeamId} standalone onBackToMatchups={()=>{setSelectedProfileTeamId("");try{localStorage.removeItem("smartprops-nfl-team");localStorage.removeItem("smartprops-nfl-player");}catch{}}} /></div>;
+if (selectedProfileTeamId) return <div className="nfl-dashboard nfl-team-profile-page"><NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} selectedTeamId={selectedProfileTeamId} onSelectTeam={setSelectedProfileTeamId} standalone onBackToMatchups={()=>{setSelectedProfileTeamId("");try{localStorage.removeItem("smartprops-nfl-team");localStorage.removeItem("smartprops-nfl-player");}catch{}}} /></div>;
 
   return <div className="nfl-dashboard sp-nfl-home-v2 sp-home-v2">
     {view !== "props" && <header className="sp-home-welcome sp-home-welcome-compact"><div><span className="sp-v2-kicker">SMARTPROPS / NFL</span><h1>{effectiveFilter==="Next"?"Upcoming games":"Today's games"}</h1></div><span className="sp-home-date-inline">{dateFmt(new Date().toISOString())} <i>·</i> {visibleGames.length} games</span></header>}
