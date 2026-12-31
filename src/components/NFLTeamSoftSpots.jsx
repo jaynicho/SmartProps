@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { nflDvpTier } from "../lib/nflDvp.js";
 import "./NFLTeamSoftSpots.css";
 
 const POSITIONS = ["QB", "RB", "WR", "TE"];
@@ -47,7 +48,7 @@ export default function NFLTeamSoftSpots({ team, opponent, data, injuryData }) {
     <div className="nfl-softspot-heading"><span>DEFENSIVE MATCHUP</span><small>{team?.abbreviation || team?.name || "TEAM"} DEFENSE</small></div>
     {shown.length ? <div className="nfl-softspot-copy">
       {shown.map(item => <p key={item.position}>
-        <b>{item.position} vs {team?.abbreviation || team?.name}:</b> {item.rank <= 10 ? `ranked #${item.rank} of ${item.total} defenses (soft)` : `ranked #${item.rank} of ${item.total} in points allowed`} — approximately <b>{fmt(item.ppr)} PPR points allowed per game</b> ({item.sample ?? "—"} game sample). {opponent?.abbreviation || opponent?.name || "Opposing"} {item.position}s
+        <b>{item.position} vs {team?.abbreviation || team?.name}:</b> {nflDvpTier(item.rank, item.total) === "UNRANKED" ? `ranked #${item.rank} of ${item.total} in points allowed (rank pending)` : `ranked #${item.rank} of ${item.total} defenses (${nflDvpTier(item.rank, item.total).toLowerCase()})`} — approximately <b>{fmt(item.ppr)} PPR points allowed per game</b> ({item.sample ?? "—"} game sample). {opponent?.abbreviation || opponent?.name || "Opposing"} {item.position}s
       </p>)}
     </div> : <p className="nfl-softspot-muted">Position-based defensive data is not available for this team yet.</p>}
     {shown.length > 0 && <div className="nfl-softspot-foot">Season PPR allowed · #1 toughest · #21–32 soft</div>}

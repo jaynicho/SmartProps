@@ -153,3 +153,43 @@ test("ignores alternate lines when a main market line is supplied", () => {
   assert.equal(board.length,1);
   assert.equal(board[0].line,21.5);
 });
+
+
+test("live discovery board preserves #1 tough versus #30 soft DvP direction and ordering", () => {
+  const lines = {
+    events: [{
+      id: "rank-direction",
+      home_team: "Team B",
+      away_team: "Team A",
+      outcomes: [
+        { player: "Alpha Guard", market: "player_points", line: 22.5, odds: -110, side: "Over" },
+        { player: "Beta Forward", market: "player_rebounds", line: 8.5, odds: -110, side: "Over" },
+      ],
+    }],
+  };
+  // Keep defensive samples below the qualification threshold so both rows
+  // reach the board's final rank sort; this isolates rank direction itself.
+  const rankRows = [
+    ...makePositionDefense("PG", "Team B", 1, 0),
+    ...makePositionDefense("PF", "Team A", 30, 0),
+  ];
+  const balancedSeasonPlayers = seasonPlayers.map(player =>
+    player.player === "Beta Forward" ? { ...player, rebounds_l10: 10 } : player
+  );
+  const board = buildDiscoveryBoard({
+    odds: lines,
+    roster,
+    seasonPlayers: balancedSeasonPlayers,
+    positionDefense: rankRows,
+    playerPositions,
+  });
+
+  const tough = board.find(row => row.player === "Alpha Guard");
+  const soft = board.find(row => row.player === "Beta Forward");
+  assert.equal(tough.defense.rank, 1);
+  assert.equal(tough.weaknessLabel, "DVP RANK UNVERIFIED");
+  assert.equal(soft.defense.rank, 30);
+  assert.equal(soft.weaknessLabel, "DVP RANK UNVERIFIED");
+  assert.equal(board[0].player, "Beta Forward");
+  assert.equal(board[1].player, "Alpha Guard");
+});
