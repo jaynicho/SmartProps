@@ -1,6 +1,9 @@
 """Pure helpers for matching official NBA live boxscores to ESPN events."""
 from __future__ import annotations
 
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
 
 def _truthy(value):
     return value is True or str(value).strip().lower() in {"1", "true", "yes"}
@@ -16,11 +19,41 @@ def find_nba_game(scoreboard_payload, espn_event):
     espn_codes.discard("")
     if len(espn_codes) != 2:
         return None
+    event_date = None
+    raw_event_date = espn_event.get("date")
+    if raw_event_date:
+        try:
+            parsed = datetime.fromisoformat(str(raw_event_date).replace("Z", "+00:00"))
+            event_date = parsed.astimezone(ZoneInfo("America/New_York")).date()
+        except (TypeError, ValueError):
+            return None
+
     for game in games:
         home = str((game.get("homeTeam") or {}).get("teamTricode") or "").upper()
         away = str((game.get("awayTeam") or {}).get("teamTricode") or "").upper()
-        if {home, away} == espn_codes and game.get("gameId"):
-            return game
+        if {home, away} != espn_codes or not game.get("gameId"):
+            continue
+
+        # NBA's gameDateEst is the local Eastern calendar date. ESPN's
+        # timestamp is UTC, so convert it before comparing across midnight.
+        raw_game_date = game.get("gameDateEst") or game.get("gameDate") or game.get("gameTimeUTC")
+        if event_date is not None:
+            if not raw_game_date:
+                continue
+            try:
+                parsed_game_date = datetime.fromisoformat(str(raw_game_date).replace("Z", "+00:00"))
+                if parsed_game_date.tzinfo is not None:
+                    game_date = parsed_game_date.astimezone(ZoneInfo("America/New_York")).date()
+                else:
+                    game_date = parsed_game_date.date()
+            except (TypeError, ValueError):
+                try:
+                    game_date = datetime.strptime(str(raw_game_date)[:10], "%Y-%m-%d").date()
+                except ValueError:
+                    continue
+            if game_date != event_date:
+                continue
+        return game
     return None
 
 
