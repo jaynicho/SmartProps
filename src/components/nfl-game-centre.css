@@ -309,3 +309,34 @@
  .fg-home .fg-avatar{width:34px;height:34px}
  .fg-home .fg-match,.fg-home .fg-prop{padding:9px}
 }
+
+/* DvP summary + full-width mobile layout */
+.fg-centre,.fg-centre *{box-sizing:border-box}
+.fg-centre{width:100%;max-width:100%;margin-left:auto;margin-right:auto}
+.fg-dvp-summary{width:100%;margin:12px 0 14px;padding:12px;border:1px solid #dbe3ed;border-radius:14px;background:#fff}
+.fg-dvp-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:#172638;font-size:12px;font-weight:900;letter-spacing:.055em}
+.fg-dvp-heading small{color:#64748b;font-size:9px;letter-spacing:.04em}
+.fg-dvp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fg-dvp-grid article{min-width:0;padding:10px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}
+.fg-dvp-grid article>b{display:block;font-size:12px;color:#172638}
+.fg-dvp-rank,.fg-dvp-tough{display:inline-block;margin-top:5px;font-size:10px;font-weight:900;color:#047857}
+.fg-dvp-tough{color:#b45309}
+.fg-dvp-grid p{margin:6px 0;font-size:11px;line-height:1.4;color:#334155}
+.fg-dvp-grid article>small{display:block;font-size:10px;line-height:1.4;color:#475569}
+.fg-dvp-filters{display:flex;gap:6px;overflow-x:auto;padding:10px 0 1px;scrollbar-width:none}
+.fg-dvp-filters::-webkit-scrollbar{display:none}
+.fg-dvp-filters button{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 10px;background:#fff;color:#334155;font-size:10px;font-weight:800}
+.fg-dvp-filters button[aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.fg-section-title{width:100%;min-width:0}
+.fg-section-title label{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.fg-section-title label input{flex:0 0 auto;width:18px;height:18px;accent-color:#2563eb}
+.fg-props,.fg-prop{width:100%;min-width:0}
+@media(max-width:600px){
+ .fg-centre{padding-left:8px!important;padding-right:8px!important}
+ .fg-dvp-summary{padding:10px;margin-top:10px}
+ .fg-dvp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .fg-dvp-grid article{padding:9px}
+ .fg-dvp-grid p{font-size:10.5px}
+ .fg-dvp-grid article>small{font-size:9.5px}
+ .fg-section-title{gap:8px;flex-wrap:wrap}
+}

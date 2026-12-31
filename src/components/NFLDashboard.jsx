@@ -726,7 +726,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
         ).slice().sort((a,b)=>researchSort==="L5 production" ? (b.l5??-Infinity)-(a.l5??-Infinity) : researchSort==="Defensive rank" ? b.defenseRank-a.defenseRank : Number(b.qualified)-Number(a.qualified)||b.fallbackScore-a.fallbackScore);
         return <>
           <div className="nfl-research-controls">
-            <strong className="nfl-toolbar-heading">MATCHUP RESEARCH &amp; PROPS SEARCH</strong>
+            
             <div className="nfl-research-matchup-selector" style={{display:view==="home"?"none":"grid",gap:8}}>
             <div style={{fontSize:11,fontWeight:800,letterSpacing:".09em",color:"#475569"}}>MATCHUP SELECTOR</div>
             <div style={{display:"flex",flexWrap:"wrap",gap:7}}>
