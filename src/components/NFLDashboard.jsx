@@ -322,7 +322,8 @@ export default function NFLDashboard({ view = "home", onNavigate } = {}) {
             const receptionsPerGame = Number(player.windows?.L5?.receptions ?? player.season?.receptions ?? player.windows?.L5?.receptionsPerGame ?? 0);
             const carriesPerGame = Number(player.windows?.L5?.rushingAttempts ?? player.season?.rushingAttempts ?? player.windows?.L5?.carriesPerGame ?? 0);
             const safeNumber = value => Number.isFinite(value) ? value : 0;
-            const touchesPerGame = Number.isFinite(Number(player.windows?.L5?.touches ?? player.season?.touches)) ? Number(player.windows?.L5?.touches ?? player.season?.touches) : safeNumber(carriesPerGame) + safeNumber(receptionsPerGame);
+            const trackedTouches = player.windows?.L5?.touches ?? player.season?.touches;
+            const touchesPerGame = trackedTouches !== null && trackedTouches !== undefined && trackedTouches !== "" && Number.isFinite(Number(trackedTouches)) ? Number(trackedTouches) : safeNumber(carriesPerGame) + safeNumber(receptionsPerGame);
             const asPercent = value => Number.isFinite(value) ? (Math.abs(value) <= 1 ? value * 100 : value) : NaN;
             const snapSharePct = asPercent(snapShare), targetSharePct = asPercent(targetShare), routeParticipationPct = asPercent(routeParticipation), touchSharePct = asPercent(touchShare);
             const roleMetricAvailable = isBack
