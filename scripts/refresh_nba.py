@@ -1108,34 +1108,114 @@ def audit_team(tricode, lineup, source_error=None):
     }
 
 audit_games = []
-for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
+audit_skip_counts = defaultdict(int)
+audit_skip_samples = []
+scoreboard_events = snapshot.get("feeds", {}).get("scoreboard", {}).get("events", [])
+
+# The persisted snapshot intentionally normalizes ESPN's raw response:
+# competitor.team becomes a display-name string, homeAway becomes home_away,
+# and lineups live on the competition. Build an ID/name lookup from the
+# already-fetched team feed so the audit can consume that persisted schema.
+team_rows = snapshot.get("feeds", {}).get("teams", {}).get("teams", [])
+team_by_id = {
+    str(team.get("id") or ""): team
+    for team in team_rows
+    if isinstance(team, dict) and team.get("id")
+}
+team_by_name = {
+    clean_team_key(team.get("displayName") or team.get("name")): team
+    for team in team_rows
+    if isinstance(team, dict) and (team.get("displayName") or team.get("name"))
+}
+
+def audit_competitor_code(competitor):
+    raw_team = competitor.get("team")
+    if isinstance(raw_team, dict):
+        direct = raw_team.get("abbreviation") or raw_team.get("shortDisplayName")
+        if direct:
+            return canonical_tricode(direct)
+        team_id = str(raw_team.get("id") or competitor.get("id") or "")
+    else:
+        team_id = str(competitor.get("id") or "")
+    team = team_by_id.get(team_id) or team_by_name.get(clean_team_key(raw_team))
+    if team:
+        return canonical_tricode(team.get("abbreviation") or team.get("shortDisplayName"))
+    # Last-resort normalization for already-abbreviated team labels.
+    return canonical_tricode(raw_team)
+
+for event in scoreboard_events:
     competitions = event.get("competitions", [])
     if not competitions:
+        audit_skip_counts["no_competitions"] += 1
+        if len(audit_skip_samples) < 5:
+            audit_skip_samples.append({"event_id": event.get("id"), "reason": "no_competitions"})
         continue
     competition = competitions[0]
     competitors = competition.get("competitors", [])
     if len(competitors) != 2:
+        audit_skip_counts["competitor_count_not_two"] += 1
+        if len(audit_skip_samples) < 5:
+            audit_skip_samples.append({"event_id": event.get("id"), "reason": "competitor_count_not_two"})
         continue
-    by_side = {str(c.get("homeAway") or "").lower(): c for c in competitors}
-    home_comp = by_side.get("home")
-    away_comp = by_side.get("away")
+
+    by_side = {
+        str(row.get("homeAway") or row.get("home_away") or "").strip().lower(): row
+        for row in competitors
+    }
+    home_comp, away_comp = by_side.get("home"), by_side.get("away")
     if not home_comp or not away_comp:
+        audit_skip_counts["missing_home_away_markers"] += 1
+        if len(audit_skip_samples) < 5:
+            audit_skip_samples.append({
+                "event_id": event.get("id"),
+                "reason": "missing_home_away_markers",
+                "homeAway_values": [row.get("homeAway", row.get("home_away")) for row in competitors],
+                "competitor_team_values": [row.get("team") for row in competitors],
+            })
         continue
-    def tricode_for(competitor):
-        team = competitor.get("team") or {}
-        return str(team.get("abbreviation") or team.get("shortDisplayName") or "").upper()
-    home_code, away_code = tricode_for(home_comp), tricode_for(away_comp)
-    lineups = {str(row.get("team_id") or ""): row for row in competition.get("lineups", [])}
-    home_id = str(home_comp.get("id") or (home_comp.get("team") or {}).get("id") or "")
-    away_id = str(away_comp.get("id") or (away_comp.get("team") or {}).get("id") or "")
-    home_lineup, away_lineup = lineups.get(home_id, {}), lineups.get(away_id, {})
+
+    home_code, away_code = audit_competitor_code(home_comp), audit_competitor_code(away_comp)
+    raw_lineups = competition.get("lineups", [])
+    lineups_by_id = {
+        str(row.get("team_id") or ""): row
+        for row in raw_lineups
+        if isinstance(row, dict) and row.get("team_id")
+    }
+    lineups_by_name = {
+        clean_team_key(row.get("team")): row
+        for row in raw_lineups
+        if isinstance(row, dict) and row.get("team")
+    }
+
+    def lineup_for(competitor):
+        raw_team = competitor.get("team")
+        team_id = str((raw_team.get("id") if isinstance(raw_team, dict) else None) or competitor.get("id") or "")
+        return lineups_by_id.get(team_id) or lineups_by_name.get(clean_team_key(raw_team)) or {}
+
+    home_lineup, away_lineup = lineup_for(home_comp), lineup_for(away_comp)
     raw_date = event.get("date") or ""
     try:
         local_date = datetime.fromisoformat(raw_date.replace("Z", "+00:00")).astimezone(ZoneInfo("America/Toronto")).date().isoformat()
     except (TypeError, ValueError):
         local_date = LOCAL_NOW.date().isoformat()
-    state = str((event.get("status") or {}).get("type", {}).get("state") or "").lower()
-    nba_game = find_nba_game(nba_live_scoreboard, event) if state in ("in", "post") else None
+    raw_status = event.get("status")
+    if isinstance(raw_status, dict):
+        state = str((raw_status.get("type") or {}).get("state") or "").lower()
+        status_detail = str((raw_status.get("type") or {}).get("detail") or "")
+    else:
+        status_detail = str(raw_status or "")
+        normalized_status = status_detail.strip().lower()
+        state = "in" if any(token in normalized_status for token in ("in progress", "live", "halftime", "quarter")) else ("post" if any(token in normalized_status for token in ("final", "complete")) else "pre")
+    match_event = {
+        **event,
+        "competitions": [{
+            "competitors": [
+                {"team": {"abbreviation": home_code}},
+                {"team": {"abbreviation": away_code}},
+            ],
+        }],
+    }
+    nba_game = find_nba_game(nba_live_scoreboard, match_event) if state in ("in", "post") else None
     nba_game_id = str((nba_game or {}).get("gameId") or "") or None
     source = confirmed_source_by_event.get(str(event.get("id") or ""))
     if source == "NBA official live boxscore":
@@ -1155,7 +1235,7 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
         "matchKey": f"{local_date}_{away_code}@{home_code}",
         "espnGameId": str(event.get("id") or "") or None,
         "nbaGameId": nba_game_id,
-        "gameStatus": state or str((event.get("status") or {}).get("type", {}).get("detail") or "unknown"),
+        "gameStatus": state or status_detail or "unknown",
         "lineupGatePassed": gate_passed,
         "sourceUsed": source_used,
         "fallbackTried": fallback_tried,
@@ -1163,6 +1243,13 @@ for event in snapshot.get("feeds", {}).get("scoreboard", {}).get("events", []):
         "away": away_audit,
     })
 
+print(
+    "LINEUP AUDIT INPUT:",
+    "scoreboard_events=", len(scoreboard_events),
+    "games_built=", len(audit_games),
+    "skip_counts=", json.dumps(dict(audit_skip_counts), sort_keys=True),
+    "skip_samples=", json.dumps(audit_skip_samples, sort_keys=True),
+)
 audit_summary = {
     "gamesTotal": len(audit_games),
     "gamesConfirmed": sum(1 for game in audit_games if game["lineupGatePassed"]),
