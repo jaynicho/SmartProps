@@ -369,14 +369,10 @@ export default function NFLDashboard({ view = "home" } = {}) {
 
 if (selectedProfileTeamId && view !== "props") return <div className="nfl-dashboard nfl-team-profile-page"><NFLTeamProfiles data={data} propData={propData} injuryData={injuryData} selectedTeamId={selectedProfileTeamId} onSelectTeam={setSelectedProfileTeamId} standalone onBackToMatchups={()=>{setSelectedProfileTeamId("");try{localStorage.removeItem("smartprops-nfl-team");localStorage.removeItem("smartprops-nfl-player");}catch{}}} /></div>;
 
-  return <div className="nfl-dashboard sp-nfl-home-v2">
-    {view !== "props" && <header className="sp-nfl-home-header">
-      <div className="sp-nfl-home-kicker">SMARTPROPS · NFL RESEARCH</div>
-      <div className="sp-nfl-home-title-row"><div><h2>NFL Game Centre</h2><p>Matchups, player availability and matchup research in one place.</p></div><span className="sp-nfl-season-chip">{data?.meta?.season || "NFL"} SEASON</span></div>
-      <div className="sp-nfl-home-stats"><div><small>GAMES TODAY</small><b>{todayGames.length}</b></div><div><small>UPCOMING</small><b>{nextGames.length}</b></div><div><small>PLAYER RECORDS</small><b>{(data?.players || []).length}</b></div></div>
-    </header>}
-    {view !== "props" && <section className="nfl-section sp-nfl-schedule-section">
-      <div className="nfl-section-head"><div><div className="eyebrow">GAMES & MATCHUPS</div><h3>{effectiveFilter === "Next" ? "Upcoming games" : "Today's schedule"}</h3></div><span className="nfl-count">{todayGames.length} games today</span></div>
+  return <div className="nfl-dashboard sp-nfl-home-v2 sp-home-v2">
+    {view !== "props" && <header className="sp-home-welcome sp-home-welcome-compact"><div><span className="sp-v2-kicker">SMARTPROPS / NFL</span><h1>{effectiveFilter==="Next"?"Upcoming games":"Today's games"}</h1></div><span className="sp-home-date-inline">{dateFmt(new Date().toISOString())} <i>·</i> {visibleGames.length} games</span></header>}
+    {view !== "props" && <section className="nfl-section sp-nfl-schedule-section sp-home-section">
+      <div className="nfl-section-head sp-v2-section-head"><div><span className="sp-v2-kicker">LIVE & UPCOMING</span><h2>Game centre</h2></div><span className="sp-v2-count">{visibleGames.length} MATCHUPS</span></div>
       <div className="nfl-filters">
         {["Today","Next"].map(value=><button key={value} className={effectiveFilter===value?"active":""} onClick={()=>setFilter(value)}>{value==="Today"?"Today":"Upcoming"}</button>)}
       </div>
