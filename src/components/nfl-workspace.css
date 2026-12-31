@@ -108,3 +108,26 @@
 .sp-nfl-home-v2 .nfl-research-list{gap:10px!important}
 .sp-nfl-home-v2 .nfl-research-list .sp-research-card{box-shadow:none!important}
 .sp-nfl-home-v2 .nfl-section[aria-label="NFL player research"]{margin-top:18px!important}
+
+
+/* Shared design tokens for the NFL flat-card mobile layout. */
+:root {
+  --bg-canvas: #f3f5f8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --border-hairline: #e2e6ec;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-blue: #1d6feb;
+  --accent-blue-soft: #eff6ff;
+  --good-bg: #dcfce7;
+  --good-fg: #15803d;
+  --warn-bg: #fef3c7;
+  --warn-fg: #b45309;
+  --bad-bg: #fee2e2;
+  --bad-fg: #b91c1c;
+  --radius-card: 14px;
+  --radius-pill: 8px;
+}
+.sp-nfl-home-v2 .nfl-pro-chart-line-label{font-variant-numeric:tabular-nums}

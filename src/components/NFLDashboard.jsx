@@ -571,6 +571,74 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
         .sp-nfl-home-v2 .nfl-pro-opportunity{padding:9px!important}
         .sp-nfl-home-v2 .nfl-research-list .sp-research-card{padding:9px!important}
       }
+
+      /* Blueprint pass: one hairline border per standalone NFL card. */
+      .sp-nfl-home-v2{
+        --bg-canvas:#f3f5f8;--bg-surface:#fff;--bg-subtle:#f8fafc;
+        --border-hairline:#e2e6ec;--text-primary:#0f172a;--text-secondary:#475569;
+        --text-muted:#64748b;--accent-blue:#1d6feb;--accent-blue-soft:#eff6ff;
+        background:var(--bg-canvas)!important;padding:12px!important;box-sizing:border-box!important;
+        color:var(--text-primary)!important;overflow-x:clip!important;
+      }
+      .sp-nfl-home-v2 .nfl-section,.sp-nfl-home-v2 .nfl-game-card,
+      .sp-nfl-home-v2 .nfl-team-prop-group,.sp-nfl-home-v2 .nfl-card-team-slot,
+      .sp-nfl-home-v2 .nfl-studio-teams,.sp-nfl-home-v2 .nfl-intel-panels{
+        background:transparent!important;border:0!important;border-radius:0!important;
+        box-shadow:none!important;outline:0!important;padding:0!important;overflow:visible!important;
+      }
+      .sp-nfl-home-v2 .nfl-game-grid{display:grid!important;gap:14px!important}
+      .sp-nfl-home-v2 .nfl-game-meta{font-size:12px!important;color:var(--text-secondary)!important;line-height:1.3!important;padding:0 2px 7px!important}
+      .sp-nfl-home-v2 .nfl-matchup-title,.sp-nfl-home-v2 .nfl-market-table,
+      .sp-nfl-home-v2 .nfl-pro-opportunity,.sp-nfl-home-v2 .nfl-research-list .sp-research-card,
+      .sp-nfl-home-v2 .nfl-detail{
+        background:var(--bg-surface)!important;border:1px solid var(--border-hairline)!important;
+        border-radius:14px!important;box-shadow:none!important;
+      }
+      .sp-nfl-home-v2 .nfl-matchup-title{padding:12px!important;margin:0 0 10px!important}
+      .sp-nfl-home-v2 .nfl-matchup-title .nfl-weather-strip{
+        background:var(--bg-subtle)!important;border:0!important;border-radius:999px!important;
+        padding:5px 9px!important;margin:3px 0 0!important;gap:5px 9px!important;
+      }
+      .sp-nfl-home-v2 .nfl-market-table{padding:10px 12px!important;margin:0 0 10px!important}
+      .sp-nfl-home-v2 .nfl-market-head,.sp-nfl-home-v2 .nfl-market-team{
+        grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,.72fr))!important;gap:4px!important;
+      }
+      .sp-nfl-home-v2 .nfl-matchup-team-toggle{
+        display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;margin:9px 0!important;
+      }
+      .sp-nfl-home-v2 .nfl-matchup-team-toggle button{
+        min-width:0!important;min-height:32px!important;padding:6px 3px!important;
+        white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+        border:1px solid var(--border-hairline)!important;border-radius:8px!important;
+        font-size:9px!important;
+      }
+      .sp-nfl-home-v2 .nfl-pro-opportunity{gap:9px!important;padding:12px!important;margin:0 0 9px!important}
+      .sp-nfl-home-v2 .nfl-pro-player-head{grid-template-columns:38px minmax(0,1fr) auto!important;gap:7px 9px!important}
+      .sp-nfl-home-v2 .nfl-pro-player-avatar,.sp-nfl-home-v2 .nfl-pro-avatar-fallback{width:38px!important;height:38px!important}
+      .sp-nfl-home-v2 .nfl-pro-main-row{grid-template-columns:minmax(0,1.15fr) minmax(112px,1fr)!important;gap:10px!important}
+      .sp-nfl-home-v2 .nfl-pro-chart{height:72px!important;min-width:0!important;padding:14px 3px 14px!important;overflow:visible!important}
+      .sp-nfl-home-v2 .nfl-pro-chart-bars{position:relative!important;height:100%!important;display:flex!important;align-items:stretch!important;justify-content:space-between!important;gap:5px!important}
+      .sp-nfl-home-v2 .nfl-pro-chart-column{position:relative!important;display:flex!important;flex:1 1 0!important;min-width:0!important;height:100%!important;align-items:center!important;justify-content:flex-end!important}
+      .sp-nfl-home-v2 .nfl-pro-chart-bar{width:72%!important;max-width:20px!important;min-height:6px!important;border-radius:4px 4px 2px 2px!important}
+      .sp-nfl-home-v2 .nfl-pro-chart-line{border-top:1.5px dashed #64748b!important;z-index:3!important}
+      .sp-nfl-home-v2 .nfl-pro-chart-line-label{position:absolute!important;right:0!important;top:-13px!important;padding:0 3px!important;background:#fff!important;color:var(--text-secondary)!important;font-size:9px!important;font-weight:800!important;line-height:11px!important;z-index:4!important}
+      .sp-nfl-home-v2 .nfl-pro-hit-rates{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;scrollbar-width:none!important}
+      .sp-nfl-home-v2 .nfl-pro-hit-rates b{font-size:10px!important;padding:4px 7px!important;border-radius:999px!important}
+      .sp-nfl-home-v2 .nfl-pro-usage{margin-top:1px!important;font-size:11px!important;gap:5px 9px!important}
+      .sp-nfl-home-v2 .nfl-pro-analyze{margin-top:1px!important;width:100%!important;padding:8px 10px!important;border:1px solid #dbeafe!important;border-radius:10px!important;background:var(--accent-blue-soft)!important;color:var(--accent-blue)!important;font-size:12px!important}
+      .sp-nfl-home-v2 .nfl-detail{padding:9px 11px!important;margin:8px 0 0!important}
+      .sp-nfl-home-v2 .nfl-search-verified{font-size:12px!important;white-space:nowrap!important}
+      .sp-nfl-home-v2 .nfl-research-list{gap:9px!important}
+      .sp-nfl-home-v2 .nfl-research-list .sp-research-card{padding:12px!important;gap:8px!important}
+      .sp-nfl-home-v2 .nfl-research-list .sp-research-card-metrics>div{background:var(--bg-subtle)!important;border:0!important}
+      .sp-nfl-home-v2 .nfl-research-list .sp-research-card-action{background:var(--bg-subtle)!important;border:0!important}
+      @media(max-width:600px){
+        .sp-nfl-home-v2{padding:12px!important}
+        .sp-nfl-home-v2 .nfl-pro-main-row{grid-template-columns:minmax(0,1.05fr) minmax(108px,.95fr)!important}
+        .sp-nfl-home-v2 .nfl-pro-player-identity>b{font-size:14px!important}
+        .sp-nfl-home-v2 .nfl-pro-line-pill{font-size:16px!important}
+        .sp-nfl-home-v2 .nfl-matchup-team-toggle button{font-size:8px!important}
+      }
     `}</style>
     {view !== "props" && <section className="nfl-section sp-nfl-schedule-section sp-home-section">
       <div className="nfl-section-head sp-v2-section-head nfl-game-centre-head"><div><span className="sp-v2-kicker">NFL GAME DAY</span><h2>NFL Game Centre</h2></div>{(displayedGames[0]?.week ?? data?.meta?.week ?? data?.week) != null && <span className="nfl-week-pill">WEEK {displayedGames[0]?.week ?? data?.meta?.week ?? data?.week}</span>}</div>
@@ -644,7 +712,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
               
               <div className="nfl-card-team-slot">
                 
-                {rows.length ? rows.map(row=>{const playerValues=row.recentGameValues||[];const line=Number(row.fanDuelLine?.line);const l5=lineHitSummary(playerValues.slice(0,5),line);const l10=lineHitSummary(playerValues.slice(0,10),line);const seasonHits=lineHitSummary(playerValues,line);const chartValues=playerValues.slice(0,5).reverse();const chartMax=Math.max(1,line,...chartValues)*1.12;const lineTop=100-(line/chartMax*100);const openProfile=()=>{try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-market",row.marketKey);localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});};return <article className="nfl-pro-opportunity" key={row.playerId+"-"+row.marketKey}><div className="nfl-pro-player-head"><span className="nfl-pro-avatar-fallback" aria-hidden="true">{String(row.player||"").trim().split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join("").toUpperCase()||"—"}</span><img className="nfl-pro-player-avatar" src={"https://a.espncdn.com/i/headshots/nfl/players/full/"+row.playerId+".png"} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none";const fallback=e.currentTarget.previousElementSibling;if(fallback)fallback.style.display="grid";}}/><div className="nfl-pro-player-identity"><b>{row.player}</b><small>{row.position==="FB"?"RB":row.position} · <span className="nfl-team-color-name" style={{color:teamColor(row.team)}}>{row.team}</span> vs {row.opponent}</small></div><span className="nfl-market-pill">{row.market}</span><span className="nfl-dvp-badge" data-tier={row.defenseRank>=21?"soft":row.defenseRank>=11?"neutral":"tough"}>DvP #{row.defenseRank}/32 · {row.defenseRank>=21?"SOFT":row.defenseRank>=11?"MODERATE":"TOUGH"}</span></div><div className="nfl-pro-main-row"><div className="nfl-pro-main-values"><span className="nfl-pro-line-pill">OVER {row.fanDuelLine.line} · {Number(row.fanDuelLine.odds)>0?"+":""}{row.fanDuelLine.odds} <small>FANDUEL</small></span><div className="nfl-pro-hit-rates">{l5&&<b>{l5.pct}% ({l5.hits}/{l5.total} L5)</b>}{l10&&<b>{l10.pct}% ({l10.hits}/{l10.total} L10)</b>}{seasonHits&&<b>{seasonHits.pct}% Season</b>}</div></div><div className="nfl-pro-chart" data-prop-line={row.fanDuelLine.line} role="img" aria-label={"Last five game values versus this FanDuel line of "+row.fanDuelLine.line}><div className="nfl-pro-chart-bars">{chartValues.map((value,i)=><div className="nfl-pro-chart-column" key={i}><span className="nfl-pro-chart-bar" title={String(value)} data-hit={value>line?"hit":"miss"} style={{height:Math.max(6,value/chartMax*100)+"%"}}/><small>{fmt(value).replace(/\\.0$/,"")}</small></div>)}<span className="nfl-pro-chart-line" data-prop-line={row.fanDuelLine.line} title={"FanDuel line "+row.fanDuelLine.line} style={{top:lineTop+"%"}}/></div></div></div><div className="nfl-pro-usage">{(row.position==="RB"||row.position==="FB")?row.l3Share!==null&&<span>{row.l3Share.toFixed(1)}% Touch Share</span>:row.l3Share!==null&&<span>{row.l3Share.toFixed(1)}% Target Share</span>}{(row.position==="RB"||row.position==="FB")?<>{Number.isFinite(row.touchesPerGame)&&row.touchesPerGame>0&&<span>{fmt(row.touchesPerGame)} Touches/G</span>}{Number.isFinite(row.carriesPerGame)&&row.carriesPerGame>0&&<span>{fmt(row.carriesPerGame)} Rush/G</span>}</>:<>{Number.isFinite(row.targetsPerGame)&&row.targetsPerGame>0&&<span>{fmt(row.targetsPerGame)} Tgts/G</span>}{Number.isFinite(row.receptionsPerGame)&&row.receptionsPerGame>0&&<span>{fmt(row.receptionsPerGame)} Rec/G</span>}</>}</div><button type="button" className="nfl-pro-analyze" onClick={openProfile}>Tap to Analyze This Play →</button></article>;}) : <div className="nfl-card-unavailable">No eligible FanDuel Over at -200 or better is available.</div>}
+                {rows.length ? rows.map(row=>{const playerValues=row.recentGameValues||[];const line=Number(row.fanDuelLine?.line);const l5=lineHitSummary(playerValues.slice(0,5),line);const l10=lineHitSummary(playerValues.slice(0,10),line);const seasonHits=lineHitSummary(playerValues,line);const chartValues=playerValues.slice(0,5).reverse();const chartMax=Math.max(1,line,...chartValues)*1.12;const lineTop=100-(line/chartMax*100);const openProfile=()=>{try{localStorage.setItem("smartprops-nfl-player",String(row.playerId));localStorage.setItem("smartprops-nfl-market",row.marketKey);localStorage.setItem("smartprops-nfl-team",String(team.id));}catch{}setSelectedProfileTeamId(String(team.id));window.scrollTo({top:0,behavior:"instant"});};return <article className="nfl-pro-opportunity" key={row.playerId+"-"+row.marketKey}><div className="nfl-pro-player-head"><span className="nfl-pro-avatar-fallback" aria-hidden="true">{String(row.player||"").trim().split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join("").toUpperCase()||"—"}</span><img className="nfl-pro-player-avatar" src={"https://a.espncdn.com/i/headshots/nfl/players/full/"+row.playerId+".png"} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none";const fallback=e.currentTarget.previousElementSibling;if(fallback)fallback.style.display="grid";}}/><div className="nfl-pro-player-identity"><b>{row.player}</b><small>{row.position==="FB"?"RB":row.position} · <span className="nfl-team-color-name" style={{color:teamColor(row.team)}}>{row.team}</span> vs {row.opponent}</small></div><span className="nfl-market-pill">{row.market}</span><span className="nfl-dvp-badge" data-tier={row.defenseRank>=21?"soft":row.defenseRank>=11?"neutral":"tough"}>DvP #{row.defenseRank}/32 · {row.defenseRank>=21?"SOFT":row.defenseRank>=11?"MODERATE":"TOUGH"}</span></div><div className="nfl-pro-main-row"><div className="nfl-pro-main-values"><span className="nfl-pro-line-pill">OVER {row.fanDuelLine.line} · {Number(row.fanDuelLine.odds)>0?"+":""}{row.fanDuelLine.odds} <small>FANDUEL</small></span><div className="nfl-pro-hit-rates">{l5&&<b>{l5.pct}% ({l5.hits}/{l5.total} L5)</b>}{l10&&<b>{l10.pct}% ({l10.hits}/{l10.total} L10)</b>}{seasonHits&&<b>{seasonHits.pct}% Season</b>}</div></div><div className="nfl-pro-chart" data-prop-line={row.fanDuelLine.line} role="img" aria-label={"Last five game values versus this FanDuel line of "+row.fanDuelLine.line}><div className="nfl-pro-chart-bars">{chartValues.map((value,i)=><div className="nfl-pro-chart-column" key={i}><span className="nfl-pro-chart-bar" title={String(value)} data-hit={value>line?"hit":"miss"} style={{height:Math.max(6,value/chartMax*100)+"%"}}/><small>{fmt(value).replace(/\\.0$/,"")}</small></div>)}<span className="nfl-pro-chart-line" data-prop-line={row.fanDuelLine.line} title={"FanDuel line "+row.fanDuelLine.line} style={{top:lineTop+"%"}}/><span className="nfl-pro-chart-line-label" aria-hidden="true">LINE {row.fanDuelLine.line}</span></div></div></div><div className="nfl-pro-usage">{(row.position==="RB"||row.position==="FB")?row.l3Share!==null&&<span>{row.l3Share.toFixed(1)}% Touch Share</span>:row.l3Share!==null&&<span>{row.l3Share.toFixed(1)}% Target Share</span>}{(row.position==="RB"||row.position==="FB")?<>{Number.isFinite(row.touchesPerGame)&&row.touchesPerGame>0&&<span>{fmt(row.touchesPerGame)} Touches/G</span>}{Number.isFinite(row.carriesPerGame)&&row.carriesPerGame>0&&<span>{fmt(row.carriesPerGame)} Rush/G</span>}</>:<>{Number.isFinite(row.targetsPerGame)&&row.targetsPerGame>0&&<span>{fmt(row.targetsPerGame)} Tgts/G</span>}{Number.isFinite(row.receptionsPerGame)&&row.receptionsPerGame>0&&<span>{fmt(row.receptionsPerGame)} Rec/G</span>}</>}</div><button type="button" className="nfl-pro-analyze" onClick={openProfile}>Tap to Analyze This Play →</button></article>;}) : <div className="nfl-card-unavailable">No eligible FanDuel Over at -200 or better is available.</div>}
               </div>
               <details className="nfl-detail"><summary>Defensive matchup · {((index===0?home:away).abbreviation)||"Opponent"}</summary><NFLTeamSoftSpots team={team} opponent={index===0?home:away} data={data} injuryData={injuryData} /></details>
             </div>;
