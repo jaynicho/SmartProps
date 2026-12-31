@@ -1,0 +1,31 @@
+.fg-centre{--ink:#172638;--muted:#64748b;--border:#e2e6ec;--blue:#2563eb;color:var(--ink);background:#f3f5f8;padding:12px;border-radius:14px;display:grid;gap:12px;min-width:0;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+.fg-centre *{box-sizing:border-box}
+.fg-centre button{font:inherit;cursor:pointer}
+.fg-heading,.fg-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fg-heading strong{font-size:17px}.fg-heading>span,.fg-market{background:#eef1f5;color:#475569;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:600}
+.fg-tabs,.fg-games{display:flex;gap:7px;flex-wrap:wrap}
+.fg-tabs button,.fg-games button{border:0;border-radius:20px;background:#e7ebf1;color:#475569;padding:8px 14px;font-size:13px;font-weight:600}
+.fg-tabs button.active,.fg-games button.active{background:var(--blue);color:white}
+.fg-date{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:5px;text-transform:uppercase}
+.fg-games button{display:flex;align-items:center;gap:4px;padding:5px 8px;background:white;border:1px solid var(--border);font-size:12px}
+.fg-games button.active{background:#e8efff;color:#1d4ed8;border-color:#93b4fa}
+.fg-logo{width:24px;height:24px;object-fit:contain}
+.fg-info{background:#e9edf3;border-radius:12px;padding:12px;display:grid;gap:4px;font-size:12px;color:#475569}.fg-info b{color:#172638}.fg-info small{font-size:11px}
+.fg-match,.fg-prop{background:white;border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:0 1px 3px #1726380a;min-width:0}
+.fg-versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:2px 0 14px}
+.fg-team{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;color:var(--ink);padding:0}
+.fg-team .fg-logo{width:48px;height:48px}.fg-team strong{font-size:15px;text-transform:uppercase}.fg-team small,.fg-at{color:var(--muted);font-size:11px}.fg-at{font-size:18px;font-weight:700}
+.fg-odds{border-top:1px solid var(--border);padding-top:9px;display:grid;gap:7px}
+.fg-odds-head,.fg-odds-row{display:grid;grid-template-columns: .8fr 1.15fr .85fr .9fr 1fr;gap:3px;align-items:center;text-align:center;font-size:11px;font-variant-numeric:tabular-nums}
+.fg-odds-head{font-size:9px;color:var(--muted);font-weight:600}.fg-odds-head span:first-child,.fg-odds-row b:first-child{text-align:left}
+.fg-team-tabs button{font-size:11px;padding:7px 10px}.fg-section-title strong{font-size:12px;letter-spacing:.025em}.fg-section-title label{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:11px}.fg-section-title input{accent-color:var(--blue)}
+.fg-props{display:grid;gap:12px}.fg-player{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}.fg-avatar{width:44px;height:44px;flex:none;border-radius:50%;background:#e5e7eb;position:relative;overflow:hidden;display:grid;place-items:center;color:#475569;font-weight:700}.fg-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fg-identity{flex:1;min-width:110px;display:grid;gap:3px}.fg-identity strong{font-size:15px}.fg-identity small{font-size:12px;color:var(--muted)}.fg-market{font-size:10px;max-width:100%}
+.fg-dvp{font-size:10px;font-weight:700;padding:3px 6px;border-radius:5px;justify-self:start}.fg-dvp.soft,.fg-hits .good{background:#e4f6e9;color:#16703a}.fg-dvp.neutral{background:#fef3c7;color:#92400e}.fg-dvp.tough{background:#fee2e2;color:#991b1b}
+.fg-line{font-size:21px;color:#16803c;font-weight:750;margin:12px 0 8px}.fg-line small{font-size:13px;color:#334155;font-weight:600}
+.fg-hits,.fg-usage{display:flex;flex-wrap:wrap;gap:6px}.fg-hits span{background:#eef1f5;color:#475569;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.fg-chart{margin:12px 0}.fg-plot{position:relative;height:70px;display:flex;align-items:stretch;gap:7px}.fg-column{flex:1;display:flex;align-items:end;justify-content:center;min-width:0}.fg-bar{width:100%;border-radius:4px 4px 0 0}.fg-bar.hit{background:#22a65a}.fg-bar.miss{background:#e66b6b}.fg-threshold{position:absolute;left:0;right:0;border-top:1px dashed #64748b;z-index:1;pointer-events:none}.fg-threshold-label{position:absolute;right:0;transform:translateY(-100%);font-size:8px;color:#475569;background:#fff;z-index:2}.fg-values{display:flex;gap:7px;color:var(--muted);font-size:10px;text-align:center;margin-top:3px}.fg-values span{flex:1}
+.fg-usage{font-size:11px;color:var(--muted);margin:8px 0}.fg-usage span+span:before{content:"· ";color:#94a3b8}
+.fg-analyze{display:block;width:100%;border:0;border-radius:10px;background:#f1f4f8;color:#2563eb;padding:10px;font-size:13px!important;font-weight:650!important;margin-top:10px}
+.fg-empty{font-size:13px;color:var(--muted);margin:4px 0}.fg-intel{display:grid;gap:10px}.fg-intel>div{background:white;border:1px solid var(--border);border-radius:12px;padding:12px}
+@media(max-width:400px){.fg-centre{padding:10px}.fg-match,.fg-prop{padding:12px}.fg-player{gap:7px}.fg-market{font-size:9px}.fg-odds-head,.fg-odds-row{font-size:10px}.fg-odds-head{font-size:8px}}
