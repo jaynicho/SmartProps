@@ -155,7 +155,7 @@ export function buildRankedPropBoard({
 
       return {
         key: String(event.id) + "-" + index,
-        playerId: String(playerRoster.id),
+        playerId: String(playerRoster.id ?? playerRoster.player_id),
         player: player.player,
         team: playerTeam,
         position: playerRoster.position,
