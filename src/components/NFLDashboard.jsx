@@ -744,7 +744,7 @@ if (selectedProfileTeamId && (view !== "props" || researchProfileOpen)) return <
                 ["Sort",researchSort,setResearchSort,["Matchup","L5 production","Defensive rank"],ArrowDownWideNarrow]
               ].map(([label,value,set,options,Icon])=>{
                 const display = o => label==="Position"&&o==="All skill positions"?"All Skill":label==="Market"&&o==="All markets"?"All Markets":label==="Team"&&o==="All teams"?"All Teams":label==="Sort"?"Sort: "+(o==="Matchup"?"Best Value":o):MARKETS.find(m=>m.key===o)?.label||o;
-                return <details key={label} className="nfl-toolbar-chip"><summary aria-label={label+": "+display(value)}><Icon size={13}/>{display(value)}<ChevronDown size={12}/></summary><div className="nfl-toolbar-options">{options.map(o=><button key={o} type="button" aria-pressed={value===o} onClick={e=>{set(o);e.currentTarget.closest("details").open=false;}}>{display(o)}</button>)}</div></details>;
+                return <label key={label} className="nfl-toolbar-chip"><Icon size={13}/><span>{display(value)}</span><ChevronDown size={12}/><select aria-label={label} value={value} onChange={e=>set(e.target.value)}>{options.map(o=><option key={o} value={o}>{display(o)}</option>)}</select></label>;
               })}
             </div>
             {view!=="home"&&<label className="nfl-search-verified"><input type="checkbox" checked={pricedOnly} onChange={e=>setPricedOnly(e.target.checked)}/> Verified FanDuel lines only</label>}
