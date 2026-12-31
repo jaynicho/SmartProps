@@ -308,6 +308,7 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
   }
   const rows = games.flat();
   if (!completed.length || !rows.length) throw new Error("NFL analytics validation failed: ESPN returned no completed games or no parsed player statistics. Existing output was preserved.");
+  const weekByEvent = new Map(boards.flatMap((board, i) => (board.events || []).map(event => [String(event.id), i + 1])));
   const slateGames = events.map(event => {
     const competition = event.competitions?.[0] || {};
     const competitors = competition.competitors || [];
@@ -321,7 +322,7 @@ export async function syncNFLAnalytics({ season = YEAR, output = OUT } = {}) {
     });
     const status = event.status?.type || {};
     return {
-      id: String(event.id), date: event.date || null,
+      id: String(event.id), date: event.date || null, week: weekByEvent.get(String(event.id)) ?? null,
       name: event.name || event.shortName || "",
       status: status.detail || status.description || "Scheduled",
       statusState: status.state || "pre",
