@@ -5,6 +5,7 @@ import { useLiveProps } from "./hooks/useLiveProps";
 import { hitRate } from "./lib/analytics";
 import { dvpTier, normalizeDvpTeam, selectDvpMatchupSignals } from "./lib/dvpCalculator.js";
 import { buildDiscoveryBoard } from "./lib/discovery";
+import { resolveTeamLineup } from "./lib/lineupIntegrity";
 import DiscoveryBoard from "./components/DiscoveryBoard";
 import DataFreshness from "./components/DataFreshness";
 import UnifiedPlayerResearch from "./components/UnifiedPlayerResearch";
@@ -180,54 +181,14 @@ export default function App(){
     }).sort((a,b)=>Number(b.qualified)-Number(a.qualified)||b.score-a.score)[0]||null;
    };
    const teamLineup=team=>{
-    const teamId=roster.find(p=>p.team===team)?.team_id;
-    // The browser's live scoreboard does not consistently include lineups.
-    // Join the scheduled snapshot event (which contains the collector's
-    // summary/boxscore lineup data) to the live event by ESPN event ID.
+    const competitor=scoreCompetitors.find(c=>teamName(c)===team);
+    const teamId=String(competitor?.id||roster.find(p=>p.team===team)?.team_id||"");
     const scheduledEvent=(feeds.scoreboard?.events||[]).find(x=>String(x.id)===String(e.id));
-    const lineupRecords=[...(scheduledEvent?.competitions||[]),...(e.competitions||[])].flatMap(c=>c.lineups||[]);
-    const raw=lineupRecords.find(x=>teamId&&String(x.team_id)===String(teamId))
-      ||lineupRecords.find(x=>String(x.team||"").trim().toLowerCase()===String(team).trim().toLowerCase());
-    const empty={status:"Not announced",confirmed:[],expected:[]};
-    const age=Date.now()-Date.parse(snapshot?.updated_at||"");
-    if(!raw)return {...empty,reason:"Lineup data has not been collected for this game."};
-    if(!feeds.injuries?.ok)return {...empty,reason:"Injury report unavailable; starters are withheld."};
-    if(!Number.isFinite(age)||age>45*60*1000||age< -60000)return {...empty,reason:"Data refresh is overdue; starters are withheld."};
-    const injuryTeams=feeds.injuries.items||[];
-    const isUnavailable=x=>{
-     const status=String(x.status||x.type?.description||"").toLowerCase();
-     return ["out","inactive","suspend","doubtful","injured reserve"].some(token=>status.includes(token));
-    };
-    const entries=injuryTeams.flatMap(t=>t.injuries||[]);
-    const blocked=entries.filter(isUnavailable);
-    const ids=new Set(blocked.map(x=>String(x.athlete?.id||x.player_id||"")).filter(Boolean));
-    // Match names only within the same team. A league-wide name set can
-    // incorrectly remove a same-named player from another club.
-    const teamInjuryItems=injuryTeams.filter(t=>{
-     const injuryTeamId=String(t.team?.id||t.teamId||t.team_id||t.id||"");
-     return injuryTeamId&&teamId&&injuryTeamId===String(teamId);
+    return resolveTeamLineup({
+     currentEvent:scoreEvent,scheduledEvent,team,teamId,roster,
+     injuryItems:feeds.injuries?.items||[],injuriesAvailable:feeds.injuries?.ok===true,
+     snapshotUpdatedAt:snapshot?.updated_at
     });
-    const teamBlocked=teamInjuryItems.flatMap(t=>t.injuries||[]).filter(isUnavailable);
-    const normalizeAthleteName=value=>{
-     const plain=Array.from(String(value||"").normalize("NFKD").toLowerCase()).filter(ch=>{
-      const code=ch.codePointAt(0);return !(code>=768&&code<=879);
-     }).join("").replaceAll(".","").replaceAll(",","").replaceAll("'","");
-     const compact=plain.replaceAll(" ","");
-     return ["jr","sr","ii","iii","iv","v"].reduce((name,suffix)=>name.endsWith(suffix)?name.slice(0,-suffix.length):name,compact);
-    };
-    const names=new Set(teamBlocked.map(x=>normalizeAthleteName(x.athlete?.displayName||x.athlete?.fullName||x.name)).filter(Boolean));
-    const eligible=p=>{const id=String(p.id||p.player_id||"");return id? !ids.has(id): !names.has(normalizeAthleteName(p.name));};
-    const confirmed=(raw.confirmed||[]).filter(eligible);
-    const expected=(raw.expected||[]).filter(eligible);
-    if(raw.status==="Confirmed"&&confirmed.length===5)return {...raw,confirmed,expected:confirmed};
-    if(raw.status==="Expected"&&expected.length===5)return {...raw,confirmed:[],expected};
-    // Never hide a useful partial projection just because an ID mismatch or
-    // incomplete feed leaves fewer than five. Render the available names and
-    // explicit TBD slots; this remains Expected, never Confirmed.
-    const partial=(expected.length?expected:confirmed).slice(0,5);
-    if(partial.length)return {...raw,status:"Expected",confirmed:[],expected:partial,
-      reason:`Only ${partial.length} eligible projected players are available; remaining spots are TBD.`};
-    return {...empty,reason:"No eligible projected players are available from the current feeds."};
    };
    const provider=go.provider?.name||go.provider_name||"ESPN odds";
    return{id:e.id,away,home,awayScore,homeScore,scoreStatus,scoreState,scoreCompleted,provider,time:e.date?new Date(e.date).toLocaleTimeString("en-CA",{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}):"Time TBA",status:scoreStatus,total:validTotal?total:null,overOdds,underOdds,awaySpread,homeSpread,awaySpreadOdds,homeSpreadOdds,awayML:ao.moneyLine??ao.moneyline??go.away_team_odds_money_line??go.away_moneyline??null,homeML:ho.moneyLine??ho.moneyline??go.home_team_odds_money_line??go.home_moneyline??null,awayProj,homeProj,awayBest:bestFor(away,home),homeBest:bestFor(home,away),awayLineup:teamLineup(away),homeLineup:teamLineup(home)};
