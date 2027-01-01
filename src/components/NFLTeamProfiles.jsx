@@ -394,19 +394,20 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           const max=Math.max(1,...vals,activeLine!=null&&Number.isFinite(activeLine)?activeLine:0)*1.12;
           const min=Math.min(0,...vals);
           const range=max-min;
-          const width=Math.max(320,rows.length*30+42), height=210, left=32, bottom=174, top=15;
+          const width=Math.max(340,rows.length*42+48), height=240, left=36, bottom=194, top=20;
           const plot=bottom-top, step=(width-left-8)/Math.max(1,rows.length);
           const y=v=>bottom-(v-min)/range*plot;
           return <div className="nfl-real-game-chart" style={{display:"block",background:"#101d30",color:"#ffffff",WebkitTextFillColor:"#ffffff",borderRadius:10,padding:10,marginTop:10,width:"100%",boxSizing:"border-box",minHeight:220}}>
             <div style={{fontSize:13,fontWeight:800,color:"#ffffff",WebkitTextFillColor:"#ffffff",marginBottom:8}}>{statLabel(activeMarket)} · {rows.length} games</div>
             {rows.length ? <div style={{overflowX:"auto",width:"100%"}}>
-              <svg role="img" aria-label={statLabel(activeMarket)+" game log chart"} viewBox={`0 0 ${width} ${height}`} style={{display:"block",width:"100%",minWidth:Math.min(width,Math.max(290,rows.length*24+38)),height:"auto",background:"#101d30"}} xmlns="http://www.w3.org/2000/svg">
-                {[0,1,2,3,4].map(t=>{const v=min+range*t/4;return <g key={t}><line x1={left} x2={width-5} y1={y(v)} y2={y(v)} stroke="#34465e" strokeWidth="1"/><text x={left-4} y={y(v)+3} textAnchor="end" fontSize="9" fill="#cbd5e1">{Math.round(v)}</text></g>})}
-                {rows.map((g,k)=>{const v=Number(g[activeMarket]), x=left+k*step+step*.15, bar=Math.max(2,step*.7), base=y(0);return <g key={g.gameId||k}><rect x={x} y={Math.min(y(v),base)} width={bar} height={Math.max(2,Math.abs(base-y(v)))} rx="2" fill={activeLine!=null&&v>activeLine?"#fb923c":"#38bdf8"}/><text x={x+bar/2} y={Math.max(10,y(v)-3)} textAnchor="middle" fontSize="9" fontWeight="bold" fill="#ffffff">{v}</text><text x={x+bar/2} y={bottom+13} textAnchor="middle" fontSize="8" fill="#cbd5e1">{dateFmt(g.gameDate)}</text></g>})}
+              <svg role="img" aria-label={statLabel(activeMarket)+" game log chart"} viewBox={`0 0 ${width} ${height}`} style={{display:"block",width:"100%",minWidth:width,height:"auto",background:"#101d30"}} xmlns="http://www.w3.org/2000/svg">
+                {[0,1,2,3,4].map(t=>{const v=min+range*t/4;return <g key={t}><line x1={left} x2={width-5} y1={y(v)} y2={y(v)} stroke="#34465e" strokeWidth="1"/><text x={left-4} y={y(v)+3} textAnchor="end" fontSize="12" fill="#f1f5f9">{Math.round(v)}</text></g>})}
+                {rows.map((g,k)=>{const v=Number(g[activeMarket]), x=left+k*step+step*.15, bar=Math.max(2,step*.7), base=y(0);return <g key={g.gameId||k}><rect x={x} y={Math.min(y(v),base)} width={bar} height={Math.max(2,Math.abs(base-y(v)))} rx="2" fill={activeLine!=null&&v>activeLine?"#fb923c":"#38bdf8"}/><text x={x+bar/2} y={Math.max(10,y(v)-3)} textAnchor="middle" fontSize="12" fontWeight="bold" fill="#ffffff">{v}</text><text x={x+bar/2} y={bottom+13} textAnchor="middle" fontSize="11" fill="#f1f5f9">{dateFmt(g.gameDate)}</text></g>})}
+                {rows.length>1&&<polyline points={rows.map((g,k)=>`${left+k*step+step/2},${y(Number(g[activeMarket]))}`).join(" ")} fill="none" stroke="#60a5fa" strokeWidth="2.5" strokeLinejoin="round"/>}
                 {activeLine!=null&&Number.isFinite(activeLine)&&<line x1={left} x2={width-5} y1={y(activeLine)} y2={y(activeLine)} stroke="#d8b4fe" strokeWidth="2" strokeDasharray="5 3"/>}
               </svg>
             </div> : <div style={{padding:18,color:"#ffffff"}}>No game logs for this selection. Choose Season or another stat.</div>}
-            {activeLine!=null&&<div style={{fontSize:11,color:"#e9d5ff",WebkitTextFillColor:"#e9d5ff"}}>Dashed line: {activeLine} · {lineSource}</div>}
+            {activeLine!=null&&<div style={{fontSize:11,color:"#e9d5ff",WebkitTextFillColor:"#e9d5ff"}}>Blue: game trend · Dashed line: {activeLine} · {lineSource}</div>}
           </div>;
         })()}
       </div>
