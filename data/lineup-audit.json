@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2027-01-01T00:08:30.670116+00:00",
+  "generatedAt": "2027-01-01T01:30:11.956820+00:00",
   "slateDate": "2026-12-31",
   "summary": {
     "gamesTotal": 9,
-    "gamesConfirmed": 6,
-    "gamesPending": 3,
+    "gamesConfirmed": 8,
+    "gamesPending": 1,
     "gamesErrored": 0
   },
   "games": [
@@ -197,7 +197,7 @@
       "matchKey": "2026-12-31_BKN@SAC",
       "espnGameId": "401910231",
       "nbaGameId": null,
-      "gameStatus": "in",
+      "gameStatus": "post",
       "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
@@ -234,50 +234,74 @@
       "matchKey": "2026-12-31_LAL@NO",
       "espnGameId": "401910232",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "NO",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Trendon Watford",
+          "Derik Queen",
+          "Jalen Green",
+          "Bryce McGowens",
+          "Jeremiah Fears"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "LAL",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Jake LaRavia",
+          "Carson Cooper",
+          "Matisse Thybulle",
+          "Luka Doncic",
+          "Austin Reaves"
+        ],
+        "error": null
       }
     },
     {
       "matchKey": "2026-12-31_MIA@OKC",
       "espnGameId": "401910233",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "OKC",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Isaiah Hartenstein",
+          "Aday Mara",
+          "Alex Caruso",
+          "Shai Gilgeous-Alexander",
+          "Jared McCain"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "MIA",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Giannis Antetokounmpo",
+          "Myron Gardner",
+          "Bam Adebayo",
+          "Klay Thompson",
+          "Davion Mitchell"
+        ],
+        "error": null
       }
     },
     {
