@@ -1,0 +1,3772 @@
+{
+  "game_id": "401910230",
+  "game_date": "2026-12-31",
+  "source": "ESPN NBA Site API v2",
+  "events": [
+    {
+      "event_id": "401910230:7:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 7,
+      "period": 1,
+      "clock": "11:32",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes running layup (Kris Dunn assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:10:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 10,
+      "period": 1,
+      "clock": "11:00",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3112335",
+        "shooter_name": "Nikola Jokic",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -60.0,
+          "y": 20.0
+        },
+        "shot_event_index": 9
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ayo Dosunmu defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:12:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 12,
+      "period": 1,
+      "clock": "10:52",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 90.0,
+          "y": 270.0
+        },
+        "shot_event_index": 11
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:13:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 13,
+      "period": 1,
+      "clock": "10:48",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -60.0,
+        "y": 0.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 6-foot two point shot (Rudy Gobert assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:17:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 17,
+      "period": 1,
+      "clock": "10:27",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes running layup (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:20:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 20,
+      "period": 1,
+      "clock": "10:27",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Christian Braun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:21:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 21,
+      "period": 1,
+      "clock": "10:13",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -220.0,
+        "y": 60.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes 23-foot three point jumper (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:25:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 25,
+      "period": 1,
+      "clock": "9:37",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": -10.0
+        },
+        "shot_event_index": 24
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Christian Braun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:26:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 26,
+      "period": 1,
+      "clock": "9:31",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": 80.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes 9-foot running jump shot (Christian Braun assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:29:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 29,
+      "period": 1,
+      "clock": "9:14",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "teammate_id": "4431767",
+      "teammate_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Christian Braun makes dunk (Kris Dunn assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:36:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 36,
+      "period": 1,
+      "clock": "8:14",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3138196",
+        "shooter_name": "Cameron Johnson",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -50.0,
+          "y": 240.0
+        },
+        "shot_event_index": 35
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LaMelo Ball defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:38:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 38,
+      "period": 1,
+      "clock": "7:58",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 160.0,
+          "y": 180.0
+        },
+        "shot_event_index": 37
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LaMelo Ball offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:40:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 40,
+      "period": 1,
+      "clock": "7:51",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": -10.0
+        },
+        "shot_event_index": 39
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:42:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 42,
+      "period": 1,
+      "clock": "7:24",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "teammate_id": "4895758",
+      "teammate_name": "Cody Williams",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -230.0,
+        "y": 0.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cody Williams makes 23-foot three point jumper (Ayo Dosunmu assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:45:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 45,
+      "period": 1,
+      "clock": "6:49",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 60.0
+        },
+        "shot_event_index": 44
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:50:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 50,
+      "period": 1,
+      "clock": "6:37",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4592979",
+        "shooter_name": "Zyon Pullin",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 80.0,
+          "y": 230.0
+        },
+        "shot_event_index": 49
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kris Dunn defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:52:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 52,
+      "period": 1,
+      "clock": "6:22",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3112335",
+        "shooter_name": "Nikola Jokic",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 150.0,
+          "y": 180.0
+        },
+        "shot_event_index": 51
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ayo Dosunmu defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:57:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 57,
+      "period": 1,
+      "clock": "5:50",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 150.0,
+          "y": 190.0
+        },
+        "shot_event_index": 56
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:58:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 58,
+      "period": 1,
+      "clock": "5:33",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "teammate_id": "3934673",
+      "teammate_name": "Donte DiVincenzo",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -230.0,
+        "y": -10.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Donte DiVincenzo makes 23-foot three point jumper (Jaden McDaniels assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:59:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 59,
+      "period": 1,
+      "clock": "5:18",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -120.0,
+        "y": 80.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes 14-foot pullup jump shot (Kris Dunn assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:68:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 68,
+      "period": 1,
+      "clock": "4:51",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 0.0,
+          "y": 90.0
+        },
+        "shot_event_index": 67
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zyon Pullin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:69:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 69,
+      "period": 1,
+      "clock": "4:41",
+      "player_id": "3136196",
+      "player_name": "Trey Lyles",
+      "teammate_id": "4592979",
+      "teammate_name": "Zyon Pullin",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 40.0,
+        "y": 90.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Zyon Pullin makes 10-foot pullup jump shot (Trey Lyles assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:78:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 78,
+      "period": 1,
+      "clock": "3:59",
+      "player_id": "4432181",
+      "player_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4592979",
+        "shooter_name": "Zyon Pullin",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 60.0,
+          "y": 160.0
+        },
+        "shot_event_index": 77
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Julian Strawther defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:80:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 80,
+      "period": 1,
+      "clock": "3:40",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4431767",
+        "shooter_name": "Christian Braun",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -30.0,
+          "y": 150.0
+        },
+        "shot_event_index": 79
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zyon Pullin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:82:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 82,
+      "period": 1,
+      "clock": "3:30",
+      "player_id": "4433569",
+      "player_name": "Johni Broome",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3934673",
+        "shooter_name": "Donte DiVincenzo",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": -10.0
+        },
+        "shot_event_index": 81
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Johni Broome offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:84:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 84,
+      "period": 1,
+      "clock": "3:19",
+      "player_id": "4565698",
+      "player_name": "Bryce Hopkins",
+      "teammate_id": "4432181",
+      "teammate_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 40.0,
+        "y": 70.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Julian Strawther makes 8-foot driving floating jump shot (Bryce Hopkins assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:92:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 92,
+      "period": 1,
+      "clock": "2:58",
+      "player_id": "4433569",
+      "player_name": "Johni Broome",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Johni Broome offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:95:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 95,
+      "period": 1,
+      "clock": "2:53",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -150.0,
+          "y": 190.0
+        },
+        "shot_event_index": 94
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kris Dunn defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:96:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 96,
+      "period": 1,
+      "clock": "2:48",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "teammate_id": "3936299",
+      "teammate_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -160.0,
+        "y": 170.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamal Murray makes 23-foot running jump shot (Kris Dunn assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:98:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 98,
+      "period": 1,
+      "clock": "2:22",
+      "player_id": "4565698",
+      "player_name": "Bryce Hopkins",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 170.0,
+          "y": 180.0
+        },
+        "shot_event_index": 97
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bryce Hopkins defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:100:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 100,
+      "period": 1,
+      "clock": "2:08",
+      "player_id": "4277848",
+      "player_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -90.0,
+          "y": 130.0
+        },
+        "shot_event_index": 99
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marvin Bagley III offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:107:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 107,
+      "period": 1,
+      "clock": "1:40",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "4432181",
+      "teammate_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -170.0,
+        "y": 160.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Julian Strawther makes 24-foot three point jumper (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:108:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 108,
+      "period": 1,
+      "clock": "1:21",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -30.0,
+        "y": 120.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 12-foot pullup jump shot (Ayo Dosunmu assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:114:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 114,
+      "period": 1,
+      "clock": "48.9",
+      "player_id": "4433569",
+      "player_name": "Johni Broome",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -10.0,
+          "y": 40.0
+        },
+        "shot_event_index": 113
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Johni Broome offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:117:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 117,
+      "period": 1,
+      "clock": "48.0",
+      "player_id": "4433569",
+      "player_name": "Johni Broome",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4433569",
+        "shooter_name": "Johni Broome",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 116
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Johni Broome offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:118:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 118,
+      "period": 1,
+      "clock": "45.7",
+      "player_id": "4433569",
+      "player_name": "Johni Broome",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Johni Broome offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:119:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 119,
+      "period": 1,
+      "clock": "41.1",
+      "player_id": "3136196",
+      "player_name": "Trey Lyles",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -200.0,
+        "y": 140.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 24-foot three point jumper (Trey Lyles assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:121:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 121,
+      "period": 1,
+      "clock": "24.9",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 80.0
+        },
+        "shot_event_index": 120
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ayo Dosunmu defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:124:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 124,
+      "period": 1,
+      "clock": "13.8",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 180.0,
+          "y": 150.0
+        },
+        "shot_event_index": 123
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "LaMelo Ball defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:126:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 126,
+      "period": 1,
+      "clock": "0.1",
+      "player_id": "4277848",
+      "player_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": -10.0
+        },
+        "shot_event_index": 125
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marvin Bagley III defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:137:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 137,
+      "period": 2,
+      "clock": "11:35",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 10.0,
+          "y": 90.0
+        },
+        "shot_event_index": 136
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ayo Dosunmu defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:139:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 139,
+      "period": 2,
+      "clock": "11:26",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "3136196",
+        "shooter_name": "Trey Lyles",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 0.0,
+          "y": 230.0
+        },
+        "shot_event_index": 138
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kris Dunn defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:141:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 141,
+      "period": 2,
+      "clock": "11:17",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": -20.0
+        },
+        "shot_event_index": 140
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zyon Pullin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:143:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 143,
+      "period": 2,
+      "clock": "11:03",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "5061585",
+        "shooter_name": "Isaiah Evans",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 0.0
+        },
+        "shot_event_index": 142
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Johnson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:144:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 144,
+      "period": 2,
+      "clock": "10:51",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "2991139",
+      "teammate_name": "Kris Dunn",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kris Dunn makes 1-foot dunk (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:146:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 146,
+      "period": 2,
+      "clock": "10:30",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "3032976",
+        "shooter_name": "Rudy Gobert",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 10.0,
+          "y": -10.0
+        },
+        "shot_event_index": 145
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:148:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 148,
+      "period": 2,
+      "clock": "10:20",
+      "player_id": "3136196",
+      "player_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 130.0,
+          "y": 130.0
+        },
+        "shot_event_index": 147
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Trey Lyles defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:149:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 149,
+      "period": 2,
+      "clock": "10:14",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes running layup (Zyon Pullin assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:154:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 154,
+      "period": 2,
+      "clock": "10:00",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3138196",
+        "shooter_name": "Cameron Johnson",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 20.0,
+          "y": 160.0
+        },
+        "shot_event_index": 153
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zyon Pullin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:164:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 164,
+      "period": 2,
+      "clock": "8:59",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes driving layup (Zyon Pullin assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:166:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 166,
+      "period": 2,
+      "clock": "8:44",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3138196",
+        "shooter_name": "Cameron Johnson",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": -10.0
+        },
+        "shot_event_index": 165
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zyon Pullin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:168:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 168,
+      "period": 2,
+      "clock": "8:34",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -10.0,
+          "y": 70.0
+        },
+        "shot_event_index": 167
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:171:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 171,
+      "period": 2,
+      "clock": "8:17",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -20.0,
+          "y": 240.0
+        },
+        "shot_event_index": 170
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaden McDaniels defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:172:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 172,
+      "period": 2,
+      "clock": "8:09",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "teammate_id": "3032976",
+      "teammate_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rudy Gobert makes 1-foot dunk (Zyon Pullin assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:177:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 177,
+      "period": 2,
+      "clock": "7:50",
+      "player_id": "4895758",
+      "player_name": "Cody Williams",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3112335",
+        "shooter_name": "Nikola Jokic",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": -10.0
+        },
+        "shot_event_index": 176
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cody Williams defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:180:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 180,
+      "period": 2,
+      "clock": "7:30",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "3934673",
+        "shooter_name": "Donte DiVincenzo",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -120.0,
+          "y": 230.0
+        },
+        "shot_event_index": 179
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Johnson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:185:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 185,
+      "period": 2,
+      "clock": "7:12",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaden McDaniels defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:186:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 186,
+      "period": 2,
+      "clock": "6:54",
+      "player_id": "4895758",
+      "player_name": "Cody Williams",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -60.0,
+        "y": 30.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes 7-foot driving floating jump shot (Cody Williams assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:187:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 187,
+      "period": 2,
+      "clock": "6:39",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "teammate_id": "4433629",
+      "teammate_name": "Ryan Nembhard",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -80.0,
+        "y": 150.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ryan Nembhard makes 17-foot two point shot (Cameron Johnson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:189:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 189,
+      "period": 2,
+      "clock": "6:10",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 40.0,
+          "y": 80.0
+        },
+        "shot_event_index": 188
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:192:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 192,
+      "period": 2,
+      "clock": "5:53",
+      "player_id": "4895758",
+      "player_name": "Cody Williams",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3032976",
+        "shooter_name": "Rudy Gobert",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 191
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cody Williams offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:195:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 195,
+      "period": 2,
+      "clock": "5:31",
+      "player_id": "4565698",
+      "player_name": "Bryce Hopkins",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4565698",
+        "shooter_name": "Bryce Hopkins",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 20.0
+        },
+        "shot_event_index": 194
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Bryce Hopkins offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:200:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 200,
+      "period": 2,
+      "clock": "5:10",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4895758",
+        "shooter_name": "Cody Williams",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -240.0,
+          "y": -10.0
+        },
+        "shot_event_index": 199
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:202:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 202,
+      "period": 2,
+      "clock": "5:03",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 0.0,
+          "y": 50.0
+        },
+        "shot_event_index": 201
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:203:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 203,
+      "period": 2,
+      "clock": "4:41",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3936299",
+      "teammate_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": 140.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamal Murray makes 14-foot step back jumpshot (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:204:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 204,
+      "period": 2,
+      "clock": "4:25",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "teammate_id": "3032976",
+      "teammate_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 0.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rudy Gobert makes layup (Jaden McDaniels assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:206:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 206,
+      "period": 2,
+      "clock": "4:09",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 170.0,
+          "y": -10.0
+        },
+        "shot_event_index": 205
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaden McDaniels defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:218:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 218,
+      "period": 2,
+      "clock": "3:11",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "2991139",
+        "shooter_name": "Kris Dunn",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": 130.0,
+          "y": 20.0
+        },
+        "shot_event_index": 217
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jaden McDaniels defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:219:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 219,
+      "period": 2,
+      "clock": "3:05",
+      "player_id": "3934673",
+      "player_name": "Donte DiVincenzo",
+      "teammate_id": "4895758",
+      "teammate_name": "Cody Williams",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cody Williams makes running layup (Donte DiVincenzo assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:220:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 220,
+      "period": 2,
+      "clock": "2:51",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "teammate_id": "3936299",
+      "teammate_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 110.0,
+        "y": 130.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamal Murray makes 17-foot step back jumpshot (Kris Dunn assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:226:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 226,
+      "period": 2,
+      "clock": "2:37",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:243:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 243,
+      "period": 2,
+      "clock": "1:36",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4277848",
+        "shooter_name": "Marvin Bagley III",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 0.0,
+          "y": 80.0
+        },
+        "shot_event_index": 242
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:244:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 244,
+      "period": 2,
+      "clock": "1:22",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -20.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes 2-foot two point shot (Jaden McDaniels assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:245:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 245,
+      "period": 2,
+      "clock": "1:06",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 210.0,
+        "y": 160.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes 27-foot three point jumper (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:247:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 247,
+      "period": 2,
+      "clock": "41.1",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "teammate_id": "4431767",
+      "teammate_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Christian Braun makes 1-foot running dunk (Cameron Johnson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:249:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 249,
+      "period": 2,
+      "clock": "29.9",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 160.0,
+          "y": 190.0
+        },
+        "shot_event_index": 248
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jamal Murray defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:266:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 266,
+      "period": 3,
+      "clock": "11:13",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -180.0,
+          "y": 180.0
+        },
+        "shot_event_index": 265
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Johnson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:267:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 267,
+      "period": 3,
+      "clock": "11:07",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "teammate_id": "2991139",
+      "teammate_name": "Kris Dunn",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Kris Dunn makes running layup (Cameron Johnson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:269:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 269,
+      "period": 3,
+      "clock": "10:54",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": -50.0
+        },
+        "shot_event_index": 268
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Johnson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:271:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 271,
+      "period": 3,
+      "clock": "10:35",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "teammate_id": "3032976",
+      "teammate_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 10.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rudy Gobert makes 2-foot driving dunk (Jaden McDaniels assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:273:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 273,
+      "period": 3,
+      "clock": "10:20",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3138196",
+        "shooter_name": "Cameron Johnson",
+        "shot_zone": "Mid-Range",
+        "shot_location": {
+          "x": -120.0,
+          "y": 120.0
+        },
+        "shot_event_index": 272
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:274:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 274,
+      "period": 3,
+      "clock": "10:11",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 180.0,
+        "y": 170.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes 25-foot three point jumper (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:277:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 277,
+      "period": 3,
+      "clock": "9:50",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3112335",
+        "shooter_name": "Nikola Jokic",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 30.0,
+          "y": 110.0
+        },
+        "shot_event_index": 276
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:278:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 278,
+      "period": 3,
+      "clock": "9:34",
+      "player_id": "4895758",
+      "player_name": "Cody Williams",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 0.0,
+        "y": 20.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes layup (Cody Williams assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:280:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 280,
+      "period": 3,
+      "clock": "9:19",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": 10.0
+        },
+        "shot_event_index": 279
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jamal Murray offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:281:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 281,
+      "period": 3,
+      "clock": "9:17",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": 50.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes 5-foot floating jump shot (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:288:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 288,
+      "period": 3,
+      "clock": "8:25",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "teammate_id": "3936299",
+      "teammate_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -140.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jamal Murray makes 24-foot three pointer (Cameron Johnson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:291:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 291,
+      "period": 3,
+      "clock": "7:52",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 40.0,
+          "y": 0.0
+        },
+        "shot_event_index": 290
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ayo Dosunmu defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:293:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 293,
+      "period": 3,
+      "clock": "7:42",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4895758",
+        "shooter_name": "Cody Williams",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": -10.0
+        },
+        "shot_event_index": 292
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Christian Braun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:294:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 294,
+      "period": 3,
+      "clock": "7:27",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes two point shot (Nikola Jokic assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:296:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 296,
+      "period": 3,
+      "clock": "7:13",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": 10.0,
+          "y": 70.0
+        },
+        "shot_event_index": 295
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ayo Dosunmu offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:298:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 298,
+      "period": 3,
+      "clock": "7:10",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -40.0,
+          "y": 20.0
+        },
+        "shot_event_index": 297
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Ayo Dosunmu offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:299:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 299,
+      "period": 3,
+      "clock": "7:06",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4895758",
+      "teammate_name": "Cody Williams",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 230.0,
+        "y": 30.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cody Williams makes 22-foot three point jumper (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:305:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 305,
+      "period": 3,
+      "clock": "6:22",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 20.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 2-foot two point shot (Zyon Pullin assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:306:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 306,
+      "period": 3,
+      "clock": "6:02",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3138196",
+      "teammate_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 230.0,
+        "y": 0.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cameron Johnson makes 22-foot three point jumper (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:308:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 308,
+      "period": 3,
+      "clock": "5:45",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -50.0,
+          "y": 50.0
+        },
+        "shot_event_index": 307
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:315:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 315,
+      "period": 3,
+      "clock": "5:28",
+      "player_id": "3934673",
+      "player_name": "Donte DiVincenzo",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -200.0,
+        "y": 160.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 26-foot three point jumper (Donte DiVincenzo assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:316:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 316,
+      "period": 3,
+      "clock": "5:04",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "4432181",
+      "teammate_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -220.0,
+        "y": 0.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Julian Strawther makes 21-foot jumper (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:317:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 317,
+      "period": 3,
+      "clock": "4:48",
+      "player_id": "4431671",
+      "player_name": "Jaden McDaniels",
+      "teammate_id": "3032976",
+      "teammate_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rudy Gobert makes dunk (Jaden McDaniels assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:320:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 320,
+      "period": 3,
+      "clock": "4:14",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 30.0
+        },
+        "shot_event_index": 319
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Christian Braun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:321:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 321,
+      "period": 3,
+      "clock": "3:59",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "teammate_id": "4277848",
+      "teammate_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 30.0,
+        "y": 240.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Marvin Bagley III makes 24-foot three point jumper (Christian Braun assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:327:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 327,
+      "period": 3,
+      "clock": "3:31",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 160.0,
+          "y": 180.0
+        },
+        "shot_event_index": 326
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jamal Murray defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:330:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 330,
+      "period": 3,
+      "clock": "3:21",
+      "player_id": "4277848",
+      "player_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -10.0,
+          "y": 240.0
+        },
+        "shot_event_index": 329
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marvin Bagley III offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:332:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 332,
+      "period": 3,
+      "clock": "3:16",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -220.0,
+          "y": 100.0
+        },
+        "shot_event_index": 331
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zyon Pullin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:334:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 334,
+      "period": 3,
+      "clock": "3:10",
+      "player_id": "4433569",
+      "player_name": "Johni Broome",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4592979",
+        "shooter_name": "Zyon Pullin",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 30.0,
+          "y": -10.0
+        },
+        "shot_event_index": 333
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Johni Broome offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:338:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 338,
+      "period": 3,
+      "clock": "2:33",
+      "player_id": "4277848",
+      "player_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 0.0
+        },
+        "shot_event_index": 337
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marvin Bagley III defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:339:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 339,
+      "period": 3,
+      "clock": "2:27",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "teammate_id": "4431767",
+      "teammate_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 130.0,
+        "y": 200.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Christian Braun makes 24-foot running jump shot (Cameron Johnson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:351:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 351,
+      "period": 3,
+      "clock": "1:26",
+      "player_id": "3934673",
+      "player_name": "Donte DiVincenzo",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3138196",
+        "shooter_name": "Cameron Johnson",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 190.0,
+          "y": 140.0
+        },
+        "shot_event_index": 350
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Donte DiVincenzo defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:353:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 353,
+      "period": 3,
+      "clock": "1:19",
+      "player_id": "4433569",
+      "player_name": "Johni Broome",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4592979",
+        "shooter_name": "Zyon Pullin",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": 10.0
+        },
+        "shot_event_index": 352
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Johni Broome offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:356:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 356,
+      "period": 3,
+      "clock": "50.7",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "teammate_id": "4433569",
+      "teammate_name": "Johni Broome",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 100.0,
+        "y": 80.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Johni Broome makes 13-foot floating jump shot (Zyon Pullin assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:358:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 358,
+      "period": 3,
+      "clock": "30.5",
+      "player_id": "3136196",
+      "player_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4277848",
+        "shooter_name": "Marvin Bagley III",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 357
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Trey Lyles defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:363:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 363,
+      "period": 3,
+      "clock": "26.3",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cameron Johnson defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:365:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 365,
+      "period": 3,
+      "clock": "1.1",
+      "player_id": "4433569",
+      "player_name": "Johni Broome",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4277848",
+        "shooter_name": "Marvin Bagley III",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -10.0,
+          "y": 50.0
+        },
+        "shot_event_index": 364
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Johni Broome defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:373:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 373,
+      "period": 4,
+      "clock": "11:44",
+      "player_id": "4895758",
+      "player_name": "Cody Williams",
+      "teammate_id": "3136196",
+      "teammate_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 230.0,
+        "y": 0.0
+      },
+      "context_zone": "Right Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Trey Lyles makes 23-foot three point jumper (Cody Williams assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:375:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 375,
+      "period": 4,
+      "clock": "11:18",
+      "player_id": "4592979",
+      "player_name": "Zyon Pullin",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4565698",
+        "shooter_name": "Bryce Hopkins",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -50.0,
+          "y": 90.0
+        },
+        "shot_event_index": 374
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Zyon Pullin defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:378:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 378,
+      "period": 4,
+      "clock": "11:01",
+      "player_id": "4432181",
+      "player_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4895758",
+        "shooter_name": "Cody Williams",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 240.0,
+          "y": 0.0
+        },
+        "shot_event_index": 377
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Julian Strawther defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:381:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 381,
+      "period": 4,
+      "clock": "10:41",
+      "player_id": "4277848",
+      "player_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 380
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marvin Bagley III defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:398:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 398,
+      "period": 4,
+      "clock": "9:54",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "teammate_id": "4895758",
+      "teammate_name": "Cody Williams",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -220.0,
+        "y": -10.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cody Williams makes 22-foot three point jumper (Rudy Gobert assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:402:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 402,
+      "period": 4,
+      "clock": "9:14",
+      "player_id": "4277848",
+      "player_name": "Marvin Bagley III",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4397002",
+        "shooter_name": "Ayo Dosunmu",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -10.0,
+          "y": 100.0
+        },
+        "shot_event_index": 401
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Marvin Bagley III defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:403:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 403,
+      "period": 4,
+      "clock": "8:56",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "teammate_id": "4432181",
+      "teammate_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 150.0,
+        "y": 190.0
+      },
+      "context_zone": "Above the Break 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Julian Strawther makes 25-foot three point jumper (Kris Dunn assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:405:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 405,
+      "period": 4,
+      "clock": "8:38",
+      "player_id": "3136196",
+      "player_name": "Trey Lyles",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4895758",
+        "shooter_name": "Cody Williams",
+        "shot_zone": "Left Corner 3",
+        "shot_location": {
+          "x": -230.0,
+          "y": -30.0
+        },
+        "shot_event_index": 404
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Trey Lyles offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:407:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 407,
+      "period": 4,
+      "clock": "8:16",
+      "player_id": "4277848",
+      "player_name": "Marvin Bagley III",
+      "teammate_id": "4432181",
+      "teammate_name": "Julian Strawther",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -10.0,
+        "y": 120.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Julian Strawther makes 13-foot driving floating jump shot (Marvin Bagley III assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:413:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 413,
+      "period": 4,
+      "clock": "7:49",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes driving dunk (Rudy Gobert assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:415:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 415,
+      "period": 4,
+      "clock": "7:32",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4277848",
+        "shooter_name": "Marvin Bagley III",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -20.0,
+          "y": 50.0
+        },
+        "shot_event_index": 414
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Christian Braun offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:420:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 420,
+      "period": 4,
+      "clock": "7:21",
+      "player_id": "4432816",
+      "player_name": "LaMelo Ball",
+      "teammate_id": "4895758",
+      "teammate_name": "Cody Williams",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -10.0,
+        "y": 0.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cody Williams makes 1-foot dunk (LaMelo Ball assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:422:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 422,
+      "period": 4,
+      "clock": "7:02",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -140.0,
+          "y": 200.0
+        },
+        "shot_event_index": 421
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Kris Dunn offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:424:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 424,
+      "period": 4,
+      "clock": "6:57",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 190.0,
+          "y": 180.0
+        },
+        "shot_event_index": 423
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:434:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 434,
+      "period": 4,
+      "clock": "6:08",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4432816",
+        "shooter_name": "LaMelo Ball",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 20.0,
+          "y": 0.0
+        },
+        "shot_event_index": 433
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:436:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 436,
+      "period": 4,
+      "clock": "6:01",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4431767",
+        "shooter_name": "Christian Braun",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": -10.0,
+          "y": 10.0
+        },
+        "shot_event_index": 435
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:442:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 442,
+      "period": 4,
+      "clock": "5:42",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4592979",
+        "shooter_name": "Zyon Pullin",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 30.0,
+          "y": -10.0
+        },
+        "shot_event_index": 441
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:444:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 444,
+      "period": 4,
+      "clock": "5:32",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4432181",
+        "shooter_name": "Julian Strawther",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 160.0,
+          "y": 190.0
+        },
+        "shot_event_index": 443
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:455:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 455,
+      "period": 4,
+      "clock": "4:56",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "3032976",
+        "shooter_name": "Rudy Gobert",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 454
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:457:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 457,
+      "period": 4,
+      "clock": "4:40",
+      "player_id": "3934673",
+      "player_name": "Donte DiVincenzo",
+      "teammate_id": "4397002",
+      "teammate_name": "Ayo Dosunmu",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 10.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Ayo Dosunmu makes running layup (Donte DiVincenzo assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:458:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 458,
+      "period": 4,
+      "clock": "4:15",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -40.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes 6-foot floating jump shot (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:460:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 460,
+      "period": 4,
+      "clock": "4:02",
+      "player_id": "3138196",
+      "player_name": "Cameron Johnson",
+      "teammate_id": "4431767",
+      "teammate_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Christian Braun makes running dunk (Cameron Johnson assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:465:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 465,
+      "period": 4,
+      "clock": "3:32",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3112335",
+        "shooter_name": "Nikola Jokic",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -20.0,
+          "y": 40.0
+        },
+        "shot_event_index": 464
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:466:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 466,
+      "period": 4,
+      "clock": "3:15",
+      "player_id": "4397002",
+      "player_name": "Ayo Dosunmu",
+      "teammate_id": "4432816",
+      "teammate_name": "LaMelo Ball",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -230.0,
+        "y": 40.0
+      },
+      "context_zone": "Left Corner 3",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "LaMelo Ball makes 23-foot three point jumper (Ayo Dosunmu assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:472:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 472,
+      "period": 4,
+      "clock": "2:54",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:474:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 474,
+      "period": 4,
+      "clock": "2:30",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -60.0,
+        "y": 180.0
+      },
+      "context_zone": "Mid-Range",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes 19-foot jumper (Jamal Murray assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:477:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 477,
+      "period": 4,
+      "clock": "2:14",
+      "player_id": "4895758",
+      "player_name": "Cody Williams",
+      "teammate_id": "4431671",
+      "teammate_name": "Jaden McDaniels",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": -20.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Jaden McDaniels makes 1-foot two point shot (Cody Williams assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:482:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 482,
+      "period": 4,
+      "clock": "1:46",
+      "player_id": "4895758",
+      "player_name": "Cody Williams",
+      "teammate_id": "3032976",
+      "teammate_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 0.0,
+        "y": -10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rudy Gobert makes dunk (Cody Williams assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:484:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 484,
+      "period": 4,
+      "clock": "1:34",
+      "player_id": "3936299",
+      "player_name": "Jamal Murray",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "4431767",
+        "shooter_name": "Christian Braun",
+        "shot_zone": "Right Corner 3",
+        "shot_location": {
+          "x": 230.0,
+          "y": 0.0
+        },
+        "shot_event_index": 483
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Jamal Murray offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:486:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 486,
+      "period": 4,
+      "clock": "1:33",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Restricted Area",
+        "shot_location": {
+          "x": 0.0,
+          "y": -10.0
+        },
+        "shot_event_index": 485
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:488:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 488,
+      "period": 4,
+      "clock": "1:25",
+      "player_id": "4895758",
+      "player_name": "Cody Williams",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "In The Paint (Non-RA)",
+        "shot_location": {
+          "x": -60.0,
+          "y": 110.0
+        },
+        "shot_event_index": 487
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Cody Williams offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:493:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 493,
+      "period": 4,
+      "clock": "1:25",
+      "player_id": "4431767",
+      "player_name": "Christian Braun",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": null,
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Christian Braun defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:495:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 495,
+      "period": 4,
+      "clock": "1:08",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "3936299",
+        "shooter_name": "Jamal Murray",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -160.0,
+          "y": 190.0
+        },
+        "shot_event_index": 494
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:496:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 496,
+      "period": 4,
+      "clock": "56.5",
+      "player_id": "2991139",
+      "player_name": "Kris Dunn",
+      "teammate_id": "3112335",
+      "teammate_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "context_location": {
+        "x": -40.0,
+        "y": 40.0
+      },
+      "context_zone": "In The Paint (Non-RA)",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Nikola Jokic makes 6-foot floating jump shot (Kris Dunn assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:497:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 497,
+      "period": 4,
+      "clock": "42.9",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "teammate_id": "4895758",
+      "teammate_name": "Cody Williams",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 0.0,
+        "y": 40.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Cody Williams makes 4-foot driving floating jump shot (Rudy Gobert assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:500:rebound",
+      "event_type": "rebound",
+      "rebound_type": "offensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 500,
+      "period": 4,
+      "clock": "32.4",
+      "player_id": "3032976",
+      "player_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "missed_shot_context": {
+        "shooter_id": "4431671",
+        "shooter_name": "Jaden McDaniels",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": -10.0,
+          "y": 280.0
+        },
+        "shot_event_index": 499
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Rudy Gobert offensive rebound",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:507:assist",
+      "event_type": "assist",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 507,
+      "period": 4,
+      "clock": "24.2",
+      "player_id": "3934673",
+      "player_name": "Donte DiVincenzo",
+      "teammate_id": "3032976",
+      "teammate_name": "Rudy Gobert",
+      "team": "MIN",
+      "opponent": "DEN",
+      "context_location": {
+        "x": 10.0,
+        "y": 10.0
+      },
+      "context_zone": "Restricted Area",
+      "location_semantics": "assisted_shot_location_not_passer_location",
+      "source_event_text": "Rudy Gobert makes 2-foot two point shot (Donte DiVincenzo assists)",
+      "source": "ESPN NBA Site API v2"
+    },
+    {
+      "event_id": "401910230:512:rebound",
+      "event_type": "rebound",
+      "rebound_type": "defensive",
+      "game_id": "401910230",
+      "game_date": "2026-12-31",
+      "event_index": 512,
+      "period": 4,
+      "clock": "7.3",
+      "player_id": "3112335",
+      "player_name": "Nikola Jokic",
+      "team": "DEN",
+      "opponent": "MIN",
+      "missed_shot_context": {
+        "shooter_id": "3032976",
+        "shooter_name": "Rudy Gobert",
+        "shot_zone": "Above the Break 3",
+        "shot_location": {
+          "x": 140.0,
+          "y": 200.0
+        },
+        "shot_event_index": 511
+      },
+      "location_semantics": "missed_shot_context_not_rebounder_location",
+      "source_event_text": "Nikola Jokic defensive rebound",
+      "source": "ESPN NBA Site API v2"
+    }
+  ]
+}
