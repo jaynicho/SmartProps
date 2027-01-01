@@ -609,7 +609,7 @@ function WRCompsCard({rows,recRows,opponent,line}) {
           const positive=row.diffPct!==null&&row.diffPct>=0;
           const badgeBg=row.diffPct===null?"#334155":positive?"rgba(22,163,74,.18)":"rgba(220,38,38,.18)";
           const badgeColor=row.diffPct===null?"#94A3B8":positive?"#4ADE80":"#F87171";
-          const logo=opponentLogoUrl(row.team);
+          const logo=teamLogoUrl({abbreviation:row.team});
           return <tr key={row.date+"-"+row.team+"-"+row.player+"-"+index}>
             <td style={{...td,color:"#94A3B8",fontSize:10}}>{dateLabel(row.date)}</td>
             <td style={td}><span style={{display:"inline-flex",alignItems:"center",gap:3,minWidth:0}}>
