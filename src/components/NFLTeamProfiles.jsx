@@ -480,6 +480,21 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           <label className="nfl-chart-line" style={{...metricCard,padding:"9px 11px",fontSize:10,fontWeight:900,color:"#0369a1"}}>YOUR LINE<input type="number" step="0.5" min="0" value={manualLine} onChange={e=>setManualLine(e.target.value)} placeholder={fdLine?.line!=null?String(fdLine.line):"Enter line"} style={{display:"block",width:"100%",boxSizing:"border-box",marginTop:5,padding:"9px",border:"1px solid #94a3b8",borderRadius:7,background:"#fff",color:"#0f172a",fontSize:16}}/><button type="button" onClick={()=>setManualLine("")} style={{display:"block",width:"100%",marginTop:6,padding:"7px 8px",border:"1px solid #93c5fd",borderRadius:7,background:"#eff6ff",color:"#075985",fontWeight:900,fontSize:11}}>USE FANDUEL LINE</button></label>
         </div>
 
+        <div style={{marginTop:14,background:"#ffffff",border:"1px solid #cbd5e1",borderRadius:10,padding:8,color:"#0f172a"}}>
+          {(()=>{
+            const rows=chartGames.filter(g=>g[activeMarket]!=null&&g[activeMarket]!==""&&Number.isFinite(Number(g[activeMarket]))).slice(0,chartWindow==="L5"?5:chartWindow==="L10"?10:20).reverse();
+            if(!rows.length)return <div style={{padding:16,color:"#475569"}}>No game logs available for this selection.</div>;
+            const vals=rows.map(g=>Number(g[activeMarket]));
+            const peak=Math.max(1,...vals,activeLine!==null&&Number.isFinite(activeLine)?activeLine:0);
+            const max=Math.ceil(peak/4)*4, top=18, bottom=160, left=32, right=350, step=(right-left)/rows.length;
+            const y=v=>bottom-v/max*(bottom-top);
+            return <svg viewBox="0 0 360 200" style={{display:"block",width:"100%",height:"auto",overflow:"visible"}} role="img" aria-label={"Performance chart for "+statLabel(activeMarket)}>
+              {[0,1,2,3,4].map(i=><g key={i}><line x1={left} x2={right} y1={y(i*max/4)} y2={y(i*max/4)} stroke="#cbd5e1" strokeWidth="0.8"/><text x={left-5} y={y(i*max/4)+3} textAnchor="end" fontSize="10" fill="#334155">{i*max/4}</text></g>)}
+              {rows.map((g,i)=>{const v=vals[i],x=left+step*i+step*.15,w=step*.7,hit=activeLine!==null&&v>activeLine,push=activeLine!==null&&v===activeLine;return <g key={g.gameId||i}><title>{g.gameDate} · {g.opponentName||g.opponent||"Opponent"} · {v}</title><rect x={x} y={y(v)} width={w} height={Math.max(1,bottom-y(v))} rx="3" fill={activeLine===null?"#0284c7":push?"#64748b":hit?"#16a34a":"#dc2626"}/><text x={x+w/2} y={Math.max(10,y(v)-4)} textAnchor="middle" fontSize="9" fontWeight="700" fill="#0f172a">{v}</text><text x={x+w/2} y="174" textAnchor="middle" fontSize={rows.length>10?7:9} fill="#334155">{String(g.opponentAbbreviation||g.opponent||g.opponentName||"").slice(0,3).toUpperCase()}</text><text x={x+w/2} y="187" textAnchor="middle" fontSize={rows.length>10?6:8} fill="#475569">{g.gameDate?new Date(g.gameDate).toLocaleDateString("en-US",{month:"numeric",day:"numeric",timeZone:"America/Toronto"}):""}</text></g>})}
+              {activeLine!==null&&Number.isFinite(activeLine)?<g><line x1={left} x2={right} y1={y(activeLine)} y2={y(activeLine)} stroke="#7c3aed" strokeWidth="1.8" strokeDasharray="5 3"/><text x={right} y={Math.max(10,y(activeLine)-4)} textAnchor="end" fontSize="9" fontWeight="700" fill="#6d28d9">LINE {activeLine}</text></g>:null}
+            </svg>;
+          })()}
+        </div>
           <div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:11,color:"#475569"}}><span>● Game result</span><span style={{color:"#6d28d9"}}>┄ FanDuel / custom line</span><span>Opponent logos shown under each game</span></div>
         </div>
         <div style={{marginTop:14}}>
