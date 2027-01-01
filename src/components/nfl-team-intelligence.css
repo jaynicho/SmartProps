@@ -328,3 +328,49 @@ body:has(#nfl-team-profiles){background:#0b1422!important;color:#edf4ff!importan
 #nfl-team-profiles #nfl-player-profile .nfl-rebuilt-chart button[aria-pressed=true] {
   background:#2563eb!important; color:#fff!important;
 }
+
+
+/* WR Similar Performances: iPhone legibility and Safari text-fill fix.
+   The parent research shell uses WebKit text rendering; explicitly reset it
+   inside this independently styled dark card so inline light text stays visible. */
+#nfl-team-profiles .nfl-wr-similar-card,
+#nfl-team-profiles .nfl-wr-similar-card * {
+  -webkit-text-fill-color: currentColor !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card {
+  color: #f8fafc !important;
+  background: #141a24 !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card th {
+  color: #a8b6c9 !important;
+  font-size: 10px !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card td {
+  color: #eaf1fb !important;
+  font-size: 11px !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card td:first-child {
+  color: #c3d0df !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card td:nth-child(2) {
+  color: #dbe6f3 !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card td:nth-child(3) {
+  color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card td:nth-child(4) {
+  color: #dbeafe !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card td:nth-child(5) {
+  color: #ffffff !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card button {
+  -webkit-text-fill-color: currentColor !important;
+}
+@media(max-width:430px) {
+  #nfl-team-profiles .nfl-wr-similar-card { padding: 12px !important; }
+  #nfl-team-profiles .nfl-wr-similar-card td { padding: 10px 2px !important; }
+  #nfl-team-profiles .nfl-wr-similar-card th { padding: 9px 2px !important; }
+}
