@@ -84,7 +84,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const [activePosition,setActivePosition] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-position")||"RB";}catch{return "QB";}});
   useEffect(()=>{try{localStorage.setItem("smartprops-nfl-market",market);localStorage.setItem("smartprops-nfl-chart-window",chartWindow);localStorage.setItem("smartprops-nfl-position",activePosition);}catch{}},[market,chartWindow,activePosition]);
   const [manualLine,setManualLine] = useState("");
-  const [shareMetric,setShareMetric] = useState("rushingAttempts");
+  const [shareMetric,setShareMetric] = useState("targets");
   const [shareWindow,setShareWindow] = useState("Season");
   const [sharePosition,setSharePosition] = useState("All");
   const [shareVisibleCount,setShareVisibleCount] = useState(5);
@@ -494,62 +494,42 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         </div>}
       </div>
       <NFLFieldZones key={player.playerId} player={player} teamAbbreviation={selectedTeam?.abbreviation} />
-      <div className="nfl-opportunity-share" style={{...sectionCard,padding:12,minWidth:0,boxSizing:"border-box",background:"#101d30",border:"1px solid #40536d",borderRadius:12,color:"#f8fafc",WebkitTextFillColor:"#f8fafc"}}>
-        <div style={{fontWeight:950,color:"#f8fafc",fontSize:18,letterSpacing:".04em"}}>OPPORTUNITY SHARE</div>
-        <div style={{fontSize:12,color:"#cbd5e1",margin:"4px 0 8px"}}>{teamName} · Team usage</div>
-        <details style={{margin:"2px 0 8px",fontSize:12,color:"#475569"}}>
-          <summary style={{display:"inline-flex",alignItems:"center",gap:5,cursor:"pointer",fontWeight:800,color:"#93c5fd",padding:"5px 0",listStyle:"none"}}>How to read <span aria-hidden="true">⌄</span></summary>
-          <div style={{background:"#eef2f6",borderRadius:8,padding:"10px 11px",marginTop:5,lineHeight:1.5}}>
-            <div style={{fontWeight:900,color:"#075985",fontSize:12,marginBottom:4}}>HOW TO READ OPPORTUNITY SHARE</div>
-            This shows who gets the team's share of {shareMetric==="targets"?"targets":"rushing attempts"}. The higher a player's share, the bigger their piece of the team's workload.
-            <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:"7px 12px",marginTop:8,paddingTop:8,borderTop:"1px solid #cbd5e1"}}>
-              <div><b>SHARE %</b><br/>How much of the team's total belongs to this player.</div>
-              <div><b>AVG</b><br/>Player's average per game.</div>
-              <div><b>TOTAL</b><br/>Player's combined {shareMetric==="targets"?"targets":"rushing attempts"}.</div>
-              <div><b>GP</b><br/>Games with recorded data.</div>
-            </div>
-            <div style={{marginTop:8,background:"#fff",borderRadius:7,padding:"7px 8px",color:"#1e40af"}}><b>Example:</b> 25% share = this player accounts for about 1 out of every 4 recorded team {shareMetric==="targets"?"targets":"rushing attempts"} in the selected period.</div>
-            <div style={{marginTop:7,fontSize:11,color:"#475569"}}>This measures workload and involvement. It does not predict yards, touchdowns, or guarantee a prop will hit.</div>
-          </div>
-        </details>
-        <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)",alignItems:"center",columnGap:5,width:"100%",maxWidth:"100%",minWidth:0,boxSizing:"border-box",paddingBottom:3,marginBottom:8,overflow:"visible"}}>
-          <div style={{display:"flex",alignItems:"center",gap:2,width:"100%",minWidth:0}}>
-            {["All","WR","RB","TE"].map(v=><button key={v} type="button" aria-pressed={sharePosition===v} onClick={()=>setSharePosition(v)} style={{flex:"1 1 0",minWidth:0,minHeight:38,padding:"5px 2px",border:0,borderRadius:7,background:sharePosition===v?"#f97316":"#24344a",color:"#ffffff",fontWeight:850,fontSize:11,lineHeight:1.2,touchAction:"manipulation"}}>{v}</button>)}
-          </div>
-          <div style={{display:"flex",alignItems:"center",gap:2,width:"100%",minWidth:0}}>
-            {[["L3","L3"],["L6","L6"],["L10","L10"],["Season","SZN"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareWindow===v} onClick={()=>setShareWindow(v)} style={{flex:"1 1 0",minWidth:0,padding:"5px 2px",border:0,borderRadius:7,background:shareWindow===v?"#c2410c":"#24344a",color:shareWindow===v?"white":"#e2e8f0",fontWeight:800,fontSize:11,lineHeight:1.2,minHeight:38,touchAction:"manipulation"}}>{l}</button>)}
-          </div>
-          <div style={{display:"flex",alignItems:"center",gap:2,width:"100%",minWidth:0}}>
-            {[["rushingAttempts","Rushing"],["targets","Targets"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareMetric===v} onClick={()=>setShareMetric(v)} style={{flex:"1 1 0",minWidth:0,padding:"5px 2px",border:0,borderRadius:7,background:shareMetric===v?"#c2410c":"#24344a",color:shareMetric===v?"white":"#e2e8f0",fontWeight:800,fontSize:11,lineHeight:1.2,minHeight:38,touchAction:"manipulation"}}>{l}</button>)}
-          </div>
+      <div className="nfl-opportunity-share" style={{background:"#101d30",border:"1px solid #40536d",borderRadius:12,padding:12,color:"#f8fafc",WebkitTextFillColor:"#f8fafc",fontVariantNumeric:"tabular-nums",minWidth:0,boxSizing:"border-box"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+          <div><div style={{fontSize:11,letterSpacing:".12em",color:"#aabbd0",fontWeight:800}}>OPPORTUNITY SHARE</div><div style={{fontSize:17,fontWeight:800}}>{teamName} • Team usage</div></div>
+          <span style={{fontSize:11,color:"#cbd5e1",border:"1px solid #40536d",borderRadius:16,padding:"4px 8px"}}>{shareWindow} · {shareData.gameCount} GP</span>
         </div>
-        <div style={{fontSize:13,color:"#e2e8f0",marginBottom:8}}>{shareWindow==="Season"?"Season":shareWindow} · {shareData.gameCount} team games · {shareData.total} recorded {shareMetric==="targets"?"targets":"rushing attempts"}</div>
-        {shareData.missing>0&&<div style={{fontSize:12,color:"#92400e",marginBottom:8}}>Some player-game values are missing. Shares use recorded opportunities only.</div>}
+        <div style={{marginTop:14,fontSize:12,fontWeight:800,color:"#cbd5e1",letterSpacing:".06em"}}>TEAM TENDENCIES</div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:6,marginTop:6}}>
+          {["Called pass rate","Motion rate","Personnel split","Scoring / EPA"].map(label=><div key={label} style={{background:"#1b2b40",border:"1px solid #35475e",borderRadius:8,padding:8}}><div style={{fontSize:11,color:"#cbd5e1"}}>{label}</div><div style={{fontSize:13,fontWeight:700,color:"#e2e8f0"}}>Unavailable</div></div>)}
+        </div>
+        <div style={{display:"flex",gap:4,marginTop:14,flexWrap:"wrap"}}>
+          {[["targets","Target share"],["rushingAttempts","Carry share"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareMetric===v} onClick={()=>setShareMetric(v)} style={{padding:"7px 12px",borderRadius:16,border:"1px solid #52647d",background:shareMetric===v?"#c2410c":"#24344a",color:"#fff",fontWeight:800,fontSize:12}}>{l}</button>)}
+        </div>
+        <div style={{display:"flex",gap:4,marginTop:8}}>
+          {["All","WR","RB","TE"].map(v=>{const sum=shareData.rows.filter(r=>v==="All"||r.p.position===v||(v==="RB"&&r.p.position==="FB")).reduce((n,r)=>n+(r.share||0),0);return <button key={v} type="button" aria-pressed={sharePosition===v} onClick={()=>setSharePosition(v)} style={{flex:1,minWidth:0,padding:"7px 2px",borderRadius:7,border:"1px solid #40536d",background:sharePosition===v?"#c2410c":"#24344a",color:"#fff",fontSize:11,fontWeight:800}}>{v}{v!=="All"&&shareData.total>0?" "+fmt(sum)+"%":""}</button>})}
+        </div>
+        <div style={{display:"flex",gap:4,marginTop:6}}>
+          {["L3","L6","L10","Season"].map(v=><button key={v} type="button" aria-pressed={shareWindow===v} onClick={()=>setShareWindow(v)} style={{flex:1,padding:"6px 2px",borderRadius:7,border:"1px solid #40536d",background:shareWindow===v?"#334e70":"#24344a",color:"#fff",fontSize:12,fontWeight:700}}>{v}</button>)}
+        </div>
+        <div style={{marginTop:14,fontSize:13,fontWeight:900,letterSpacing:".05em"}}>{shareMetric==="targets"?"TARGET SHARE":"CARRY SHARE"}</div>
+        {shareData.missing>0&&<div style={{fontSize:11,color:"#fcd34d",marginTop:4}}>Shares use recorded opportunities only.</div>}
         {shareData.total>0?<>
-          <div className="nfl-share-table-wrap" style={{display:"block",width:"100%",maxWidth:"100%",minWidth:0,overflowX:"auto",overflowY:"hidden"}}>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:10,textAlign:"left",color:"#f8fafc"}}>
-              <thead><tr style={{color:"#475569",fontSize:9}}>{["#","NAME","GP","AVG","TOTAL","SHARE"].map(h=><th key={h} style={{padding:"5px 3px",textAlign:h==="NAME"?"left":"right"}}>{h}</th>)}</tr></thead>
-              <tbody>{filteredShareRows.slice(0,shareVisibleCount).map((r,i)=>({...r,rank:i+1})).map(r=><tr key={r.p.playerId} style={{background:String(r.p.playerId)===String(playerId)?"#263b55":"transparent",borderTop:"1px solid #40536d"}}>
-                <td style={{padding:"7px 3px",textAlign:"right"}}>{r.rank}</td><td style={{padding:"7px 3px"}}><b>{r.p.player}</b><small style={{display:"block",color:"#cbd5e1"}}>{r.p.position}</small></td>
-                <td style={{textAlign:"right",padding:"7px 3px"}}>{r.gp}</td><td style={{textAlign:"right",padding:"7px 3px"}}>{fmt(r.avg)}</td><td style={{textAlign:"right",padding:"7px 3px"}}>{r.total}</td><td style={{textAlign:"right",padding:"7px 3px",fontWeight:900,color:"#fdba74"}}>{fmt(r.share)}%</td>
-              </tr>)}</tbody>
-            </table>
-          </div>
-          <div className="nfl-share-mobile-list">
-            {filteredShareRows.slice(0,shareVisibleCount).map((r,i)=><div key={r.p.playerId} style={{padding:"10px 8px",borderTop:"1px solid #40536d",background:String(r.p.playerId)===String(playerId)?"#263b55":"transparent",minWidth:0}}>
-              <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8}}>
-                <div style={{minWidth:0,overflowWrap:"anywhere",color:"#f8fafc",fontWeight:800,fontSize:14}}>{i+1}. {r.p.player} <small style={{color:"#cbd5e1",fontSize:11}}>{r.p.position}</small></div>
-                <strong style={{color:"#fdba74",fontSize:15,whiteSpace:"nowrap"}}>{fmt(r.share)}%</strong>
-              </div>
-              <div style={{height:7,background:"#334155",borderRadius:5,margin:"7px 0",overflow:"hidden"}}><div style={{height:"100%",width:Math.max(0,Math.min(100,r.share))+"%",background:"#f97316",borderRadius:5}}/></div>
-              <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:4,fontSize:12,color:"#cbd5e1"}}><span>GP <b>{r.gp}</b></span><span>AVG <b>{fmt(r.avg)}</b></span><span>TOTAL <b>{r.total}</b></span></div>
-            </div>)}
-          </div>
-          {filteredShareRows.length>shareVisibleCount&&<button type="button" onClick={()=>setShareVisibleCount(n=>Math.min(n+5,filteredShareRows.length))} style={{width:"100%",marginTop:9,padding:"9px 12px",border:0,borderRadius:8,background:"#dbeafe",color:"#075985",fontWeight:850,fontSize:12}}>Load 5 more players ({filteredShareRows.length-shareVisibleCount} remaining)</button>}
-        </>:<div style={{fontSize:13,color:"#64748b"}}>No recorded team opportunities available for this selection.</div>}
-      </div>
-
-    </div>}
+          {filteredShareRows.slice(0,shareVisibleCount).map((r,i)=><div key={r.p.playerId} style={{padding:"9px 0",borderBottom:"1px solid #35475e"}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:6}}>
+              <span style={{fontSize:14,fontWeight:800,minWidth:0}}>{r.p.player} <small style={{fontSize:10,color:"#cbd5e1",background:"#24344a",padding:"2px 4px",borderRadius:4}}>{r.p.position}</small></span>
+              <span style={{fontSize:13,fontWeight:800,whiteSpace:"nowrap",color:"#fdba74"}}>{fmt(r.share)}% · {r.total} {shareMetric==="targets"?"tgt":"car"}</span>
+            </div>
+            <div style={{height:8,background:"#293a50",borderRadius:5,margin:"6px 0 3px",overflow:"hidden"}}><div style={{height:"100%",width:Math.max(0,Math.min(100,r.share||0))+"%",background:i===0?"#f97316":"#647f9d",borderRadius:5}}/></div>
+            <div style={{fontSize:11,color:"#cbd5e1"}}>{fmt(r.avg)} per game · {r.gp} GP</div>
+          </div>)}
+          {filteredShareRows.length>shareVisibleCount&&<button type="button" onClick={()=>setShareVisibleCount(n=>Math.min(n+5,filteredShareRows.length))} style={{width:"100%",marginTop:8,padding:8,border:0,borderRadius:7,background:"#24344a",color:"#fff"}}>Show more players</button>}
+        </>:<div style={{color:"#cbd5e1",fontSize:13,marginTop:8}}>No recorded opportunities for this selection.</div>}
+        <div style={{marginTop:14,borderTop:"1px solid #40536d",paddingTop:10}}>
+          <div style={{fontSize:13,fontWeight:900,letterSpacing:".04em"}}>BACKFIELD & SITUATIONAL SPLITS</div>
+          <div style={{fontSize:12,color:"#cbd5e1",marginTop:5}}>Situational snap and opportunity data unavailable.</div>
+        </div>
+      </div>div>}
   </div>}</section></>;
 }
 // Responsive, single-card game log. No reference line is presented as a sportsbook line.
