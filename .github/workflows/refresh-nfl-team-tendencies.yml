@@ -1,0 +1,38 @@
+name: Refresh NFL team tendencies
+on:
+  push:
+    paths:
+      - ".github/workflows/refresh-nfl-team-tendencies.yml"
+      - "scripts/build_nfl_team_tendencies.py"
+  schedule:
+    - cron: "25 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nfl-team-tendencies
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install data processing dependency
+        run: python -m pip install --disable-pip-version-check pandas
+      - name: Build and validate verified NFL tendencies
+        run: python scripts/build_nfl_team_tendencies.py
+      - name: Commit refreshed tendencies
+        run: |
+          git add public/data/nfl-team-tendencies.json
+          if git diff --cached --quiet; then echo "No team tendency changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): refresh NFL team tendencies"
+          git pull --rebase origin main
+          git push
