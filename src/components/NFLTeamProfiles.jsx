@@ -265,7 +265,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     const code = String(value || "").toUpperCase();
     return ({ LAR: "LA", JAC: "JAX", WSH: "WAS" })[code] || code;
   };
-  const tendencyTeamCode = ({ LAR: "LA", JAC: "JAX" })[String(selectedTeam?.abbreviation || "").toUpperCase()] || String(selectedTeam?.abbreviation || "").toUpperCase();
+  const tendencyTeamCode = ({ LAR: "LA", JAC: "JAX", WSH: "WAS" })[String(selectedTeam?.abbreviation || "").toUpperCase()] || String(selectedTeam?.abbreviation || "").toUpperCase();
   const teamTendencies = teamTendenciesData?.teams?.[tendencyTeamCode] || null;
   const tendencyNumber = (value, suffix = "") => value === null || value === undefined || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1) + suffix;
   const similarMatchups = similarSourceData?.matchups || {};
