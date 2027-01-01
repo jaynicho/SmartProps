@@ -173,7 +173,12 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     setManualLine("");
   }, [playerId]);
   const options = marketSets[player?.position] || [];
-  const activeMarket = options.some(x=>x[0]===market)?market:(options[0]?.[0]||"");
+  // A saved market can be valid for the position but absent from this player's logs.
+  // Resolve synchronously so the first render never selects an empty stat.
+  const hasMarketLogs = key => (player?.games || []).some(g =>
+    g[key] !== null && g[key] !== undefined && g[key] !== "" && Number.isFinite(Number(g[key])));
+  const activeMarket = (options.some(x=>x[0]===market) && hasMarketLogs(market) ? market : null)
+    || options.find(([key])=>hasMarketLogs(key))?.[0] || options[0]?.[0] || "";
   const playerStatus = player ? playerAvailability(player) : null;
   const injuryStatus = playerStatus?.label || "Not listed";
   const upcomingGame = selectedMatchup || allSlateGames.filter(g=>!g.completed).find(g=>(String(g.awayTeam?.id)===String(player?.teamId))||(String(g.homeTeam?.id)===String(player?.teamId))) || allSlateGames.find(g=>(String(g.awayTeam?.id)===String(player?.teamId))||(String(g.homeTeam?.id)===String(player?.teamId)));
