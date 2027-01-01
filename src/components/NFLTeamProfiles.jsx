@@ -381,35 +381,8 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         <div style={{flex:"1 1 220px",minWidth:0}}><small style={{fontWeight:900,color:"#0369a1",letterSpacing:".1em"}}>PLAYER PROFILE / NFL {data?.meta?.season||""}</small><h2 style={{margin:"3px 0",fontSize:23,color:"#0f172a"}}>{player.player}</h2><div style={{display:"flex",alignItems:"center",gap:8,color:"#334155",fontWeight:700,flexWrap:"wrap"}}>{teamLogoUrl(selectedTeam)&&<img src={teamLogoUrl(selectedTeam)} alt="" style={{width:25,height:25,objectFit:"contain"}}/>}{teamName} · {player.position}</div><div style={{fontSize:12,color:"#475569",marginTop:3}}>{isHome?"HOME":"AWAY"} · vs {opponentTeam?.name||"Opponent unavailable"} · {player.season?.gamesPlayed||0} games logged</div></div>
         <span style={{background:playerStatus?.kind==="active"?"#dcfce7":playerStatus?.kind==="out"?"#fee2e2":playerStatus?.kind==="warning"?"#fef3c7":"#e2e8f0",color:statusColor,border:"1px solid #cbd5e1",padding:"7px 10px",borderRadius:8,fontWeight:900,fontSize:12}}>{playerStatus?.kind==="active"?"✓ ":playerStatus?.kind==="out"?"✕ ":playerStatus?.kind==="warning"?"⚠ ":"● "}{injuryStatus}</span>
       </div>
-      <div style={{margin:"12px 0",padding:"10px 12px",borderRadius:8,background:"#eef2f6",color:"#1e293b",border:"1px solid #cbd5e1",fontSize:13,fontWeight:650}}>{playerStatus?.detail}{injuryUpdatedAt?" · Injury report updated "+new Date(injuryUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}):""}</div>
+      <div style={{margin:"12px 0",padding:"10px 12px",borderRadius:8,background:playerStatus?.kind==="active"?"#12382f":playerStatus?.kind==="warning"?"#45351e":"#26364a",color:"#f8fafc",WebkitTextFillColor:"#f8fafc",border:"1px solid "+(playerStatus?.kind==="active"?"#34a878":playerStatus?.kind==="warning"?"#b88a38":"#64748b"),fontSize:13,fontWeight:650}}>{playerStatus?.detail}{injuryUpdatedAt?" · Injury report updated "+new Date(injuryUpdatedAt).toLocaleString("en-CA",{timeZone:"America/Toronto"}):""}</div>
 
-      <div className="nfl-performance-chart-card ti-performance" style={{margin:"12px 0",padding:10}}>
-        <div style={{fontWeight:900,fontSize:16,color:"#f1f5f9"}}>PERFORMANCE CHART · {statLabel(activeMarket)}</div>
-        <div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:8}}>
-          {["Season","L5","L10","H2H"].map(w=><button type="button" key={w} aria-pressed={chartWindow===w} onClick={()=>setChartWindow(w)} style={{flex:"1 1 45px",padding:"8px 4px",borderRadius:7,border:"1px solid #64748b",fontWeight:800,fontSize:12,background:chartWindow===w?"#0369a1":"#1e293b",color:"#fff"}}>{w.toUpperCase()}</button>)}
-        </div>
-                  {(()=>{
-          const rows=chartGames.slice(0,chartWindow==="Season"||chartWindow==="H2H"?chartGames.length:Math.max(0,Number(chartWindow.slice(1))||10)).reverse().filter(g=>g[activeMarket]!=null&&g[activeMarket]!==""&&Number.isFinite(Number(g[activeMarket])));
-          const vals=rows.map(g=>Number(g[activeMarket]));
-          const max=Math.max(1,...vals,activeLine!=null&&Number.isFinite(activeLine)?activeLine:0)*1.12;
-          const min=Math.min(0,...vals);
-          const range=max-min;
-          const width=Math.max(320,rows.length*30+42), height=210, left=32, bottom=174, top=15;
-          const plot=bottom-top, step=(width-left-8)/Math.max(1,rows.length);
-          const y=v=>bottom-(v-min)/range*plot;
-          return <div className="nfl-real-game-chart" style={{display:"block",background:"#101d30",color:"#ffffff",WebkitTextFillColor:"#ffffff",borderRadius:10,padding:10,marginTop:10,width:"100%",boxSizing:"border-box",minHeight:220}}>
-            <div style={{fontSize:13,fontWeight:800,color:"#ffffff",WebkitTextFillColor:"#ffffff",marginBottom:8}}>{statLabel(activeMarket)} · {rows.length} games</div>
-            {rows.length ? <div style={{overflowX:"auto",width:"100%"}}>
-              <svg role="img" aria-label={statLabel(activeMarket)+" game log chart"} viewBox={`0 0 ${width} ${height}`} style={{display:"block",width:"100%",minWidth:Math.min(width,Math.max(290,rows.length*24+38)),height:"auto",background:"#101d30"}} xmlns="http://www.w3.org/2000/svg">
-                {[0,1,2,3,4].map(t=>{const v=min+range*t/4;return <g key={t}><line x1={left} x2={width-5} y1={y(v)} y2={y(v)} stroke="#34465e" strokeWidth="1"/><text x={left-4} y={y(v)+3} textAnchor="end" fontSize="9" fill="#cbd5e1">{Math.round(v)}</text></g>})}
-                {rows.map((g,k)=>{const v=Number(g[activeMarket]), x=left+k*step+step*.15, bar=Math.max(2,step*.7), base=y(0);return <g key={g.gameId||k}><rect x={x} y={Math.min(y(v),base)} width={bar} height={Math.max(2,Math.abs(base-y(v)))} rx="2" fill={activeLine!=null&&v>activeLine?"#fb923c":"#38bdf8"}/><text x={x+bar/2} y={Math.max(10,y(v)-3)} textAnchor="middle" fontSize="9" fontWeight="bold" fill="#ffffff">{v}</text><text x={x+bar/2} y={bottom+13} textAnchor="middle" fontSize="8" fill="#cbd5e1">{dateFmt(g.gameDate)}</text></g>})}
-                {activeLine!=null&&Number.isFinite(activeLine)&&<line x1={left} x2={width-5} y1={y(activeLine)} y2={y(activeLine)} stroke="#d8b4fe" strokeWidth="2" strokeDasharray="5 3"/>}
-              </svg>
-            </div> : <div style={{padding:18,color:"#ffffff"}}>No game logs for this selection. Choose Season or another stat.</div>}
-            {activeLine!=null&&<div style={{fontSize:11,color:"#e9d5ff",WebkitTextFillColor:"#e9d5ff"}}>Dashed line: {activeLine} · {lineSource}</div>}
-          </div>;
-        })()}
-      </div>
       <div style={sectionCard}>
         <div><div className="ti-section-heading">MATCHUP SUMMARY &amp; FANDUEL LINE</div></div>
         {(()=>{
@@ -456,9 +429,6 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
             </button>;
           })}
         </div>
-        <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:10}}>
-          {["Season","L5","L10","H2H"].map(w=><button type="button" key={w} aria-pressed={chartWindow===w} onClick={()=>setChartWindow(w)} style={{flex:"1 1 45px",padding:"8px 4px",borderRadius:7,border:0,fontWeight:850,fontSize:12,background:chartWindow===w?"#0369a1":"#e2e8f0",color:chartWindow===w?"white":"#334155"}}>{w.toUpperCase()}</button>)}
-        </div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:5,marginBottom:10}}>
           {["STREAK","SEASON","L5","L10"].map(w=>{
             const vals=gradedGames.map(g=>Number(g[activeMarket]));
@@ -480,23 +450,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           <label className="nfl-chart-line" style={{...metricCard,padding:"9px 11px",fontSize:10,fontWeight:900,color:"#0369a1"}}>YOUR LINE<input type="number" step="0.5" min="0" value={manualLine} onChange={e=>setManualLine(e.target.value)} placeholder={fdLine?.line!=null?String(fdLine.line):"Enter line"} style={{display:"block",width:"100%",boxSizing:"border-box",marginTop:5,padding:"9px",border:"1px solid #94a3b8",borderRadius:7,background:"#fff",color:"#0f172a",fontSize:16}}/><button type="button" onClick={()=>setManualLine("")} style={{display:"block",width:"100%",marginTop:6,padding:"7px 8px",border:"1px solid #93c5fd",borderRadius:7,background:"#eff6ff",color:"#075985",fontWeight:900,fontSize:11}}>USE FANDUEL LINE</button></label>
         </div>
 
-        <div style={{marginTop:14,background:"#ffffff",border:"1px solid #cbd5e1",borderRadius:10,padding:8,color:"#0f172a"}}>
-          {(()=>{
-            const rows=chartGames.filter(g=>g[activeMarket]!=null&&g[activeMarket]!==""&&Number.isFinite(Number(g[activeMarket]))).slice(0,chartWindow==="L5"?5:chartWindow==="L10"?10:20).reverse();
-            if(!rows.length)return <div style={{padding:16,color:"#475569"}}>No game logs available for this selection.</div>;
-            const vals=rows.map(g=>Number(g[activeMarket]));
-            const peak=Math.max(1,...vals,activeLine!==null&&Number.isFinite(activeLine)?activeLine:0);
-            const max=Math.ceil(peak/4)*4, top=18, bottom=160, left=32, right=350, step=(right-left)/rows.length;
-            const y=v=>bottom-v/max*(bottom-top);
-            return <svg viewBox="0 0 360 200" style={{display:"block",width:"100%",height:"auto",overflow:"visible"}} role="img" aria-label={"Performance chart for "+statLabel(activeMarket)}>
-              {[0,1,2,3,4].map(i=><g key={i}><line x1={left} x2={right} y1={y(i*max/4)} y2={y(i*max/4)} stroke="#cbd5e1" strokeWidth="0.8"/><text x={left-5} y={y(i*max/4)+3} textAnchor="end" fontSize="10" fill="#334155">{i*max/4}</text></g>)}
-              {rows.map((g,i)=>{const v=vals[i],x=left+step*i+step*.15,w=step*.7,hit=activeLine!==null&&v>activeLine,push=activeLine!==null&&v===activeLine;return <g key={g.gameId||i}><title>{g.gameDate} · {g.opponentName||g.opponent||"Opponent"} · {v}</title><rect x={x} y={y(v)} width={w} height={Math.max(1,bottom-y(v))} rx="3" fill={activeLine===null?"#0284c7":push?"#64748b":hit?"#16a34a":"#dc2626"}/><text x={x+w/2} y={Math.max(10,y(v)-4)} textAnchor="middle" fontSize="9" fontWeight="700" fill="#0f172a">{v}</text><text x={x+w/2} y="174" textAnchor="middle" fontSize={rows.length>10?7:9} fill="#334155">{String(g.opponentAbbreviation||g.opponent||g.opponentName||"").slice(0,3).toUpperCase()}</text><text x={x+w/2} y="187" textAnchor="middle" fontSize={rows.length>10?6:8} fill="#475569">{g.gameDate?new Date(g.gameDate).toLocaleDateString("en-US",{month:"numeric",day:"numeric",timeZone:"America/Toronto"}):""}</text></g>})}
-              {activeLine!==null&&Number.isFinite(activeLine)?<g><line x1={left} x2={right} y1={y(activeLine)} y2={y(activeLine)} stroke="#7c3aed" strokeWidth="1.8" strokeDasharray="5 3"/><text x={right} y={Math.max(10,y(activeLine)-4)} textAnchor="end" fontSize="9" fontWeight="700" fill="#6d28d9">LINE {activeLine}</text></g>:null}
-            </svg>;
-          })()}
-        </div>
-          <div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:11,color:"#475569"}}><span>● Game result</span><span style={{color:"#6d28d9"}}>┄ FanDuel / custom line</span><span>Opponent logos shown under each game</span></div>
-        </div>
+        <NFLPerformancePlot games={chartGames} market={activeMarket} line={activeLine} lineSource={lineSource} label={statLabel(activeMarket)} window={chartWindow} setWindow={setChartWindow} />
         <div style={{marginTop:14}}>
           <AskAnything key={"nfl-"+player.playerId} initialLeague="NFL" nflData={data} nflPropData={propData} nflInjuryData={injuryData} contextPlayer={{name:player.player,team:teamName,id:player.playerId,position:player.position}} compact />
         </div>
@@ -596,4 +550,38 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
 
     </div>}
   </section></>;
+}
+
+
+// Responsive, single-card game log. No reference line is presented as a sportsbook line.
+function NFLPerformancePlot({games,market,line,lineSource,label,window:windowName,setWindow}) {
+  const rows=games.filter(g=>g[market]!==null&&g[market]!==undefined&&g[market]!==""&&Number.isFinite(Number(g[market])))
+    .slice(0,windowName==="L5"?5:windowName==="L10"?10:games.length).reverse();
+  const valid=line!==null&&line!==undefined&&Number.isFinite(Number(line));
+  const vals=rows.map(g=>Number(g[market]));
+  const peak=Math.max(1,...vals,valid?Number(line):0);
+  const raw=peak/4, p=Math.pow(10,Math.floor(Math.log10(raw)));
+  const tick=[1,2,2.5,5,10].map(n=>n*p).find(n=>n>=raw)||raw;
+  const max=tick*4, width=Math.max(340,42+rows.length*30+10), left=38,right=10,top=22,bottom=190,height=230;
+  const step=(width-left-right)/Math.max(1,rows.length), y=v=>bottom-v/max*(bottom-top);
+  const [selected,setSelected]=useState(null);
+  useEffect(()=>{setSelected(null);},[market,windowName]);
+  const date=g=>g.gameDate?new Date(g.gameDate).toLocaleDateString("en-US",{month:"numeric",day:"numeric",timeZone:"America/Toronto"}):"";
+  const opp=g=>String(g.opponentAbbreviation||g.opponent||g.opponentName||"").slice(0,3).toUpperCase();
+  const active=selected===null?null:rows[selected];
+  return <section className="nfl-rebuilt-chart" style={{display:"block",width:"100%",minWidth:0,boxSizing:"border-box",background:"#101d30",border:"1px solid #40536d",borderRadius:12,padding:10,color:"#f8fafc",WebkitTextFillColor:"#f8fafc",marginTop:14}}>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:8}}>
+      <div><div style={{fontSize:15,fontWeight:900}}>PERFORMANCE CHART</div><div style={{fontSize:13,color:"#cbd5e1"}}>{label} · {rows.length} games</div></div>
+      <div style={{display:"flex",gap:4,flexWrap:"wrap"}}>{["Season","L5","L10","H2H"].map(w=><button key={w} type="button" aria-pressed={windowName===w} onClick={()=>setWindow(w)} style={{border:"1px solid "+(windowName===w?"#60a5fa":"#52647d"),borderRadius:18,padding:"5px 9px",fontSize:12,fontWeight:800,background:windowName===w?"#2563eb":"#1e293b",color:"#fff",WebkitTextFillColor:"#fff"}}>{w.toUpperCase()}</button>)}</div>
+    </div>
+    {rows.length?<><div style={{width:"100%",overflowX:"auto",marginTop:10}}>
+      <svg role="img" aria-label={label+" game results"} viewBox={`0 0 ${width} ${height}`} style={{display:"block",width:"100%",minWidth:width+"px",height:"auto",background:"#101d30"}}>
+        {[0,1,2,3,4].map(i=><g key={i}><line x1={left} x2={width-right} y1={y(i*tick)} y2={y(i*tick)} stroke="#40536d" strokeDasharray="3 3"/><text x={left-5} y={y(i*tick)+4} textAnchor="end" fontSize="11" fill="#cbd5e1">{Number((i*tick).toFixed(2))}</text></g>)}
+        {rows.map((g,i)=>{const v=vals[i],x=left+step*i+step*.17,w=step*.66;return <g key={g.gameId||i} onClick={()=>setSelected(i)} style={{cursor:"pointer"}}><title>{date(g)} vs {opp(g)}: {v}</title><rect x={x} y={y(v)} width={w} height={Math.max(1,bottom-y(v))} rx="2" fill="#f97316" stroke={selected===i?"#fff":"none"}/><text x={x+w/2} y={y(v)-5} textAnchor="middle" fontSize="11" fontWeight="700" fill="#f8fafc">{v}</text><text x={x+w/2} y="205" textAnchor="middle" fontSize="10" fill="#cbd5e1">{date(g)}</text></g>})}
+        {rows.length>1&&<polyline points={vals.map((v,i)=>`${left+step*(i+.5)},${y(v)}`).join(" ")} fill="none" stroke="#60a5fa" strokeWidth="2" pointerEvents="none"/>}
+        {valid&&<line x1={left} x2={width-right} y1={y(Number(line))} y2={y(Number(line))} stroke="#93c5fd" strokeWidth="2" strokeDasharray="5 4" pointerEvents="none"/>}
+      </svg>
+    </div><div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:12,color:"#cbd5e1",marginTop:8}}><span><span style={{color:"#f97316"}}>●</span> Game result</span><span><span style={{color:"#60a5fa"}}>━</span> Game trend</span>{valid&&<span>┄ {lineSource}: {line}</span>}</div>
+    {active&&<div style={{fontSize:13,marginTop:8}}>{date(active)} · vs {opp(active)} · {active[market]} {label}</div>}</>:<div style={{padding:16,color:"#cbd5e1"}}>No recorded games for this selection.</div>}
+  </section>;
 }
