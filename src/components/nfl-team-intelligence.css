@@ -374,3 +374,22 @@ body:has(#nfl-team-profiles){background:#0b1422!important;color:#edf4ff!importan
   #nfl-team-profiles .nfl-wr-similar-card td { padding: 10px 2px !important; }
   #nfl-team-profiles .nfl-wr-similar-card th { padding: 9px 2px !important; }
 }
+
+
+/* WR comparison typography: match the page's neutral white/grey text.
+   No blue text or blue-tinted values; blue is only the selected control surface. */
+#nfl-team-profiles .nfl-wr-similar-card,
+#nfl-team-profiles .nfl-wr-similar-card * {
+  color: #F4F7FF !important;
+  -webkit-text-fill-color: #F4F7FF !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card [role="group"] button:not([aria-pressed="true"]),
+#nfl-team-profiles .nfl-wr-similar-card > div:last-child > div:last-child > span {
+  color: #A2B4C9 !important;
+  -webkit-text-fill-color: #A2B4C9 !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card [aria-pressed="true"] {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
