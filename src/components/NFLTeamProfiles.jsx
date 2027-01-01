@@ -529,7 +529,8 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           <div style={{fontSize:13,fontWeight:900,letterSpacing:".04em"}}>BACKFIELD & SITUATIONAL SPLITS</div>
           <div style={{fontSize:12,color:"#cbd5e1",marginTop:5}}>Situational snap and opportunity data unavailable.</div>
         </div>
-      </div>div>}
+      </div>
+    </div>}
   </div>}</section></>;
 }
 // Responsive, single-card game log. No reference line is presented as a sportsbook line.
