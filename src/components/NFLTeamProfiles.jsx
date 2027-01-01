@@ -160,11 +160,23 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     }
     if(!player && visibleRoster.length) setPlayerId(String(visibleRoster[0].playerId));
   },[roster,positionRoster,visibleRoster,activePosition,player,playerId]);
+  // A saved rushing market must not open an empty rushing chart for a receiver.
+  // Reset only on player changes, so manually selected markets remain usable.
+  useEffect(() => {
+    if (!player) return;
+    const markets = marketSets[player.position] || [];
+    const primary = markets.find(([key]) => {
+      const values = (player.games || []).map(g => g[key]);
+      return values.some(v => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v)));
+    });
+    if (primary) setMarket(primary[0]);
+    setManualLine("");
+  }, [playerId]);
   const options = marketSets[player?.position] || [];
   const activeMarket = options.some(x=>x[0]===market)?market:(options[0]?.[0]||"");
   const playerStatus = player ? playerAvailability(player) : null;
   const injuryStatus = playerStatus?.label || "Not listed";
-  const upcomingGame = allSlateGames.filter(g=>!g.completed).find(g=>(String(g.awayTeam?.id)===String(player?.teamId))||(String(g.homeTeam?.id)===String(player?.teamId))) || allSlateGames.find(g=>(String(g.awayTeam?.id)===String(player?.teamId))||(String(g.homeTeam?.id)===String(player?.teamId)));
+  const upcomingGame = selectedMatchup || allSlateGames.filter(g=>!g.completed).find(g=>(String(g.awayTeam?.id)===String(player?.teamId))||(String(g.homeTeam?.id)===String(player?.teamId))) || allSlateGames.find(g=>(String(g.awayTeam?.id)===String(player?.teamId))||(String(g.homeTeam?.id)===String(player?.teamId)));
   const opponentTeam = upcomingGame ? (String(upcomingGame.awayTeam?.id)===String(player?.teamId)?upcomingGame.homeTeam:upcomingGame.awayTeam) : null;
   const defenseRows = (data?.defenses||[]).filter(r=>r.position===player?.position&&r[activeMarket]!=null&&Number.isFinite(Number(r[activeMarket])));
   const rankedDefense = defenseRows.slice().sort((a,b)=>Number(b[activeMarket])-Number(a[activeMarket]));
