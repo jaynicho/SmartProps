@@ -80,7 +80,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const [playerId,setPlayerId] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-player")||"";}catch{return "";}});
   useEffect(()=>{try{localStorage.setItem("smartprops-nfl-team",teamId);localStorage.setItem("smartprops-nfl-player",playerId);}catch{}},[teamId,playerId]);
   const [market,setMarket] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-market")||"rushingYards";}catch{return "";}});
-  const [chartWindow,setChartWindow] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-chart-window")||"L10";}catch{return "L10";}});
+  const [chartWindow,setChartWindow] = useState("L10");
   const [activePosition,setActivePosition] = useState(()=>{try{return localStorage.getItem("smartprops-nfl-position")||"RB";}catch{return "QB";}});
   useEffect(()=>{try{localStorage.setItem("smartprops-nfl-market",market);localStorage.setItem("smartprops-nfl-chart-window",chartWindow);localStorage.setItem("smartprops-nfl-position",activePosition);}catch{}},[market,chartWindow,activePosition]);
   const [manualLine,setManualLine] = useState("");
@@ -388,7 +388,27 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         <div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:8}}>
           {["Season","L5","L10","H2H"].map(w=><button type="button" key={w} aria-pressed={chartWindow===w} onClick={()=>setChartWindow(w)} style={{flex:"1 1 45px",padding:"8px 4px",borderRadius:7,border:"1px solid #64748b",fontWeight:800,fontSize:12,background:chartWindow===w?"#0369a1":"#1e293b",color:"#fff"}}>{w.toUpperCase()}</button>)}
         </div>
-                  {(()=>{const rows=(chartWindow==="H2H"?chartGames:chartGames).slice(0,chartWindow==="Season"?chartGames.length:chartWindow==="H2H"?chartGames.length:Number(chartWindow.slice(1))).slice().reverse().filter(g=>g[activeMarket]!==null&&g[activeMarket]!==undefined&&Number.isFinite(Number(g[activeMarket])));const vals=rows.map(g=>Number(g[activeMarket]));const max=Math.max(1,...vals,activeLine!==null&&Number.isFinite(activeLine)?activeLine:0);const linePct=activeLine!==null&&Number.isFinite(activeLine)?Math.min(100,Math.max(0,activeLine/max*100)):null;return <div className="nfl-performance-chart-wrap" style={{display:"block",width:"100%",minWidth:0,marginTop:10,padding:"12px 8px 8px",borderRadius:9,background:"#0d1b2d",boxSizing:"border-box"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:10}}><b style={{fontSize:11,color:"#eaf2fc"}}>{statLabel(activeMarket)} · {rows.length} GAMES</b><span style={{fontSize:10,color:"#9bdcf5"}}>{lineSource}{activeLine!==null&&Number.isFinite(activeLine)?" · "+activeLine:""}</span></div>{rows.length?<div style={{display:"grid",gap:9,padding:"8px 2px",width:"100%",minWidth:0,boxSizing:"border-box"}}>{rows.map((g,i)=>{const v=Number(g[activeMarket]);const pct=max>0?Math.max(2,Math.min(100,v/max*100)):0;const hit=activeLine!==null&&Number.isFinite(activeLine)&&v>activeLine;return <div key={g.gameId||g.gameDate||i} style={{display:"grid",gridTemplateColumns:"48px minmax(0,1fr) 38px",alignItems:"center",gap:7,width:"100%",minWidth:0}}><small style={{fontSize:9,color:"#c4d2e2",whiteSpace:"nowrap"}}>{dateFmt(g.gameDate)}</small><div style={{height:14,width:"100%",background:"#26384d",borderRadius:4,overflow:"hidden"}}><div title={statLabel(activeMarket)+": "+v} style={{height:"100%",width:pct+"%",background:hit?"#fb783d":"#2699d6",borderRadius:4,minWidth:3}}/></div><b style={{fontSize:11,color:"#fff",textAlign:"right"}}>{fmt(v)}</b></div>})}</div>:<div style={{minHeight:100,display:"grid",placeItems:"center",border:"1px dashed #50647d",borderRadius:7,color:"#c4d2e2",fontSize:12,textAlign:"center",padding:12,boxSizing:"border-box"}}>No verified game logs for {statLabel(activeMarket)} in this selection.</div>}{activeLine!==null&&Number.isFinite(activeLine)&&<div style={{fontSize:10,color:"#7dd3fc",marginTop:8}}>— Line reference: {activeLine} ({lineSource})</div>}<div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:10,color:"#c4d2e2",marginTop:8}}><span>■ Game result</span><span style={{color:"#fb783d"}}>■ Above line</span></div></div>})()}
+                  {(()=>{
+          const rows=chartGames.slice(0,chartWindow==="Season"||chartWindow==="H2H"?chartGames.length:Math.max(0,Number(chartWindow.slice(1))||10)).reverse().filter(g=>g[activeMarket]!=null&&g[activeMarket]!==""&&Number.isFinite(Number(g[activeMarket])));
+          const vals=rows.map(g=>Number(g[activeMarket]));
+          const max=Math.max(1,...vals,activeLine!=null&&Number.isFinite(activeLine)?activeLine:0)*1.12;
+          const min=Math.min(0,...vals);
+          const range=max-min;
+          const width=Math.max(320,rows.length*30+42), height=210, left=32, bottom=174, top=15;
+          const plot=bottom-top, step=(width-left-8)/Math.max(1,rows.length);
+          const y=v=>bottom-(v-min)/range*plot;
+          return <div className="nfl-real-game-chart" style={{display:"block",background:"#101d30",color:"#ffffff",WebkitTextFillColor:"#ffffff",borderRadius:10,padding:10,marginTop:10,width:"100%",boxSizing:"border-box",minHeight:220}}>
+            <div style={{fontSize:13,fontWeight:800,color:"#ffffff",WebkitTextFillColor:"#ffffff",marginBottom:8}}>{statLabel(activeMarket)} · {rows.length} games</div>
+            {rows.length ? <div style={{overflowX:"auto",width:"100%"}}>
+              <svg role="img" aria-label={statLabel(activeMarket)+" game log chart"} viewBox={`0 0 ${width} ${height}`} style={{display:"block",width:"100%",minWidth:Math.min(width,Math.max(290,rows.length*24+38)),height:"auto",background:"#101d30"}} xmlns="http://www.w3.org/2000/svg">
+                {[0,1,2,3,4].map(t=>{const v=min+range*t/4;return <g key={t}><line x1={left} x2={width-5} y1={y(v)} y2={y(v)} stroke="#34465e" strokeWidth="1"/><text x={left-4} y={y(v)+3} textAnchor="end" fontSize="9" fill="#cbd5e1">{Math.round(v)}</text></g>})}
+                {rows.map((g,k)=>{const v=Number(g[activeMarket]), x=left+k*step+step*.15, bar=Math.max(2,step*.7), base=y(0);return <g key={g.gameId||k}><rect x={x} y={Math.min(y(v),base)} width={bar} height={Math.max(2,Math.abs(base-y(v)))} rx="2" fill={activeLine!=null&&v>activeLine?"#fb923c":"#38bdf8"}/><text x={x+bar/2} y={Math.max(10,y(v)-3)} textAnchor="middle" fontSize="9" fontWeight="bold" fill="#ffffff">{v}</text><text x={x+bar/2} y={bottom+13} textAnchor="middle" fontSize="8" fill="#cbd5e1">{dateFmt(g.gameDate)}</text></g>})}
+                {activeLine!=null&&Number.isFinite(activeLine)&&<line x1={left} x2={width-5} y1={y(activeLine)} y2={y(activeLine)} stroke="#d8b4fe" strokeWidth="2" strokeDasharray="5 3"/>}
+              </svg>
+            </div> : <div style={{padding:18,color:"#ffffff"}}>No game logs for this selection. Choose Season or another stat.</div>}
+            {activeLine!=null&&<div style={{fontSize:11,color:"#e9d5ff",WebkitTextFillColor:"#e9d5ff"}}>Dashed line: {activeLine} · {lineSource}</div>}
+          </div>;
+        })()}
       </div>
       <div style={sectionCard}>
         <div><div className="ti-section-heading">MATCHUP SUMMARY &amp; FANDUEL LINE</div></div>
