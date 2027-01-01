@@ -42,10 +42,10 @@ def main():
     ftn_file = download(FTN_URL, ".csv")
     try:
         pbp_cols = ["season", "season_type", "week", "game_id", "play_id", "posteam",
-                    "play_type", "qb_dropback", "rush", "epa", "no_play", "qb_kneel",
+                    "play_type", "qb_dropback", "rush_attempt", "rush", "epa", "no_play", "qb_kneel",
                     "qb_spike", "two_point_attempt", "play_deleted"]
         pbp = pd.read_csv(pbp_file, compression="gzip", usecols=lambda c: c in pbp_cols, low_memory=False)
-        required = {"season", "game_id", "play_id", "posteam", "qb_dropback", "rush", "epa"}
+        required = {"season", "game_id", "play_id", "posteam", "qb_dropback", "epa"}
         if not required.issubset(pbp.columns):
             raise RuntimeError(f"PBP feed missing required columns: {sorted(required - set(pbp.columns))}")
         pbp = pbp[(pbp.season == SEASON) & pbp.posteam.notna()].copy()
@@ -55,11 +55,14 @@ def main():
             if col in pbp:
                 pbp = pbp[pbp[col].fillna(0).astype(int) == 0]
         pbp["qb_dropback"] = pd.to_numeric(pbp.qb_dropback, errors="coerce").fillna(0)
-        pbp["rush"] = pd.to_numeric(pbp.rush, errors="coerce").fillna(0)
+        rush_column = "rush_attempt" if "rush_attempt" in pbp.columns else "rush"
+        if rush_column not in pbp.columns:
+            raise RuntimeError("PBP feed missing rush_attempt/rush field")
+        pbp["rush_value"] = pd.to_numeric(pbp[rush_column], errors="coerce").fillna(0)
         pbp["epa"] = pd.to_numeric(pbp.epa, errors="coerce")
-        pbp["offense_play"] = ((pbp.qb_dropback > 0) | (pbp.rush > 0)).astype(int)
+        pbp["offense_play"] = ((pbp.qb_dropback > 0) | (pbp.rush_value > 0)).astype(int)
         pbp["pass_play"] = (pbp.qb_dropback > 0).astype(int)
-        pbp["rush_play"] = (pbp.rush > 0).astype(int)
+        pbp["rush_play"] = (pbp.rush_value > 0).astype(int)
         pbp["epa_eligible"] = pbp.offense_play & pbp.epa.notna()
         base = pbp.groupby("posteam").agg(
             plays=("offense_play", "sum"),
