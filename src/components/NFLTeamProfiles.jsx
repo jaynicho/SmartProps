@@ -455,7 +455,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           <AskAnything key={"nfl-"+player.playerId} initialLeague="NFL" nflData={data} nflPropData={propData} nflInjuryData={injuryData} contextPlayer={{name:player.player,team:teamName,id:player.playerId,position:player.position}} compact />
         </div>
       </div>
-<div className="nfl-similar-players" style={{background:"#e5e7eb",border:"1px solid #cbd5e1",borderRadius:14,padding:14,minWidth:0,boxSizing:"border-box",color:"#111827",marginTop:14}}>
+{similarPosition==="WR" ? <WRCompsCard key={player.playerId+"-"+similarOpponent} rows={similarMatchups?.[similarOpponent]?.WR?.rec_yds||[]} recRows={similarMatchups?.[similarOpponent]?.WR?.receptions||[]} opponent={opponentTeam?.name||opponentTeam?.displayName||"Opponent"} line={activeMarket==="receivingYards"?activeLine:null} /> : <><div className="nfl-similar-players" style={{background:"#e5e7eb",border:"1px solid #cbd5e1",borderRadius:14,padding:14,minWidth:0,boxSizing:"border-box",color:"#111827",marginTop:14}}>
         <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:10,marginBottom:13}}>
           <div style={{minWidth:0}}>
             <div style={{fontWeight:900,color:"#111827",fontSize:16}}>Similar {similarPosition || "Player"} performances vs {opponentTeam?.name || "opponent"}</div>
@@ -493,6 +493,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
           {!opponentTeam ? "Opponent is not available for the selected player." : !similarStat ? "This market is not included in the similar-player dataset." : similarSourceData ? "No qualifying prior performances for this matchup and market." : "Similar-player data is loading."}
         </div>}
       </div>
+      </>}
       <NFLFieldZones key={player.playerId} player={player} teamAbbreviation={selectedTeam?.abbreviation} />
       <div className="nfl-opportunity-share" style={{background:"#101d30",border:"1px solid #40536d",borderRadius:12,padding:12,color:"#f8fafc",WebkitTextFillColor:"#f8fafc",fontVariantNumeric:"tabular-nums",minWidth:0,boxSizing:"border-box"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}>
@@ -563,5 +564,49 @@ function NFLPerformancePlot({games,market,line,lineSource,label,window:windowNam
       </svg>
     </div><div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:12,color:"#cbd5e1",marginTop:8}}><span><span style={{color:"#f97316"}}>●</span> Game result</span><span><span style={{color:"#60a5fa"}}>━</span> Game trend</span>{valid&&<span>┄ {lineSource}: {line}</span>}</div>
     {active&&<div style={{fontSize:13,marginTop:8}}>{date(active)} · vs {opp(active)} · {active[market]} {label}</div>}</>:<div style={{padding:16,color:"#cbd5e1"}}>No recorded games for this selection.</div>}
+  </section>;
+}
+
+function WRCompsCard({rows,recRows,opponent,line}) {
+  const [sort,setSort]=useState("Recent");
+  const [expanded,setExpanded]=useState(false);
+  const [open,setOpen]=useState(null);
+  const num=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))?Number(v):null;
+  const comps=rows.filter(r=>r&&r.player&&r.date&&num(r.result)!==null).map(r=>{
+    const rec=recRows.find(x=>x.player===r.player&&x.team===r.team&&x.date===r.date);
+    return {...r,yards:num(r.result),rec:num(rec?.result),targets:num(r.targets),td:num(r.receivingTD)};
+  }).sort((a,b)=>sort==="Highest Yards"?b.yards-a.yards:String(b.date).localeCompare(String(a.date)));
+  const shown=expanded?comps:comps.slice(0,5);
+  const avg=k=>{const v=shown.map(r=>r[k]).filter(x=>x!==null);return v.length===shown.length&&v.length?v.reduce((a,b)=>a+b,0)/v.length:null;};
+  const fmtVal=v=>v===null?"—":v.toFixed(1);
+  const peak=Math.max(1,...shown.map(r=>r.yards));
+  const threshold=num(line);
+  const hits=threshold===null?null:shown.filter(r=>r.yards>threshold).length;
+  const card={background:"#1b2b40",border:"1px solid #40536d",borderRadius:8,padding:8,minWidth:0};
+  return <section className="nfl-similar-players" style={{background:"#101d30",border:"1px solid #40536d",borderRadius:12,padding:12,color:"#f8fafc",WebkitTextFillColor:"#f8fafc",fontVariantNumeric:"tabular-nums",minWidth:0,boxSizing:"border-box",marginTop:14}}>
+    <div style={{fontSize:11,letterSpacing:".12em",fontWeight:800,color:"#aabbd0"}}>SIMILAR WR PERFORMANCES</div>
+    <div style={{fontSize:16,fontWeight:800,marginTop:4}}>vs {opponent} • WR</div>
+    <div style={{fontSize:11,color:"#cbd5e1",marginTop:3}}>Season • Position comps; archetype unverified</div>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:6,marginTop:10}}>
+      {[["Avg Targets",avg("targets"),"tgt"],["Avg Yards",avg("yards"),"yds"],["Avg Rec",avg("rec"),"rec"]].map(([label,v,unit])=><div key={label} style={card}><div style={{fontSize:10,color:"#cbd5e1"}}>{label}</div><div style={{fontSize:17,fontWeight:800}}>{fmtVal(v)} <small style={{fontSize:10}}>{v===null?"":unit}</small></div></div>)}
+    </div>
+    {hits!==null&&shown.length>0&&<div style={{fontSize:12,color:"#a7f3d0",marginTop:8}}>{hits}/{shown.length} Over {threshold} yards</div>}
+    {comps.length===0?<div style={{...card,marginTop:10,color:"#cbd5e1",fontSize:13}}>Verified comparable WR logs pending feed</div>:<>
+      <div style={{display:"flex",gap:6,marginTop:10,flexWrap:"wrap",alignItems:"center"}}>
+        <span style={{fontSize:11,color:"#cbd5e1"}}>Sort</span>
+        {["Recent","Highest Yards"].map(v=><button type="button" key={v} aria-pressed={sort===v} onClick={()=>{setSort(v);setOpen(null);}} style={{background:sort===v?"#334e70":"#24344a",color:"#fff",border:"1px solid #52647d",borderRadius:16,padding:"5px 9px",fontSize:11}}>{v}</button>)}
+      </div>
+      {shown.map((r,i)=>{const key=r.date+"-"+r.team+"-"+r.player;return <div key={key} style={{borderBottom:"1px solid #35475e",padding:"9px 0"}}>
+        <button type="button" aria-expanded={open===key} onClick={()=>setOpen(open===key?null:key)} style={{display:"block",width:"100%",textAlign:"left",background:"transparent",border:0,color:"#f8fafc",padding:0}}>
+          <div style={{display:"flex",justifyContent:"space-between",gap:8,alignItems:"center"}}>
+            <div style={{minWidth:0}}><div style={{fontSize:14,fontWeight:800,overflowWrap:"anywhere"}}>{r.player}</div><div style={{fontSize:11,color:"#cbd5e1"}}>{r.week!=null?"Wk "+r.week+" · ":""}{r.team}</div></div>
+            <div style={{textAlign:"right",flexShrink:0}}><div style={{fontSize:17,fontWeight:900}}>{r.yards} <small style={{fontSize:11}}>yds</small></div><div style={{fontSize:11,color:"#cbd5e1"}}>{r.rec===null?"—":r.rec} rec · {r.targets===null?"—":r.targets} tgt{r.td===null?"":" · "+r.td+" TD"}</div></div>
+          </div>
+          <div style={{height:5,background:"#293a50",borderRadius:4,marginTop:6,overflow:"hidden"}}><div style={{height:"100%",width:Math.max(0,Math.min(100,100*r.yards/peak))+"%",background:threshold!==null&&r.yards>threshold?"#22c55e":"#6485ad",borderRadius:4}}/></div>
+        </button>
+        {open===key&&<div style={{fontSize:12,color:"#cbd5e1",paddingTop:6}}>Game date: {r.date} · vs {opponent}. Role and snap/route data unavailable.</div>}
+      </div>})}
+      {comps.length>5&&<button type="button" onClick={()=>setExpanded(!expanded)} style={{width:"100%",marginTop:8,border:0,borderRadius:8,padding:8,background:"#24344a",color:"#fff"}}>{expanded?"Show less":"Show more"}</button>}
+    </>}
   </section>;
 }
