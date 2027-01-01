@@ -572,23 +572,16 @@ function WRCompsCard({rows,recRows,opponent,line}) {
   const [visibleCount,setVisibleCount]=useState(12);
   const num=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))?Number(v):null;
   const windowKey=windowName==="L10"?"avg_l10":windowName==="L5"?"avg_l5":"avg_season";
-  const comps=rows.filter(r=>r&&r.player&&r.date&&num(r.result)!==null).map(r=>{
+  const comps=(Array.isArray(rows)?rows:[]).filter(r=>r&&r.player&&r.date&&num(r.result)!==null).map(r=>{
     const baseline=num(r[windowKey]) ?? num(r.baseline);
     const result=num(r.result);
     const diffPct=baseline===null||baseline===0?null:(result-baseline)/Math.abs(baseline)*100;
-    const team=String(r.team||"").toUpperCase();
-    return {...r,baseline,result,diffPct,team};
+    return {...r,baseline,result,diffPct,team:String(r.team||"").toUpperCase()};
   }).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const shown=comps.slice(0,visibleCount);
-  const dateLabel=value=>{
-    const parts=String(value||"").split("-");
-    return parts.length===3?parts[1]+"/"+parts[2]:value||"—";
-  };
+  const dateLabel=value=>{const parts=String(value||"").split("-");return parts.length===3?parts[1]+"/"+parts[2]:value||"—";};
   const title=String(opponent||"Opponent").toUpperCase();
-  const cardStyle={background:"#141A24",border:"1px solid rgba(255,255,255,.08)",borderRadius:14,padding:16,minWidth:0,width:"100%",boxSizing:"border-box",color:"#F8FAFC",fontFamily:"Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",fontVariantNumeric:"tabular-nums"};
-  const th={fontSize:9,fontWeight:800,letterSpacing:".07em",color:"#64748B",textAlign:"left",padding:"8px 2px",whiteSpace:"nowrap",borderBottom:"1px solid rgba(255,255,255,.08)"};
-  const td={fontSize:11,color:"#E2E8F0",padding:"9px 2px",borderBottom:"1px solid rgba(255,255,255,.06)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"};
-  return <section className="nfl-wr-similar-card" style={cardStyle}>
+  return <section className="nfl-wr-similar-card" style={{background:"#141A24",border:"1px solid rgba(255,255,255,.08)",borderRadius:14,padding:16,minWidth:0,width:"100%",boxSizing:"border-box",color:"#F8FAFC",fontFamily:"Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",fontVariantNumeric:"tabular-nums"}}>
     <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:12,minWidth:0}}>
       <div style={{minWidth:0,flex:"1 1 auto"}}>
         <div style={{fontSize:12,lineHeight:1.35,fontWeight:900,letterSpacing:".045em",color:"#F8FAFC"}}>SIMILAR WR PERFORMANCES VS</div>
@@ -599,34 +592,31 @@ function WRCompsCard({rows,recRows,opponent,line}) {
       </div>
     </div>
     {comps.length>0?<div style={{width:"100%",minWidth:0}}>
-      <table style={{width:"100%",tableLayout:"fixed",borderCollapse:"collapse",borderSpacing:0}}>
-        <colgroup><col style={{width:"42px"}}/><col style={{width:"39px"}}/><col/><col style={{width:"35px"}}/><col style={{width:"43px"}}/><col style={{width:"49px"}}/></colgroup>
-        <thead><tr>
-          <th style={th}>DATE</th><th style={th}>TEAM</th><th style={th}>PLAYER</th>
-          <th style={{...th,textAlign:"right"}}>AVG</th><th style={{...th,textAlign:"right"}}>RESULT</th><th style={{...th,textAlign:"right"}}>DIFF %</th>
-        </tr></thead>
-        <tbody>{shown.map((row,index)=>{
-          const positive=row.diffPct!==null&&row.diffPct>=0;
-          const badgeBg=row.diffPct===null?"#334155":positive?"rgba(22,163,74,.18)":"rgba(220,38,38,.18)";
-          const badgeColor=row.diffPct===null?"#94A3B8":positive?"#4ADE80":"#F87171";
-          const logo=teamLogoUrl({abbreviation:row.team});
-          return <tr key={row.date+"-"+row.team+"-"+row.player+"-"+index}>
-            <td style={{...td,color:"#94A3B8",fontSize:10}}>{dateLabel(row.date)}</td>
-            <td style={td}><span style={{display:"inline-flex",alignItems:"center",gap:3,minWidth:0}}>
-              {logo?<img src={logo} alt="" loading="lazy" style={{width:14,height:14,objectFit:"contain",flexShrink:0}}/>:null}
-              <span style={{fontSize:9,fontWeight:800,color:"#CBD5E1"}}>{row.team||"—"}</span>
-            </span></td>
-            <td style={{...td,fontWeight:700,fontSize:10.5}} title={row.player}>{row.player}</td>
-            <td style={{...td,textAlign:"right",color:"#CBD5E1"}}>{row.baseline===null?"—":row.baseline.toFixed(1)}</td>
-            <td style={{...td,textAlign:"right",fontWeight:800,color:"#F8FAFC"}}>{row.result.toFixed(1)}</td>
-            <td style={{...td,textAlign:"right"}}><span style={{display:"inline-block",minWidth:39,boxSizing:"border-box",padding:"4px 3px",borderRadius:999,textAlign:"center",fontSize:9,fontWeight:900,background:badgeBg,color:badgeColor}}>{row.diffPct===null?"—":(row.diffPct>0?"+":"")+Math.round(row.diffPct)+"%"}</span></td>
-          </tr>;
-        })}</tbody>
-      </table>
+      <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto",gap:8,padding:"0 2px 7px",borderBottom:"1px solid rgba(255,255,255,.12)"}}>
+        <div style={{display:"grid",gridTemplateColumns:"43px 38px minmax(0,1fr)",gap:5,fontSize:9,fontWeight:800,letterSpacing:".06em",color:"#94A3B8"}}><span>DATE</span><span>TEAM</span><span>PLAYER</span></div>
+        <div style={{display:"grid",gridTemplateColumns:"38px 43px 48px",gap:5,textAlign:"right",fontSize:9,fontWeight:800,letterSpacing:".04em",color:"#94A3B8"}}><span>AVG</span><span>RESULT</span><span>DIFF %</span></div>
+      </div>
+      {shown.map((row,index)=>{
+        const positive=row.diffPct!==null&&row.diffPct>=0;
+        const badgeBg=row.diffPct===null?"#334155":positive?"rgba(22,163,74,.18)":"rgba(220,38,38,.18)";
+        const badgeColor=row.diffPct===null?"#94A3B8":positive?"#4ADE80":"#F87171";
+        return <div key={row.date+"-"+row.team+"-"+row.player+"-"+index} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto",gap:8,alignItems:"center",padding:"10px 2px",borderBottom:"1px solid rgba(255,255,255,.07)",minWidth:0}}>
+          <div style={{display:"grid",gridTemplateColumns:"43px 38px minmax(0,1fr)",gap:5,alignItems:"center",minWidth:0}}>
+            <span style={{fontSize:10,color:"#A8B6C9",whiteSpace:"nowrap"}}>{dateLabel(row.date)}</span>
+            <span style={{fontSize:9,fontWeight:850,color:"#CBD5E1",whiteSpace:"nowrap"}}>{row.team||"—"}</span>
+            <span style={{fontSize:10.5,fontWeight:750,color:"#FFFFFF",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}} title={row.player}>{row.player}</span>
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"38px 43px 48px",gap:5,alignItems:"center",textAlign:"right"}}>
+            <span style={{fontSize:10,color:"#CBD5E1"}}>{row.baseline===null?"—":row.baseline.toFixed(1)}</span>
+            <span style={{fontSize:10,fontWeight:850,color:"#FFFFFF"}}>{row.result.toFixed(1)}</span>
+            <span style={{display:"inline-block",boxSizing:"border-box",padding:"4px 2px",borderRadius:999,textAlign:"center",fontSize:9,fontWeight:900,background:badgeBg,color:badgeColor,whiteSpace:"nowrap"}}>{row.diffPct===null?"—":(row.diffPct>0?"+":"")+Math.round(row.diffPct)+"%"}</span>
+          </div>
+        </div>;
+      })}
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,paddingTop:12}}>
-        <span style={{fontSize:10,color:"#94A3B8",whiteSpace:"nowrap"}}>Showing {shown.length} of {comps.length} performances</span>
+        <span style={{fontSize:10,color:"#A8B6C9"}}>Showing {shown.length} of {comps.length} performances</span>
         {shown.length<comps.length&&<button type="button" onClick={()=>setVisibleCount(count=>Math.min(count+12,comps.length))} style={{border:"1px solid #334155",borderRadius:9,background:"#1E293B",color:"#FFFFFF",fontSize:10,fontWeight:800,padding:"8px 12px",whiteSpace:"nowrap"}}>Load more</button>}
       </div>
-    </div>:<div style={{padding:"16px 4px",fontSize:12,color:"#94A3B8",textAlign:"center"}}>Verified comparable WR logs pending feed.</div>}
+    </div>:<div style={{padding:"16px 4px",fontSize:12,color:"#A8B6C9",textAlign:"center"}}>Verified comparable WR logs pending feed.</div>}
   </section>;
 }
