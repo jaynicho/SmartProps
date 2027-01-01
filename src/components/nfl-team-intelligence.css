@@ -374,3 +374,21 @@ body:has(#nfl-team-profiles){background:#0b1422!important;color:#edf4ff!importan
   #nfl-team-profiles .nfl-wr-similar-card td { padding: 10px 2px !important; }
   #nfl-team-profiles .nfl-wr-similar-card th { padding: 9px 2px !important; }
 }
+
+
+/* WR comparable performances: one consistent neutral text colour.
+   Keep the selected tab's blue surface, but never use blue for typography. */
+#nfl-team-profiles .nfl-wr-similar-card,
+#nfl-team-profiles .nfl-wr-similar-card * {
+  color: #EAF1FB !important;
+  -webkit-text-fill-color: #EAF1FB !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card button {
+  color: #EAF1FB !important;
+  -webkit-text-fill-color: #EAF1FB !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card [aria-pressed="true"] {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
