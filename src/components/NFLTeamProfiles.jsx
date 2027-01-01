@@ -91,6 +91,15 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const [similarWindow,setSimilarWindow] = useState("Season");
   const [similarVisibleCount,setSimilarVisibleCount] = useState(12);
   const [similarSourceData,setSimilarSourceData] = useState(null);
+  const [teamTendenciesData,setTeamTendenciesData] = useState(null);
+  useEffect(() => {
+    let active = true;
+    fetch(`${import.meta.env.BASE_URL}data/nfl-team-tendencies.json`)
+      .then(response => { if (!response.ok) throw new Error("NFL team tendencies unavailable"); return response.json(); })
+      .then(json => { if (active) setTeamTendenciesData(json); })
+      .catch(() => { if (active) setTeamTendenciesData(null); });
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     let active = true;
     fetch(`${import.meta.env.BASE_URL}data/similar_players_nfl.json`)
@@ -256,6 +265,9 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
     const code = String(value || "").toUpperCase();
     return ({ LAR: "LA", JAC: "JAX", WSH: "WAS" })[code] || code;
   };
+  const tendencyTeamCode = ({ LAR: "LA", JAC: "JAX" })[String(selectedTeam?.abbreviation || "").toUpperCase()] || String(selectedTeam?.abbreviation || "").toUpperCase();
+  const teamTendencies = teamTendenciesData?.teams?.[tendencyTeamCode] || null;
+  const tendencyNumber = (value, suffix = "") => value === null || value === undefined || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1) + suffix;
   const similarMatchups = similarSourceData?.matchups || {};
   const similarOpponent = nflOpponentCode(opponentTeam?.abbreviation || opponentTeam?.shortDisplayName || "");
   const similarPosition = player?.position === "FB" ? "RB" : (player?.position || "");
@@ -502,8 +514,28 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         </div>
         <div style={{marginTop:14,fontSize:12,fontWeight:800,color:"#cbd5e1",letterSpacing:".06em"}}>TEAM TENDENCIES</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:6,marginTop:6}}>
-          {["Called pass rate","Motion rate","Personnel split","Scoring / EPA"].map(label=><div key={label} style={{background:"#1b2b40",border:"1px solid #35475e",borderRadius:8,padding:8}}><div style={{fontSize:11,color:"#cbd5e1"}}>{label}</div><div style={{fontSize:13,fontWeight:700,color:"#e2e8f0"}}>Unavailable</div></div>)}
+          <div style={{background:"#1b2b40",border:"1px solid #35475e",borderRadius:8,padding:8}}>
+            <div style={{fontSize:11,color:"#cbd5e1"}}>Called pass rate</div>
+            <div style={{fontSize:16,fontWeight:800,color:"#f8fafc"}}>{teamTendencies?tendencyNumber(teamTendencies.calledPassRate,"%"):"Loading…"}</div>
+            <div style={{fontSize:10,color:"#9aacc2"}}>{teamTendencies?teamTendencies.calledPassRateSample+" plays":"nflverse PBP"}</div>
+          </div>
+          <div style={{background:"#1b2b40",border:"1px solid #35475e",borderRadius:8,padding:8}}>
+            <div style={{fontSize:11,color:"#cbd5e1"}}>Motion rate</div>
+            <div style={{fontSize:16,fontWeight:800,color:"#f8fafc"}}>{teamTendencies?tendencyNumber(teamTendencies.motionRate,"%"):"Loading…"}</div>
+            <div style={{fontSize:10,color:"#9aacc2"}}>{teamTendencies?teamTendencies.motionSample+" charted plays":"FTN charting"}</div>
+          </div>
+          <div style={{background:"#1b2b40",border:"1px solid #35475e",borderRadius:8,padding:8}}>
+            <div style={{fontSize:11,color:"#cbd5e1"}}>Personnel split</div>
+            <div style={{fontSize:13,fontWeight:700,color:"#e2e8f0"}}>Postseason feed pending</div>
+            <div style={{fontSize:10,color:"#9aacc2"}}>Not yet published for 2026</div>
+          </div>
+          <div style={{background:"#1b2b40",border:"1px solid #35475e",borderRadius:8,padding:8}}>
+            <div style={{fontSize:11,color:"#cbd5e1"}}>Scoring / EPA</div>
+            <div style={{fontSize:16,fontWeight:800,color:"#f8fafc"}}>{teamTendencies?tendencyNumber(teamTendencies.epaPerPlay):"Loading…"}</div>
+            <div style={{fontSize:10,color:"#9aacc2"}}>{teamTendencies?teamTendencies.epaSample+" plays · EPA/play":"nflverse PBP"}</div>
+          </div>
         </div>
+        <div style={{fontSize:10,color:"#8fa2b8",marginTop:6}}>Season-to-date · nflverse play-by-play and FTN charting</div>
         <div style={{display:"flex",gap:4,marginTop:14,flexWrap:"wrap"}}>
           {[["targets","Target share"],["rushingAttempts","Carry share"]].map(([v,l])=><button key={v} type="button" aria-pressed={shareMetric===v} onClick={()=>setShareMetric(v)} style={{padding:"7px 12px",borderRadius:16,border:"1px solid #52647d",background:shareMetric===v?"#c2410c":"#24344a",color:"#fff",fontWeight:800,fontSize:12}}>{l}</button>)}
         </div>
