@@ -549,7 +549,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
       </div>
 
     </div>}
-  </section></>;
+  </div></>;
 }
 // Responsive, single-card game log. No reference line is presented as a sportsbook line.
 function NFLPerformancePlot({games,market,line,lineSource,label,window:windowName,setWindow}) {
