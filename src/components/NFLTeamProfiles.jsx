@@ -147,6 +147,19 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
   const positionRoster = roster.filter(p=>!["out","warning"].includes(playerAvailability(p).kind));
   const positionCount = position => position==="STATUS" ? statusRoster.length : positionRoster.filter(p=>position==="RB"?(p.position==="RB"||p.position==="FB"):p.position===position).length;
   const visibleRoster = activePosition==="STATUS" ? statusRoster : positionRoster.filter(p=>activePosition==="RB"?(p.position==="RB"||p.position==="FB"):p.position===activePosition);
+  // Always open a usable player profile when a team is selected. A saved player
+  // can belong to a different team, and some teams have no players in the saved
+  // position tab; recover to the first populated position/player instead of
+  // leaving the performance chart hidden behind an empty profile selection.
+  useEffect(()=>{
+    if(!roster.length) return;
+    if(!visibleRoster.length && activePosition!=="STATUS"){
+      const firstPosition=["QB","RB","WR","TE"].find(pos=>positionRoster.some(p=>pos==="RB"?(p.position==="RB"||p.position==="FB"):p.position===pos));
+      if(firstPosition){setActivePosition(firstPosition);setPlayerId("");}
+      return;
+    }
+    if(!player && visibleRoster.length) setPlayerId(String(visibleRoster[0].playerId));
+  },[roster,positionRoster,visibleRoster,activePosition,player,playerId]);
   const options = marketSets[player?.position] || [];
   const activeMarket = options.some(x=>x[0]===market)?market:(options[0]?.[0]||"");
   const playerStatus = player ? playerAvailability(player) : null;
