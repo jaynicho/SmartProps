@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2027-01-01T01:30:11.956820+00:00",
+  "generatedAt": "2027-01-01T02:27:52.112508+00:00",
   "slateDate": "2026-12-31",
   "summary": {
     "gamesTotal": 9,
-    "gamesConfirmed": 8,
-    "gamesPending": 1,
+    "gamesConfirmed": 9,
+    "gamesPending": 0,
     "gamesErrored": 0
   },
   "games": [
@@ -308,25 +308,37 @@
       "matchKey": "2026-12-31_NY@PHX",
       "espnGameId": "401910234",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "PHX",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Miles Bridges",
+          "Ryan Dunn",
+          "Khaman Maluach",
+          "Devin Booker",
+          "Collin Gillespie"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "NY",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Pacome Dadiet",
+          "Karl-Anthony Towns",
+          "Josh Hart",
+          "Mikal Bridges",
+          "Jalen Brunson"
+        ],
+        "error": null
       }
     }
   ]
