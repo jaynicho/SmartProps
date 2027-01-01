@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2027-01-01T21:54:53.643560+00:00",
+  "generatedAt": "2027-01-01T22:37:25.078578+00:00",
   "slateDate": "2027-01-01",
   "summary": {
     "gamesTotal": 6,
-    "gamesConfirmed": 0,
-    "gamesPending": 6,
+    "gamesConfirmed": 1,
+    "gamesPending": 5,
     "gamesErrored": 0
   },
   "games": [
@@ -12,25 +12,37 @@
       "matchKey": "2027-01-01_SA@WSH",
       "espnGameId": "401910235",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "WSH",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "AJ Dybantsa",
+          "Alex Sarr",
+          "Trae Young",
+          "Bub Carrington",
+          "Bilal Coulibaly"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "SA",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Carter Bryant",
+          "Victor Wembanyama",
+          "Devin Vassell",
+          "Dylan Harper",
+          "Ja'Kobi Gillespie"
+        ],
+        "error": null
       }
     },
     {
