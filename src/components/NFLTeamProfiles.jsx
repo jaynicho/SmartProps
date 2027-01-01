@@ -560,7 +560,7 @@ function NFLPerformancePlot({games,market,line,lineSource,label,window:windowNam
   const peak=Math.max(1,...vals,valid?Number(line):0);
   const raw=peak/4, p=Math.pow(10,Math.floor(Math.log10(raw)));
   const tick=[1,2,2.5,5,10].map(n=>n*p).find(n=>n>=raw)||raw;
-  const max=tick*4, width=Math.max(340,42+rows.length*30+10), left=38,right=10,top=22,bottom=190,height=230;
+  const max=tick*4, width=390, left=38,right=8,top=22,bottom=190,height=230;
   const step=(width-left-right)/Math.max(1,rows.length), y=v=>bottom-v/max*(bottom-top);
   const [selected,setSelected]=useState(null);
   useEffect(()=>{setSelected(null);},[market,windowName]);
@@ -572,8 +572,8 @@ function NFLPerformancePlot({games,market,line,lineSource,label,window:windowNam
       <div><div style={{fontSize:15,fontWeight:900}}>PERFORMANCE CHART</div><div style={{fontSize:13,color:"#cbd5e1"}}>{label} · {rows.length} games</div></div>
       <div style={{display:"flex",gap:4,flexWrap:"wrap"}}>{["Season","L5","L10","H2H"].map(w=><button key={w} type="button" aria-pressed={windowName===w} onClick={()=>setWindow(w)} style={{border:"1px solid "+(windowName===w?"#60a5fa":"#52647d"),borderRadius:18,padding:"5px 9px",fontSize:12,fontWeight:800,background:windowName===w?"#2563eb":"#1e293b",color:"#fff",WebkitTextFillColor:"#fff"}}>{w.toUpperCase()}</button>)}</div>
     </div>
-    {rows.length?<><div style={{width:"100%",overflowX:"auto",marginTop:10}}>
-      <svg role="img" aria-label={label+" game results"} viewBox={`0 0 ${width} ${height}`} style={{display:"block",width:"100%",minWidth:width+"px",height:"auto",background:"#101d30"}}>
+    {rows.length?<><div style={{width:"100%",minWidth:0,overflow:"hidden",marginTop:10}}>
+      <svg role="img" aria-label={label+" game results"} viewBox={`0 0 ${width} ${height}`} style={{display:"block",width:"100%",minWidth:0,height:"auto",background:"#101d30"}}>
         {[0,1,2,3,4].map(i=><g key={i}><line x1={left} x2={width-right} y1={y(i*tick)} y2={y(i*tick)} stroke="#40536d" strokeDasharray="3 3"/><text x={left-5} y={y(i*tick)+4} textAnchor="end" fontSize="11" fill="#cbd5e1">{Number((i*tick).toFixed(2))}</text></g>)}
         {rows.map((g,i)=>{const v=vals[i],x=left+step*i+step*.17,w=step*.66;return <g key={g.gameId||i} onClick={()=>setSelected(i)} style={{cursor:"pointer"}}><title>{date(g)} vs {opp(g)}: {v}</title><rect x={x} y={y(v)} width={w} height={Math.max(1,bottom-y(v))} rx="2" fill="#f97316" stroke={selected===i?"#fff":"none"}/><text x={x+w/2} y={y(v)-5} textAnchor="middle" fontSize="11" fontWeight="700" fill="#f8fafc">{v}</text><text x={x+w/2} y="205" textAnchor="middle" fontSize="10" fill="#cbd5e1">{date(g)}</text></g>})}
         {rows.length>1&&<polyline points={vals.map((v,i)=>`${left+step*(i+.5)},${y(v)}`).join(" ")} fill="none" stroke="#60a5fa" strokeWidth="2" pointerEvents="none"/>}
