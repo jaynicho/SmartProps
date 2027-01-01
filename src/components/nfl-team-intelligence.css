@@ -376,19 +376,26 @@ body:has(#nfl-team-profiles){background:#0b1422!important;color:#edf4ff!importan
 }
 
 
-/* WR comparable performances: one consistent neutral text colour.
-   Keep the selected tab's blue surface, but never use blue for typography. */
+/* Match the WR comparison card to the page-wide Team Intelligence palette.
+   Neutral text follows --ti-text / --ti-muted; blue is reserved for selected surfaces. */
 #nfl-team-profiles .nfl-wr-similar-card,
 #nfl-team-profiles .nfl-wr-similar-card * {
-  color: #EAF1FB !important;
-  -webkit-text-fill-color: #EAF1FB !important;
+  color: #EDF4FF !important;
+  -webkit-text-fill-color: #EDF4FF !important;
 }
-#nfl-team-profiles .nfl-wr-similar-card button {
-  color: #EAF1FB !important;
-  -webkit-text-fill-color: #EAF1FB !important;
+#nfl-team-profiles .nfl-wr-similar-card > div:first-child > div:first-child > div:first-child,
+#nfl-team-profiles .nfl-wr-similar-card [role="group"] + div,
+#nfl-team-profiles .nfl-wr-similar-card [role="group"] button:not([aria-pressed="true"]),
+#nfl-team-profiles .nfl-wr-similar-card button:not([aria-pressed="true"]) {
+  color: #A2B4C9 !important;
+  -webkit-text-fill-color: #A2B4C9 !important;
 }
 #nfl-team-profiles .nfl-wr-similar-card [aria-pressed="true"] {
   background: #2563EB !important;
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
+}
+#nfl-team-profiles .nfl-wr-similar-card span[style*="rgba(22,163,74"],
+#nfl-team-profiles .nfl-wr-similar-card span[style*="rgba(220,38,38"] {
+  -webkit-text-fill-color: currentColor !important;
 }
