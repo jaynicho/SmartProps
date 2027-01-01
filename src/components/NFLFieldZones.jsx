@@ -33,7 +33,7 @@ export default function NFLFieldZones({player,teamAbbreviation}) {
   const active=kinds.includes(kind)?kind:kinds[0];
   const actualCounts={};for(const game of selected)for(const [key,n] of Object.entries(game[active]||{}))actualCounts[key]=(actualCounts[key]||0)+n;
   const sum=Object.values(actualCounts).reduce((a,b)=>a+b,0), peak=Math.max(0,...Object.values(actualCounts));
-  const shade=n=>!n||!peak?"#e2e8f0":n/peak>=0.67?"#86efac":n/peak>=0.34?"#fde047":"#fca5a5";
+  const shade=n=>!n||!peak?"#26364a":n/peak>=0.67?"#145c4a":n/peak>=0.34?"#654b20":"#662d39";
   const rows=active==="rushing"?[["end","End"],["tackle","Tackle"],["guard","Guard"],["unknown","Other"]]:bands;
   const btn=(v,label,current,set)=><button key={v} type="button" onClick={()=>set(v)} aria-pressed={current===v} style={{border:"1px solid #52657c",borderRadius:7,padding:"7px 10px",fontSize:12,fontWeight:800,background:current===v?"#0879b9":"#263b54",color:"#ffffff"}}>{label}</button>;
   return <section className="ti-field-zones" style={{marginTop:14,padding:14,border:"1px solid #52657c",borderRadius:12,background:"#142238",color:"#f4f7ff"}}>
@@ -46,7 +46,7 @@ export default function NFLFieldZones({player,teamAbbreviation}) {
         <div style={{textAlign:"center",color:"#e8f0fa",fontSize:10,fontWeight:800,marginBottom:5}}>↑ OFFENSE DIRECTION</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:4}}>
           {lanes.map(l=><div key={l} style={{textAlign:"center",color:"#e8f0fa",fontSize:11,fontWeight:800}}>{l.toUpperCase()}</div>)}
-          {rows.map(([band,label])=>lanes.map(l=>{const n=(active==="rushing"?actualCounts[l+"_"+band]:actualCounts[band+"_"+l])||0;return <div key={band+l} style={{background:shade(n),borderRadius:5,minHeight:54,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",color:"#111827",textShadow:"none",fontWeight:800}}><span style={{fontSize:10}}>{label}</span><span style={{fontSize:16}}>{n}</span><span style={{fontSize:10}}>{Math.round(n/sum*100)}%</span></div>;}))}
+          {rows.map(([band,label])=>lanes.map(l=>{const n=(active==="rushing"?actualCounts[l+"_"+band]:actualCounts[band+"_"+l])||0;return <div key={band+l} style={{background:shade(n),borderRadius:5,minHeight:54,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",color:"#ffffff",textShadow:"none",fontWeight:800}}><span style={{fontSize:12}}>{label}</span><span style={{fontSize:16}}>{n}</span><span style={{fontSize:12}}>{Math.round(n/sum*100)}%</span></div>;}))}
         </div>
       </div>
       <div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:11,marginTop:8}}>{[["#dc2626","Low"],["#eab308","Medium"],["#16a34a","High"]].map(([c,t])=><span key={t}><span style={{display:"inline-block",width:10,height:10,borderRadius:2,background:c,marginRight:4}}/>{t} frequency</span>)}</div>
