@@ -304,3 +304,49 @@ body:has(#nfl-team-profiles){background:#0b1422!important;color:#edf4ff!importan
   background:#0b1422!important; color:#ffffff!important;
   border:1px solid #60758e!important;
 }
+
+/* Readable mobile research panels. Override legacy compact light-theme rules. */
+#nfl-team-profiles .nfl-similar-players {
+  background:#142238!important; color:#f4f7ff!important;
+  border:1px solid #52657c!important; padding:12px!important;
+}
+#nfl-team-profiles .nfl-similar-players :is(th,td,small,span,div,button) {
+  color:#f4f7ff!important;
+}
+#nfl-team-profiles .nfl-similar-players .nfl-similar-table {
+  overflow-x:auto!important; max-width:100%!important;
+}
+#nfl-team-profiles .nfl-similar-table table {
+  min-width:420px!important; width:100%!important; max-width:none!important;
+  table-layout:auto!important; font-size:12px!important;
+}
+#nfl-team-profiles .nfl-similar-table :is(th,td) {
+  width:auto!important; padding:8px 5px!important; font-size:12px!important;
+  overflow:visible!important; white-space:nowrap!important;
+  color:#f4f7ff!important; border-color:#40516a!important;
+}
+#nfl-team-profiles .nfl-similar-players button[aria-pressed=true] {
+  background:#2458a5!important; color:white!important;
+}
+#nfl-team-profiles .nfl-similar-diff-value {color:white!important; min-width:40px!important;}
+#nfl-team-profiles .nfl-real-game-chart {overflow:visible!important;}
+#nfl-team-profiles .nfl-real-game-chart > div {overflow-x:auto;}
+#nfl-team-profiles .nfl-real-game-chart svg text {fill:#f1f5f9!important;}
+#nfl-team-profiles .ti-field-zones {color:#fff!important;}
+
+/* Research panels: keep labels readable on narrow screens. */
+#nfl-team-profiles .nfl-similar-players .nfl-similar-table {
+  display:block!important; overflow-x:auto!important; max-width:100%!important;
+}
+#nfl-team-profiles .nfl-similar-players .nfl-similar-table table {
+  min-width:460px!important; width:100%!important; max-width:none!important;
+  table-layout:auto!important; font-size:13px!important;
+}
+#nfl-team-profiles .nfl-similar-players .nfl-similar-table :is(th,td) {
+  width:auto!important; padding:9px 6px!important; overflow:visible!important;
+  white-space:nowrap!important; font-size:13px!important; color:#f4f7ff!important;
+}
+#nfl-team-profiles .ti-field-zones :is(span,div) { color:#fff!important; }
+#nfl-team-profiles .nfl-real-game-chart { min-width:0!important; }
+#nfl-team-profiles .nfl-real-game-chart svg { flex-shrink:0; }
+#nfl-team-profiles .nfl-real-game-chart svg text { fill:#fff!important; }
