@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2027-01-02T02:19:56.833829+00:00",
+  "generatedAt": "2027-01-02T03:05:09.120694+00:00",
   "slateDate": "2027-01-01",
   "summary": {
     "gamesTotal": 6,
-    "gamesConfirmed": 5,
-    "gamesPending": 1,
+    "gamesConfirmed": 6,
+    "gamesPending": 0,
     "gamesErrored": 0
   },
   "games": [
@@ -49,7 +49,7 @@
       "matchKey": "2027-01-01_ORL@DET",
       "espnGameId": "401910236",
       "nbaGameId": null,
-      "gameStatus": "in",
+      "gameStatus": "post",
       "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
@@ -86,7 +86,7 @@
       "matchKey": "2027-01-01_LAC@TOR",
       "espnGameId": "401910237",
       "nbaGameId": null,
-      "gameStatus": "in",
+      "gameStatus": "post",
       "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
@@ -197,25 +197,37 @@
       "matchKey": "2027-01-01_BOS@UTA",
       "espnGameId": "401910240",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "UTA",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Lauri Markkanen",
+          "Jaren Jackson Jr.",
+          "Svi Mykhailiuk",
+          "Josh Okogie",
+          "Keyonte George"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "BOS",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Paul George",
+          "Neemias Queta",
+          "Derrick White",
+          "Baylor Scheierman",
+          "Jordan Walsh"
+        ],
+        "error": null
       }
     }
   ]
