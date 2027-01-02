@@ -40,9 +40,9 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const active=kinds.includes(kind)?kind:kinds[0];
   const counts={};for(const game of selected)for(const [key,n] of Object.entries(game[active]||{}))counts[key]=(counts[key]||0)+Number(n||0);
   const total=Object.values(counts).reduce((a,b)=>a+b,0);
+  const isRushing=active==="rushing";
   const unlocatedCarries=isRushing?Number(counts.unlocated||0):0;
   const max=Math.max(0,...Object.values(counts));
-  const isRushing=active==="rushing";
   const zoneRows=isRushing?[["end","END"],["tackle","TACKLE"],["guard","GUARD"],["unknown","UNKNOWN GAP"]]:bands.map(([band,label,depth])=>[band,label,depth]);
   const zoneKey=(band,lane)=>isRushing?lane+"_"+band:band+"_"+lane;
   const laneTotals=lanes.map(l=>({lane:l,total:zoneRows.reduce((sum,[band])=>sum+Number(counts[zoneKey(band,l)]||0),0)}));
