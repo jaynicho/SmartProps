@@ -12,7 +12,7 @@ const muted="#EDF4FF",white="#EDF4FF",orange="#EDF4FF";
 export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const [data,setData]=useState(null),[failed,setFailed]=useState(false);
   const [windowName,setWindowName]=useState("Season");
-  const [tab,setTab]=useState("defense");
+  const [tab,setTab]=useState(["RB","FB"].includes(player?.position)?"field":"defense");
   const [kind,setKind]=useState(player?.position==="QB"?"passing":(["RB","FB"].includes(player?.position)?"rushing":"receiving"));
   useEffect(()=>{let live=true;fetch(import.meta.env.BASE_URL+"data/nfl-field-zones.json").then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(live)setData(d)}).catch(()=>{if(live)setFailed(true)});return()=>{live=false}},[]);
   const match=useMemo(()=>{
@@ -193,7 +193,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
         <div style={{padding:"10px 12px 4px",display:"flex",gap:12,flexWrap:"wrap",fontSize:10,color:"#FFFFFF"}}>
           <span><span style={{color:"#FFB85D"}}>━➤</span> Recorded gap</span><span><span style={{color:"#B8C8D1"}}>┄➤</span> Unknown middle gap</span>
         </div>
-        <div style={{padding:"4px 12px 10px",fontSize:11,lineHeight:1.45,color:"#FFFFFF"}}>Arrow width and length show carry volume, not yards gained or actual tracking. Formation is illustrative.</div>
+        <div style={{padding:"4px 12px 10px",fontSize:11,lineHeight:1.45,color:"#FFFFFF"}}>Arrow width and length show carry volume, not yards gained or actual tracking. Formation is illustrative. MID* means middle, exact gap unknown.</div>
         <div style={{margin:"0 10px",borderTop:"1px solid #344454",paddingTop:9}}>
           <div style={{fontSize:10,fontWeight:850,letterSpacing:".1em",color:"#FFFFFF",marginBottom:5}}>GAP BREAKDOWN</div>
           {[...gapStripRows].sort((a,b)=>b.count-a.count).map(row=>{
@@ -211,7 +211,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
           })}
         </div>
         <div style={{margin:10,padding:10,borderRadius:9,background:"#1D2B38",border:"1px solid #405164",fontSize:11,lineHeight:1.5,color:"#FFFFFF"}}>
-          <strong>BEST EDGE</strong><br/>{bestGap?`${bestGap.name} · ${bestGap.count} carries · ${opponentAbbr||"Opponent"} #${bestGap.rank} ${bestGap.grade}`:"No verified Soft / Medium gap with recorded carries."}
+          <strong>BEST EDGE</strong><div/>{bestGap?`${bestGap.name} · ${bestGap.count} carries · ${opponentAbbr||"Opponent"} #${bestGap.rank} ${bestGap.grade}`:"No verified Soft / Medium gap with recorded carries."}
         </div>
         <div style={{padding:"0 12px 10px",fontSize:10,color:"#FFFFFF"}}>{locatedCarries} located · {unlocatedCarries} untracked · {total} total</div>
       </div>:null}
