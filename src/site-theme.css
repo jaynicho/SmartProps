@@ -1,0 +1,40 @@
+/* SmartProps single-theme system: light grey canvas, white surfaces, dark readable text. */
+:root{color-scheme:light;--sp-page:#f2f4f7;--sp-surface:#fff;--sp-surface-soft:#f7f8fa;--sp-border:#dce1e7;--sp-ink:#1e293b;--sp-muted:#64748b;--sp-brand:#2563a6}
+html,body,#root{min-height:100%;background:var(--sp-page)!important;color:var(--sp-ink)}
+body{color-scheme:light!important}
+#root .shell{background:var(--sp-page)!important;color:var(--sp-ink)!important}
+#root .topbar,#root .sidebar,#root .sp-topbar,#root .sp-bottom-nav{background:#fff!important;border-color:var(--sp-border)!important;color:var(--sp-ink)!important}
+#root .panel,#root .metric,#root .game-card,#root .trend,#root .slate-column,#root .board-column,#root .matchup-tile,#root .court-card,#root .zone-cell,#root .pm-panel,#root .pm-games-section,#root .pm-player-card,#root .pm-no-lines,#root .pm-empty-profile,#root .pm-filters,#root .pm-searchbox,#root .pm-game-card,#root .sp-player-evidence,#root .sp-player-panel,#root .sp-player-switch-player,#root .sp-shared-matchup,#root .sp-research-card,#root .sp-research-card-metrics>div{background:#fff!important;border-color:var(--sp-border)!important;color:var(--sp-ink)!important;box-shadow:0 1px 4px rgba(15,23,42,.045)!important}
+#root .metric .label,#root .trend span,#root .muted,#root .subtle,#root .section-heading p,#root .game-head,#root .side-label,#root .pm-results-count,#root .sp-player-identity-v2 p,#root .sp-player-section-title p{color:var(--sp-muted)!important}
+#root .side-link{color:#475569!important}
+#root .side-link:hover{background:#edf1f5!important;color:#1e293b!important}
+#root .side-link.active{background:#e8f0f8!important;border-color:#c6d7e8!important;color:#1d5d96!important}
+#root .input,#root .select{background:#fff!important;border-color:#cbd5e1!important;color:#1e293b!important}
+#root .table-wrap{border-color:var(--sp-border)!important;background:#fff!important}
+#root table th{background:#f1f3f6!important;color:#475569!important}
+#root table td{color:#334155!important;border-color:#e5e7eb!important}
+#root table tr:hover td{background:#f8fafc!important}
+#root .player-name,#root .metric .value,#root .trend strong{color:#1e293b!important}
+#root .btn:not(.primary),#root .market-tabs button,#root .pm-market-tabs button,#root .team-chip{background:#f1f4f7!important;border-color:#d5dce4!important;color:#334155!important}
+#root .btn.primary,#root .market-tabs button.selected,#root .pm-market-tabs button.active{background:#2563a6!important;border-color:#2563a6!important;color:#fff!important}
+#root .note-box{background:#eef5f1!important;border-color:#c8dfd2!important;color:#315b47!important}
+#root .empty{background:#fff!important;border-color:#cbd5e1!important;color:#64748b!important}
+
+/* NFL Team Intelligence follows the same light surface system; team colours remain accents. */
+body:has(#nfl-team-profiles){background:var(--sp-page)!important;color:var(--sp-ink)!important}
+#nfl-team-profiles{--ti-bg:#f2f4f7!important;--ti-panel:#fff!important;--ti-panel2:#f7f8fa!important;--ti-line:#dce1e7!important;--ti-text:#1e293b!important;--ti-muted:#64748b!important;--ti-cyan:#2563a6!important;--ti-blue:#2563a6!important;background:var(--sp-page)!important;color:var(--sp-ink)!important}
+#nfl-team-profiles .sp-nfl-team-hero{background:linear-gradient(110deg,#fff,#e9eef4)!important;border:1px solid var(--sp-border)!important;box-shadow:0 2px 8px rgba(15,23,42,.05)!important;color:var(--sp-ink)!important}
+#nfl-team-profiles .sp-nfl-team-hero-kicker,#nfl-team-profiles .sp-nfl-team-hero-main h2,#nfl-team-profiles .sp-nfl-team-hero-main p{color:var(--sp-ink)!important}
+#nfl-team-profiles .sp-nfl-team-hero:before,#nfl-team-profiles .sp-nfl-team-hero:after{display:none!important}
+#nfl-team-profiles .sp-nfl-team-hero-meta span{background:#f1f4f7!important;border-color:#d7dee6!important;color:#475569!important}
+#nfl-team-profiles .nfl-roster-player,#nfl-team-profiles #nfl-player-profile,#nfl-team-profiles .nfl-similar-players,#nfl-team-profiles .nfl-opportunity-share,#nfl-team-profiles .ti-field-zones,#nfl-team-profiles .ti-performance,#nfl-team-profiles .nfl-rebuilt-chart,#nfl-team-profiles .nfl-wr-similar-card{background:#fff!important;border:1px solid var(--sp-border)!important;box-shadow:0 1px 5px rgba(15,23,42,.05)!important;color:var(--sp-ink)!important;-webkit-text-fill-color:var(--sp-ink)!important}
+#nfl-team-profiles .nfl-roster-player b,#nfl-team-profiles .nfl-roster-player strong,#nfl-team-profiles #nfl-player-profile h2,#nfl-team-profiles #nfl-player-profile h3,#nfl-team-profiles #nfl-player-profile p,#nfl-team-profiles .ti-section-heading,#nfl-team-profiles .ti-performance,#nfl-team-profiles .nfl-similar-players,#nfl-team-profiles .nfl-opportunity-share,#nfl-team-profiles .ti-field-zones,#nfl-team-profiles .nfl-rebuilt-chart,#nfl-team-profiles .nfl-wr-similar-card{color:var(--sp-ink)!important;-webkit-text-fill-color:var(--sp-ink)!important}
+#nfl-team-profiles .nfl-roster-player.active{background:#eaf2fa!important;border-color:#8fb4d6!important}
+#nfl-team-profiles .nfl-position-tabs button,#nfl-team-profiles .nfl-opponent-tabs button{background:#f1f4f7!important;border-color:#d7dee6!important;color:#475569!important;text-shadow:none!important}
+#nfl-team-profiles .nfl-position-tabs button[aria-selected=true],#nfl-team-profiles .nfl-opponent-tabs button[aria-selected=true]{background:#e5eff8!important;border-color:#8fb4d6!important;color:#1d5d96!important;box-shadow:none!important}
+#nfl-team-profiles .nfl-chart-line,#nfl-team-profiles .nfl-chart-line button,#nfl-team-profiles .ti-performance button,#nfl-team-profiles .nfl-similar-players button{color:#334155!important;-webkit-text-fill-color:#334155!important;background:#f1f4f7!important;border-color:#d7dee6!important}
+#nfl-team-profiles .nfl-chart-line button[aria-pressed=true],#nfl-team-profiles .ti-performance button[aria-pressed=true],#nfl-team-profiles .nfl-similar-players button[aria-pressed=true]{background:#2563a6!important;border-color:#2563a6!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+#nfl-team-profiles .nfl-opportunity-share [style*="background: rgb(27, 43, 64)"],#nfl-team-profiles .nfl-opportunity-share [style*="background: rgb(36, 52, 74)"],#nfl-team-profiles .nfl-opportunity-share [style*="background: rgb(41, 58, 80)"]{background:#f1f4f7!important;border-color:#dce1e7!important;color:#334155!important}
+#nfl-team-profiles .nfl-rebuilt-chart svg{background:#fff!important}
+#nfl-team-profiles .nfl-wr-similar-card [style*="#1E293B"],#nfl-team-profiles .nfl-wr-similar-card [style*="#334155"]{background:#f1f4f7!important;border-color:#dce1e7!important;color:#334155!important}
+@media(max-width:600px){#root .shell{padding-left:8px;padding-right:8px}}
