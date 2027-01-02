@@ -43,7 +43,6 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const opponent=opponentTeam?.name||opponentTeam?.displayName||opponentTeam?.abbreviation||"UPCOMING OPPONENT";
   const opponentAbbr=String(opponentTeam?.abbreviation||"").toUpperCase();
   const opponentFeedKey=normalizeNflTeamCode(opponentAbbr);
-  const opponentAggregateZones=data?.defense?.teams?.[opponentFeedKey]||null;
   // Aggregate defense totals are not WR-specific; only a dedicated WR payload can clear pending.
   const opponentWrZoneRanks=data?.defense?.wrTeams?.[opponentFeedKey]||null;
   const zoneDvpPending=!opponentWrZoneRanks;
