@@ -7,13 +7,17 @@ const bands=[["deep","DEEP","20+ YD"],["intermediate","INTERMEDIATE","10-19 YD"]
 const lanes=["left","middle","right"];
 const laneLabel={left:"LEFT SIDELINE",middle:"HASH MARKS",right:"RIGHT SIDELINE"};
 const fmtPct=(n,total)=>total?Math.round(n/total*100):0;
+const getPosition = player => String(player?.position||"").trim().toUpperCase();
+const isRunningBack = player => ["RB","FB","HB","RUNNING BACK","FULLBACK"].includes(getPosition(player));
+const defaultZoneKind = player => getPosition(player)==="QB"?"passing":isRunningBack(player)?"rushing":"receiving";
 const panel={background:"linear-gradient(145deg,#182431 0%,#111923 100%)",border:"1px solid rgba(148,163,184,.2)",borderRadius:16,boxShadow:"0 14px 34px rgba(0,0,0,.24)"};
 const muted="#EDF4FF",white="#EDF4FF",orange="#EDF4FF";
 export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const [data,setData]=useState(null),[failed,setFailed]=useState(false);
   const [windowName,setWindowName]=useState("Season");
   const [tab,setTab]=useState("defense");
-  const [kind,setKind]=useState(player?.position==="QB"?"passing":(["RB","FB"].includes(player?.position)?"rushing":"receiving"));
+  const [kind,setKind]=useState(()=>defaultZoneKind(player));
+  useEffect(()=>{setKind(defaultZoneKind(player));},[player?.playerId,player?.player,player?.position]);
   useEffect(()=>{let live=true;fetch(import.meta.env.BASE_URL+"data/nfl-field-zones.json").then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(live)setData(d)}).catch(()=>{if(live)setFailed(true)});return()=>{live=false}},[]);
   const match=useMemo(()=>{
     const entries=Object.entries(data?.players||{});
@@ -36,7 +40,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   },[data,player,teamAbbreviation]);
   const games=Object.values(match?.games||{}).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const selected=windowName==="L20"?games.slice(0,20):games;
-  const kinds=player?.position==="QB"?["passing","rushing"]:["RB","FB"].includes(player?.position)?["rushing","receiving"]:["receiving"];
+  const kinds=getPosition(player)==="QB"?["passing","rushing"]:isRunningBack(player)?["rushing","receiving"]:["receiving"];
   const active=kinds.includes(kind)?kind:kinds[0];
   const counts={};for(const game of selected)for(const [key,n] of Object.entries(game[active]||{}))counts[key]=(counts[key]||0)+Number(n||0);
   const total=Object.values(counts).reduce((a,b)=>a+b,0);
@@ -70,10 +74,11 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const dvpFor=(band,lane)=>{
     const zone=activeDefenseZones?.[zoneKey(band,lane)];
     const rank=!zoneDvpPending&&Number.isInteger(zone?.rank)&&zone.rank>=1&&zone.rank<=32&&Number(zone.games)>=8?zone.rank:null;
-    if(!rank)return {rank:null,label:"UNRANKED",background:"linear-gradient(145deg,#263443,#202B38)",border:"1px solid rgba(203,213,225,.22)"};
-    if(rank<=10)return {rank,label:"TOUGH",background:"linear-gradient(145deg,#7F3038,#54232D)",border:"1px solid rgba(248,113,113,.55)"};
-    if(rank<=21)return {rank,label:"MEDIUM",background:"linear-gradient(145deg,#806020,#574117)",border:"1px solid rgba(251,191,36,.55)"};
-    return {rank,label:"SOFT",background:"linear-gradient(145deg,#176342,#10452F)",border:"1px solid rgba(74,222,128,.5)"};
+    const base={rank,attempts:Number(zone?.targets||0),yardsPerCarry:zone?.yardsPerCarry==null?null:Number(zone.yardsPerCarry),games:Number(zone?.games||0)};
+    if(!rank)return {...base,label:"UNRANKED",background:"linear-gradient(145deg,#263443,#202B38)",border:"1px solid rgba(203,213,225,.22)"};
+    if(rank<=10)return {...base,label:"TOUGH",background:"linear-gradient(145deg,#7F3038,#54232D)",border:"1px solid rgba(248,113,113,.55)"};
+    if(rank<=21)return {...base,label:"MEDIUM",background:"linear-gradient(145deg,#806020,#574117)",border:"1px solid rgba(251,191,36,.55)"};
+    return {...base,label:"SOFT",background:"linear-gradient(145deg,#176342,#10452F)",border:"1px solid rgba(74,222,128,.5)"};
   };
   const colorFor=n=>!n||!max?"#273342":n/max>=.67?"#245B48":n/max>=.34?"#6A5B25":"#633B3B";
   const kindsLabel={passing:"PASSING",rushing:"RUSHING",receiving:"RECEIVING"};
@@ -84,7 +89,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
       <div style={{minWidth:0}}>
         <div style={{fontSize:10,fontWeight:900,letterSpacing:".14em",color:"#EDF4FF"}}>PLAYER TENDENCY / MATCHUP</div>
         <div style={{fontSize:17,lineHeight:1.2,fontWeight:950,letterSpacing:".015em",marginTop:4,color:white}}>{playerName.toUpperCase()} · {isRushing?"RUSHING HOT SPOTS":isReceiver?"TARGET HOT SPOTS":"PASSING HOT SPOTS"}</div>
-        <div style={{fontSize:11,color:muted,marginTop:4}}>{isRushing?"Where the offense runs":isReceiver?"Where the offense throws":"Where the offense passes"} · {data?.meta?.season||"2026"} season</div>
+        <div style={{fontSize:11,color:muted,marginTop:4}}>{isRushing?"His strongest rushing lanes and gaps":isReceiver?"Where the offense throws":"Where the offense passes"} · {data?.meta?.season||"2026"} season</div>
       </div>
       <div style={{flexShrink:0,textAlign:"right"}}>
         <div style={{fontSize:10,color:muted,fontWeight:800}}>TEAM</div>
@@ -119,7 +124,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
     </div>}
     {!data?<div style={{padding:18,textAlign:"center",fontSize:12,color:muted}}>{failed?"Verified field-zone feed unavailable.":"Loading verified field zones…"}</div>:!match?<div style={{padding:18,textAlign:"center",fontSize:12,color:muted}}>No matching player field-zone record found for {team||"this team"}.</div>:!total?<div style={{padding:18,textAlign:"center",fontSize:12,color:muted}}>No verified {active} locations are available for this selection.</div>:<>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,margin:"12px 1px 7px"}}>
-        <div style={{fontSize:10,fontWeight:900,letterSpacing:".1em",color:white}}>{tab==="field"?(isRushing?"RUSH FREQUENCY MAP":"TARGET FREQUENCY MAP"):(isRushing?"RUSH DEFENSE · DvP":"TARGET FREQUENCY · USAGE ONLY")}</div>
+        <div style={{fontSize:10,fontWeight:900,letterSpacing:".1em",color:white}}>{tab==="field"?(isRushing?"KENNETH’S RUN DIRECTIONS":"TARGET FREQUENCY MAP"):(isRushing?"RUSH DEFENSE · YARDS PER CARRY DvP":"TARGET FREQUENCY · USAGE ONLY")}</div>
         <div style={{fontSize:10,color:muted}}>{total} {statName.toLowerCase()} · {selected.length} GP</div>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,marginBottom:5}}>
@@ -131,8 +136,8 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
       </div>
       <div style={{border:"2px solid rgba(226,255,239,.72)",borderRadius:13,padding:7,background:"#102D25",overflow:"hidden",position:"relative",boxShadow:"0 12px 28px rgba(0,0,0,.32),inset 0 0 0 2px rgba(0,0,0,.18)"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"5px 5px 9px",color:"#EDF4FF"}}>
-          <div style={{fontSize:10,fontWeight:1000,letterSpacing:".14em"}}>{isRushing?"OPPONENT RUN DEFENSE · GAP ZONES":"OPPONENT DEFENSE · TARGET ZONES"}</div>
-          <div style={{fontSize:9,fontWeight:900,color:"#EDF4FF"}}>{isRushing?"RUN GAP":"RECEIVING DEPTH"}</div>
+          <div style={{fontSize:10,fontWeight:1000,letterSpacing:".14em"}}>{isRushing?"OPPONENT RUN DEFENSE · CARRIES ALLOWED BY GAP":"OPPONENT DEFENSE · TARGET ZONES"}</div>
+          <div style={{fontSize:9,fontWeight:900,color:"#EDF4FF"}}>{isRushing?"RUN DIRECTION / GAP":"RECEIVING DEPTH"}</div>
         </div>
         <div style={{borderRadius:8,overflow:"hidden",border:"1px solid rgba(255,255,255,.55)",background:"#17613F",boxShadow:"inset 0 0 26px rgba(0,0,0,.28)"}}>
           <div style={{height:34,display:"flex",alignItems:"center",justifyContent:"center",background:"linear-gradient(90deg,#303030,#454545,#303030)",borderBottom:"2px solid rgba(255,255,255,.85)",color:"#EDF4FF",fontSize:10,fontWeight:1000,letterSpacing:".2em",textShadow:"0 1px 4px #000"}}>{opponentAbbr||"OPPONENT"} END ZONE</div>
@@ -153,7 +158,8 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
                     {tab==="defense"?<>
                       <div style={{fontSize:17,lineHeight:1,fontWeight:1000,marginTop:5,color:"#FFFFFF",textShadow:"0 2px 5px rgba(0,0,0,.5)"}}>{dvp.rank?"DvP #"+dvp.rank:"DvP —"}</div>
                       <div style={{fontSize:9,fontWeight:1000,color:"#FFFFFF",marginTop:5,letterSpacing:".04em"}}>{dvp.label}</div>
-                      <div style={{fontSize:8,fontWeight:800,color:"#FFFFFF",marginTop:2}}>{n} {isRushing?(n===1?"carry":"carries"):(n===1?"target":"targets")} · {share}% usage</div>
+                      <div style={{fontSize:8,fontWeight:800,color:"#FFFFFF",marginTop:2}}>{isRushing?(dvp.attempts+" carries · "+(dvp.yardsPerCarry===null?"YPC —":dvp.yardsPerCarry.toFixed(2)+" YPC")):(n+" targets · "+share+"% player usage")}</div>
+                      {isRushing&&<div style={{fontSize:8,fontWeight:800,color:"#FFFFFF",marginTop:2}}>{dvp.games} GP sample</div>}
                     </>:<>
                       <div style={{fontSize:24,lineHeight:1,fontWeight:1000,marginTop:5,color:"#EDF4FF",textShadow:"0 2px 5px rgba(0,0,0,.5)"}}>{n}</div>
                       <div style={{fontSize:9,fontWeight:950,color:"#EDF4FF",marginTop:4}}>{share}%</div>
