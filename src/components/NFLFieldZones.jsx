@@ -80,7 +80,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
         <div style={{fontSize:15,fontWeight:950,color:white}}> {team||"—"} <span style={{color:muted,fontWeight:600}}>vs</span> {opponentAbbr||"—"}</div>
         <div style={{fontSize:9,fontWeight:850,letterSpacing:".04em",color:"#FCD9A8",background:"rgba(180,120,48,.13)",border:"1px solid rgba(220,165,100,.28)",padding:"4px 8px",borderRadius:999,whiteSpace:"nowrap"}}>ZONE DvP PENDING</div>
       </div>
-      <div style={{fontSize:11,color:muted,lineHeight:1.4,marginTop:6}}>{opponentAbbr||"Opponent"} WR zone ranks aren’t available yet.</div>
+      <div style={{fontSize:11,color:muted,lineHeight:1.4,marginTop:6}}>Verified {opponentAbbr||"opponent"} WR zone ranks aren’t in yet — grades will update once confirmed.</div>
     </div>}
     {!data?<div style={{padding:18,textAlign:"center",fontSize:12,color:muted}}>{failed?"Verified field-zone feed unavailable.":"Loading verified field zones…"}</div>:!match?<div style={{padding:18,textAlign:"center",fontSize:12,color:muted}}>No matching player field-zone record found for {team||"this team"}.</div>:!total?<div style={{padding:18,textAlign:"center",fontSize:12,color:muted}}>No verified {active} locations are available for this selection.</div>:<>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,margin:"12px 1px 7px"}}>
