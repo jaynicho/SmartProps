@@ -203,7 +203,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
             return <g key={row.key} textAnchor="middle">
               <text x={x} y="434" fill="#FFFFFF" fontSize="14" fontWeight="900">{row.label}</text>
               <rect x={x-41} y="446" width="82" height="44" rx="7" fill={bg} stroke={c} strokeWidth="1.2"/>
-              <text x={x} y="465" #FFFFFF" fontSize="14" fontWeight="900">{row.rank?"#"+row.rank:"—"}</text>
+              <text x={x} y="465" fill="#FFFFFF" fontSize="14" fontWeight="900">{row.rank?"#"+row.rank:"—"}</text>
               <text x={x} y="482" fill="#FFFFFF" fontSize="11" fontWeight="700">{row.middle?"Unranked":row.grade==="MED"?"Medium":row.grade==="SOFT"?"Soft":row.grade==="TOUGH"?"Tough":"Unranked"}</text>
               <text x={x} y="512" fill="#FFFFFF" fontSize="12" fontWeight="800">{row.ypc===null?"—":row.ypc.toFixed(2)+" YPC"}</text>
               <text x={x} y="532" fill="#FFFFFF" fontSize="10" fontWeight="700">{row.count} carries</text>
