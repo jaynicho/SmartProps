@@ -1,6 +1,8 @@
 import {useEffect,useMemo,useState} from "react";
 
 const normalize = s => String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+// nflverse uses WAS; the matchup feed/UI may use WSH.
+const normalizeNflTeamCode = value => { const code=String(value||"").trim().toUpperCase(); return code==="WSH"?"WAS":code; };
 const bands=[["deep","DEEP","20+ YD"],["intermediate","INTERMEDIATE","10–19 YD"],["short","SHORT","0–9 YD"],["behind","BEHIND LOS","BEHIND LINE"]];
 const lanes=["left","middle","right"];
 const laneLabel={left:"LEFT",middle:"MIDDLE",right:"RIGHT"};
@@ -40,6 +42,11 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const statName=active==="receiving"?"TARGETS":active==="passing"?"PASS ATTEMPTS":"CARRIES";
   const opponent=opponentTeam?.name||opponentTeam?.displayName||opponentTeam?.abbreviation||"UPCOMING OPPONENT";
   const opponentAbbr=String(opponentTeam?.abbreviation||"").toUpperCase();
+  const opponentFeedKey=normalizeNflTeamCode(opponentAbbr);
+  const opponentAggregateZones=data?.defense?.teams?.[opponentFeedKey]||null;
+  // Aggregate defense totals are not WR-specific; only a dedicated WR payload can clear pending.
+  const opponentWrZoneRanks=data?.defense?.wrTeams?.[opponentFeedKey]||null;
+  const zoneDvpPending=!opponentWrZoneRanks;
   const colorFor=n=>!n||!max?"#273342":n/max>=.67?"#245B48":n/max>=.34?"#6A5B25":"#633B3B";
   const kindsLabel={passing:"PASSING",rushing:"RUSHING",receiving:"RECEIVING"};
   const btn=(v,label,current,set)=> <button key={v} type="button" onClick={()=>set(v)} aria-pressed={current===v} style={{border:"1px solid "+(current===v?"#F97316":"#354253"),borderRadius:8,padding:"7px 10px",fontSize:11,fontWeight:850,background:current===v?"rgba(249,115,22,.18)":"#1D2734",color:"#EDF4FF"}}>{label}</button>;
@@ -78,13 +85,13 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
       <div style={{fontSize:10,fontWeight:900,letterSpacing:".12em",color:"#EDF4FF"}}>UPCOMING MATCHUP</div>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginTop:5}}>
         <div style={{fontSize:15,fontWeight:950,color:white}}> {team||"—"} <span style={{color:muted,fontWeight:600}}>vs</span> {opponentAbbr||"—"}</div>
-        <div style={{fontSize:9,fontWeight:850,letterSpacing:".04em",color:"#FCD9A8",background:"rgba(180,120,48,.13)",border:"1px solid rgba(220,165,100,.28)",padding:"4px 8px",borderRadius:999,whiteSpace:"nowrap"}}>ZONE DvP PENDING</div>
+        {zoneDvpPending?<div style={{fontSize:9,fontWeight:850,letterSpacing:".04em",color:"#FCD9A8",background:"rgba(180,120,48,.13)",border:"1px solid rgba(220,165,100,.28)",padding:"4px 8px",borderRadius:999,whiteSpace:"nowrap"}}>ZONE DvP PENDING</div>:<div style={{fontSize:9,fontWeight:850,color:"#D1FAE5",background:"rgba(16,185,129,.1)",border:"1px solid rgba(16,185,129,.25)",padding:"4px 8px",borderRadius:999,whiteSpace:"nowrap"}}>WR ZONE DvP VERIFIED</div>}
       </div>
-      <div style={{fontSize:11,color:muted,lineHeight:1.4,marginTop:6}}>Verified {opponentAbbr||"opponent"} WR zone ranks aren’t in yet — grades will update once confirmed.</div>
+      {zoneDvpPending&&<div style={{fontSize:11,color:muted,lineHeight:1.4,marginTop:6}}>Verified {opponentAbbr||"opponent"} WR zone ranks aren’t in yet — grades will update once confirmed.</div>}
     </div>}
     {!data?<div style={{padding:18,textAlign:"center",fontSize:12,color:muted}}>{failed?"Verified field-zone feed unavailable.":"Loading verified field zones…"}</div>:!match?<div style={{padding:18,textAlign:"center",fontSize:12,color:muted}}>No matching player field-zone record found for {team||"this team"}.</div>:!total?<div style={{padding:18,textAlign:"center",fontSize:12,color:muted}}>No verified {active} locations are available for this selection.</div>:<>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,margin:"12px 1px 7px"}}>
-        <div style={{fontSize:10,fontWeight:900,letterSpacing:".1em",color:white}}>{tab==="field"?"TARGET FREQUENCY MAP":"TARGET VOLUME × DEFENSIVE LENS"}</div>
+        <div style={{fontSize:10,fontWeight:900,letterSpacing:".1em",color:white}}>{tab==="field"?"TARGET FREQUENCY MAP":"TARGET FREQUENCY · USAGE ONLY"}</div>
         <div style={{fontSize:10,color:muted}}>{total} {statName.toLowerCase()} · {selected.length} GP</div>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,marginBottom:5}}>
@@ -112,15 +119,13 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
               <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,padding:"5px 2px"}}>
                 {lanes.map(l=>{
                   const n=Number(counts[band+"_"+l]||0),share=fmtPct(n,total),intensity=max?n/max:0,isTop=n>0&&n===max;
-                  const rankUnavailable=tab==="defense";
-                  const tileBg=intensity>=.67?"linear-gradient(145deg,rgba(20,111,72,.98),rgba(8,69,49,.97))":intensity>=.34?"linear-gradient(145deg,rgba(135,104,30,.98),rgba(93,69,24,.97))":n?"linear-gradient(145deg,rgba(104,56,58,.98),rgba(68,39,49,.97))":"linear-gradient(145deg,rgba(18,38,38,.95),rgba(12,28,31,.95))";
-                  return <div key={band+"-"+l} style={{position:"relative",boxSizing:"border-box",minWidth:0,minHeight:79,borderRadius:8,padding:"7px 3px 9px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:tileBg,border:isTop?"2px solid #FDE68A":"1px solid rgba(236,253,245,.48)",boxShadow:isTop?"0 0 0 2px rgba(251,191,36,.2),0 4px 13px rgba(0,0,0,.32)":"inset 0 1px 0 rgba(255,255,255,.13),0 3px 8px rgba(0,0,0,.24)",color:white,textAlign:"center"}}>
+                  const tileBg=tab==="defense"?"linear-gradient(145deg,#263443,#202B38)":intensity>=.67?"linear-gradient(145deg,rgba(20,111,72,.98),rgba(8,69,49,.97))":intensity>=.34?"linear-gradient(145deg,rgba(135,104,30,.98),rgba(93,69,24,.97))":n?"linear-gradient(145deg,rgba(104,56,58,.98),rgba(68,39,49,.97))":"linear-gradient(145deg,rgba(18,38,38,.95),rgba(12,28,31,.95))";
+                  return <div key={band+"-"+l} style={{position:"relative",boxSizing:"border-box",minWidth:0,minHeight:79,borderRadius:8,padding:"7px 3px 9px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:tileBg,border:tab==="defense"?"1px solid rgba(203,213,225,.22)":isTop?"2px solid #FDE68A":"1px solid rgba(236,253,245,.48)",boxShadow:tab==="defense"?"inset 0 1px 0 rgba(255,255,255,.08)":"inset 0 1px 0 rgba(255,255,255,.13),0 3px 8px rgba(0,0,0,.24)",color:white,textAlign:"center"}}>
                     <div style={{fontSize:8,fontWeight:1000,letterSpacing:".06em",color:"#EDF4FF"}}>{laneLabel[l]}</div>
                     <div style={{fontSize:24,lineHeight:1,fontWeight:1000,marginTop:5,color:isTop?"#EDF4FF":"#EDF4FF",textShadow:"0 2px 5px rgba(0,0,0,.5)"}}>{n}</div>
                     <div style={{fontSize:9,fontWeight:950,color:"#EDF4FF",marginTop:4}}>{share}%</div>
-                    {isTop&&<div style={{fontSize:7,fontWeight:1000,color:"#EDF4FF",marginTop:3,letterSpacing:".03em"}}>★ TOP ZONE</div>}
-                    {rankUnavailable&&<div style={{fontSize:7,fontWeight:900,color:"#EDF4FF",marginTop:3}}>DvP —</div>}
-                    <div style={{position:"absolute",left:6,right:6,bottom:3,height:3,borderRadius:4,background:"rgba(255,255,255,.2)",overflow:"hidden"}}><div style={{height:"100%",width:share+"%",background:isTop?"#EDF4FF":intensity>=.34?"#86EFAC":"#9AACC2",borderRadius:4}}/></div>
+                    {isTop&&tab==="field"&&<div style={{fontSize:7,fontWeight:1000,color:"#EDF4FF",marginTop:3,letterSpacing:".03em"}}>★ TOP ZONE</div>}
+                    <div style={{position:"absolute",left:6,right:6,bottom:3,height:3,borderRadius:4,background:"rgba(255,255,255,.2)",overflow:"hidden"}}><div style={{height:"100%",width:share+"%",background:tab==="defense"?"#A9B8C8":isTop?"#EDF4FF":intensity>=.34?"#86EFAC":"#9AACC2",borderRadius:4}}/></div>
                   </div>;
                 })}
               </div>
