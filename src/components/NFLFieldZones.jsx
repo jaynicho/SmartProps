@@ -80,7 +80,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
         <div style={{fontSize:15,fontWeight:950,color:white}}> {team||"—"} <span style={{color:muted,fontWeight:600}}>vs</span> {opponentAbbr||"—"}</div>
         <div style={{fontSize:9,fontWeight:850,letterSpacing:".04em",color:"#FCD9A8",background:"rgba(180,120,48,.13)",border:"1px solid rgba(220,165,100,.28)",padding:"4px 8px",borderRadius:999,whiteSpace:"nowrap"}}>ZONE DvP PENDING</div>
       </div>
-      <div style={{fontSize:11,color:muted,lineHeight:1.4,marginTop:6}}>{opponentAbbr||"Opponent"} WR zone ranks aren’t available yet.</div>
+      <div style={{fontSize:11,color:muted,lineHeight:1.4,marginTop:6}}>Verified {opponentAbbr||"opponent"} WR zone ranks aren’t in yet.</div>
     </div>}
     {!data?<div style={{padding:18,textAlign:"center",fontSize:12,color:muted}}>{failed?"Verified field-zone feed unavailable.":"Loading verified field zones…"}</div>:!match?<div style={{padding:18,textAlign:"center",fontSize:12,color:muted}}>No matching player field-zone record found for {team||"this team"}.</div>:!total?<div style={{padding:18,textAlign:"center",fontSize:12,color:muted}}>No verified {active} locations are available for this selection.</div>:<>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,margin:"12px 1px 7px"}}>
@@ -143,7 +143,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
         {[["#245B48","HEAVY"],["#6A5B25","MODERATE"],["#633B3B","LOW"]].map(([c,label])=><span key={label} style={{display:"inline-flex",alignItems:"center",gap:5}}><i style={{width:9,height:9,borderRadius:2,background:c,display:"inline-block"}}/>{label}</span>)}
         <span>Relative frequency · not field coordinates</span>
       </div>}
-      <div style={{fontSize:10,color:"#FFFFFF",lineHeight:1.45,marginTop:9,padding:"8px 10px",borderRadius:8,background:"rgba(255,255,255,.07)",border:"1px solid rgba(255,255,255,.14)"}}><b>LOS = Line of Scrimmage.</b> The imaginary line where the ball is placed before the play starts. “BEHIND LOS” means the play happened behind that line.</div>
+      
       <div style={{fontSize:9,color:"#EDF4FF",lineHeight:1.45,marginTop:8}}>Source: nflverse player target-location feed · Updated {data?.meta?.updatedAt?new Date(data.meta.updatedAt).toLocaleDateString("en-CA"):"—"}. Zone counts are grouped by recorded field depth and horizontal lane.</div>
     </>}
   </section>;
