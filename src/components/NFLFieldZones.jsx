@@ -152,9 +152,9 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
         <div style={{fontSize:10,fontWeight:900,letterSpacing:".1em",color:white}}>{tab==="field"?(isRushing?"RUSH FREQUENCY MAP":"TARGET FREQUENCY MAP"):(isRushing?"RUSH DEFENSE · YARDS PER CARRY DvP":"TARGET FREQUENCY · USAGE ONLY")}</div>
         <div style={{fontSize:10,color:muted}}>{total} {statName.toLowerCase()} · {selected.length} GP</div>
       </div>
-      {tab==="field"&&isRushing?<div style={{marginBottom:10,borderRadius:14,overflow:"hidden",background:"#0b131e",border:"1px solid #263447",color:"#FFFFFF"}}>
+      {isRushing?<div style={{marginBottom:10,borderRadius:14,overflow:"hidden",background:"#0b131e",border:"1px solid #263447",color:"#FFFFFF"}}>
         <div style={{padding:"13px 14px 4px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
-          <div><div style={{fontSize:10,fontWeight:900,letterSpacing:".13em",color:"#FFFFFF"}}>RUSHING HOT SPOTS · FIELD PERSPECTIVE</div><div style={{fontSize:15,fontWeight:900,color:"#FFFFFF",marginTop:4}}>Run lanes &amp; opponent DvP</div></div>
+          <div><div style={{fontSize:10,fontWeight:900,letterSpacing:".13em",color:"#FFFFFF"}}>{tab==="defense"?"OPPONENT RUN DEFENSE · FIELD PERSPECTIVE":"RUSHING HOT SPOTS · FIELD PERSPECTIVE"}</div><div style={{fontSize:15,fontWeight:900,color:"#FFFFFF",marginTop:4}}>Run lanes &amp; opponent DvP</div></div>
           <div style={{fontSize:10,fontWeight:850,color:"#FFFFFF",border:"1px solid #526273",borderRadius:20,padding:"5px 9px",whiteSpace:"nowrap"}}>{total} carries</div>
         </div>
         <svg viewBox="0 0 800 560" role="img" aria-label="Perspective football field showing recorded rushing carries through seven offensive gaps, with opponent defensive ranks and yards per carry." style={{display:"block",width:"100%",height:"auto",fontFamily:"Arial,sans-serif"}}>
@@ -216,7 +216,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
           <strong>BEST EDGE</strong><div/>{bestGap?bestGap.name+" · "+bestGap.count+" carries · "+opponentAbbr+" #"+bestGap.rank+" "+bestGap.grade:"No verified Soft / Medium gap with recorded carries."}
         </div>
       </div>:null}
-      {!(tab==="field"&&isRushing)&&<div style={{border:"2px solid rgba(226,255,239,.72)",borderRadius:13,padding:7,background:"#102D25",overflow:"hidden",position:"relative",boxShadow:"0 12px 28px rgba(0,0,0,.32),inset 0 0 0 2px rgba(0,0,0,.18)"}}>
+      {!isRushing&&<div style={{border:"2px solid rgba(226,255,239,.72)",borderRadius:13,padding:7,background:"#102D25",overflow:"hidden",position:"relative",boxShadow:"0 12px 28px rgba(0,0,0,.32),inset 0 0 0 2px rgba(0,0,0,.18)"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"5px 5px 9px",color:"#EDF4FF"}}>
           <div style={{fontSize:10,fontWeight:1000,letterSpacing:".14em"}}>{isRushing?"OPPONENT RUN DEFENSE · CARRIES ALLOWED BY GAP":"OPPONENT DEFENSE · TARGET ZONES"}</div>
           <div style={{fontSize:9,fontWeight:900,color:"#EDF4FF"}}>{isRushing?"RUN DIRECTION / GAP":"RECEIVING DEPTH"}</div>
