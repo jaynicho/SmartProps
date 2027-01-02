@@ -152,47 +152,68 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
         <div style={{fontSize:10,fontWeight:900,letterSpacing:".1em",color:white}}>{tab==="field"?(isRushing?"RUSH FREQUENCY MAP":"TARGET FREQUENCY MAP"):(isRushing?"RUSH DEFENSE · YARDS PER CARRY DvP":"TARGET FREQUENCY · USAGE ONLY")}</div>
         <div style={{fontSize:10,color:muted}}>{total} {statName.toLowerCase()} · {selected.length} GP</div>
       </div>
-      {tab==="field"&&isRushing?<div style={{marginBottom:9,padding:11,borderRadius:12,background:"linear-gradient(145deg,#202D3A,#111B27)",border:"1px solid rgba(249,115,22,.38)"}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:8}}>
-          <div style={{fontSize:10,fontWeight:950,letterSpacing:".13em",color:"#FFFFFF"}}>RUSHING YARDS · RUN PATH MAP</div>
-          <div style={{fontSize:9,fontWeight:900,color:"#FFFFFF"}}>OFFENSE ↑</div>
+      {tab==="field"&&isRushing?<div style={{marginBottom:10,borderRadius:14,overflow:"hidden",background:"#111D28",border:"1px solid #344454",color:"#FFFFFF"}}>
+        <div style={{padding:"14px 12px 10px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
+          <div><div style={{fontSize:10,fontWeight:850,letterSpacing:".12em",color:"#FFFFFF"}}>RUSHING · FIELD MAP</div><div style={{fontSize:15,fontWeight:850,color:"#FFFFFF",marginTop:3}}>Run direction</div></div>
+          <div style={{fontSize:10,fontWeight:800,color:"#FFFFFF",border:"1px solid #526273",borderRadius:20,padding:"5px 9px"}}>{total} carries</div>
         </div>
-        <div style={{fontSize:10,lineHeight:1.4,color:"#FFFFFF",marginBottom:8}}>Each arrow shows the direction of recorded runs through the line. Thicker and longer arrows mean more carries — not GPS-tracked player paths.</div>
-        <div style={{borderRadius:10,overflow:"hidden",border:"1px solid rgba(255,255,255,.55)",background:"#17613F"}}>
-          <svg viewBox="0 0 700 238" role="img" aria-label="Football field run direction map. Arrows point from the line of scrimmage toward the opponent end zone. Arrow thickness and length show carry volume by offensive line gap." style={{display:"block",width:"100%",height:"auto"}}>
+        <div style={{margin:"0 8px",borderRadius:10,overflow:"hidden",border:"1px solid #537467",background:"#123D30"}}>
+          <svg viewBox="0 0 360 282" role="img" aria-label="Illustrative offensive formation and run directions. Arrow width represents recorded carries by gap, not actual player tracking." style={{display:"block",width:"100%",height:"auto"}}>
             <defs>
-              <marker id="rush-arrow-head" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3.5 L0,7 Z" fill="#FDBA74"/></marker>
-              <pattern id="rush-turf-stripes" width="100" height="238" patternUnits="userSpaceOnUse"><rect width="50" height="238" fill="rgba(255,255,255,.035)"/></pattern>
+              <linearGradient id="rush-turf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#194F3C"/><stop offset="100%" stopColor="#103528"/></linearGradient>
+              <linearGradient id="rush-route" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stopColor="#F97316"/><stop offset="100%" stopColor="#FFDC91"/></linearGradient>
             </defs>
-            <rect width="700" height="238" fill="#17613F"/><rect width="700" height="238" fill="url(#rush-turf-stripes)"/>
-            {[30,70,110,150,190].map(y=><g key={y}><line x1="0" x2="700" y1={y} y2={y} stroke="rgba(255,255,255,.34)" strokeWidth="2"/><text x="12" y={y-5} fill="#FFFFFF" fontSize="10" fontWeight="800"> {Math.round((190-y)/2)} </text></g>)}
-            <line x1="0" x2="700" y1="190" y2="190" stroke="#FFFFFF" strokeWidth="3"/>
-            <text x="350" y="207" fill="#FFFFFF" fontSize="12" fontWeight="900" textAnchor="middle" letterSpacing="2">LINE OF SCRIMMAGE</text>
+            <rect width="360" height="282" fill="url(#rush-turf)"/>
+            {[0,1,2,3,4,5].map(i=><rect key={i} x="0" y={i*42} width="360" height="21" fill="rgba(255,255,255,.035)"/>)}
+            {[38,80,122,164,206,248].map(y=><g key={y}><line x1="0" x2="360" y1={y} y2={y} stroke="#D5E9DE" strokeOpacity=".38" strokeWidth="1"/>{[65,295].map(x=><line key={x} x1={x-5} x2={x+5} y1={y+5} y2={y+5} stroke="#E3F3E8" strokeOpacity=".65" strokeWidth="1.5"/>)}</g>)}
+            <rect x="0" y="0" width="360" height="23" fill="#10291F" fillOpacity=".8"/>
+            <text x="180" y="15" fill="#FFFFFF" fontSize="9" fontWeight="800" textAnchor="middle" letterSpacing="1.4">ATTACKING END ZONE ↑</text>
+            <line x1="0" x2="360" y1="206" y2="206" stroke="#E9F8F0" strokeWidth="2" strokeDasharray="5 3"/>
+            <text x="8" y="199" fill="#FFFFFF" fontSize="8" fontWeight="800">LOS</text>
             {gapStripRows.map((row,i)=>{
-              const x=50+i*100, volume=row.count/Math.max(1,...gapStripRows.map(r=>r.count));
-              const len=row.count?35+volume*112:0, y1=178, y2=y1-len;
+              if(!row.count)return null;
+              const maxCount=Math.max(1,...gapStripRows.map(r=>r.count));
+              const v=row.count/maxCount, x=42+i*46, base=205;
+              const tip= x+(i<2?-12:i>4?12:0), top=151-v*94;
+              const width=2.5+v*5.5, head=5+v*3;
+              const stroke=row.middle?"#B8C8D1":"#FFB85D";
               return <g key={row.key}>
-                {row.count>0&&<path d={`M ${x} ${y1} Q ${x+(i<3?-7:i>3?7:0)} ${(y1+y2)/2} ${x} ${y2}`} fill="none" stroke={row.middle?"#CBD5E1":"#FDBA74"} strokeWidth={row.middle?Math.max(2,2+volume*7):Math.max(2.5,2.5+volume*10)} strokeDasharray={row.middle?"7 6":"none"} strokeLinecap="round" markerEnd="url(#rush-arrow-head)" opacity={row.middle?.8:1}/>}
-                <text x={x} y="225" fill="#FFFFFF" fontSize="12" fontWeight="900" textAnchor="middle">{row.label}</text>
-                <text x={x} y="18" fill="#FFFFFF" fontSize="16" fontWeight="950" textAnchor="middle">{row.count}</text>
+                <path d={`M ${x} ${base} C ${x} ${base-24}, ${tip} ${top+25}, ${tip} ${top+head}`} fill="none" stroke="#071D16" strokeOpacity=".55" strokeWidth={width+3} strokeLinecap="round"/>
+                <path d={`M ${x} ${base} C ${x} ${base-24}, ${tip} ${top+25}, ${tip} ${top+head}`} fill="none" stroke={stroke} strokeWidth={width} strokeLinecap="round" strokeDasharray={row.middle?"5 5":undefined}/>
+                <path d={`M ${tip} ${top} L ${tip-head} ${top+head*1.7} L ${tip+head} ${top+head*1.7} Z`} fill={stroke} stroke="#10291F" strokeWidth=".8"/>
+                <rect x={tip-13} y={top-19} width="26" height="15" rx="7" fill="#10291F" stroke={stroke} strokeWidth=".8"/>
+                <text x={tip} y={top-8} textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="900">{row.count}</text>
               </g>;
             })}
+            {[88,134,180,226,272].map((x,i)=><g key={x}><circle cx={x} cy="219" r="10" fill="#1B2835" stroke="#D8E6ED" strokeWidth="1.4"/><text x={x} y="222" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="800">{["LT","LG","C","RG","RT"][i]}</text></g>)}
+            <circle cx="180" cy="244" r="9" fill="#1B2835" stroke="#D8E6ED" strokeWidth="1.3"/><text x="180" y="247" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="800">QB</text>
+            <circle cx="180" cy="266" r="9" fill="#F97316" stroke="#FFE0AF" strokeWidth="1.3"/><text x="180" y="269" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="900">RB</text>
           </svg>
         </div>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:"7px 10px",marginTop:9}}>
-          {gapStripRows.map(row=>{
-            const color=row.middle?"#CBD5E1":row.grade==="SOFT"?"#4ADE80":row.grade==="MED"?"#FBBF24":row.grade==="TOUGH"?"#F87171":"#FFFFFF";
-            return <div key={row.key} style={{display:"flex",justifyContent:"space-between",gap:7,alignItems:"center",minWidth:0}}>
-              <span style={{fontSize:10,fontWeight:850,color:"#FFFFFF"}}>{row.name}</span>
-              <span style={{fontSize:10,fontWeight:900,color:"#FFFFFF",whiteSpace:"nowrap"}}>{row.count} carries · {row.rank?"#"+row.rank+" "+row.grade:row.middle?"UNKNOWN GAP":"UNRANKED"}</span>
+        <div style={{padding:"10px 12px 4px",display:"flex",gap:12,flexWrap:"wrap",fontSize:10,color:"#FFFFFF"}}>
+          <span><span style={{color:"#FFB85D"}}>━➤</span> Recorded gap</span><span><span style={{color:"#B8C8D1"}}>┄➤</span> Unknown middle gap</span>
+        </div>
+        <div style={{padding:"4px 12px 10px",fontSize:11,lineHeight:1.45,color:"#FFFFFF"}}>Arrow width and length show carry volume, not yards gained or actual tracking. Formation is illustrative.</div>
+        <div style={{margin:"0 10px",borderTop:"1px solid #344454",paddingTop:9}}>
+          <div style={{fontSize:10,fontWeight:850,letterSpacing:".1em",color:"#FFFFFF",marginBottom:5}}>GAP BREAKDOWN</div>
+          {[...gapStripRows].sort((a,b)=>b.count-a.count).map(row=>{
+            const share=fmtPct(row.count,total);
+            const gradeColor=row.grade==="SOFT"?"#4ADE80":row.grade==="MED"?"#FBBF24":row.grade==="TOUGH"?"#F87171":"#B8C8D1";
+            return <div key={row.key} style={{padding:"7px 2px",borderBottom:"1px solid #293745"}}>
+              <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,fontSize:12,color:"#FFFFFF"}}>
+                <strong>{row.name}</strong><span style={{fontWeight:800,whiteSpace:"nowrap"}}>{row.count} <span style={{fontSize:10,fontWeight:600}}>({share}%)</span></span>
+              </div>
+              <div style={{display:"flex",alignItems:"center",gap:8,marginTop:4}}>
+                <div style={{height:4,background:"#293745",borderRadius:4,flex:1,overflow:"hidden"}}><div style={{height:"100%",width:share+"%",background:row.middle?"#B8C8D1":"#F97316",borderRadius:4}}/></div>
+                <span style={{fontSize:10,fontWeight:800,color:gradeColor}}>{row.rank?"#"+row.rank+" "+row.grade:row.middle?"UNKNOWN GAP":"UNRANKED"}</span>
+              </div>
             </div>;
           })}
         </div>
-        <div style={{fontSize:10,lineHeight:1.4,color:"#FFFFFF",marginTop:8}}>Arrow width = carry volume. Green / yellow / red rank labels = opponent rush defense grade. Middle runs have an unknown exact gap.</div>
-        <div style={{marginTop:9,padding:"9px 10px",borderRadius:9,background:"rgba(249,115,22,.13)",border:"1px solid rgba(249,115,22,.32)",fontSize:10,lineHeight:1.4,fontWeight:900,color:"#FFFFFF"}}>
-          {bestGap?<>BEST EDGE: {bestGap.name} ({bestGap.count} carries vs #{bestGap.rank} {opponentAbbr||"opponent"} · {bestGap.ypc===null?"YPC unavailable":bestGap.ypc.toFixed(2)+" YPC"})</>:"BEST EDGE: No verified Soft / Medium gap with recorded carries"}
+        <div style={{margin:10,padding:10,borderRadius:9,background:"#1D2B38",border:"1px solid #405164",fontSize:11,lineHeight:1.5,color:"#FFFFFF"}}>
+          <strong>BEST EDGE</strong><br/>{bestGap?`${bestGap.name} · ${bestGap.count} carries · ${opponentAbbr||"Opponent"} #${bestGap.rank} ${bestGap.grade}`:"No verified Soft / Medium gap with recorded carries."}
         </div>
-        <div style={{fontSize:9,lineHeight:1.4,color:"#FFFFFF",marginTop:8,textAlign:"center"}}>{locatedCarries} located · {middleUnknownCarries} middle (unknown gap) · {unlocatedCarries} untracked = {total} total</div>
+        <div style={{padding:"0 12px 10px",fontSize:10,color:"#FFFFFF"}}>{locatedCarries} located · {unlocatedCarries} untracked · {total} total</div>
       </div>:null}
       {!(tab==="field"&&isRushing)&&<div style={{border:"2px solid rgba(226,255,239,.72)",borderRadius:13,padding:7,background:"#102D25",overflow:"hidden",position:"relative",boxShadow:"0 12px 28px rgba(0,0,0,.32),inset 0 0 0 2px rgba(0,0,0,.18)"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"5px 5px 9px",color:"#EDF4FF"}}>
