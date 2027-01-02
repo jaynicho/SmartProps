@@ -45,7 +45,20 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const opponentFeedKey=normalizeNflTeamCode(opponentAbbr);
   // Aggregate defense totals are not WR-specific; only a dedicated WR payload can clear pending.
   const opponentWrZoneRanks=data?.defense?.wrTeams?.[opponentFeedKey]||null;
-  const zoneDvpPending=!opponentWrZoneRanks;
+  const zoneKeys=bands.flatMap(([band])=>lanes.map(l=>band+"_"+l));
+  const hasCompleteWrRanks=!!opponentWrZoneRanks&&zoneKeys.every(key=>{
+    const zone=opponentWrZoneRanks[key];
+    return !!zone&&Number.isInteger(zone.rank)&&zone.rank>=1&&zone.rank<=32&&Number(zone.games)>=8;
+  });
+  const zoneDvpPending=!hasCompleteWrRanks;
+  const dvpFor=(band,lane)=>{
+    const zone=opponentWrZoneRanks?.[band+"_"+lane];
+    const rank=!zoneDvpPending&&Number.isInteger(zone?.rank)&&zone.rank>=1&&zone.rank<=32&&Number(zone.games)>=8?zone.rank:null;
+    if(!rank)return {rank:null,label:"UNRANKED",background:"linear-gradient(145deg,#263443,#202B38)",border:"1px solid rgba(203,213,225,.22)"};
+    if(rank<=10)return {rank,label:"TOUGH",background:"linear-gradient(145deg,#7F3038,#54232D)",border:"1px solid rgba(248,113,113,.55)"};
+    if(rank<=21)return {rank,label:"MEDIUM",background:"linear-gradient(145deg,#806020,#574117)",border:"1px solid rgba(251,191,36,.55)"};
+    return {rank,label:"SOFT",background:"linear-gradient(145deg,#176342,#10452F)",border:"1px solid rgba(74,222,128,.5)"};
+  };
   const colorFor=n=>!n||!max?"#273342":n/max>=.67?"#245B48":n/max>=.34?"#6A5B25":"#633B3B";
   const kindsLabel={passing:"PASSING",rushing:"RUSHING",receiving:"RECEIVING"};
   const btn=(v,label,current,set)=> <button key={v} type="button" onClick={()=>set(v)} aria-pressed={current===v} style={{border:"1px solid "+(current===v?"#F97316":"#354253"),borderRadius:8,padding:"7px 10px",fontSize:11,fontWeight:850,background:current===v?"rgba(249,115,22,.18)":"#1D2734",color:"#EDF4FF"}}>{label}</button>;
@@ -118,13 +131,20 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
               <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,padding:"5px 2px"}}>
                 {lanes.map(l=>{
                   const n=Number(counts[band+"_"+l]||0),share=fmtPct(n,total),intensity=max?n/max:0,isTop=n>0&&n===max;
-                  const tileBg=tab==="defense"&&zoneDvpPending?"linear-gradient(145deg,#263443,#202B38)":intensity>=.67?"linear-gradient(145deg,rgba(20,111,72,.98),rgba(8,69,49,.97))":intensity>=.34?"linear-gradient(145deg,rgba(135,104,30,.98),rgba(93,69,24,.97))":n?"linear-gradient(145deg,rgba(104,56,58,.98),rgba(68,39,49,.97))":"linear-gradient(145deg,rgba(18,38,38,.95),rgba(12,28,31,.95))";
-                  return <div key={band+"-"+l} style={{position:"relative",boxSizing:"border-box",minWidth:0,minHeight:79,borderRadius:8,padding:"7px 3px 9px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:tileBg,border:tab==="defense"?"1px solid rgba(203,213,225,.22)":isTop?"2px solid #FDE68A":"1px solid rgba(236,253,245,.48)",boxShadow:tab==="defense"?"inset 0 1px 0 rgba(255,255,255,.08)":"inset 0 1px 0 rgba(255,255,255,.13),0 3px 8px rgba(0,0,0,.24)",color:white,textAlign:"center"}}>
+                  const dvp=tab==="defense"?dvpFor(band,l):null;
+                  const tileBg=tab==="defense"?dvp.background:intensity>=.67?"linear-gradient(145deg,rgba(20,111,72,.98),rgba(8,69,49,.97))":intensity>=.34?"linear-gradient(145deg,rgba(135,104,30,.98),rgba(93,69,24,.97))":n?"linear-gradient(145deg,rgba(104,56,58,.98),rgba(68,39,49,.97))":"linear-gradient(145deg,rgba(18,38,38,.95),rgba(12,28,31,.95))";
+                  return <div key={band+"-"+l} style={{position:"relative",boxSizing:"border-box",minWidth:0,minHeight:79,borderRadius:8,padding:"7px 3px 9px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:tileBg,border:tab==="defense"?dvp.border:isTop?"2px solid #FDE68A":"1px solid rgba(236,253,245,.48)",boxShadow:tab==="defense"?"inset 0 1px 0 rgba(255,255,255,.08)":"inset 0 1px 0 rgba(255,255,255,.13),0 3px 8px rgba(0,0,0,.24)",color:white,textAlign:"center"}}>
                     <div style={{fontSize:8,fontWeight:1000,letterSpacing:".06em",color:"#EDF4FF"}}>{laneLabel[l]}</div>
-                    <div style={{fontSize:24,lineHeight:1,fontWeight:1000,marginTop:5,color:isTop?"#EDF4FF":"#EDF4FF",textShadow:"0 2px 5px rgba(0,0,0,.5)"}}>{n}</div>
-                    <div style={{fontSize:9,fontWeight:950,color:"#EDF4FF",marginTop:4}}>{share}%</div>
-                    {isTop&&tab==="field"&&<div style={{fontSize:7,fontWeight:1000,color:"#EDF4FF",marginTop:3,letterSpacing:".03em"}}>★ TOP ZONE</div>}
-                    <div style={{position:"absolute",left:6,right:6,bottom:3,height:3,borderRadius:4,background:"rgba(255,255,255,.2)",overflow:"hidden"}}><div style={{height:"100%",width:share+"%",background:tab==="defense"?"#A9B8C8":isTop?"#EDF4FF":intensity>=.34?"#86EFAC":"#9AACC2",borderRadius:4}}/></div>
+                    {tab==="defense"?<>
+                      <div style={{fontSize:17,lineHeight:1,fontWeight:1000,marginTop:5,color:"#FFFFFF",textShadow:"0 2px 5px rgba(0,0,0,.5)"}}>{dvp.rank?"DvP #"+dvp.rank:"DvP —"}</div>
+                      <div style={{fontSize:9,fontWeight:1000,color:"#FFFFFF",marginTop:5,letterSpacing:".04em"}}>{dvp.label}</div>
+                      {!zoneDvpPending&&<div style={{fontSize:8,fontWeight:800,color:"#FFFFFF",marginTop:2}}>{n} targets · {share}% usage</div>}
+                    </>:<>
+                      <div style={{fontSize:24,lineHeight:1,fontWeight:1000,marginTop:5,color:"#EDF4FF",textShadow:"0 2px 5px rgba(0,0,0,.5)"}}>{n}</div>
+                      <div style={{fontSize:9,fontWeight:950,color:"#EDF4FF",marginTop:4}}>{share}%</div>
+                      {isTop&&<div style={{fontSize:7,fontWeight:1000,color:"#EDF4FF",marginTop:3,letterSpacing:".03em"}}>★ TOP ZONE</div>}
+                      <div style={{position:"absolute",left:6,right:6,bottom:3,height:3,borderRadius:4,background:"rgba(255,255,255,.2)",overflow:"hidden"}}><div style={{height:"100%",width:share+"%",background:isTop?"#EDF4FF":intensity>=.34?"#86EFAC":"#9AACC2",borderRadius:4}}/></div>
+                    </>}
                   </div>;
                 })}
               </div>
@@ -142,7 +162,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
       </div>
       {tab==="defense"?<div style={{marginTop:10,padding:11,borderRadius:9,background:"#1B2633",border:"1px solid #354253"}}>
         <div style={{fontSize:10,fontWeight:950,letterSpacing:".1em",color:"#EDF4FF"}}>MATCHUP TAKEAWAY</div>
-        <div style={{fontSize:12,lineHeight:1.5,color:"#EDF4FF",marginTop:5}}>The highest-volume area is <b style={{color:white}}>{bands.find(([b])=>lanes.some(l=>Number(counts[b+"_"+l]||0)===max))?.[1]||"—"}</b>. Opponent zone vulnerability cannot yet be graded because the current feed does not publish position-specific defensive zone ranks.</div>
+        <div style={{fontSize:12,lineHeight:1.5,color:"#EDF4FF",marginTop:5}}>{zoneDvpPending?"Opponent WR zone grades remain pending until all 12 zones have verified ranks and at least eight games of sample.":"Tiles show verified opponent WR target-volume ranks per game: #1–10 Tough, #11–21 Medium, #22–32 Soft. Player target counts remain usage context only."}</div>
       </div>:<div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:10,marginTop:9,color:muted}}>
         {[["#245B48","HEAVY"],["#6A5B25","MODERATE"],["#633B3B","LOW"]].map(([c,label])=><span key={label} style={{display:"inline-flex",alignItems:"center",gap:5}}><i style={{width:9,height:9,borderRadius:2,background:c,display:"inline-block"}}/>{label}</span>)}
         <span>Relative frequency · not field coordinates</span>

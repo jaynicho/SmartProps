@@ -66,6 +66,74 @@ export function aggregateDefense(rows) {
   return {teams,league};
 }
 
+
+export function buildWeeklyRosterPositionLookup(rosterRows) {
+  const lookup = new Map();
+  for (const r of rosterRows) {
+    if (!r.season || !r.week || !r.gsis_id || !r.position) continue;
+    lookup.set(String(r.season)+'_'+String(r.week)+'_'+r.gsis_id, String(r.position).trim().toUpperCase());
+  }
+  return lookup;
+}
+
+export function aggregateWrDefense(rows, rosterPositionLookup, minimumGames = 8) {
+  const zones = [];
+  for (const depth of ['behind','short','intermediate','deep']) for (const lane of ['left','middle','right']) zones.push(depth+'_'+lane);
+  const teamGames = {}, wrTeams = {};
+  let passTargets = 0, matchedTargets = 0;
+  const num = v => v !== '' && v != null && Number.isFinite(Number(v)) ? Number(v) : null;
+  for (const r of rows) {
+    if (!['REG','POST'].includes(r.season_type) || r.play_type === 'no_play' || r.two_point_attempt === '1' ||
+        r.pass_attempt !== '1' || r.sack === '1' || r.qb_spike === '1' || !r.receiver_player_id || !r.defteam) continue;
+    passTargets++;
+    const position = rosterPositionLookup.get(String(r.season)+'_'+String(r.week)+'_'+r.receiver_player_id);
+    if (position) matchedTargets++;
+    (teamGames[r.defteam] ??= new Set()).add(r.game_id);
+    if (position !== 'WR') continue;
+    const depth = num(r.air_yards), lane = r.pass_location;
+    if (depth === null || !['left','middle','right'].includes(lane)) continue;
+    const zone = (depth < 0 ? 'behind' : depth < 10 ? 'short' : depth < 20 ? 'intermediate' : 'deep') + '_' + lane;
+    const yards = r.complete_pass === '1' ? (num(r.receiving_yards ?? r.passing_yards) ?? 0) : 0;
+    const bucket = ((wrTeams[r.defteam] ??= {})[zone] ??= {targets:0,yards:0});
+    bucket.targets++;
+    bucket.yards += yards;
+  }
+  for (const [team, gamesSet] of Object.entries(teamGames)) {
+    const games = gamesSet.size, teamZones = wrTeams[team] ??= {};
+    for (const zone of zones) {
+      const bucket = teamZones[zone] ??= {targets:0,yards:0};
+      bucket.games = games;
+      bucket.targetsPerGame = games ? Number((bucket.targets / games).toFixed(4)) : null;
+      bucket.rank = null;
+    }
+  }
+  for (const zone of zones) {
+    const ranked = Object.entries(wrTeams)
+      .filter(([,teamZones]) => teamZones[zone].games >= minimumGames)
+      .sort(([teamA,a],[teamB,b]) => (a[zone].targets / a[zone].games) - (b[zone].targets / b[zone].games) || teamA.localeCompare(teamB));
+    let previous = null, previousRank = null;
+    ranked.forEach(([team,teamZones], index) => {
+      const bucket = teamZones[zone];
+      const tied = previous && bucket.targets * previous.games === previous.targets * bucket.games;
+      bucket.rank = tied ? previousRank : index + 1;
+      previous = bucket;
+      previousRank = bucket.rank;
+    });
+  }
+  const teamAudit = {};
+  for (const r of rows) {
+    if (!['REG','POST'].includes(r.season_type) || r.play_type === 'no_play' || r.two_point_attempt === '1' ||
+        r.pass_attempt !== '1' || r.sack === '1' || r.qb_spike === '1' || !r.receiver_player_id || !r.defteam) continue;
+    const audit = teamAudit[r.defteam] ??= {matchedTargets:0,unmatchedTargets:0};
+    const position = rosterPositionLookup.get(String(r.season)+'_'+String(r.week)+'_'+r.receiver_player_id);
+    if (position) audit.matchedTargets++; else audit.unmatchedTargets++;
+  }
+  const eligibleTeams = Object.entries(wrTeams).filter(([, teamZones]) =>
+    zones.every(zone => Number(teamZones[zone]?.games) >= minimumGames));
+  return {teams:wrTeams,matchRate:passTargets?matchedTargets/passTargets:0,matchedTargets,passTargets,minimumGames,
+    teamAudit,eligibleAllZones:eligibleTeams.map(([team])=>team),zones};
+}
+
 export function aggregateRushDefense(rows) {
   const teams={},league={};
   for(const r of rows) {
@@ -78,20 +146,65 @@ export function aggregateRushDefense(rows) {
   return {teams,league};
 }
 
+export function resolveNflSeason(now = new Date(), override = process.env.NFL_SEASON) {
+  if (override != null && String(override).trim() !== '') return Number(override);
+  const currentYear = now.getUTCFullYear();
+  return now.getUTCMonth() < 8 ? currentYear - 1 : currentYear;
+}
+
+export function formatWrZoneAudit(wrDefense) {
+  const pct = (wrDefense.matchRate * 100).toFixed(1);
+  const pass = wrDefense.matchRate >= 0.95;
+  console.log('\n=== WR ZONE ROSTER JOIN AUDIT ===');
+  console.log((pass ? 'PASS' : 'FAIL — WARNING:') + ' roster-position match rate: ' +
+    wrDefense.matchedTargets + '/' + wrDefense.passTargets + ' (' + pct + '%); required >=95.0%');
+  for (const [team, counts] of Object.entries(wrDefense.teamAudit).sort(([a],[b])=>a.localeCompare(b))) {
+    console.log(team + ': matched ' + counts.matchedTargets + ', unmatched ' + counts.unmatchedTargets);
+  }
+  console.log('Teams meeting 8-game minimum in all 12 WR zones: ' +
+    wrDefense.eligibleAllZones.length + '/32 [' + wrDefense.eligibleAllZones.join(', ') + ']');
+  const was = wrDefense.teams.WAS;
+  console.log('WAS all-12-zone eligibility: ' +
+    (was && wrDefense.zones.every(zone => Number(was[zone]?.games) >= wrDefense.minimumGames) ? 'PASS' : 'FAIL'));
+  console.log('defense.wrTeams.WAS = ' + JSON.stringify(was ?? null, null, 2));
+  console.log('=== END WR ZONE AUDIT ===\n');
+  return pass;
+}
+
 async function main() {
-  const year=Number(process.env.NFL_SEASON || new Date().getUTCFullYear());
+  const dryRun = process.argv.includes('--dry-run');
+  const year=resolveNflSeason();
   if (!Number.isInteger(year) || year<2000 || year>2100) throw Error('Invalid season');
   const url='https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_'+year+'.csv.gz';
   const res=await fetch(url,{signal:AbortSignal.timeout(120000)});
   if (!res.ok) throw Error('nflverse download failed: '+res.status);
   const bytes=Buffer.from(await res.arrayBuffer());
   const {header,rows}=csv(gunzipSync(bytes).toString('utf8'));
-  for (const field of ['game_id','game_date','play_type','receiver_player_id','passer_player_id','rusher_player_id','pass_location','air_yards','run_location','run_gap','pass_attempt','rush_attempt','season_type']) {
+  for (const field of ['game_id','game_date','season','week','play_type','receiver_player_id','passer_player_id','rusher_player_id','pass_location','air_yards','run_location','run_gap','pass_attempt','rush_attempt','season_type']) {
     if (!header.includes(field)) throw Error('Missing column: '+field);
   }
+  const rosterUrl='https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_'+year+'.csv';
+  const rosterRes=await fetch(rosterUrl,{signal:AbortSignal.timeout(120000)});
+  if (!rosterRes.ok) throw Error('nflverse weekly roster download failed: '+rosterRes.status+'; retaining previous snapshot');
+  const rosterCsv=csv(await rosterRes.text());
+  for (const field of ['season','week','gsis_id','position']) {
+    if (!rosterCsv.header.includes(field)) throw Error('Weekly roster missing column: '+field);
+  }
+  const rosterPositions=buildWeeklyRosterPositionLookup(rosterCsv.rows);
+  if (!rosterPositions.size) throw Error('Weekly roster contained no usable player-position records; retaining previous snapshot');
   const players=aggregate(rows);
   if (!Object.keys(players).length) throw Error('No field-zone data; retaining previous snapshot');
+  const wrDefense=aggregateWrDefense(rows,rosterPositions,8);
+  const auditPassed = formatWrZoneAudit(wrDefense);
+  const defense={...aggregateDefense(rows),wrTeams:wrDefense.teams};
+  if (dryRun) {
+    console.log('DRY RUN: no feed files written.');
+    if (!auditPassed) process.exitCode = 2;
+    return;
+  }
   await mkdir('public/data',{recursive:true});
-  await writeFile('public/data/nfl-field-zones.json',JSON.stringify({meta:{season:year,source:'nflverse',updatedAt:new Date().toISOString()},players,defense:aggregateDefense(rows),rushDefense:aggregateRushDefense(rows)}));
+  await writeFile('public/data/nfl-field-zones.json',JSON.stringify({meta:{season:year,source:'nflverse',updatedAt:new Date().toISOString(),wrRosterMatchRate:wrDefense.matchRate,wrRosterMatchedTargets:wrDefense.matchedTargets,wrRosterPassTargets:wrDefense.passTargets,wrDvpMinimumGames:wrDefense.minimumGames},players,defense,rushDefense:aggregateRushDefense(rows)}));
 }
-if (process.argv[1] && import.meta.url === new URL('file://'+process.argv[1]).href) await main();
+if (process.argv[1] && import.meta.url === new URL('file://'+process.argv[1]).href) {
+  main().catch(error => { console.error(error); process.exitCode = 1; });
+}
