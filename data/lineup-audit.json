@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2027-01-02T01:27:14.803440+00:00",
+  "generatedAt": "2027-01-02T02:19:56.833829+00:00",
   "slateDate": "2027-01-01",
   "summary": {
     "gamesTotal": 6,
-    "gamesConfirmed": 4,
-    "gamesPending": 2,
+    "gamesConfirmed": 5,
+    "gamesPending": 1,
     "gamesErrored": 0
   },
   "games": [
@@ -160,25 +160,37 @@
       "matchKey": "2027-01-01_DAL@HOU",
       "espnGameId": "401910239",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "HOU",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Kevin Durant",
+          "Jabari Smith Jr.",
+          "Alperen Sengun",
+          "Fred VanVleet",
+          "Amen Thompson"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "DAL",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Naji Marshall",
+          "Morez Johnson Jr.",
+          "Zaccharie Risacher",
+          "Moussa Cisse",
+          "Walter Clayton Jr."
+        ],
+        "error": null
       }
     },
     {
