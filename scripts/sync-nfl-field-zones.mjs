@@ -110,7 +110,7 @@ export function aggregateWrDefense(rows, rosterPositionLookup, minimumGames = 8)
   for (const zone of zones) {
     const ranked = Object.entries(wrTeams)
       .filter(([,teamZones]) => teamZones[zone].games >= minimumGames)
-      .sort(([teamA,a],[teamB,b]) => a[zone].targetsPerGame - b[zone].targetsPerGame || teamA.localeCompare(teamB));
+      .sort(([teamA,a],[teamB,b]) => (a[zone].targets / a[zone].games) - (b[zone].targets / b[zone].games) || teamA.localeCompare(teamB));
     let previous = null, previousRank = null;
     ranked.forEach(([team,teamZones], index) => {
       const bucket = teamZones[zone];
