@@ -40,9 +40,10 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const active=kinds.includes(kind)?kind:kinds[0];
   const counts={};for(const game of selected)for(const [key,n] of Object.entries(game[active]||{}))counts[key]=(counts[key]||0)+Number(n||0);
   const total=Object.values(counts).reduce((a,b)=>a+b,0);
+  const unlocatedCarries=isRushing?Number(counts.unlocated||0):0;
   const max=Math.max(0,...Object.values(counts));
   const isRushing=active==="rushing";
-  const zoneRows=isRushing?[["end","END"],["tackle","TACKLE"],["guard","GUARD"],["unknown","UNTRACKED"]]:bands.map(([band,label,depth])=>[band,label,depth]);
+  const zoneRows=isRushing?[["end","END"],["tackle","TACKLE"],["guard","GUARD"],["unknown","UNKNOWN GAP"]]:bands.map(([band,label,depth])=>[band,label,depth]);
   const zoneKey=(band,lane)=>isRushing?lane+"_"+band:band+"_"+lane;
   const laneTotals=lanes.map(l=>({lane:l,total:zoneRows.reduce((sum,[band])=>sum+Number(counts[zoneKey(band,l)]||0),0)}));
   const team=String(teamAbbreviation||player?.teamAbbreviation||"").toUpperCase();
@@ -59,7 +60,11 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const activeDefenseZones=isRushing?opponentRushZoneRanks:opponentWrZoneRanks;
   const hasCompleteRanks=!!activeDefenseZones&&zoneKeys.every(key=>{
     const zone=activeDefenseZones[key];
-    return !!zone&&Number.isInteger(zone.rank)&&zone.rank>=1&&zone.rank<=32&&Number(zone.games)>=8;
+    if(!zone||Number(zone.games)<8)return false;
+    // A zone with zero qualifying attempts has no rank to display, but must not
+    // hold every other adequately sampled rushing zone in PENDING.
+    if(Number(zone.targets)===0)return true;
+    return Number.isInteger(zone.rank)&&zone.rank>=1&&zone.rank<=32;
   });
   const zoneDvpPending=!hasCompleteRanks;
   const dvpFor=(band,lane)=>{
@@ -162,6 +167,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
             </div>)}
           </div>
           <div style={{height:34,display:"flex",alignItems:"center",justifyContent:"center",background:"linear-gradient(90deg,#8B3C12,#B45309,#8B3C12)",borderTop:"2px solid rgba(255,255,255,.85)",color:"#EDF4FF",fontSize:10,fontWeight:1000,letterSpacing:".2em",textShadow:"0 1px 4px #000"}}>{team||"OFFENSE"} END ZONE</div>
+          {isRushing&&unlocatedCarries>0&&<div style={{marginTop:7,padding:"7px 10px",borderRadius:7,background:"rgba(148,163,184,.12)",border:"1px dashed rgba(203,213,225,.35)",fontSize:9,fontWeight:900,letterSpacing:".06em",color:"#EDF4FF",textAlign:"center"}}>UNTRACKED LOCATION · {unlocatedCarries} {unlocatedCarries===1?"CARRY":"CARRIES"} · INCLUDED IN TOTAL</div>}
         </div>
         <div style={{display:"flex",justifyContent:"space-between",gap:8,marginTop:8,padding:"0 3px",color:"#EDF4FF",fontSize:9,fontWeight:900}}>
           <span>← LEFT</span><span>RIGHT →</span>
