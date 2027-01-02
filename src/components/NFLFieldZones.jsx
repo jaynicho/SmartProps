@@ -8,7 +8,7 @@ const lanes=["left","middle","right"];
 const laneLabel={left:"LEFT SIDELINE",middle:"HASH MARKS",right:"RIGHT SIDELINE"};
 const fmtPct=(n,total)=>total?Math.round(n/total*100):0;
 const panel={background:"linear-gradient(145deg,#182431 0%,#111923 100%)",border:"1px solid rgba(148,163,184,.2)",borderRadius:16,boxShadow:"0 14px 34px rgba(0,0,0,.24)"};
-const muted="#EDF4FF",white="#EDF4FF",orange="#EDF4FF";
+const muted="#FFFFFF",white="#FFFFFF",orange="#F97316";
 export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const [data,setData]=useState(null),[failed,setFailed]=useState(false);
   const [windowName,setWindowName]=useState("Season");
@@ -107,18 +107,18 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const middleUnknownCarries=Number(counts.middle_unknown||0);
   const colorFor=n=>!n||!max?"#273342":n/max>=.67?"#245B48":n/max>=.34?"#6A5B25":"#633B3B";
   const kindsLabel={passing:"PASSING",rushing:"RUSHING",receiving:"RECEIVING"};
-  const btn=(v,label,current,set)=> <button key={v} type="button" onClick={()=>set(v)} aria-pressed={current===v} style={{border:"1px solid "+(current===v?"#F97316":"#354253"),borderRadius:8,padding:"7px 10px",fontSize:11,fontWeight:850,background:current===v?"rgba(249,115,22,.18)":"#1D2734",color:"#EDF4FF"}}>{label}</button>;
+  const btn=(v,label,current,set)=> <button key={v} type="button" onClick={()=>set(v)} aria-pressed={current===v} style={{border:"1px solid "+(current===v?"#F97316":"#354253"),borderRadius:8,padding:"7px 10px",fontSize:11,fontWeight:850,background:current===v?"rgba(249,115,22,.18)":"#1D2734",color:"#FFFFFF"}}>{label}</button>;
   return <section className="ti-field-zones" style={{...panel,marginTop:14,padding:14,width:"100%",minWidth:0,boxSizing:"border-box",color:white,fontFamily:"Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",fontVariantNumeric:"tabular-nums"}}>
-    <style>{`.ti-field-zones { color-scheme: dark; color: #FFFFFF !important; } .ti-field-zones, .ti-field-zones * { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; } .ti-field-zones svg text { fill: #FFFFFF !important; }`}</style>
+    <style>{`.ti-field-zones { color-scheme: dark; color: #FFFFFF !important; } .ti-field-zones, .ti-field-zones * { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; } .ti-field-zones svg text { fill: #FFFFFF !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; } .ti-field-zones .rushing-field-svg text { fill: #FFFFFF !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; stroke: #07111C; stroke-width: .55px; paint-order: stroke fill; }`}</style>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:10}}>
       <div style={{minWidth:0}}>
-        <div style={{fontSize:10,fontWeight:900,letterSpacing:".14em",color:"#EDF4FF"}}>PLAYER TENDENCY / MATCHUP</div>
+        <div style={{fontSize:10,fontWeight:900,letterSpacing:".14em",color:"#FFFFFF"}}>PLAYER TENDENCY / MATCHUP</div>
         <div style={{fontSize:17,lineHeight:1.2,fontWeight:950,letterSpacing:".015em",marginTop:4,color:white}}>{playerName.toUpperCase()} · {isRushing?"RUSHING HOT SPOTS":isReceiver?"TARGET HOT SPOTS":"PASSING HOT SPOTS"}</div>
         <div style={{fontSize:11,color:muted,marginTop:4}}>{isRushing?"Where the offense runs":isReceiver?"Where the offense throws":"Where the offense passes"} · {data?.meta?.season||"2026"} season</div>
       </div>
       <div style={{flexShrink:0,textAlign:"right"}}>
         <div style={{fontSize:10,color:muted,fontWeight:800}}>TEAM</div>
-        <div style={{fontSize:13,fontWeight:950,color:"#EDF4FF"}}>{team||"—"}</div>
+        <div style={{fontSize:13,fontWeight:950,color:"#FFFFFF"}}>{team||"—"}</div>
         <div style={{fontSize:10,color:muted}}>{player?.position||"—"}</div>
       </div>
     </div>
@@ -128,19 +128,19 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
         <div style={{fontSize:21,fontWeight:950,color:white,marginTop:3}}>{value}</div>
       </div>)}
     </div>
-    <div style={{marginTop:9,padding:"9px 10px",borderRadius:8,background:"#1B2633",borderLeft:"3px solid "+orange,fontSize:11,lineHeight:1.45,color:"#EDF4FF"}}>
+    <div style={{marginTop:9,padding:"9px 10px",borderRadius:8,background:"#1B2633",borderLeft:"3px solid "+orange,fontSize:11,lineHeight:1.45,color:"#FFFFFF"}}>
       {isReceiver?"Counts are TARGETS (throws toward this player), not catches. Every pass thrown toward the player is counted, whether caught or incomplete.":"Recorded "+active+" locations from the offense's perspective."}
     </div>
     <div role="tablist" aria-label="Field zone analysis" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:4,background:"#0F1721",borderRadius:10,padding:4,marginTop:13}}>
-      <button type="button" role="tab" aria-selected={tab==="field"} onClick={()=>setTab("field")} style={{border:0,borderRadius:7,padding:"10px 6px",background:tab==="field"?"#F97316":"transparent",color:"#EDF4FF",fontSize:11,fontWeight:950}}>FIELD ZONES</button>
-      <button type="button" role="tab" aria-selected={tab==="defense"} onClick={()=>setTab("defense")} style={{border:0,borderRadius:7,padding:"10px 6px",background:tab==="defense"?"#F97316":"transparent",color:"#EDF4FF",fontSize:11,fontWeight:950}}>OPPONENT DEFENSE</button>
+      <button type="button" role="tab" aria-selected={tab==="field"} onClick={()=>setTab("field")} style={{border:0,borderRadius:7,padding:"10px 6px",background:tab==="field"?"#F97316":"transparent",color:"#FFFFFF",fontSize:11,fontWeight:950}}>FIELD ZONES</button>
+      <button type="button" role="tab" aria-selected={tab==="defense"} onClick={()=>setTab("defense")} style={{border:0,borderRadius:7,padding:"10px 6px",background:tab==="defense"?"#F97316":"transparent",color:"#FFFFFF",fontSize:11,fontWeight:950}}>OPPONENT DEFENSE</button>
     </div>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap",marginTop:11}}>
       <div style={{display:"flex",gap:5,flexWrap:"wrap"}}>{kinds.map(k=>btn(k,kindsLabel[k],active,setKind))}</div>
       <div style={{display:"flex",gap:5}}>{["Season","L20"].map(w=>btn(w,w,windowName,setWindowName))}</div>
     </div>
     {tab==="defense"&&<div style={{...panel,background:"#1B2633",padding:11,marginTop:11}}>
-      <div style={{fontSize:10,fontWeight:900,letterSpacing:".12em",color:"#EDF4FF"}}>UPCOMING MATCHUP</div>
+      <div style={{fontSize:10,fontWeight:900,letterSpacing:".12em",color:"#FFFFFF"}}>UPCOMING MATCHUP</div>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginTop:5}}>
         <div style={{fontSize:15,fontWeight:950,color:white}}> {team||"—"} <span style={{color:muted,fontWeight:600}}>vs</span> {opponentAbbr||"—"}</div>
         {zoneDvpPending?<div style={{fontSize:9,fontWeight:850,letterSpacing:".04em",color:"#FCD9A8",background:"rgba(180,120,48,.13)",border:"1px solid rgba(220,165,100,.28)",padding:"4px 8px",borderRadius:999,whiteSpace:"nowrap"}}>ZONE DvP PENDING</div>:<div style={{fontSize:9,fontWeight:850,color:"#D1FAE5",background:"rgba(16,185,129,.1)",border:"1px solid rgba(16,185,129,.25)",padding:"4px 8px",borderRadius:999,whiteSpace:"nowrap"}}>{isRushing?"RUSH ZONE DvP VERIFIED":"WR ZONE DvP VERIFIED"}</div>}
@@ -157,7 +157,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
           <div><div style={{fontSize:10,fontWeight:900,letterSpacing:".13em",color:"#FFFFFF"}}>{tab==="defense"?"OPPONENT RUN DEFENSE · FIELD PERSPECTIVE":"RUSHING HOT SPOTS · FIELD PERSPECTIVE"}</div><div style={{fontSize:15,fontWeight:900,color:"#FFFFFF",marginTop:4}}>Run lanes &amp; opponent DvP</div></div>
           <div style={{fontSize:10,fontWeight:850,color:"#FFFFFF",border:"1px solid #526273",borderRadius:20,padding:"5px 9px",whiteSpace:"nowrap"}}>{total} carries</div>
         </div>
-        <svg viewBox="0 0 800 560" role="img" aria-label="Perspective football field showing recorded rushing carries through seven offensive gaps, with opponent defensive ranks and yards per carry." style={{display:"block",width:"100%",height:"auto",fontFamily:"Arial,sans-serif"}}>
+        <svg className="rushing-field-svg" viewBox="0 0 800 560" role="img" aria-label="Perspective football field showing recorded rushing carries through seven offensive gaps, with opponent defensive ranks and yards per carry." style={{display:"block",width:"100%",height:"auto",fontFamily:"Arial,sans-serif"}}>
           <defs>
             <linearGradient id="smartRushTurf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0f2523"/><stop offset="20%" stopColor="#142d2d"/><stop offset="100%" stopColor="#0d1822"/></linearGradient>
             <linearGradient id="smartRushEndzone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0b1819"/><stop offset="100%" stopColor="#112b28"/></linearGradient>
@@ -217,18 +217,18 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
         </div>
       </div>:null}
       {!isRushing&&<div style={{border:"2px solid rgba(226,255,239,.72)",borderRadius:13,padding:7,background:"#102D25",overflow:"hidden",position:"relative",boxShadow:"0 12px 28px rgba(0,0,0,.32),inset 0 0 0 2px rgba(0,0,0,.18)"}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"5px 5px 9px",color:"#EDF4FF"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"5px 5px 9px",color:"#FFFFFF"}}>
           <div style={{fontSize:10,fontWeight:1000,letterSpacing:".14em"}}>{isRushing?"OPPONENT RUN DEFENSE · CARRIES ALLOWED BY GAP":"OPPONENT DEFENSE · TARGET ZONES"}</div>
-          <div style={{fontSize:9,fontWeight:900,color:"#EDF4FF"}}>{isRushing?"RUN DIRECTION / GAP":"RECEIVING DEPTH"}</div>
+          <div style={{fontSize:9,fontWeight:900,color:"#FFFFFF"}}>{isRushing?"RUN DIRECTION / GAP":"RECEIVING DEPTH"}</div>
         </div>
         <div style={{borderRadius:8,overflow:"hidden",border:"1px solid rgba(255,255,255,.55)",background:"#17613F",boxShadow:"inset 0 0 26px rgba(0,0,0,.28)"}}>
-          <div style={{height:34,display:"flex",alignItems:"center",justifyContent:"center",background:"linear-gradient(90deg,#303030,#454545,#303030)",borderBottom:"2px solid rgba(255,255,255,.85)",color:"#EDF4FF",fontSize:10,fontWeight:1000,letterSpacing:".2em",textShadow:"0 1px 4px #000"}}>{opponentAbbr||"OPPONENT"} END ZONE</div>
+          <div style={{height:34,display:"flex",alignItems:"center",justifyContent:"center",background:"linear-gradient(90deg,#303030,#454545,#303030)",borderBottom:"2px solid rgba(255,255,255,.85)",color:"#FFFFFF",fontSize:10,fontWeight:1000,letterSpacing:".2em",textShadow:"0 1px 4px #000"}}>{opponentAbbr||"OPPONENT"} END ZONE</div>
           <div style={{position:"relative",padding:"7px 5px",backgroundImage:"repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0px,rgba(255,255,255,.045) 24px,rgba(0,0,0,.055) 24px,rgba(0,0,0,.055) 48px),repeating-linear-gradient(180deg,rgba(255,255,255,.11) 0px,rgba(255,255,255,.11) 1px,transparent 1px,transparent 25%),linear-gradient(90deg,#17613F,#1C7048 50%,#17613F)"}}>
-            <div style={{display:"flex",justifyContent:"space-between",padding:"0 3px 7px 27px",fontSize:8,fontWeight:1000,letterSpacing:".12em",color:"#EDF4FF",textShadow:"0 1px 3px #052014"}}>
+            <div style={{display:"flex",justifyContent:"space-between",padding:"0 3px 7px 27px",fontSize:8,fontWeight:1000,letterSpacing:".12em",color:"#FFFFFF",textShadow:"0 1px 3px #052014"}}>
               <span>LEFT SIDELINE</span><span>HASH MARKS</span><span>RIGHT SIDELINE</span>
             </div>
             {zoneRows.map(([band,label,depth],i)=><div key={band} style={{position:"relative",display:"grid",gridTemplateColumns:"22px minmax(0,1fr)",gap:4,minHeight:91,borderTop:"1px solid rgba(255,255,255,.72)",borderBottom:i===3?"1px solid rgba(255,255,255,.72)":0,alignItems:"stretch"}}>
-              <div style={{display:"flex",flexDirection:"column",justifyContent:"space-between",alignItems:"center",padding:"5px 0",color:"#EDF4FF",fontSize:9,fontWeight:1000,textShadow:"0 1px 3px #052014"}}>
+              <div style={{display:"flex",flexDirection:"column",justifyContent:"space-between",alignItems:"center",padding:"5px 0",color:"#FFFFFF",fontSize:9,fontWeight:1000,textShadow:"0 1px 3px #052014"}}>
                 <span style={{writingMode:"vertical-rl",transform:"rotate(180deg)",fontSize:8,letterSpacing:".04em",whiteSpace:"nowrap"}}>{depth}</span>
               </div>
               <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,padding:"5px 2px"}}>
@@ -243,10 +243,10 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
                       <div style={{fontSize:8,fontWeight:800,color:"#FFFFFF",marginTop:2}}>{isRushing?(dvp.attempts+" carries · "+(dvp.yardsPerCarry===null?"YPC —":dvp.yardsPerCarry.toFixed(2)+" YPC")):(n+" targets · "+share+"% player usage")}</div>
                       {isRushing&&<div style={{fontSize:8,fontWeight:800,color:"#FFFFFF",marginTop:2}}>{dvp.games} GP sample</div>}
                     </>:<>
-                      <div style={{fontSize:24,lineHeight:1,fontWeight:1000,marginTop:5,color:"#EDF4FF",textShadow:"0 2px 5px rgba(0,0,0,.5)"}}>{n}</div>
-                      <div style={{fontSize:9,fontWeight:950,color:"#EDF4FF",marginTop:4}}>{share}%</div>
-                      {isTop&&<div style={{fontSize:7,fontWeight:1000,color:"#EDF4FF",marginTop:3,letterSpacing:".03em"}}>★ TOP ZONE</div>}
-                      <div style={{position:"absolute",left:6,right:6,bottom:3,height:3,borderRadius:4,background:"rgba(255,255,255,.2)",overflow:"hidden"}}><div style={{height:"100%",width:share+"%",background:isTop?"#EDF4FF":intensity>=.34?"#86EFAC":"#9AACC2",borderRadius:4}}/></div>
+                      <div style={{fontSize:24,lineHeight:1,fontWeight:1000,marginTop:5,color:"#FFFFFF",textShadow:"0 2px 5px rgba(0,0,0,.5)"}}>{n}</div>
+                      <div style={{fontSize:9,fontWeight:950,color:"#FFFFFF",marginTop:4}}>{share}%</div>
+                      {isTop&&<div style={{fontSize:7,fontWeight:1000,color:"#FFFFFF",marginTop:3,letterSpacing:".03em"}}>★ TOP ZONE</div>}
+                      <div style={{position:"absolute",left:6,right:6,bottom:3,height:3,borderRadius:4,background:"rgba(255,255,255,.2)",overflow:"hidden"}}><div style={{height:"100%",width:share+"%",background:isTop?"#FFFFFF":intensity>=.34?"#86EFAC":"#9AACC2",borderRadius:4}}/></div>
                     </>}
                   </div>;
                 })}
@@ -254,22 +254,22 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
               <div style={{position:"absolute",left:25,right:4,top:"50%",borderTop:"1px dashed rgba(255,255,255,.23)",pointerEvents:"none"}}/>
             </div>)}
           </div>
-          <div style={{height:34,display:"flex",alignItems:"center",justifyContent:"center",background:"linear-gradient(90deg,#8B3C12,#B45309,#8B3C12)",borderTop:"2px solid rgba(255,255,255,.85)",color:"#EDF4FF",fontSize:10,fontWeight:1000,letterSpacing:".2em",textShadow:"0 1px 4px #000"}}>{team||"OFFENSE"} END ZONE</div>
-          {isRushing&&unlocatedCarries>0&&<div style={{marginTop:7,padding:"7px 10px",borderRadius:7,background:"rgba(148,163,184,.12)",border:"1px dashed rgba(203,213,225,.35)",fontSize:9,fontWeight:900,letterSpacing:".06em",color:"#EDF4FF",textAlign:"center"}}>UNTRACKED LOCATION · {unlocatedCarries} {unlocatedCarries===1?"CARRY":"CARRIES"} · INCLUDED IN TOTAL</div>}
+          <div style={{height:34,display:"flex",alignItems:"center",justifyContent:"center",background:"linear-gradient(90deg,#8B3C12,#B45309,#8B3C12)",borderTop:"2px solid rgba(255,255,255,.85)",color:"#FFFFFF",fontSize:10,fontWeight:1000,letterSpacing:".2em",textShadow:"0 1px 4px #000"}}>{team||"OFFENSE"} END ZONE</div>
+          {isRushing&&unlocatedCarries>0&&<div style={{marginTop:7,padding:"7px 10px",borderRadius:7,background:"rgba(148,163,184,.12)",border:"1px dashed rgba(203,213,225,.35)",fontSize:9,fontWeight:900,letterSpacing:".06em",color:"#FFFFFF",textAlign:"center"}}>UNTRACKED LOCATION · {unlocatedCarries} {unlocatedCarries===1?"CARRY":"CARRIES"} · INCLUDED IN TOTAL</div>}
         </div>
-        <div style={{display:"flex",justifyContent:"space-between",gap:8,marginTop:8,padding:"0 3px",color:"#EDF4FF",fontSize:9,fontWeight:900}}>
+        <div style={{display:"flex",justifyContent:"space-between",gap:8,marginTop:8,padding:"0 3px",color:"#FFFFFF",fontSize:9,fontWeight:900}}>
           <span>← LEFT</span><span>RIGHT →</span>
         </div>
       </div>
       }\n      {tab==="defense"?<div style={{marginTop:10,padding:11,borderRadius:9,background:"#1B2633",border:"1px solid #354253"}}>
-        <div style={{fontSize:10,fontWeight:950,letterSpacing:".1em",color:"#EDF4FF"}}>MATCHUP TAKEAWAY</div>
-        <div style={{fontSize:12,lineHeight:1.5,color:"#EDF4FF",marginTop:5}}>{zoneDvpPending?`Opponent ${isRushing?"rushing":"WR"} zone grades remain pending until all displayed zones have verified ranks and at least eight games of sample.`:`Tiles show verified opponent ${isRushing?"rushing yards per carry":"WR target-volume"} ranks: #1–10 Tough, #11–21 Medium, #22–32 Soft. Player ${isRushing?"carry":"target"} counts remain usage context only.`}</div>
+        <div style={{fontSize:10,fontWeight:950,letterSpacing:".1em",color:"#FFFFFF"}}>MATCHUP TAKEAWAY</div>
+        <div style={{fontSize:12,lineHeight:1.5,color:"#FFFFFF",marginTop:5}}>{zoneDvpPending?`Opponent ${isRushing?"rushing":"WR"} zone grades remain pending until all displayed zones have verified ranks and at least eight games of sample.`:`Tiles show verified opponent ${isRushing?"rushing yards per carry":"WR target-volume"} ranks: #1–10 Tough, #11–21 Medium, #22–32 Soft. Player ${isRushing?"carry":"target"} counts remain usage context only.`}</div>
       </div>:<div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:10,marginTop:9,color:muted}}>
         {[["#245B48","HEAVY"],["#6A5B25","MODERATE"],["#633B3B","LOW"]].map(([c,label])=><span key={label} style={{display:"inline-flex",alignItems:"center",gap:5}}><i style={{width:9,height:9,borderRadius:2,background:c,display:"inline-block"}}/>{label}</span>)}
         <span>Relative frequency · not field coordinates</span>
       </div>}
       <div style={{fontSize:10,color:"#FFFFFF",lineHeight:1.45,marginTop:9,padding:"8px 10px",borderRadius:8,background:"rgba(255,255,255,.07)",border:"1px solid rgba(255,255,255,.14)"}}><b>LOS = Line of Scrimmage.</b> The imaginary line where the ball is placed before the play starts. “BEHIND LOS” means the play happened behind that line.</div>
-      <div style={{fontSize:9,color:"#EDF4FF",lineHeight:1.45,marginTop:8}}>Source: nflverse player play-location feed · Updated {data?.meta?.updatedAt?new Date(data.meta.updatedAt).toLocaleDateString("en-CA"):"—"}. Zone counts are grouped by recorded field depth and horizontal lane.</div>
+      <div style={{fontSize:9,color:"#FFFFFF",lineHeight:1.45,marginTop:8}}>Source: nflverse player play-location feed · Updated {data?.meta?.updatedAt?new Date(data.meta.updatedAt).toLocaleDateString("en-CA"):"—"}. Zone counts are grouped by recorded field depth and horizontal lane.</div>
     </>}
   </section>;
 }
