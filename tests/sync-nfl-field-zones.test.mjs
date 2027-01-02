@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {aggregateWrDefense,buildWeeklyRosterPositionLookup} from "../scripts/sync-nfl-field-zones.mjs";
+import {aggregateWrDefense,buildWeeklyRosterPositionLookup,resolveNflSeason} from "../scripts/sync-nfl-field-zones.mjs";
+
+test("NFL season defaults to prior season in January through August and supports override",()=>{
+  assert.equal(resolveNflSeason(new Date("2027-01-01T00:00:00Z"), undefined),2026);
+  assert.equal(resolveNflSeason(new Date("2027-08-31T23:59:59Z"), undefined),2026);
+  assert.equal(resolveNflSeason(new Date("2027-09-01T00:00:00Z"), undefined),2027);
+  assert.equal(resolveNflSeason(new Date("2027-01-01T00:00:00Z"), "2025"),2025);
+});
 
 function target({team,week,id,game,position,airYards=5,lane="left"}) {
   return {
