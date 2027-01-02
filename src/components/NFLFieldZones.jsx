@@ -157,7 +157,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
           <div><div style={{fontSize:10,fontWeight:900,letterSpacing:".13em",color:"#FFFFFF"}}>{tab==="defense"?"OPPONENT RUN DEFENSE · FIELD PERSPECTIVE":"RUSHING HOT SPOTS · FIELD PERSPECTIVE"}</div><div style={{fontSize:15,fontWeight:900,color:"#FFFFFF",marginTop:4}}>Run lanes &amp; opponent DvP</div></div>
           <div style={{fontSize:10,fontWeight:850,color:"#FFFFFF",border:"1px solid #526273",borderRadius:20,padding:"5px 9px",whiteSpace:"nowrap"}}>{total} carries</div>
         </div>
-        <svg className="rushing-field-svg" viewBox="0 0 800 560" role="img" aria-label="Perspective football field showing recorded rushing carries through seven offensive gaps, with opponent defensive ranks and yards per carry." style={{display:"block",width:"100%",height:"auto",fontFamily:"Arial,sans-serif"}}>
+        <svg className="rushing-field-svg" viewBox="0 0 800 420" role="img" aria-label="Perspective football field showing recorded rushing carries through seven offensive gaps, with opponent defensive ranks and yards per carry." style={{display:"block",width:"100%",height:"auto",fontFamily:"Arial,sans-serif"}}>
           <defs>
             <linearGradient id="smartRushTurf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0f2523"/><stop offset="20%" stopColor="#142d2d"/><stop offset="100%" stopColor="#0d1822"/></linearGradient>
             <linearGradient id="smartRushEndzone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0b1819"/><stop offset="100%" stopColor="#112b28"/></linearGradient>
@@ -165,7 +165,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
             <clipPath id="smartRushClip"><polygon points="180,38 620,38 776,408 24,408"/></clipPath>
             {gapStripRows.map((row,i)=><marker key={row.key} id={"smartRushArrow"+i} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1.5 L9 5 L0 8.5Z" fill={row.grade==="SOFT"?"#4ade80":row.grade==="MED"?"#facc15":row.grade==="TOUGH"?"#f87171":"#cbd5e1"}/></marker>)}
           </defs>
-          <rect width="800" height="560" rx="12" fill="#0b131e"/>
+          <rect width="800" height="420" rx="12" fill="#0b131e"/>
           <polygon points="180,38 620,38 776,408 24,408" fill="url(#smartRushTurf)" stroke="#334155" strokeWidth="1.5"/>
           <g clipPath="url(#smartRushClip)">
             <polygon points="180,38 620,38 637,78 163,78" fill="url(#smartRushEndzone)"/>
@@ -196,21 +196,19 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
             </g>;
           })}
           <line x1="30" y1="408" x2="770" y2="408" stroke="#334155" strokeWidth="1.5"/>
-          {gapStripRows.map((row,i)=>{
-            const x=104+i*98;
-            const c=row.grade==="SOFT"?"#4ade80":row.grade==="MED"?"#facc15":row.grade==="TOUGH"?"#f87171":"#cbd5e1";
-            const bg=row.grade==="SOFT"?"#113322":row.grade==="MED"?"#33280c":row.grade==="TOUGH"?"#331517":"#1e293b";
-            return <g key={row.key} textAnchor="middle">
-              <text x={x} y="434" fill="#FFFFFF" fontSize="14" fontWeight="900">{row.label}</text>
-              <rect x={x-41} y="446" width="82" height="44" rx="7" fill={bg} stroke={c} strokeWidth="1.2"/>
-              <text x={x} y="465" fill="#FFFFFF" fontSize="14" fontWeight="900">{row.rank?"#"+row.rank:"—"}</text>
-              <text x={x} y="482" fill="#FFFFFF" fontSize="11" fontWeight="700">{row.middle?"Unranked":row.grade==="MED"?"Medium":row.grade==="SOFT"?"Soft":row.grade==="TOUGH"?"Tough":"Unranked"}</text>
-              <text x={x} y="512" fill="#FFFFFF" fontSize="12" fontWeight="800">{row.ypc===null?"—":row.ypc.toFixed(2)+" YPC"}</text>
-              <text x={x} y="532" fill="#FFFFFF" fontSize="10" fontWeight="700">{row.count} carries</text>
-            </g>;
-          })}
-          <text x="400" y="551" fill="#FFFFFF" fontSize="10" fontWeight="800" textAnchor="middle">{locatedCarries} located · {unlocatedCarries} untracked · {total} total carries</text>
         </svg>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8,padding:"10px 12px",color:"#FFFFFF"}}>
+          {gapStripRows.map(row=>{
+            const accent=row.grade==="SOFT"?"#4ade80":row.grade==="MED"?"#facc15":row.grade==="TOUGH"?"#f87171":"#cbd5e1";
+            return <div key={row.key} style={{background:"#15212e",border:"1px solid #435365",borderLeft:"3px solid "+accent,borderRadius:9,padding:"10px 9px",minWidth:0,color:"#FFFFFF"}}>
+              <div style={{fontSize:15,fontWeight:900,color:"#FFFFFF"}}>{row.label} {row.rank?"· #"+row.rank:""}</div>
+              <div style={{fontSize:13,fontWeight:800,color:"#FFFFFF",marginTop:3}}>{row.grade==="MED"?"Medium":row.grade==="TOUGH"?"Tough":row.grade==="SOFT"?"Soft":"Unranked"}</div>
+              <div style={{fontSize:14,fontWeight:800,color:"#FFFFFF",marginTop:5}}>{row.ypc===null?"—":row.ypc.toFixed(2)+" YPC"}</div>
+              <div style={{fontSize:12,fontWeight:700,color:"#FFFFFF",marginTop:2}}>{row.count} carries</div>
+            </div>;
+          })}
+        </div>
+        <div style={{padding:"0 12px 10px",fontSize:13,fontWeight:800,color:"#FFFFFF",textAlign:"center"}}>{locatedCarries} located · {unlocatedCarries} untracked · {total} total carries</div>
         <div style={{padding:"2px 12px 11px",fontSize:10,lineHeight:1.45,color:"#FFFFFF"}}>Arrows show the direction of the recorded gap, not an individual runner’s GPS path. Lane shading reflects verified opponent DvP; MID* is an unranked middle gap.</div>
         <div style={{margin:"0 10px 10px",padding:10,borderRadius:9,background:"#1D2B38",border:"1px solid #405164",fontSize:11,lineHeight:1.5,color:"#FFFFFF"}}>
           <strong>BEST EDGE</strong><div/>{bestGap?bestGap.name+" · "+bestGap.count+" carries · "+opponentAbbr+" #"+bestGap.rank+" "+bestGap.grade:"No verified Soft / Medium gap with recorded carries."}
