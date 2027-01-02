@@ -20,6 +20,12 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
     const full=normalize(player?.player);
     const team=String(teamAbbreviation||player?.teamAbbreviation||"").toUpperCase();
     const belongsToTeam = p => Object.values(p.games||{}).some(g=>String(g.team||"").toUpperCase()===team);
+    const espnId=String(player?.playerId||"").trim();
+    if(espnId){
+      const byId=entries.filter(([,p])=>String(p.espnId||"").trim()===espnId&&belongsToTeam(p));
+      if(byId.length===1)return byId[0][1];
+      if(byId.length>1)return null;
+    }
     const exact=entries.filter(([,p])=>normalize(p.name)===full&&belongsToTeam(p));
     if(exact.length===1)return exact[0][1];
     const parts=String(player?.player||"").trim().split(/\s+/);
@@ -36,7 +42,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const total=Object.values(counts).reduce((a,b)=>a+b,0);
   const max=Math.max(0,...Object.values(counts));
   const isRushing=active==="rushing";
-  const zoneRows=isRushing?[["end","END"],["tackle","TACKLE"],["guard","GUARD"]]:bands.map(([band,label,depth])=>[band,label,depth]);
+  const zoneRows=isRushing?[["end","END"],["tackle","TACKLE"],["guard","GUARD"],["unknown","UNTRACKED"]]:bands.map(([band,label,depth])=>[band,label,depth]);
   const zoneKey=(band,lane)=>isRushing?lane+"_"+band:band+"_"+lane;
   const laneTotals=lanes.map(l=>({lane:l,total:zoneRows.reduce((sum,[band])=>sum+Number(counts[zoneKey(band,l)]||0),0)}));
   const team=String(teamAbbreviation||player?.teamAbbreviation||"").toUpperCase();
@@ -72,8 +78,8 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:10}}>
       <div style={{minWidth:0}}>
         <div style={{fontSize:10,fontWeight:900,letterSpacing:".14em",color:"#EDF4FF"}}>PLAYER TENDENCY / MATCHUP</div>
-        <div style={{fontSize:17,lineHeight:1.2,fontWeight:950,letterSpacing:".015em",marginTop:4,color:white}}>{playerName.toUpperCase()} · {isRushing?"RUSHING LANES":isReceiver?"TARGET HOT SPOTS":"PASSING LANES"}</div>
-        <div style={{fontSize:11,color:muted,marginTop:4}}>{isRushing?"Where the offense runs": "Where the offense throws"} · {data?.meta?.season||"2026"} season</div>
+        <div style={{fontSize:17,lineHeight:1.2,fontWeight:950,letterSpacing:".015em",marginTop:4,color:white}}>{playerName.toUpperCase()} · {isRushing?"RUSHING HOT SPOTS":isReceiver?"TARGET HOT SPOTS":"PASSING HOT SPOTS"}</div>
+        <div style={{fontSize:11,color:muted,marginTop:4}}>{isRushing?"Where the offense runs":isReceiver?"Where the offense throws":"Where the offense passes"} · {data?.meta?.season||"2026"} season</div>
       </div>
       <div style={{flexShrink:0,textAlign:"right"}}>
         <div style={{fontSize:10,color:muted,fontWeight:800}}>TEAM</div>
