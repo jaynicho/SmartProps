@@ -40,9 +40,13 @@ export function aggregate(rows, espnIdLookup = new Map()) {
       add(r.passer_player_id,r.passer_player_name,'passing',zone);
     }
     const runLoc=loc(r.run_location);
-    if (r.rush_attempt==='1' && r.qb_kneel!=='1' && runLoc) {
-      const gap=['end','guard','tackle'].includes(r.run_gap)?r.run_gap:'unknown';
-      add(r.rusher_player_id,r.rusher_player_name,'rushing',runLoc+'_'+gap);
+    if (r.rush_attempt==='1' && r.qb_kneel!=='1') {
+      if(runLoc){
+        const gap=['end','guard','tackle'].includes(r.run_gap)?r.run_gap:'unknown';
+        add(r.rusher_player_id,r.rusher_player_name,'rushing',runLoc+'_'+gap);
+      } else {
+        add(r.rusher_player_id,r.rusher_player_name,'rushing','unlocated');
+      }
     }
   }
   return players;
