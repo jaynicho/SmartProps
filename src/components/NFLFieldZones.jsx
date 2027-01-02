@@ -109,7 +109,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const kindsLabel={passing:"PASSING",rushing:"RUSHING",receiving:"RECEIVING"};
   const btn=(v,label,current,set)=> <button key={v} type="button" onClick={()=>set(v)} aria-pressed={current===v} style={{border:"1px solid "+(current===v?"#F97316":"#354253"),borderRadius:8,padding:"7px 10px",fontSize:11,fontWeight:850,background:current===v?"rgba(249,115,22,.18)":"#1D2734",color:"#EDF4FF"}}>{label}</button>;
   return <section className="ti-field-zones" style={{...panel,marginTop:14,padding:14,width:"100%",minWidth:0,boxSizing:"border-box",color:white,fontFamily:"Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",fontVariantNumeric:"tabular-nums"}}>
-    <style>{`.ti-field-zones, .ti-field-zones * { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; } .ti-field-zones { color-scheme: dark; }`}</style>
+    <style>{`.ti-field-zones { color-scheme: dark; color: #FFFFFF; }`}</style>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:10}}>
       <div style={{minWidth:0}}>
         <div style={{fontSize:10,fontWeight:900,letterSpacing:".14em",color:"#EDF4FF"}}>PLAYER TENDENCY / MATCHUP</div>
