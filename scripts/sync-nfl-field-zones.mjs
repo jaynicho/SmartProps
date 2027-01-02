@@ -134,16 +134,33 @@ export function aggregateWrDefense(rows, rosterPositionLookup, minimumGames = 8)
     teamAudit,eligibleAllZones:eligibleTeams.map(([team])=>team),zones};
 }
 
-export function aggregateRushDefense(rows) {
-  const teams={},league={};
+export function aggregateRushDefense(rows, minimumGames = 8) {
+  const teams={},league={},teamGames={};
   for(const r of rows) {
     if(!['REG','POST'].includes(r.season_type)||r.play_type==='no_play'||r.two_point_attempt==='1'||r.rush_attempt!=='1'||r.qb_kneel==='1'||!r.rusher_player_id||!r.defteam) continue;
     if(!['left','middle','right'].includes(r.run_location)||!['end','tackle','guard'].includes(r.run_gap)||r.rushing_yards===''||r.rushing_yards==null||!Number.isFinite(Number(r.rushing_yards)))continue;
     const zone=r.run_location+'_'+r.run_gap;
+    (teamGames[r.defteam]??=new Set()).add(r.game_id);
     const add=obj=>{const v=obj[zone]??={targets:0,yards:0};v.targets++;v.yards+=Number(r.rushing_yards)};
     add(teams[r.defteam]??={});add(league);
   }
-  return {teams,league};
+  const zones=['left','middle','right'].flatMap(l=>['end','tackle','guard'].map(g=>l+'_'+g));
+  for(const [team,teamZones] of Object.entries(teams)) for(const zone of zones) {
+    const bucket=teamZones[zone]??={targets:0,yards:0};
+    bucket.games=teamGames[team]?.size||0;
+    bucket.yardsPerCarry=bucket.targets?Number((bucket.yards/bucket.targets).toFixed(4)):null;
+    bucket.rank=null;
+  }
+  for(const zone of zones) {
+    const ranked=Object.entries(teams).filter(([,teamZones])=>teamZones[zone]?.games>=minimumGames&&teamZones[zone]?.targets>0)
+      .sort(([teamA,a],[teamB,b])=>a[zone].yardsPerCarry-b[zone].yardsPerCarry||teamA.localeCompare(teamB));
+    let previous=null,previousRank=null;
+    ranked.forEach(([team,teamZones],index)=>{
+      const bucket=teamZones[zone],tied=previous&&bucket.yards*previous.targets===previous.yards*bucket.targets;
+      bucket.rank=tied?previousRank:index+1;previous=bucket;previousRank=bucket.rank;
+    });
+  }
+  return {teams,league,minimumGames,zones};
 }
 
 export function resolveNflSeason(now = new Date(), override = process.env.NFL_SEASON) {
