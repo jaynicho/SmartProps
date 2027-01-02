@@ -239,15 +239,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
           <span>← LEFT</span><span>RIGHT →</span>
         </div>
       </div>
-      {tab==="field"&&isRushing&&false&&<div style={{marginTop:10,padding:11,borderRadius:9,background:"#1B2633",border:"1px solid #354253"}}>
-        <div style={{fontSize:10,fontWeight:950,letterSpacing:".1em",color:"#EDF4FF"}}>RUSHING DIRECTIONS · CARRIES BY VOLUME</div>
-        <div style={{display:"grid",gridTemplateColumns:"1fr auto",gap:"7px 12px",marginTop:9}}>
-          {rushingCarryRows.map(row=><div key={row.key} style={{display:"contents"}}>
-            <span style={{fontSize:11,fontWeight:850,color:"#EDF4FF"}}>{row.label}</span>
-            <span style={{fontSize:11,fontWeight:950,color:"#FFFFFF",textAlign:"right"}}>{row.carries} {row.carries===1?"CARRY":"CARRIES"}</span>
-          </div>)}
-        </div>
-            }      {tab==="defense"?<div style={{marginTop:10,padding:11,borderRadius:9,background:"#1B2633",border:"1px solid #354253"}}>
+      }\n      {tab==="defense"?<div style={{marginTop:10,padding:11,borderRadius:9,background:"#1B2633",border:"1px solid #354253"}}>
         <div style={{fontSize:10,fontWeight:950,letterSpacing:".1em",color:"#EDF4FF"}}>MATCHUP TAKEAWAY</div>
         <div style={{fontSize:12,lineHeight:1.5,color:"#EDF4FF",marginTop:5}}>{zoneDvpPending?`Opponent ${isRushing?"rushing":"WR"} zone grades remain pending until all displayed zones have verified ranks and at least eight games of sample.`:`Tiles show verified opponent ${isRushing?"rushing yards per carry":"WR target-volume"} ranks: #1–10 Tough, #11–21 Medium, #22–32 Soft. Player ${isRushing?"carry":"target"} counts remain usage context only.`}</div>
       </div>:<div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:10,marginTop:9,color:muted}}>
