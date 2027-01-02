@@ -40,6 +40,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const active=kinds.includes(kind)?kind:kinds[0];
   const counts={};for(const game of selected)for(const [key,n] of Object.entries(game[active]||{}))counts[key]=(counts[key]||0)+Number(n||0);
   const total=Object.values(counts).reduce((a,b)=>a+b,0);
+  const isRushing=active==="rushing";
   const rushingCarryRows=isRushing?Object.entries(counts)
     .filter(([key,n])=>key!=="unlocated"&&Number(n)>0)
     .map(([key,carries])=>{
@@ -48,7 +49,6 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
       return {key,label:(lane==="middle"?"MIDDLE":lane.toUpperCase())+" · "+title(gap),carries:Number(carries)};
     }).sort((a,b)=>b.carries-a.carries||a.label.localeCompare(b.label)):[];
 
-  const isRushing=active==="rushing";
   const unlocatedCarries=isRushing?Number(counts.unlocated||0):0;
   const max=Math.max(0,...Object.values(counts));
   const zoneRows=isRushing?[["end","END"],["tackle","TACKLE"],["guard","GUARD"],["unknown","UNKNOWN GAP"]]:bands.map(([band,label,depth])=>[band,label,depth]);
