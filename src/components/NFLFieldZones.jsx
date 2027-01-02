@@ -54,6 +54,10 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const zoneRows=isRushing?[["end","END"],["tackle","TACKLE"],["guard","GUARD"],["unknown","UNKNOWN GAP"]]:bands.map(([band,label,depth])=>[band,label,depth]);
   const zoneKey=(band,lane)=>isRushing?lane+"_"+band:band+"_"+lane;
   const laneTotals=lanes.map(l=>({lane:l,total:zoneRows.reduce((sum,[band])=>sum+Number(counts[zoneKey(band,l)]||0),0)}));
+  const laneCarriesTotal=laneTotals.reduce((sum,item)=>sum+item.total,0);
+  const strongestLane=[...laneTotals].sort((a,b)=>b.total-a.total)[0];
+  const directionArrow={left:"↖",middle:"↑",right:"↗"};
+  const directionName={left:"LEFT SIDE",middle:"MIDDLE",right:"RIGHT SIDE"};
   const team=String(teamAbbreviation||player?.teamAbbreviation||"").toUpperCase();
   const isReceiver=active==="receiving";
   const perGame=games.length?total/games.length:0;
@@ -131,13 +135,39 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
         <div style={{fontSize:10,fontWeight:900,letterSpacing:".1em",color:white}}>{tab==="field"?(isRushing?"RUSH FREQUENCY MAP":"TARGET FREQUENCY MAP"):(isRushing?"RUSH DEFENSE · YARDS PER CARRY DvP":"TARGET FREQUENCY · USAGE ONLY")}</div>
         <div style={{fontSize:10,color:muted}}>{total} {statName.toLowerCase()} · {selected.length} GP</div>
       </div>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,marginBottom:5}}>
+            {tab==="field"&&isRushing?<div style={{marginBottom:9,padding:12,borderRadius:12,background:"linear-gradient(145deg,#202D3A,#111B27)",border:"1px solid rgba(249,115,22,.38)",boxShadow:"inset 0 1px 0 rgba(255,255,255,.06)"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
+          <div style={{fontSize:10,fontWeight:950,letterSpacing:".13em"}}>RUN DIRECTION · OFFENSE ATTACK</div>
+          <div style={{fontSize:9,fontWeight:850,color:"#FDBA74"}}>SEASON TENDENCY</div>
+        </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:7,marginTop:10}}>
+          {laneTotals.map(({lane,total:n})=>{
+            const share=fmtPct(n,laneCarriesTotal),isStrongest=n>0&&lane===strongestLane?.lane;
+            return <div key={lane} style={{minWidth:0,textAlign:"center",padding:"9px 4px 8px",borderRadius:10,background:isStrongest?"linear-gradient(160deg,rgba(249,115,22,.28),rgba(124,45,18,.2))":"rgba(255,255,255,.045)",border:isStrongest?"1px solid rgba(251,146,60,.85)":"1px solid rgba(255,255,255,.1)",boxShadow:isStrongest?"0 0 18px rgba(249,115,22,.12)":"none"}}>
+              <div style={{fontSize:8,fontWeight:950,letterSpacing:".06em"}}>{directionName[lane]}</div>
+              <div aria-label={directionName[lane]+" run direction"} style={{fontSize:isStrongest?43:35,lineHeight:1.12,fontWeight:1000,color:isStrongest?"#FB923C":"#A7B5C5",textShadow:isStrongest?"0 0 18px rgba(249,115,22,.45)":"none",marginTop:3}}>{directionArrow[lane]}</div>
+              <div style={{fontSize:18,fontWeight:1000,marginTop:1}}>{n}</div>
+              <div style={{fontSize:9,fontWeight:850,color:"#CBD5E1"}}>{share}% OF LOCATED</div>
+              {isStrongest&&<div style={{fontSize:8,fontWeight:1000,letterSpacing:".07em",color:"#FDBA74",marginTop:5}}>★ PRIMARY SIDE</div>}
+            </div>;
+          })}
+        </div>
+        <div style={{display:"flex",alignItems:"center",gap:9,marginTop:10,padding:"9px 10px",borderRadius:9,background:"rgba(249,115,22,.11)",border:"1px solid rgba(249,115,22,.25)"}}>
+          <div style={{fontSize:29,lineHeight:1,fontWeight:1000,color:"#FB923C"}}>{directionArrow[strongestLane?.lane||"middle"]}</div>
+          <div style={{minWidth:0}}>
+            <div style={{fontSize:9,fontWeight:950,letterSpacing:".1em",color:"#FDBA74"}}>STRONGEST RECORDED RUN SIDE</div>
+            <div style={{fontSize:14,fontWeight:1000,marginTop:2}}>{strongestLane?.total?directionName[strongestLane.lane]:"NO VERIFIED SIDE DATA"}</div>
+            <div style={{fontSize:10,color:"#D6DEE8",marginTop:2}}>{strongestLane?.total||0} carries · {fmtPct(strongestLane?.total||0,laneCarriesTotal)}% of located carries</div>
+          </div>
+        </div>
+        <div style={{fontSize:9,lineHeight:1.4,color:"#AEBBCB",marginTop:8}}>Arrows show the recorded left / middle / right run lane from the offense’s perspective — not an exact player route or designed play path.</div>
+      </div>:<div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,marginBottom:5}}>
         {laneTotals.map(({lane,total:n})=><div key={lane} style={{textAlign:"center",padding:"7px 3px",background:"linear-gradient(145deg,rgba(30,49,62,.95),rgba(22,34,47,.95))",border:"1px solid rgba(148,163,184,.2)",borderRadius:9,minWidth:0}}>
-          <div style={{fontSize:10,fontWeight:950,color:white}}>{laneLabel[lane]}</div>
-          <div style={{fontSize:14,fontWeight:950,color:"#EDF4FF",marginTop:2}}>{fmtPct(n,total)}%</div>
-          <div style={{fontSize:9,color:muted}}>ZONE SHARE</div>
+          <div style={{fontSize:10,fontWeight:950}}>{laneLabel[lane]}</div>
+          <div style={{fontSize:14,fontWeight:950,marginTop:2}}>{fmtPct(n,total)}%</div>
+          <div style={{fontSize:9}}>ZONE SHARE</div>
         </div>)}
-      </div>
+      </div>}
       <div style={{border:"2px solid rgba(226,255,239,.72)",borderRadius:13,padding:7,background:"#102D25",overflow:"hidden",position:"relative",boxShadow:"0 12px 28px rgba(0,0,0,.32),inset 0 0 0 2px rgba(0,0,0,.18)"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"5px 5px 9px",color:"#EDF4FF"}}>
           <div style={{fontSize:10,fontWeight:1000,letterSpacing:".14em"}}>{isRushing?"OPPONENT RUN DEFENSE · CARRIES ALLOWED BY GAP":"OPPONENT DEFENSE · TARGET ZONES"}</div>
