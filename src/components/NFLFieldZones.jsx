@@ -5,7 +5,7 @@ const bands=[["deep","DEEP","20+ YD"],["intermediate","INTERMEDIATE","10–19 YD
 const lanes=["left","middle","right"];
 const laneLabel={left:"LEFT",middle:"MIDDLE",right:"RIGHT"};
 const fmtPct=(n,total)=>total?Math.round(n/total*100):0;
-const panel={background:"#141A24",border:"1px solid rgba(255,255,255,.09)",borderRadius:14};
+const panel={background:"linear-gradient(145deg,#182431 0%,#111923 100%)",border:"1px solid rgba(148,163,184,.2)",borderRadius:16,boxShadow:"0 14px 34px rgba(0,0,0,.24)"};
 const muted="#A8B6C9",white="#F8FAFC",orange="#F97316";
 export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const [data,setData]=useState(null),[failed,setFailed]=useState(false);
@@ -52,12 +52,12 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
       </div>
       <div style={{flexShrink:0,textAlign:"right"}}>
         <div style={{fontSize:10,color:muted,fontWeight:800}}>TEAM</div>
-        <div style={{fontSize:13,fontWeight:950,color:"#5EEAD4"}}>{team||"—"}</div>
+        <div style={{fontSize:13,fontWeight:950,color:"#FDBA74"}}>{team||"—"}</div>
         <div style={{fontSize:10,color:muted}}>{player?.position||"—"}</div>
       </div>
     </div>
     <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:7,marginTop:13}}>
-      {[["TOTAL "+(isReceiver?"TARGETS":active==="passing"?"ATTEMPTS":"CARRIES"),total],["GAMES",games.length],["PER GAME",perGame.toFixed(1)]].map(([label,value])=><div key={label} style={{background:"#1B2633",border:"1px solid #303D4C",borderRadius:9,padding:"10px 8px",minWidth:0}}>
+      {[["TOTAL "+(isReceiver?"TARGETS":active==="passing"?"ATTEMPTS":"CARRIES"),total],["GAMES",games.length],["PER GAME",perGame.toFixed(1)]].map(([label,value])=><div key={label} style={{background:"linear-gradient(145deg,#202D3A,#17222E)",border:"1px solid rgba(148,163,184,.18)",borderRadius:10,padding:"11px 9px",minWidth:0}}>
         <div style={{fontSize:9,fontWeight:850,letterSpacing:".08em",color:muted}}>{label}</div>
         <div style={{fontSize:21,fontWeight:950,color:white,marginTop:3}}>{value}</div>
       </div>)}
@@ -87,32 +87,34 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
         <div style={{fontSize:10,color:muted}}>{total} {statName.toLowerCase()} · {selected.length} GP</div>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,marginBottom:5}}>
-        {laneTotals.map(({lane,total:n})=><div key={lane} style={{textAlign:"center",padding:"7px 3px",background:"#1B2633",border:"1px solid #303D4C",borderRadius:7,minWidth:0}}>
+        {laneTotals.map(({lane,total:n})=><div key={lane} style={{textAlign:"center",padding:"7px 3px",background:"linear-gradient(145deg,rgba(30,49,62,.95),rgba(22,34,47,.95))",border:"1px solid rgba(148,163,184,.2)",borderRadius:9,minWidth:0}}>
           <div style={{fontSize:10,fontWeight:950,color:white}}>{laneLabel[lane]}</div>
           <div style={{fontSize:14,fontWeight:950,color:"#FDBA74",marginTop:2}}>{fmtPct(n,total)}%</div>
-          <div style={{fontSize:9,color:muted}}>JAX avg pending</div>
+          <div style={{fontSize:9,color:muted}}>ZONE SHARE</div>
         </div>)}
       </div>
-      <div style={{border:"1px solid #48634F",borderRadius:10,padding:7,background:"linear-gradient(180deg,#1C4938 0%,#173D32 58%,#142D29 100%)",overflow:"hidden"}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"2px 3px 7px",fontSize:9,fontWeight:900,letterSpacing:".1em",color:"#D1FAE5"}}>
-          <span>↑ OFFENSE DIRECTION</span><span>QB VIEW</span>
+      <div style={{border:"1px solid #48634F",borderRadius:10,padding:7,backgroundColor:"#15543B",backgroundImage:"repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0px,rgba(255,255,255,.035) 38px,rgba(0,0,0,.035) 38px,rgba(0,0,0,.035) 76px),repeating-linear-gradient(180deg,transparent 0px,transparent 83px,rgba(230,255,239,.27) 84px,transparent 86px),linear-gradient(180deg,#1D6848 0%,#15543B 52%,#103F31 100%)",overflow:"hidden",position:"relative",boxShadow:"inset 0 0 0 3px rgba(255,255,255,.07),inset 0 0 28px rgba(0,0,0,.24)"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"5px 7px 9px",fontSize:9,fontWeight:950,letterSpacing:".12em",color:"#F0FDF4",textShadow:"0 1px 3px rgba(0,0,0,.5)"}}>
+          <span>↑ OFFENSE DIRECTION</span><span>LIVE FIELD MAP · QB VIEW</span>
         </div>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5}}>
-          {lanes.map(l=><div key={l} style={{textAlign:"center",fontSize:9,fontWeight:900,color:"#D1FAE5",paddingBottom:2}}>{laneLabel[l]} {l==="left"?"←":l==="middle"?"↑":"→"}</div>)}
+        <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,position:"relative"}}>
+          {lanes.map(l=><div key={l} style={{textAlign:"center",fontSize:9,fontWeight:950,color:"#ECFDF5",padding:"5px 2px 7px",textShadow:"0 1px 4px rgba(0,0,0,.7)"}}>{laneLabel[l]} {l==="left"?"←":l==="middle"?"↑":"→"}</div>)}
           {bands.map(([band,label,depth])=>lanes.map(l=>{
-            const n=Number(counts[band+"_"+l]||0),isTop=n>0&&n===max;
+            const n=Number(counts[band+"_"+l]||0),share=fmtPct(n,total),intensity=max?n/max:0,isTop=n>0&&n===max;
             const rankUnavailable=tab==="defense";
-            return <div key={band+"-"+l} style={{position:"relative",boxSizing:"border-box",minWidth:0,minHeight:72,borderRadius:7,padding:"8px 4px 7px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:tab==="field"?colorFor(n):"#243342",border:isTop?"2px solid #FBBF24":rankUnavailable?"1px solid #66788B":"1px solid rgba(255,255,255,.08)",color:white,textAlign:"center"}}>
-              <div style={{fontSize:8,fontWeight:900,letterSpacing:".06em",color:"#D6E2EC"}}>{label}</div>
-              <div style={{fontSize:22,lineHeight:1.1,fontWeight:950,marginTop:4,color:isTop?"#FDE68A":white}}>{n}</div>
-              <div style={{fontSize:9,fontWeight:800,color:"#E2E8F0",marginTop:2}}>{fmtPct(n,total)}% OF {statName}</div>
-              {isTop&&<div style={{fontSize:8,fontWeight:950,color:"#FDE68A",marginTop:3}}>★ #1 HOT SPOT</div>}
-              {rankUnavailable&&<div style={{fontSize:8,fontWeight:850,color:"#FCD34D",marginTop:3}}>DvP RANK —</div>}
+            const tileBg=intensity>=.67?"linear-gradient(145deg,rgba(25,112,75,.97),rgba(12,74,54,.96))":intensity>=.34?"linear-gradient(145deg,rgba(135,104,30,.96),rgba(93,69,24,.96))":n?"linear-gradient(145deg,rgba(104,56,58,.96),rgba(68,39,49,.96))":"linear-gradient(145deg,rgba(24,42,48,.94),rgba(18,32,40,.94))";
+            return <div key={band+"-"+l} style={{position:"relative",boxSizing:"border-box",minWidth:0,minHeight:82,borderRadius:9,padding:"9px 4px 8px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:tileBg,border:isTop?"2px solid #FDE68A":rankUnavailable?"1px solid rgba(253,230,138,.55)":"1px solid rgba(226,255,239,.2)",boxShadow:isTop?"0 0 0 2px rgba(251,191,36,.16),0 5px 18px rgba(0,0,0,.25)":"inset 0 1px 0 rgba(255,255,255,.09),0 3px 10px rgba(0,0,0,.16)",color:white,textAlign:"center"}}>
+              <div style={{fontSize:8,fontWeight:950,letterSpacing:".07em",color:"#E2F4E9"}}>{label}</div>
+              <div style={{fontSize:25,lineHeight:1.05,fontWeight:1000,marginTop:5,color:isTop?"#FFF1A8":"#FFFFFF",textShadow:"0 2px 5px rgba(0,0,0,.35)"}}>{n}</div>
+              <div style={{fontSize:9,fontWeight:900,color:"#F1F5F9",marginTop:4}}>{share}% SHARE</div>
+              {isTop&&<div style={{fontSize:8,fontWeight:1000,color:"#FFF1A8",marginTop:4,letterSpacing:".04em"}}>★ TOP ZONE</div>}
+              {rankUnavailable&&<div style={{fontSize:8,fontWeight:900,color:"#FDE68A",marginTop:4}}>DvP RANK —</div>}
+              <div style={{position:"absolute",left:8,right:8,bottom:4,height:3,borderRadius:4,background:"rgba(255,255,255,.16)",overflow:"hidden"}}><div style={{height:"100%",width:share+"%",background:isTop?"#FDE68A":intensity>=.34?"#86EFAC":"#CBD5E1",borderRadius:4}}/></div>
             </div>;
           }))}
         </div>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,marginTop:7,padding:"7px 4px 1px",borderTop:"1px dashed rgba(209,250,229,.35)",color:"#D1FAE5"}}>
-          <span style={{fontSize:9,fontWeight:900}}>LINE OF SCRIMMAGE · 0 YDS</span><span style={{fontSize:9,fontWeight:900}}>QB / PASS ORIGIN ↓</span>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,marginTop:9,padding:"9px 6px 3px",borderTop:"2px solid rgba(236,253,245,.58)",color:"#ECFDF5",textShadow:"0 1px 3px rgba(0,0,0,.7)"}}>
+          <span style={{fontSize:9,fontWeight:950,letterSpacing:".08em"}}>LINE OF SCRIMMAGE · 0 YDS</span><span style={{fontSize:9,fontWeight:950}}>QB / PASS ORIGIN ↓</span>
         </div>
       </div>
       {tab==="defense"?<div style={{marginTop:10,padding:11,borderRadius:9,background:"#1B2633",border:"1px solid #354253"}}>
