@@ -42,7 +42,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const total=Object.values(counts).reduce((a,b)=>a+b,0);
   const max=Math.max(0,...Object.values(counts));
   const isRushing=active==="rushing";
-  const zoneRows=isRushing?[["end","END"],["tackle","TACKLE"],["guard","GUARD"],["unknown","UNTRACKED"]]:bands.map(([band,label,depth])=>[band,label,depth]);
+  const zoneRows=isRushing?[["end","END"],["tackle","TACKLE"],["guard","GUARD"],["unknown","UNKNOWN GAP"]]:bands.map(([band,label,depth])=>[band,label,depth]);
   const zoneKey=(band,lane)=>isRushing?lane+"_"+band:band+"_"+lane;
   const laneTotals=lanes.map(l=>({lane:l,total:zoneRows.reduce((sum,[band])=>sum+Number(counts[zoneKey(band,l)]||0),0)}));
   const team=String(teamAbbreviation||player?.teamAbbreviation||"").toUpperCase();
@@ -59,7 +59,11 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const activeDefenseZones=isRushing?opponentRushZoneRanks:opponentWrZoneRanks;
   const hasCompleteRanks=!!activeDefenseZones&&zoneKeys.every(key=>{
     const zone=activeDefenseZones[key];
-    return !!zone&&Number.isInteger(zone.rank)&&zone.rank>=1&&zone.rank<=32&&Number(zone.games)>=8;
+    if(!zone||Number(zone.games)<8)return false;
+    // A zone with zero qualifying attempts has no rank to display, but must not
+    // hold every other adequately sampled rushing zone in PENDING.
+    if(Number(zone.targets)===0)return true;
+    return Number.isInteger(zone.rank)&&zone.rank>=1&&zone.rank<=32;
   });
   const zoneDvpPending=!hasCompleteRanks;
   const dvpFor=(band,lane)=>{
