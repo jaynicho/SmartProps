@@ -93,28 +93,46 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
           <div style={{fontSize:9,color:muted}}>ZONE SHARE</div>
         </div>)}
       </div>
-      <div style={{border:"1px solid #48634F",borderRadius:10,padding:7,backgroundColor:"#15543B",backgroundImage:"repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0px,rgba(255,255,255,.035) 38px,rgba(0,0,0,.035) 38px,rgba(0,0,0,.035) 76px),repeating-linear-gradient(180deg,transparent 0px,transparent 83px,rgba(230,255,239,.27) 84px,transparent 86px),linear-gradient(180deg,#1D6848 0%,#15543B 52%,#103F31 100%)",overflow:"hidden",position:"relative",boxShadow:"inset 0 0 0 3px rgba(255,255,255,.07),inset 0 0 28px rgba(0,0,0,.24)"}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"5px 7px 9px",fontSize:9,fontWeight:950,letterSpacing:".12em",color:"#F0FDF4",textShadow:"0 1px 3px rgba(0,0,0,.5)"}}>
-          <span>↑ OFFENSE DIRECTION</span><span>LIVE FIELD MAP · QB VIEW</span>
+      <div style={{border:"2px solid rgba(226,255,239,.72)",borderRadius:13,padding:7,background:"#102D25",overflow:"hidden",position:"relative",boxShadow:"0 12px 28px rgba(0,0,0,.32),inset 0 0 0 2px rgba(0,0,0,.18)"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"5px 5px 9px",color:"#F0FDF4"}}>
+          <div style={{fontSize:10,fontWeight:1000,letterSpacing:".14em"}}>GRIDIRON FIELD · 100 YARDS</div>
+          <div style={{fontSize:9,fontWeight:900,color:"#BBF7D0"}}>OFFENSE ↑</div>
         </div>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,position:"relative"}}>
-          {lanes.map(l=><div key={l} style={{textAlign:"center",fontSize:9,fontWeight:950,color:"#ECFDF5",padding:"5px 2px 7px",textShadow:"0 1px 4px rgba(0,0,0,.7)"}}>{laneLabel[l]} {l==="left"?"←":l==="middle"?"↑":"→"}</div>)}
-          {bands.map(([band,label,depth])=>lanes.map(l=>{
-            const n=Number(counts[band+"_"+l]||0),share=fmtPct(n,total),intensity=max?n/max:0,isTop=n>0&&n===max;
-            const rankUnavailable=tab==="defense";
-            const tileBg=intensity>=.67?"linear-gradient(145deg,rgba(25,112,75,.97),rgba(12,74,54,.96))":intensity>=.34?"linear-gradient(145deg,rgba(135,104,30,.96),rgba(93,69,24,.96))":n?"linear-gradient(145deg,rgba(104,56,58,.96),rgba(68,39,49,.96))":"linear-gradient(145deg,rgba(24,42,48,.94),rgba(18,32,40,.94))";
-            return <div key={band+"-"+l} style={{position:"relative",boxSizing:"border-box",minWidth:0,minHeight:82,borderRadius:9,padding:"9px 4px 8px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:tileBg,border:isTop?"2px solid #FDE68A":rankUnavailable?"1px solid rgba(253,230,138,.55)":"1px solid rgba(226,255,239,.2)",boxShadow:isTop?"0 0 0 2px rgba(251,191,36,.16),0 5px 18px rgba(0,0,0,.25)":"inset 0 1px 0 rgba(255,255,255,.09),0 3px 10px rgba(0,0,0,.16)",color:white,textAlign:"center"}}>
-              <div style={{fontSize:8,fontWeight:950,letterSpacing:".07em",color:"#E2F4E9"}}>{label}</div>
-              <div style={{fontSize:25,lineHeight:1.05,fontWeight:1000,marginTop:5,color:isTop?"#FFF1A8":"#FFFFFF",textShadow:"0 2px 5px rgba(0,0,0,.35)"}}>{n}</div>
-              <div style={{fontSize:9,fontWeight:900,color:"#F1F5F9",marginTop:4}}>{share}% SHARE</div>
-              {isTop&&<div style={{fontSize:8,fontWeight:1000,color:"#FFF1A8",marginTop:4,letterSpacing:".04em"}}>★ TOP ZONE</div>}
-              {rankUnavailable&&<div style={{fontSize:8,fontWeight:900,color:"#FDE68A",marginTop:4}}>DvP RANK —</div>}
-              <div style={{position:"absolute",left:8,right:8,bottom:4,height:3,borderRadius:4,background:"rgba(255,255,255,.16)",overflow:"hidden"}}><div style={{height:"100%",width:share+"%",background:isTop?"#FDE68A":intensity>=.34?"#86EFAC":"#CBD5E1",borderRadius:4}}/></div>
-            </div>;
-          }))}
+        <div style={{borderRadius:8,overflow:"hidden",border:"1px solid rgba(255,255,255,.55)",background:"#17613F",boxShadow:"inset 0 0 26px rgba(0,0,0,.28)"}}>
+          <div style={{height:34,display:"flex",alignItems:"center",justifyContent:"center",background:"linear-gradient(90deg,#172B48,#263F61,#172B48)",borderBottom:"2px solid rgba(255,255,255,.85)",color:"#F8FAFC",fontSize:10,fontWeight:1000,letterSpacing:".2em",textShadow:"0 1px 4px #000"}}>{opponentAbbr||"OPPONENT"} END ZONE</div>
+          <div style={{position:"relative",padding:"7px 5px",backgroundImage:"repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0px,rgba(255,255,255,.045) 24px,rgba(0,0,0,.055) 24px,rgba(0,0,0,.055) 48px),repeating-linear-gradient(180deg,rgba(255,255,255,.11) 0px,rgba(255,255,255,.11) 1px,transparent 1px,transparent 25%),linear-gradient(90deg,#17613F,#1C7048 50%,#17613F)"}}>
+            <div style={{display:"flex",justifyContent:"space-between",padding:"0 3px 7px 27px",fontSize:8,fontWeight:1000,letterSpacing:".12em",color:"#E7FBEF",textShadow:"0 1px 3px #052014"}}>
+              <span>LEFT SIDELINE</span><span>HASH MARKS</span><span>RIGHT SIDELINE</span>
+            </div>
+            {bands.map(([band,label,depth],i)=><div key={band} style={{position:"relative",display:"grid",gridTemplateColumns:"22px minmax(0,1fr)",gap:4,minHeight:91,borderTop:"1px solid rgba(255,255,255,.72)",borderBottom:i===3?"1px solid rgba(255,255,255,.72)":0,alignItems:"stretch"}}>
+              <div style={{display:"flex",flexDirection:"column",justifyContent:"space-between",alignItems:"center",padding:"5px 0",color:"#F0FDF4",fontSize:9,fontWeight:1000,textShadow:"0 1px 3px #052014"}}>
+                <span>{i===0?"20":i===1?"10":i===2?"GO":"LOS"}</span><span style={{fontSize:7,opacity:.8}}>{i===0?"↓":i===3?"↑":"·"}</span>
+              </div>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,padding:"5px 2px"}}>
+                {lanes.map(l=>{
+                  const n=Number(counts[band+"_"+l]||0),share=fmtPct(n,total),intensity=max?n/max:0,isTop=n>0&&n===max;
+                  const rankUnavailable=tab==="defense";
+                  const tileBg=intensity>=.67?"linear-gradient(145deg,rgba(20,111,72,.98),rgba(8,69,49,.97))":intensity>=.34?"linear-gradient(145deg,rgba(135,104,30,.98),rgba(93,69,24,.97))":n?"linear-gradient(145deg,rgba(104,56,58,.98),rgba(68,39,49,.97))":"linear-gradient(145deg,rgba(18,38,38,.95),rgba(12,28,31,.95))";
+                  return <div key={band+"-"+l} style={{position:"relative",boxSizing:"border-box",minWidth:0,minHeight:79,borderRadius:8,padding:"7px 3px 9px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:tileBg,border:isTop?"2px solid #FDE68A":"1px solid rgba(236,253,245,.48)",boxShadow:isTop?"0 0 0 2px rgba(251,191,36,.2),0 4px 13px rgba(0,0,0,.32)":"inset 0 1px 0 rgba(255,255,255,.13),0 3px 8px rgba(0,0,0,.24)",color:white,textAlign:"center"}}>
+                    <div style={{fontSize:8,fontWeight:1000,letterSpacing:".06em",color:"#E2F4E9"}}>{laneLabel[l]}</div>
+                    <div style={{fontSize:24,lineHeight:1,fontWeight:1000,marginTop:5,color:isTop?"#FFF1A8":"#FFFFFF",textShadow:"0 2px 5px rgba(0,0,0,.5)"}}>{n}</div>
+                    <div style={{fontSize:9,fontWeight:950,color:"#F1F5F9",marginTop:4}}>{share}%</div>
+                    {isTop&&<div style={{fontSize:7,fontWeight:1000,color:"#FFF1A8",marginTop:3,letterSpacing:".03em"}}>★ TOP ZONE</div>}
+                    {rankUnavailable&&<div style={{fontSize:7,fontWeight:900,color:"#FDE68A",marginTop:3}}>DvP —</div>}
+                    <div style={{position:"absolute",left:6,right:6,bottom:3,height:3,borderRadius:4,background:"rgba(255,255,255,.2)",overflow:"hidden"}}><div style={{height:"100%",width:share+"%",background:isTop?"#FDE68A":intensity>=.34?"#86EFAC":"#CBD5E1",borderRadius:4}}/></div>
+                  </div>;
+                })}
+              </div>
+              <div style={{position:"absolute",left:25,right:4,top:"50%",borderTop:"1px dashed rgba(255,255,255,.23)",pointerEvents:"none"}}/>
+            </div>)}
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"7px 3px 2px 27px",color:"#F0FDF4",fontSize:8,fontWeight:1000,textShadow:"0 1px 3px #052014"}}>
+              <span>10</span><span>20</span><span>30 · MIDFIELD</span><span>40</span><span>50</span>
+            </div>
+          </div>
+          <div style={{height:34,display:"flex",alignItems:"center",justifyContent:"center",background:"linear-gradient(90deg,#8B3C12,#B45309,#8B3C12)",borderTop:"2px solid rgba(255,255,255,.85)",color:"#FFF7ED",fontSize:10,fontWeight:1000,letterSpacing:".2em",textShadow:"0 1px 4px #000"}}>{team||"OFFENSE"} END ZONE</div>
         </div>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,marginTop:9,padding:"9px 6px 3px",borderTop:"2px solid rgba(236,253,245,.58)",color:"#ECFDF5",textShadow:"0 1px 3px rgba(0,0,0,.7)"}}>
-          <span style={{fontSize:9,fontWeight:950,letterSpacing:".08em"}}>LINE OF SCRIMMAGE · 0 YDS</span><span style={{fontSize:9,fontWeight:950}}>QB / PASS ORIGIN ↓</span>
+        <div style={{display:"flex",justifyContent:"space-between",gap:8,marginTop:8,padding:"0 3px",color:"#D1FAE5",fontSize:9,fontWeight:900}}>
+          <span>← LEFT</span><span>FIELD DEPTH · OFFENSE VIEW</span><span>RIGHT →</span>
         </div>
       </div>
       {tab==="defense"?<div style={{marginTop:10,padding:11,borderRadius:9,background:"#1B2633",border:"1px solid #354253"}}>
