@@ -129,7 +129,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
             <div style={{display:"flex",justifyContent:"space-between",padding:"0 3px 7px 27px",fontSize:8,fontWeight:1000,letterSpacing:".12em",color:"#EDF4FF",textShadow:"0 1px 3px #052014"}}>
               <span>LEFT SIDELINE</span><span>HASH MARKS</span><span>RIGHT SIDELINE</span>
             </div>
-            {bands.map(([band,label,depth],i)=><div key={band} style={{position:"relative",display:"grid",gridTemplateColumns:"22px minmax(0,1fr)",gap:4,minHeight:91,borderTop:"1px solid rgba(255,255,255,.72)",borderBottom:i===3?"1px solid rgba(255,255,255,.72)":0,alignItems:"stretch"}}>
+            {zoneRows.map(([band,label,depth],i)=><div key={band} style={{position:"relative",display:"grid",gridTemplateColumns:"22px minmax(0,1fr)",gap:4,minHeight:91,borderTop:"1px solid rgba(255,255,255,.72)",borderBottom:i===3?"1px solid rgba(255,255,255,.72)":0,alignItems:"stretch"}}>
               <div style={{display:"flex",flexDirection:"column",justifyContent:"space-between",alignItems:"center",padding:"5px 0",color:"#EDF4FF",fontSize:9,fontWeight:1000,textShadow:"0 1px 3px #052014"}}>
                 <span style={{writingMode:"vertical-rl",transform:"rotate(180deg)",fontSize:8,letterSpacing:".04em",whiteSpace:"nowrap"}}>{depth}</span>
               </div>
@@ -163,7 +163,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
       </div>
       {tab==="defense"?<div style={{marginTop:10,padding:11,borderRadius:9,background:"#1B2633",border:"1px solid #354253"}}>
         <div style={{fontSize:10,fontWeight:950,letterSpacing:".1em",color:"#EDF4FF"}}>MATCHUP TAKEAWAY</div>
-        <div style={{fontSize:12,lineHeight:1.5,color:"#EDF4FF",marginTop:5}}>{zoneDvpPending?"Opponent {isRushing?"rushing":"WR"} zone grades remain pending until all displayed zones have verified ranks and at least eight games of sample.":`Tiles show verified opponent ${isRushing?"rushing yards per carry":"WR target-volume"} ranks: #1–10 Tough, #11–21 Medium, #22–32 Soft. Player ${isRushing?"carry":"target"} counts remain usage context only.`"}</div>
+        <div style={{fontSize:12,lineHeight:1.5,color:"#EDF4FF",marginTop:5}}>{zoneDvpPending?`Opponent ${isRushing?"rushing":"WR"} zone grades remain pending until all displayed zones have verified ranks and at least eight games of sample.`:`Tiles show verified opponent ${isRushing?"rushing yards per carry":"WR target-volume"} ranks: #1–10 Tough, #11–21 Medium, #22–32 Soft. Player ${isRushing?"carry":"target"} counts remain usage context only.`}</div>
       </div>:<div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:10,marginTop:9,color:muted}}>
         {[["#245B48","HEAVY"],["#6A5B25","MODERATE"],["#633B3B","LOW"]].map(([c,label])=><span key={label} style={{display:"inline-flex",alignItems:"center",gap:5}}><i style={{width:9,height:9,borderRadius:2,background:c,display:"inline-block"}}/>{label}</span>)}
         <span>Relative frequency · not field coordinates</span>
