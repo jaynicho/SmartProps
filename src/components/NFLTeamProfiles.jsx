@@ -1,6 +1,5 @@
 import NFLFieldZones from "./NFLFieldZones.jsx";
 import { useEffect, useMemo, useState } from "react";
-import AskAnything from "./AskAnything.jsx";
 import "./nfl-team-intelligence.css";
 
 const POSITIONS = ["QB","RB","FB","WR","TE"];
@@ -464,7 +463,6 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
 
         <NFLPerformancePlot games={chartGames} market={activeMarket} line={activeLine} lineSource={lineSource} label={statLabel(activeMarket)} window={chartWindow} setWindow={setChartWindow} />
         <div style={{marginTop:14}}>
-          <AskAnything key={"nfl-"+player.playerId} initialLeague="NFL" nflData={data} nflPropData={propData} nflInjuryData={injuryData} contextPlayer={{name:player.player,team:teamName,id:player.playerId,position:player.position}} compact />
         </div>
       </div>
 {similarPosition==="WR" ? <WRCompsCard key={player.playerId+"-"+similarOpponent} rows={similarMatchups?.[similarOpponent]?.WR?.rec_yds||[]} recRows={similarMatchups?.[similarOpponent]?.WR?.receptions||[]} opponent={opponentTeam?.name||opponentTeam?.displayName||"Opponent"} line={activeMarket==="receivingYards"?activeLine:null} /> : <><div className="nfl-similar-players" style={{background:"#e5e7eb",border:"1px solid #cbd5e1",borderRadius:14,padding:14,minWidth:0,boxSizing:"border-box",color:"#111827",marginTop:14}}>
