@@ -53,7 +53,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const zoneDvpPending=!hasCompleteWrRanks;
   const dvpFor=(band,lane)=>{
     const zone=opponentWrZoneRanks?.[band+"_"+lane];
-    const rank=Number.isInteger(zone?.rank)&&zone.rank>=1&&zone.rank<=32&&Number(zone.games)>=8?zone.rank:null;
+    const rank=!zoneDvpPending&&Number.isInteger(zone?.rank)&&zone.rank>=1&&zone.rank<=32&&Number(zone.games)>=8?zone.rank:null;
     if(!rank)return {rank:null,label:"UNRANKED",background:"linear-gradient(145deg,#263443,#202B38)",border:"1px solid rgba(203,213,225,.22)"};
     if(rank<=10)return {rank,label:"TOUGH",background:"linear-gradient(145deg,#7F3038,#54232D)",border:"1px solid rgba(248,113,113,.55)"};
     if(rank<=21)return {rank,label:"MEDIUM",background:"linear-gradient(145deg,#806020,#574117)",border:"1px solid rgba(251,191,36,.55)"};
