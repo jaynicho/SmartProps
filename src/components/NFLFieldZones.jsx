@@ -54,6 +54,10 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const zoneRows=isRushing?[["end","END"],["tackle","TACKLE"],["guard","GUARD"],["unknown","UNKNOWN GAP"]]:bands.map(([band,label,depth])=>[band,label,depth]);
   const zoneKey=(band,lane)=>isRushing?lane+"_"+band:band+"_"+lane;
   const laneTotals=lanes.map(l=>({lane:l,total:zoneRows.reduce((sum,[band])=>sum+Number(counts[zoneKey(band,l)]||0),0)}));
+  const laneCarriesTotal=laneTotals.reduce((sum,item)=>sum+item.total,0);
+  const strongestLane=[...laneTotals].sort((a,b)=>b.total-a.total)[0];
+  const directionArrow={left:"↖",middle:"↑",right:"↗"};
+  const directionName={left:"LEFT SIDE",middle:"MIDDLE",right:"RIGHT SIDE"};
   const team=String(teamAbbreviation||player?.teamAbbreviation||"").toUpperCase();
   const isReceiver=active==="receiving";
   const perGame=games.length?total/games.length:0;
@@ -84,11 +88,28 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
     if(rank<=21)return {...base,label:"MEDIUM",background:"linear-gradient(145deg,#806020,#574117)",border:"1px solid rgba(251,191,36,.55)"};
     return {...base,label:"SOFT",background:"linear-gradient(145deg,#176342,#10452F)",border:"1px solid rgba(74,222,128,.5)"};
   };
+  const gapStripRows=isRushing?[
+    {key:"left_end",label:"LE",name:"Left End",count:Number(counts.left_end||0)},
+    {key:"left_tackle",label:"LT",name:"Left Tackle",count:Number(counts.left_tackle||0)},
+    {key:"left_guard",label:"LG",name:"Left Guard",count:Number(counts.left_guard||0)},
+    {key:"middle_unknown",label:"MID*",name:"Middle · unknown gap",count:Number(counts.middle_unknown||0),middle:true},
+    {key:"right_guard",label:"RG",name:"Right Guard",count:Number(counts.right_guard||0)},
+    {key:"right_tackle",label:"RT",name:"Right Tackle",count:Number(counts.right_tackle||0)},
+    {key:"right_end",label:"RE",name:"Right End",count:Number(counts.right_end||0)}
+  ].map(row=>{
+    const zone=row.middle?null:activeDefenseZones?.[row.key];
+    const rank=zone&&Number(zone.games)>=8&&Number.isInteger(zone.rank)&&zone.rank>=1&&zone.rank<=32?zone.rank:null;
+    const grade=rank?(rank<=10?"TOUGH":rank<=21?"MED":"SOFT"):"UNRANKED";
+    return {...row,rank,grade,ypc:zone?.yardsPerCarry==null?null:Number(zone.yardsPerCarry),games:Number(zone?.games||0)};
+  }):[];
+  const bestGap=gapStripRows.filter(row=>!row.middle&&row.rank&&row.grade!=="TOUGH"&&row.count>0).sort((a,b)=>b.count-a.count)[0]||null;
+  const locatedCarries=total-unlocatedCarries;
+  const middleUnknownCarries=Number(counts.middle_unknown||0);
   const colorFor=n=>!n||!max?"#273342":n/max>=.67?"#245B48":n/max>=.34?"#6A5B25":"#633B3B";
   const kindsLabel={passing:"PASSING",rushing:"RUSHING",receiving:"RECEIVING"};
   const btn=(v,label,current,set)=> <button key={v} type="button" onClick={()=>set(v)} aria-pressed={current===v} style={{border:"1px solid "+(current===v?"#F97316":"#354253"),borderRadius:8,padding:"7px 10px",fontSize:11,fontWeight:850,background:current===v?"rgba(249,115,22,.18)":"#1D2734",color:"#EDF4FF"}}>{label}</button>;
   return <section className="ti-field-zones" style={{...panel,marginTop:14,padding:14,width:"100%",minWidth:0,boxSizing:"border-box",color:white,fontFamily:"Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",fontVariantNumeric:"tabular-nums"}}>
-    <style>{`.ti-field-zones, .ti-field-zones * { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; } .ti-field-zones { color-scheme: dark; }`}</style>
+    <style>{`.ti-field-zones { color-scheme: dark; color: #FFFFFF; }`}</style>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:10}}>
       <div style={{minWidth:0}}>
         <div style={{fontSize:10,fontWeight:900,letterSpacing:".14em",color:"#EDF4FF"}}>PLAYER TENDENCY / MATCHUP</div>
@@ -131,13 +152,38 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
         <div style={{fontSize:10,fontWeight:900,letterSpacing:".1em",color:white}}>{tab==="field"?(isRushing?"RUSH FREQUENCY MAP":"TARGET FREQUENCY MAP"):(isRushing?"RUSH DEFENSE · YARDS PER CARRY DvP":"TARGET FREQUENCY · USAGE ONLY")}</div>
         <div style={{fontSize:10,color:muted}}>{total} {statName.toLowerCase()} · {selected.length} GP</div>
       </div>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,marginBottom:5}}>
+      {tab==="field"&&isRushing?<div style={{marginBottom:9,padding:11,borderRadius:12,background:"linear-gradient(145deg,#202D3A,#111B27)",border:"1px solid rgba(249,115,22,.38)"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:10}}>
+          <div style={{fontSize:10,fontWeight:950,letterSpacing:".13em"}}>LINE OF SCRIMMAGE · GAP STRIP</div>
+          <div style={{fontSize:9,fontWeight:850,color:"#FDBA74"}}>OFFENSE →</div>
+        </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(7,minmax(0,1fr))",gap:3,alignItems:"end"}}>
+          {gapStripRows.map(row=>{
+            const height=Math.max(4,Math.round(row.count/Math.max(1,...gapStripRows.map(x=>x.count))*54));
+            const color=row.middle?"#94A3B8":row.grade==="SOFT"?"#4ADE80":row.grade==="MED"?"#FBBF24":row.grade==="TOUGH"?"#F87171":"#64748B";
+            return <div key={row.key} style={{minWidth:0,textAlign:"center"}}>
+              <div style={{fontSize:11,fontWeight:1000,marginBottom:5}}>{row.count}</div>
+              <div style={{height:58,display:"flex",alignItems:"flex-end",justifyContent:"center",padding:"0 3px",borderRadius:"6px 6px 3px 3px",background:"rgba(255,255,255,.055)"}}>
+                <div title={row.count+" carries"} style={{width:"100%",height:height+"px",minHeight:4,borderRadius:"4px 4px 2px 2px",background:row.middle?"linear-gradient(180deg,#94A3B8,#475569)":color,boxShadow:"0 0 10px "+color+"55"}}/>
+              </div>
+              <div style={{fontSize:9,fontWeight:1000,marginTop:5,whiteSpace:"nowrap"}}>{row.label}</div>
+              <div style={{fontSize:8,fontWeight:950,color,marginTop:4}}>{row.rank?"#"+row.rank+" "+row.grade:row.middle?"— · NEUTRAL":"UNRANKED"}</div>
+              <div style={{fontSize:8,fontWeight:850,color:"#CBD5E1",marginTop:2,whiteSpace:"nowrap"}}>{row.ypc===null?"YPC —":row.ypc.toFixed(2)}</div>
+            </div>;
+          })}
+        </div>
+        <div style={{fontSize:9,color:"#CBD5E1",marginTop:8,textAlign:"center"}}>Opponent rush DvP · rank / grade / YPC allowed · middle gap not identified in source data</div>
+        <div style={{marginTop:9,padding:"9px 10px",borderRadius:9,background:"rgba(249,115,22,.11)",border:"1px solid rgba(249,115,22,.25)",fontSize:10,lineHeight:1.4,fontWeight:900}}>
+          {bestGap?<>BEST EDGE: {bestGap.name} ({bestGap.count} car vs #{bestGap.rank} {opponentAbbr||"opponent"} · {bestGap.ypc===null?"YPC unavailable":bestGap.ypc.toFixed(2)+" YPC"})</>:"BEST EDGE: No verified Soft / Medium gap with recorded carries"}
+        </div>
+        <div style={{fontSize:9,lineHeight:1.4,color:"#AEBBCB",marginTop:8,textAlign:"center"}}>{locatedCarries} located · {middleUnknownCarries} middle (unknown gap) · {unlocatedCarries} untracked = {total} total</div>
+      </div>:<div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,marginBottom:5}}>
         {laneTotals.map(({lane,total:n})=><div key={lane} style={{textAlign:"center",padding:"7px 3px",background:"linear-gradient(145deg,rgba(30,49,62,.95),rgba(22,34,47,.95))",border:"1px solid rgba(148,163,184,.2)",borderRadius:9,minWidth:0}}>
-          <div style={{fontSize:10,fontWeight:950,color:white}}>{laneLabel[lane]}</div>
-          <div style={{fontSize:14,fontWeight:950,color:"#EDF4FF",marginTop:2}}>{fmtPct(n,total)}%</div>
-          <div style={{fontSize:9,color:muted}}>ZONE SHARE</div>
+          <div style={{fontSize:10,fontWeight:950}}>{laneLabel[lane]}</div>
+          <div style={{fontSize:14,fontWeight:950,marginTop:2}}>{fmtPct(n,total)}%</div>
+          <div style={{fontSize:9}}>ZONE SHARE</div>
         </div>)}
-      </div>
+      </div>}
       <div style={{border:"2px solid rgba(226,255,239,.72)",borderRadius:13,padding:7,background:"#102D25",overflow:"hidden",position:"relative",boxShadow:"0 12px 28px rgba(0,0,0,.32),inset 0 0 0 2px rgba(0,0,0,.18)"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"5px 5px 9px",color:"#EDF4FF"}}>
           <div style={{fontSize:10,fontWeight:1000,letterSpacing:".14em"}}>{isRushing?"OPPONENT RUN DEFENSE · CARRIES ALLOWED BY GAP":"OPPONENT DEFENSE · TARGET ZONES"}</div>
