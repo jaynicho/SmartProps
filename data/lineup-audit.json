@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2027-01-02T00:20:46.357208+00:00",
+  "generatedAt": "2027-01-02T01:27:14.803440+00:00",
   "slateDate": "2027-01-01",
   "summary": {
     "gamesTotal": 6,
-    "gamesConfirmed": 1,
-    "gamesPending": 5,
+    "gamesConfirmed": 4,
+    "gamesPending": 2,
     "gamesErrored": 0
   },
   "games": [
@@ -12,7 +12,7 @@
       "matchKey": "2027-01-01_SA@WSH",
       "espnGameId": "401910235",
       "nbaGameId": null,
-      "gameStatus": "in",
+      "gameStatus": "post",
       "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
@@ -49,75 +49,111 @@
       "matchKey": "2027-01-01_ORL@DET",
       "espnGameId": "401910236",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "DET",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Duncan Robinson",
+          "Jalen Duren",
+          "Isaiah Joe",
+          "Ausar Thompson",
+          "Daniss Jenkins"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "ORL",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Tristan da Silva",
+          "Nikola Vucevic",
+          "Wendell Carter Jr.",
+          "Desmond Bane",
+          "Jalen Suggs"
+        ],
+        "error": null
       }
     },
     {
       "matchKey": "2027-01-01_LAC@TOR",
       "espnGameId": "401910237",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "TOR",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "RJ Barrett",
+          "Collin Murray-Boyles",
+          "Allen Graves",
+          "Immanuel Quickley",
+          "Ja'Kobe Walter"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "LAC",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Aaron Gordon",
+          "Brandon Ingram",
+          "Isaiah Jackson",
+          "Brook Lopez",
+          "Keaton Wagler"
+        ],
+        "error": null
       }
     },
     {
       "matchKey": "2027-01-01_PHI@MIL",
       "espnGameId": "401910238",
       "nbaGameId": null,
-      "gameStatus": "pre",
-      "lineupGatePassed": false,
+      "gameStatus": "in",
+      "lineupGatePassed": true,
       "sourceUsed": null,
       "fallbackTried": [
         "espn_summary"
       ],
       "home": {
         "tricode": "MIL",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "Nate Ament",
+          "Kel'el Ware",
+          "Tyler Herro",
+          "AJ Green",
+          "Brayden Burries"
+        ],
+        "error": null
       },
       "away": {
         "tricode": "PHI",
-        "starterCount": 0,
-        "status": "Missing",
-        "starters": [],
-        "error": "No exactly-five confirmed starters returned by ESPN summary or NBA live boxscore"
+        "starterCount": 5,
+        "status": "Confirmed",
+        "starters": [
+          "LeBron James",
+          "Dean Wade",
+          "Joel Embiid",
+          "Jaylen Brown",
+          "Tyrese Maxey"
+        ],
+        "error": null
       }
     },
     {
