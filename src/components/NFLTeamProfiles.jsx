@@ -506,7 +506,7 @@ export default function NFLTeamProfiles({data,propData,injuryData,selectedTeamId
         </div>}
       </div>
       </>}
-      <NFLFieldZones key={player.playerId} player={player} teamAbbreviation={selectedTeam?.abbreviation} />
+      <NFLFieldZones key={player.playerId} player={player} teamAbbreviation={selectedTeam?.abbreviation} opponentTeam={opponentTeam} />
       <div className="nfl-opportunity-share" style={{background:"#101d30",border:"1px solid #40536d",borderRadius:12,padding:12,color:"#f8fafc",WebkitTextFillColor:"#f8fafc",fontVariantNumeric:"tabular-nums",minWidth:0,boxSizing:"border-box"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}>
           <div><div style={{fontSize:11,letterSpacing:".12em",color:"#aabbd0",fontWeight:800}}>OPPORTUNITY SHARE</div><div style={{fontSize:17,fontWeight:800}}>{teamName} • Team usage</div></div>
