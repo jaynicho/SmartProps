@@ -40,6 +40,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
   const active=kinds.includes(kind)?kind:kinds[0];
   const counts={};for(const game of selected)for(const [key,n] of Object.entries(game[active]||{}))counts[key]=(counts[key]||0)+Number(n||0);
   const total=Object.values(counts).reduce((a,b)=>a+b,0);
+  const unlocatedCarries=isRushing?Number(counts.unlocated||0):0;
   const max=Math.max(0,...Object.values(counts));
   const isRushing=active==="rushing";
   const zoneRows=isRushing?[["end","END"],["tackle","TACKLE"],["guard","GUARD"],["unknown","UNKNOWN GAP"]]:bands.map(([band,label,depth])=>[band,label,depth]);
@@ -166,6 +167,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
             </div>)}
           </div>
           <div style={{height:34,display:"flex",alignItems:"center",justifyContent:"center",background:"linear-gradient(90deg,#8B3C12,#B45309,#8B3C12)",borderTop:"2px solid rgba(255,255,255,.85)",color:"#EDF4FF",fontSize:10,fontWeight:1000,letterSpacing:".2em",textShadow:"0 1px 4px #000"}}>{team||"OFFENSE"} END ZONE</div>
+          {isRushing&&unlocatedCarries>0&&<div style={{marginTop:7,padding:"7px 10px",borderRadius:7,background:"rgba(148,163,184,.12)",border:"1px dashed rgba(203,213,225,.35)",fontSize:9,fontWeight:900,letterSpacing:".06em",color:"#EDF4FF",textAlign:"center"}}>UNTRACKED LOCATION · {unlocatedCarries} {unlocatedCarries===1?"CARRY":"CARRIES"} · INCLUDED IN TOTAL</div>}
         </div>
         <div style={{display:"flex",justifyContent:"space-between",gap:8,marginTop:8,padding:"0 3px",color:"#EDF4FF",fontSize:9,fontWeight:900}}>
           <span>← LEFT</span><span>RIGHT →</span>
