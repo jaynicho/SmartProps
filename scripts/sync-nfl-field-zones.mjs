@@ -19,7 +19,7 @@ function csv(text) {
   return {header, rows: rows.map(r=>Object.fromEntries(header.map((k,i)=>[k,r[i]??''])))};
 }
 
-export function aggregate(rows) {
+export function aggregate(rows, espnIdLookup = new Map()) {
   const players = {};
   const num = v => v !== '' && v != null && Number.isFinite(Number(v)) ? Number(v) : null;
   for (const r of rows) {
@@ -27,7 +27,7 @@ export function aggregate(rows) {
     if (r.play_type === 'no_play' || r.two_point_attempt === '1') continue;
     const add = (id,name,kind,zone) => {
       if (!id || !zone) return;
-      const p=players[id] ??= {name, games:{}}; 
+      const p=players[id] ??= {name, espnId:espnIdLookup.get(String(id))||null, games:{}}; 
       const g=p.games[r.game_id] ??= {date:r.game_date, team:r.posteam, receiving:{}, rushing:{}, passing:{}};
       g[kind][zone]=(g[kind][zone]||0)+1;
     };
@@ -66,6 +66,16 @@ export function aggregateDefense(rows) {
   return {teams,league};
 }
 
+
+export function buildEspnIdLookup(playerRows) {
+  const lookup = new Map();
+  for (const row of playerRows) {
+    const gsis = String(row.gsis_id || '').trim();
+    const espn = String(row.espn_id || '').trim();
+    if (gsis && espn) lookup.set(gsis, espn);
+  }
+  return lookup;
+}
 
 export function buildWeeklyRosterPositionLookup(rosterRows) {
   const lookup = new Map();
@@ -209,7 +219,16 @@ async function main() {
   }
   const rosterPositions=buildWeeklyRosterPositionLookup(rosterCsv.rows);
   if (!rosterPositions.size) throw Error('Weekly roster contained no usable player-position records; retaining previous snapshot');
-  const players=aggregate(rows);
+  const playersUrl='https://github.com/nflverse/nflverse-data/releases/download/players/players.csv';
+  const playersRes=await fetch(playersUrl,{signal:AbortSignal.timeout(60000)});
+  if (!playersRes.ok) throw Error('nflverse player ID crosswalk download failed: '+playersRes.status+'; retaining previous snapshot');
+  const playerCsv=csv(await playersRes.text());
+  for (const field of ['gsis_id','espn_id']) {
+    if (!playerCsv.header.includes(field)) throw Error('Player ID crosswalk missing column: '+field);
+  }
+  const espnIdLookup=buildEspnIdLookup(playerCsv.rows);
+  if (!espnIdLookup.size) throw Error('Player ID crosswalk contained no GSIS/ESPN mappings; retaining previous snapshot');
+  const players=aggregate(rows,espnIdLookup);
   if (!Object.keys(players).length) throw Error('No field-zone data; retaining previous snapshot');
   const wrDefense=aggregateWrDefense(rows,rosterPositions,8);
   const auditPassed = formatWrZoneAudit(wrDefense);
