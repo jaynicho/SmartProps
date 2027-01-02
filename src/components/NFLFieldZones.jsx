@@ -170,7 +170,7 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
           <g clipPath="url(#smartRushClip)">
             <polygon points="180,38 620,38 637,78 163,78" fill="url(#smartRushEndzone)"/>
             {[ [163,78,637,78],[144,124,656,124],[122,176,678,176],[98,234,702,234],[71,298,729,298],[40,372,760,372] ].map((v,i)=><g key={i}><line x1={v[0]} y1={v[1]} x2={v[2]} y2={v[3]} stroke="#94a3b8" strokeOpacity=".48" strokeWidth="1.4"/></g>)}
-            {[["<10",275,122,-76],["10>",525,122,76],["<20",258,174,-75],["20>",542,174,75],["<30",236,232,-73],["30>",564,232,73],["40",208,296,-71],["40",592,296,71],["50",174,370,-69],["50",626,370,69]].map((v,i)=><text key={i} x={v[1]} y={v[2]} transform={"rotate("+v[3]+" "+v[1]+" "+v[2]+")"} textAnchor="middle" fill="#cbd5e1" fillOpacity=".5" fontSize={i>5?28:20} fontWeight="800">{v[0]}</text>)}
+            {[["<10",275,122,-76],["10>",525,122,76],["<20",258,174,-75],["20>",542,174,75],["<30",236,232,-73],["30>",564,232,73],["40",208,296,-71],["40",592,296,71],["50",174,370,-69],["50",626,370,69]].map((v,i)=><text key={i} x={v[1]} y={v[2]} transform={"rotate("+v[3]+" "+v[1]+" "+v[2]+")"} textAnchor="middle" fill="#FFFFFF" fontSize={i>5?28:20} fontWeight="800">{v[0]}</text>)}
             <line x1="78" y1="286" x2="722" y2="286" stroke="#e2e8f0" strokeOpacity=".8" strokeWidth="1.8" strokeDasharray="6 5"/>
           </g>
           <text x="728" y="290" fill="#FFFFFF" fontSize="11" fontWeight="800">LOS</text>
@@ -203,13 +203,13 @@ export default function NFLFieldZones({player,teamAbbreviation,opponentTeam}) {
             return <g key={row.key} textAnchor="middle">
               <text x={x} y="434" fill="#FFFFFF" fontSize="14" fontWeight="900">{row.label}</text>
               <rect x={x-41} y="446" width="82" height="44" rx="7" fill={bg} stroke={c} strokeWidth="1.2"/>
-              <text x={x} y="465" fill={c} fontSize="14" fontWeight="900">{row.rank?"#"+row.rank:"—"}</text>
+              <text x={x} y="465" fill="#FFFFFF" fontSize="14" fontWeight="900">{row.rank?"#"+row.rank:"—"}</text>
               <text x={x} y="482" fill="#FFFFFF" fontSize="11" fontWeight="700">{row.middle?"Unranked":row.grade==="MED"?"Medium":row.grade==="SOFT"?"Soft":row.grade==="TOUGH"?"Tough":"Unranked"}</text>
-              <text x={x} y="512" fill="#e2e8f0" fontSize="12" fontWeight="700">{row.ypc===null?"—":row.ypc.toFixed(2)+" YPC"}</text>
-              <text x={x} y="532" fill="#cbd5e1" fontSize="10">{row.count} carries</text>
+              <text x={x} y="512" fill="#FFFFFF" fontSize="12" fontWeight="800">{row.ypc===null?"—":row.ypc.toFixed(2)+" YPC"}</text>
+              <text x={x} y="532" fill="#FFFFFF" fontSize="10" fontWeight="700">{row.count} carries</text>
             </g>;
           })}
-          <text x="400" y="551" fill="#94a3b8" fontSize="10" textAnchor="middle">{locatedCarries} located · {unlocatedCarries} untracked · {total} total carries</text>
+          <text x="400" y="551" fill="#FFFFFF" fontSize="10" fontWeight="800" textAnchor="middle">{locatedCarries} located · {unlocatedCarries} untracked · {total} total carries</text>
         </svg>
         <div style={{padding:"2px 12px 11px",fontSize:10,lineHeight:1.45,color:"#FFFFFF"}}>Arrows show the direction of the recorded gap, not an individual runner’s GPS path. Lane shading reflects verified opponent DvP; MID* is an unranked middle gap.</div>
         <div style={{margin:"0 10px 10px",padding:10,borderRadius:9,background:"#1D2B38",border:"1px solid #405164",fontSize:11,lineHeight:1.5,color:"#FFFFFF"}}>
