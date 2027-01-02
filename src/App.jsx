@@ -18,7 +18,6 @@ import NBASoftestMatchups from "./components/NBASoftestMatchups";
 import AskAnything from "./components/AskAnything";
 import NFLDashboard from "./components/NFLDashboard";
 import NFLSimulator from "./components/NFLSimulator.jsx";
-import "./site-theme.css";
 
 const NAV=["Home","Player Props","Player Profile","Discover","Matchups","Defense","My Slip"];
 const MARKETS=[{key:"points",label:"Points",short:"PTS"},{key:"rebounds",label:"Rebounds",short:"REB"},{key:"assists",label:"Assists",short:"AST"}];
